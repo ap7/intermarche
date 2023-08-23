@@ -13,7 +13,7 @@ import io.reactivex.Single
 interface SmartConsoPreferencesQuestionnaireDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertAnswers(
-        vararg smartConsoPreferencesQuestionnaireAnsweredEvents: SmartConsoPreferencesQuestionnaireAnsweredEvent?
+        vararg smartConsoPreferencesQuestionnaireAnsweredEvents: SmartConsoPreferencesQuestionnaireAnsweredEvent?,
     ): Completable
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
@@ -22,7 +22,7 @@ interface SmartConsoPreferencesQuestionnaireDao {
     @Query("select * from QUESTION_ANSWERS_EVENT where questionId= :questionId AND accountId=:accountId LIMIT 1")
     fun getAnswerByQuestionId(
         questionId: Int,
-        accountId: String
+        accountId: String,
     ): Flowable<SmartConsoPreferencesQuestionnaireAnsweredEvent>
 
     @Query("select * from QUESTION_ANSWERS_EVENT where accountId=:accountId")
@@ -31,7 +31,7 @@ interface SmartConsoPreferencesQuestionnaireDao {
     @Query("select * from QUESTION_ANSWERS_EVENT where accountId=:accountId AND synced=:synced")
     fun getAllAnswers(
         accountId: String,
-        synced: Boolean
+        synced: Boolean,
     ): Single<List<SmartConsoPreferencesQuestionnaireAnsweredEvent>>
 
     @Query("delete from QUESTION_ANSWERS_EVENT where accountId=:accountId")
@@ -42,6 +42,6 @@ interface SmartConsoPreferencesQuestionnaireDao {
 
     @Delete
     fun deleteAnswers(
-        vararg smartConsoPreferencesQuestionnaireAnsweredEvents: SmartConsoPreferencesQuestionnaireAnsweredEvent?
+        vararg smartConsoPreferencesQuestionnaireAnsweredEvents: SmartConsoPreferencesQuestionnaireAnsweredEvent?,
     ): Single<Int>
 }

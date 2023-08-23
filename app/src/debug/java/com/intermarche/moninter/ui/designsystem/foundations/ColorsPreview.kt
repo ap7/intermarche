@@ -23,15 +23,15 @@ private fun ColorLine(color: Color, colorName: String) {
             modifier = Modifier
                 .width(24.dp)
                 .height(24.dp)
-                .background(color)
+                .background(color),
         )
         Text(
             color.toArgb().toHexString().uppercase(),
-            modifier = Modifier.padding(start = 8.dp)
+            modifier = Modifier.padding(start = 8.dp),
         )
         Text(
             colorName,
-            modifier = Modifier.padding(start = 8.dp)
+            modifier = Modifier.padding(start = 8.dp),
         )
     }
 }
@@ -48,7 +48,7 @@ fun PresentColors() {
         "positiveColor green500" to ItmColors.positiveColor,
         "warningColor orage500" to ItmColors.warningColor,
         "errorColor red600" to ItmColors.errorColor,
-        "outline grey200" to ItmColors.outline
+        "outline grey200" to ItmColors.outline,
     )
 
     // Greys
@@ -60,7 +60,7 @@ fun PresentColors() {
         "grey500" to ItmColors.grey500,
         "grey600" to ItmColors.grey600,
         "grey700" to ItmColors.grey700,
-        "grey800" to ItmColors.grey800
+        "grey800" to ItmColors.grey800,
     )
 
     // Background
@@ -71,7 +71,7 @@ fun PresentColors() {
         "conifer100" to ItmColors.conifer100,
         "green50" to ItmColors.green50,
         "orange50" to ItmColors.orange50,
-        "rd50" to ItmColors.red50
+        "rd50" to ItmColors.red50,
     )
 
     // Shades
@@ -86,7 +86,7 @@ fun PresentColors() {
         "shadeBlack62" to ItmColors.shadeBlack62,
         "shadeBlack70" to ItmColors.shadeBlack70,
         "shadeBlack80" to ItmColors.shadeBlack80,
-        "shadeBlack90" to ItmColors.shadeBlack90
+        "shadeBlack90" to ItmColors.shadeBlack90,
     )
 
     MonInterTheme {

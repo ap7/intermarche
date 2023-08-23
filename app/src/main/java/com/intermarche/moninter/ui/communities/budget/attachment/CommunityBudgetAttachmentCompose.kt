@@ -46,33 +46,33 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 @Composable
 fun CommunityBudgetAttachmentScreen(
     uiAttachmentState: CommunityAttachmentState,
-    listenerAction: (action: CommunityBudgetAction) -> Unit
+    listenerAction: (action: CommunityBudgetAction) -> Unit,
 ) {
     Column(
         modifier = Modifier
             .background(blueGrey)
             .fillMaxWidth()
             .fillMaxHeight()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(rememberScrollState()),
     ) {
         Card(
             shape = RoundedCornerShape(16.dp),
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(16.dp),
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp)
+                    .padding(16.dp),
             ) {
                 Row(
                     horizontalArrangement = Arrangement.Center,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 ) {
                     Image(
                         painterResource(R.drawable.ic_community_budget),
                         null,
                         modifier = Modifier
-                            .size(40.dp)
+                            .size(40.dp),
                     )
                 }
                 Spacer(modifier = Modifier.height(44.dp))
@@ -82,9 +82,9 @@ fun CommunityBudgetAttachmentScreen(
                 Spacer(modifier = Modifier.height(16.dp))
                 TextContentMR(
                     stringResource(
-                        id = R.string.communities_budget_attachment_info1
+                        id = R.string.communities_budget_attachment_info1,
                     ),
-                    modifier = Modifier.padding(start = 8.dp)
+                    modifier = Modifier.padding(start = 8.dp),
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 TextContentSB(
@@ -93,19 +93,19 @@ fun CommunityBudgetAttachmentScreen(
                         .padding(start = 28.dp)
                         .clickable {
                             listenerAction.invoke(CommunityBudgetAction.HelpRatio)
-                        }
+                        },
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 TextContentMR(
                     stringResource(
-                        id = R.string.communities_budget_attachment_info2
+                        id = R.string.communities_budget_attachment_info2,
                     ),
-                    modifier = Modifier.padding(start = 8.dp)
+                    modifier = Modifier.padding(start = 8.dp),
                 )
                 Spacer(modifier = Modifier.height(40.dp))
                 Row(
                     horizontalArrangement = Arrangement.Center,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 ) {
                     Row(
                         horizontalArrangement = Arrangement.Center,
@@ -114,24 +114,24 @@ fun CommunityBudgetAttachmentScreen(
                             .border(
                                 width = 2.dp,
                                 color = defaultTextColor,
-                                shape = RoundedCornerShape(8.dp)
+                                shape = RoundedCornerShape(8.dp),
                             )
                             .clickable {
                                 listenerAction.invoke(CommunityBudgetAction.UploadFile)
                             }
                             .width(184.dp)
-                            .padding(8.dp)
+                            .padding(8.dp),
                     ) {
                         Image(
                             painterResource(R.drawable.ic_community_upload),
                             contentDescription = null,
-                            modifier = Modifier.size(16.dp)
+                            modifier = Modifier.size(16.dp),
                         )
                         Spacer(modifier = Modifier.width(16.dp))
                         TextContentMB(
                             labelString = stringResource(
-                                id = R.string.community_family_attachment_upload_cta
-                            )
+                                id = R.string.community_family_attachment_upload_cta,
+                            ),
                         )
                         Spacer(modifier = Modifier.width(16.dp))
                     }
@@ -139,21 +139,21 @@ fun CommunityBudgetAttachmentScreen(
                 Spacer(modifier = Modifier.height(16.dp))
                 TextContentSR(
                     stringResource(
-                        id = R.string.community_family_attachment_upload_allowed
-                    )
+                        id = R.string.community_family_attachment_upload_allowed,
+                    ),
                 )
                 Spacer(modifier = Modifier.height(32.dp))
                 uiAttachmentState.attachmentsInfos.forEachIndexed { index, pair ->
                     Card(
                         shape = RoundedCornerShape(16.dp),
                         modifier = Modifier
-                            .fillMaxWidth()
+                            .fillMaxWidth(),
                     ) {
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .background(grey50)
-                                .padding(horizontal = 16.dp, vertical = 8.dp)
+                                .padding(horizontal = 16.dp, vertical = 8.dp),
                         ) {
                             Column(modifier = Modifier.align(Alignment.CenterStart)) {
                                 TextContentSB(pair.first, modifier = Modifier.padding(end = 104.dp))
@@ -161,13 +161,13 @@ fun CommunityBudgetAttachmentScreen(
                                 TextContentSB(
                                     pair.second.toString() +
                                         stringResource(
-                                            R.string.community_family_attachment_size_suffix
-                                        )
+                                            R.string.community_family_attachment_size_suffix,
+                                        ),
                                 )
                             }
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.align(Alignment.CenterEnd)
+                                modifier = Modifier.align(Alignment.CenterEnd),
                             ) {
                                 Image(
                                     painterResource(R.drawable.ic_community_attachment_doc),
@@ -176,9 +176,9 @@ fun CommunityBudgetAttachmentScreen(
                                         .size(24.dp)
                                         .clickable {
                                             listenerAction.invoke(
-                                                CommunityBudgetAction.SeeFile(index)
+                                                CommunityBudgetAction.SeeFile(index),
                                             )
-                                        }
+                                        },
                                 )
                                 Spacer(modifier = Modifier.width(32.dp))
                                 Image(
@@ -188,9 +188,9 @@ fun CommunityBudgetAttachmentScreen(
                                         .size(24.dp)
                                         .clickable {
                                             listenerAction.invoke(
-                                                CommunityBudgetAction.DeleteFile(index)
+                                                CommunityBudgetAction.DeleteFile(index),
                                             )
-                                        }
+                                        },
                                 )
                             }
                         }
@@ -201,7 +201,7 @@ fun CommunityBudgetAttachmentScreen(
                     Spacer(modifier = Modifier.height(16.dp))
                     TextContentSR(
                         stringResource(id = it),
-                        color = ItmColors.errorColor
+                        color = ItmColors.errorColor,
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                 } ?: kotlin.run {
@@ -214,21 +214,23 @@ fun CommunityBudgetAttachmentScreen(
                     enabled = uiAttachmentState.validateEnabled,
                     isLoading = uiAttachmentState.loading,
                     onClick = { listenerAction.invoke(CommunityBudgetAction.SubscribeBudget) },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 )
             }
         }
         CommunitiesConditionsText(
             uiAttachmentState.conditionsExtended,
-            R.string.community_baby_conditions_explanation, {
+            R.string.community_baby_conditions_explanation,
+            {
                 listenerAction.invoke(CommunityBudgetAction.ExtendConditionsText)
-            }, {
-            listenerAction.invoke(CommunityBudgetAction.ClickConditionsLink)
-        }
+            },
+            {
+                listenerAction.invoke(CommunityBudgetAction.ClickConditionsLink)
+            },
         )
         TextContentSR(
             stringResource(R.string.community_family_attachment_valid_cta_conditions),
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(16.dp),
         )
         Spacer(modifier = Modifier.height(24.dp))
         TextContentSB(
@@ -237,7 +239,7 @@ fun CommunityBudgetAttachmentScreen(
                 .padding(horizontal = 40.dp)
                 .clickable {
                     listenerAction.invoke(CommunityBudgetAction.CGU)
-                }
+                },
         )
         Spacer(modifier = Modifier.height(8.dp))
     }

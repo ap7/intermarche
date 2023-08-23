@@ -52,7 +52,7 @@ class QueueActivity : BaseActivity(0) {
                     setResult(RESULT_CANCELED)
                     finish()
                 }
-            }
+            },
         )
         try {
             engine.run(this)

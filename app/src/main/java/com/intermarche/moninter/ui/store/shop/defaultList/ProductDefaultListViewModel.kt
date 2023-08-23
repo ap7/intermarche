@@ -29,28 +29,28 @@ class ProductDefaultListViewModel(
     private val shoppingCart: ShoppingCart,
     private val userSession: UserSession,
     private val application: Application,
-    backDispatcher: CoroutineDispatcher = Dispatchers.IO
+    backDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : AndroidViewModel(application) {
     val productListData: SharedFlow<ProductListData> =
         productList.filterNotNull().combine(
             shoppingCart.observeItems(CartType.ALL).asFlow().shareIn(
                 viewModelScope,
                 SharingStarted.Lazily,
-                0
-            )
+                0,
+            ),
         ) { products: List<Product>, items: Collection<ShoppingCart.Item>? ->
             ProductListData(
                 list = products.map { product ->
                     product.toCellModel(
                         shoppingCart[product.getIdProduct()],
                         locale = countryLocale,
-                        AndroidResources(application)
+                        AndroidResources(application),
                     )
                 },
-                isUserSignIn = userSession.isSignedIn()
+                isUserSignIn = userSession.isSignedIn(),
             )
         }.flowOn(
-            backDispatcher
+            backDispatcher,
         ).catch {
             ProductListData(emptyList(), userSession.isSignedIn())
         }.shareIn(viewModelScope, SharingStarted.Lazily, 0)

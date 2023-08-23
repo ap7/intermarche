@@ -33,7 +33,6 @@ class TokenProviderTest {
 
     @Before
     fun before() {
-
         try {
             authorizationService = mock()
         } catch (e: Throwable) {
@@ -51,7 +50,7 @@ class TokenProviderTest {
                 (invocation.arguments[1] as AuthState.AuthStateAction).execute(
                     "accessToken",
                     "123",
-                    null
+                    null,
                 )
             }
     }
@@ -123,14 +122,14 @@ class TokenProviderTest {
         given(
             currentState.performActionWithFreshTokens(
                 same(authorizationService),
-                any(fakeAuthStateAction)
-            )
+                any(fakeAuthStateAction),
+            ),
         )
             .willAnswer({ invocation ->
                 (invocation.arguments[1] as AuthState.AuthStateAction).execute(
                     null,
                     null,
-                    mock(AuthorizationException::class.java)
+                    mock(AuthorizationException::class.java),
                 )
             })
         given(currentState.needsTokenRefresh).willReturn(true)

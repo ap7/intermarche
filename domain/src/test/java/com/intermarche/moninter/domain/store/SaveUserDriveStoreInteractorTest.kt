@@ -79,7 +79,7 @@ class SaveUserDriveStoreInteractorTest {
     fun should_trigger_error_and_not_do_local_save_when_web_sync_failed() {
         // Given
         given(storesManager.saveStore(any())).willReturn(
-            Completable.error(RuntimeException("test error"))
+            Completable.error(RuntimeException("test error")),
         )
 
         // When
@@ -133,8 +133,8 @@ class SaveUserDriveStoreInteractorTest {
         val savedStore = Data.store.copy(id = "storeId")
         given(storeRepository.getStoreDetails(eq("storeId"), any())).willReturn(
             Result.success(
-                savedStore
-            )
+                savedStore,
+            ),
         )
 
         // When

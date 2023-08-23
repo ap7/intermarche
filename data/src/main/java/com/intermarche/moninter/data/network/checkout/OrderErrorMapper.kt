@@ -28,9 +28,9 @@ class OrderErrorMapper : ErrorMapper {
                             throwable = throwable,
                             message = throwable.message ?: "",
                             code = "MAX_VOLUME_EXCEEDED",
-                            traceId = throwable.traceId
+                            traceId = throwable.traceId,
                         ),
-                        it.toString()
+                        it.toString(),
                     )
                 } ?: kotlin.run {
                     throwable.synchronizedItems.conflict?.let {
@@ -49,7 +49,7 @@ class OrderErrorMapper : ErrorMapper {
             is BadRequestException -> {
                 val errorObject = Gson().fromJson(
                     throwable.errorBody,
-                    ErrorJson::class.java
+                    ErrorJson::class.java,
                 ).errors?.firstOrNull()
 
                 return getBadRequestException(errorObject?.code, errorObject?.message, throwable)
@@ -66,7 +66,7 @@ class OrderErrorMapper : ErrorMapper {
     fun getBadRequestException(
         errorCode: String?,
         errorMessage: String?,
-        throwable: BadRequestException
+        throwable: BadRequestException,
     ): Throwable = when (errorCode) {
         "ONLINE_PAYMENT_NOT_RECOMMENDED" -> OrderOnlinePaymentNotRecommendedException(throwable)
 

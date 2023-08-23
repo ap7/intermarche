@@ -44,7 +44,7 @@ fun GenericAdvantagesScreen(
     listenerAdvantages: () -> Unit,
 ) {
     val bottomSheetScaffoldState = rememberBottomSheetScaffoldState(
-        bottomSheetState = BottomSheetState(BottomSheetValue.Collapsed)
+        bottomSheetState = BottomSheetState(BottomSheetValue.Collapsed),
     )
     BottomSheetScaffold(
         scaffoldState = bottomSheetScaffoldState,
@@ -53,10 +53,10 @@ fun GenericAdvantagesScreen(
                 LoyaltyStatus.None,
                 { listenerCreate.invoke() },
                 { listenerAssociate.invoke() },
-                { listenerAdvantages.invoke() }
+                { listenerAdvantages.invoke() },
             )
         },
-        sheetPeekHeight = 144.dp
+        sheetPeekHeight = 144.dp,
     ) {
         ChallengesAdvantages()
     }
@@ -69,7 +69,7 @@ fun ChallengesAdvantages() {
         modifier = Modifier
             .fillMaxSize()
             .background(ItmColors.blueGrey)
-            .padding(24.dp)
+            .padding(24.dp),
     ) {
         TextDisplay(labelRes = R.string.winning_challenges_no_card_title)
         val annotatedText = buildAnnotatedString {
@@ -98,7 +98,7 @@ fun ChallengesEntryNoCard(entryNb: Int, textId: Int) {
     Row(
         horizontalArrangement = Arrangement.Absolute.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.padding(end = 32.dp)
+        modifier = Modifier.padding(end = 32.dp),
     ) {
         TextContentLB(
             entryNb.toString(),
@@ -107,7 +107,7 @@ fun ChallengesEntryNoCard(entryNb: Int, textId: Int) {
             modifier = Modifier
                 .clip(CircleShape)
                 .size(24.dp)
-                .background(ItmColors.loyaltyColor)
+                .background(ItmColors.loyaltyColor),
         )
         TextContentMSB(labelRes = textId)
     }

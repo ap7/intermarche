@@ -20,13 +20,13 @@ import kotlinx.coroutines.withContext
 
 class DeliveriesRepositoryImpl(
     private val checkoutTunnelApi: CheckoutTunnelApi,
-    private val gson: Gson
+    private val gson: Gson,
 ) : DeliveriesRepository {
 
     override suspend fun getDeliveries(
         customerId: String,
         storeId: String,
-        cartSnapshot: CartSnapshot
+        cartSnapshot: CartSnapshot,
     ): Result<Deliveries> = withContext(Dispatchers.IO) {
         if (FeatureFlippingConfig.isNewTimeslotsEnabled()) {
             newGetDeliveries(customerId, storeId, cartSnapshot)
@@ -38,26 +38,29 @@ class DeliveriesRepositoryImpl(
     private suspend fun newGetDeliveries(
         customerId: String,
         storeId: String,
-        cartSnapshot: CartSnapshot
+        cartSnapshot: CartSnapshot,
     ): Result<Deliveries> {
         return executeSafeApiCall {
             checkoutTunnelApi.getDeliveries(
                 customerId = customerId,
-                request = cartSnapshot.toJson(storeId, gson)
+                request = cartSnapshot.toJson(storeId, gson),
             )
         }.mapCatching { it.toDomain() }
             .recoverCatching { throwable ->
                 if (throwable is CommonConflictFoundException) {
                     val deliveries = gson.fromJson(
-                        throwable.errorBody, CartDeliveryResponseJson::class.java
+                        throwable.errorBody,
+                        CartDeliveryResponseJson::class.java,
                     ).toDomain()
                     throw DeliveriesConflictFoundException(
                         deliveries = deliveries,
                         errorBody = throwable.errorBody,
                         throwable = throwable.cause ?: throwable,
-                        message = throwable.message ?: ""
+                        message = throwable.message ?: "",
                     )
-                } else throw throwable
+                } else {
+                    throw throwable
+                }
             }
     }
 
@@ -65,25 +68,28 @@ class DeliveriesRepositoryImpl(
     private suspend fun oldGetDeliveries(
         customerId: String,
         storeId: String,
-        cartSnapshot: CartSnapshot
+        cartSnapshot: CartSnapshot,
     ): Result<Deliveries> {
         return executeSafeApiCall {
             checkoutTunnelApi.getDeliveriesLegacy(
                 customerId = customerId,
-                request = cartSnapshot.toJson(storeId, gson)
+                request = cartSnapshot.toJson(storeId, gson),
             )
         }.mapCatching { it.toDeliveries() }
             .recoverCatching { throwable ->
                 throw if (throwable is CommonConflictFoundException) {
                     DeliveriesConflictFoundException(
                         deliveries = gson.fromJson(
-                            throwable.errorBody, ShoppingCartJson::class.java
+                            throwable.errorBody,
+                            ShoppingCartJson::class.java,
                         ).toDeliveries(),
                         errorBody = throwable.errorBody,
                         throwable = throwable.cause ?: throwable,
-                        message = throwable.message ?: ""
+                        message = throwable.message ?: "",
                     )
-                } else throwable
+                } else {
+                    throwable
+                }
             }
     }
 
@@ -97,7 +103,7 @@ class DeliveriesRepositoryImpl(
                 mkpDeliveries = getMkpDeliveries(),
                 defaultPaymentTypes = defaultPayments,
                 conflict = conflict,
-                synchronizeDateTime = lastSynchronizedDateTime
+                synchronizeDateTime = lastSynchronizedDateTime,
             )
         }
     }

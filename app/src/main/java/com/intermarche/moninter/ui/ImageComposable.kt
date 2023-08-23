@@ -25,7 +25,7 @@ fun LoadImage(
         modifier = modifier,
         imageOptions = imageOptions,
         imageAnimation = imageAnimation,
-        imagePlaceholders = imagePlaceholders
+        imagePlaceholders = imagePlaceholders,
     )
 }
 
@@ -36,7 +36,7 @@ fun ImagePlaceholder(imgRes: Int, scope: BoxScope) {
             Image(
                 painterResource(id = imgRes),
                 null,
-                modifier = Modifier.align(Alignment.Center)
+                modifier = Modifier.align(Alignment.Center),
             )
         }
     }
@@ -57,5 +57,5 @@ data class ImageLoadingOptions(
 data class ImageLoadingPlaceholders(
     @DrawableRes val placeHolder: Int? = null,
     @DrawableRes val error: Int? = null,
-    @DrawableRes val previewPlaceHolder: Int = R.drawable.bg_product_placeholder
+    @DrawableRes val previewPlaceHolder: Int = R.drawable.bg_product_placeholder,
 )

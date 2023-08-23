@@ -1,17 +1,17 @@
 package com.intermarche.moninter.domain.cart
 
 import com.intermarche.moninter.domain.product.Product
-import kotlin.coroutines.resume
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlin.coroutines.resume
 
 class SubstitutionUseCase(
     private val shoppingCartRepository: UserShoppingCartRepository,
-    private val cartsSyncerJobsRepository: CartsSyncerJobsRepository
+    private val cartsSyncerJobsRepository: CartsSyncerJobsRepository,
 ) {
 
     suspend fun updateSubstitutionStatuses(
         cartSubstitution: Boolean,
-        productIdToSubstitutionStatus: Map<Product, Boolean>
+        productIdToSubstitutionStatus: Map<Product, Boolean>,
     ) {
         val currentCartSubstitution = shoppingCartRepository.cartSubstitution
 

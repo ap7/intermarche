@@ -5,10 +5,10 @@ import com.batch.android.Batch
 import com.intermarche.moninter.data.BuildConfig
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.utils.toDate
-import java.util.Date
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
+import java.util.Date
 
 @Suppress("TooManyFunctions")
 class BatchTagSender(val isNotificationEnabled: Boolean) {
@@ -31,7 +31,7 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
         const val BATCH_USER_LOYALTY_VISITS = "nbe_visite_pour_bonus"
         fun saveAttribute(
             attributeId: String,
-            value: Any
+            value: Any,
         ) {
             if (BuildConfig.DEBUG) {
                 Timber.d("Saving Batch attribute [$attributeId]=[$value]")
@@ -69,7 +69,7 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
             BATCH_USER_BIRTHDATE,
             BATCH_USER_LOYALTY_AMOUNT,
             BATCH_USER_LOYALTY_VISITS,
-            BATCH_USER_LOYALTY_AMOUNT_TEMP
+            BATCH_USER_LOYALTY_AMOUNT_TEMP,
         )
         attributesList.forEach {
             removeAttribute(it)
@@ -147,7 +147,7 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
             BATCH_USER_LOYALTY_CARD,
             BATCH_USER_LOYALTY_AMOUNT,
             BATCH_USER_LOYALTY_VISITS,
-            BATCH_USER_LOYALTY_AMOUNT_TEMP
+            BATCH_USER_LOYALTY_AMOUNT_TEMP,
         )
         attributesList.forEach {
             removeAttribute(it)

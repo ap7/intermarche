@@ -11,7 +11,7 @@ import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 
 data class ChooseDeliveryModeUiState(
     val isLoading: Boolean,
-    val emptyState: EmptyStateModel? = null
+    val emptyState: EmptyStateModel? = null,
 )
 
 data class DeliveryModeUiState(
@@ -24,7 +24,7 @@ data class DeliveryModeUiState(
     val timeslotsStartLabel: LabelHolder,
     val timeslotsEndLabel: LabelHolder,
     val infos: DeliveryModeInfosUiState,
-    val error: DeliveryModeErrorUiState?
+    val error: DeliveryModeErrorUiState?,
 )
 
 data class DeliveryModeInfosUiState(
@@ -36,7 +36,7 @@ data class DeliveryModeInfosUiState(
     val hasDeliveryPricingHelp: Boolean,
     val deliveryCost: List<PricingDetailRowUiState>,
     val deliveryCostsConditions: Boolean,
-    val deliveryOfferedPdvOnly: Boolean
+    val deliveryOfferedPdvOnly: Boolean,
 ) {
     companion object {
         val empty = DeliveryModeInfosUiState(
@@ -48,7 +48,7 @@ data class DeliveryModeInfosUiState(
             deliveryCost = emptyList(),
             hasDeliveryPricingHelp = false,
             deliveryCostsConditions = false,
-            deliveryOfferedPdvOnly = false
+            deliveryOfferedPdvOnly = false,
         )
     }
 }
@@ -59,5 +59,5 @@ data class DeliveryModeErrorUiState(
     @StringRes val cta: Int = R.string.empty,
     val isBlocking: Boolean = true,
     val isAddressError: Boolean = false,
-    val isAddressRectificationError: Boolean = false
+    val isAddressRectificationError: Boolean = false,
 )

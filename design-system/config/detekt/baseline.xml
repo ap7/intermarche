@@ -2,9 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues></ManuallySuppressedIssues>
   <CurrentIssues>
-    <ID>BracesOnIfStatements:ComposeHelper.kt$else</ID>
-    <ID>BracesOnIfStatements:ComposeHelper.kt$if</ID>
-    <ID>BracesOnIfStatements:TextFields.kt$if</ID>
     <ID>BracesOnWhenStatements:ComposeHelper.kt$-&gt;</ID>
     <ID>BracesOnWhenStatements:TextComposables.kt$-&gt;</ID>
     <ID>DataClassContainsFunctions:DialogUIState.kt$DialogUIState$fun formatSupportErrorCode()</ID>

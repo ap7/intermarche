@@ -44,9 +44,9 @@ class TagDebugViewModel(private val tagManager: TagManager) : ViewModel() {
                         ActionViewModel(string.close_dialog, {
                             error.set(null)
                             isDebuggerSelected.set(false)
-                        })
-                    )
-                )
+                        }),
+                    ),
+                ),
             )
         }
 
@@ -66,7 +66,6 @@ class TagDebugViewModel(private val tagManager: TagManager) : ViewModel() {
 
 class TagDebugViewModelFactory(private val tagManager: TagManager) {
     fun supply(): TagDebugViewModel {
-
         return TagDebugViewModel(tagManager)
     }
 }

@@ -16,7 +16,7 @@ class LoyaltyStateRulesTest {
         minVisitsForBonus = 4,
         visitsInProgress = 0,
         operational = true,
-        stickersBalances = emptyList()
+        stickersBalances = emptyList(),
     )
 
     @Test

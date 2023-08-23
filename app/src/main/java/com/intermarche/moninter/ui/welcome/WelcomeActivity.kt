@@ -47,7 +47,7 @@ class WelcomeActivity :
             when (it.resultCode) {
                 RESULT_OK -> {
                     it.data?.parcelable<LoginProvider>(
-                        OfflineScreenActivity.LOGIN_PROVIDER_KEY
+                        OfflineScreenActivity.LOGIN_PROVIDER_KEY,
                     )?.let { provider ->
                         onSignInSuccess(provider)
                     } ?: onSignInSuccess(LoginProvider.ITM())
@@ -77,8 +77,8 @@ class WelcomeActivity :
                     tagManager.tagInteractionLoginOrPdvSelection(false)
                     storeLocatorActivityResultLauncher.launch(
                         StoreLocatorLauncherParams(
-                            StoreType.DRIVE
-                        )
+                            StoreType.DRIVE,
+                        ),
                     )
                 },
                 onLoginClick = {
@@ -87,12 +87,12 @@ class WelcomeActivity :
                         FeatureFlippingConfig.isSocialLoginWithAppleEnabled()
                     ) {
                         offlineScreenActivityResultLauncher.launch(
-                            OfflineScreenActivity.createIntent(this)
+                            OfflineScreenActivity.createIntent(this),
                         )
                     } else {
                         launchSignInFragment()
                     }
-                }
+                },
             )
         }
     }
@@ -104,8 +104,8 @@ class WelcomeActivity :
         goTo(
             HomeActivity.createIntent(
                 this,
-                showAccountCreationConfirmation = showAccountCreationSnackbar
-            )
+                showAccountCreationConfirmation = showAccountCreationSnackbar,
+            ),
         )
         finish()
     }
@@ -117,11 +117,11 @@ class WelcomeActivity :
         tagManager.sendSignInSuccess()
         when (loginProvider) {
             is LoginProvider.Google -> goHomeAndFinish(
-                showAccountCreationSnackbar = loginProvider.isAccountIncompleteCompletion
+                showAccountCreationSnackbar = loginProvider.isAccountIncompleteCompletion,
             )
 
             is LoginProvider.Apple -> goHomeAndFinish(
-                showAccountCreationSnackbar = loginProvider.isAccountIncompleteCompletion
+                showAccountCreationSnackbar = loginProvider.isAccountIncompleteCompletion,
             )
 
             is LoginProvider.ITM -> goHomeAndFinish()
@@ -131,7 +131,7 @@ class WelcomeActivity :
     override fun onSignInFailure() {
         displaySnackbar(
             messageRes = R.string.signin_email_error_dialog_unknown_msg,
-            duration = Snackbar.LENGTH_LONG
+            duration = Snackbar.LENGTH_LONG,
         )
     }
 }

@@ -27,7 +27,7 @@ class SynchronizeCartResponseJson {
         @SerializedName("metaData") val metaData: MetaDataJson? = null,
         @SerializedName("carts") val carts: List<CartJson>? = null,
         @SerializedName("defaultPayments") val defaultPayments: List<DefaultPayment>? = null,
-        @SerializedName("isPresentAlcoholProduct") val isPresentAlcoholProduct: Boolean? = null
+        @SerializedName("isPresentAlcoholProduct") val isPresentAlcoholProduct: Boolean? = null,
     ) {
 
         @Keep
@@ -47,13 +47,13 @@ class SynchronizeCartResponseJson {
             @SerializedName("seller") val seller: CartSellerJson,
             @SerializedName("metaData") val metaData: MetaDataJson? = null,
             @SerializedName("delivery") val delivery: DeliveryJson? = null,
-            @SerializedName("volume") val volume: Double
+            @SerializedName("volume") val volume: Double,
         )
 
         @Keep
         data class CartSellerJson(
             @SerializedName("id") val id: String,
-            @SerializedName("name") val name: String
+            @SerializedName("name") val name: String,
         )
 
         @Keep
@@ -63,14 +63,14 @@ class SynchronizeCartResponseJson {
             @SerializedName("amount") val amount: Double?,
             @SerializedName("item") val product: ProductJson,
             @SerializedName("quantity") val quantity: Int,
-            @SerializedName("modificationDate") val modificationDate: ZonedDateTime?
+            @SerializedName("modificationDate") val modificationDate: ZonedDateTime?,
         )
 
         @Keep
         data class ItemLotJson(
             @SerializedName("quantity") val quantity: Int,
             @SerializedName(value = "produitEan13", alternate = ["ean"]) val productId: String,
-            @SerializedName("typeLot") val typeLot: LotType
+            @SerializedName("typeLot") val typeLot: LotType,
         )
 
         @Keep
@@ -83,7 +83,7 @@ class SynchronizeCartResponseJson {
             @SerializedName("images") val images: List<ShopAnimationImageJson>,
             @SerializedName("actions") val actions: List<AnimationActionJson>?,
             @SerializedName("type") val type: AnimationTypeJson,
-            @SerializedName("animations") val childAnimations: List<AnimationJson>?
+            @SerializedName("animations") val childAnimations: List<AnimationJson>?,
         )
 
         @Keep
@@ -91,7 +91,7 @@ class SynchronizeCartResponseJson {
             @SerializedName("redirectionType") val type: ActionTypeJson,
             @SerializedName("type") val typeActionUrl: ActionTypeUrlJson?,
             @SerializedName("redirectionValue") val value: String,
-            @SerializedName("label") val text: String?
+            @SerializedName("label") val text: String?,
         )
 
         @Keep
@@ -100,7 +100,7 @@ class SynchronizeCartResponseJson {
             @SerializedName("loyaltyAmount") val totalLoyaltyCardBenefit: Double?,
             @SerializedName("discountStatus") val discountStatus: String?,
             @SerializedName("loyaltyStatus") val loyaltyStatus: String?,
-            @SerializedName("collectors") val collectors: List<CollectorJson>?
+            @SerializedName("collectors") val collectors: List<CollectorJson>?,
         )
 
         @Keep
@@ -108,60 +108,60 @@ class SynchronizeCartResponseJson {
             @SerializedName("id") val collectorId: Int,
             @SerializedName("thumbnailLabel") val libelleCollector: String,
             @SerializedName("thumbnailNumber") val vignetteNumber: Int,
-            @SerializedName("pictoCollector") val vignettePicto: String?
+            @SerializedName("pictoCollector") val vignettePicto: String?,
         )
 
         @Keep
         data class MetaDataJson(
             @SerializedName("invalid") val invalid: CheckoutConflictsJson?,
-            @SerializedName("unsynchronized") val unsynchronized: CheckoutConflictsJson?
+            @SerializedName("unsynchronized") val unsynchronized: CheckoutConflictsJson?,
         )
 
         @Keep
         data class CheckoutConflictsJson(
             @SerializedName("advantages") val invalidAdvantagesProducts:
-                List<InvalidCartItemJson> = emptyList(),
+            List<InvalidCartItemJson> = emptyList(),
             @SerializedName("unavailables") val unavailableProducts:
-                List<InvalidCartItemJson> = emptyList(),
+            List<InvalidCartItemJson> = emptyList(),
             @SerializedName("stocks") val noStockProducts:
-                List<InvalidCartItemJson> = emptyList(),
+            List<InvalidCartItemJson> = emptyList(),
             @SerializedName("partialStocks") val stockChanged:
-                List<InvalidCartItemJson> = emptyList(),
+            List<InvalidCartItemJson> = emptyList(),
             @SerializedName("clientItems") val unsynchronizedClientItems:
-                List<InvalidCartItemJson> = emptyList(),
+            List<InvalidCartItemJson> = emptyList(),
             @SerializedName("volume") val volumeConflict:
-                List<VolumeConflict> = emptyList(),
+            List<VolumeConflict> = emptyList(),
             @SerializedName("deliveryMethods") val deliveryMethods:
-                List<InvalidDeliveryMethod> = emptyList(),
+            List<InvalidDeliveryMethod> = emptyList(),
             @SerializedName("exceededQuantities") val exceededQuantities:
-                List<InvalidCartItemJson> = emptyList(),
-            @SerializedName("services") val services: List<ServiceConflictJson>? = null
+            List<InvalidCartItemJson> = emptyList(),
+            @SerializedName("services") val services: List<ServiceConflictJson>? = null,
         )
 
         @Keep
         data class InvalidDeliveryMethod(
             @SerializedName("items") val items: List<InvalidCartItemJson>?,
             @SerializedName("authorizedPaymentTypes") val authorizedPaymentTypes: List<String>?,
-            @SerializedName("deliveryMethod") val deliveryMethod: String?
+            @SerializedName("deliveryMethod") val deliveryMethod: String?,
         )
 
         @Keep
         data class VolumeConflict(
             @SerializedName("deliveryTypeAuthorizedVolume") val deliveryTypeAuthorizedVolume:
-                List<DeliveryTypeAuthorizedVolume> = emptyList()
+            List<DeliveryTypeAuthorizedVolume> = emptyList(),
         )
 
         @Keep
         data class DeliveryTypeAuthorizedVolume(
             @SerializedName("deliveryType") val deliveryType: DeliveryType?,
-            @SerializedName("authorizedVolume") val authorizedVolume: Int?
+            @SerializedName("authorizedVolume") val authorizedVolume: Int?,
         )
 
         @Keep
         data class ServiceConflictJson(
             @SerializedName("service") val service: String?,
             @SerializedName("catalog") val catalog: String?,
-            @SerializedName("items") val items: List<String>?
+            @SerializedName("items") val items: List<String>?,
         )
 
         @Keep
@@ -176,29 +176,29 @@ class SynchronizeCartResponseJson {
             val catalog: CartType?,
             val requestedQuantity: Int?,
             val availableStock: Int?,
-            val maximumAllowedQuantity: Int?
+            val maximumAllowedQuantity: Int?,
         )
 
         @Keep
         data class DeliveryJson(
             @SerializedName("catalog") val catalog: CartType?,
             @SerializedName("deliveryMethods") val timeSlots: StoreDeliveryJson?,
-            @SerializedName("packages") val packages: List<PackageJson>?
+            @SerializedName("packages") val packages: List<PackageJson>?,
         ) {
             @Keep
             data class PackageJson(
                 @SerializedName("id") val id: String?,
                 @SerializedName("leadTimeToShip") val leadTimeToShip: Int? = null,
                 @SerializedName("allowedShippingTypes") val allowedShippingTypes:
-                    List<ShippingTypeJson>?,
-                @SerializedName("items") val items: List<PackageItemJson>
+                List<ShippingTypeJson>?,
+                @SerializedName("items") val items: List<PackageItemJson>,
             ) {
                 @Keep
                 data class ShippingTypeJson(
                     @SerializedName("id") val id: String,
                     @SerializedName("name") val name: String?,
                     @SerializedName("price") val price: Double?,
-                    @SerializedName("totalDeliveryTime") val totalDeliveryTime: Int? = null
+                    @SerializedName("totalDeliveryTime") val totalDeliveryTime: Int? = null,
                 )
 
                 @Keep
@@ -207,7 +207,7 @@ class SynchronizeCartResponseJson {
                     @SerializedName("catalog") val catalog: CartType?,
                     @SerializedName("price") val price: String?,
                     @SerializedName("amount") val amount: Double?,
-                    @SerializedName("quantity") val quantity: Int
+                    @SerializedName("quantity") val quantity: Int,
                 )
             }
         }

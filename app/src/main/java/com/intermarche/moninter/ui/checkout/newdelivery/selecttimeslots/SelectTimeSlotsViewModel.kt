@@ -31,7 +31,7 @@ import kotlinx.coroutines.launch
 class SelectTimeSlotsViewModel(
     private val accessMode: Store.AccessMode,
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
-    private val resources: AndroidResources
+    private val resources: AndroidResources,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(
@@ -50,10 +50,12 @@ class SelectTimeSlotsViewModel(
             },
             accessMode = accessMode,
             days = buildDaysUiState(),
-            shippingAddress = if (accessMode == Store.AccessMode.SHIPPING)
+            shippingAddress = if (accessMode == Store.AccessMode.SHIPPING) {
                 chooseDeliveryUseCase.getMethod(accessMode)?.shippingAddress?.asOneLine()
-            else null
-        )
+            } else {
+                null
+            },
+        ),
     )
     val state: StateFlow<TimeSlotsUiState> = _state
 
@@ -86,8 +88,8 @@ class SelectTimeSlotsViewModel(
     fun onClickChangeShippingAddress() = viewModelScope.launch {
         _singleEvent.emit(
             SingleEvent.SelectShippingAddress(
-                chooseDeliveryUseCase.getMethod(accessMode)?.shippingAddress
-            )
+                chooseDeliveryUseCase.getMethod(accessMode)?.shippingAddress,
+            ),
         )
     }
 
@@ -96,13 +98,17 @@ class SelectTimeSlotsViewModel(
             val remainingSlots = day.timeSlots.count { it.available }
             DayUiState(
                 label = day.date.formatTodayTomorrowDate(resources).capitalize(),
-                remainingSlots = if (remainingSlots <= 2) quantityStringRes(
-                    R.plurals.timeslots_remainings,
-                    remainingSlots,
-                    remainingSlots
-                ) else null,
+                remainingSlots = if (remainingSlots <= 2) {
+                    quantityStringRes(
+                        R.plurals.timeslots_remainings,
+                        remainingSlots,
+                        remainingSlots,
+                    )
+                } else {
+                    null
+                },
                 full = remainingSlots == 0,
-                timeSlots = day.timeSlots.map(::buildTimeSlotUiState)
+                timeSlots = day.timeSlots.map(::buildTimeSlotUiState),
             )
         } ?: emptyList()
     }
@@ -111,7 +117,7 @@ class SelectTimeSlotsViewModel(
         return return stringRes(
             R.string.timeslots_drive_label,
             timeSlot.start.formatTimeStandalone(resources),
-            timeSlot.end.formatTimeStandalone(resources)
+            timeSlot.end.formatTimeStandalone(resources),
         )
     }
 
@@ -120,13 +126,13 @@ class SelectTimeSlotsViewModel(
             stringRes(
                 R.string.timeslots_drive24_same_day,
                 timeSlot.start.formatTime(resources),
-                timeSlot.end.formatTime(resources)
+                timeSlot.end.formatTime(resources),
             )
         } else {
             stringRes(
                 R.string.timeslots_drive24_different_days,
                 timeSlot.start.formatDateTimeWeekDay(resources),
-                timeSlot.end.formatDateTimeWeekDay(resources)
+                timeSlot.end.formatDateTimeWeekDay(resources),
             )
         }
     }
@@ -143,22 +149,24 @@ class SelectTimeSlotsViewModel(
         ) {
             stringRes(
                 R.string.delivery_shipping_slots_from_price,
-                PriceFormatter.format(price = timeSlot.minCosts!!)
+                PriceFormatter.format(price = timeSlot.minCosts!!),
             )
         } else {
             LabelHolder.StringData(
-                PriceFormatter.format(price = deliveryCosts.totalCost)
+                PriceFormatter.format(price = deliveryCosts.totalCost),
             )
         }
 
         return TimeSlotUiState(
             id = timeSlot.id,
-            label = if (accessMode == Store.AccessMode.DRIVE24)
+            label = if (accessMode == Store.AccessMode.DRIVE24) {
                 buildDrive24TimeSlotLabel(timeSlot)
-            else buildDriveTimeSlotLabel(timeSlot),
+            } else {
+                buildDriveTimeSlotLabel(timeSlot)
+            },
             cost = cost,
             offered = offered,
-            available = timeSlot.available
+            available = timeSlot.available,
         )
     }
 }
@@ -166,20 +174,20 @@ class SelectTimeSlotsViewModel(
 @Suppress("TooGenericExceptionCaught", "SwallowedException")
 class SelectTimeSlotsViewModelFactory(
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
-    private val resources: AndroidResources
+    private val resources: AndroidResources,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>, creationExtras: CreationExtras): T {
         return SelectTimeSlotsViewModel(
             accessMode = try {
                 Store.AccessMode.valueOf(
                     SelectTimeSlotsFragmentArgs.fromBundle(creationExtras[DEFAULT_ARGS_KEY]!!)
-                        .accessMode
+                        .accessMode,
                 )
             } catch (e: Exception) {
                 Store.AccessMode.DRIVE
             },
             chooseDeliveryUseCase = chooseDeliveryUseCase,
-            resources = resources
+            resources = resources,
         ) as T
     }
 }

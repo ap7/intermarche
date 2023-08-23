@@ -20,7 +20,7 @@ class UrlEnvConfig private constructor(
     val xanderApiBaseUrl: String,
     val remoteIncidentDataBaseUrl: String,
     val baseAuthorizationDomain: String = "intermarche.com",
-    val courbeIsoCoordinatesUrl: String
+    val courbeIsoCoordinatesUrl: String,
 ) {
 
     companion object {
@@ -104,7 +104,7 @@ class UrlEnvConfig private constructor(
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
             remoteIncidentDataBaseUrl = "https://prd-incidents.europe-west1.firebasedatabase.app",
-            courbeIsoCoordinatesUrl = "https://postprod-www.dev.intermarche.com/deliveryMap"
+            courbeIsoCoordinatesUrl = "https://postprod-www.dev.intermarche.com/deliveryMap",
         )
 
         val PROD = wsConfig(
@@ -128,7 +128,7 @@ class UrlEnvConfig private constructor(
             catalinaUrl: String,
             catalinaKey: String,
             remoteIncidentDataBaseUrl: String,
-            courbeIsoCoordinatesUrl: String
+            courbeIsoCoordinatesUrl: String,
         ) = UrlEnvConfig(
             baseUrl = baseUrl,
             appVersionApiBaseUrl = appVersionApiBaseUrl,
@@ -140,7 +140,7 @@ class UrlEnvConfig private constructor(
             catalinaKey = catalinaKey,
             xanderApiBaseUrl = "https://mediation.adnxs.com/",
             remoteIncidentDataBaseUrl = remoteIncidentDataBaseUrl,
-            courbeIsoCoordinatesUrl = courbeIsoCoordinatesUrl
+            courbeIsoCoordinatesUrl = courbeIsoCoordinatesUrl,
         )
     }
 }

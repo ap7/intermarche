@@ -12,7 +12,7 @@ data class GasStationDetails(
     val address: GasStationDetailAddress?,
     val openingDays: List<Store.OpeningDay>,
     val exceptionalDates: List<Store.ExceptionalDate>?,
-    val services: List<GasStationDetailService>
+    val services: List<GasStationDetailService>,
 ) : Parcelable
 
 @Parcelize
@@ -30,5 +30,5 @@ data class GasStationDetailAddress(
 @Keep
 data class GasStationDetailService(
     val label: String?,
-    val pictoUrl: String?
+    val pictoUrl: String?,
 ) : Parcelable

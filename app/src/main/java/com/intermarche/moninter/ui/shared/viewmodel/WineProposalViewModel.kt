@@ -16,7 +16,7 @@ class WineProposalViewModel(
     val wineProposalUiData: WineProposalUiData,
     val redirectHandler: (WineShelfItem) -> Unit = {},
     override val layout: Int = R.layout.contribution_tile_bloc_layout,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel, ItemListModels {
 
     override fun equals(other: Any?): Boolean =
@@ -31,14 +31,14 @@ class WineProposalViewModel(
 @BindingAdapter("bindWineProposal", requireAll = false)
 fun bindWineProposal(
     view: View?,
-    viewModel: WineProposalViewModel?
+    viewModel: WineProposalViewModel?,
 ) {
     if (view is ComposeView && viewModel != null) {
         view.setContent {
             MonInterTheme {
                 MatchaWineBlocCompose(
                     data = viewModel.wineProposalUiData,
-                    onClick = viewModel.redirectHandler
+                    onClick = viewModel.redirectHandler,
                 )
             }
         }

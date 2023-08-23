@@ -14,7 +14,7 @@ object QueryFixtures {
             type = FilterType.UNIVERSE,
             name = "nom100",
             productCount = 100,
-            state = Query.FilterState.ENABLED
+            state = Query.FilterState.ENABLED,
         )
     }
 
@@ -30,7 +30,7 @@ object QueryFixtures {
             FilterType.CRITERIA,
             "nom12",
             120,
-            Query.FilterState.SELECTED
+            Query.FilterState.SELECTED,
         )
     }
     val filter22 by lazy { Query.Filter("22", FilterType.BRAND, "nom22", 220) }
@@ -40,7 +40,7 @@ object QueryFixtures {
             FilterType.CATEGORY,
             "nom32",
             320,
-            Query.FilterState.DISABLED
+            Query.FilterState.DISABLED,
         )
     }
     val filter42 by lazy { Query.Filter("42", FilterType.PROMO, "nom42", 420) }
@@ -49,7 +49,7 @@ object QueryFixtures {
             "513",
             FilterType.CRITERIA,
             "origine France",
-            420
+            420,
         )
     }
 
@@ -62,7 +62,7 @@ object QueryFixtures {
             filter12,
             filter22,
             filter32,
-            filter42
+            filter42,
         )
     }
 }
@@ -72,32 +72,32 @@ object ProductsFiltersFixtures {
         filters = listOf(
             QueryFixtures.filter11,
             QueryFixtures.filter12,
-            QueryFixtures.filter32
+            QueryFixtures.filter32,
         ),
-        totalProductCount = 12
+        totalProductCount = 12,
     )
 
     val productsFilters2 = ProductsFilters(
         filters = listOf(
             QueryFixtures.filter11,
-            QueryFixtures.filter32
+            QueryFixtures.filter32,
         ),
-        totalProductCount = 10
+        totalProductCount = 10,
     )
     val productsFilterWithOriginFrance = ProductsFilters(
         filters = listOf(
             QueryFixtures.filterOriginFrance,
             QueryFixtures.filter11,
             QueryFixtures.filter12,
-            QueryFixtures.filter32
+            QueryFixtures.filter32,
         ),
-        totalProductCount = 12
+        totalProductCount = 12,
     )
 
     val localProducerFilter = QueryFixtures.filter.copy(
         type = FilterType.CustomType("producteur d'ici", 2, 34),
         id = "34",
-        name = "producteur d'ici"
+        name = "producteur d'ici",
     )
 
     val localProducerFilterFixture = ProductsFilters(
@@ -105,9 +105,9 @@ object ProductsFiltersFixtures {
             QueryFixtures.filter11,
             QueryFixtures.filter12,
             localProducerFilter,
-            QueryFixtures.filter32
+            QueryFixtures.filter32,
         ),
-        totalProductCount = 12
+        totalProductCount = 12,
     )
 }
 
@@ -122,29 +122,29 @@ object FixturesFiltersModel {
                 SortChipsModel(
                     sort = Sort.DEFAULT,
                     label = if (BuildConfig.FLAVOR == "fr") "Pertinence" else "Pertinência",
-                    state = Query.FilterState.SELECTED
+                    state = Query.FilterState.SELECTED,
                 ),
                 SortChipsModel(
                     sort = Sort.PRICE_ASCENDING,
                     label = if (BuildConfig.FLAVOR == "fr") "Prix croissant" else "Preço ascendente",
-                    state = Query.FilterState.ENABLED
+                    state = Query.FilterState.ENABLED,
                 ),
                 SortChipsModel(
                     sort = Sort.PRICE_DESCENDING,
                     label = if (BuildConfig.FLAVOR == "fr") "Prix décroissant" else "Preço descendente",
-                    state = Query.FilterState.ENABLED
+                    state = Query.FilterState.ENABLED,
                 ),
                 SortChipsModel(
                     sort = Sort.PRICE_PER_KILO_ASCENDING,
                     label = if (BuildConfig.FLAVOR == "fr") "Prix KG/L croissant" else "Preço KG/L ascendente",
-                    state = Query.FilterState.ENABLED
+                    state = Query.FilterState.ENABLED,
                 ),
                 SortChipsModel(
                     sort = Sort.PRICE_PER_KILO_DESCENDING,
                     label = if (BuildConfig.FLAVOR == "fr") "Prix KG/L décroissant" else "Preço KG/L descendente",
-                    state = Query.FilterState.ENABLED
-                )
-            )
+                    state = Query.FilterState.ENABLED,
+                ),
+            ),
         )
     }
 
@@ -152,7 +152,7 @@ object FixturesFiltersModel {
         FilterChipsModel(
             filter = QueryFixtures.filter11,
             label = "nom11 (110)",
-            state = Query.FilterState.ENABLED
+            state = Query.FilterState.ENABLED,
         )
     }
 
@@ -160,7 +160,7 @@ object FixturesFiltersModel {
         FilterChipsModel(
             filter = QueryFixtures.filter12,
             label = "nom12 (120)",
-            state = Query.FilterState.SELECTED
+            state = Query.FilterState.SELECTED,
         )
     }
 
@@ -168,7 +168,7 @@ object FixturesFiltersModel {
         FilterChipsModel(
             filter = QueryFixtures.filter32,
             label = "nom32",
-            state = Query.FilterState.DISABLED
+            state = Query.FilterState.DISABLED,
         )
     }
 
@@ -177,7 +177,7 @@ object FixturesFiltersModel {
             label = if (BuildConfig.FLAVOR == "fr") "Catégories" else "Categorias",
             FilterType.CATEGORY,
             expanded = true,
-            filters = listOf(filterChips11, filterChips32)
+            filters = listOf(filterChips11, filterChips32),
         )
     }
 
@@ -186,7 +186,7 @@ object FixturesFiltersModel {
             label = if (BuildConfig.FLAVOR == "fr") "Préférences" else "Preferências",
             FilterType.CRITERIA,
             expanded = false,
-            filters = listOf(filterChips12)
+            filters = listOf(filterChips12),
         )
     }
 
@@ -195,14 +195,14 @@ object FixturesFiltersModel {
             label = "Afficher seulement les produits de pays\n" +
                 "d’origine France",
             filter = filterOriginFrance,
-            state = Query.FilterState.ENABLED
+            state = Query.FilterState.ENABLED,
         )
     }
     val originFranceFilterViewModelFFOff by lazy {
         FilterChipsModel(
             label = "${filterOriginFrance.name} (420)",
             filter = filterOriginFrance,
-            state = Query.FilterState.ENABLED
+            state = Query.FilterState.ENABLED,
         )
     }
 
@@ -210,14 +210,14 @@ object FixturesFiltersModel {
         FiltersViewModel.State.Ready(
             filters = listOf(sortGroup, chipsGroup1, chipsGroup2),
             hasSelectedFilter = true,
-            productCount = 12
+            productCount = 12,
         )
     }
     val stateReadyOriginFrance by lazy {
         FiltersViewModel.State.Ready(
             filters = listOf(sortGroup, chipsGroup1, chipsGroup2, originFranceFilterViewModel),
             hasSelectedFilter = true,
-            productCount = 12
+            productCount = 12,
         )
     }
 
@@ -225,13 +225,13 @@ object FixturesFiltersModel {
         FiltersViewModel.State.Ready(
             filters = listOf(sortGroup, chipsGroup1),
             hasSelectedFilter = false,
-            productCount = 10
+            productCount = 10,
         )
     }
 
     val stateLoading by lazy {
         FiltersViewModel.State.Loading(
-            filters = listOf(sortGroup, chipsGroup1, chipsGroup2)
+            filters = listOf(sortGroup, chipsGroup1, chipsGroup2),
         )
     }
 

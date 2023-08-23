@@ -31,7 +31,7 @@ class EmailConfirmationResetPasswordActivity :
         setResult(Activity.RESULT_OK)
         findViewById<TextView>(R.id.body).text = getString(
             R.string.email_rest_password_succes,
-            intent.getStringExtra(EMAIL_EXTRA_KEY)
+            intent.getStringExtra(EMAIL_EXTRA_KEY),
         ).toHtmlSpanned()
         findViewById<Button>(R.id.principal_action).setOnClickListener {
             openEmailsApps()

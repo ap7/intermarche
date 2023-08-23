@@ -13,13 +13,13 @@ import com.intermarche.moninter.analytics.TagDebug
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.consent.Vendors
-import java.util.Collections
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import java.util.Collections
 
 @Suppress("TooManyFunctions")
 class AdjustTagManager(
@@ -27,7 +27,7 @@ class AdjustTagManager(
     val isDebugMode: Boolean,
     private val context: Context,
     private val consentManager: ConsentManager,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : DefaultLifecycleObserver {
     companion object {
         const val USER_ID_KEY = "user_id"
@@ -77,8 +77,11 @@ class AdjustTagManager(
         }
         val appToken = BuildConfig.ADJUST_TOKEN
         val environment =
-            if (BuildConfig.ADJUST_PRODUCTION_ENABLED) AdjustConfig.ENVIRONMENT_PRODUCTION
-            else AdjustConfig.ENVIRONMENT_SANDBOX
+            if (BuildConfig.ADJUST_PRODUCTION_ENABLED) {
+                AdjustConfig.ENVIRONMENT_PRODUCTION
+            } else {
+                AdjustConfig.ENVIRONMENT_SANDBOX
+            }
         val config = AdjustConfig(context, appToken, environment)
         config.setOnAttributionChangedListener { attribution ->
 
@@ -123,8 +126,8 @@ class AdjustTagManager(
             mapOf(
                 ADJUST_PARTNER_PARAM_TRANSACTION_ID to orderId,
                 ADJUST_PARTNER_PARAM_CONVERSION_VALUE to amount.toString(),
-                ADJUST_PARTNER_PARAM_PRODUCTS_IDS to productIds.joinToString(",")
-            )
+                ADJUST_PARTNER_PARAM_PRODUCTS_IDS to productIds.joinToString(","),
+            ),
         )
 
         val eventToken =
@@ -137,22 +140,22 @@ class AdjustTagManager(
             "REVENUE_EVENT" to listOf(
                 "Event token: $eventToken",
                 "Amount: $amount EUR",
-                "Order Id: $orderId"
-            )
+                "Order Id: $orderId",
+            ),
         )
     }
 
     fun signUpSuccess() {
         trackEvent(
             "Sign up",
-            if (isDebugMode) ADJUST_SIGN_UP_EVENT_DEBUG else ADJUST_SIGN_UP_EVENT_RELEASE
+            if (isDebugMode) ADJUST_SIGN_UP_EVENT_DEBUG else ADJUST_SIGN_UP_EVENT_RELEASE,
         )
     }
 
     fun signInSuccess() {
         trackEvent(
             "Sign in",
-            if (isDebugMode) ADJUST_SIGN_IN_EVENT_DEBUG else ADJUST_SIGN_IN_EVENT_RELEASE
+            if (isDebugMode) ADJUST_SIGN_IN_EVENT_DEBUG else ADJUST_SIGN_IN_EVENT_RELEASE,
         )
     }
 
@@ -160,21 +163,21 @@ class AdjustTagManager(
         trackEvent(
             "Add to cart",
             if (isDebugMode) ADJUST_ADD_TO_CART_EVENT_DEBUG else ADJUST_ADD_TO_CART_EVENT_RELEASE,
-            mapOf(ADJUST_PARTNER_PARAM_PRODUCT_ID to productId)
+            mapOf(ADJUST_PARTNER_PARAM_PRODUCT_ID to productId),
         )
     }
 
     fun addToMKPCart() {
         trackEvent(
             "Add to MKP cart",
-            if (isDebugMode) ADJUST_ADD_TO_MKP_CART_EVENT_DEBUG else ADJUST_ADD_TO_MKP_CART_EVENT_RELEASE
+            if (isDebugMode) ADJUST_ADD_TO_MKP_CART_EVENT_DEBUG else ADJUST_ADD_TO_MKP_CART_EVENT_RELEASE,
         )
     }
 
     fun onMKPRecap() {
         trackEvent(
             "MKP Recap",
-            if (isDebugMode) ADJUST_ORDER_RECAP_MKP_EVENT_DEBUG else ADJUST_ORDER_RECAP_MKP_EVENT_RELEASE
+            if (isDebugMode) ADJUST_ORDER_RECAP_MKP_EVENT_DEBUG else ADJUST_ORDER_RECAP_MKP_EVENT_RELEASE,
         )
     }
 
@@ -185,34 +188,34 @@ class AdjustTagManager(
         adjustProspectusTagAlreadySent = true
         trackEvent(
             "Prospectus",
-            if (isDebugMode) ADJUST_PROSPECTUS_EVENT_DEBUG else ADJUST_PROSPECTUS_EVENT_RELEASE
+            if (isDebugMode) ADJUST_PROSPECTUS_EVENT_DEBUG else ADJUST_PROSPECTUS_EVENT_RELEASE,
         )
     }
 
     fun adjustFidCreationTag() {
         trackEvent(
             "Fid creation",
-            if (isDebugMode) ADJUST_FID_CREATION_EVENT_DEBUG else ADJUST_FID_CREATION_EVENT_RELEASE
+            if (isDebugMode) ADJUST_FID_CREATION_EVENT_DEBUG else ADJUST_FID_CREATION_EVENT_RELEASE,
         )
     }
 
     fun adjustFidLinkingTag() {
         trackEvent(
             "Fid linking",
-            if (isDebugMode) ADJUST_FID_LINKING_EVENT_DEBUG else ADJUST_FID_LINKING_EVENT_RELEASE
+            if (isDebugMode) ADJUST_FID_LINKING_EVENT_DEBUG else ADJUST_FID_LINKING_EVENT_RELEASE,
         )
     }
 
     fun adjustFirstOrderTag() {
         trackEvent(
             "First order",
-            if (isDebugMode) ADJUST_FIRST_ORDER_EVENT_DEBUG else ADJUST_FIRST_ORDER_EVENT_RELEASE
+            if (isDebugMode) ADJUST_FIRST_ORDER_EVENT_DEBUG else ADJUST_FIRST_ORDER_EVENT_RELEASE,
         )
     }
 
     init {
         ProcessLifecycleOwner.get().lifecycleScope.launch(backgroundDispatcher) {
-            consentManager.observeVendor(Vendors.Adjust)
+            consentManager.observeVendor(Vendors.ADJUST)
                 .collectLatest {
                     if (it) {
                         initAdjust()
@@ -228,21 +231,21 @@ class AdjustTagManager(
     private fun trackEvent(
         eventName: String,
         eventToken: String,
-        partnerParameters: Map<String, String>? = null
+        partnerParameters: Map<String, String>? = null,
     ) {
         ProcessLifecycleOwner.get().lifecycleScope.launch(backgroundDispatcher) {
             tagDebug.addTag(
                 eventName to listOf(
                     "Event Token: $eventToken",
-                    "Partner Parameters : ${partnerParameters?.toString()}"
-                )
+                    "Partner Parameters : ${partnerParameters?.toString()}",
+                ),
             )
             trackEvent(
                 AdjustEvent(eventToken).apply {
                     partnerParameters?.let {
                         addPartnerParameters(it)
                     }
-                }
+                },
             )
         }
     }
@@ -258,7 +261,7 @@ class AdjustTagManager(
             onlinePreferences.getAuthProfile()?.accountId?.let {
                 event.addCallbackParameter(USER_ID_KEY, it)
             }
-            if (consentManager.checkVendor(Vendors.Adjust)) {
+            if (consentManager.checkVendor(Vendors.ADJUST)) {
                 Adjust.trackEvent(event)
             } else {
                 queueEvents.add(event)

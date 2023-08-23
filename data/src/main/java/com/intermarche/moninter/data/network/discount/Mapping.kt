@@ -8,7 +8,8 @@ import com.intermarche.moninter.domain.discount.Type
 internal fun DiscountCodeResponse.toDiscountCode(): BenefitCode {
     return when (type) {
         "EURO",
-        "POURCENTAGE" -> {
+        "POURCENTAGE",
+        -> {
             val isImmediate: Boolean = deferredDiscountEndDate == null
             BenefitCode.DiscountBenefit(
                 code = code,
@@ -21,7 +22,7 @@ internal fun DiscountCodeResponse.toDiscountCode(): BenefitCode {
                 isImmediate = isImmediate,
                 deferredDiscountEndDate = deferredDiscountEndDate,
                 discountAmount = discountAmount?.let { it } ?: 0.0,
-                type = type.toType()
+                type = type.toType(),
             )
         }
         "CADEAU" -> BenefitCode.GiftBenefit(
@@ -33,7 +34,7 @@ internal fun DiscountCodeResponse.toDiscountCode(): BenefitCode {
             termsOfUse = termsOfUse?.toTermsOfUse()
                 ?: TermsOfUse(accessMode = TermsOfUse.AccessMode.ALL), // TODO: To delete - Default value due to uncertainty of service interface contract
             description = description?.let { it }
-                ?: "Code de réduction valide : Un cadeau offert"
+                ?: "Code de réduction valide : Un cadeau offert",
         )
         else -> throw IllegalArgumentException("Discount code not known $this")
     }
@@ -42,7 +43,7 @@ internal fun DiscountCodeResponse.toDiscountCode(): BenefitCode {
 internal fun DiscountCodeResponse.TermsOfUseJson.toTermsOfUse() = TermsOfUse(
     minAmount = minAmount,
     products = products,
-    accessMode = accessMode.toAccessMode()
+    accessMode = accessMode.toAccessMode(),
 )
 
 internal fun String.toType() = when (this) {

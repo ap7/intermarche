@@ -6,14 +6,14 @@ import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import io.reactivex.Completable
 import io.reactivex.Single
-import java.io.InputStream
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.io.InputStream
 
 class NetworkOrdersPlacedRepository(
     private val ordersPlacedApi: OrdersPlacedApi,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) :
     OrdersPlacedRepository {
     override fun placedOrders(
@@ -26,7 +26,7 @@ class NetworkOrdersPlacedRepository(
         resultCount: Int,
         storeId: String,
         numberOfMonths: Int?,
-        year: Int?
+        year: Int?,
     ): Single<List<OrderPlaced>> {
         return ordersPlacedApi.ordersPlaced(
             accountId = accountId,
@@ -38,7 +38,7 @@ class NetworkOrdersPlacedRepository(
             resultsNumber = resultCount,
             pdvId = storeId,
             numberOfMonths = numberOfMonths,
-            year = year
+            year = year,
         )
             .map { orderPlacedResponse -> orderPlacedResponse.toOrders() }
     }
@@ -57,13 +57,13 @@ class NetworkOrdersPlacedRepository(
     override suspend fun getItmOrderDetail(
         orderId: String,
         accountId: String,
-        storeId: String
+        storeId: String,
     ): Result<OrderPlaced> = withContext(backgroundDispatcher) {
         executeSafeApiCall {
             ordersPlacedApi.getItmOrderDetail(
                 accountId,
                 orderId,
-                storeId
+                storeId,
             )
         }.mapCatching {
             it.toOrderPlaced()

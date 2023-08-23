@@ -26,14 +26,14 @@ class PackagesSellerMainViewModel(
     val chooseDeliveryUseCase: ChooseDeliveryUseCase,
     val totalCommandUseCase: TotalCommandUseCase,
     private val tagManager: TagManager,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
     private val _state = MutableStateFlow(
         CheckoutFooterUiState(
             actionLabelRes = R.string.common_continue,
             enabled = false,
-            onClick = ::onNextClicked
-        )
+            onClick = ::onNextClicked,
+        ),
     )
     val state: StateFlow<CheckoutFooterUiState> = _state
 
@@ -44,10 +44,14 @@ class PackagesSellerMainViewModel(
     val isRecapVisible: ObservableBoolean = ObservableBoolean(false)
     val recapItems: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
     val nextRedirection: MutableLiveData<NextPackagesSellerRedirection> = MutableLiveData(
-        if (!cartSellers.isEmpty()) NextSellerRedirection(
-            cartSellers.first(),
-            isFirst = true
-        ) else Finish
+        if (!cartSellers.isEmpty()) {
+            NextSellerRedirection(
+                cartSellers.first(),
+                isFirst = true,
+            )
+        } else {
+            Finish
+        },
     )
 
     fun updateRecapItems() {
@@ -63,8 +67,8 @@ class PackagesSellerMainViewModel(
                     itmMethod.accessMode,
                     chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas(),
                     ShippingExtraCostViewModel(itmMethod),
-                    tagManager = tagManager
-                )
+                    tagManager = tagManager,
+                ),
             )
         }
 
@@ -79,8 +83,8 @@ class PackagesSellerMainViewModel(
                                 packId = index + 1,
                                 timeToShip = packages.leadTimeToShip,
                                 shippingType = packages.pickedShippingType!!,
-                                days = resources.getString(R.string.days)
-                            )
+                                days = resources.getString(R.string.days),
+                            ),
                         )
                     }
             }
@@ -142,11 +146,13 @@ class PackagesSellerMainViewModel(
 class PackagesSellerMainViewModelFactory(
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
     private val totalCommandUseCase: TotalCommandUseCase,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) : Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return PackagesSellerMainViewModel(
-            chooseDeliveryUseCase, totalCommandUseCase, tagManager
+            chooseDeliveryUseCase,
+            totalCommandUseCase,
+            tagManager,
         ) as T
     }
 }

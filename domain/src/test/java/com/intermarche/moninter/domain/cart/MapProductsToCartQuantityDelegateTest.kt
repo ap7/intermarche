@@ -75,7 +75,7 @@ class MapProductsToCartQuantityDelegateTest {
         }
 
         given(shoppingCartRepository.get(eq("12345"), any())).willReturn(
-            items[0].copy(quantityIncrementCount = 3)
+            items[0].copy(quantityIncrementCount = 3),
         )
         changes.onNext(empty())
 

@@ -21,13 +21,13 @@ import com.intermarche.moninter.domain.order.OrderPlaced.Status.READY
 import com.intermarche.moninter.domain.order.OrderPlaced.TimeSlot
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
-import java.util.Currency
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.junit.runners.Parameterized
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
+import java.util.Currency
 
 private object DataFixture {
 
@@ -40,7 +40,7 @@ private object DataFixture {
         city = "Bastille",
         region = "region",
         tradeName = "Intermarché",
-        model = "Express"
+        model = "Express",
     )
     val orderFixture = OrderPlaced(
         orderNumber = "orderNumber",
@@ -50,22 +50,22 @@ private object DataFixture {
         status = CONFIRMED,
         creationDateTime = ZonedDateTime.parse(
             "2023-05-24T10:30:00+01:00",
-            DateTimeFormatter.ISO_OFFSET_DATE_TIME
+            DateTimeFormatter.ISO_OFFSET_DATE_TIME,
         ),
         itemCount = 10,
         pickupTimeSlot = TimeSlot(
             ZonedDateTime.parse(
                 "2023-05-24T10:00:00+01:00",
-                DateTimeFormatter.ISO_OFFSET_DATE_TIME
+                DateTimeFormatter.ISO_OFFSET_DATE_TIME,
             ),
             ZonedDateTime.parse(
                 "2023-05-24T12:00:00+01:00",
-                DateTimeFormatter.ISO_OFFSET_DATE_TIME
-            )
+                DateTimeFormatter.ISO_OFFSET_DATE_TIME,
+            ),
         ),
         deliveryDateTime = ZonedDateTime.parse(
             "2023-05-24T10:30:00+01:00",
-            DateTimeFormatter.ISO_OFFSET_DATE_TIME
+            DateTimeFormatter.ISO_OFFSET_DATE_TIME,
         ),
         paymentOption = PaymentOption(CARD, TERMINAL),
         totalPayable = 35.95,
@@ -73,7 +73,7 @@ private object DataFixture {
         items = listOf(),
         currency = Currency.getInstance("EUR"),
         invoiceUrl = null,
-        totalPaid = 35.95
+        totalPaid = 35.95,
     )
 }
 
@@ -88,7 +88,7 @@ class ShowOnHomePageExtensionTestForStatusWithoutDelay(val status: Status) {
             CONFIRMED,
             IN_PREPARATION,
             READY,
-            IN_DELIVERY
+            IN_DELIVERY,
         )
     }
 
@@ -99,11 +99,11 @@ class ShowOnHomePageExtensionTestForStatusWithoutDelay(val status: Status) {
         // WHEN
         val willShowOnHomeToday = order.showOnHomePage(
             showDelayOnDays = 1,
-            currentDate = currentDate
+            currentDate = currentDate,
         )
         val willBeShowingRegardlessCurrentDate = order.showOnHomePage(
             showDelayOnDays = 1,
-            currentDate = currentDate.plusMonths(1)
+            currentDate = currentDate.plusMonths(1),
         )
         // THEN
         Truth.assertThat(willShowOnHomeToday).isTrue()
@@ -122,33 +122,33 @@ class ShowOnHomePageExtensionTestForStatusWithDelay(val status: Status, val orde
                 DELIVERED,
                 orderFixture.copy(
                     status = DELIVERED,
-                    deliveryDateTime = currentDateTime
-                )
+                    deliveryDateTime = currentDateTime,
+                ),
             ).toTypedArray(),
             listOf(
                 CANCELED,
                 orderFixture.copy(
                     status = CANCELED,
                     isCancelable = true,
-                    cancellationDateTime = currentDateTime
-                )
+                    cancellationDateTime = currentDateTime,
+                ),
             ).toTypedArray(),
             listOf(
                 DENIED,
                 orderFixture.copy(
                     status = DENIED,
                     isCancelable = true,
-                    cancellationDateTime = currentDateTime
-                )
+                    cancellationDateTime = currentDateTime,
+                ),
             ).toTypedArray(),
             listOf(
                 CONTACT_STORE,
                 orderFixture.copy(
                     status = CANCELED,
                     isCancelable = true,
-                    cancellationDateTime = currentDateTime
-                )
-            ).toTypedArray()
+                    cancellationDateTime = currentDateTime,
+                ),
+            ).toTypedArray(),
         )
     }
 
@@ -158,11 +158,11 @@ class ShowOnHomePageExtensionTestForStatusWithDelay(val status: Status, val orde
         val willShowOnHome = order.showOnHomePage(showDelayOnDays = 1, currentDate = currentDate)
         val willShowOnHomeAfterDelay = order.showOnHomePage(
             showDelayOnDays = 1,
-            currentDate = currentDate.plusDays(1)
+            currentDate = currentDate.plusDays(1),
         )
         val willHideOnHomeAfterDelay = order.showOnHomePage(
             showDelayOnDays = 1,
-            currentDate = currentDate.plusDays(2)
+            currentDate = currentDate.plusDays(2),
         )
         // THEN
         Truth.assertThat(willShowOnHome).isTrue()

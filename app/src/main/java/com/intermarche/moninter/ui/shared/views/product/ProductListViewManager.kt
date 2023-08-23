@@ -53,7 +53,9 @@ class ProductListViewManager(
     }
 
     private val headerViewManager by unsafeLazy {
-        if (headerView == null) null else {
+        if (headerView == null) {
+            null
+        } else {
             val onFilterDelete: ((filter: Query.Filter) -> Unit)? =
                 if (filterEnabled) { filter -> callbacks?.onFilterDelete(filter) } else null
             HeaderViewManager(headerView, onFilterDelete)
@@ -70,7 +72,7 @@ class ProductListViewManager(
             isInSearch,
             onErrorAction = {
                 onRetry(it)
-            }
+            },
         ).apply {
             recyclerView.adapter = this
         }
@@ -149,8 +151,8 @@ class ProductListViewManager(
             addItemDecoration(
                 MaterialDividerItemDecoration(
                     context,
-                    MaterialDividerItemDecoration.VERTICAL
-                )
+                    MaterialDividerItemDecoration.VERTICAL,
+                ),
             )
             addOnScrollListener(endLessScrollListener)
         }
@@ -173,7 +175,7 @@ class ProductListViewManager(
         items: List<CellProductModel>,
         containsAlcoholBanner: Boolean,
         shouldResetRecyclerPosition: Boolean = false,
-        forceUpdate: Boolean = false
+        forceUpdate: Boolean = false,
     ) {
         loading = false
         error = false
@@ -223,7 +225,9 @@ class ProductListViewManager(
         recyclerView.smoothScrollToPosition(
             if (productsAdapter.itemCount > 0) {
                 productsAdapter.itemCount - 1
-            } else 0
+            } else {
+                0
+            },
         )
         emptyView.go()
     }
@@ -232,7 +236,7 @@ class ProductListViewManager(
         recyclerView.layoutManager?.let {
             outState.putParcelable(
                 STATE_RECYCLER_VIEW,
-                it.onSaveInstanceState()
+                it.onSaveInstanceState(),
             )
         }
     }
@@ -240,8 +244,8 @@ class ProductListViewManager(
     fun onRestoreInstanceState(savedInstanceState: Bundle) {
         recyclerView.layoutManager?.onRestoreInstanceState(
             savedInstanceState.getParcelable(
-                STATE_RECYCLER_VIEW
-            )
+                STATE_RECYCLER_VIEW,
+            ),
         )
     }
 
@@ -280,10 +284,10 @@ class ProductListViewManager(
 
     class HeaderViewManager(
         private val view: View,
-        private val onFilterDelete: ((filter: Query.Filter) -> Unit)?
+        private val onFilterDelete: ((filter: Query.Filter) -> Unit)?,
     ) {
         private val filterChipsListView by view.bindView<LinearLayout>(
-            R.id.product_list_header_filter_chips_list
+            R.id.product_list_header_filter_chips_list,
         )
 
         fun bind(selectedFilters: List<Query.Filter>) {
@@ -319,7 +323,7 @@ class ProductListViewManager(
 
 fun Query.Filter.toChipView(
     view: View,
-    onFilterDelete: ((filter: Query.Filter) -> Unit)?
+    onFilterDelete: ((filter: Query.Filter) -> Unit)?,
 ): FilterChip {
     return FilterChip(view.context).apply {
         setText(name)

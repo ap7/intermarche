@@ -11,7 +11,7 @@ class SmartConsoAnswerCheckboxEntryViewHolder(
     private val onAnswerSelectedListener: ((SmartConsoPreferencesQuestionAnswer) -> Unit)? = null,
     val tintColor: Int,
     override val layout: Int = R.layout.smartconso_preferences_answer_checkbox,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     fun onCheckedChanged(newValue: Boolean) {

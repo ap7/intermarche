@@ -17,7 +17,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.design_system.R as DSR
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMSB
@@ -25,12 +24,13 @@ import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.designsystem.utils.toString
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.design_system.R as DSR
 
 @Composable
 fun PricingDetailRow(
     state: PricingDetailRowUiState,
     modifier: Modifier = Modifier,
-    hasDeliveryPricingHelp: Boolean = false
+    hasDeliveryPricingHelp: Boolean = false,
 ) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -39,25 +39,25 @@ fun PricingDetailRow(
             activated = hasDeliveryPricingHelp,
             title = stringRes(R.string.delivery_card_infos_pricing_dialog_title),
             message = stringRes(R.string.delivery_card_infos_pricing_dialog_message),
-            bounded = false
-        )
+            bounded = false,
+        ),
     ) {
         TextContentMR(labelResData = state.label)
         if (hasDeliveryPricingHelp) {
             Icon(
                 painterResource(id = DSR.drawable.ic_question_filled),
                 null,
-                modifier = Modifier.padding(bottom = 2.dp).size(16.dp)
+                modifier = Modifier.padding(bottom = 2.dp).size(16.dp),
             )
         }
         DashedDivider(
             Modifier
                 .weight(1f)
-                .padding(bottom = 2.dp)
+                .padding(bottom = 2.dp),
         )
         TextContentMSB(
             labelString = toString(labelResData = state.amount).let { if (state.priceConditions)"$it*" else it },
-            color = state.amountColor
+            color = state.amountColor,
         )
     }
 }
@@ -66,7 +66,7 @@ data class PricingDetailRowUiState(
     val label: LabelHolder,
     val amount: LabelHolder,
     val amountColor: Color,
-    val priceConditions: Boolean = false
+    val priceConditions: Boolean = false,
 ) {
     companion object {
         fun computeOfferableAmountColor(amount: Double): Color {
@@ -85,8 +85,11 @@ data class PricingDetailRowUiState(
         }
 
         fun buildOfferableAmount(amount: Double): LabelHolder {
-            return if (amount <= 0.0) stringRes(R.string.given_fee)
-            else LabelHolder.StringData(PriceFormatter.format(price = amount))
+            return if (amount <= 0.0) {
+                stringRes(R.string.given_fee)
+            } else {
+                LabelHolder.StringData(PriceFormatter.format(price = amount))
+            }
         }
     }
 }
@@ -102,8 +105,8 @@ fun DashedDivider(modifier: Modifier = Modifier) {
             color = ItmColors.outline,
             style = Stroke(
                 width = 1.dp.toPx(),
-                pathEffect = PathEffect.dashPathEffect(floatArrayOf(1.dp.toPx(), 1.dp.toPx()))
-            )
+                pathEffect = PathEffect.dashPathEffect(floatArrayOf(1.dp.toPx(), 1.dp.toPx())),
+            ),
         )
     }
 }

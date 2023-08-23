@@ -27,7 +27,7 @@ fun TextContentLR(
     softWrap: Boolean = true,
     maxLines: Int = Int.MAX_VALUE,
     inlineContent: Map<String, InlineTextContent> = mapOf(),
-    onTextLayout: (TextLayoutResult) -> Unit = {}
+    onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
         style = ItmTextStyles.contentLR,
@@ -39,7 +39,7 @@ fun TextContentLR(
         softWrap = softWrap,
         maxLines = maxLines,
         inlineContent = inlineContent,
-        onTextLayout = onTextLayout
+        onTextLayout = onTextLayout,
     )
 }
 
@@ -56,7 +56,7 @@ fun TextContentLSB(
     softWrap: Boolean = true,
     maxLines: Int = Int.MAX_VALUE,
     inlineContent: Map<String, InlineTextContent> = mapOf(),
-    onTextLayout: (TextLayoutResult) -> Unit = {}
+    onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
         style = ItmTextStyles.contentLSB,
@@ -68,7 +68,7 @@ fun TextContentLSB(
         softWrap = softWrap,
         maxLines = maxLines,
         inlineContent = inlineContent,
-        onTextLayout = onTextLayout
+        onTextLayout = onTextLayout,
     )
 }
 
@@ -85,7 +85,7 @@ fun TextContentLB(
     softWrap: Boolean = true,
     maxLines: Int = Int.MAX_VALUE,
     inlineContent: Map<String, InlineTextContent> = mapOf(),
-    onTextLayout: (TextLayoutResult) -> Unit = {}
+    onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
         style = ItmTextStyles.contentLB,
@@ -97,7 +97,7 @@ fun TextContentLB(
         softWrap = softWrap,
         maxLines = maxLines,
         inlineContent = inlineContent,
-        onTextLayout = onTextLayout
+        onTextLayout = onTextLayout,
     )
 }
 
@@ -114,7 +114,7 @@ fun TextContentMR(
     softWrap: Boolean = true,
     maxLines: Int = Int.MAX_VALUE,
     inlineContent: Map<String, InlineTextContent> = mapOf(),
-    onTextLayout: (TextLayoutResult) -> Unit = {}
+    onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
         style = ItmTextStyles.contentMR,
@@ -126,7 +126,7 @@ fun TextContentMR(
         softWrap = softWrap,
         maxLines = maxLines,
         inlineContent = inlineContent,
-        onTextLayout = onTextLayout
+        onTextLayout = onTextLayout,
     )
 }
 
@@ -143,7 +143,7 @@ fun TextContentMSB(
     softWrap: Boolean = true,
     maxLines: Int = Int.MAX_VALUE,
     inlineContent: Map<String, InlineTextContent> = mapOf(),
-    onTextLayout: (TextLayoutResult) -> Unit = {}
+    onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
         style = ItmTextStyles.contentMSB,
@@ -155,7 +155,7 @@ fun TextContentMSB(
         softWrap = softWrap,
         maxLines = maxLines,
         inlineContent = inlineContent,
-        onTextLayout = onTextLayout
+        onTextLayout = onTextLayout,
     )
 }
 
@@ -172,7 +172,7 @@ fun TextContentMB(
     softWrap: Boolean = true,
     maxLines: Int = Int.MAX_VALUE,
     inlineContent: Map<String, InlineTextContent> = mapOf(),
-    onTextLayout: (TextLayoutResult) -> Unit = {}
+    onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
         style = ItmTextStyles.contentMB,
@@ -184,7 +184,7 @@ fun TextContentMB(
         softWrap = softWrap,
         maxLines = maxLines,
         inlineContent = inlineContent,
-        onTextLayout = onTextLayout
+        onTextLayout = onTextLayout,
     )
 }
 
@@ -201,7 +201,7 @@ fun TextContentSR(
     softWrap: Boolean = true,
     maxLines: Int = Int.MAX_VALUE,
     inlineContent: Map<String, InlineTextContent> = mapOf(),
-    onTextLayout: (TextLayoutResult) -> Unit = {}
+    onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
         style = ItmTextStyles.contentSR,
@@ -213,7 +213,7 @@ fun TextContentSR(
         softWrap = softWrap,
         maxLines = maxLines,
         inlineContent = inlineContent,
-        onTextLayout = onTextLayout
+        onTextLayout = onTextLayout,
     )
 }
 
@@ -230,7 +230,7 @@ fun TextContentSSB(
     softWrap: Boolean = true,
     maxLines: Int = Int.MAX_VALUE,
     inlineContent: Map<String, InlineTextContent> = mapOf(),
-    onTextLayout: (TextLayoutResult) -> Unit = {}
+    onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
         style = ItmTextStyles.contentSSB,
@@ -242,7 +242,7 @@ fun TextContentSSB(
         softWrap = softWrap,
         maxLines = maxLines,
         inlineContent = inlineContent,
-        onTextLayout = onTextLayout
+        onTextLayout = onTextLayout,
     )
 }
 
@@ -259,7 +259,7 @@ fun TextContentSB(
     softWrap: Boolean = true,
     maxLines: Int = Int.MAX_VALUE,
     inlineContent: Map<String, InlineTextContent> = mapOf(),
-    onTextLayout: (TextLayoutResult) -> Unit = {}
+    onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
         style = ItmTextStyles.contentSB,
@@ -271,7 +271,7 @@ fun TextContentSB(
         softWrap = softWrap,
         maxLines = maxLines,
         inlineContent = inlineContent,
-        onTextLayout = onTextLayout
+        onTextLayout = onTextLayout,
     )
 }
 
@@ -288,7 +288,7 @@ fun SubtitleB(
     softWrap: Boolean = true,
     maxLines: Int = Int.MAX_VALUE,
     inlineContent: Map<String, InlineTextContent> = mapOf(),
-    onTextLayout: (TextLayoutResult) -> Unit = {}
+    onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
         style = ItmTextStyles.subtitleB,
@@ -300,7 +300,7 @@ fun SubtitleB(
         softWrap = softWrap,
         maxLines = maxLines,
         inlineContent = inlineContent,
-        onTextLayout = onTextLayout
+        onTextLayout = onTextLayout,
     )
 }
 
@@ -317,7 +317,7 @@ fun SubtitleR(
     softWrap: Boolean = true,
     maxLines: Int = Int.MAX_VALUE,
     inlineContent: Map<String, InlineTextContent> = mapOf(),
-    onTextLayout: (TextLayoutResult) -> Unit = {}
+    onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
         style = ItmTextStyles.subtitleR,
@@ -329,6 +329,6 @@ fun SubtitleR(
         softWrap = softWrap,
         maxLines = maxLines,
         inlineContent = inlineContent,
-        onTextLayout = onTextLayout
+        onTextLayout = onTextLayout,
     )
 }

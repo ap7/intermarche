@@ -17,14 +17,14 @@ class Data {
             value = 60.0,
             amount = 6.0,
             expirationDate = ZonedDateTime.now(),
-            maxAllowedCount = 3
+            maxAllowedCount = 3,
         )
         val loyaltyCardBenefit = LoyaltyCardBenefit(
             type = BenefitType.PERCENTAGE,
             value = 60.0,
             amount = 6.0,
             expirationDate = ZonedDateTime.now(),
-            maxAllowedCount = 3
+            maxAllowedCount = 3,
         )
         val bundleDiscount = BundleDiscount(
             type = BundleDiscount.Type.PERCENTAGE,
@@ -32,11 +32,11 @@ class Data {
             amount = 6.0,
             bundleSize = 3,
             expirationDate = ZonedDateTime.now(),
-            maxAllowedCount = 3
+            maxAllowedCount = 3,
         )
         val prospectusBenefit = CurrentlyBenefit(
             maxAllowedCount = 4,
-            expirationDate = ZonedDateTime.now()
+            expirationDate = ZonedDateTime.now(),
         )
     }
 }

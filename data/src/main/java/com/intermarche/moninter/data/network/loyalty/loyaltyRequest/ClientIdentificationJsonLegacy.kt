@@ -8,5 +8,5 @@ data class ClientIdentificationJsonLegacy(
     @SerializedName("numfid") val loyaltyNumber: String,
     @SerializedName("nom") val lastName: String,
     @SerializedName("prenom") val firstName: String,
-    @SerializedName("dateN") val birthDate: String?
+    @SerializedName("dateN") val birthDate: String?,
 ) : ClientIdentificationContract

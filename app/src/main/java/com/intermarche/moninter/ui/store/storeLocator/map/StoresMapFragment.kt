@@ -50,7 +50,7 @@ class StoresMapFragment :
     }
 
     private val storeLocatorDetailActivityLauncher = registerForActivityResult(
-        StoreDetailsActivityResultContract()
+        StoreDetailsActivityResultContract(),
     ) {
         it?.let {
             if (searchDelegate.isSocialAccountCompletionFlow()) {
@@ -58,8 +58,8 @@ class StoresMapFragment :
                     SignUpTypeActivity.createIntent(
                         requireActivity(),
                         isAccountIncompleteFlow = true,
-                        isFromStoreLoc = true
-                    )
+                        isFromStoreLoc = true,
+                    ),
                 )
             } else {
                 requireActivity().setResult(Activity.RESULT_OK, it)
@@ -74,19 +74,19 @@ class StoresMapFragment :
             is StoresResultUiActions.OpenStoreDetails -> {
                 tagManager.tagInteractionStoreInfo(
                     it.uiStore.store.id,
-                    it.uiStore.indexInList
+                    it.uiStore.indexInList,
                 )
                 storeLocatorDetailActivityLauncher.launch(
-                    StoreDetailsLauncherParams(storeType, it.uiStore.store)
+                    StoreDetailsLauncherParams(storeType, it.uiStore.store),
                 )
             }
             is StoresResultUiActions.ChooseStore -> {
                 tagManager.tagInteractionOnStoreCellPosition(
-                    it.uiStore.indexInList
+                    it.uiStore.indexInList,
                 )
                 (requireActivity() as StoreLocatorActivity).saveChosenStore(
                     it.uiStore.store,
-                    false
+                    false,
                 )
             }
             is StoresResultUiActions.RetryCall -> {
@@ -95,13 +95,13 @@ class StoresMapFragment :
                     is ErrorType.StoresSearchApiError -> searchDelegate.searchStores(
                         position = error.position,
                         zipCode = error.zipCode,
-                        city = error.city
+                        city = error.city,
                     )
                     is ErrorType.ReverseAddressApiError -> searchDelegate.enhanceQueryAddress(
-                        error.query
+                        error.query,
                     )
                     is ErrorType.StoresZonedSearchApiError -> searchDelegate.enhanceQueryAddress(
-                        error.zonedSearch
+                        error.zonedSearch,
                     )
                 }
             }
@@ -111,7 +111,7 @@ class StoresMapFragment :
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         injector.appComponent().inject(this)
         return ComposeView(requireContext()).apply {
@@ -129,7 +129,9 @@ class StoresMapFragment :
                         onBackPressed = {
                             if (searchDelegate.isSocialAccountCompletionFlow()) {
                                 handleSocialAccountSignOutPopup(requireActivity(), true)
-                            } else navigateBackWithNavControllerOrCloseHostActivity()
+                            } else {
+                                navigateBackWithNavControllerOrCloseHostActivity()
+                            }
                         },
                         onSearchPressed = {
                             findNavController()
@@ -137,8 +139,8 @@ class StoresMapFragment :
                                     goToAddressSearch(
                                         storeType = args.storeType,
                                         flowType = args.flowType,
-                                        goToMap = true
-                                    )
+                                        goToMap = true,
+                                    ),
                                 )
                         },
                         onFilterSelected = {
@@ -153,8 +155,8 @@ class StoresMapFragment :
                             findNavController().navigate(
                                 goToSearchResult(
                                     storeType = args.storeType,
-                                    flowType = args.flowType
-                                )
+                                    flowType = args.flowType,
+                                ),
                             )
                         },
                         onStorePinSelected = {
@@ -165,7 +167,7 @@ class StoresMapFragment :
                         },
                         onZoneSearchRequest = {
                             viewModel.enqueueUserSearchQuery(it)
-                        }
+                        },
                     )
                 }
             }

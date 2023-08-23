@@ -22,18 +22,18 @@ private val cartItems = listOf(
         product = previewProduct1,
         quantityIncrementCount = 2,
         acceptsSubstitution = false,
-        isSynced = true
+        isSynced = true,
     ),
     ShoppingCart.Item(
         product = previewProduct2,
         quantityIncrementCount = 2,
         acceptsSubstitution = false,
-        isSynced = true
+        isSynced = true,
     ),
     ShoppingCart.Item(
         product = previewProduct3,
         quantityIncrementCount = 1,
         acceptsSubstitution = false,
-        isSynced = true
-    )
+        isSynced = true,
+    ),
 )

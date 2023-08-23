@@ -8,7 +8,7 @@ import com.intermarche.moninter.domain.search.SuggestionType
 @Keep
 data class SuggestionsRemoteConfig(
     @SerializedName("groups")
-    val groups: List<Group>?
+    val groups: List<Group>?,
 )
 
 @Keep
@@ -16,7 +16,7 @@ data class Group(
     @SerializedName("limit")
     val limit: Int?,
     @SerializedName("type")
-    val type: SuggestionType
+    val type: SuggestionType,
 )
 
 fun SuggestionsRemoteConfig.toSuggestionConfig(): List<SuggestionConfig> {

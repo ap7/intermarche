@@ -30,24 +30,40 @@ fun Product.isRecommendable(): Boolean {
 
 @Suppress("NestedBlockDepth")
 private fun Product.computeRawPrice(quantityIncrementCount: Int, inCart: Boolean = false): Double =
-    if (quantityIncrementCount == 0) 0.0 else when (type) {
-        PUV, PUP, PPV, PU -> quantityIncrementCount * if (inCart) {
-            if (isMarketPlace) marketPlace?.offers?.firstOrNull {
-                it.offerId == this.marketPlace?.offerId
-            }?.prixBarre
-                ?: 0.0 else initialPrice
-        } else initialPrice
-        PVI -> (
-            pricePerUnit
-                ?: 0.0
-            ) * getQuantity(quantityIncrementCount).toDouble() / 1000.0 // For PVI only we use the
-        // price for 1 kg and compute quantity using first increment and pviIncrement
-        null -> quantityIncrementCount * if (inCart) {
-            if (isMarketPlace) marketPlace?.offers?.firstOrNull {
-                it.offerId == this.marketPlace?.offerId
-            }?.prixBarre
-                ?: 0.0 else initialPrice
-        } else initialPrice
+    if (quantityIncrementCount == 0) {
+        0.0
+    } else {
+        when (type) {
+            PUV, PUP, PPV, PU -> quantityIncrementCount * if (inCart) {
+                if (isMarketPlace) {
+                    marketPlace?.offers?.firstOrNull {
+                        it.offerId == this.marketPlace?.offerId
+                    }?.prixBarre
+                        ?: 0.0
+                } else {
+                    initialPrice
+                }
+            } else {
+                initialPrice
+            }
+            PVI -> (
+                pricePerUnit
+                    ?: 0.0
+                ) * getQuantity(quantityIncrementCount).toDouble() / 1000.0 // For PVI only we use the
+            // price for 1 kg and compute quantity using first increment and pviIncrement
+            null -> quantityIncrementCount * if (inCart) {
+                if (isMarketPlace) {
+                    marketPlace?.offers?.firstOrNull {
+                        it.offerId == this.marketPlace?.offerId
+                    }?.prixBarre
+                        ?: 0.0
+                } else {
+                    initialPrice
+                }
+            } else {
+                initialPrice
+            }
+        }
     }
 
 fun Product.computeDiscount(count: Int) = discount?.computeDiscount(count) ?: 0.0
@@ -70,7 +86,9 @@ fun getBenefitList(offerId: String?, product: Product): List<Benefit> {
             product.marketPlace?.offers?.firstOrNull { it.offerId == offerId }?.benefits
                 ?: emptyList()
         }
-    } else product.benefits
+    } else {
+        product.benefits
+    }
 
     return if (benefits.size <= 2) benefits else benefits.subList(0, 2)
 }
@@ -123,7 +141,7 @@ fun Product.getProductLabelTracking(): List<ProductLabelTracking>? {
 
 enum class ProductLabelTracking(val trackName: String) {
     BIO("bio"),
-    LOCAL_PRODUCER("producteur ici")
+    LOCAL_PRODUCER("producteur ici"),
 }
 
 fun Product.isLocalProducerProduct(): Boolean {

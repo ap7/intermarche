@@ -14,7 +14,7 @@ class OptionalSpinnerAdapter(
     context: Context,
     val possibleValues: List<Pair<Any, String>>,
     var isEmptyAllowed: Boolean,
-    var hint: String
+    var hint: String,
 ) : BaseAdapter() {
 
     private val inflater = LayoutInflater.from(context)

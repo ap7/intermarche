@@ -38,7 +38,7 @@ class PasswordResetRequestActivity :
     val viewModel by viewModels<PasswordResetRequestViewModel> {
         passwordRestRequestViewModelFactoryBuilder.build(
             intent.getStringExtra(EMAIL_EXTRA_KEY)
-                ?: ""
+                ?: "",
         )
     }
     val binding by bind<ActivityPasswordResetRequestBinding>(R.id.email_field_password_reset)
@@ -58,8 +58,8 @@ class PasswordResetRequestActivity :
                 is ResetPassWordSuccess -> goTo(
                     EmailConfirmationResetPasswordActivity.createIntent(
                         this,
-                        email = it.email
-                    )
+                        email = it.email,
+                    ),
                 )
                 is EmailNewActivationRequestEvent -> displaySnackbar(
                     messageRes = it.messageRes,
@@ -67,13 +67,13 @@ class PasswordResetRequestActivity :
                     actionLabelRes = R.string.email_not_activited_error_action,
                     action = { _ ->
                         viewModel.requestEmailActivationNewToken(it.email)
-                    }
+                    },
                 )
                 is EmailNewActivationSuccess -> goTo(
                     EmailActivationActivity.createFirstStepIntent(
                         this,
-                        email = it.email
-                    )
+                        email = it.email,
+                    ),
                 )
                 is ErrorMessageEvent -> displaySnackbar(it.messageRes)
                 HideKeyBord -> hideKeyBoard()

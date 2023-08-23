@@ -17,7 +17,7 @@ class Data {
         isImmediate = true,
         deferredDiscountEndDate = null,
         discountAmount = 5.0,
-        type = Type.AMOUNT
+        type = Type.AMOUNT,
     )
 
     val giftBenefit = BenefitCode.GiftBenefit(
@@ -27,6 +27,6 @@ class Data {
         label = "A discount code",
         minCartAmount = 10.0,
         termsOfUse = TermsOfUse(accessMode = TermsOfUse.AccessMode.ALL),
-        description = "A teddy bear"
+        description = "A teddy bear",
     )
 }

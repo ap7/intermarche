@@ -38,7 +38,7 @@ class HomeRemoteBannerViewModel(
     override val remoteRowModel: HomeRemoteRowModel,
     val onCtaClicked: (uri: Uri) -> Unit,
     override val layout: Int = R.layout.home_remote_config_banner_layout,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : HomeRemoteContainer(remoteRowModel = remoteRowModel) {
     val compositeDisposable = CompositeDisposable()
     val imageBackgroundImage: ObservableString =
@@ -56,7 +56,7 @@ class HomeRemoteCardViewModel(
     val remoteAssetsRepo: RemoteAssetsRepo,
     val onCtaClicked: (uri: Uri) -> Unit,
     override val layout: Int = R.layout.home_remote_config_card_layout,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : HomeRemoteContainer(remoteRowModel = remoteRowModel) {
     val compositeDisposable = CompositeDisposable()
     val titleVisible: ObservableBoolean = ObservableBoolean(!remoteRowModel.title.isNullOrBlank())
@@ -66,8 +66,8 @@ class HomeRemoteCardViewModel(
     val buttonHorizontalBias: ObservableFloat = ObservableFloat(
         getHorizntalBiasByKey(
             remoteRowModel.buttonPosition
-                ?: "end"
-        )
+                ?: "end",
+        ),
     )
     val buttonColorTint: ObservableField<Int?> =
         ObservableField(remoteRowModel.buttonColor?.toColor())
@@ -96,11 +96,11 @@ class HomeRemoteCardViewModel(
                 !remoteRowModel.cta.isNullOrBlank() &&
                     !remoteRowModel.link.isNullOrBlank()
                 ) &&
-                remoteRowModel.textGuideLine < 1.0
+                remoteRowModel.textGuideLine < 1.0,
         )
 
     val isClickable = ObservableBoolean(
-        !remoteRowModel.link.isNullOrBlank()
+        !remoteRowModel.link.isNullOrBlank(),
     )
 
     init {
@@ -168,7 +168,7 @@ fun hasStroke(cardView: MaterialCardView, hasStroke: Boolean) {
 enum class HomeRemoteCardItemPosition(val key: String, val constraintBias: Float) {
     Center(key = "center", constraintBias = 0.5F),
     Top(key = "end", constraintBias = 1.0F),
-    Start(key = "start", constraintBias = 0.0F)
+    Start(key = "start", constraintBias = 0.0F),
 }
 
 fun getHorizntalBiasByKey(key: String): Float {

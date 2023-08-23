@@ -36,7 +36,7 @@ class GetHomeGalleriesInteractorTest {
     private val interactor by lazy {
         GetHomeGalleriesInteractor(
             shopRepository = shopRepository,
-            storesManager = storesManager
+            storesManager = storesManager,
         )
     }
 
@@ -48,16 +48,16 @@ class GetHomeGalleriesInteractorTest {
             Observable.just(
                 Optional(
                     StorePresent(
-                        eCommerceStore
-                    )
-                )
-            )
+                        eCommerceStore,
+                    ),
+                ),
+            ),
         )
 
         given(shopRepository.getShopGalleries(eq("storeId"), any())).willReturn(
             Single.just(
-                galleries
-            )
+                galleries,
+            ),
         )
 
         // When
@@ -75,8 +75,8 @@ class GetHomeGalleriesInteractorTest {
         // Given
         given(storesManager.observeStoreStatusSafe()).willReturn(
             Observable.just(
-                empty()
-            )
+                empty(),
+            ),
         )
         // When
         val test = interactor.execute(true).test()
@@ -87,13 +87,16 @@ class GetHomeGalleriesInteractorTest {
 
     val galleries = HomeGalleries(
         promoGallery = toGallery(id = "PROMOTIONS"),
-        homeGallery = toGallery(id = "HOME")
+        homeGallery = toGallery(id = "HOME"),
 
     )
 
     fun toGallery(id: String) = Gallery(
-        id = id, title = "title", text = "text", imageUrl = "imageURL",
-        shops = emptyList()
+        id = id,
+        title = "title",
+        text = "text",
+        imageUrl = "imageURL",
+        shops = emptyList(),
     )
 
     private val eCommerceStore = Store(
@@ -103,16 +106,17 @@ class GetHomeGalleriesInteractorTest {
         modelLabel = "modelLabel",
         contact = Contact("tel", "mail", "fax", "mobile"),
         address = Address(
-            "address", null,
+            "address",
+            null,
             LatLon(0.0, 0.0),
             "postCode",
             "townLabel",
-            "region"
+            "region",
         ),
         services = listOf(Service("serviceCode", "serviceName")),
         eCommerceServices = listOf(ECommerceService(DRIVE), ECommerceService(DRIVE24)),
         openingDays = emptyList(),
         distance = 1,
-        exceptionalDates = emptyList()
+        exceptionalDates = emptyList(),
     )
 }

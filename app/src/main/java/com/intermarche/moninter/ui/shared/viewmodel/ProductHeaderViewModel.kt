@@ -7,5 +7,5 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 class ProductHeaderViewModel(
     val title: String,
     override val layout: Int = R.layout.universe_list_header,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel

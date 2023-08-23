@@ -28,11 +28,11 @@ import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import javax.inject.Inject
 
 class SignUpTypeProFragment :
     BasePlacesFragment(),
@@ -57,13 +57,13 @@ class SignUpTypeProFragment :
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         binding = DataBindingUtil.inflate(
             inflater,
             R.layout.signup_identity_form_pro_fragment,
             container,
-            false
+            false,
         )
         binding.model = viewModel
         return binding.root
@@ -145,8 +145,8 @@ class SignUpTypeProFragment :
                             requireActivity().goTo(
                                 SocialAccountCompletionActivity.finishSocialAccountCompletion(
                                     requireActivity(),
-                                    true
-                                )
+                                    true,
+                                ),
                             )
                             requireActivity().injector.releaseSignUpComponent()
                             requireActivity().finish()
@@ -166,7 +166,7 @@ class SignUpTypeProFragment :
                                             dialog.dismiss()
                                         }
                                     }
-                                }
+                                },
                             )
                         }
 
@@ -185,9 +185,9 @@ class SignUpTypeProFragment :
         requireActivity().goTo(
             EmailActivationActivity.createFirstStepIntent(
                 requireActivity(),
-                viewModel.form.email!!
+                viewModel.form.email!!,
             ),
-            SHOW_EMAIL_ACTIVATION_PRO
+            SHOW_EMAIL_ACTIVATION_PRO,
         )
         requireActivity().injector.releaseSignUpComponent()
         requireActivity().finish()
@@ -221,7 +221,7 @@ class SignUpTypeProFragment :
                     setTitle(R.string.signup_email_error_dialog_inactive_account_title)
                     setMessage(R.string.signup_email_error_dialog_inactive_account_message)
                     setPositiveButton(
-                        R.string.signup_email_error_dialog_inactive_account_action
+                        R.string.signup_email_error_dialog_inactive_account_action,
                     ) { dialog, _ ->
                         dialog.dismiss()
                         viewModel.requestNewActivationLink()

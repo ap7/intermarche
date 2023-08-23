@@ -8,6 +8,6 @@ class GetMkpSellerInfoUseCase(private val repository: MkpSellerInfoRepository) {
 class GetMkpSellerEvaluationsUseCase(private val repository: MkpSellerInfoRepository) {
     suspend fun getMkpSellerEvaluations(
         sellerId: String,
-        page: Int
+        page: Int,
     ): Result<MkpSellerEvaluationResult> = repository.getMkpSellerEvaluation(sellerId, page)
 }

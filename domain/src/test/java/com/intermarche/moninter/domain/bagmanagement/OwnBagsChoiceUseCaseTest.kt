@@ -189,9 +189,9 @@ class OwnBagsChoiceUseCaseTest {
             deliveries = deliveriesFixtures.setDeliveryMethodFixture(
                 deliveryMethodFixture.copy(
                     accessMode = Store.AccessMode.DRIVE,
-                    isMovingForThePlanet = true
-                )
-            )
+                    isMovingForThePlanet = true,
+                ),
+            ),
         )
 
         checkoutData.chosenAccessMode = Store.AccessMode.DRIVE

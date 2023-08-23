@@ -10,7 +10,7 @@ data class AppVersionStatusConfig(
     @SerializedName("deprecated")
     val deprecated: Configuration?,
     @SerializedName("maintenance")
-    val maintenance: Configuration?
+    val maintenance: Configuration?,
 )
 
 @Keep
@@ -20,7 +20,7 @@ data class Configuration(
     @SerializedName("message")
     val message: String,
     @SerializedName("title")
-    val title: String
+    val title: String,
 )
 
 @Keep
@@ -30,7 +30,7 @@ data class Button(
     @SerializedName("type")
     val type: VersionStatusButtonType,
     @SerializedName("value")
-    val value: String?
+    val value: String?,
 )
 
 @Keep
@@ -42,5 +42,5 @@ enum class VersionStatusButtonType {
     CANCEL,
 
     @SerializedName("LINK")
-    LINK
+    LINK,
 }

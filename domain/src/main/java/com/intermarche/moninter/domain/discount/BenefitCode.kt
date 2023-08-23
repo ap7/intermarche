@@ -19,7 +19,7 @@ sealed class BenefitCode : PaymentBenefit {
         override val isImmediate: Boolean,
         val deferredDiscountEndDate: ZonedDateTime?,
         val discountAmount: Double,
-        val type: Type
+        val type: Type,
     ) : BenefitCode()
 
     @Parcelize
@@ -32,7 +32,7 @@ sealed class BenefitCode : PaymentBenefit {
         override val minCartAmount: Double,
         override val termsOfUse: TermsOfUse,
         override val isImmediate: Boolean = false,
-        val description: String
+        val description: String,
     ) : BenefitCode()
 }
 
@@ -51,7 +51,7 @@ interface PaymentBenefit : Parcelable {
 data class TermsOfUse(
     val minAmount: Double? = null,
     val products: String? = null,
-    val accessMode: AccessMode
+    val accessMode: AccessMode,
 ) : Parcelable {
     @Keep
     enum class AccessMode { ALL, SHIPPING, PICKUP, DRIVE, DRIVELIGHT, DRIVESOLO, DRIVE24 }

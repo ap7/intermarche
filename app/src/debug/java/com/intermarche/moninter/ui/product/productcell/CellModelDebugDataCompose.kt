@@ -46,8 +46,8 @@ val previewProduct1 = Product(
             "Qualité",
             "https://driveimg1.intermarche.com/fr/Ressources/images/publication/19457.jpg",
             1,
-            ""
-        )
+            "",
+        ),
     ),
     imageUrl = null,
     familyId = 1,
@@ -63,8 +63,8 @@ val previewProduct1 = Product(
     standardProductScoreInnit = ProductScoreInnit(
         23f,
         "bad",
-        ScoreLevel("#FFBD24", null, null, null, null, null)
-    )
+        ScoreLevel("#FFBD24", null, null, null, null, null),
+    ),
 )
 
 val previewCell1 = CellProductModel(
@@ -79,7 +79,7 @@ val previewCell1 = CellProductModel(
         Color.parseColor("#1F9849"),
         "10€".toSpannable(),
         "en avantage carte".toSpannable(),
-        1
+        1,
     ),
     null,
     null,
@@ -87,7 +87,7 @@ val previewCell1 = CellProductModel(
     "",
     null,
     null,
-    null
+    null,
 )
 
 val previewProduct2 = Product(
@@ -116,8 +116,8 @@ val previewProduct2 = Product(
             "Qualité",
             "https://driveimg1.intermarche.com/fr/Ressources/images/publication/19457.jpg",
             1,
-            ""
-        )
+            "",
+        ),
     ),
     imageUrl = null,
     familyId = 1,
@@ -132,8 +132,8 @@ val previewProduct2 = Product(
     standardProductScoreInnit = ProductScoreInnit(
         23f,
         "bad",
-        ScoreLevel("#FFBD24", null, null, null, null, null)
-    )
+        ScoreLevel("#FFBD24", null, null, null, null, null),
+    ),
 )
 
 val previewCell2 = CellProductModel(
@@ -151,7 +151,7 @@ val previewCell2 = CellProductModel(
     "",
     null,
     null,
-    null
+    null,
 )
 
 val previewProduct3 = Product(
@@ -180,8 +180,8 @@ val previewProduct3 = Product(
             "Qualité",
             "https://driveimg1.intermarche.com/fr/Ressources/images/publication/19457.jpg",
             1,
-            ""
-        )
+            "",
+        ),
     ),
     imageUrl = null,
     familyId = 1,
@@ -193,7 +193,7 @@ val previewProduct3 = Product(
     category = "CAT 2",
     isMarketPlace = false,
     addToCartRules = AddToCartRules(true, true, true, true, true),
-    standardProductScoreInnit = null
+    standardProductScoreInnit = null,
 )
 
 val previewCell3 = CellProductModel(
@@ -208,7 +208,7 @@ val previewCell3 = CellProductModel(
         Color.parseColor("#7a0d9b"),
         "2 + 1".toSpannable(),
         "gratuit".toSpannable(),
-        1
+        1,
     ),
     null,
     null,
@@ -216,7 +216,7 @@ val previewCell3 = CellProductModel(
     "Origine France",
     null,
     null,
-    null
+    null,
 )
 
 val previewProduct4 = Product(
@@ -252,8 +252,8 @@ val previewProduct4 = Product(
     standardProductScoreInnit = ProductScoreInnit(
         -1f,
         "bad",
-        ScoreLevel("#FFBD24", null, null, null, null, null)
-    )
+        ScoreLevel("#FFBD24", null, null, null, null, null),
+    ),
 )
 
 val previewCell4 = CellProductModel(
@@ -268,7 +268,7 @@ val previewCell4 = CellProductModel(
         Color.parseColor("#e30613"),
         "5€".toSpannable(),
         "de réduction immédiate".toSpannable(),
-        1
+        1,
     ),
     null,
     null,
@@ -276,7 +276,7 @@ val previewCell4 = CellProductModel(
     "",
     null,
     null,
-    null
+    null,
 )
 
 val previewCell5 = CellProductModel(
@@ -294,7 +294,7 @@ val previewCell5 = CellProductModel(
     "",
     null,
     null,
-    null
+    null,
 )
 
 val listPreviewCells =
@@ -307,19 +307,19 @@ val listenerCell: (actions: CellProductActions, cellProductModel: CellProductMod
 fun ListCellProducts(
     listProducts: List<CellProductModel>,
     isUserConnected: Boolean,
-    listener: (CellProductActions, CellProductModel) -> Unit
+    listener: (CellProductActions, CellProductModel) -> Unit,
 ) {
     LazyColumn {
         items(listProducts) { product ->
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .fillMaxHeight()
+                    .fillMaxHeight(),
             ) {
                 CellProduct(
                     cellModel = product,
                     shoppingListAllowed = isUserConnected,
-                    listener = listener
+                    listener = listener,
                 )
                 ItmDivider()
             }
@@ -333,7 +333,7 @@ fun PreviewLists() {
     ListCellProducts(
         listProducts = listPreviewCells,
         isUserConnected = true,
-        listener = listenerCell
+        listener = listenerCell,
     )
 }
 
@@ -346,7 +346,7 @@ private fun PreviewRenderings() {
             quantity = 1,
             quantityLabel = "1",
             strikeThroughPrice = null,
-            price = "7,43 €"
+            price = "7,43 €",
         )
     }
 
@@ -356,7 +356,7 @@ private fun PreviewRenderings() {
                 Box(modifier = Modifier.fillMaxSize()) {
                     CellProduct(
                         state = buildCellProductModel(it),
-                        listener = { _, _ -> }
+                        listener = { _, _ -> },
                     )
                 }
             }

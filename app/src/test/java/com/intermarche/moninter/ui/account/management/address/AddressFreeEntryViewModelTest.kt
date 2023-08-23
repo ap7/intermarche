@@ -44,7 +44,7 @@ class AddressFreeEntryViewModelTest {
             retrieveLocation = {},
             scope = AddressFreeEntryScope.ACCOUNT,
             viewModelScope = TestScope(testDispatcher),
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
     }
 
@@ -71,7 +71,7 @@ class AddressFreeEntryViewModelTest {
         // Then
         assertEquals(
             listOf(city to LabelHolder.StringData(city)),
-            viewModel.state.value?.cityOptions
+            viewModel.state.value?.cityOptions,
         )
     }
 

@@ -10,7 +10,7 @@ private const val CACHE_KEY_PREFIX = "GAS_PRICES_KEY_"
 
 class GasStationRepositoryImp(
     private val gasStationApi: GasStationApi,
-    private val cache: Cache<GasPricesForStation>
+    private val cache: Cache<GasPricesForStation>,
 ) : GasStationRepository {
     override suspend fun getPrices(storeId: String): Result<GasPricesForStation> {
         val cacheKey = "$CACHE_KEY_PREFIX$storeId"

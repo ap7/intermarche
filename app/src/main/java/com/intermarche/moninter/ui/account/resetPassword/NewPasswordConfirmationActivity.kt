@@ -42,7 +42,7 @@ class NewPasswordConfirmationActivity :
     override fun onSignInFailure() {
         displaySnackbar(
             messageRes = R.string.signin_email_error_dialog_unknown_msg,
-            duration = Snackbar.LENGTH_LONG
+            duration = Snackbar.LENGTH_LONG,
         )
     }
 }

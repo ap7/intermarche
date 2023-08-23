@@ -29,11 +29,11 @@ fun MoreMenu(
     actions: List<Pair<String, () -> Unit>>,
     modifier: Modifier = Modifier,
     contentDescription: String? = null,
-    iconModifier: Modifier = Modifier.size(24.dp)
+    iconModifier: Modifier = Modifier.size(24.dp),
 ) {
     var showMenu by remember { mutableStateOf(false) }
     Column(
-        modifier = modifier
+        modifier = modifier,
     ) {
         CompositionLocalProvider(LocalMinimumTouchTargetEnforcement provides false) {
             IconButton(onClick = { showMenu = true }) {
@@ -41,14 +41,14 @@ fun MoreMenu(
                     painter = painterResource(id = drawable.ic_more),
                     contentDescription = contentDescription,
                     tint = ItmColors.defaultTextColor,
-                    modifier = iconModifier
+                    modifier = iconModifier,
                 )
             }
         }
 
         DropdownMenu(
             expanded = showMenu,
-            onDismissRequest = { showMenu = false }
+            onDismissRequest = { showMenu = false },
         ) {
             actions.forEach { (label, action) ->
                 DropdownMenuItem(onClick = {
@@ -69,8 +69,8 @@ fun PresentMoreMenu() {
         MoreMenu(
             actions = listOf(
                 "Lorem" to {},
-                "Ipsum" to {}
-            )
+                "Ipsum" to {},
+            ),
         )
     }
 }

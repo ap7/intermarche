@@ -8,5 +8,5 @@ fun DeliveryMethod.PaymentOption.Method.toLabel() = MonInterApplication.getStrin
     when (this) {
         DeliveryMethod.PaymentOption.Method.CHECK -> R.string.payment_method_check
         DeliveryMethod.PaymentOption.Method.CARD -> R.string.payment_method_card
-    }
+    },
 )

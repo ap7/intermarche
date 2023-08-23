@@ -58,14 +58,14 @@ class AccountFAQDetailActivity : BaseActivity(R.layout.account_faq_detail_activi
             this,
             Observer {
                 openCustomTab(it)
-            }
+            },
         )
         viewModel.emailRedirection.observe(
             this,
             Observer {
                 val emailIntent = Intent(Intent.ACTION_SENDTO, Uri.fromParts("mailto", it, null))
                 startActivity(Intent.createChooser(emailIntent, "Email"))
-            }
+            },
         )
         viewModel.usabillaRedirection.observe(this, { forceLoadUsabilla(it) })
     }

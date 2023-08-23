@@ -33,7 +33,7 @@ object FlutterConfig {
 
     /*
     MethodChannel ANALYTICS
-    */
+     */
     // name
     const val CHANNEL_ANALYTICS = "com.intermarche.fluttermodule/analytics"
 

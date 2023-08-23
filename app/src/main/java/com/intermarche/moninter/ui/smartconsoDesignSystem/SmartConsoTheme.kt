@@ -27,11 +27,11 @@ fun SmartConsoTheme(content: @Composable () -> Unit) {
             primary = extInnit,
             secondary = extInnit,
             onSecondaryContainer = extInnit,
-            outline = extInnit
+            outline = extInnit,
         ),
         typography = itmThemeTypography,
         content = content,
-        shapes = itmThemeShapes
+        shapes = itmThemeShapes,
     )
 }
 
@@ -39,24 +39,24 @@ fun SmartConsoTheme(content: @Composable () -> Unit) {
 fun SmartConsoInfoCard(
     modifier: Modifier = Modifier,
     textContent: @Composable () -> Unit,
-    ctaContent: @Composable () -> Unit = {}
+    ctaContent: @Composable () -> Unit = {},
 ) {
     ItmOutlineCard(
         modifier = modifier.fillMaxWidth(),
-        containerColor = ItmColors.green50
+        containerColor = ItmColors.green50,
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(16.dp),
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(16.dp),
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Image(
                     painter = painterResource(id = R.drawable.ic_idea_conso),
                     contentDescription = null,
-                    modifier = Modifier.size(18.dp)
+                    modifier = Modifier.size(18.dp),
                 )
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     textContent.invoke()
                 }

@@ -56,7 +56,7 @@ class StoreECommerceServicesViewModelTest {
         val onTimesSlotsRequested = mock<(Store.AccessMode) -> Unit>()
         val viewModel = StoreECommerceServicesViewModel(
             listOf(shipping),
-            onTimesSlotsRequested = onTimesSlotsRequested
+            onTimesSlotsRequested = onTimesSlotsRequested,
         )
         // when
         viewModel.accessModes[0].onAccessModeClick()

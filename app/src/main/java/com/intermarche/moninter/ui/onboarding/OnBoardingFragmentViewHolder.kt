@@ -11,5 +11,5 @@ class OnBoardingFragmentViewHolder(
     val description: String,
     val firstCta: OnboardingTemplates.PageButton?,
     val secondCta: OnboardingTemplates.PageButton?,
-    val isNewFeatureBannerVisible: Boolean = false
+    val isNewFeatureBannerVisible: Boolean = false,
 ) : Parcelable

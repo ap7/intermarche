@@ -26,13 +26,14 @@ import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import javax.inject.Inject
 import timber.log.Timber
+import javax.inject.Inject
 
 class SmartConsoOnBoardingActivity :
     BaseSmartConsoActivity(R.layout.smart_conso_on_boarding_activity) {
 
     private val binding by bind<SmartConsoOnBoardingActivityBinding>(R.id.smart_conso_onboarding)
+
     @Inject
     lateinit var factory: SmartConsoOnBoardingViewModelFactory
     val viewModel by viewModels<SmartConsoOnBoardingViewModel> { factory }
@@ -61,9 +62,9 @@ class SmartConsoOnBoardingActivity :
             binding.pager.setPageTransformer(
                 MarginPageTransformer(
                     this@SmartConsoOnBoardingActivity.convertDpToPixel(
-                        8
-                    )
-                )
+                        8,
+                    ),
+                ),
             )
             TabLayoutMediator(binding.indicator, binding.pager) { tab, _ ->
                 tab.select()
@@ -79,13 +80,13 @@ class SmartConsoOnBoardingActivity :
                 } else {
                     goToQuestionnaire()
                 }
-            }
+            },
         )
         viewModel.skipClicked.observe(
             this,
             Observer {
                 goToQuestionnaire()
-            }
+            },
         )
     }
 
@@ -95,10 +96,10 @@ class SmartConsoOnBoardingActivity :
                 this,
                 smartConsoPreferences = (
                     intent.getParcelableExtra(
-                        SmartConsoPreferencesQuestionnaireActivity.SMART_CONSO_PREFERENCES_KEY
+                        SmartConsoPreferencesQuestionnaireActivity.SMART_CONSO_PREFERENCES_KEY,
                     ) as? SmartConsoPreferences
-                    )
-            )
+                    ),
+            ),
         )
         finish()
     }
@@ -132,14 +133,14 @@ class SmartConsoOnBoardingActivity :
                 source.intentFor<ConsoMieuxPrefsActivity>().apply {
                     putExtra(
                         SmartConsoPreferencesQuestionnaireActivity.SMART_CONSO_PREFERENCES_KEY,
-                        smartConsoPreferences
+                        smartConsoPreferences,
                     )
                 }
             } else {
                 source.intentFor<SmartConsoOnBoardingActivity>().apply {
                     putExtra(
                         SmartConsoPreferencesQuestionnaireActivity.SMART_CONSO_PREFERENCES_KEY,
-                        smartConsoPreferences
+                        smartConsoPreferences,
                     )
                 }
             }
@@ -149,7 +150,7 @@ class SmartConsoOnBoardingActivity :
 
 class SmartConsoOnBoardingAdapter(fragmentActivity: FragmentActivity) :
     FragmentStateAdapter(fragmentActivity) {
-    private val fragments: List<ONBARDING_FRAGEMENT> =
+    private val fragments: List<OnbardingFragement> =
         listOf(BETA, SCROLL, SHAKE, THEMES).filter { it.enabled }
 
     override fun getItemCount(): Int = fragments.size
@@ -161,26 +162,26 @@ class SmartConsoOnBoardingAdapter(fragmentActivity: FragmentActivity) :
     fun getItem(position: Int) = fragments[position]
 }
 
-sealed class ONBARDING_FRAGEMENT(
+sealed class OnbardingFragement(
     val layout: Int,
     val screenName: String?,
-    val enabled: Boolean = true
+    val enabled: Boolean = true,
 )
 
-object BETA : ONBARDING_FRAGEMENT(
+object BETA : OnbardingFragement(
     layout = R.layout.smart_conso_beta_onboarding_fragment,
-    screenName = SCREEN_TUTO_BETA_SMART_CONSO
+    screenName = SCREEN_TUTO_BETA_SMART_CONSO,
 )
 
 object SHAKE :
-    ONBARDING_FRAGEMENT(layout = R.layout.smart_conso_shake_onboarding_fragment, screenName = null)
+    OnbardingFragement(layout = R.layout.smart_conso_shake_onboarding_fragment, screenName = null)
 
-object SCROLL : ONBARDING_FRAGEMENT(
+object SCROLL : OnbardingFragement(
     layout = R.layout.smart_conso_scroll_layout,
-    screenName = SCREEN_TUTO_SCROLL_SMART_CONSO
+    screenName = SCREEN_TUTO_SCROLL_SMART_CONSO,
 )
 
-object THEMES : ONBARDING_FRAGEMENT(
+object THEMES : OnbardingFragement(
     layout = R.layout.smart_conso_themes_layout,
-    screenName = SCREEN_TUTO_THEMES_SMART_CONSO
+    screenName = SCREEN_TUTO_THEMES_SMART_CONSO,
 )

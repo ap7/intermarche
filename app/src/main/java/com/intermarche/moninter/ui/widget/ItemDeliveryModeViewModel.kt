@@ -6,5 +6,5 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
 class ItemDeliveryModeViewModel(
     override val layout: Int = R.layout.header_item_delivery_mode,
-    override val variable: Int = BR.viewModel
+    override val variable: Int = BR.viewModel,
 ) : AutobindedViewModel

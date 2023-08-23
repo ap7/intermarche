@@ -19,7 +19,7 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.launch
 
 class RequestCellPhoneViewModelFactory(
-    private val updateAccountInformationsUseCase: UpdateAccountInformationsUseCase
+    private val updateAccountInformationsUseCase: UpdateAccountInformationsUseCase,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return RequestCellPhoneViewModel(updateAccountInformationsUseCase) as T
@@ -29,7 +29,7 @@ class RequestCellPhoneViewModelFactory(
 class RequestCellPhoneViewModel(
     private val updateAccountInformationsUseCase: UpdateAccountInformationsUseCase,
     val validator: FormValidator = FormValidator(),
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     private val _singleEvent = MutableSharedFlow<SingleEvent>()

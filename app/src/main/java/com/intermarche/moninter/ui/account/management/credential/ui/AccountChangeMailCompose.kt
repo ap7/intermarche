@@ -36,14 +36,14 @@ import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 fun AccountChangeMailForm(
     form: AccountChangeMailForm,
     onEmailInputChange: (String) -> Unit = {},
-    onChangeMailClick: () -> Unit = {}
+    onChangeMailClick: () -> Unit = {},
 ) {
     val focusManager = LocalFocusManager.current
 
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 24.dp, vertical = 32.dp)
+            .padding(horizontal = 24.dp, vertical = 32.dp),
     ) {
         OutlinedTextField(
             modifier = Modifier
@@ -57,7 +57,7 @@ fun AccountChangeMailForm(
             keyboardOptions = KeyboardOptions.Default.copy(
                 autoCorrect = false,
                 keyboardType = KeyboardType.Email,
-                imeAction = ImeAction.Send
+                imeAction = ImeAction.Send,
             ),
             keyboardActions = KeyboardActions(onSend = {
                 focusManager.clearFocus(true)
@@ -67,32 +67,32 @@ fun AccountChangeMailForm(
             }),
             colors = TextFieldDefaults.outlinedTextFieldColors(
                 focusedBorderColor = ItmColors.grey500,
-                focusedLabelColor = ItmColors.grey500
+                focusedLabelColor = ItmColors.grey500,
 
-            )
+            ),
         )
 
         Box(
             modifier = Modifier
-                .fillMaxWidth()
+                .fillMaxWidth(),
         ) {
             // Error message not yet supported
             form.errorMessage?.takeUnless { form.isInputValid }?.let {
                 Box(
                     modifier = Modifier
                         .defaultMinSize(minHeight = 16.dp)
-                        .padding(start = 16.dp, end = 12.dp)
+                        .padding(start = 16.dp, end = 12.dp),
                 ) {
                     CompositionLocalProvider(
                         LocalTextStyle provides LocalTextStyle.current.copy(
                             fontSize = 12.sp,
-                            color = MaterialTheme.colorScheme.error
-                        )
+                            color = MaterialTheme.colorScheme.error,
+                        ),
                     ) {
                         Text(
                             stringResource(id = it),
                             maxLines = 3,
-                            overflow = TextOverflow.Ellipsis
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
@@ -107,7 +107,7 @@ fun AccountChangeMailForm(
                         onChangeMailClick()
                     }
                 },
-                labelString = stringResource(string.account_profile_cta).uppercase()
+                labelString = stringResource(string.account_profile_cta).uppercase(),
             )
         }
     }
@@ -129,8 +129,8 @@ private fun PreviewAccountChangeMailFormError() {
             AccountChangeMailForm(
                 emailInput = "testTest",
                 isInputValid = false,
-                errorMessage = R.string.signup_error_invalid_email
-            )
+                errorMessage = R.string.signup_error_invalid_email,
+            ),
         )
     }
 }
@@ -143,8 +143,8 @@ private fun PreviewAccountChangeMailFormLoading() {
             AccountChangeMailForm(
                 emailInput = "test@test.fr",
                 isInputValid = true,
-                isLoading = true
-            )
+                isLoading = true,
+            ),
         )
     }
 }

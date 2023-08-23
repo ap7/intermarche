@@ -30,7 +30,7 @@ class AccountDiscountCodeViewModel(
     val code: BenefitCode,
     private val onShowDetails: (BenefitCode) -> Unit,
     override val layout: Int = R.layout.account_discount_code_item,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
     @DrawableRes
     val image: Int = when {
@@ -54,7 +54,7 @@ class AccountDiscountCodeViewModel(
             AMOUNT -> PriceFormatter.format(
                 currency = currency,
                 price = code.discountAmount,
-                round = true
+                round = true,
             )
             PERCENTAGE -> "${code.discountAmount.roundToInt()}%"
         }
@@ -77,7 +77,7 @@ class AccountDiscountCodeViewModel(
             R.drawable.ic_mode_de_livraison,
             R.drawable.ic_drive_pieton,
             R.drawable.ic_drive,
-            R.drawable.ic_drive_24
+            R.drawable.ic_drive_24,
         )
         SHIPPING -> listOf(R.drawable.ic_mode_de_livraison)
         PICKUP -> listOf(R.drawable.ic_drive_pieton)
@@ -92,7 +92,7 @@ class AccountDiscountCodeViewModel(
             DRIVE, DRIVELIGHT, DRIVESOLO -> R.string.delivery_access_mode_drive
             DRIVE24 -> R.string.delivery_access_mode_drive24
             else -> R.string.account_discounts_codes_all_access_modes
-        }
+        },
     )
 
     fun getApplicationPeriod(context: Context): CharSequence? {
@@ -102,7 +102,7 @@ class AccountDiscountCodeViewModel(
         return context.getString(
             string.account_discount_code_application_period,
             DateFormatter.format(start),
-            DateFormatter.format(end)
+            DateFormatter.format(end),
         )
     }
 
@@ -111,7 +111,7 @@ class AccountDiscountCodeViewModel(
     fun onCopyToClipboard(context: Context) {
         context.copyToClipboard(
             context.getString(R.string.account_discount_code_clipboard_label),
-            discountCode
+            discountCode,
         )
         Toast.makeText(context, R.string.account_discount_code_clipboard_success, Toast.LENGTH_LONG)
             .show()
@@ -121,7 +121,7 @@ class AccountDiscountCodeViewModel(
         val contents = context.getString(
             R.string.account_discount_code_share_intent,
             discountCode,
-            getTitle(context)
+            getTitle(context),
         )
         val title = context.getString(R.string.account_discount_code_share_intent_title)
         context.shareText(contents, title)

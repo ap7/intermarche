@@ -13,24 +13,24 @@ interface SmartConsoPreferencesRepository {
      */
     fun getSmartConsoPreferencesResponse(
         accountId: String,
-        questionnaireId: Int
+        questionnaireId: Int,
     ): Single<Pair<SmartConsoPreferences, Boolean>>
 
     fun insertNewAnswersInDb(
         synced: Boolean,
         items: List<SmartConsoPreferencesAnsweredValue>,
-        accountId: String
+        accountId: String,
     ): Completable
 
     fun sendStoredSmartConsoPreferencesResponses(
         accountId: String,
-        questionnaireId: Int
+        questionnaireId: Int,
     ): Single<Boolean>
 
     fun sendSmartConsoPreferencesResponse(
         accountId: String,
         questionnaireId: Int,
-        questionnaireAnsweredValue: List<SmartConsoPreferencesAnsweredValue>
+        questionnaireAnsweredValue: List<SmartConsoPreferencesAnsweredValue>,
     ): Single<SmartConsoPreferences>
 
     fun deletePreferences(accountId: String, questionnaireId: Int): Completable

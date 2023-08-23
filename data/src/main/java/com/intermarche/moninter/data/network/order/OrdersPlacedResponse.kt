@@ -31,14 +31,14 @@ data class OrdersPlacedResponse(@SerializedName("commandes") val orders: List<Or
         @SerializedName("totalBonsAchat") val totalBonsAchat: Double,
         @SerializedName("totalCodeReduction") val totalCodeReduction: Double,
         @SerializedName("urlFacture") val invoiceUrl: String?,
-        @SerializedName("dateAnnulation") val cancellationDateTime: ZonedDateTime? = null
+        @SerializedName("dateAnnulation") val cancellationDateTime: ZonedDateTime? = null,
     ) {
 
         @Keep
         data class TimeSlotJson(
             @SerializedName("date") val date: String?,
             @SerializedName("heureDebut") val start: String?,
-            @SerializedName("heureFin") val end: String?
+            @SerializedName("heureFin") val end: String?,
         )
 
         @Keep
@@ -49,7 +49,7 @@ data class OrdersPlacedResponse(@SerializedName("commandes") val orders: List<Or
             @SerializedName("commune") val city: String,
             @SerializedName("region") val region: String,
             @SerializedName("enseigne") val tradeName: String,
-            @SerializedName("vocation") val model: String?
+            @SerializedName("vocation") val model: String?,
         )
 
         @Keep
@@ -66,7 +66,7 @@ data class OrdersPlacedResponse(@SerializedName("commandes") val orders: List<Or
             @SerializedName("pviIncrement") val quantityIncrement: Int,
             @SerializedName("poidsMinimum") val firstQuantityIncrement: Int,
             @SerializedName("quantite") val quantityIncrementCount: Int,
-            @SerializedName("montant") val amountPaid: Double
+            @SerializedName("montant") val amountPaid: Double,
         )
     }
 }

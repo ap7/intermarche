@@ -13,7 +13,6 @@ import com.intermarche.moninter.domain.coupon.CouponType.REFUND_PRODUCT
 import com.intermarche.moninter.domain.coupon.CouponType.SPECIAL_OPERATION
 import com.intermarche.moninter.domain.coupon.CouponType.SPONSORSHIP_GODSON
 import com.intermarche.moninter.domain.coupon.CouponType.SPONSORSHIP_SPONSOR
-import java.util.Locale
 import org.junit.Before
 import org.junit.Ignore
 import org.junit.Test
@@ -21,6 +20,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])

@@ -49,13 +49,13 @@ import com.intermarche.moninter.ui.product.productcell.PresentCumbersomeCellProd
 @Composable
 fun MainDesignSystemView(
     view: ComposeView,
-    onClickOldGraphicCharter: () -> Unit
+    onClickOldGraphicCharter: () -> Unit,
 ) {
     MonInterTheme {
         Column(
             modifier = Modifier
                 .background(ItmColors.white)
-                .fillMaxSize()
+                .fillMaxSize(),
         ) {
             TopAppBarBack(
                 onBack = { (view.parent as ViewGroup).removeView(view) },
@@ -68,15 +68,15 @@ fun MainDesignSystemView(
                                     view.setContent {
                                         MainDesignSystemView(
                                             view,
-                                            {}
+                                            {},
                                         )
                                     }
-                                }
+                                },
                             )
                         }
                     }
                 },
-                titleRes = R.string.debug_designsystem_title
+                titleRes = R.string.debug_designsystem_title,
             )
 
             Column(
@@ -84,38 +84,41 @@ fun MainDesignSystemView(
                 modifier = Modifier
                     .background(ItmColors.white)
                     .verticalScroll(rememberScrollState())
-                    .padding(16.dp)
+                    .padding(16.dp),
             ) {
                 var expandFoundations by remember { mutableStateOf(false) }
 
                 ToggleSection(
                     label = "Foundations",
                     expanded = expandFoundations,
-                    onExpand = { expandFoundations = !expandFoundations }
+                    onExpand = { expandFoundations = !expandFoundations },
                 ) {
-                    if (!it) TextContentLR(labelString = "Colors, Typography")
-                    else Column(
-                        verticalArrangement = Arrangement.spacedBy(16.dp)
-                    ) {
-                        var expandColors = remember { mutableStateOf(false) }
-                        ToggleSection(
-                            label = "Colors",
-                            expanded = expandColors.value,
-                            onExpand = { expandColors.value = !expandColors.value }
+                    if (!it) {
+                        TextContentLR(labelString = "Colors, Typography")
+                    } else {
+                        Column(
+                            verticalArrangement = Arrangement.spacedBy(16.dp),
                         ) {
-                            if (it) {
-                                PresentColors()
+                            var expandColors = remember { mutableStateOf(false) }
+                            ToggleSection(
+                                label = "Colors",
+                                expanded = expandColors.value,
+                                onExpand = { expandColors.value = !expandColors.value },
+                            ) {
+                                if (it) {
+                                    PresentColors()
+                                }
                             }
-                        }
 
-                        var expandTypography = remember { mutableStateOf(false) }
-                        ToggleSection(
-                            label = "Typography",
-                            expanded = expandTypography.value,
-                            onExpand = { expandTypography.value = !expandTypography.value }
-                        ) {
-                            if (it) {
-                                PresentTypography()
+                            var expandTypography = remember { mutableStateOf(false) }
+                            ToggleSection(
+                                label = "Typography",
+                                expanded = expandTypography.value,
+                                onExpand = { expandTypography.value = !expandTypography.value },
+                            ) {
+                                if (it) {
+                                    PresentTypography()
+                                }
                             }
                         }
                     }
@@ -125,110 +128,112 @@ fun MainDesignSystemView(
                 ToggleSection(
                     label = "Atoms",
                     expanded = expandAtoms,
-                    onExpand = { expandAtoms = !expandAtoms }
+                    onExpand = { expandAtoms = !expandAtoms },
                 ) {
                     if (!it) {
                         TextContentLR(
-                            labelString = "Badges, Buttons, Radio buttons, Switches, Text Fields"
+                            labelString = "Badges, Buttons, Radio buttons, Switches, Text Fields",
                         )
-                    } else Column(
-                        verticalArrangement = Arrangement.spacedBy(16.dp)
-                    ) {
-                        TextTitle2(labelString = "Badges")
-                        Row {
-                            ItmFilterChips(
-                                "Chips Selected",
-                                onClick = {},
-                                state = ChipsState.SELECTED
-                            )
-                            Spacer(Modifier.width(8.dp))
-                            ItmFilterChips(
-                                "Chips Enabled",
-                                onClick = {},
-                                state = ChipsState.ENABLED
-                            )
-                            Spacer(Modifier.width(8.dp))
-                            ItmFilterChips(
-                                "Chips Disabled",
-                                onClick = {},
-                                state = ChipsState.DISABLED
-                            )
-                        }
-
-                        TextTitle2("Buttons")
-
-                        ItmFilledButton(labelString = "Primary", onClick = {})
-                        ItmTextButton(
-                            onClick = {},
-                            labelString = "Secondary disabled",
-                            enabled = false
-                        )
-                        ItmTextButton(onClick = {}, labelString = "Secondary", enabled = true)
-
-                        val checkedState = remember { mutableStateOf(true) }
-                        Row {
-                            TextContentMR(
-                                labelString = "Switch",
-                                modifier = Modifier.weight(1f)
-                            )
-                            ItmSwitch(
-                                checked = checkedState.value,
-                                onCheckedChange = { checkedState.value = it }
-                            )
-                        }
-
-                        Row {
-                            TextContentMR(
-                                labelString = "Switch disabled",
-                                modifier = Modifier.weight(1f)
-                            )
-                            ItmSwitch(
-                                checked = checkedState.value,
-                                enabled = false,
-                                onCheckedChange = { checkedState.value = it }
-                            )
-                        }
-
-                        ItmRadioButton(
-                            isSelected = checkedState.value,
-                            labelString = "Radio button",
-                            onSelected = { checkedState.value = true }
-                        )
-
-                        ItmRadioButton(
-                            isSelected = checkedState.value,
-                            labelString = "Radio button disabled",
-                            enabled = false,
-                            onSelected = { checkedState.value = true }
-                        )
-
-                        ItmOutlinedRadioButton(
-                            isSelected = checkedState.value,
-                            labelString = "Radio button disabled",
-                            enabled = false,
-                            onSelected = { checkedState.value = true }
-                        )
-
-                        SecondaryDesignSystemView(
-                            title = "Text fields (outlined)",
-                            view = view
-                        ) { PresentOutlinedTextFields() }
-
-                        SecondaryDesignSystemView(
-                            title = "Text fields (filled)",
-                            view = view
-                        ) { PresentFilledTextFields() }
-
-                        var toggleSection by remember { mutableStateOf(false) }
-                        ToggleSection(
-                            label = "ToggleSection",
-                            expanded = toggleSection,
-                            onExpand = { toggleSection = !toggleSection }
+                    } else {
+                        Column(
+                            verticalArrangement = Arrangement.spacedBy(16.dp),
                         ) {
-                            if (it) {
-                                TextContentMR("Expanded")
-                            } else {
-                                TextContentMR("Wraped")
+                            TextTitle2(labelString = "Badges")
+                            Row {
+                                ItmFilterChips(
+                                    "Chips Selected",
+                                    onClick = {},
+                                    state = ChipsState.SELECTED,
+                                )
+                                Spacer(Modifier.width(8.dp))
+                                ItmFilterChips(
+                                    "Chips Enabled",
+                                    onClick = {},
+                                    state = ChipsState.ENABLED,
+                                )
+                                Spacer(Modifier.width(8.dp))
+                                ItmFilterChips(
+                                    "Chips Disabled",
+                                    onClick = {},
+                                    state = ChipsState.DISABLED,
+                                )
+                            }
+
+                            TextTitle2("Buttons")
+
+                            ItmFilledButton(labelString = "Primary", onClick = {})
+                            ItmTextButton(
+                                onClick = {},
+                                labelString = "Secondary disabled",
+                                enabled = false,
+                            )
+                            ItmTextButton(onClick = {}, labelString = "Secondary", enabled = true)
+
+                            val checkedState = remember { mutableStateOf(true) }
+                            Row {
+                                TextContentMR(
+                                    labelString = "Switch",
+                                    modifier = Modifier.weight(1f),
+                                )
+                                ItmSwitch(
+                                    checked = checkedState.value,
+                                    onCheckedChange = { checkedState.value = it },
+                                )
+                            }
+
+                            Row {
+                                TextContentMR(
+                                    labelString = "Switch disabled",
+                                    modifier = Modifier.weight(1f),
+                                )
+                                ItmSwitch(
+                                    checked = checkedState.value,
+                                    enabled = false,
+                                    onCheckedChange = { checkedState.value = it },
+                                )
+                            }
+
+                            ItmRadioButton(
+                                isSelected = checkedState.value,
+                                labelString = "Radio button",
+                                onSelected = { checkedState.value = true },
+                            )
+
+                            ItmRadioButton(
+                                isSelected = checkedState.value,
+                                labelString = "Radio button disabled",
+                                enabled = false,
+                                onSelected = { checkedState.value = true },
+                            )
+
+                            ItmOutlinedRadioButton(
+                                isSelected = checkedState.value,
+                                labelString = "Radio button disabled",
+                                enabled = false,
+                                onSelected = { checkedState.value = true },
+                            )
+
+                            SecondaryDesignSystemView(
+                                title = "Text fields (outlined)",
+                                view = view,
+                            ) { PresentOutlinedTextFields() }
+
+                            SecondaryDesignSystemView(
+                                title = "Text fields (filled)",
+                                view = view,
+                            ) { PresentFilledTextFields() }
+
+                            var toggleSection by remember { mutableStateOf(false) }
+                            ToggleSection(
+                                label = "ToggleSection",
+                                expanded = toggleSection,
+                                onExpand = { toggleSection = !toggleSection },
+                            ) {
+                                if (it) {
+                                    TextContentMR("Expanded")
+                                } else {
+                                    TextContentMR("Wraped")
+                                }
                             }
                         }
                     }
@@ -237,25 +242,27 @@ fun MainDesignSystemView(
                     ToggleSection(
                         label = "Molecules",
                         expanded = expandMolecules,
-                        onExpand = { expandMolecules = !expandMolecules }
+                        onExpand = { expandMolecules = !expandMolecules },
                     ) {
                         if (!it) {
                             TextContentLR(labelString = "Dialogs, Toast")
-                        } else Column(
-                            verticalArrangement = Arrangement.spacedBy(16.dp)
-                        ) {
-                            SecondaryDesignSystemView(
-                                title = "Dialogs",
-                                view = view
-                            ) { PresentDialogs() }
+                        } else {
+                            Column(
+                                verticalArrangement = Arrangement.spacedBy(16.dp),
+                            ) {
+                                SecondaryDesignSystemView(
+                                    title = "Dialogs",
+                                    view = view,
+                                ) { PresentDialogs() }
 
-                            ItmRatingGlobal(rating = 3.7F, globalLabel = "(3.7/5) Avis")
-                            ItmRatingPost(
-                                rating = 3.7F,
-                                postName = "Constance",
-                                postDate = "posté le 01/11/2022",
-                                comment = "Comment"
-                            )
+                                ItmRatingGlobal(rating = 3.7F, globalLabel = "(3.7/5) Avis")
+                                ItmRatingPost(
+                                    rating = 3.7F,
+                                    postName = "Constance",
+                                    postDate = "posté le 01/11/2022",
+                                    comment = "Comment",
+                                )
+                            }
                         }
                     }
 
@@ -263,55 +270,57 @@ fun MainDesignSystemView(
                     ToggleSection(
                         label = "Organisms",
                         expanded = expandOrganismes,
-                        onExpand = { expandOrganismes = !expandOrganismes }
+                        onExpand = { expandOrganismes = !expandOrganismes },
                     ) {
                         if (!it) {
                             TextContentLR(
-                                labelString = "Product Cell, Bars, Empty states, More Menu, Dialog products list"
+                                labelString = "Product Cell, Bars, Empty states, More Menu, Dialog products list",
                             )
-                        } else Column(
-                            verticalArrangement = Arrangement.spacedBy(16.dp)
-                        ) {
-                            SecondaryDesignSystemView(
-                                title = "Tuiles Produit “Panier“",
-                                view = view
+                        } else {
+                            Column(
+                                verticalArrangement = Arrangement.spacedBy(16.dp),
                             ) {
-                                PresentCartCellProduct()
-                            }
-                            SecondaryDesignSystemView(
-                                title = "Tuiles Produit “Alternative History“",
-                                view = view
-                            ) {
-                                PresentAlternativeHistoryCellProduct()
-                            }
-                            SecondaryDesignSystemView(
-                                title = "Tuiles Produit “Encombrants“",
-                                view = view
-                            ) {
-                                PresentCumbersomeCellProduct()
-                            }
+                                SecondaryDesignSystemView(
+                                    title = "Tuiles Produit “Panier“",
+                                    view = view,
+                                ) {
+                                    PresentCartCellProduct()
+                                }
+                                SecondaryDesignSystemView(
+                                    title = "Tuiles Produit “Alternative History“",
+                                    view = view,
+                                ) {
+                                    PresentAlternativeHistoryCellProduct()
+                                }
+                                SecondaryDesignSystemView(
+                                    title = "Tuiles Produit “Encombrants“",
+                                    view = view,
+                                ) {
+                                    PresentCumbersomeCellProduct()
+                                }
 
-                            TopAppBarBack(onBack = {}, titleString = "TopAppBarBack")
+                                TopAppBarBack(onBack = {}, titleString = "TopAppBarBack")
 
-                            SecondaryDesignSystemView(
-                                title = "Empty states",
-                                view = view
-                            ) { PresentEmptyStates() }
-                            SecondaryDesignSystemView(title = "More menu", view = view) {
-                                PresentMoreMenu()
-                            }
-                            SecondaryDesignSystemView(
-                                title = "Dialog avec liste de produits",
-                                view = view
-                            ) {
-                                PresentDialogProductList()
-                            }
+                                SecondaryDesignSystemView(
+                                    title = "Empty states",
+                                    view = view,
+                                ) { PresentEmptyStates() }
+                                SecondaryDesignSystemView(title = "More menu", view = view) {
+                                    PresentMoreMenu()
+                                }
+                                SecondaryDesignSystemView(
+                                    title = "Dialog avec liste de produits",
+                                    view = view,
+                                ) {
+                                    PresentDialogProductList()
+                                }
 
-                            SecondaryDesignSystemView(
-                                title = "Badge Promotion",
-                                view = view
-                            ) {
-                                PresentBenefits()
+                                SecondaryDesignSystemView(
+                                    title = "Badge Promotion",
+                                    view = view,
+                                ) {
+                                    PresentBenefits()
+                                }
                             }
                         }
                     }
@@ -320,7 +329,7 @@ fun MainDesignSystemView(
                 ItmTextButton(
                     labelRes = R.string.debug_graphical_charter_title,
                     onClick = onClickOldGraphicCharter,
-                    modifier = Modifier.padding(16.dp)
+                    modifier = Modifier.padding(16.dp),
                 )
             }
         }
@@ -331,7 +340,7 @@ fun MainDesignSystemView(
 private fun SecondaryDesignSystemView(
     title: String,
     view: ComposeView,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     ItmTextButton(
         labelString = title,
@@ -341,16 +350,16 @@ private fun SecondaryDesignSystemView(
                     Column(
                         modifier = Modifier
                             .background(ItmColors.white)
-                            .verticalScroll(rememberScrollState())
+                            .verticalScroll(rememberScrollState()),
                     ) {
                         TopAppBarBack(
                             { view.setContent { MainDesignSystemView(view, {}) } },
-                            title
+                            title,
                         )
                         content()
                     }
                 }
             }
-        }
+        },
     )
 }

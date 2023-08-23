@@ -9,7 +9,7 @@ open class HomeShopItemViewHolder(
     val imageUrl: String?,
     override val layout: Int = R.layout.home_slider_item,
     override val variable: Int = BR.model,
-    val onItemClick: (() -> Unit)? = null
+    val onItemClick: (() -> Unit)? = null,
 ) : AutobindedViewModel {
     fun onItemClick() {
         onItemClick?.invoke()

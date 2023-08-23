@@ -13,5 +13,5 @@ data class ShoppingList(val shoppingList: List<ShoppingListItem>) : Parcelable
 data class ShoppingListItem(
     val listId: Int,
     val libelle: String,
-    val nbProduct: Int
+    val nbProduct: Int,
 ) : Parcelable

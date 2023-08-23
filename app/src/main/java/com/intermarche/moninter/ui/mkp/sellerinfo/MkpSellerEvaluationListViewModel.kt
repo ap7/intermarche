@@ -10,14 +10,14 @@ import com.intermarche.moninter.domain.mkpsellerinfo.MkpSellerEvaluation
 import kotlinx.coroutines.launch
 
 class MkpSellerEvaluationListViewModelFactoryBuilder(
-    val getMkpSellerEvaluationsUseCase: GetMkpSellerEvaluationsUseCase
+    val getMkpSellerEvaluationsUseCase: GetMkpSellerEvaluationsUseCase,
 ) {
     fun buildFactory(sellerId: String): ViewModelProvider.Factory {
         return object : ViewModelProvider.Factory {
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 return MkpSellerEvaluationListViewModel(
                     sellerId,
-                    getMkpSellerEvaluationsUseCase
+                    getMkpSellerEvaluationsUseCase,
                 ) as T
             }
         }
@@ -26,10 +26,10 @@ class MkpSellerEvaluationListViewModelFactoryBuilder(
 
 class MkpSellerEvaluationListViewModel(
     val sellerId: String,
-    private val getMkpSellerEvaluationsUseCase: GetMkpSellerEvaluationsUseCase
+    private val getMkpSellerEvaluationsUseCase: GetMkpSellerEvaluationsUseCase,
 ) : ViewModel() {
     private val _state: MutableLiveData<MkpSellerEvaluationListState> = MutableLiveData(
-        MkpSellerEvaluationListState.Init
+        MkpSellerEvaluationListState.Init,
     )
     val state: LiveData<MkpSellerEvaluationListState> = _state
 
@@ -46,24 +46,25 @@ class MkpSellerEvaluationListViewModel(
         viewModelScope.launch {
             if (_state.value != MkpSellerEvaluationListState.Init) {
                 _state.value = MkpSellerEvaluationListState.Loading(
-                    reviews = _state.value?.evaluations ?: emptyList()
+                    reviews = _state.value?.evaluations ?: emptyList(),
                 )
             }
             getMkpSellerEvaluationsUseCase.getMkpSellerEvaluations(
                 sellerId = sellerId,
-                lastPage
+                lastPage,
             )
                 .onSuccess {
                     val lastEvaluation = _state.value?.evaluations ?: emptyList()
                     evaluationLoaded += it.pageCount
                     _state.value =
-                        if (it.evaluations.isEmpty() && lastEvaluation.isEmpty())
+                        if (it.evaluations.isEmpty() && lastEvaluation.isEmpty()) {
                             MkpSellerEvaluationListState.EmptyState
-                        else
+                        } else {
                             MkpSellerEvaluationListState.ReviewList(
                                 reviews = lastEvaluation + it.evaluations,
-                                allLoaded = evaluationLoaded == it.totalCount || it.evaluations.isEmpty()
+                                allLoaded = evaluationLoaded == it.totalCount || it.evaluations.isEmpty(),
                             )
+                        }
                     lastPage += 1
                     totalCount = it.totalCount
                 }.onFailure {
@@ -78,7 +79,7 @@ sealed class MkpSellerEvaluationListState(
     val evaluations: List<MkpSellerEvaluation> = emptyList(),
     val isLoading: Boolean,
     val error: Throwable? = null,
-    val allEvaluationLoaded: Boolean = false
+    val allEvaluationLoaded: Boolean = false,
 ) {
     object Init : MkpSellerEvaluationListState(isLoading = true)
 
@@ -86,8 +87,10 @@ sealed class MkpSellerEvaluationListState(
         MkpSellerEvaluationListState(evaluations = reviews, true, null, false)
 
     object EmptyState : MkpSellerEvaluationListState(
-        emptyList(), false, null,
-        true
+        emptyList(),
+        false,
+        null,
+        true,
     )
 
     data class ReviewList(val reviews: List<MkpSellerEvaluation>, val allLoaded: Boolean) :

@@ -31,21 +31,21 @@ class Data {
             acceptedPaymentCards = listOf(
                 DeliveryMethod.PaymentOption.PaymentCard.CB,
                 DeliveryMethod.PaymentOption.PaymentCard.VISA,
-                DeliveryMethod.PaymentOption.PaymentCard.MASTERCARD
-            )
+                DeliveryMethod.PaymentOption.PaymentCard.MASTERCARD,
+            ),
         )
 
         val day1 by lazy {
             DeliveryMethod.Day(
                 date = LocalDate.parse("2017-11-22", DateTimeFormatter.ISO_LOCAL_DATE),
-                timeSlots = mutableListOf(slot11, slot12, slot13)
+                timeSlots = mutableListOf(slot11, slot12, slot13),
             )
         }
 
         private val day2 by lazy {
             DeliveryMethod.Day(
                 date = date2,
-                timeSlots = mutableListOf(slot21, slot22, slot23)
+                timeSlots = mutableListOf(slot21, slot22, slot23),
             )
         }
 
@@ -60,7 +60,7 @@ class Data {
                 status = DeliveryMethod.TimeSlot.Status.UNAVAILABLE,
                 freeShipping = true,
                 rayonTimeSlots = emptyList(),
-                minFees = null
+                minFees = null,
             )
         }
 
@@ -75,7 +75,7 @@ class Data {
                 type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                 status = DeliveryMethod.TimeSlot.Status.FULL,
                 freeShipping = true,
-                rayonTimeSlots = emptyList()
+                rayonTimeSlots = emptyList(),
             )
         }
 
@@ -90,7 +90,7 @@ class Data {
                 type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                 status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
                 freeShipping = true,
-                rayonTimeSlots = emptyList()
+                rayonTimeSlots = emptyList(),
             )
         }
 
@@ -105,7 +105,7 @@ class Data {
                 type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                 status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
                 freeShipping = true,
-                rayonTimeSlots = emptyList()
+                rayonTimeSlots = emptyList(),
             )
         }
 
@@ -120,7 +120,7 @@ class Data {
                 type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                 status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
                 freeShipping = true,
-                rayonTimeSlots = emptyList()
+                rayonTimeSlots = emptyList(),
             )
         }
 
@@ -135,21 +135,21 @@ class Data {
                 type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                 status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
                 freeShipping = true,
-                rayonTimeSlots = emptyList()
+                rayonTimeSlots = emptyList(),
             )
         }
 
         private val day3 by lazy {
             DeliveryMethod.Day(
                 date = date1,
-                timeSlots = mutableListOf(slot31, slot32, slot33, slot34)
+                timeSlots = mutableListOf(slot31, slot32, slot33, slot34),
             )
         }
 
         private val day4 by lazy {
             DeliveryMethod.Day(
                 date = date2,
-                timeSlots = mutableListOf(slot41, slot42, slot43)
+                timeSlots = mutableListOf(slot41, slot42, slot43),
             )
         }
 
@@ -164,7 +164,7 @@ class Data {
                 type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                 status = DeliveryMethod.TimeSlot.Status.UNAVAILABLE,
                 freeShipping = false,
-                rayonTimeSlots = emptyList()
+                rayonTimeSlots = emptyList(),
             )
         }
         private val slot32 by lazy {
@@ -178,7 +178,7 @@ class Data {
                 type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                 status = DeliveryMethod.TimeSlot.Status.FULL,
                 freeShipping = false,
-                rayonTimeSlots = emptyList()
+                rayonTimeSlots = emptyList(),
             )
         }
         private val slot33 by lazy {
@@ -192,7 +192,7 @@ class Data {
                 type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                 status = DeliveryMethod.TimeSlot.Status.FULL,
                 freeShipping = false,
-                rayonTimeSlots = emptyList()
+                rayonTimeSlots = emptyList(),
             )
         }
 
@@ -207,7 +207,7 @@ class Data {
                 type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                 status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
                 freeShipping = false,
-                rayonTimeSlots = emptyList()
+                rayonTimeSlots = emptyList(),
             )
         }
 
@@ -222,7 +222,7 @@ class Data {
                 type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                 status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
                 freeShipping = false,
-                rayonTimeSlots = emptyList()
+                rayonTimeSlots = emptyList(),
             )
         }
         private val slot42 by lazy {
@@ -236,7 +236,7 @@ class Data {
                 type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                 status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
                 freeShipping = false,
-                rayonTimeSlots = emptyList()
+                rayonTimeSlots = emptyList(),
             )
         }
         private val slot43 by lazy {
@@ -249,7 +249,7 @@ class Data {
                 serviceProviders = emptyList(),
                 type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                 status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
-                freeShipping = false
+                freeShipping = false,
             )
         }
 
@@ -285,7 +285,7 @@ class Data {
             hasMobileParking = false,
             isMovingForThePlanet = false,
             shippingAddress = null,
-            pickupAddress = null
+            pickupAddress = null,
         )
         val shippingOption = DeliveryMethod(
             accessMode = SHIPPING,
@@ -319,7 +319,7 @@ class Data {
             hasMobileParking = false,
             isMovingForThePlanet = false,
             shippingAddress = null,
-            pickupAddress = null
+            pickupAddress = null,
         )
 
         val smsInfos = SmsInfos(optin = true, phoneNumber = "0712985212")
@@ -336,7 +336,7 @@ class Data {
                 drive = null,
                 drive24 = responseDrive24,
                 shipping = responseShipping,
-                pickup = null
+                pickup = null,
             )
         }
 
@@ -347,7 +347,7 @@ class Data {
                 drive = null,
                 drive24 = null,
                 shipping = null,
-                pickup = null
+                pickup = null,
             )
         }
 
@@ -381,7 +381,7 @@ class Data {
                 exceptionalPaymentTypes = null,
                 hasMobileParking = false,
                 serviceProviderMetaDataJson = null,
-                isMovingForThePlanet = false
+                isMovingForThePlanet = false,
             )
         }
 
@@ -415,21 +415,21 @@ class Data {
                 exceptionalPaymentTypes = null,
                 hasMobileParking = null,
                 serviceProviderMetaDataJson = null,
-                isMovingForThePlanet = false
+                isMovingForThePlanet = false,
             )
         }
 
         val day1 by lazy {
             DeliveryMethodJson.DayJson(
                 date = "2017-11-22",
-                timeSlots = mutableListOf(slot11, slot12, slot13)
+                timeSlots = mutableListOf(slot11, slot12, slot13),
             )
         }
 
         private val day2 by lazy {
             DeliveryMethodJson.DayJson(
                 date = "2017-11-23",
-                timeSlots = mutableListOf(slot21, slot22, slot23)
+                timeSlots = mutableListOf(slot21, slot22, slot23),
             )
         }
 
@@ -441,7 +441,8 @@ class Data {
                 fees = 0.0,
                 type = "NORMALE",
                 status = "INDISPONIBLE",
-                freeShipping = true, rayonJson = emptyList()
+                freeShipping = true,
+                rayonJson = emptyList(),
             )
         }
 
@@ -454,7 +455,7 @@ class Data {
                 type = "NORMALE",
                 status = "COMPLET",
                 freeShipping = true,
-                rayonJson = emptyList()
+                rayonJson = emptyList(),
             )
         }
 
@@ -467,7 +468,7 @@ class Data {
                 type = "NORMALE",
                 status = "DISPONIBLE",
                 freeShipping = true,
-                rayonJson = emptyList()
+                rayonJson = emptyList(),
             )
         }
 
@@ -480,7 +481,7 @@ class Data {
                 type = "NORMALE",
                 status = "DISPONIBLE",
                 freeShipping = true,
-                rayonJson = emptyList()
+                rayonJson = emptyList(),
             )
         }
 
@@ -493,7 +494,7 @@ class Data {
                 type = "NORMALE",
                 status = "DISPONIBLE",
                 freeShipping = true,
-                rayonJson = emptyList()
+                rayonJson = emptyList(),
             )
         }
 
@@ -505,7 +506,7 @@ class Data {
                 fees = 0.0,
                 type = "NORMALE",
                 status = "DISPONIBLE",
-                freeShipping = true
+                freeShipping = true,
             )
         }
 
@@ -522,9 +523,9 @@ class Data {
                 paymentCardsList = listOf(
                     "CB",
                     "VISA",
-                    "EUROCARD_MASTERCARD"
+                    "EUROCARD_MASTERCARD",
                 ),
-                exceptionalPayment = false
+                exceptionalPayment = false,
             )
         }
 
@@ -539,21 +540,21 @@ class Data {
                 isBlockingAlcoholOrderAmount = false,
                 maxAlcoholOrderAmount = 9999.0,
                 paymentCardsList = null,
-                exceptionalPayment = false
+                exceptionalPayment = false,
             )
         }
 
         private val day3 by lazy {
             DeliveryMethodJson.DayJson(
                 date = "2017-11-22",
-                timeSlots = mutableListOf(slot31, slot32, slot33, slot34)
+                timeSlots = mutableListOf(slot31, slot32, slot33, slot34),
             )
         }
 
         private val day4 by lazy {
             DeliveryMethodJson.DayJson(
                 date = "2017-11-23",
-                timeSlots = mutableListOf(slot41, slot42, slot43)
+                timeSlots = mutableListOf(slot41, slot42, slot43),
             )
         }
 
@@ -566,7 +567,7 @@ class Data {
                 type = "NORMALE",
                 status = "INDISPONIBLE",
                 freeShipping = false,
-                rayonJson = emptyList()
+                rayonJson = emptyList(),
             )
         }
         private val slot32 by lazy {
@@ -578,7 +579,7 @@ class Data {
                 type = "NORMALE",
                 status = "COMPLET",
                 freeShipping = false,
-                rayonJson = emptyList()
+                rayonJson = emptyList(),
             )
         }
         private val slot33 by lazy {
@@ -590,7 +591,7 @@ class Data {
                 type = "NORMALE",
                 status = "COMPLET",
                 freeShipping = false,
-                rayonJson = emptyList()
+                rayonJson = emptyList(),
             )
         }
 
@@ -603,7 +604,7 @@ class Data {
                 type = "NORMALE",
                 status = "DISPONIBLE",
                 freeShipping = false,
-                rayonJson = emptyList()
+                rayonJson = emptyList(),
             )
         }
 
@@ -616,7 +617,7 @@ class Data {
                 type = "NORMALE",
                 status = "DISPONIBLE",
                 freeShipping = false,
-                rayonJson = emptyList()
+                rayonJson = emptyList(),
             )
         }
         private val slot42 by lazy {
@@ -627,7 +628,7 @@ class Data {
                 fees = 0.0,
                 type = "NORMALE",
                 status = "DISPONIBLE",
-                freeShipping = false
+                freeShipping = false,
             )
         }
         private val slot43 by lazy {
@@ -638,7 +639,7 @@ class Data {
                 fees = 0.0,
                 type = "NORMALE",
                 status = "DISPONIBLE",
-                freeShipping = false
+                freeShipping = false,
             )
         }
     }
@@ -647,9 +648,10 @@ class Data {
         lastSyncDate = now(),
         syncedItems = listOf(
             SnapshotItem("ean1", "privateData", true, 2, 100.0, comment = ""),
-            SnapshotItem("ean2", "privateData", true, 1, 75.0, comment = "")
+            SnapshotItem("ean2", "privateData", true, 1, 75.0, comment = ""),
         ),
-        price = 175.0, detailsPaniers = null,
-        acceptSubstitution = true
+        price = 175.0,
+        detailsPaniers = null,
+        acceptSubstitution = true,
     )
 }

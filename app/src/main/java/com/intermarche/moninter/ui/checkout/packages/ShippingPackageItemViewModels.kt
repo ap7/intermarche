@@ -20,7 +20,7 @@ open class ShippingPackageItemViewModel(
     override val variable: Int = BR.model,
     val fullDate: Boolean = true,
     val isOrderRecapView: Boolean = false,
-    val days: String
+    val days: String,
 ) : AutobindedViewModel {
     val isFree = shippingType.price == 0.0
     val priceFormatted = PriceFormatter.format(price = shippingType.price ?: 0.0)
@@ -35,13 +35,17 @@ open class ShippingPackageItemViewModel(
     fun getTextColorRes(): Int {
         return if (isEnabled) {
             if (isFree) R.color.positive_color else R.color.primary
-        } else R.color.grey400
+        } else {
+            R.color.grey400
+        }
     }
 
     fun getFeeTitle(context: Context): String {
         return if (shippingType.type == RETPDV) {
             context.getString(if (isOrderRecapView) R.string.order_recap_mkp_drive_fee_title else R.string.recap_mkp_drive_fee_title)
-        } else context.getString(if (isOrderRecapView) R.string.order_recap_mkp_shipping_fee_title else R.string.recap_mkp_shipping_fee_title)
+        } else {
+            context.getString(if (isOrderRecapView) R.string.order_recap_mkp_shipping_fee_title else R.string.recap_mkp_shipping_fee_title)
+        }
     }
 }
 
@@ -52,14 +56,14 @@ class ShippingPackageChoosePackageItemViewModel(
     override val layout: Int = R.layout.seller_package_delivery_item,
     private val onPackageChosen: ((Int, ShippingType) -> Unit)?,
     fullDate: Boolean = false,
-    days: String
+    days: String,
 ) : ShippingPackageItemViewModel(
     packId = packId,
     shippingType = shippingType,
     timeToShip = timeToShip,
     layout = R.layout.seller_package_delivery_item,
     fullDate = fullDate,
-    days = days
+    days = days,
 ) {
     val checked: ObservableBoolean = ObservableBoolean(false)
     fun onClick() {

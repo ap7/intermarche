@@ -45,16 +45,15 @@ fun setImageViewVisibility(imageView: ImageView, isVisible: Boolean) {
     "onError",
     "placeholderRes",
     "onErrorRes",
-    requireAll = false
+    requireAll = false,
 )
-
 fun loadImage(
     imageView: ImageView,
     url: String?,
     placeholder: Drawable?,
     onError: Drawable?,
     placeholderRes: Int?,
-    onErrorRes: Int?
+    onErrorRes: Int?,
 ) {
     val options = mutableListOf<ImageOption>()
 

@@ -14,7 +14,7 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 
 class DeliveryAlertDialogViewModelFactory(
-    private val mainViewModel: DeliveryMethodsMainViewModel
+    private val mainViewModel: DeliveryMethodsMainViewModel,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return ClosedRayonAlertDialogViewModel(mainViewModel) as T
@@ -22,7 +22,7 @@ class DeliveryAlertDialogViewModelFactory(
 }
 
 class ClosedRayonAlertDialogViewModel(
-    private val mainViewModel: DeliveryMethodsMainViewModel
+    private val mainViewModel: DeliveryMethodsMainViewModel,
 ) : ViewModel() {
     private val selectedSlot = mainViewModel.selectedSlot
     private val items = mainViewModel.getClosedRayonItems()
@@ -34,17 +34,19 @@ class ClosedRayonAlertDialogViewModel(
     fun getItemsViewModel(context: Context) =
         items.map { DeliveryAlertDialogItemViewModel(it, context.resources) }
 
-    fun getDialogOkButton(context: Context) = if (items.size == 1)
+    fun getDialogOkButton(context: Context) = if (items.size == 1) {
         context.getString(R.string.closed_rayon_popu_ok_one)
-    else context.getString(R.string.closed_rayon_popu_ok_many)
+    } else {
+        context.getString(R.string.closed_rayon_popu_ok_many)
+    }
 
     fun getWarningMessage(context: Context) = setupTitle(context)
 
     fun getProductListTitle(context: Context) = "${
-    context.resources.getQuantityString(
-        R.plurals.delivery_slot_picker_dialog_product_title,
-        items.size
-    )
+        context.resources.getQuantityString(
+            R.plurals.delivery_slot_picker_dialog_product_title,
+            items.size,
+        )
     } (${items.size})"
 
     fun onConfirm() {
@@ -66,22 +68,26 @@ class ClosedRayonAlertDialogViewModel(
             context.resources.getString(
                 R.string.closed_rayon_popup_message_one_product,
                 rayonsLabel[0],
-                if (selectedSlot?.start?.toLocalDate() == null) "" else selectedSlot.start.formatDay()
+                if (selectedSlot?.start?.toLocalDate() == null) "" else selectedSlot.start.formatDay(),
             )
         } else {
             if (rayonsLabel.size == 1) {
                 context.resources.getString(
                     R.string.closed_rayon_popup_message_many_products_one_rayon,
                     rayonsLabel[0],
-                    if (selectedSlot?.start?.toLocalDate() == null) "" else selectedSlot.start.formatDay()
+                    if (selectedSlot?.start?.toLocalDate() == null) "" else selectedSlot.start.formatDay(),
                 )
             } else {
                 val rayonSize = rayonsLabel.size
                 context.resources.getString(
                     R.string.closed_rayon_popup_message_many_products_many_rayon,
-                    if (rayonsLabel.isEmpty()) "" else rayonsLabel.subList(0, rayonSize - 1)
-                        .joinToString(", ") + " et " + rayonsLabel[rayonSize - 1],
-                    if (selectedSlot?.start?.toLocalDate() == null) "" else selectedSlot.start.formatDay()
+                    if (rayonsLabel.isEmpty()) {
+                        ""
+                    } else {
+                        rayonsLabel.subList(0, rayonSize - 1)
+                            .joinToString(", ") + " et " + rayonsLabel[rayonSize - 1]
+                    },
+                    if (selectedSlot?.start?.toLocalDate() == null) "" else selectedSlot.start.formatDay(),
                 )
             }
         }
@@ -91,14 +97,17 @@ class DeliveryAlertDialogItemViewModel(
     val item: ShoppingCart.Item,
     resources: Resources,
     override val layout: Int = R.layout.delivery_benefit_warning_dialog_product_item,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
     val productTitle =
-        if (!item.product.brand.isNullOrEmpty()) resources.getString(
-            R.string.delivery_slot_picker_warning_product_title,
-            item.product.brand!!,
+        if (!item.product.brand.isNullOrEmpty()) {
+            resources.getString(
+                R.string.delivery_slot_picker_warning_product_title,
+                item.product.brand!!,
+                item.product.label,
+            ).toHtmlSpanned()
+        } else {
             item.product.label
-        ).toHtmlSpanned()
-        else item.product.label
+        }
     val conditioning = item.product.conditioning
 }

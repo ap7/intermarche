@@ -9,7 +9,7 @@ import com.intermarche.moninter.ui.account.management.discount.VisitDiscountUIDa
 @Composable
 fun NoVisitAdvantagesPreview() {
     CreateMonthDiscount(
-        noVisitsAdvantages
+        noVisitsAdvantages,
     )
 }
 
@@ -17,7 +17,7 @@ fun NoVisitAdvantagesPreview() {
 @Composable
 fun SomeVisitsAdvantagesPreview() {
     CreateMonthDiscount(
-        someVisitsAdvantages
+        someVisitsAdvantages,
     )
 }
 
@@ -25,7 +25,7 @@ fun SomeVisitsAdvantagesPreview() {
 @Composable
 fun FullVisitsAdvantagesPreview() {
     CreateMonthDiscount(
-        fullVisitsAdvantages
+        fullVisitsAdvantages,
     )
 }
 
@@ -33,6 +33,6 @@ fun FullVisitsAdvantagesPreview() {
 @Composable
 fun EmptyVisitsAdvantagesPreview() {
     CreateMonthDiscount(
-        VisitDiscountUIData()
+        VisitDiscountUIData(),
     )
 }

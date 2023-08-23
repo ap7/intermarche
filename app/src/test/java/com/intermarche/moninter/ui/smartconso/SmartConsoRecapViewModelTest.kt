@@ -25,20 +25,20 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.account.Data
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection
-import com.intermarche.moninter.ui.account.management.smartconso.recap.QUESTIONNAIRE_STATE
+import com.intermarche.moninter.ui.account.management.smartconso.recap.QuestionnaireState
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoRecapViewModel
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Completable
 import io.reactivex.Single
-import kotlin.random.Random
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
+import kotlin.random.Random
 
 @RunWith(MockitoJUnitRunner::class)
 class SmartConsoRecapViewModelTest {
@@ -98,7 +98,7 @@ class SmartConsoRecapViewModelTest {
             accountInteractor,
             tagContext,
             tagManager,
-            mock()
+            mock(),
         )
     }
 
@@ -120,8 +120,8 @@ class SmartConsoRecapViewModelTest {
                     phone = null,
                     sms = null,
                     smsItm = null,
-                    smsPartner = null
-                )
+                    smsPartner = null,
+                ),
             )
         }
         Truth.assertThat(viewModel.getOptin()).isFalse()
@@ -139,8 +139,8 @@ class SmartConsoRecapViewModelTest {
                     phone = null,
                     sms = null,
                     smsItm = null,
-                    smsPartner = null
-                )
+                    smsPartner = null,
+                ),
             )
         }
         Truth.assertThat(viewModel.getOptin()).isTrue()
@@ -156,7 +156,7 @@ class SmartConsoRecapViewModelTest {
         responseTypeId = 1,
         style = SmartConsoPreferencesQuestionStyleType.RADIO,
         themeId = 1,
-        temporaryAnsweredValue = null
+        temporaryAnsweredValue = null,
     )
     val questionNotMandatory = SmartConsoPreferencesQuestion(
         questionId = 1,
@@ -168,7 +168,7 @@ class SmartConsoRecapViewModelTest {
         responseTypeId = 1,
         style = SmartConsoPreferencesQuestionStyleType.RADIO,
         themeId = 1,
-        temporaryAnsweredValue = null
+        temporaryAnsweredValue = null,
     )
     val smartConsoPreferencesAnsweredValue =
         SmartConsoPreferencesAnsweredValue(questionId = 1, answersChosen = listOf(1))
@@ -183,29 +183,29 @@ class SmartConsoRecapViewModelTest {
                     label = "Test",
                     smartConsoPreferencesQuestions = emptyList(),
                     responseType = emptyList(),
-                    themes = emptyList()
-                )
+                    themes = emptyList(),
+                ),
             )
         }
         given(
             smartConsoPreferncesRepository.getSmartConsoPreferencesResponse(
                 (any<String>()),
-                any()
-            )
+                any(),
+            ),
         ).willAnswer {
             Single.error<SmartConsoPreferences>(
                 ServiceNotFoundException(
                     null,
                     "empty",
-                    Throwable("empty")
-                )
+                    Throwable("empty"),
+                ),
             )
         }
         given(androidResources.getString(any<Int>(), any(), any())).willAnswer { "test" }
         viewModel.firstReload = true
         viewModel.onStartAnimationEnd()
         Truth.assertThat(viewModel.questionnaireState.get())
-            .isEqualTo(QUESTIONNAIRE_STATE.START_QUESTIONNAIRE)
+            .isEqualTo(QuestionnaireState.START_QUESTIONNAIRE)
     }
 
     @Test
@@ -219,31 +219,31 @@ class SmartConsoRecapViewModelTest {
                     smartConsoPreferencesQuestions = listOf(
                         questionMandatory.copy(questionId = 1),
                         questionMandatory.copy(2),
-                        questionNotMandatory.copy(3)
+                        questionNotMandatory.copy(3),
                     ),
                     responseType = emptyList(),
-                    themes = emptyList()
-                )
+                    themes = emptyList(),
+                ),
             )
         }
         given(
             smartConsoPreferncesRepository.getSmartConsoPreferencesResponse(
                 (any<String>()),
-                any()
-            )
+                any(),
+            ),
         ).willAnswer {
             Single.just(
                 SmartConsoPreferences(
                     questionnaireId = 1,
-                    answers = listOf(smartConsoPreferencesAnsweredValue.copy(1))
-                ) to false
+                    answers = listOf(smartConsoPreferencesAnsweredValue.copy(1)),
+                ) to false,
             )
         }
         given(androidResources.getString(any<Int>(), any(), any())).willAnswer { "test" }
         viewModel.firstReload = true
         viewModel.onStartAnimationEnd()
         Truth.assertThat(viewModel.questionnaireState.get())
-            .isEqualTo(QUESTIONNAIRE_STATE.MANDATORY_STILL_UNANSWERED)
+            .isEqualTo(QuestionnaireState.MANDATORY_STILL_UNANSWERED)
     }
 
     @Test
@@ -257,34 +257,34 @@ class SmartConsoRecapViewModelTest {
                     smartConsoPreferencesQuestions = listOf(
                         questionMandatory.copy(questionId = 1),
                         questionMandatory.copy(2),
-                        questionNotMandatory.copy(3)
+                        questionNotMandatory.copy(3),
                     ),
                     responseType = emptyList(),
-                    themes = emptyList()
-                )
+                    themes = emptyList(),
+                ),
             )
         }
         given(
             smartConsoPreferncesRepository.getSmartConsoPreferencesResponse(
                 (any<String>()),
-                any()
-            )
+                any(),
+            ),
         ).willAnswer {
             Single.just(
                 SmartConsoPreferences(
                     questionnaireId = 1,
                     answers = listOf(
                         smartConsoPreferencesAnsweredValue.copy(1),
-                        smartConsoPreferencesAnsweredValue.copy(2)
-                    )
-                ) to false
+                        smartConsoPreferencesAnsweredValue.copy(2),
+                    ),
+                ) to false,
             )
         }
         given(androidResources.getString(any<Int>(), any(), any())).willAnswer { "test" }
         viewModel.firstReload = true
         viewModel.onStartAnimationEnd()
         Truth.assertThat(viewModel.questionnaireState.get())
-            .isEqualTo(QUESTIONNAIRE_STATE.CONTINUE_QUESTIONNAIRE)
+            .isEqualTo(QuestionnaireState.CONTINUE_QUESTIONNAIRE)
     }
 
     @Test
@@ -298,18 +298,18 @@ class SmartConsoRecapViewModelTest {
                     smartConsoPreferencesQuestions = listOf(
                         questionMandatory.copy(questionId = 1),
                         questionMandatory.copy(2),
-                        questionNotMandatory.copy(3)
+                        questionNotMandatory.copy(3),
                     ),
                     responseType = emptyList(),
-                    themes = emptyList()
-                )
+                    themes = emptyList(),
+                ),
             )
         }
         given(
             smartConsoPreferncesRepository.getSmartConsoPreferencesResponse(
                 (any<String>()),
-                any()
-            )
+                any(),
+            ),
         ).willAnswer {
             Single.just(
                 SmartConsoPreferences(
@@ -317,16 +317,16 @@ class SmartConsoRecapViewModelTest {
                     answers = listOf(
                         smartConsoPreferencesAnsweredValue.copy(1),
                         smartConsoPreferencesAnsweredValue.copy(2),
-                        smartConsoPreferencesAnsweredValue.copy(3)
-                    )
-                ) to false
+                        smartConsoPreferencesAnsweredValue.copy(3),
+                    ),
+                ) to false,
             )
         }
         given(androidResources.getString(any<Int>(), any(), any())).willAnswer { "test" }
         viewModel.firstReload = true
         viewModel.onStartAnimationEnd()
         Truth.assertThat(viewModel.questionnaireState.get())
-            .isEqualTo(QUESTIONNAIRE_STATE.END_QUESTIONNAIRE)
+            .isEqualTo(QuestionnaireState.END_QUESTIONNAIRE)
     }
 
     @Test
@@ -344,8 +344,8 @@ class SmartConsoRecapViewModelTest {
                     phone = null,
                     sms = null,
                     smsItm = null,
-                    smsPartner = null
-                )
+                    smsPartner = null,
+                ),
             )
         }
         viewModel.updateStatus()
@@ -369,8 +369,8 @@ class SmartConsoRecapViewModelTest {
                     phone = null,
                     sms = null,
                     smsItm = null,
-                    smsPartner = null
-                )
+                    smsPartner = null,
+                ),
             )
         }
         viewModel.updateStatus()
@@ -394,8 +394,8 @@ class SmartConsoRecapViewModelTest {
                     phone = null,
                     sms = null,
                     smsItm = null,
-                    smsPartner = null
-                )
+                    smsPartner = null,
+                ),
             )
         }
         viewModel.updateStatus()
@@ -419,8 +419,8 @@ class SmartConsoRecapViewModelTest {
                     phone = null,
                     sms = null,
                     smsItm = null,
-                    smsPartner = null
-                )
+                    smsPartner = null,
+                ),
             )
         }
         given(onlinePreferences.isSmartConsoConsetShowed()).willAnswer { false }
@@ -435,7 +435,7 @@ class SmartConsoRecapViewModelTest {
                 optins = Account.Optins(
                     smartConso = Random.nextInt(
                         0,
-                        2
+                        2,
                     ).run { if (this == 0) return@run false else null },
                     email = null,
                     shareDetails = null,
@@ -446,8 +446,8 @@ class SmartConsoRecapViewModelTest {
                     phone = null,
                     sms = null,
                     smsItm = null,
-                    smsPartner = null
-                )
+                    smsPartner = null,
+                ),
             )
         }
         viewModel.onUpdatePreferencesClicked(mock())
@@ -471,8 +471,8 @@ class SmartConsoRecapViewModelTest {
                     phone = null,
                     sms = null,
                     smsItm = null,
-                    smsPartner = null
-                )
+                    smsPartner = null,
+                ),
             )
         }
         given(onlinePreferences.isSmartConsoQuestionnaireOnBoardingShowed()).willAnswer { false }
@@ -497,8 +497,8 @@ class SmartConsoRecapViewModelTest {
                     phone = null,
                     sms = null,
                     smsItm = null,
-                    smsPartner = null
-                )
+                    smsPartner = null,
+                ),
             )
         }
         given(onlinePreferences.isSmartConsoQuestionnaireOnBoardingShowed()).willAnswer { true }

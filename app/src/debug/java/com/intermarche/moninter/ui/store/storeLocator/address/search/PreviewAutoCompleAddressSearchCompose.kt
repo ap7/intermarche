@@ -22,7 +22,7 @@ fun PreviewRoundSearchView() {
                 "Seach View Sample",
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = 24.dp)
+                    .padding(start = 24.dp),
 
             )
         }

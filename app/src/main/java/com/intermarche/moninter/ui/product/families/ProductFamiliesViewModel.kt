@@ -36,7 +36,7 @@ class ProductFamiliesViewModel(
     private val retailMediaUseCase: RetailMediaUseCase,
     val onlinePreferences: OnlinePreferences,
     quantityUpdateUseCase: QuantityUpdateUseCase,
-    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext, backgroundDispatcher) {
 
     val currentCategoryProductsCount = MediatorLiveData<Pair<Int, Int>>()
@@ -45,7 +45,8 @@ class ProductFamiliesViewModel(
 
     private val _endcapsBottomSheetState = MutableSharedFlow<Boolean>(
         replay = 1,
-        extraBufferCapacity = 1, onBufferOverflow = DROP_OLDEST
+        extraBufferCapacity = 1,
+        onBufferOverflow = DROP_OLDEST,
     ).apply {
         tryEmit(false)
     }

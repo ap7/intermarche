@@ -9,7 +9,7 @@ data class UiRatingFormState(
     val globalRating: Int? = null,
     val isLoading: Boolean = false,
     val error: Throwable? = null,
-    val isValidationLoading: Boolean = false
+    val isValidationLoading: Boolean = false,
 )
 
 @Keep
@@ -17,7 +17,7 @@ data class UiRatingSubject(
     val code: String,
     val label: String,
     val type: RatingSubject.UiType,
-    val chosenValue: String? = null
+    val chosenValue: String? = null,
 )
 
 @Keep

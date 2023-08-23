@@ -31,7 +31,7 @@ class DidomiConsentManager(
     application: Application,
     private val didomi: Didomi,
     exceptionReporter: ExceptionReporter,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ConsentManager,
     DefaultLifecycleObserver {
     private var isDidomiInitialized = false
@@ -80,10 +80,11 @@ class DidomiConsentManager(
                 ProcessLifecycleOwner.get().lifecycle.addObserver(this)
                 val didomiParams = DidomiInitializeParameters(
                     apiKey = BuildConfig.Didomi_KEY,
-                    disableDidomiRemoteConfig = false
+                    disableDidomiRemoteConfig = false,
                 )
                 didomi.initialize(
-                    application = application, parameters = didomiParams
+                    application = application,
+                    parameters = didomiParams,
                 )
                 isDidomiInitialized = true
                 didomi.onReady {

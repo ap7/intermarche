@@ -4,19 +4,19 @@ data class UiMessage(
     val id: String,
     val senderLabel: String,
     val date: String,
-    val message: String
+    val message: String,
 )
 
 data class UiDiscussion(
     val id: String,
     val subject: String,
     val messages: List<UiMessage>,
-    val lastModificationDate: String
+    val lastModificationDate: String,
 )
 
 data class UiMkpSellerScreen(
     val isRefreshing: Boolean = false,
-    val discussions: List<UiDiscussion> = emptyList()
+    val discussions: List<UiDiscussion> = emptyList(),
 )
 
 sealed class MkpSellerContactActionEvent(open val isRoot: Boolean) {

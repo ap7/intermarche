@@ -65,7 +65,7 @@ class StickersViewModelTest {
             isHighlightShownUseCase,
             stickersUseCase,
             null,
-            tagManager
+            tagManager,
         )
 
         // When
@@ -88,17 +88,17 @@ class StickersViewModelTest {
     fun should_show_onboarding_when_first_start() {
         // Given
         given(isHighlightShownUseCase.canShowHighlight(STICKERS_HIGHLIGHT_ONBOARDING)).willReturn(
-            true
+            true,
         )
         given(stickersUseCase.isPilotPdv()).willReturn(Single.just(true))
         given(stickersUseCase.getOperations()).willReturn(
-            Single.just(listOf(Data.stickersOperation))
+            Single.just(listOf(Data.stickersOperation)),
         )
         viewModel = StickersViewModel(
             isHighlightShownUseCase,
             stickersUseCase,
             null,
-            tagManager
+            tagManager,
         )
 
         // When
@@ -120,7 +120,7 @@ class StickersViewModelTest {
             isHighlightShownUseCase,
             stickersUseCase,
             null,
-            tagManager
+            tagManager,
         )
 
         // Then
@@ -134,9 +134,9 @@ class StickersViewModelTest {
             Single.just(
                 listOf(
                     Data.stickersOperation.copy(title = "OP1"),
-                    Data.stickersOperation.copy(title = "OP2")
-                )
-            )
+                    Data.stickersOperation.copy(title = "OP2"),
+                ),
+            ),
         )
 
         // When
@@ -144,7 +144,7 @@ class StickersViewModelTest {
             isHighlightShownUseCase,
             stickersUseCase,
             null,
-            tagManager
+            tagManager,
         )
 
         // Then
@@ -163,7 +163,7 @@ class StickersViewModelTest {
             isHighlightShownUseCase,
             stickersUseCase,
             null,
-            tagManager
+            tagManager,
         )
 
         // Then
@@ -184,7 +184,7 @@ class StickersViewModelTest {
             isHighlightShownUseCase,
             stickersUseCase,
             null,
-            tagManager
+            tagManager,
         )
 
         // Then
@@ -203,9 +203,9 @@ class StickersViewModelTest {
             Single.just(
                 listOf(
                     Data.stickersOperation.copy(code = "OP1", title = "OP1"),
-                    Data.stickersOperation.copy(code = "OP2", title = "OP2")
-                )
-            )
+                    Data.stickersOperation.copy(code = "OP2", title = "OP2"),
+                ),
+            ),
         )
 
         // When

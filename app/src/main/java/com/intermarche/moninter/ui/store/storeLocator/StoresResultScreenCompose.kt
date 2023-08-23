@@ -51,27 +51,29 @@ fun StoresResultScreenCompose(
     onSearchPressed: () -> Unit,
     onFilterSelected: (UiStoreQuickFilter) -> Unit,
     floatingActionButton: @Composable () -> Unit,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     val hasLocalStore = userHasLocalStore.collectAsStateWithLifecycle().value
     Scaffold(
         topBar = {
             TopAppBarBack(
-                titleRes = if (showAccountCreationSection)
+                titleRes = if (showAccountCreationSection) {
                     R.string.account_incomplete_title
-                else if (hasLocalStore) {
+                } else if (hasLocalStore) {
                     R.string.store_locator_flow_title_when_store_present
-                } else R.string.store_locator_flow_title,
-                onBack = { onBackPressed() }
+                } else {
+                    R.string.store_locator_flow_title
+                },
+                onBack = { onBackPressed() },
             )
         },
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier.fillMaxSize(),
     ) {
         Box {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(it)
+                    .padding(it),
             ) {
                 if (showAccountCreationSection) {
                     AccountCreationInformationCompose()
@@ -88,7 +90,7 @@ fun StoresResultScreenCompose(
             Box(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
+                    .fillMaxWidth(),
             ) {
                 floatingActionButton()
             }
@@ -100,37 +102,39 @@ fun StoresResultScreenCompose(
 fun AccountCreationInformationCompose(modifier: Modifier = Modifier) {
     TextContentMR(
         labelString = stringResource(
-            R.string.store_locator_search_account_incomplete_information
+            R.string.store_locator_search_account_incomplete_information,
         ),
         modifier = modifier.fillMaxWidth()
             .background(ItmColors.white)
             .padding(
-                top = 16.dp, bottom = 0.dp,
-                start = 16.dp, end = 16.dp
-            )
+                top = 16.dp,
+                bottom = 0.dp,
+                start = 16.dp,
+                end = 16.dp,
+            ),
     )
 }
 
 @Composable
 fun CityWarningDelivery(
-    currentSearchState: StateFlow<StoreLocatorSearch>
+    currentSearchState: StateFlow<StoreLocatorSearch>,
 ) {
     val searchResult = currentSearchState.collectAsStateWithLifecycle().value
     if (searchResult is StoreLocatorSearch.AddressSearch && searchResult.searchingCity) {
         ItmCard(
             modifier = Modifier.padding(16.dp),
             containerColor = warningLightColor,
-            withElevation = false
+            withElevation = false,
         ) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(8.dp)
+                modifier = Modifier.padding(8.dp),
             ) {
                 Icon(
                     painter = painterResource(id = R.drawable.ic_delivery_warning),
                     contentDescription = null,
-                    modifier = Modifier.size(24.dp)
+                    modifier = Modifier.size(24.dp),
                 )
                 TextContentSR(
                     labelAnnotatedString = buildAnnotatedString {
@@ -138,7 +142,7 @@ fun CityWarningDelivery(
                             append(stringResource(id = R.string.store_locator_shipping_warning_title))
                         }
                         append(" ${stringResource(id = R.string.store_locator_shipping_warning_message)}")
-                    }
+                    },
                 )
             }
         }
@@ -148,7 +152,7 @@ fun CityWarningDelivery(
 @Composable
 fun SearchBarCompose(
     currentSearchState: StateFlow<StoreLocatorSearch>,
-    onSearchPressed: () -> Unit
+    onSearchPressed: () -> Unit,
 ) {
     val searchState = currentSearchState.collectAsStateWithLifecycle()
     RoundSearchView(onClick = {
@@ -156,17 +160,17 @@ fun SearchBarCompose(
     }, content = {
         val textParameters = when (val query = searchState.value) {
             StoreLocatorSearch.None -> stringResource(
-                id = R.string.store_locator_search_address_hint
+                id = R.string.store_locator_search_address_hint,
             ) to ItmColors.grey500
             is StoreLocatorSearch.AddressSearch ->
                 query.address to ItmColors.defaultTextColor
             is StoreLocatorSearch.SearchByZone ->
                 stringResource(
-                    id = R.string.store_locator_map_zone_search_label
+                    id = R.string.store_locator_map_zone_search_label,
                 ) to ItmColors.defaultTextColor
             is StoreLocatorSearch.AroundMeSearch ->
                 stringResource(
-                    id = R.string.store_locator_around_me_search_label
+                    id = R.string.store_locator_around_me_search_label,
                 ) to ItmColors.defaultTextColor
         }
         TextContentMR(
@@ -176,7 +180,7 @@ fun SearchBarCompose(
                 .fillMaxWidth()
                 .padding(start = 24.dp),
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
         )
     })
 }

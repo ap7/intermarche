@@ -44,21 +44,21 @@ class AccountOrdersViewModelFactory(
     val resources: AndroidResources,
     val context: Context,
     val itmOrdersUseCase: ItmOrdersUseCase,
-    val remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase
+    val remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase,
 ) {
     fun supply(isSav: Boolean = false) = if (!isSav) {
         AccountOrdersViewModel(
             resources,
             context,
             itmOrdersUseCase,
-            remoteOrderStatusConfigUseCase
+            remoteOrderStatusConfigUseCase,
         )
     } else {
         SavOrdersViewModel(
             resources,
             context,
             itmOrdersUseCase,
-            remoteOrderStatusConfigUseCase
+            remoteOrderStatusConfigUseCase,
         )
     }
 }
@@ -67,7 +67,7 @@ open class AccountOrdersViewModel(
     val resources: AndroidResources,
     context: Context,
     val itmOrdersUseCase: ItmOrdersUseCase,
-    val remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase
+    val remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase,
 ) : ViewModel(), LifecycleObserver {
 
     // ================================================
@@ -103,7 +103,7 @@ open class AccountOrdersViewModel(
                 {
                     refreshData()
                 },
-                { Timber.e(it) }
+                { Timber.e(it) },
             )
     }
 
@@ -113,7 +113,7 @@ open class AccountOrdersViewModel(
             .doFinally { isLoading.set(false) }
             .subscribe(
                 ::onOrdersLoaded,
-                ::onError
+                ::onError,
             )
     }
 
@@ -139,7 +139,7 @@ open class AccountOrdersViewModel(
             ordersViewModel.apply {
                 if (onGoingOrders.isNotEmpty()) {
                     add(
-                        ListHeaderViewModel(R.string.account_orders_ongoing)
+                        ListHeaderViewModel(R.string.account_orders_ongoing),
                     )
                 }
                 addAll(
@@ -148,13 +148,13 @@ open class AccountOrdersViewModel(
                             order,
                             resources,
                             orderStatusConfig,
-                            listener
+                            listener,
                         )
-                    }
+                    },
                 )
                 if (finishedOrders.isNotEmpty()) {
                     add(
-                        ListHeaderViewModel(R.string.account_orders_history)
+                        ListHeaderViewModel(R.string.account_orders_history),
                     )
                 }
                 addAll(
@@ -163,9 +163,9 @@ open class AccountOrdersViewModel(
                             it,
                             resources,
                             remoteOrderStatusConfigUseCase.remoteOrderStatusConfig,
-                            listener
+                            listener,
                         )
-                    }
+                    },
                 )
             }
             emptyStateViewModel.set(null)
@@ -179,12 +179,12 @@ open class AccountOrdersViewModel(
             if (it.isMonth) {
                 MonInterApplication.getStringI18N(
                     R.string.account_orders_no_history_main_text_months,
-                    it.value
+                    it.value,
                 )
             } else {
                 MonInterApplication.getStringI18N(
                     R.string.account_orders_no_history_main_text_years,
-                    it.value
+                    it.value,
                 )
             }
         } ?: MonInterApplication.getStringI18N(R.string.account_orders_no_history_main_text)
@@ -198,10 +198,10 @@ open class AccountOrdersViewModel(
                         actionRes = R.string.account_orders_no_history_button,
                         onClick = {
                             _onGoToPromoClick.postValue(Unit)
-                        }
-                    )
-                )
-            )
+                        },
+                    ),
+                ),
+            ),
         )
     }
 
@@ -212,9 +212,9 @@ open class AccountOrdersViewModel(
             EmptyStateViewModel(
                 throwable.toCommonErrorStringRes(),
                 actions = listOf(
-                    ActionViewModel(actionRes = R.string.retry, onClick = { refreshData() })
-                )
-            )
+                    ActionViewModel(actionRes = R.string.retry, onClick = { refreshData() }),
+                ),
+            ),
         )
         isLoading.set(false)
     }
@@ -229,12 +229,12 @@ class SavOrdersViewModel(
     resources: AndroidResources,
     context: Context,
     itmOrdersUseCase: ItmOrdersUseCase,
-    remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase
+    remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase,
 ) : AccountOrdersViewModel(
     resources,
     context,
     itmOrdersUseCase,
-    remoteOrderStatusConfigUseCase
+    remoteOrderStatusConfigUseCase,
 ) {
     override fun onOrdersLoaded(orders: List<OrderPlaced>) {
         ordersViewModel.clear()
@@ -243,8 +243,8 @@ class SavOrdersViewModel(
                 EmptyStateViewModel(
                     R.string.account_orders_no_history_main_text,
                     R.drawable.img_order,
-                    R.string.account_orders_no_history_secondary_text
-                )
+                    R.string.account_orders_no_history_secondary_text,
+                ),
             )
         } else {
             ordersViewModel.addAll(
@@ -253,9 +253,9 @@ class SavOrdersViewModel(
                         it,
                         resources,
                         remoteOrderStatusConfigUseCase.remoteOrderStatusConfig,
-                        listener
+                        listener,
                     )
-                }
+                },
             )
             emptyStateViewModel.set(null)
         }
@@ -269,7 +269,7 @@ class AccountOrderViewModel(
     private val remoteOrderStatusConfig: RemoteOrderStatusConfig?,
     val listener: Listener?,
     override val layout: Int = R.layout.orders_list_item,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     // ================================================
@@ -279,8 +279,8 @@ class AccountOrderViewModel(
     val orderSlotDate = order.pickupTimeSlot?.start?.format(
         DateTimeFormatter.ofPattern(
             "EEEE dd/MM/YYYY '${resources.getString(R.string.at)}' HH:mm",
-            countryLocale
-        )
+            countryLocale,
+        ),
     )?.capitalize()
     val orderDetails = order.toUiOrderInformations(resources, isInList = true)
     val orderStoreName = order.getStoreLabel(resources)

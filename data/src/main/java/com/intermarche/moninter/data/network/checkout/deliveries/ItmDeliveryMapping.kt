@@ -22,14 +22,14 @@ import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
 fun CartDeliveryResponseJson.CartResponseJson.toItmDelivery(
-    metaData: CartDeliveryResponseJson.MetaDataJson? = null
+    metaData: CartDeliveryResponseJson.MetaDataJson? = null,
 ): DeliveryMethods? {
     return kotlin.runCatching {
         with(delivery!!.deliveryMethods!!) {
             val itmSeller = SynchronizedItems.CartSeller(
                 id = ITM_SELLER_ID,
                 name = ITM_SELLER_NAME,
-                amount = amount
+                amount = amount,
             )
 
             DeliveryMethods(
@@ -39,25 +39,25 @@ fun CartDeliveryResponseJson.CartResponseJson.toItmDelivery(
                     homeDelivery?.let {
                         put(
                             Store.AccessMode.SHIPPING,
-                            it.toDeliveryMethod(Store.AccessMode.SHIPPING, metaData)
+                            it.toDeliveryMethod(Store.AccessMode.SHIPPING, metaData),
                         )
                     }
                     drive?.let {
                         put(
                             Store.AccessMode.DRIVE,
-                            it.toDeliveryMethod(Store.AccessMode.DRIVE, metaData)
+                            it.toDeliveryMethod(Store.AccessMode.DRIVE, metaData),
                         )
                     }
                     drive24?.let {
                         put(
                             Store.AccessMode.DRIVE24,
-                            it.toDeliveryMethod(Store.AccessMode.DRIVE24, metaData)
+                            it.toDeliveryMethod(Store.AccessMode.DRIVE24, metaData),
                         )
                     }
                     storePickup?.let {
                         put(
                             Store.AccessMode.PICKUP,
-                            it.toDeliveryMethod(Store.AccessMode.PICKUP, metaData)
+                            it.toDeliveryMethod(Store.AccessMode.PICKUP, metaData),
                         )
                     }
                 }.toMap(),
@@ -74,18 +74,17 @@ fun CartDeliveryResponseJson.CartResponseJson.toItmDelivery(
                     seller = itmSeller,
                     conflict = null,
                     delivery = null,
-                    volume = volume
-                )
+                    volume = volume,
+                ),
             )
         }
     }.getOrNull()
 }
 
 @Suppress("CyclomaticComplexMethod")
-internal fun CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2Json
-.toDeliveryMethod(
+internal fun CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2Json.toDeliveryMethod(
     accessMode: Store.AccessMode,
-    metaData: CartDeliveryResponseJson.MetaDataJson?
+    metaData: CartDeliveryResponseJson.MetaDataJson?,
 ): DeliveryMethod {
     val locationExtraCostAmount = housingExtraCostAmount ?: 0.0
     val hasPositiveLocationExtraCost =
@@ -130,26 +129,25 @@ internal fun CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2
         serviceProvidersMetaData = providerMetaData?.map { it.toDomain() },
         error = metaData?.toDeliveryMethodError(this),
         pickupAddress = null,
-        shippingAddress = null
+        shippingAddress = null,
     )
 }
 
 private fun CartDeliveryResponseJson.DeliveryMethodsJson.CreneauxByJourV2Json.toDay(
-    deliveryMethodJson: CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2Json
+    deliveryMethodJson: CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2Json,
 ): Deliveries.Day {
     val date = LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE)
     return Deliveries.Day(
         date = date,
-        timeSlots = timeSlots?.map { it.toTimeSlot(date, deliveryMethodJson) } ?: listOf()
+        timeSlots = timeSlots?.map { it.toTimeSlot(date, deliveryMethodJson) } ?: listOf(),
     )
 }
 
 private val timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
-private fun CartDeliveryResponseJson.DeliveryMethodsJson.CreneauV2Json
-.toTimeSlot(
+private fun CartDeliveryResponseJson.DeliveryMethodsJson.CreneauV2Json.toTimeSlot(
     date: LocalDate,
-    deliveryMethodJson: CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2Json
+    deliveryMethodJson: CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2Json,
 ): Deliveries.TimeSlot {
     var startSlot = deliveryTimeSlotStartDateTime
     var endSlot = deliveryTimeSlotEndDateTime
@@ -166,12 +164,12 @@ private fun CartDeliveryResponseJson.DeliveryMethodsJson.CreneauV2Json
         id = timeSlotId,
         minCosts = minimumCosts,
         available = slotStatus == DeliveryMethod.TimeSlot.Status.AVAILABLE,
-        deliveryCosts = buildDeliveryCosts(deliveryMethodJson)
+        deliveryCosts = buildDeliveryCosts(deliveryMethodJson),
     )
 }
 
 private fun CartDeliveryResponseJson.DeliveryMethodsJson.CreneauV2Json.buildDeliveryCosts(
-    deliveryMethodJson: CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2Json
+    deliveryMethodJson: CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2Json,
 ): List<Deliveries.DeliveryCosts> {
     return when (deliveryMethodJson.deliveryType) {
         DeliveryType.DRIVE24 -> {
@@ -181,13 +179,15 @@ private fun CartDeliveryResponseJson.DeliveryMethodsJson.CreneauV2Json.buildDeli
                     cost = costs ?: 0.0,
                     volumeCost = deliveryMethodJson.volumeCosts,
                     housingCost = null,
-                    totalCost = cost + (deliveryMethodJson.volumeCosts ?: 0.0)
-                )
+                    totalCost = cost + (deliveryMethodJson.volumeCosts ?: 0.0),
+                ),
             )
         }
         DeliveryType.DOMICILE -> {
             deliveryProvider?.mapNotNull { it.deliveryCost?.toDomain() } ?: run {
-                if (costsOffered == true) emptyList() else {
+                if (costsOffered == true) {
+                    emptyList()
+                } else {
                     val cost = costs ?: 0.0
                     val totalCost = (
                         cost +
@@ -199,8 +199,8 @@ private fun CartDeliveryResponseJson.DeliveryMethodsJson.CreneauV2Json.buildDeli
                             cost = cost,
                             volumeCost = deliveryMethodJson.volumeCosts,
                             housingCost = deliveryMethodJson.housingCosts,
-                            totalCost = totalCost
-                        )
+                            totalCost = totalCost,
+                        ),
                     )
                 }
             }
@@ -210,11 +210,11 @@ private fun CartDeliveryResponseJson.DeliveryMethodsJson.CreneauV2Json.buildDeli
 }
 
 private fun CartDeliveryResponseJson.DeliveryMethodsJson.CreneauByHourCarrierDetailsJson
-.DeliveryCostJson.toDomain(): Deliveries.DeliveryCosts = Deliveries.DeliveryCosts(
+    .DeliveryCostJson.toDomain(): Deliveries.DeliveryCosts = Deliveries.DeliveryCosts(
     cost = cost ?: 0.0,
     volumeCost = volumeExtraTax,
     housingCost = housingExtraTax,
-    totalCost = totalCost ?: 0.0
+    totalCost = totalCost ?: 0.0,
 )
 
 private fun CartDeliveryResponseJson.DeliveryMethodsJson.CarrierMetaData.toDomain() =
@@ -223,11 +223,11 @@ private fun CartDeliveryResponseJson.DeliveryMethodsJson.CarrierMetaData.toDomai
         description = mobileDescription,
         image = logoUrl,
         label = mobileLabel,
-        partnerType = providerType
+        partnerType = providerType,
     )
 
 private fun List<CartDeliveryResponseJson.DeliveryMethodsJson.AvailablePaymentTypeJson>.toPaymentOptions(
-    exceptional: Boolean = false
+    exceptional: Boolean = false,
 ): List<DeliveryMethod.PaymentOption> {
     return this.groupBy { it.paymentType }.entries.map { (typeString, jsons) ->
         DeliveryMethod.PaymentOption(
@@ -236,7 +236,7 @@ private fun List<CartDeliveryResponseJson.DeliveryMethodsJson.AvailablePaymentTy
             isExceptional = exceptional,
             acceptedPaymentCards = jsons.firstOrNull {
                 it.paymentMethod.toPaymentMethod() == DeliveryMethod.PaymentOption.Method.CARD
-            }?.paymentCardsList?.map { it.toPaymentCard() }
+            }?.paymentCardsList?.map { it.toPaymentCard() },
         )
     }
 }

@@ -11,7 +11,7 @@ data class ProductsSearchSuggestionsResponse(
     @SerializedName("produits")
     val products: List<ProductJson>?,
     @SerializedName("propositions")
-    val propositions: List<String>?
+    val propositions: List<String>?,
 )
 
 @Keep
@@ -19,17 +19,17 @@ data class Family(
     @SerializedName("idFamille")
     val id: Int,
     @SerializedName("libelle")
-    val name: String
+    val name: String,
 )
 
 data class ProductType(
     @SerializedName("code")
     val code: String?,
     @SerializedName("value")
-    val value: String?
+    val value: String?,
 )
 
 data class SingleSellPrice(
     @SerializedName("value")
-    val value: String?
+    val value: String?,
 )

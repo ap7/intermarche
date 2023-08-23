@@ -27,7 +27,7 @@ class CartsSyncerUseCase(
     @Deprecated("Delete with FF isAnonymousCartEnabled")
     private val syncer: ShoppingCartSyncer,
     private val exceptionReporter: ExceptionReporter,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) {
     init {
         cartsSyncerJobsRepository.syncer = this
@@ -40,7 +40,7 @@ class CartsSyncerUseCase(
     private var isOnJobNeedValuation: Boolean = false
 
     suspend fun runSync(
-        valuationNeeded: Boolean
+        valuationNeeded: Boolean,
     ): Result<SynchronizedItems.FilledSynchronizedItems> {
         val deferredResult =
             CompletableDeferred<Result<SynchronizedItems.FilledSynchronizedItems>>()
@@ -96,7 +96,7 @@ class CartsSyncerUseCase(
 
     private suspend fun synchronizeCarts(
         valuationNeeded: Boolean,
-        isRedo: Boolean = false
+        isRedo: Boolean = false,
     ): Result<SynchronizedItems.FilledSynchronizedItems> = runSuspendCatching {
         val isAccountIncomplete = onlinePreferences.getAccount()?.isAccountIncomplete() ?: false
         if (isAccountIncomplete) {
@@ -117,20 +117,22 @@ class CartsSyncerUseCase(
             anonymousCartId = anonymousCartId,
             valuationNeeded = valuationNeeded,
             events = events,
-            cartSnapshot = cartSnapshot
+            cartSnapshot = cartSnapshot,
         ).map {
             cartRepository.updateCartsSnapshot(
                 validatedItems = events,
                 synchronizedItems = it,
                 cartId = it.cartId,
-                anonymousCartId = it.cartId.takeIf { isAnonymous }
+                anonymousCartId = it.cartId.takeIf { isAnonymous },
             ).getOrThrow()
             it
         }.recover { throwable ->
             if (throwable is UnknownCartIdException && !isRedo) {
                 cartRepository.clearCartsSnapshot()
                 synchronizeCarts(valuationNeeded = valuationNeeded, isRedo = true).getOrThrow()
-            } else throw throwable
+            } else {
+                throw throwable
+            }
         }.getOrThrow()
     }
 }

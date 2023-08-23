@@ -8,13 +8,11 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.product.Data as ProductData
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.once
-import java.util.Locale
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -24,6 +22,8 @@ import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.util.Locale
+import com.intermarche.moninter.ui.product.Data as ProductData
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -34,7 +34,7 @@ class FavouriteProductsItemViewModelTest {
     private val product = ProductData().domain.product
     private val productCellModel: CellProductModel = product.toCellModel(
         locale = Locale.FRANCE,
-        resources = AndroidResources(RuntimeEnvironment.application)
+        resources = AndroidResources(RuntimeEnvironment.application),
     )
     private lateinit var viewModel: ProductItemViewModel
     private lateinit var resources: AndroidResources
@@ -50,7 +50,7 @@ class FavouriteProductsItemViewModelTest {
         viewModel = ProductItemViewModel(
             cellModel = productCellModel,
             resources = resources,
-            listener = listener
+            listener = listener,
         )
     }
 
@@ -62,7 +62,7 @@ class FavouriteProductsItemViewModelTest {
         viewModel = ProductItemViewModel(
             cellModel = productCellModel,
             resources = resources,
-            listener = listener
+            listener = listener,
         )
         // then
         assertThat(viewModel.isProductInCart.get()).isTrue()
@@ -77,7 +77,7 @@ class FavouriteProductsItemViewModelTest {
         viewModel = ProductItemViewModel(
             cellModel = productCellModel,
             resources = resources,
-            listener = listener
+            listener = listener,
         )
         // then
         assertThat(viewModel.isProductInCart.get()).isFalse()
@@ -92,7 +92,7 @@ class FavouriteProductsItemViewModelTest {
         viewModel = ProductItemViewModel(
             cellModel = productCellModel,
             resources = resources,
-            listener = listener
+            listener = listener,
         )
         // then
         assertThat(viewModel.hasVolume).isTrue()
@@ -106,7 +106,7 @@ class FavouriteProductsItemViewModelTest {
         viewModel = ProductItemViewModel(
             cellModel = productCellModel,
             resources = resources,
-            listener = listener
+            listener = listener,
         )
         // then
         assertThat(viewModel.hasVolume).isFalse()
@@ -118,7 +118,7 @@ class FavouriteProductsItemViewModelTest {
         viewModel = ProductItemViewModel(
             cellModel = productCellModel,
             resources = resources,
-            listener = listener
+            listener = listener,
         )
         // when
         viewModel.onShoppingCartClick()
@@ -132,7 +132,7 @@ class FavouriteProductsItemViewModelTest {
         viewModel = ProductItemViewModel(
             cellModel = productCellModel,
             resources = resources,
-            listener = listener
+            listener = listener,
         )
         // when
         viewModel.onShoppingCartQuantityClick()
@@ -149,7 +149,7 @@ class FavouriteProductsItemViewModelTest {
             "Qualité",
             "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",
             1,
-            "100% Lait Français"
+            "100% Lait Français",
         )
         val notQualityPictogram = Product.Pictogram(
             11377,
@@ -157,19 +157,19 @@ class FavouriteProductsItemViewModelTest {
             "Capacité",
             "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",
             1,
-            ""
+            "",
         )
         val productWithPictoQuality =
             product.copy(pictograms = listOf(qualityPictogram, notQualityPictogram))
         val productCellModelWithQuality: CellProductModel = productWithPictoQuality.toCellModel(
             locale = Locale.FRANCE,
-            resources = AndroidResources(RuntimeEnvironment.application)
+            resources = AndroidResources(RuntimeEnvironment.application),
         )
 
         viewModel = ProductItemViewModel(
             cellModel = productCellModelWithQuality,
             resources = resources,
-            listener = listener
+            listener = listener,
         )
 
         // when
@@ -191,7 +191,7 @@ class FavouriteProductsItemViewModelTest {
             "Qualité",
             "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",
             1,
-            "100% Lait Français"
+            "100% Lait Français",
         )
         val qualityPictogram2 = Product.Pictogram(
             10946,
@@ -199,7 +199,7 @@ class FavouriteProductsItemViewModelTest {
             "Qualité",
             "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/abcde.png",
             1,
-            "100% Lait Français"
+            "100% Lait Français",
         )
 
         val notQualityPictogram = Product.Pictogram(
@@ -208,24 +208,24 @@ class FavouriteProductsItemViewModelTest {
             "Capacité",
             "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",
             1,
-            ""
+            "",
         )
         val productWithPictoQuality = product.copy(
             pictograms = listOf(
                 qualityPictogram,
                 notQualityPictogram,
-                qualityPictogram2
-            )
+                qualityPictogram2,
+            ),
         )
         val productCellModelWithQuality: CellProductModel = productWithPictoQuality.toCellModel(
             locale = Locale.FRANCE,
-            resources = AndroidResources(RuntimeEnvironment.application)
+            resources = AndroidResources(RuntimeEnvironment.application),
         )
 
         viewModel = ProductItemViewModel(
             cellModel = productCellModelWithQuality,
             resources = resources,
-            listener = listener
+            listener = listener,
         )
 
         // when
@@ -245,7 +245,7 @@ class FavouriteProductsItemViewModelTest {
             "Qualité",
             "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",
             1,
-            "100% Lait Français"
+            "100% Lait Français",
         )
         val qualityPictogram2 = Product.Pictogram(
             10946,
@@ -253,7 +253,7 @@ class FavouriteProductsItemViewModelTest {
             "Qualité",
             "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/abcde.png",
             1,
-            "100% Lait Français"
+            "100% Lait Français",
         )
         val qualityPictogram3 = Product.Pictogram(
             10946,
@@ -261,7 +261,7 @@ class FavouriteProductsItemViewModelTest {
             "Qualité",
             "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/12345.png",
             1,
-            "100% Lait Français"
+            "100% Lait Français",
         )
 
         val notQualityPictogram = Product.Pictogram(
@@ -270,25 +270,25 @@ class FavouriteProductsItemViewModelTest {
             "Capacité",
             "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",
             1,
-            ""
+            "",
         )
         val productWithPictoQuality = product.copy(
             pictograms = listOf(
                 qualityPictogram,
                 notQualityPictogram,
                 qualityPictogram2,
-                qualityPictogram3
-            )
+                qualityPictogram3,
+            ),
         )
         val productCellModelWithQuality: CellProductModel = productWithPictoQuality.toCellModel(
             locale = Locale.FRANCE,
-            resources = AndroidResources(RuntimeEnvironment.application)
+            resources = AndroidResources(RuntimeEnvironment.application),
         )
 
         viewModel = ProductItemViewModel(
             cellModel = productCellModelWithQuality,
             resources = resources,
-            listener = listener
+            listener = listener,
         )
 
         // when
@@ -308,7 +308,7 @@ class FavouriteProductsItemViewModelTest {
             "Qualité",
             "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",
             1,
-            "100% Lait Français"
+            "100% Lait Français",
         )
         val qualityPictogram2 = Product.Pictogram(
             10946,
@@ -316,7 +316,7 @@ class FavouriteProductsItemViewModelTest {
             "Qualité",
             "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/abcde.png",
             1,
-            "100% Lait Français"
+            "100% Lait Français",
         )
         val qualityPictogram3 = Product.Pictogram(
             10946,
@@ -324,7 +324,7 @@ class FavouriteProductsItemViewModelTest {
             "Qualité",
             "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/12345.png",
             1,
-            "100% Lait Français"
+            "100% Lait Français",
         )
 
         val notQualityPictogram = Product.Pictogram(
@@ -333,25 +333,25 @@ class FavouriteProductsItemViewModelTest {
             "Capacité",
             "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",
             1,
-            ""
+            "",
         )
         val productWithPictoQuality = product.copy(
             pictograms = listOf(
                 qualityPictogram,
                 notQualityPictogram,
                 qualityPictogram2,
-                qualityPictogram3
-            )
+                qualityPictogram3,
+            ),
         )
         val productCellModelWithQuality: CellProductModel = productWithPictoQuality.toCellModel(
             locale = Locale.FRANCE,
-            resources = AndroidResources(RuntimeEnvironment.application)
+            resources = AndroidResources(RuntimeEnvironment.application),
         )
 
         viewModel = ProductItemViewModel(
             cellModel = productCellModelWithQuality,
             resources = resources,
-            listener = listener
+            listener = listener,
         )
 
         // when

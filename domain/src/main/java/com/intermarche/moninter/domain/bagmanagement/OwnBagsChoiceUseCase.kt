@@ -6,7 +6,7 @@ import com.intermarche.moninter.domain.store.Store
 
 class OwnBagsChoiceUseCase(
     private val checkoutInfosRepository: CheckoutInfosRepository,
-    private val localPreferences: LocalPreferences
+    private val localPreferences: LocalPreferences,
 ) {
     private val accessModesWithBagManagement = setOf(Store.AccessMode.DRIVE)
 
@@ -52,7 +52,6 @@ class OwnBagsChoiceUseCase(
     fun getUserChoice(): Boolean? = checkoutInfosRepository.checkoutData.needBag
 
     fun userHasToChoose(): Boolean {
-
         val chosenDeliveryMethod = checkoutInfosRepository.checkoutData.getMethod()
         return chosenDeliveryMethod != null &&
             chosenDeliveryMethod.accessMode in accessModesWithBagManagement &&

@@ -9,7 +9,7 @@ import org.threeten.bp.Instant
 @Keep
 data class GasPricesForStation(
     val lastPriceUpdate: Instant?,
-    var gasPrices: List<GasPrice>?
+    var gasPrices: List<GasPrice>?,
 ) : Parcelable
 
 @Parcelize
@@ -18,7 +18,7 @@ data class GasPrice(
     val type: Type,
     val name: String,
     val price: Double,
-    val updateDate: Instant
+    val updateDate: Instant,
 ) : Parcelable {
     enum class Type {
         E10,
@@ -27,6 +27,6 @@ data class GasPrice(
         E85,
         GAZOLE,
         GPL,
-        UNKNOWN
+        UNKNOWN,
     }
 }

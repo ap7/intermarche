@@ -20,8 +20,8 @@ class LoyaltyCardFieldTest {
         Truth.assertThat(
             LoyaltyCardField.validate(
                 "3250390109999820827",
-                true
-            )
+                true,
+            ),
         ).isEqualTo(Either(true, 0))
     }
 
@@ -30,8 +30,8 @@ class LoyaltyCardFieldTest {
         Truth.assertThat(
             LoyaltyCardField.validate(
                 "1234567891234567891",
-                true
-            )
+                true,
+            ),
         ).isEqualTo(Either(false, string.signup_loyalty_invalid_card_number_warning))
     }
 
@@ -40,8 +40,8 @@ class LoyaltyCardFieldTest {
         Truth.assertThat(
             LoyaltyCardField.validate(
                 "12345678912345678912",
-                true
-            )
+                true,
+            ),
         ).isEqualTo(Either(false, string.loyalty_form_error_card_format))
     }
 
@@ -50,8 +50,8 @@ class LoyaltyCardFieldTest {
         Truth.assertThat(
             LoyaltyCardField.validate(
                 "123456789123456789",
-                true
-            )
+                true,
+            ),
         ).isEqualTo(Either(false, string.loyalty_form_error_card_format))
     }
 
@@ -60,8 +60,8 @@ class LoyaltyCardFieldTest {
         Truth.assertThat(
             LoyaltyCardField.validate(
                 "123456789123456789z",
-                true
-            )
+                true,
+            ),
         ).isEqualTo(Either(false, string.loyalty_form_error_card_format))
     }
 }

@@ -55,8 +55,8 @@ class LocalShoppingCartDaoTest {
                 2,
                 true,
                 12.7,
-                1243564L
-            )
+                1243564L,
+            ),
         )
         val substitutionStatus = false
         val lastSnapShotDate = now()
@@ -72,14 +72,14 @@ class LocalShoppingCartDaoTest {
             detailsPaniers = null,
             isPersistedCart = isUserConnected,
             cartId = "CART_ID",
-            isPresentAlcoholProduct = isPresentAlcoholProduct
+            isPresentAlcoholProduct = isPresentAlcoholProduct,
         ).test()
 
         // Then
         verify(wrappedDao, once()).replaceSnapshot(
             eq(validateIds),
             eq(newEvents),
-            eq(isUserConnected)
+            eq(isUserConnected),
         )
         assertThat(dao.lastSnapshotDate).isEqualTo(lastSnapShotDate)
         assertThat(dao.substitutable).isFalse()
@@ -99,8 +99,8 @@ class LocalShoppingCartDaoTest {
                 cartEvent(8L, SNAPSHOT, "1"),
                 cartEvent(9L, SNAPSHOT, "1"),
                 cartEvent(10L, QUANTITY, "1"),
-                cartEvent(11L, QUANTITY, "1")
-            )
+                cartEvent(11L, QUANTITY, "1"),
+            ),
         )
 
         // When
@@ -109,8 +109,13 @@ class LocalShoppingCartDaoTest {
         // Then
         val result = allEvents.values()[0]
         assertThat(result.map { it.id }).containsExactly(
-            7L, 8L, 9L, // SNAPSHOT
-            5L, 6L, 10L, 11L // Other events in order
+            7L,
+            8L,
+            9L, // SNAPSHOT
+            5L,
+            6L,
+            10L,
+            11L, // Other events in order
         ).inOrder()
     }
 
@@ -126,6 +131,6 @@ class LocalShoppingCartDaoTest {
             amount = null,
             id = id,
             comment = "",
-            itemId = itemId
+            itemId = itemId,
         )
 }

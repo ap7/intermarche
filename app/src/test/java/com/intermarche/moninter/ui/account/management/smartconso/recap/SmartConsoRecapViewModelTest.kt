@@ -69,7 +69,7 @@ class SmartConsoRecapViewModelTest {
             syncAccountInteractor = syncAccountInteractor,
             tagContext = tagContext,
             tagManager = mock(),
-            updateAccountInformationsUseCase = mock()
+            updateAccountInformationsUseCase = mock(),
         )
     }
 

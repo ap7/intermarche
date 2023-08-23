@@ -10,7 +10,7 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
 class HomeShopAnimationsViewModel(
     shopAnimations: List<ShopAnimation>,
-    private val listener: HomeShopAnimationsListener
+    private val listener: HomeShopAnimationsListener,
 ) : HomeShopAnimationsListener, AutobindedViewModel {
     override val layout = R.layout.home_animation_container
 
@@ -24,7 +24,7 @@ class HomeShopAnimationsViewModel(
                 R.layout.home_shop_animations_item_vertical
             } else {
                 R.layout.home_shop_animations_item_horizontal
-            }
+            },
         )
     }
 

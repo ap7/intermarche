@@ -13,7 +13,7 @@ import com.intermarche.moninter.utils.wording
 
 class FormTextInputLayout @JvmOverloads constructor(
     context: Context,
-    attrs: AttributeSet? = null
+    attrs: AttributeSet? = null,
 ) : TextInputLayout(context, attrs), FormInputValidator {
     var isRequired: Boolean = false
     private var addStarSuffix: Boolean = false
@@ -29,7 +29,7 @@ class FormTextInputLayout @JvmOverloads constructor(
             attrs,
             R.styleable.FormTextInputLayout,
             0,
-            0
+            0,
         ).use {
             val errorTextAppearance =
                 getResourceId(R.styleable.TextInputLayout_errorTextAppearance, 0)
@@ -39,9 +39,9 @@ class FormTextInputLayout @JvmOverloads constructor(
             isRequired = getBoolean(R.styleable.FormTextInputLayout_isRequired, false)
             addStarSuffix =
                 isRequired && getBoolean(
-                R.styleable.FormTextInputLayout_hasStarSuffix,
-                isRequired
-            )
+                    R.styleable.FormTextInputLayout_hasStarSuffix,
+                    isRequired,
+                )
         }
     }
 

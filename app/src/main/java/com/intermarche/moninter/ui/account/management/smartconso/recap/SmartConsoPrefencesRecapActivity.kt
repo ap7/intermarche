@@ -101,7 +101,7 @@ class SmartConsoPrefencesRecapActivity :
                 screenName?.let {
                     tagManager.tagScreenView(it)
                 }
-            }
+            },
         )
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
@@ -124,7 +124,7 @@ class SmartConsoPrefencesRecapActivity :
                 } else {
                     binding.thumb.setImageResource(R.drawable.smart_conso_thumb_progression)
                 }
-            }
+            },
         )
         viewModel.optinStatus.observe(
             this,
@@ -132,19 +132,19 @@ class SmartConsoPrefencesRecapActivity :
                 status?.let {
                     findViewById<MaterialSwitch>(R.id.optin_switcher)?.isChecked = it
                 }
-            }
+            },
         )
         optinSwitchCompat.setOnClickListener {
             if (optinSwitchCompat.isChecked) {
                 updateOptin(true)
                 tagManager.tagEvent(
                     getString(R.string.interaction_my_score_optin),
-                    eventLabel = getString(R.string.event_label_accept)
+                    eventLabel = getString(R.string.event_label_accept),
                 )
             } else {
                 showAlertDialog {
                     tagManager.tagScreenView(
-                        appellant = getString(R.string.screen_optout_ses)
+                        appellant = getString(R.string.screen_optout_ses),
                     )
                     this.setIcon(R.drawable.img_warning)
                     this.setTitle(R.string.smart_conso_optin_uncheck_dialog_title)
@@ -153,7 +153,7 @@ class SmartConsoPrefencesRecapActivity :
                     this.setPositiveButton(R.string.smart_conso_optin_uncheck_dialog_button_text) { dialogInterface, _ ->
                         tagManager.tagEvent(
                             getString(R.string.interaction_my_score_optout),
-                            eventLabel = getString(R.string.event_label_disable)
+                            eventLabel = getString(R.string.event_label_disable),
                         )
                         tagContext.onQuestionnaireSESUpdated(false, false)
                         dialogInterface.dismiss()
@@ -162,7 +162,7 @@ class SmartConsoPrefencesRecapActivity :
                     this.setNegativeButton(R.string.cancel) { dialogInterface, _ ->
                         tagManager.tagEvent(
                             getString(R.string.interaction_my_score_optout),
-                            eventLabel = getString(R.string.event_label_cancel)
+                            eventLabel = getString(R.string.event_label_cancel),
                         )
                         dialogInterface.dismiss()
                         findViewById<MaterialSwitch>(R.id.optin_switcher)?.isChecked = true
@@ -175,7 +175,7 @@ class SmartConsoPrefencesRecapActivity :
             this,
             Observer {
                 displaySnackbar(messageRes = string.smart_conso_delete_ok)
-            }
+            },
         )
         viewModel.preferencesDeletedFailed.observe(
             this,
@@ -187,8 +187,8 @@ class SmartConsoPrefencesRecapActivity :
                         it.first.toCommonErrorString(
                             resources = resources,
                             isWriteOperation = true,
-                            showServiceMessage = true
-                        )
+                            showServiceMessage = true,
+                        ),
                     )
                     this.setNegativeButton(getString(R.string.cancel)) { dialogInterface, _ ->
                         dialogInterface.dismiss()
@@ -199,7 +199,7 @@ class SmartConsoPrefencesRecapActivity :
                         viewModel.deleteSmartConsoPreferences(it.second)
                     }
                 }
-            }
+            },
         )
         viewModel.updateOptinFailed.observe(
             this,
@@ -211,15 +211,15 @@ class SmartConsoPrefencesRecapActivity :
                     messageString = it.toCommonErrorString(
                         resources = resources,
                         isWriteOperation = true,
-                        showServiceMessage = true
+                        showServiceMessage = true,
                     ),
                     actionLabelRes = R.string.retry,
                     action = {
                         optinSwitchCompat.isChecked = currentCheck
                         updateOptin(currentCheck)
-                    }
+                    },
                 )
-            }
+            },
         )
         viewModel.updateAnswersFailed.observe(
             this,
@@ -229,13 +229,13 @@ class SmartConsoPrefencesRecapActivity :
                         messageRes = R.string.smart_conso_preferences_fetch_fail,
                         actionLabelRes = R.string.retry,
                         duration = Snackbar.LENGTH_INDEFINITE,
-                        snackbarType = SnackbarType.ERROR
+                        snackbarType = SnackbarType.ERROR,
                     ) { snackbar ->
                         snackbar.dismiss()
                         viewModel.onStartAnimationEnd()
                     }
                 }
-            }
+            },
         )
         viewModel.redirectionLiveData.observe(
             this,
@@ -246,35 +246,35 @@ class SmartConsoPrefencesRecapActivity :
                         goTo(
                             SmartConsoOnBoardingActivity.createIntent(
                                 this,
-                                viewModel.smartConsoPreferences
-                            )
+                                viewModel.smartConsoPreferences,
+                            ),
                         )
                     }
                     is QUESTIONNAIRE -> {
                         viewModel.questionnaireState.get()?.let { questionnaire ->
-                            if (questionnaire == QUESTIONNAIRE_STATE.START_QUESTIONNAIRE) {
+                            if (questionnaire == QuestionnaireState.START_QUESTIONNAIRE) {
                                 tagManager.tagEvent(
                                     getString(string.interaction_ajouter_preferences),
-                                    getString(string.event_label_innit)
+                                    getString(string.event_label_innit),
                                 )
                             } else {
                                 tagManager.tagEvent(
                                     getString(string.interaction_modification_preferences),
-                                    getString(string.event_label_innit)
+                                    getString(string.event_label_innit),
                                 )
                             }
                         }
                         goTo(
                             SmartConsoPreferencesQuestionnaireActivity.createIntent(
                                 this,
-                                viewModel.smartConsoPreferences
-                            )
+                                viewModel.smartConsoPreferences,
+                            ),
                         )
                     }
                     is FAQ -> {
                         tagManager.tagEvent(
                             getString(string.interaction_sav),
-                            getString(string.event_label_sav)
+                            getString(string.event_label_sav),
                         )
                         goTo(AccountFAQActivity.createIntent(this, true, fromRecap = true))
                     }
@@ -286,7 +286,7 @@ class SmartConsoPrefencesRecapActivity :
                     }
                     SmartConsoRedirection.RECAP -> Unit
                 }
-            }
+            },
         )
     }
 
@@ -322,14 +322,14 @@ class SmartConsoPrefencesRecapActivity :
                     this.setMessage(R.string.smart_conso_preferences_delet_dialog_message)
                     this.setCancelable(false)
                     this.setPositiveButton(
-                        R.string.smart_conso_preferences_delet_dialog_button_text
+                        R.string.smart_conso_preferences_delet_dialog_button_text,
                     ) { dialogInterface, _ ->
                         tagManager.tagScreenView(
-                            appellant = getString(R.string.screen_reset_ses)
+                            appellant = getString(R.string.screen_reset_ses),
                         )
                         tagManager.tagEvent(
                             getString(R.string.interaction_my_score_reset),
-                            getString(R.string.event_label_reset)
+                            getString(R.string.event_label_reset),
                         )
                         dialogInterface.dismiss()
                         tagContext.onQuestionnaireSESUpdated(false, true)
@@ -338,7 +338,7 @@ class SmartConsoPrefencesRecapActivity :
                     this.setNegativeButton(R.string.cancel) { dialogInterface, _ ->
                         tagManager.tagEvent(
                             getString(R.string.interaction_my_score_reset),
-                            getString(R.string.cancel)
+                            getString(R.string.cancel),
                         )
                         dialogInterface.dismiss()
                     }
@@ -375,9 +375,11 @@ class SmartConsoPrefencesRecapActivity :
 
     companion object {
         fun createIntent(source: Context): Intent {
-            return if (FeatureFlippingConfig.isConsomieuxFormV2Enabled())
-                ConsoMieuxRecapActivity.createIntent(source) else
+            return if (FeatureFlippingConfig.isConsomieuxFormV2Enabled()) {
+                ConsoMieuxRecapActivity.createIntent(source)
+            } else {
                 source.intentFor<SmartConsoPrefencesRecapActivity>()
+            }
         }
     }
 }

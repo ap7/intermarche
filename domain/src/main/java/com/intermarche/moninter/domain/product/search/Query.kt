@@ -20,7 +20,7 @@ data class Query(
     val sortOrder: SortOrder = SortOrder.DESCENDING,
     val filters: List<Filter> = listOf(),
     val totalPages: Int = 1,
-    val catalogType: List<CatalogType> = defaultCatalogType
+    val catalogType: List<CatalogType> = defaultCatalogType,
 ) {
 
     @Keep
@@ -29,13 +29,13 @@ data class Query(
         RELEVANCE("relevance"),
         PRICE("price"),
         PRICE_PER_KILO("price_per_kilo"),
-        BRAND("brand")
+        BRAND("brand"),
     }
 
     @Keep
     enum class SortOrder(val value: String) {
         ASCENDING("ascending"),
-        DESCENDING("descending")
+        DESCENDING("descending"),
     }
 
     @Keep
@@ -46,7 +46,7 @@ data class Query(
     @Keep
     data class ShopCategory(
         val shopId: String,
-        val categoryId: String
+        val categoryId: String,
     )
 
     @Parcelize
@@ -57,7 +57,7 @@ data class Query(
         val name: String,
         val productCount: Int?,
         var state: FilterState = FilterState.ENABLED,
-        var lastUpdateTimeStamp: Long = 0
+        var lastUpdateTimeStamp: Long = 0,
     ) : Parcelable {
         override fun equals(other: Any?): Boolean {
             if (this === other) return true

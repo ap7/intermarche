@@ -77,8 +77,8 @@ class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteLis
                 EmptyStateViewModel(
                     titleRes = R.string.favourite_shopping_empty_lists_title,
                     imageRes = R.drawable.ic_shopping_empty_list_error,
-                    infoRes = R.string.favourite_shopping_empty_lists_description
-                )
+                    infoRes = R.string.favourite_shopping_empty_lists_description,
+                ),
             )
         } else {
             listVisibility.set(true)
@@ -95,7 +95,7 @@ class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteLis
                             callback?.onMoreMenuCLick(view, itemPosition)
                         }
                     })
-                }
+                },
             )
         }
     }
@@ -113,10 +113,11 @@ class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteLis
                         actionRes = string.retry,
                         onClick = {
                             refreshingLists(true)
-                        }, isPrimary = false
-                    )
-                )
-            )
+                        },
+                        isPrimary = false,
+                    ),
+                ),
+            ),
         )
     }
 
@@ -163,7 +164,7 @@ class FavouriteListItemViewModel(
     val onItemClick: ((ShoppingListItem) -> Unit)? = null,
     val onMoreMenuClick: ((View, ShoppingListItem) -> Unit)? = null,
     override val layout: Int = R.layout.favourite_lists_item_layout,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
     val listTitle = item.libelle
 
@@ -172,12 +173,14 @@ class FavouriteListItemViewModel(
         return if (productsNumber > 1) {
             context.resources.getString(
                 R.string.favourite_shopping_lists_product_number_plural,
-                productsNumber
+                productsNumber,
             )
-        } else context.resources.getString(
-            R.string.favourite_shopping_lists_product_number,
-            productsNumber
-        )
+        } else {
+            context.resources.getString(
+                R.string.favourite_shopping_lists_product_number,
+                productsNumber,
+            )
+        }
     }
 
     fun onItemClick(view: View) {

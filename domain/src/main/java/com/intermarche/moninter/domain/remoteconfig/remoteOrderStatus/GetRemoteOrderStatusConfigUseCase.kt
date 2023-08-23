@@ -3,7 +3,7 @@ package com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus
 import android.annotation.SuppressLint
 
 class GetRemoteOrderStatusConfigUseCase(
-    private val remoteOrderStatusRepository: RemoteOrderStatusRepository
+    private val remoteOrderStatusRepository: RemoteOrderStatusRepository,
 ) {
 
     var remoteOrderStatusConfig: RemoteOrderStatusConfig? = null

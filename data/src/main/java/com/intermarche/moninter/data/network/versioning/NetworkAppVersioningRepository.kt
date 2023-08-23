@@ -9,7 +9,7 @@ import kotlinx.coroutines.withContext
 
 class NetworkAppVersioningRepository(
     private val appVersioningApi: AppVersioningApi,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) :
     AppVersioningRepository {
     override suspend fun getVersionInfos(version: String): Result<AppVersionInfos> {

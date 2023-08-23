@@ -32,7 +32,7 @@ class StoreLocatorMapSearchResultViewModel(
     private val searchDelegate: SearchStoreDelegate,
     private val mapper: StoreUiMapper,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel(), SearchStoreDelegate by searchDelegate {
 
     private val _storesUIState = MutableStateFlow(StoresMapUiState(isLoading = true))
@@ -45,20 +45,21 @@ class StoreLocatorMapSearchResultViewModel(
                 is StoresResultListState.Loading -> StoresMapUiState(
                     content = StoreMapUiContent(),
                     isLoading = true,
-                    error = null
+                    error = null,
                 )
                 is StoresResultListState.Success -> {
                     val markerList = searchResult.storesList.mapIndexed { index, store ->
                         StoreMapPin(
                             store = mapper.map(
-                                store, searchResult.centerPosition,
+                                store,
+                                searchResult.centerPosition,
                                 index,
-                                FeatureFlippingConfig.isCourbeIsoStorelocatorEnabled()
-                            )
+                                FeatureFlippingConfig.isCourbeIsoStorelocatorEnabled(),
+                            ),
                         )
                     }
                     val preferredMapBounds = markerList.takeUnless { it.isEmpty() }?.fold(
-                        initial = LatLngBounds.Builder()
+                        initial = LatLngBounds.Builder(),
                     ) { builder, storeMapPin ->
                         builder.include(storeMapPin.position)
                     }?.build()
@@ -67,17 +68,17 @@ class StoreLocatorMapSearchResultViewModel(
                         position = searchResult.centerPosition,
                         content = StoreMapUiContent(
                             markerList = markerList,
-                            preferredMapBounds = preferredMapBounds
+                            preferredMapBounds = preferredMapBounds,
                         ),
                         isLoading = false,
-                        error = null
+                        error = null,
                     )
                 }
                 is StoresResultListState.Error -> StoresMapUiState(
                     position = null,
                     content = StoreMapUiContent(),
                     isLoading = false,
-                    error = searchResult.errorType
+                    error = searchResult.errorType,
                 )
             }
         }.filterNotNull().onEach {
@@ -95,13 +96,13 @@ class StoreLocatorMapSearchResultViewModel(
 class StoreLocatorMapSearchResultViewModelFactory @AssistedInject constructor(
     @Assisted
     private val searchDelegate: SearchStoreDelegate,
-    private val mapper: StoreUiMapper
+    private val mapper: StoreUiMapper,
 ) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return StoreLocatorMapSearchResultViewModel(
             searchDelegate = searchDelegate,
-            mapper = mapper
+            mapper = mapper,
         ) as T
     }
 }

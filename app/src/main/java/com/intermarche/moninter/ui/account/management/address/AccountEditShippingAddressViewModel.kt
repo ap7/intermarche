@@ -49,7 +49,7 @@ data class EditShippingAddressAssets(
     val countries: List<Country>,
     val upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
     val editShippingAddressUseCase: EditShippingAddressUseCase,
-    val userAddressesRepository: UserAddressesRepository
+    val userAddressesRepository: UserAddressesRepository,
 )
 
 @Suppress("LongParameterList")
@@ -61,7 +61,7 @@ class AccountEditShippingAddressViewModelPlacesFactory(
     val placeSearch: PlaceSearch,
     val locationSource: LocationSource,
     val floors: Map<Floor?, String>,
-    val application: Application
+    val application: Application,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return AccountEditShippingAddressViewModel(
@@ -75,7 +75,7 @@ class AccountEditShippingAddressViewModelPlacesFactory(
             locationSource = locationSource,
             placeSearch = placeSearch,
             floors = floors,
-            application = application
+            application = application,
         ) as T
     }
 }
@@ -97,11 +97,11 @@ class AccountEditShippingAddressViewModel(
     locationSource: LocationSource,
     private val floors: Map<Floor?, String>,
     val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    application: Application
+    application: Application,
 ) : PlacesViewModel(
     placeSearch,
     locationSource,
-    application = application
+    application = application,
 ) {
 
     private val disposables = CompositeDisposable()
@@ -121,7 +121,7 @@ class AccountEditShippingAddressViewModel(
     val floorText = ObservableField<String>(
         initialAddress?.addressInfo?.floor.let {
             floors[it]
-        }
+        },
     )
     var floorSelected = initialAddress?.addressInfo?.floor
     val digicode = ObservableField<String>(initialAddress?.addressInfo?.digiCode)
@@ -237,7 +237,7 @@ class AccountEditShippingAddressViewModel(
     }
     val commentValidator = ControlledLengthField(
         maxLength = 256,
-        maxLengthMessage = R.string.account_address_edit_comment_error_message
+        maxLengthMessage = R.string.account_address_edit_comment_error_message,
     )
     val floorValidator = DelegatedField<Floor> { floor ->
         if (floor != null || !isFlat.get()) {
@@ -276,8 +276,8 @@ class AccountEditShippingAddressViewModel(
                         adviceForDeliveryMan = advice.get().nullIfEmpty(),
                         hasElevator = hasElevator.get(),
                         digiCode = digicode.get().nullIfEmpty(),
-                        zipCode = cityViewModel.zipCode.get() ?: ""
-                    )
+                        zipCode = cityViewModel.zipCode.get() ?: "",
+                    ),
                 ).onSuccess {
                     isSubmitting.set(false)
                     _singleEvent.emit(SingleEvent.OnAddressSaveSuccess)
@@ -296,7 +296,7 @@ class AccountEditShippingAddressViewModel(
         viewModelScope.launch(backgroundDispatcher) {
             if (validator.validateForm()) {
                 editShippingAddressUseCase.deleteAddress(
-                    id = initialAddress?.id ?: UserAddress.ID_ADDRESS_IN_CREATION
+                    id = initialAddress?.id ?: UserAddress.ID_ADDRESS_IN_CREATION,
                 ).onSuccess { _singleEvent.emit(SingleEvent.OnDeleteSuccess) }
                     .onFailure { _singleEvent.emit(SingleEvent.OnDeleteFailure(it)) }
             }

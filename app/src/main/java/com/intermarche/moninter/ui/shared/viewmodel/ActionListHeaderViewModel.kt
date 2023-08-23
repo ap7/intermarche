@@ -14,5 +14,5 @@ class ActionListHeaderViewModel(
     @DrawableRes val drawableRes: Int,
     val onClick: () -> Unit,
     override val layout: Int = R.layout.commons_list_header_with_action,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel

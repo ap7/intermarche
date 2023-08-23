@@ -15,7 +15,7 @@ class ScanHistoryRepositoryImp(
     private val scanHistoryDao: ScanHistoryDao,
     val api: ProductSearchApi,
     val scoreLevelsRepository: ScoreLevelsRepository,
-    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ScanHistoryRepository {
 
     override fun getScannedEan(): Single<List<String>> {
@@ -38,7 +38,7 @@ class ScanHistoryRepositoryImp(
 
     override fun getProductsDetails(
         storeId: String,
-        eanList: List<String>
+        eanList: List<String>,
     ): Single<List<Product>> {
         return scoreLevelsRepository.getScoreLevels()
             .onErrorReturn { emptyList() }

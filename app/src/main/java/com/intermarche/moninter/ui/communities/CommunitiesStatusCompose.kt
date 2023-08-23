@@ -52,10 +52,10 @@ val modifierStatus = Modifier
 @Composable
 fun CommunitySubscribeContent(
     uiInfos: CommunitiesUIState,
-    listener: (action: CommunitiesAction) -> Unit
+    listener: (action: CommunitiesAction) -> Unit,
 ) {
     Column(
-        modifier = modifierStatus
+        modifier = modifierStatus,
     ) {
         TextContentSR(labelRes = R.string.communities_conditions)
         Spacer(modifier = Modifier.height(12.dp))
@@ -63,14 +63,14 @@ fun CommunitySubscribeContent(
             Spacer(modifier = Modifier.height(4.dp))
             Row(
                 verticalAlignment = Alignment.Top,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             ) {
                 Icon(
                     painterResource(R.drawable.ic_check_checked),
                     null,
                     modifier = Modifier
                         .size(12.dp)
-                        .padding(top = 4.dp)
+                        .padding(top = 4.dp),
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 TextContentSR(labelRes = it)
@@ -80,12 +80,12 @@ fun CommunitySubscribeContent(
         Spacer(modifier = Modifier.height(12.dp))
         Row(
             horizontalArrangement = Arrangement.Center,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             ItmFilledButton(
                 labelRes = R.string.communities_cta,
                 onClick = { listener.invoke(CommunitiesAction.Subscribe(uiInfos.type)) },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
         }
     }
@@ -94,17 +94,17 @@ fun CommunitySubscribeContent(
 @Composable
 fun CommunityStatusDot(color: Color, labelRes: Int) {
     Card(
-        shape = RoundedCornerShape(16.dp)
+        shape = RoundedCornerShape(16.dp),
     ) {
         Column(
             modifier = Modifier
                 .background(color = color)
-                .padding(horizontal = 16.dp)
+                .padding(horizontal = 16.dp),
         ) {
             TextContentSB(
                 labelRes = labelRes,
                 color = white,
-                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
             )
         }
     }
@@ -116,7 +116,7 @@ fun CommunityStatusCTA(labelRes: Int, listener: () -> Unit) {
     SecondaryOutlinedButtonBlack(
         onClick = { listener.invoke() },
         label = stringResource(labelRes),
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
     )
 }
 
@@ -133,12 +133,12 @@ fun CommunityStatusInfosFooter(label: String) {
         modifier = Modifier
             .fillMaxWidth()
             .background(grey100)
-            .padding(12.dp)
+            .padding(12.dp),
     ) {
         Image(
             painterResource(R.drawable.ic_community_infos),
             null,
-            modifier = Modifier.size(16.dp)
+            modifier = Modifier.size(16.dp),
         )
         Spacer(modifier = Modifier.width(16.dp))
         TextContentSR(labelString = label)
@@ -153,13 +153,13 @@ fun CommunityStatusInfosFooter(labelRes: Int) {
 @Composable
 fun CommunityProcessingContent(uiInfos: CommunitiesUIState) {
     Column(
-        modifier = modifierStatus
+        modifier = modifierStatus,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             CommunityStatusDot(warningColor, R.string.community_status_processing)
             uiInfos.validationDate?.let {
                 CommunityStatusDate(
-                    stringResource(R.string.community_status_processing_active_validated, it)
+                    stringResource(R.string.community_status_processing_active_validated, it),
                 )
             }
         }
@@ -187,10 +187,10 @@ fun CommunityProcessingContent(uiInfos: CommunitiesUIState) {
 @Composable
 fun CommunityValidatedContent(
     uiInfos: CommunitiesUIState,
-    listener: (action: CommunitiesAction) -> Unit
+    listener: (action: CommunitiesAction) -> Unit,
 ) {
     Column(
-        modifier = modifierStatus
+        modifier = modifierStatus,
     ) {
         CommunityStatusDot(ItmColors.positiveColor, R.string.community_status_validated)
         if (uiInfos.validationDate != null && uiInfos.expirationDate != null) {
@@ -198,8 +198,8 @@ fun CommunityValidatedContent(
                 stringResource(
                     R.string.community_status_validated_date,
                     uiInfos.validationDate,
-                    uiInfos.expirationDate
-                )
+                    uiInfos.expirationDate,
+                ),
             )
         }
         CommunityStatusCTA(R.string.community_status_see_products) {
@@ -214,10 +214,10 @@ fun CommunityValidatedContent(
 @Composable
 fun CommunityExpireSoonContent(
     uiInfos: CommunitiesUIState,
-    listener: (action: CommunitiesAction) -> Unit
+    listener: (action: CommunitiesAction) -> Unit,
 ) {
     Column(
-        modifier = modifierStatus
+        modifier = modifierStatus,
     ) {
         CommunityStatusDot(ItmColors.warningColor, R.string.community_status_expire_soon)
         if (uiInfos.validationDate != null && uiInfos.expirationDate != null) {
@@ -225,8 +225,8 @@ fun CommunityExpireSoonContent(
                 stringResource(
                     R.string.community_status_validated_date,
                     uiInfos.validationDate,
-                    uiInfos.expirationDate
-                )
+                    uiInfos.expirationDate,
+                ),
             )
         }
         CommunityStatusCTA(R.string.community_status_expire_soon_extend) {
@@ -237,7 +237,7 @@ fun CommunityExpireSoonContent(
             border = BorderStroke(0.dp, white),
             shape = RoundedCornerShape(8.dp),
             colors = ButtonDefaults.outlinedButtonColors(contentColor = defaultTextColor),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             Text(text = stringResource(R.string.community_status_see_products))
         }
@@ -255,10 +255,10 @@ fun CommunityExpireSoonContent(
 @Composable
 fun CommunityExpiredContent(
     uiInfos: CommunitiesUIState,
-    listener: (action: CommunitiesAction) -> Unit
+    listener: (action: CommunitiesAction) -> Unit,
 ) {
     Column(
-        modifier = modifierStatus
+        modifier = modifierStatus,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             CommunityStatusDot(ItmColors.errorColor, R.string.community_status_expired)
@@ -275,16 +275,19 @@ fun CommunityExpiredContent(
 @Composable
 fun CommunityClosedContent(
     uiInfos: CommunitiesUIState,
-    listener: (action: CommunitiesAction) -> Unit
+    listener: (action: CommunitiesAction) -> Unit,
 ) {
     Column(
-        modifier = modifierStatus
+        modifier = modifierStatus,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             val wording = when (uiInfos.status) {
                 CommunityStatus.CLOTURE -> {
-                    if (uiInfos.expirationDate != null) R.string.community_status_closed
-                    else R.string.community_status_invalid
+                    if (uiInfos.expirationDate != null) {
+                        R.string.community_status_closed
+                    } else {
+                        R.string.community_status_invalid
+                    }
                 }
                 CommunityStatus.DESINSCRIT -> R.string.community_status_terminated
                 else -> R.string.community_status_closed
@@ -302,8 +305,8 @@ fun CommunityClosedContent(
                 stringResource(
                     R.string.community_status_validated_date,
                     uiInfos.validationDate,
-                    uiInfos.expirationDate
-                )
+                    uiInfos.expirationDate,
+                ),
             )
         }
         Spacer(modifier = Modifier.height(8.dp))
@@ -319,7 +322,7 @@ fun CommunityClosedContent(
                     append(stringResource(wordingId))
                     pushStyle(SpanStyle(fontWeight = FontWeight.Bold))
                     append(" $it")
-                }
+                },
             )
         }
         CommunityStatusCTA(R.string.community_status_terminated_extend) {
@@ -334,10 +337,10 @@ fun CommunityClosedContent(
 @Composable
 fun CommunityInvalidContent(
     uiInfos: CommunitiesUIState,
-    listener: (action: CommunitiesAction) -> Unit
+    listener: (action: CommunitiesAction) -> Unit,
 ) {
     Column(
-        modifier = modifierStatus
+        modifier = modifierStatus,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             var color = ItmColors.errorColor
@@ -361,8 +364,8 @@ fun CommunityInvalidContent(
                 CommunityStatusDate(
                     stringResource(
                         R.string.community_status_date_expired,
-                        uiInfos.expirationDate
-                    )
+                        uiInfos.expirationDate,
+                    ),
                 )
             }
         }
@@ -374,8 +377,8 @@ fun CommunityInvalidContent(
                 stringResource(
                     R.string.community_status_validated_date,
                     uiInfos.validationDate,
-                    uiInfos.expirationDate
-                )
+                    uiInfos.expirationDate,
+                ),
             )
         }
         Spacer(modifier = Modifier.height(8.dp))
@@ -391,7 +394,7 @@ fun CommunityInvalidContent(
                     append(stringResource(stringId))
                     pushStyle(SpanStyle(fontWeight = FontWeight.Bold))
                     append(" $it")
-                }
+                },
             )
         }
         val wording = if (uiInfos.status == CommunityStatus.CLOTURE) {

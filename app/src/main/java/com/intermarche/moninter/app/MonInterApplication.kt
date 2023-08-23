@@ -30,8 +30,8 @@ import com.jcminarro.philology.PhilologyInterceptor
 import com.jcminarro.philology.PhilologyRepository
 import com.jcminarro.philology.PhilologyRepositoryFactory
 import io.github.inflationx.viewpump.ViewPump
-import java.util.Locale
 import org.threeten.bp.LocalDate
+import java.util.Locale
 
 class MonInterApplication : BuildTypeApplication() {
     companion object {
@@ -59,13 +59,13 @@ class MonInterApplication : BuildTypeApplication() {
         fun getQuantityStringI18N(
             @PluralsRes pluralsRes: Int,
             quantity: Int,
-            vararg formatArgs: Any
+            vararg formatArgs: Any,
         ): String {
             return WordingService.getQuantityStringI18N(
                 resources,
                 pluralsRes,
                 quantity,
-                *formatArgs
+                *formatArgs,
             )
         }
 

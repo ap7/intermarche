@@ -79,14 +79,14 @@ class ProductDetailsViewModelTest {
         FeatureFlippingLocal.init(mockPrefs)
         given(shoppingCart.observeItems(ITM)).willReturn(mockCartObservable)
         given(productDetailsInteractor.get(any())).willReturn(
-            Single.error(RuntimeException("test error"))
+            Single.error(RuntimeException("test error")),
         )
     }
 
     fun viewModel(
         productDetails: ProductDetails? = null,
         openedFrom: OpenedFrom? = null,
-        product: Product = this.product
+        product: Product = this.product,
     ) = ProductDetailsViewModel(
         storesManager,
         shoppingCart,
@@ -103,7 +103,7 @@ class ProductDetailsViewModelTest {
         mobileLandingUseCase = mock(),
         customOffer = null,
         quantityUpdateUseCase = quantityUpdateUseCase,
-        now = mock()
+        now = mock(),
     )
 
     /* ****************************************
@@ -152,9 +152,9 @@ class ProductDetailsViewModelTest {
                     1,
                     product.isSubstitutable,
                     true,
-                    comment = ""
-                )
-            )
+                    comment = "",
+                ),
+            ),
         )
 
         // When
@@ -177,9 +177,9 @@ class ProductDetailsViewModelTest {
                     1,
                     product.isSubstitutable,
                     true,
-                    comment = ""
-                )
-            )
+                    comment = "",
+                ),
+            ),
         )
 
         // When
@@ -194,7 +194,7 @@ class ProductDetailsViewModelTest {
     fun should_fail_silently_when_interactor_was_in_failure() {
         // Given
         given(productDetailsInteractor.get(eq(product))).willReturn(
-            Single.error(RuntimeException("Test error"))
+            Single.error(RuntimeException("Test error")),
         )
         val viewModel = viewModel()
         viewModel.initViewModel()
@@ -230,7 +230,7 @@ class ProductDetailsViewModelTest {
             mobileLandingUseCase = mock(),
             customOffer = mock(),
             now = mock(),
-            quantityUpdateUseCase = quantityUpdateUseCase
+            quantityUpdateUseCase = quantityUpdateUseCase,
         )
         viewModel.initViewModel()
 
@@ -258,7 +258,7 @@ class ProductDetailsViewModelTest {
             mobileLandingUseCase = mock(),
             customOffer = mock(),
             now = mock(),
-            quantityUpdateUseCase = quantityUpdateUseCase
+            quantityUpdateUseCase = quantityUpdateUseCase,
         )
         viewModel.initViewModel()
 
@@ -271,13 +271,13 @@ class ProductDetailsViewModelTest {
         // given
         val viewModelTest1 = viewModel(
             productDetails = Data().domain.productDetails.copy(
-                product = product.copy(isAvailableInStore = false)
-            )
+                product = product.copy(isAvailableInStore = false),
+            ),
         )
         val viewModelTest2 = viewModel(
             productDetails = Data().domain.productDetails.copy(
-                product = product.copy(isAvailableInStore = null)
-            )
+                product = product.copy(isAvailableInStore = null),
+            ),
         )
         // then
         assertThat(viewModelTest1.productInfoUnavailableType).isEqualTo(PRODUCT_NOT_SOLD_IN_PDV)
@@ -291,9 +291,9 @@ class ProductDetailsViewModelTest {
             productDetails = Data().domain.productDetails.copy(
                 product = product.copy(
                     isAvailableInStore = true,
-                    stock = 0
-                )
-            )
+                    stock = 0,
+                ),
+            ),
         )
         // then
         assertThat(viewModelTest1.productInfoUnavailableType).isEqualTo(PRODUCT_STOCK_ZERO)
@@ -306,9 +306,9 @@ class ProductDetailsViewModelTest {
             productDetails = Data().domain.productDetails.copy(
                 product = product.copy(
                     isAvailableInStore = true,
-                    stock = 10
-                )
-            )
+                    stock = 10,
+                ),
+            ),
         )
         // then
         assertThat(viewModelTest1.productInfoUnavailableType).isNull()
@@ -325,10 +325,10 @@ class ProductDetailsViewModelTest {
                     product = product.copy(
                         isAvailableInStore = true,
                         initialPrice = 13.0,
-                        stock = 10
-                    )
-                )
-            )
+                        stock = 10,
+                    ),
+                ),
+            ),
         )
         viewModelTest.initViewModel()
         // then
@@ -341,7 +341,7 @@ class ProductDetailsViewModelTest {
         given(userSession.isSignedIn()).willReturn(true)
         val viewModelTest = viewModel(
             productDetails = productDetails.copy(product = product.copy(idProduit = "")),
-            product = product.copy(idProduit = "")
+            product = product.copy(idProduit = ""),
         )
         // then
         assertThat(viewModelTest.isAddToListVisible.get()).isFalse()

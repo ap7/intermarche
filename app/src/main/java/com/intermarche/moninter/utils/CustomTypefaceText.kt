@@ -11,7 +11,7 @@ class CustomTypefaceText(customTypefaceSpan: CustomTypefaceSpan, text: CharSeque
             customTypefaceSpan,
             0,
             text.length,
-            Spannable.SPAN_INCLUSIVE_INCLUSIVE
+            Spannable.SPAN_INCLUSIVE_INCLUSIVE,
         )
     }
 

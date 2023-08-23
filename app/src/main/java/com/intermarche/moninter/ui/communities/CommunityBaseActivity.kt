@@ -50,7 +50,7 @@ abstract class CommunityBaseActivity :
                     getBaseCommunityViewModel().addAttachment(
                         it,
                         contentResolver.query(it, null, null, null, null, null),
-                        contentResolver.openInputStream(it)
+                        contentResolver.openInputStream(it),
                     )
                 }
             }
@@ -103,14 +103,14 @@ abstract class CommunityBaseActivity :
                 tagManager.tagScreenView(trackingView)
                 tagManager.tagEvent(
                     getString(R.string.interaction_communities_unsubscribe_ok),
-                    getTrackingCommunityType()
+                    getTrackingCommunityType(),
                 )
                 dialog.dismiss()
             }
             setNegativeButton(R.string.cancel) { dialog, _ ->
                 tagManager.tagEvent(
                     getString(R.string.interaction_communities_unsubscribe_cancel),
-                    getTrackingCommunityType()
+                    getTrackingCommunityType(),
                 )
                 dialog.dismiss()
             }
@@ -136,15 +136,18 @@ abstract class CommunityBaseActivity :
     protected fun addAttachment() {
         tagManager.tagEvent(
             getString(R.string.interaction_communities_file),
-            getTrackingCommunityType()
+            getTrackingCommunityType(),
         )
         chooseAndOpenDocument(
             getFilesResult,
             TYPE_ACCEPTED_ALL,
             arrayOf(
-                MIME_ACCEPTED_JPG, MIME_ACCEPTED_GIF, MIME_ACCEPTED_JPEG,
-                MIME_ACCEPTED_PNG, MIME_ACCEPTED_PDF
-            )
+                MIME_ACCEPTED_JPG,
+                MIME_ACCEPTED_GIF,
+                MIME_ACCEPTED_JPEG,
+                MIME_ACCEPTED_PNG,
+                MIME_ACCEPTED_PDF,
+            ),
         )
     }
 }

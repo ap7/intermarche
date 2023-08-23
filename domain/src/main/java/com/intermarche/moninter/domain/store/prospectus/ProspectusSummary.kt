@@ -14,5 +14,5 @@ data class ProspectusSummary(
     val validityEndDate: ZonedDateTime,
     val catalogUrl: String,
     val catalogId: Long,
-    val campaignDesignation: String? = null
+    val campaignDesignation: String? = null,
 ) : Parcelable

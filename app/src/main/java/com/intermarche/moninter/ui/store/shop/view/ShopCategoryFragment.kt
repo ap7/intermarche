@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.store.shop.view
 import android.os.Bundle
 import androidx.fragment.app.activityViewModels
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.ADD_TO_CART_FROM
+import com.intermarche.moninter.analytics.AddToCartFrom
 import com.intermarche.moninter.analytics.RetailMediaFromCalled
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -41,13 +41,13 @@ import com.intermarche.moninter.utils.getXanderUserAgent
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.reactivex.rxkotlin.plusAssign
-import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import javax.inject.Inject
 
 class ShopCategoryFragment :
     BaseListProductFragment<ProductListViewModelShopFactory>(
-        R.layout.product_shop_categories_fragment
+        R.layout.product_shop_categories_fragment,
     ),
     ProductListViewManager.Callbacks {
 
@@ -90,29 +90,29 @@ class ShopCategoryFragment :
 
             override fun onShoppingCartClick(
                 model: CellProductModel,
-                auctionId: String?
+                auctionId: String?,
             ) {
                 (this@ShopCategoryFragment).onShoppingCartClick(model, auctionId)
                 tagManager.tagAddToCart(
                     product = model.product,
                     newQuantity = 1,
                     oldQuantity = 0,
-                    from = ADD_TO_CART_FROM.ADS_MARRONNIERS
+                    from = AddToCartFrom.ADS_MARRONNIERS,
                 )
             }
 
             override fun onShoppingCartQuantityClick(
                 model: CellProductModel,
-                auctionId: String?
+                auctionId: String?,
             ) {
                 this@ShopCategoryFragment.onShoppingCartQuantityClick(
                     model,
-                    auctionId
+                    auctionId,
                 )
             }
 
             override fun onAddToFavouriteListClick(
-                product: Product
+                product: Product,
             ) {
                 this@ShopCategoryFragment.onAddToFavouriteListClick(product)
             }
@@ -122,13 +122,15 @@ class ShopCategoryFragment :
             }
 
             override fun onShowDetails(
-                productItemViewModel: ProductItemViewModel
+                productItemViewModel: ProductItemViewModel,
             ) {
                 val product = productItemViewModel.cellModel.product
                 activity?.goTo(
                     ProductDetailsActivity.createIntent(
-                        context = requireContext(), product = product, from = null
-                    )
+                        context = requireContext(),
+                        product = product,
+                        from = null,
+                    ),
                 )
                 marronniersViewModel?.resolveProductPosition(productItemViewModel)?.let {
                     tagManager.tagEcommerceMarronniersProductSelection(product, it)
@@ -205,7 +207,7 @@ class ShopCategoryFragment :
     }
 
     private fun handleRetailMediaResponse(
-        retailAdFormat: RetailMediaAdFormat
+        retailAdFormat: RetailMediaAdFormat,
     ) {
         when (retailAdFormat) {
             is Marronniers -> {
@@ -215,15 +217,15 @@ class ShopCategoryFragment :
                     onlinePreferences = onlinePreferences,
                     marronniers = retailAdFormat,
                     productListener = retailMediaAdProductListener,
-                    tagManager = tagManager
+                    tagManager = tagManager,
                 ).also {
                     productListViewManager.updateMarroniersAds(it)
                     activity?.let { context ->
                         tagManager.sendRetailMediaImpression(
-                            retailAdFormat.retailMediaAd, from = retailMediaFromCalled
+                            retailAdFormat.retailMediaAd, from = retailMediaFromCalled,
                         )
                         tagManager.tagEcommerceMarronniersProductImpression(
-                            products = retailAdFormat.products, shoppingCart = shoppingCart
+                            products = retailAdFormat.products, shoppingCart = shoppingCart,
                         )
                     }
                 }
@@ -238,7 +240,7 @@ class ShopCategoryFragment :
             searchKeyword = parentShopId,
             filterId = selectedFilters.firstOrNull()?.id,
             userAgent = userAgent,
-            placementID = getShopPlacementId()
+            placementID = getShopPlacementId(),
         )
     }
 }

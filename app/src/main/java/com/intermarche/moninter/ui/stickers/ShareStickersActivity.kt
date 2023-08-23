@@ -60,13 +60,13 @@ class ShareStickersActivity : BaseActivity(R.layout.stickers_share_activity) {
             EventObserver { (stringRes, arg) ->
                 tagManager.tagEvent(
                     getString(R.string.interaction_stickers_share_done),
-                    getString(R.string.event_label_succes)
+                    getString(R.string.event_label_succes),
                 )
                 val intent = Intent()
                 intent.putExtra(ARG_RESULT_MESSAGE, getString(stringRes, arg))
                 setResult(RESULT_OK, intent)
                 finish()
-            }
+            },
         )
 
         viewModel.actionFinishError.observe(
@@ -76,7 +76,7 @@ class ShareStickersActivity : BaseActivity(R.layout.stickers_share_activity) {
                 intent.putExtra(ARG_RESULT_MESSAGE, getString(stringRes))
                 setResult(RESULT_CANCELED, intent)
                 finish()
-            }
+            },
         )
 
         viewModel.error.observe(
@@ -85,11 +85,11 @@ class ShareStickersActivity : BaseActivity(R.layout.stickers_share_activity) {
                 if (stringRes == R.string.stickers_share_error_quantity_exceeded) {
                     tagManager.tagEvent(
                         getString(R.string.interaction_stickers_share_done),
-                        getString(R.string.event_label_fail)
+                        getString(R.string.event_label_fail),
                     )
                 }
                 displaySnackbar(messageString = getString(stringRes, arg))
-            }
+            },
         )
     }
 
@@ -121,9 +121,9 @@ class ShareStickersActivity : BaseActivity(R.layout.stickers_share_activity) {
         goTo(
             SimpleBarCodeScannerActivity.createIntent(
                 this,
-                getString(R.string.stickers_share_scan_recipient_card)
+                getString(R.string.stickers_share_scan_recipient_card),
             ),
-            REQUEST_CODE_SCAN
+            REQUEST_CODE_SCAN,
         )
     }
 }

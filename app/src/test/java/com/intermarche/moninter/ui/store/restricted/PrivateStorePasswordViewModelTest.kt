@@ -47,7 +47,7 @@ class PrivateStorePasswordViewModelTest {
             saveUserDriveStoreInteractor,
             localPreferences,
             storeRepository,
-            store
+            store,
         )
     }
 
@@ -59,15 +59,15 @@ class PrivateStorePasswordViewModelTest {
         viewModel.listener = listener
         given(storeRepository.checkPassword(eq(store.id), eq("passw0rd"))).willReturn(
             Single.just(
-                true
-            )
+                true,
+            ),
         )
         given(
             saveUserDriveStoreInteractor.execute(
                 any<Store>(),
                 ArgumentMatchers.isNull(),
-                ArgumentMatchers.anyBoolean()
-            )
+                ArgumentMatchers.anyBoolean(),
+            ),
         ).willReturn(Completable.complete())
 
         // When
@@ -78,8 +78,9 @@ class PrivateStorePasswordViewModelTest {
             verify(storeRepository).checkPassword(eq(store.id), eq("passw0rd"))
             verify(localPreferences).grantAccessToStore(eq(store.id))
             verify(saveUserDriveStoreInteractor).execute(
-                eq(store), ArgumentMatchers.isNull(),
-                ArgumentMatchers.anyBoolean()
+                eq(store),
+                ArgumentMatchers.isNull(),
+                ArgumentMatchers.anyBoolean(),
             )
             verify(listener).onStoreSaved(eq(store))
             assertThat(viewModel.isLoading.get()).isFalse()
@@ -107,8 +108,8 @@ class PrivateStorePasswordViewModelTest {
         viewModel.listener = listener
         given(storeRepository.checkPassword(eq(store.id), eq("passw0rd"))).willReturn(
             Single.just(
-                false
-            )
+                false,
+            ),
         )
 
         // When
@@ -117,8 +118,9 @@ class PrivateStorePasswordViewModelTest {
         // Then
         verify(localPreferences, never()).grantAccessToStore(eq(store.id))
         verify(saveUserDriveStoreInteractor, never()).execute(
-            eq(store), ArgumentMatchers.isNull(),
-            ArgumentMatchers.anyBoolean()
+            eq(store),
+            ArgumentMatchers.isNull(),
+            ArgumentMatchers.anyBoolean(),
         )
         verify(listener, never()).onStoreSaved(any())
         assertThat(viewModel.error.get()).isEqualTo(R.string.store_private_wrong_password)
@@ -134,8 +136,8 @@ class PrivateStorePasswordViewModelTest {
         viewModel.listener = listener
         given(storeRepository.checkPassword(eq(store.id), eq("passw0rd"))).willReturn(
             Single.error(
-                RuntimeException("Test error")
-            )
+                RuntimeException("Test error"),
+            ),
         )
 
         // When
@@ -144,8 +146,9 @@ class PrivateStorePasswordViewModelTest {
         // Then
         verify(localPreferences, never()).grantAccessToStore(eq(store.id))
         verify(saveUserDriveStoreInteractor, never()).execute(
-            eq(store), ArgumentMatchers.isNull(),
-            ArgumentMatchers.anyBoolean()
+            eq(store),
+            ArgumentMatchers.isNull(),
+            ArgumentMatchers.anyBoolean(),
         )
         verify(listener, never()).onStoreSaved(any())
         assertThat(viewModel.error.get()).isNotEqualTo(0)

@@ -13,7 +13,7 @@ class SmartConsoPreferencesEndQuestionsViewHolder(
     var horizontalScroll: Boolean,
     private val endCardButtonListener: ((QuestionnaireEndCardButtonAction) -> Unit)? = null,
     override val layout: Int = R.layout.smart_conso_end_questions,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     val screenWidth = screenSize.widthPixels

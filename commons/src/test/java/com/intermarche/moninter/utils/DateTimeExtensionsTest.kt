@@ -25,8 +25,8 @@ class DateTimeExtensionsTest {
                     30,
                     11,
                     0,
-                    ZoneId.of("+01:00")
-                )
+                    ZoneId.of("+01:00"),
+                ),
             )
     }
 
@@ -34,8 +34,8 @@ class DateTimeExtensionsTest {
     fun should_parse_fancy_zoned_date_time() {
         Truth.assertThat(
             "20171225T223011+0100".toZonedDateTime(
-                DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmssZ")
-            )
+                DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmssZ"),
+            ),
         ).isEqualTo(
             ZonedDateTime.of(
                 2017,
@@ -45,15 +45,15 @@ class DateTimeExtensionsTest {
                 30,
                 11,
                 0,
-                ZoneId.of("+01:00")
-            )
+                ZoneId.of("+01:00"),
+            ),
         )
     }
 
     @Test
     fun should_parse_iso_local_date() {
         Truth.assertThat("2017-12-25".toLocalDate()).isEqualTo(
-            LocalDate.of(2017, 12, 25)
+            LocalDate.of(2017, 12, 25),
         )
     }
 
@@ -61,15 +61,15 @@ class DateTimeExtensionsTest {
     fun should_parse_fancy_local_date() {
         Truth.assertThat(
             "2017/12/25".toLocalDate(
-                DateTimeFormatter.ofPattern("yyyy/MM/dd")
-            )
+                DateTimeFormatter.ofPattern("yyyy/MM/dd"),
+            ),
         ).isEqualTo(LocalDate.of(2017, 12, 25))
     }
 
     @Test
     fun should_parse_string_to_local_date() {
         Truth.assertThat(
-            formatStringToDateOrNull("20171225")
+            formatStringToDateOrNull("20171225"),
         ).isEqualTo(LocalDate.of(2017, 12, 25))
     }
 

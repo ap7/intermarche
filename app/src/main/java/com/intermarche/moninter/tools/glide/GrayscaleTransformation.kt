@@ -23,7 +23,7 @@ class GrayscaleTransformation(private val bitmapPool: BitmapPool) : Transformati
         context: Context,
         resource: Resource<Bitmap>,
         outWidth: Int,
-        outHeight: Int
+        outHeight: Int,
     ): Resource<Bitmap> {
         val source = resource.get()
 

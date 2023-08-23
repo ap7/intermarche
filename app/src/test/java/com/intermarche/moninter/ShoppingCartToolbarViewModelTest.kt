@@ -60,7 +60,7 @@ class ShoppingCartToolbarViewModelTest {
 
         given(cartsStateUseCase.cartsState).willReturn(cartsState)
         given(storesManager.observeStoreStatus()).willReturn(
-            Observable.just(StorePresent(storeData.domain.store))
+            Observable.just(StorePresent(storeData.domain.store)),
         )
         viewModel = ShoppingCartToolbarViewModel(storesManager, cartsStateUseCase)
     }
@@ -73,17 +73,17 @@ class ShoppingCartToolbarViewModelTest {
             Observable.just(
                 StorePresent(
                     store.copy(
-                        eCommerceServices = listOf(mock())
-                    )
-                )
-            )
+                        eCommerceServices = listOf(mock()),
+                    ),
+                ),
+            ),
         )
         // when
         viewModel.updateToolbar()
 
         // Then
         Truth.assertThat(viewModel.searchUiStateFlow.value).isEqualTo(
-            ToolbarSearchUiState(type = TEXT_AND_SCAN)
+            ToolbarSearchUiState(type = TEXT_AND_SCAN),
         )
     }
 
@@ -95,10 +95,10 @@ class ShoppingCartToolbarViewModelTest {
             Observable.just(
                 StorePresent(
                     store.copy(
-                        eCommerceServices = emptyList()
-                    )
-                )
-            )
+                        eCommerceServices = emptyList(),
+                    ),
+                ),
+            ),
         )
         // when
         viewModel.updateToolbar()
@@ -140,7 +140,7 @@ class ShoppingCartToolbarViewModelTest {
         val expectedCartSummaryUiState = CartSummaryUiState(
             cartIcon = drawable.ic_cart_summary_filled,
             badgeText = "3",
-            amount = "3,40 €"
+            amount = "3,40 €",
         )
 
         // when

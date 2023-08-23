@@ -16,7 +16,7 @@ import kotlinx.coroutines.rx2.await
 class EditShippingAddressUseCase(
     private val geolocationRepository: GeolocationRepository,
     private val userAddressesRepository: UserAddressesRepository,
-    private val onlinePreferences: OnlinePreferences
+    private val onlinePreferences: OnlinePreferences,
 ) {
     companion object {
         private const val DEBOUNCE_DELAY = 300L
@@ -28,7 +28,7 @@ class EditShippingAddressUseCase(
     @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
     suspend fun autoCompleteAddressFlow(
         input: Flow<String>,
-        debounceDelay: Long = DEBOUNCE_DELAY
+        debounceDelay: Long = DEBOUNCE_DELAY,
     ): Pair<Flow<List<AddressAutoComplete>>, Flow<Boolean>> {
         val isLoading = MutableStateFlow(false)
         val suggestions = input.map { search ->
@@ -56,23 +56,23 @@ class EditShippingAddressUseCase(
         return suggestion.streetNumberList.map { streetNumber ->
             suggestion.copy(
                 streetNumber = streetNumber,
-                streetNumberList = listOf(streetNumber)
+                streetNumberList = listOf(streetNumber),
             )
         }
     }
 
     suspend fun enrichWithSupplements(
-        addressAutoComplete: AddressAutoComplete
+        addressAutoComplete: AddressAutoComplete,
     ): AddressAutoComplete? {
         return geolocationRepository.addressSupplements(
             addressAutoComplete,
-            SupplementScope.ACCOUNT
+            SupplementScope.ACCOUNT,
         ).getOrNull()?.let { addressSupplement ->
             addressAutoComplete.copy(
                 latitude = addressSupplement.latitude,
                 longitude = addressSupplement.longitude,
                 checksum = addressSupplement.checksum,
-                supplements = addressSupplement.supplements
+                supplements = addressSupplement.supplements,
             )
         }
     }
@@ -93,10 +93,10 @@ class EditShippingAddressUseCase(
         floor: Floor?,
         digiCode: String? = null,
         adviceForDeliveryMan: String? = null,
-        isMainAddress: Boolean
+        isMainAddress: Boolean,
     ): Result<Unit> {
         val userInfo = onlinePreferences.getAccount()?.toUserInfo() ?: return Result.failure(
-            IllegalStateException("Missing account data that should be present at that point !")
+            IllegalStateException("Missing account data that should be present at that point !"),
         )
 
         val userAddress = UserAddress(
@@ -116,10 +116,10 @@ class EditShippingAddressUseCase(
                 checksum = if (address.checksum.isNotBlank()) address.checksum else null,
                 ignoreValidation = address.isFreeEntry.takeIf { it },
                 latitude = address.latitude,
-                longitude = address.longitude
+                longitude = address.longitude,
             ),
             userInfo = userInfo,
-            isMainAddress = isMainAddress
+            isMainAddress = isMainAddress,
         )
         return userAddressesRepository.upsertAddress(userAddress)
     }
@@ -127,7 +127,7 @@ class EditShippingAddressUseCase(
     suspend fun rectifyAddress(
         invalidAddress: UserAddress,
         validAddress: AddressAutoComplete,
-        supplement: String?
+        supplement: String?,
     ): Result<UserAddress> {
         val userAddress = invalidAddress.copy(
             addressInfo = invalidAddress.addressInfo.copy(
@@ -135,8 +135,8 @@ class EditShippingAddressUseCase(
                 postBox = supplement,
                 cityName = validAddress.city,
                 zipCode = validAddress.postalCode,
-                checksum = validAddress.checksum
-            )
+                checksum = validAddress.checksum,
+            ),
         )
 
         return runSuspendCatching {
@@ -146,7 +146,7 @@ class EditShippingAddressUseCase(
     }
 
     suspend fun deleteAddress(
-        id: Int
+        id: Int,
     ): Result<Unit> {
         return runSuspendCatching {
             onlinePreferences.getAuthProfile()?.let { authProfile ->

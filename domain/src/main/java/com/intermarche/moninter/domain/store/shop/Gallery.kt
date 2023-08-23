@@ -8,11 +8,11 @@ data class Gallery(
     val title: String,
     val text: String,
     val imageUrl: String,
-    val shops: List<HomeShop>
+    val shops: List<HomeShop>,
 )
 
 @Keep
 data class HomeGalleries(
     val promoGallery: Gallery?,
-    val homeGallery: Gallery?
+    val homeGallery: Gallery?,
 )

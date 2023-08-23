@@ -18,7 +18,7 @@ class BenefitRulesTest {
         // Given
         val discount = data.unitBundleDiscount.copy(
             value = 2.0,
-            bundleSize = 5
+            bundleSize = 5,
         )
         val expected = 3
         // When
@@ -32,7 +32,7 @@ class BenefitRulesTest {
         // Given
         val discount = data.unitBundleDiscount.copy(
             value = 2.0,
-            bundleSize = 5
+            bundleSize = 5,
         )
         val expected = 2
         // When

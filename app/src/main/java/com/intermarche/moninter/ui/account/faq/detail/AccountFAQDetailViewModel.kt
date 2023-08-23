@@ -21,9 +21,9 @@ class AccountFAQDetailViewModel(private val faqQuestions: List<FAQQuestion>) : V
                 AccountFAQEntryDetailViewModel(
                     it,
                     ::onFAQRedirectionClicked,
-                    onFaqExpanded = { label -> onFaqQuestionExpanded(label) }
+                    onFaqExpanded = { label -> onFaqQuestionExpanded(label) },
                 )
-            }
+            },
         )
     }
 

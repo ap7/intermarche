@@ -30,7 +30,7 @@ data class MessagesJson(
     @SerializedName("body")
     val body: String,
     @SerializedName("creationDate")
-    val creationDate: String
+    val creationDate: String,
 )
 
 @Keep
@@ -38,7 +38,7 @@ data class Origin(
     @SerializedName("displayLabel")
     val displayLabel: String,
     @SerializedName("type")
-    val type: Type
+    val type: Type,
 ) {
     @Keep
     enum class Type {
@@ -51,7 +51,7 @@ data class TopicJson(
     @SerializedName("type")
     val type: Type = Type.FREE_TEXT,
     @SerializedName("value")
-    val value: String
+    val value: String,
 ) {
     @Keep
     enum class Type {
@@ -62,13 +62,13 @@ data class TopicJson(
 @Keep
 data class MessageResponse(
     @SerializedName("threads")
-    val threads: List<ThreadJson>?
+    val threads: List<ThreadJson>?,
 )
 
 @Keep
 data class SendMessageResponse(
     @SerializedName("threadId")
-    val threadId: String
+    val threadId: String,
 )
 
 fun TopicJson.toTopic(): Topic {
@@ -87,7 +87,7 @@ fun MessagesJson.toMessage() = Message(
     displayLabel = origin.displayLabel,
     id = id,
     body = body,
-    creationDate = creationDate.parseInstantDate()
+    creationDate = creationDate.parseInstantDate(),
 )
 
 fun ThreadJson.toDiscussion() =
@@ -96,7 +96,7 @@ fun ThreadJson.toDiscussion() =
         topic = topic.toTopic(),
         messages = messages?.map { it.toMessage() } ?: emptyList(),
         creationDate = creationDate.parseInstantDate(),
-        lastUpdateDate = lastUpdateDate.parseInstantDate()
+        lastUpdateDate = lastUpdateDate.parseInstantDate(),
     )
 
 fun MessageResponse.toListDiscussion(): List<Discussion> =

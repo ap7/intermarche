@@ -18,7 +18,7 @@ import com.intermarche.moninter.utils.unsafeLazy
 class ShopViewManager(
     private val view: View,
     private val supportFragmentManager: FragmentManager,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) {
 
     private val tabs by view.bindView<TabLayout>(R.id.families_tabs)
@@ -41,7 +41,7 @@ class ShopViewManager(
                     override fun onPageScrolled(
                         position: Int,
                         positionOffset: Float,
-                        positionOffsetPixels: Int
+                        positionOffsetPixels: Int,
                     ) {
                     }
 
@@ -79,7 +79,7 @@ class ShopViewManager(
     private class PagerAdapter(
         val context: Context,
         fragmentManager: FragmentManager,
-        val shop: Shop
+        val shop: Shop,
     ) : BaseFragmentPagerAdapter(fragmentManager) {
 
         var currentFragment: ShopCategoryFragment? = null

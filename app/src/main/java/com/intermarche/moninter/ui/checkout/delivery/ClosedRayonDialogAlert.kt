@@ -39,7 +39,7 @@ class ClosedRayonDialogAlert : DialogFragment() {
         } catch (e: UninitializedPropertyAccessException) {
             Log.e(
                 ClosedRayonDialogAlert::class.java.canonicalName,
-                "CheckoutComponent should be initialized before accession"
+                "CheckoutComponent should be initialized before accession",
             )
             activity.goTo(ShoppingCartActivity.createIntent(activity))
         }
@@ -48,7 +48,7 @@ class ClosedRayonDialogAlert : DialogFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         val contextThemeWrapper =
             ContextThemeWrapper(activity, R.style.AppTheme)
@@ -56,7 +56,7 @@ class ClosedRayonDialogAlert : DialogFragment() {
             inflater.cloneInContext(contextThemeWrapper),
             R.layout.delivery_benefit_warning_dialog,
             container,
-            false
+            false,
         )
         isCancelable = false
         binding.viewModel = viewModel

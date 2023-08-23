@@ -22,7 +22,7 @@ class TagDebugDetailActivity : BaseActivity(layoutId = R.layout.activity_tag_deb
             return context.intentFor<TagDebugDetailActivity>().apply {
                 putStringArrayListExtra(
                     TAG_LIST_DETAIL,
-                    ArrayList<String>().apply { addAll(tagList) }
+                    ArrayList<String>().apply { addAll(tagList) },
                 )
                 putExtra(TAG_LIST_DETAIL_TITLE, title)
             }

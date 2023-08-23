@@ -75,7 +75,7 @@ private fun ProductEntity.asDomain() = Product(
     itemParentId = itemParentId,
     tracking = trackingCode?.let {
         Tracking(type = Tracking.TrackingTypes.PREDIGGO.name, code = it)
-    }
+    },
 )
 
 private fun Product.asEntity() = ProductEntity(
@@ -115,7 +115,7 @@ private fun Product.asEntity() = ProductEntity(
     itemId = itemId,
     category = category,
     itemParentId = itemParentId,
-    trackingCode = tracking?.getPrediggoCode()
+    trackingCode = tracking?.getPrediggoCode(),
 )
 
 @Keep
@@ -132,7 +132,7 @@ data class SimilarOfferEntity(
     val prixBarre: Double?,
     val quantity: Int = 0,
     val stock: Int?,
-    val benefits: List<BenefitEntity>?
+    val benefits: List<BenefitEntity>?,
 )
 
 @Keep
@@ -142,7 +142,7 @@ data class ProductMarketPlaceEntity(
     val offers: List<SimilarOfferEntity>?,
     val state: String?,
     val benefits: List<BenefitEntity>?,
-    val seller: Seller?
+    val seller: Seller?,
 )
 
 @Keep
@@ -160,7 +160,7 @@ fun SimilarOffer.asEntity(): SimilarOfferEntity {
         prixBarre = prixBarre,
         quantity = quantity,
         stock = stock,
-        benefits = benefits?.map { it.toBenefitEntity() }
+        benefits = benefits?.map { it.toBenefitEntity() },
     )
 }
 
@@ -171,7 +171,7 @@ fun ProductMarketPlace.asEntity(): ProductMarketPlaceEntity {
         offers = offers?.map { it.asEntity() },
         seller = seller,
         state = state,
-        benefits = benefits?.map { it.toBenefitEntity() }
+        benefits = benefits?.map { it.toBenefitEntity() },
     )
 }
 
@@ -189,7 +189,7 @@ fun SimilarOfferEntity.asDomaine(): SimilarOffer {
         prixBarre = prixBarre,
         quantity = quantity,
         stock = stock,
-        benefits = benefits?.map { it.fromBenefitEntity() }
+        benefits = benefits?.map { it.fromBenefitEntity() },
     )
 }
 
@@ -200,7 +200,7 @@ fun ProductMarketPlaceEntity.asDomaine(): ProductMarketPlace {
         offers = offers?.map { it.asDomaine() },
         seller = seller,
         state = state,
-        benefits = benefits?.map { it.fromBenefitEntity() }
+        benefits = benefits?.map { it.fromBenefitEntity() },
     )
 }
 
@@ -210,7 +210,7 @@ private fun Pictogram.toPictogramEntity() = PictogramEntity(
     idCategory = idCategory,
     idZone = idZone,
     labelCategory = labelCategory,
-    tooltip = tooltip
+    tooltip = tooltip,
 )
 
 private fun PictogramEntity.fromPictogramEntity() = Pictogram(
@@ -219,19 +219,19 @@ private fun PictogramEntity.fromPictogramEntity() = Pictogram(
     idCategory = idCategory,
     idZone = idZone,
     labelCategory = labelCategory,
-    tooltip = tooltip
+    tooltip = tooltip,
 )
 
 private fun Collector.toCollectorEntity() = CollectorEntity(
     collectorLabel = collectorLabel,
     collectorIcon = collectorIcon,
-    collectorPoint = collectorPoint
+    collectorPoint = collectorPoint,
 )
 
 private fun CollectorEntity.fromCollectorEntity() = Collector(
     collectorLabel = collectorLabel,
     collectorIcon = collectorIcon,
-    collectorPoint = collectorPoint
+    collectorPoint = collectorPoint,
 )
 
 private fun Benefit.toBenefitEntity(): BenefitEntity = when (this) {
@@ -240,7 +240,7 @@ private fun Benefit.toBenefitEntity(): BenefitEntity = when (this) {
         maxAllowedProductCount = this.maxAllowedProductCount,
         expirationDate = expirationDate,
         notOutOfDate = notOutOfDate,
-        startDate = startDate
+        startDate = startDate,
     )
 
     is GoodDealBenefit -> BenefitEntity(
@@ -248,7 +248,7 @@ private fun Benefit.toBenefitEntity(): BenefitEntity = when (this) {
         maxAllowedProductCount = this.maxAllowedProductCount,
         expirationDate = expirationDate,
         notOutOfDate = notOutOfDate,
-        startDate = startDate
+        startDate = startDate,
     )
 
     is LoyaltyCardBenefit -> BenefitEntity(
@@ -259,7 +259,7 @@ private fun Benefit.toBenefitEntity(): BenefitEntity = when (this) {
         expirationDate = expirationDate,
         amount = amount,
         notOutOfDate = notOutOfDate,
-        startDate = startDate
+        startDate = startDate,
     )
 
     is ImmediateReduction -> BenefitEntity(
@@ -270,7 +270,7 @@ private fun Benefit.toBenefitEntity(): BenefitEntity = when (this) {
         maxAllowedProductCount = maxAllowedProductCount,
         expirationDate = expirationDate,
         notOutOfDate = notOutOfDate,
-        startDate = startDate
+        startDate = startDate,
     )
 
     is BundleDiscount -> BenefitEntity(
@@ -282,7 +282,7 @@ private fun Benefit.toBenefitEntity(): BenefitEntity = when (this) {
         amount = amount,
         value = value,
         notOutOfDate = notOutOfDate,
-        startDate = startDate
+        startDate = startDate,
     )
 
     else -> throw IllegalStateException("Unmapped benefit class")
@@ -293,7 +293,7 @@ private fun BenefitEntity.fromBenefitEntity(): Benefit = when (this.category) {
         maxAllowedProductCount,
         expirationDate,
         notOutOfDate = notOutOfDate,
-        startDate = startDate
+        startDate = startDate,
     )
     LOYALTY_CARD_BENEFIT -> LoyaltyCardBenefit(
         type.toDomain(),
@@ -302,7 +302,7 @@ private fun BenefitEntity.fromBenefitEntity(): Benefit = when (this.category) {
         maxAllowedProductCount,
         expirationDate,
         notOutOfDate = notOutOfDate,
-        startDate = startDate
+        startDate = startDate,
     )
     IMMEDIATE_REDUCTION -> ImmediateReduction(
         type.toDomain(),
@@ -311,7 +311,7 @@ private fun BenefitEntity.fromBenefitEntity(): Benefit = when (this.category) {
         maxAllowedProductCount,
         expirationDate,
         notOutOfDate = notOutOfDate,
-        startDate = startDate
+        startDate = startDate,
     )
     BUNDLE_DISCOUNT -> BundleDiscount(
         type.toBundleDomain(),
@@ -321,13 +321,13 @@ private fun BenefitEntity.fromBenefitEntity(): Benefit = when (this.category) {
         maxAllowedProductCount,
         expirationDate,
         notOutOfDate = notOutOfDate,
-        startDate = startDate
+        startDate = startDate,
     )
     GOOD_DEAL -> GoodDealBenefit(
         maxAllowedProductCount,
         expirationDate,
         notOutOfDate = notOutOfDate,
-        startDate = startDate
+        startDate = startDate,
     )
 }
 
@@ -340,7 +340,7 @@ private fun BenefitTypeEntity.toDomain(): BenefitType = when (this) {
     BenefitTypeEntity.AMOUNT -> BenefitType.AMOUNT
     BenefitTypeEntity.PERCENTAGE -> BenefitType.PERCENTAGE
     BenefitTypeEntity.UNIT -> throw IllegalStateException(
-        "Mapping error : this type is not possible for the given Benefit kind"
+        "Mapping error : this type is not possible for the given Benefit kind",
     )
 }
 
@@ -394,14 +394,14 @@ data class ProductEntity(
     @SerializedName("itemId") val itemId: String? = null,
     @SerializedName("itemParentId") val itemParentId: String? = null,
     @SerializedName("categorie") val category: String? = null,
-    @SerializedName("trackingCode") val trackingCode: String? = null
+    @SerializedName("trackingCode") val trackingCode: String? = null,
 )
 
 @Keep
 data class CollectorEntity(
     @SerializedName("collectorLabel") val collectorLabel: String,
     @SerializedName("collectorIcon") val collectorIcon: String,
-    @SerializedName("collectorPoint") val collectorPoint: Int
+    @SerializedName("collectorPoint") val collectorPoint: Int,
 )
 
 @Keep
@@ -411,7 +411,7 @@ data class PictogramEntity(
     @SerializedName("labelCategory") val labelCategory: String = "",
     @SerializedName("imageUrl") val imageUrl: String = "",
     @SerializedName("idZone") val idZone: Int,
-    @SerializedName("tooltip") val tooltip: String = ""
+    @SerializedName("tooltip") val tooltip: String = "",
 )
 
 @Keep
@@ -424,7 +424,7 @@ data class BenefitEntity(
     @SerializedName("bundleSize") val bundleSize: Int = 0,
     @SerializedName("maxAllowedCount") val maxAllowedProductCount: Int? = null,
     @SerializedName("dateDebut") val startDate: ZonedDateTime? = null,
-    @SerializedName("notOutOfDate") val notOutOfDate: Boolean? = null
+    @SerializedName("notOutOfDate") val notOutOfDate: Boolean? = null,
 )
 
 @Keep
@@ -433,12 +433,12 @@ enum class BenefitCategoryEntity {
     LOYALTY_CARD_BENEFIT,
     IMMEDIATE_REDUCTION,
     BUNDLE_DISCOUNT,
-    GOOD_DEAL
+    GOOD_DEAL,
 }
 
 @Keep
 enum class BenefitTypeEntity {
     AMOUNT,
     PERCENTAGE,
-    UNIT
+    UNIT,
 }

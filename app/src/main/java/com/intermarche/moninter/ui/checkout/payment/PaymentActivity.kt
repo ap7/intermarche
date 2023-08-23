@@ -23,7 +23,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.PAIMENT
+import com.intermarche.moninter.analytics.trackers.google.CheckoutStep.PAIMENT
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
@@ -46,8 +46,8 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
-import javax.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class PaymentActivity :
     CheckoutFlowActivity(R.layout.payment_activity), DialogInterface.OnDismissListener {
@@ -80,7 +80,7 @@ class PaymentActivity :
                 RESULT_OK -> paymentViewModel.onlinePaymentDone()
                 RESULT_ERROR ->
                     paymentViewModel.handlePaymentError(
-                        result.data?.getSerializableExtra(KEY_ERROR) as? Throwable
+                        result.data?.getSerializableExtra(KEY_ERROR) as? Throwable,
                     )
                 RESULT_CANCELED -> {
                 }
@@ -91,13 +91,13 @@ class PaymentActivity :
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             when (result.resultCode) {
                 RESULT_OK -> paymentViewModel.onPayboxPaymentDone(
-                    result.data?.getStringExtra(PaymentWebViewActivity.PAYMENT_ORDER_ID_PARAMETER)
+                    result.data?.getStringExtra(PaymentWebViewActivity.PAYMENT_ORDER_ID_PARAMETER),
                 )
                 RESULT_ERROR -> {
                     paymentViewModel.handlePayboxPaymentError(
                         result.data?.getSerializableExtra(
-                            PaymentWebViewActivity.PAYMENT_STATUS_PARAMETER
-                        ) as CBPaymentStatus
+                            PaymentWebViewActivity.PAYMENT_STATUS_PARAMETER,
+                        ) as CBPaymentStatus,
                     )
                 }
                 RESULT_CANCELED -> {
@@ -125,7 +125,7 @@ class PaymentActivity :
                         InfoCard(
                             labelRes = R.string.payment_online_error_fallback_warning,
                             modifier = Modifier.padding(top = 16.dp, bottom = 8.dp),
-                            iconRes = R.drawable.ic_warning_closed_rayon
+                            iconRes = R.drawable.ic_warning_closed_rayon,
                         )
                     }
                 }
@@ -145,7 +145,7 @@ class PaymentActivity :
                 PaymentScreen(
                     state = state.value,
                     bottomSheetBehaviour = bottomSheetBehaviour,
-                    dismissErrorStockChanged = paymentViewModel::dismissErrorStockChanged
+                    dismissErrorStockChanged = paymentViewModel::dismissErrorStockChanged,
                 )
             }
         }
@@ -155,7 +155,7 @@ class PaymentActivity :
 
                 is SingleEvent.GotoEditBillingAddress -> goTo(
                     AccountEditBillingAddressActivity.createIntent(this, it.address),
-                    EDIT_ADDRESS_REQUEST_CODE
+                    EDIT_ADDRESS_REQUEST_CODE,
                 )
 
                 is SingleEvent.GotoOrderRecap -> goTo(OrderRecapActivity.createIntent(this))
@@ -165,15 +165,15 @@ class PaymentActivity :
                         this,
                         it.url,
                         it.isCashbackUsed,
-                        it.isRetry
-                    )
+                        it.isRetry,
+                    ),
                 )
                 is SingleEvent.GotoPayboxWebview -> payboxWebViewActivityLauncher.launch(
                     PaymentWebViewActivity.createIntent(
                         this,
                         it.url,
-                        it.isCashbackUsed
-                    )
+                        it.isCashbackUsed,
+                    ),
                 )
 
                 is SingleEvent.BackToCart -> leaveFlow(LEAVE_FLOW_RESULT_CODE)
@@ -182,7 +182,7 @@ class PaymentActivity :
                         addFlags(FLAG_ACTIVITY_CLEAR_TOP)
                         addFlags(FLAG_ACTIVITY_SINGLE_TOP)
                         action = DeliveryMethodsActivity.ACTION_REFRESH_STEP_ONE
-                    }
+                    },
                 )
 
                 is SingleEvent.BackToHome -> {
@@ -196,7 +196,7 @@ class PaymentActivity :
                 }
                 is SingleEvent.TagOrderFailedTimeout -> tagManager.tagEvent(
                     getStringI18N(R.string.interaction_mkp_payment_state),
-                    getStringI18N(R.string.interaction_timeout)
+                    getStringI18N(R.string.interaction_timeout),
                 )
 
                 is SingleEvent.TagOrderSuccess -> {
@@ -206,10 +206,10 @@ class PaymentActivity :
                             tagManager.tagEvent(
                                 getStringI18N(R.string.interaction_mkp_payment_state),
                                 "${
-                                getStringI18N(
-                                    if (isSuccess) R.string.interaction_success else R.string.interaction_error
-                                )
-                                }::${order.seller.name?.toSlugify()}"
+                                    getStringI18N(
+                                        if (isSuccess) R.string.interaction_success else R.string.interaction_error,
+                                    )
+                                }::${order.seller.name?.toSlugify()}",
                             )
                         }
                 }
@@ -226,7 +226,7 @@ class PaymentActivity :
             EDIT_ADDRESS_REQUEST_CODE -> {
                 displaySnackbar(
                     messageRes = R.string.full_form_submit_success_message,
-                    duration = Snackbar.LENGTH_LONG
+                    duration = Snackbar.LENGTH_LONG,
                 )
             }
         }
@@ -264,15 +264,15 @@ class PaymentActivity :
     private fun tagGaPayementEvent() {
         tagManager.tagEvent(
             appellant = getString(R.string.interaction_checkout_loyalty_used),
-            eventLabel = paymentViewModel.cashbackAmount.toString()
+            eventLabel = paymentViewModel.cashbackAmount.toString(),
         )
         tagManager.tagEvent(
             appellant = getString(R.string.interaction_checkout_voucher_used),
-            eventLabel = paymentViewModel.vouchersAmount.toString()
+            eventLabel = paymentViewModel.vouchersAmount.toString(),
         )
         tagManager.tagEvent(
             appellant = getString(R.string.interaction_checkout_discount_code_used),
-            eventLabel = paymentViewModel.discountAmount.toString()
+            eventLabel = paymentViewModel.discountAmount.toString(),
         )
     }
 

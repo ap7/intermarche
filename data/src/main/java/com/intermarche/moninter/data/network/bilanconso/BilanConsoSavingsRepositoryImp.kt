@@ -9,14 +9,18 @@ class BilanConsoSavingsRepositoryImp(private val bilanConsoApi: BilanConsoApi) :
 
     override fun getSavingsByMonths(
         accountId: String,
-        previousMonths: Int
+        previousMonths: Int,
     ): Single<BilanConsoSavings> {
         return bilanConsoApi.getSavings(accountId, previousMonths, year = null)
             .map {
                 BilanConsoSavings(
-                    it.totalSavedAmount, it.loyaltyCardEarnedAmount, it.immediateDiscountAmount,
-                    it.loyaltyCardTotalAmount, it.loyaltyCardLimitedAmount,
-                    it.loyaltyCardLimitedAmountEndDate, it.loyaltyCardAmountCalculDate
+                    it.totalSavedAmount,
+                    it.loyaltyCardEarnedAmount,
+                    it.immediateDiscountAmount,
+                    it.loyaltyCardTotalAmount,
+                    it.loyaltyCardLimitedAmount,
+                    it.loyaltyCardLimitedAmountEndDate,
+                    it.loyaltyCardAmountCalculDate,
                 )
             }
     }
@@ -25,9 +29,13 @@ class BilanConsoSavingsRepositoryImp(private val bilanConsoApi: BilanConsoApi) :
         return bilanConsoApi.getSavings(accountId, previousMonths = null, year = year)
             .map {
                 BilanConsoSavings(
-                    it.totalSavedAmount, it.loyaltyCardEarnedAmount, it.immediateDiscountAmount,
-                    it.loyaltyCardTotalAmount, it.loyaltyCardLimitedAmount,
-                    it.loyaltyCardLimitedAmountEndDate, it.loyaltyCardAmountCalculDate
+                    it.totalSavedAmount,
+                    it.loyaltyCardEarnedAmount,
+                    it.immediateDiscountAmount,
+                    it.loyaltyCardTotalAmount,
+                    it.loyaltyCardLimitedAmount,
+                    it.loyaltyCardLimitedAmountEndDate,
+                    it.loyaltyCardAmountCalculDate,
                 )
             }
     }

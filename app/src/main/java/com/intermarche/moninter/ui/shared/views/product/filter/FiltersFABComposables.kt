@@ -61,14 +61,17 @@ fun FABFilters(filtersCount: Int, expanded: Boolean, onClick: () -> Unit) {
     FabMiddleScreenButton(
         onClick = onClick,
         expanded = expanded,
-        label = if (filtersCount == 0) stringResource(
-            id = R.string.productsfilters_fab_button_text_zero
-        )
-        else stringResource(
-            id = R.string.productsfilters_fab_button_text,
-            filtersCount
-        ),
-        icon = R.drawable.ic_filter_products
+        label = if (filtersCount == 0) {
+            stringResource(
+                id = R.string.productsfilters_fab_button_text_zero,
+            )
+        } else {
+            stringResource(
+                id = R.string.productsfilters_fab_button_text,
+                filtersCount,
+            )
+        },
+        icon = R.drawable.ic_filter_products,
     )
 }
 
@@ -88,19 +91,19 @@ fun FabMiddleScreenButton(
     expanded: Boolean = true,
     label: String,
     @DrawableRes icon: Int?,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     val collapsedWidth = 40.dp
     MonInterTheme {
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp)
+                .padding(16.dp),
         ) {
             val transition = updateTransition(expanded, label = "animate fab")
             val offsetToCenter by transition.animateInt(
                 label = "center fab",
-                transitionSpec = { tween(durationMillis = 300, easing = FastOutSlowInEasing) }
+                transitionSpec = { tween(durationMillis = 300, easing = FastOutSlowInEasing) },
             ) { expanded ->
                 when (expanded) {
                     true -> 0
@@ -115,17 +118,17 @@ fun FabMiddleScreenButton(
                     .clickable(
                         onClick = onClick,
                         indication = rememberRipple(),
-                        interactionSource = remember { MutableInteractionSource() }
+                        interactionSource = remember { MutableInteractionSource() },
                     ),
                 shape = MaterialTheme.shapes.small.copy(CornerSize(percent = 50)),
                 color = ItmColors.shadeBlack80,
-                contentColor = ItmColors.white
+                contentColor = ItmColors.white,
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .height(collapsedWidth)
-                        .padding(start = 12.dp, end = 12.dp)
+                        .padding(start = 12.dp, end = 12.dp),
                 ) {
                     if (icon != null) {
                         Icon(
@@ -133,7 +136,7 @@ fun FabMiddleScreenButton(
                             null,
                             modifier = Modifier
                                 .width(16.dp)
-                                .height(16.dp)
+                                .height(16.dp),
                         )
                     }
                     AnimatedVisibility(expanded) {
@@ -142,7 +145,7 @@ fun FabMiddleScreenButton(
                             fontFamily = opensansFont,
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 13.sp,
-                            modifier = Modifier.padding(start = 8.dp)
+                            modifier = Modifier.padding(start = 8.dp),
                         )
                     }
                 }

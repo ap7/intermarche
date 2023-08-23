@@ -24,7 +24,7 @@ data class StoreDetailUiState(
     val gasStationDetailsUi: GasStationDetailsUi = GasStationDetailsUi(),
     val storeOpeningDatesSheetUi: StoreOpeningDatesSheetUi? = null,
     val errorRes: Int? = null,
-    val prospectusesUi: StoreProspectusUi = StoreProspectusUi()
+    val prospectusesUi: StoreProspectusUi = StoreProspectusUi(),
 )
 
 @Keep
@@ -41,7 +41,7 @@ sealed class StoreDetailUiEvent {
 data class StoreOpeningDatesSheetUi(
     val openingDaysUi: List<OpeningDayUi>,
     val exceptionalOpenings: List<String>,
-    val exceptionalClosures: List<String>
+    val exceptionalClosures: List<String>,
 )
 
 @Keep
@@ -55,20 +55,20 @@ data class GasStationDetailsUi(
     val exceptionalOpenings: List<String> = emptyList(),
     val exceptionalClosures: List<String> = emptyList(),
     val services: List<Pair<String, String>> = emptyList(),
-    val gasPricesForStation: GasStationDetailsPricesUi? = null
+    val gasPricesForStation: GasStationDetailsPricesUi? = null,
 )
 
 @Keep
 data class GasStationDetailsPricesUi(
     val update: String,
-    val gasPrices: List<GasStationDetailPricesUi>
+    val gasPrices: List<GasStationDetailPricesUi>,
 )
 
 @Keep
 data class GasStationDetailPricesUi(
     val price: String,
     val label: String,
-    val color: Color
+    val color: Color,
 )
 
 fun GasPrice.Type.getTypeColor() =
@@ -85,38 +85,38 @@ fun GasPrice.Type.getTypeColor() =
 @Keep
 data class StoreProspectusUi(
     val prospectuses: List<UiHomeProspectus> = emptyList(),
-    val paperEnabled: Boolean = false
+    val paperEnabled: Boolean = false,
 )
 
 @Keep
 data class OpeningDayUi(
     val day: String,
     val time: String,
-    val isBold: Boolean = false
+    val isBold: Boolean = false,
 )
 
 @Immutable
 @Keep
 enum class StoreDeliveryTypeUi(
     @StringRes val text: Int,
-    @DrawableRes val imageRes: Int
+    @DrawableRes val imageRes: Int,
 ) {
     DRIVE(
         R.string.delivery_access_mode_drive,
-        R.drawable.ic_drive
+        R.drawable.ic_drive,
     ),
     DRIVE24(
         R.string.delivery_access_mode_drive24,
-        R.drawable.ic_drive_24
+        R.drawable.ic_drive_24,
     ),
     PICKUP(
         R.string.delivery_access_mode_pickup,
-        R.drawable.ic_drive_pieton
+        R.drawable.ic_drive_pieton,
     ),
     SHIPPING(
         R.string.store_locator_list_item_access_mode_shipping,
-        R.drawable.ic_mode_de_livraison
-    )
+        R.drawable.ic_mode_de_livraison,
+    ),
 }
 
 fun Store.AccessMode.toStoreDeliveryTypeUi() = when (this) {
@@ -138,7 +138,7 @@ sealed class StoreDetailActions {
     object RetryStoreDetailsCall : StoreDetailActions()
     data class ChangeBottomSheetState(
         val isExpanded: Boolean,
-        val content: BottomSheetContentType
+        val content: BottomSheetContentType,
     ) :
         StoreDetailActions()
 

@@ -11,7 +11,6 @@ import com.intermarche.moninter.tools.consent.Purposes
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.times
-import java.util.UUID
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -32,6 +31,7 @@ import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.verifyNoInteractions
 import org.mockito.kotlin.verifyNoMoreInteractions
+import java.util.UUID
 
 @ExperimentalCoroutinesApi
 @RunWith(MockitoJUnitRunner::class)
@@ -63,15 +63,15 @@ class PepsPartnerTrackingContextCollectorTest {
             consentManager = consentManager,
             backgroundDispatcher = testDispatcher,
             coroutineScope = testScope,
-            uuidProvider = uuidProvider
+            uuidProvider = uuidProvider,
         )
 
         given(uuidProvider.invoke()).willReturn(
             UUID.fromString(pageIdFixture),
-            UUID.fromString(pageIdFixture2)
+            UUID.fromString(pageIdFixture2),
         )
         given(consentManager.observePurpose(Purposes.CREATE_CONTENT_PROFILE)).willReturn(
-            userConsentStateFlow
+            userConsentStateFlow,
         )
     }
 
@@ -92,7 +92,7 @@ class PepsPartnerTrackingContextCollectorTest {
             userConsentStateFlow.update { false }
         }
         given(consentManager.observePurpose(Purposes.CREATE_CONTENT_PROFILE)).willReturn(
-            userConsentStateFlow
+            userConsentStateFlow,
         )
         testScheduler.runCurrent()
         // WHEN
@@ -137,7 +137,7 @@ class PepsPartnerTrackingContextCollectorTest {
         // WHEN
         trackingContextCollector.generateTrackingData(
             originType = OriginType.ListProduct,
-            sponsorShipTag = expectedTag
+            sponsorShipTag = expectedTag,
         )
         // THEN
         val result = trackingContextCollector.retrieveTrackingValues()
@@ -161,7 +161,7 @@ class PepsPartnerTrackingContextCollectorTest {
         // WHEN
         trackingContextCollector.generateTrackingData(
             originType = OriginType.ListProduct,
-            sponsorShipTag = expectedTag
+            sponsorShipTag = expectedTag,
         )
         trackingContextCollector.recycle()
 
@@ -179,7 +179,7 @@ class PepsPartnerTrackingContextCollectorTest {
         // WHEN
         trackingContextCollector.generateTrackingData(
             originType = OriginType.ListProduct,
-            sponsorShipTag = "tag"
+            sponsorShipTag = "tag",
         )
         trackingContextCollector.recycle()
         trackingContextCollector.generateTrackingData(originType = OriginType.Search)

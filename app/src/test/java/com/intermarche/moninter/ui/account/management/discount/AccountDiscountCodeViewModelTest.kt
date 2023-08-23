@@ -7,7 +7,6 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.discount.Type.AMOUNT
 import com.intermarche.moninter.domain.discount.Type.PERCENTAGE
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
-import java.util.Locale
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -15,6 +14,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.threeten.bp.ZonedDateTime
+import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -43,9 +43,9 @@ class AccountDiscountCodeViewModelTest {
                 minCartAmount = minCartAmount,
                 isImmediate = true,
                 startDate = startDate,
-                endDate = endDate
+                endDate = endDate,
             ),
-            {}
+            {},
         )
 
         // When
@@ -56,14 +56,14 @@ class AccountDiscountCodeViewModelTest {
         assertThat(title).isIn(
             listOf(
                 "5 € de remise immédiate à partir de 70 € d'achat",
-                "5 € de desconto imediato a partir de 70 € em compras"
-            )
+                "5 € de desconto imediato a partir de 70 € em compras",
+            ),
         )
         assertThat(appPeriod).isIn(
             listOf(
                 "du 01/01/2019 au 02/01/2019",
-                "de 01/01/2019 a 02/01/2019"
-            )
+                "de 01/01/2019 a 02/01/2019",
+            ),
         )
     }
 
@@ -82,9 +82,9 @@ class AccountDiscountCodeViewModelTest {
                 minCartAmount = minCartAmount,
                 isImmediate = isImmediate,
                 startDate = startDate,
-                endDate = endDate
+                endDate = endDate,
             ),
-            {}
+            {},
         )
 
         // When
@@ -111,9 +111,9 @@ class AccountDiscountCodeViewModelTest {
                 minCartAmount = minCartAmount,
                 isImmediate = true,
                 startDate = startDate,
-                endDate = endDate
+                endDate = endDate,
             ),
-            {}
+            {},
         )
 
         // When
@@ -124,14 +124,14 @@ class AccountDiscountCodeViewModelTest {
         assertThat(title).isIn(
             listOf(
                 "5% de remise immédiate à partir de 10 € d'achat",
-                "5% de desconto imediato a partir de 10 € em compras"
-            )
+                "5% de desconto imediato a partir de 10 € em compras",
+            ),
         )
         assertThat(appPeriod).isIn(
             listOf(
                 "du 01/01/2019 au 02/01/2019",
-                "de 01/01/2019 a 02/01/2019"
-            )
+                "de 01/01/2019 a 02/01/2019",
+            ),
         )
     }
 
@@ -151,9 +151,9 @@ class AccountDiscountCodeViewModelTest {
                 minCartAmount = minCartAmount,
                 isImmediate = isImmediate,
                 startDate = startDate,
-                endDate = endDate
+                endDate = endDate,
             ),
-            {}
+            {},
         )
 
         // When
@@ -169,8 +169,8 @@ class AccountDiscountCodeViewModelTest {
         assertThat(appPeriod).isIn(
             listOf(
                 "du 01/01/2019 au 02/01/2019",
-                "de 01/01/2019 a 02/01/2019"
-            )
+                "de 01/01/2019 a 02/01/2019",
+            ),
         )
     }
 }

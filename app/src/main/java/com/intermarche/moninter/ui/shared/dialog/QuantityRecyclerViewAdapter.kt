@@ -22,7 +22,7 @@ import com.intermarche.moninter.utils.show
 
 class QuantityRecyclerViewAdapter(
     private val context: Context,
-    private val selectedQuantityIncrementCount: Int
+    private val selectedQuantityIncrementCount: Int,
 ) : RecyclerView.Adapter<ViewHolder>() {
 
     interface OnQuantityPickerListener {
@@ -36,7 +36,9 @@ class QuantityRecyclerViewAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         return if (CellProductRenderChooser.isProductCellRedesignEnabled) {
             CellViewHolder(context.inflate(R.layout.search_quantity_picker_cell_new, parent))
-        } else CellViewHolder(context.inflate(R.layout.search_quantity_picker_cell, parent))
+        } else {
+            CellViewHolder(context.inflate(R.layout.search_quantity_picker_cell, parent))
+        }
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {

@@ -49,7 +49,7 @@ class ScanHistoryActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?
+        auctionId: String?,
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
     }
@@ -70,7 +70,7 @@ class ScanHistoryActivity :
 
     private val listenerCellActions: (
         actions: CellProductActions,
-        cellProductModel: CellProductModel
+        cellProductModel: CellProductModel,
     ) -> Unit =
         { action, cellProductModel ->
             when (action) {
@@ -83,8 +83,8 @@ class ScanHistoryActivity :
                             universeName = null,
                             shelfName = null,
                             familyName = null,
-                            quantityTextInitial = ""
-                        )
+                            quantityTextInitial = "",
+                        ),
                     )
                 }
                 CellProductActions.SHOPPING_LIST -> {
@@ -96,7 +96,7 @@ class ScanHistoryActivity :
                         tagManager = tagManager,
                         action = { quantity ->
                             viewModel.updateItemQuantity(cellProductModel.product, quantity)
-                        }
+                        },
                     )
                 }
                 CellProductActions.ADD_CART_QUANTITY -> {
@@ -104,7 +104,7 @@ class ScanHistoryActivity :
                         activity = this@ScanHistoryActivity,
                         product = cellProductModel.product,
                         quantityIncrementCount = cellProductModel.quantity,
-                        offerId = null
+                        offerId = null,
                     )
                 }
                 CellProductActions.DELETE -> {
@@ -116,8 +116,8 @@ class ScanHistoryActivity :
                             this@ScanHistoryActivity,
                             cellProductModel.product,
                             false,
-                            null
-                        )
+                            null,
+                        ),
                     )
                 }
                 CellProductActions.COMMENT -> Unit

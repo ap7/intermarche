@@ -14,13 +14,13 @@ data class ShopLightJson(
     @SerializedName("id") val shopId: String,
     @SerializedName("description") val description: String?,
     @SerializedName("images") val imageUrls: ShopImages?,
-    @SerializedName("titre") val title: String
+    @SerializedName("titre") val title: String,
 )
 
 @Keep
 data class ShopImages(
     @SerializedName("boutiqueFond") val shopHeader: String?,
-    @SerializedName("principale") val shopMain: String?
+    @SerializedName("principale") val shopMain: String?,
 )
 
 @Keep
@@ -32,14 +32,14 @@ data class ShopJson(
     @SerializedName("produits") val defaultCategoryProducts: List<ProductJson>,
     @SerializedName("images") val imageUrls: ShopImages?,
     @SerializedName("mobileProspectusUrlRedirection") val prospectusIdAssociated: String? = null,
-    @SerializedName("campaignDesignation") val campaignDesignation: String? = null
+    @SerializedName("campaignDesignation") val campaignDesignation: String? = null,
 ) {
 
     @Keep
     data class CategoryLightJson(
         @SerializedName("id") val id: String,
         @SerializedName("libelle") val title: String,
-        @SerializedName("nbProduits") val productsCount: Int = 0
+        @SerializedName("nbProduits") val productsCount: Int = 0,
     )
 
     @Keep
@@ -49,6 +49,6 @@ data class ShopJson(
         @SerializedName("produits") val products: List<ProductJson>? = emptyList(),
         @SerializedName("filtres") val filters: List<ProductSearchFilterJson>? = emptyList(),
         @SerializedName("searchResultsMetaData") val metadata:
-            ProductsSearchResponseJson.MetadataJson?
+        ProductsSearchResponseJson.MetadataJson?,
     )
 }

@@ -13,7 +13,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.recyclerview.widget.DividerItemDecoration
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.ADD_TO_CART_FROM
+import com.intermarche.moninter.analytics.AddToCartFrom
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.core.quantityLabel
@@ -65,7 +65,6 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
 import io.reactivex.rxkotlin.plusAssign
-import java.util.Locale
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -76,6 +75,7 @@ import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import java.util.Locale
 
 @Suppress("TooManyFunctions", "LongParameterList", "LargeClass")
 class FavouriteProductsViewModel(
@@ -94,7 +94,7 @@ class FavouriteProductsViewModel(
     tagContext: TagContext,
     private val tagManager: TagManager,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext), DefaultLifecycleObserver {
 
     // ================================================
@@ -122,7 +122,7 @@ class FavouriteProductsViewModel(
 
     interface BaseProductsListListener {
         fun onShowDetails(
-            productItemViewModel: ProductItemViewModel
+            productItemViewModel: ProductItemViewModel,
         )
     }
 
@@ -159,7 +159,7 @@ class FavouriteProductsViewModel(
     val itemDecoration =
         listOf(
             DividerItemDecoration
-            (context, DividerItemDecoration.VERTICAL)
+            (context, DividerItemDecoration.VERTICAL),
         )
     val isLoading = ObservableBoolean(false)
     val isSearchAvailable = ObservableBoolean(true)
@@ -288,7 +288,7 @@ class FavouriteProductsViewModel(
             .observeOn(ItmSchedulers.mainThread())
             .subscribe(
                 { isSearchAvailable.set(it) },
-                { error -> Timber.w(error) }
+                { error -> Timber.w(error) },
             )
     }
 
@@ -302,7 +302,7 @@ class FavouriteProductsViewModel(
                         it.updateShoppingListAvailability(eCommerce)
                     }
                 },
-                { error -> Timber.w(error) }
+                { error -> Timber.w(error) },
             )
     }
 
@@ -319,7 +319,7 @@ class FavouriteProductsViewModel(
                     if (itemViewModel is ProductItemViewModel) {
                         updateCellItemQuantity(
                             itemViewModel.cellModel.product,
-                            shoppingCartItem.quantityIncrementCount
+                            shoppingCartItem.quantityIncrementCount,
                         )
                     }
                 }
@@ -334,7 +334,7 @@ class FavouriteProductsViewModel(
                         if (!containsInShoppingCart) {
                             usualProductViewModel.quantityInCart.set(0)
                             usualProductViewModel.isProductInCart.set(
-                                false
+                                false,
                             )
                         }
                     }
@@ -342,7 +342,7 @@ class FavouriteProductsViewModel(
                 Timber.e(it.toString())
                 CrashlyticsExceptionReporter.reportNotFatalException(
                     it,
-                    "${FavouriteProductsViewModel::class.java.simpleName} shoppingCart.observeItems"
+                    "${FavouriteProductsViewModel::class.java.simpleName} shoppingCart.observeItems",
                 )
             })
     }
@@ -356,7 +356,7 @@ class FavouriteProductsViewModel(
                     shoppingCart[product.getIdProduct()]?.let { item ->
                         item.quantityIncrementCount + 1 <= minOf(
                             product.maxQuantityIncrementCount,
-                            product.stock
+                            product.stock,
                         )
                     } ?: true
                 }
@@ -373,7 +373,7 @@ class FavouriteProductsViewModel(
                     usualProductsRepository.usualProducts(
                         accountId = it.accountId,
                         store = store,
-                        noCache = noCache
+                        noCache = noCache,
                     )
                 } ?: kotlin.run {
                     Single.error<List<Product>>(NeedReLoggingException())
@@ -390,7 +390,7 @@ class FavouriteProductsViewModel(
                 it.combineWithShoppingCart(
                     shoppingCart = shoppingCart,
                     resources = resources,
-                    locale = locale
+                    locale = locale,
                 )
             }
     }
@@ -398,7 +398,7 @@ class FavouriteProductsViewModel(
     private fun fetchListDetailsProducts(pageIndex: Int = 1): Observable<List<CellProductModel>> {
         return favouriteListsRepository.getFavouriteShoppingListDetails(
             listId.toString(),
-            Query(pageIndex = pageIndex, pageSize = 100)
+            Query(pageIndex = pageIndex, pageSize = 100),
         )
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
@@ -416,7 +416,7 @@ class FavouriteProductsViewModel(
                 it.combineWithShoppingCart(
                     shoppingCart = shoppingCart,
                     resources = resources,
-                    locale = locale
+                    locale = locale,
                 )
             }
     }
@@ -430,7 +430,7 @@ class FavouriteProductsViewModel(
         availableShoppingListProducts.addAll(
             it.filter {
                 it.isAvailable
-            }
+            },
         )
         totalItemsText.set(
             resources.getString(
@@ -439,8 +439,8 @@ class FavouriteProductsViewModel(
                 } else {
                     R.string.favourite_shopping_list_details_total_products_number
                 },
-                allShoppingListProducts.size
-            )
+                allShoppingListProducts.size,
+            ),
         )
     }
 
@@ -454,12 +454,12 @@ class FavouriteProductsViewModel(
                         Observables.combineLatest(
                             if (isFavouriteListDetails) {
                                 fetchListDetailsProducts(
-                                    pageIndex = pageIndex
+                                    pageIndex = pageIndex,
                                 )
                             } else {
                                 fetchUsualProducts(noCache)
                             },
-                            productCategoryRepository.observeUniverses()
+                            productCategoryRepository.observeUniverses(),
                         )
                             .map { (products, universes) ->
                                 this.universes = universes
@@ -489,7 +489,7 @@ class FavouriteProductsViewModel(
 
     private fun updateContent(
         pair: Pair<List<CellProductModel>, List<ProductCategory>>,
-        pageIndex: Int = 1
+        pageIndex: Int = 1,
     ) {
         if (pageIndex > 1) {
             nbrProducts = pair.first.size
@@ -514,8 +514,8 @@ class FavouriteProductsViewModel(
                     true,
                     headerListener,
                     isFavouriteListDetails,
-                    listName
-                )
+                    listName,
+                ),
             )
             productsViewModel.addAll(computeItemList(pair.first, pair.second))
         }
@@ -526,7 +526,7 @@ class FavouriteProductsViewModel(
         compositeDisposable += favouriteListsRepository.updateProductsInList(
             listId = listId.toString(),
             productList = products,
-            isAddCall = false
+            isAddCall = false,
         )
             .doOnSubscribe { isLoading.set(true) }
             .doFinally { isLoading.set(false) }
@@ -547,7 +547,7 @@ class FavouriteProductsViewModel(
         }.flatMapCompletable {
             usualProductsRepository.deleteUsualProducts(
                 accountId = it.accountId,
-                products = products
+                products = products,
             )
         }.subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
@@ -574,7 +574,7 @@ class FavouriteProductsViewModel(
                     itemProductViewModel.quantityInCart.set(newQuantity)
                     itemProductViewModel.isProductInCart.set(newQuantity > 0)
                     itemProductViewModel.quantityLabel.set(
-                        quantityLabel(product, newQuantity, locale)
+                        quantityLabel(product, newQuantity, locale),
                     )
                 }
             }
@@ -583,7 +583,7 @@ class FavouriteProductsViewModel(
 
     private fun computeItemList(
         productCellModels: List<CellProductModel>,
-        universes: List<ProductCategory>
+        universes: List<ProductCategory>,
     ): MutableList<AutobindedViewModel> {
         productCellModels.partition { cell -> universes.any { it.id == cell.product.universeId } }
             .run {
@@ -597,8 +597,8 @@ class FavouriteProductsViewModel(
                         TutorialViewModel(
                             titleRes = R.string.usual_products_tutorial_title,
                             messageRes = R.string.usual_products_tutorial_contents,
-                            onDismissListener = ::dismissTutorial
-                        )
+                            onDismissListener = ::dismissTutorial,
+                        ),
                     )
                 }
                 universes.fold(resultList) { acc, universe ->
@@ -611,16 +611,16 @@ class FavouriteProductsViewModel(
                                         resources.getString(
                                             R.string.universe_products_list_header,
                                             universe.name,
-                                            it.size
+                                            it.size,
                                         ),
                                         true,
                                         universe,
                                         onSeeUniverseClick = { productCategory ->
                                             listDetailsListener?.onGoToUniverseClick(
-                                                productCategory
+                                                productCategory,
                                             )
-                                        }
-                                    )
+                                        },
+                                    ),
                                 )
                             } else {
                                 add(
@@ -628,9 +628,9 @@ class FavouriteProductsViewModel(
                                         resources.getString(
                                             R.string.universe_products_list_header,
                                             universe.name,
-                                            it.size
-                                        )
-                                    )
+                                            it.size,
+                                        ),
+                                    ),
                                 )
                             }
                             addAll(it.toUsualProductViewModel())
@@ -644,18 +644,18 @@ class FavouriteProductsViewModel(
                                     FavouriteListProductHeaderViewModel(
                                         resources.getString(
                                             R.string.universe_products_list_header_other_categories,
-                                            this
-                                        )
-                                    )
+                                            this,
+                                        ),
+                                    ),
                                 )
                             } else {
                                 add(
                                     ProductHeaderViewModel(
                                         resources.getString(
                                             R.string.universe_products_list_header_other_categories,
-                                            this
-                                        )
-                                    )
+                                            this,
+                                        ),
+                                    ),
                                 )
                             }
                             addAll(productsWithoutUniverses.toUsualProductViewModel())
@@ -673,7 +673,7 @@ class FavouriteProductsViewModel(
                 resources = resources,
                 listener = listener,
                 isUserConnected = userSession.isSignedIn(),
-                onSelectionChanged = _onSelectionChanged
+                onSelectionChanged = _onSelectionChanged,
             )
         }
     }
@@ -707,10 +707,10 @@ class FavouriteProductsViewModel(
                     actions = listOf(
                         ActionViewModel(
                             actionRes = R.string.retry,
-                            onClick = { observeProducts() }
-                        )
-                    )
-                )
+                            onClick = { observeProducts() },
+                        ),
+                    ),
+                ),
             )
         }
     }
@@ -730,10 +730,10 @@ class FavouriteProductsViewModel(
                         ActionViewModel(
                             actionRes = R.string.favourite_shopping_empty_list_details_button_text,
                             onClick = { listDetailsListener?.onGoToShelvesClick() },
-                            isPrimary = true
-                        )
-                    )
-                )
+                            isPrimary = true,
+                        ),
+                    ),
+                ),
             )
         } else {
             emptyStateViewModel.set(
@@ -745,10 +745,10 @@ class FavouriteProductsViewModel(
                         ActionViewModel(
                             actionRes = R.string.usual_products_empty_state_action,
                             onClick = { listener?.onStartShoppingClick() },
-                            isPrimary = true
-                        )
-                    )
-                )
+                            isPrimary = true,
+                        ),
+                    ),
+                ),
             )
         }
     }
@@ -764,16 +764,16 @@ class FavouriteProductsViewModel(
                     ActionViewModel(
                         actionRes = R.string.usual_products_not_signed_state_sign_in,
                         onClick = { listener?.onSignInClick() },
-                        isPrimary = true
+                        isPrimary = true,
                     ),
                     ActionViewModel(
                         actionRes = R.string.usual_products_not_signed_state_sign_up,
                         onClick = { listener?.onSignUpClick() },
                         isPrimary = false,
-                        actionDescriptionRes = R.string.usual_products_not_signed_state_sign_up_desc
-                    )
-                )
-            )
+                        actionDescriptionRes = R.string.usual_products_not_signed_state_sign_up_desc,
+                    ),
+                ),
+            ),
         )
     }
 
@@ -786,7 +786,7 @@ class FavouriteProductsViewModel(
                     it,
                     itemQuantity + 1,
                     itemQuantity,
-                    from = ADD_TO_CART_FROM.SHOPPING_LIST_ALL
+                    from = AddToCartFrom.SHOPPING_LIST_ALL,
                 )
             }
         }
@@ -803,10 +803,10 @@ class FavouriteProductsViewModel(
                     ActionViewModel(
                         actionRes = R.string.home_change_store,
                         onClick = { listener?.onSelectStoreClick() },
-                        isPrimary = true
-                    )
-                )
-            )
+                        isPrimary = true,
+                    ),
+                ),
+            ),
         )
     }
 
@@ -851,7 +851,7 @@ class FavouriteProductsViewModelFactory(
     private val usualProductsRepository: ProductSearchRepository,
     private val favouriteListsRepository: FavouriteListsRepository,
     private val tagContext: TagContext,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) {
     fun supply() = FavouriteProductsViewModel(
         context = context,
@@ -866,7 +866,7 @@ class FavouriteProductsViewModelFactory(
         quantityUpdateUseCase = quantityUpdateUseCase,
         favouriteListsRepository = favouriteListsRepository,
         tagContext = tagContext,
-        tagManager = tagManager
+        tagManager = tagManager,
     )
 }
 
@@ -877,7 +877,7 @@ class UsualProductHeaderViewModel(
     isFavouriteListDetails: Boolean,
     listName: String,
     override val layout: Int = R.layout.usual_product_list_header,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel, BaseObservable() {
 
     val checkedStateObserver = ObservableBoolean(false)

@@ -27,7 +27,7 @@ import com.intermarche.moninter.ui.product.productcell.mkpR12
 fun PriceTaxCompose(
     modifier: Modifier = Modifier,
     data: TaxPriceData,
-    onClick: (tax: TaxType) -> Unit
+    onClick: (tax: TaxType) -> Unit,
 ) {
     PriceTaxComposeBloc(modifier = modifier, label = data.label, onClick = {
         onClick.invoke(data.taxType)
@@ -39,26 +39,26 @@ private fun PriceTaxComposeBloc(
     modifier: Modifier = Modifier,
     label: LabelHolder,
     @DrawableRes icon: Int = R.drawable.ic_information,
-    onClick: () -> Unit = { }
+    onClick: () -> Unit = { },
 ) {
     Row(
         modifier = modifier.clickable {
             onClick.invoke()
         },
         horizontalArrangement = Arrangement.End,
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             painter = painterResource(id = icon),
             contentDescription = null,
             tint = ItmColors.outline,
-            modifier = Modifier.size(ButtonDefaults.IconSize)
+            modifier = Modifier.size(ButtonDefaults.IconSize),
         )
         Spacer(Modifier.size(ButtonDefaults.IconSpacing))
         Text(
             text = toAnnotatedString(labelResData = label),
             color = ItmColors.outline,
-            style = mkpR12
+            style = mkpR12,
         )
     }
 }

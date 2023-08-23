@@ -56,7 +56,7 @@ fun ShopSpotLightButton(name: String, shopId: String, onShopClick: (shopId: Stri
             .background(color = ItmColors.blueGrey)
             .clickable {
                 onShopClick.invoke(shopId)
-            }
+            },
     ) {
         Text(
             modifier = Modifier
@@ -64,25 +64,25 @@ fun ShopSpotLightButton(name: String, shopId: String, onShopClick: (shopId: Stri
                 .fillMaxWidth()
                 .padding(
                     horizontal = 16.dp,
-                    vertical = 8.dp
+                    vertical = 8.dp,
                 ),
             text = buildAnnotatedString {
                 withStyle(
                     ItmTextStyles.textStyleHug.copy(color = ItmColors.defaultTextColor)
-                        .toSpanStyle()
+                        .toSpanStyle(),
                 ) {
                     append(stringResource(R.string.see_all_mdd_products))
                     withStyle(
                         ItmTextStyles.textStyleHug.copy(
                             color = ItmColors.defaultTextColor,
-                            fontWeight = FontWeight.W700
+                            fontWeight = FontWeight.W700,
                         )
-                            .toSpanStyle()
+                            .toSpanStyle(),
                     ) {
                         append(" $name")
                     }
                 }
-            }
+            },
         )
     }
 }
@@ -95,18 +95,18 @@ fun ProductDetailFooterCompose(
     showCustomOffer: Boolean = false,
     showProspectusMention: Boolean = false,
     listener: (CellProductActions, CellProductUiState) -> Unit,
-    taxListener: (TaxType) -> Unit
+    taxListener: (TaxType) -> Unit,
 ) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .background(ItmColors.white)
-            .padding(8.dp)
+            .padding(8.dp),
     ) {
         ProductDetailFooterBenefitPriceBlocCompose(
             benefits = benefits,
             state = state,
-            listener = listener
+            listener = listener,
         )
         state?.let {
             if (it.isSimilarProductAllowed) {
@@ -114,7 +114,7 @@ fun ProductDetailFooterCompose(
                     modifier = Modifier.fillMaxWidth(),
                     model = it,
                     listener = listener,
-                    minButtonWidthShift = 0.dp
+                    minButtonWidthShift = 0.dp,
                 )
             }
         }
@@ -131,20 +131,20 @@ fun ProductDetailFooterCompose(
                 PriceTaxCompose(
                     modifier = taxModifier,
                     data = it,
-                    onClick = taxListener
+                    onClick = taxListener,
                 )
             }
         }
         if (showCustomOffer) {
             TextContentSR(
                 modifier = Modifier.padding(top = 8.dp),
-                labelRes = R.string.advantages_custom_offer_subtext
+                labelRes = R.string.advantages_custom_offer_subtext,
             )
         } else if (showProspectusMention) {
             TextContentSR(
                 modifier = Modifier.padding(top = 8.dp),
                 labelRes = R.string.mention_prospectus_product,
-                color = ItmColors.grey500
+                color = ItmColors.grey500,
             )
         }
     }
@@ -154,27 +154,27 @@ fun ProductDetailFooterCompose(
 fun ProductDetailFooterBenefitPriceBlocCompose(
     benefits: List<Benefit>,
     state: CellProductUiState?,
-    listener: (CellProductActions, CellProductUiState) -> Unit
+    listener: (CellProductActions, CellProductUiState) -> Unit,
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth(),
         horizontalArrangement = Arrangement.End,
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         FooterBenefitsListCompose(
             modifier = Modifier.weight(1F, fill = true),
             benefits = benefits,
-            productQuantity = state?.quantity ?: 0
+            productQuantity = state?.quantity ?: 0,
         )
         state?.let { cellProductUiState ->
             cellProductUiState.price?.let {
                 Row(
                     horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(
-                        horizontalAlignment = Alignment.End
+                        horizontalAlignment = Alignment.End,
                     ) {
                         CellPrice(cellProductUiState.price, cellProductUiState.renderingMode)
                     }
@@ -192,13 +192,13 @@ fun ProductDetailFooterBenefitPriceBlocCompose(
 private fun FooterBenefitsListCompose(
     modifier: Modifier,
     benefits: List<Benefit>,
-    productQuantity: Int
+    productQuantity: Int,
 ) {
     if (benefits.isNotEmpty()) {
         BoxWithConstraints(
             modifier = modifier,
             contentAlignment = Alignment.CenterStart,
-            propagateMinConstraints = false
+            propagateMinConstraints = false,
         ) {
             val measuredBenefitRequiredWidth =
                 (NEW_IMAGE_SIZE.times(benefits.size) + 8.dp.times(benefits.size))
@@ -209,7 +209,7 @@ private fun FooterBenefitsListCompose(
                     .graphicsLayer(
                         scaleX = scaleFactor,
                         scaleY = scaleFactor,
-                        transformOrigin = TransformOrigin.Center
+                        transformOrigin = TransformOrigin.Center,
                     )
                     .requiredWidth(width = measuredBenefitRequiredWidth)
             } else {
@@ -217,12 +217,12 @@ private fun FooterBenefitsListCompose(
             }
             Row(
                 modifier = rowModifier,
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 benefits.forEach {
                     BenefitCard(
                         benefit = it,
-                        productQuantity = productQuantity
+                        productQuantity = productQuantity,
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                 }
@@ -235,19 +235,19 @@ private fun FooterBenefitsListCompose(
 fun StateProductCompose(
     stateProduct: String,
     stateExplanation: String,
-    showExplanation: Boolean = false
+    showExplanation: Boolean = false,
 ) {
     var expanded by remember { mutableStateOf(showExplanation) }
 
     Column(
         Modifier
             .clickable { expanded = !expanded }
-            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .padding(horizontal = 16.dp, vertical = 8.dp),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Text(
                 modifier = Modifier.weight(1f),
@@ -258,20 +258,22 @@ fun StateProductCompose(
                             append(" $stateProduct")
                         }
                     }
-                }
+                },
             )
             Icon(
                 modifier = Modifier.size(16.dp),
-                imageVector = if (expanded) Icons.Default.KeyboardArrowUp else {
+                imageVector = if (expanded) {
+                    Icons.Default.KeyboardArrowUp
+                } else {
                     Icons.Default.KeyboardArrowDown
                 },
-                contentDescription = null
+                contentDescription = null,
             )
         }
         if (expanded) {
             TextContentSR(
                 modifier = Modifier.fillMaxWidth(),
-                labelString = stateExplanation
+                labelString = stateExplanation,
             )
         }
     }

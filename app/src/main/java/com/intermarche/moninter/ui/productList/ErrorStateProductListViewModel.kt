@@ -8,5 +8,5 @@ class ErrorStateProductListViewModel(
     override val layout: Int = R.layout.view_paging_adapter_error_message,
     override val variable: Int = BR.model,
     val onErrorAction: () -> Unit,
-    val errorMessage: String? = null
+    val errorMessage: String? = null,
 ) : AutobindedViewModel

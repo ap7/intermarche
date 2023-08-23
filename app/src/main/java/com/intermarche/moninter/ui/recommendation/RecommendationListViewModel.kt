@@ -45,7 +45,7 @@ class RecommendationListViewModelFactoryBuilder(
     private val userSession: UserSession,
     private val tagContext: TagContext,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
-    private val consentManager: ConsentManager
+    private val consentManager: ConsentManager,
 ) {
     fun build(isReplaceScope: Boolean = false): Factory {
         return object : Factory {
@@ -58,12 +58,13 @@ class RecommendationListViewModelFactoryBuilder(
                     tagContext,
                     quantityUpdateUseCase,
                     isReplaceScope,
-                    consentManager
+                    consentManager,
                 ) as T
             }
         }
     }
 }
+
 @Suppress("LongParameterList")
 class RecommendationListViewModel(
     private val recommendationUseCase: RecommendationUseCase,
@@ -73,7 +74,7 @@ class RecommendationListViewModel(
     tagContext: TagContext,
     quantityUpdateUseCase: QuantityUpdateUseCase,
     val isReplaceScope: Boolean = false,
-    val consentManager: ConsentManager
+    val consentManager: ConsentManager,
 ) : BaseProductInteractionViewModel(shoppingCart, quantityUpdateUseCase, tagContext) {
     var viewModels: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
     lateinit var productsList: List<Product>
@@ -102,13 +103,13 @@ class RecommendationListViewModel(
             ContextCompat.getDrawable(context, R.drawable.recyclerview_horizontal_divider)?.let {
                 setDrawable(it)
             }
-        }
+        },
     )
 
     private fun bindRecommendation(
         productsList: List<Product>,
         recommendationScope: RecommendationScope,
-        cartItems: Collection<Item> = shoppingCart.getItems(ALL)
+        cartItems: Collection<Item> = shoppingCart.getItems(ALL),
     ) {
         scope = recommendationScope
         this.productsList = productsList
@@ -120,21 +121,21 @@ class RecommendationListViewModel(
                         it.toCellModel(
                             item = cartItems.firstOrNull { item -> item.product.idProduit == it.idProduit },
                             locale = countryLocale,
-                            resources = androidResources
+                            resources = androidResources,
                         ),
                         resources = androidResources,
                         listener = this,
                         isUserConnected = userSession.isSignedIn(),
-                        isProductReplace = isReplaceScope
+                        isProductReplace = isReplaceScope,
                     )
-                }
+                },
             )
         } else {
             emptyStateViewModel.set(
                 EmptyStateViewModel(
                     titleRes = R.string.unavailable_similar_product_list_empty,
-                    imageRes = R.drawable.img_cart
-                )
+                    imageRes = R.drawable.img_cart,
+                ),
             )
         }
     }
@@ -143,7 +144,7 @@ class RecommendationListViewModel(
         disposable += recommendationUseCase.getRecommendationByProduct(
             listOf(productId),
             recommendationScope,
-            consent = consentManager.checkPurposes(Purposes.CONTENT_PERSONALIZED)
+            consent = consentManager.checkPurposes(Purposes.CONTENT_PERSONALIZED),
         )
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
@@ -156,7 +157,7 @@ class RecommendationListViewModel(
                 errorStateViewModel.set(
                     ErrorStateProductListViewModel(onErrorAction = {
                         setRecommendationByProductId(productId, recommendationScope)
-                    }, errorMessage = it.toCommonErrorString(androidResources.resources))
+                    }, errorMessage = it.toCommonErrorString(androidResources.resources)),
                 )
                 Timber.e(it.toString())
                 loading.set(false)

@@ -45,7 +45,7 @@ import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 @Composable
 fun CommunityBudgetHubScreen(
     viewModel: CommunitiesViewModel,
-    listenerCommunitiesStatus: (action: CommunitiesAction) -> Unit
+    listenerCommunitiesStatus: (action: CommunitiesAction) -> Unit,
 ) {
     val communityStatus = viewModel.communityBudget.collectAsStateWithLifecycle()
     val status = viewModel.callStatus.collectAsStateWithLifecycle()
@@ -54,7 +54,7 @@ fun CommunityBudgetHubScreen(
             ErrorState(
                 titleRef = R.string.error_title,
                 descRef = R.string.error_tech_message,
-                onClickPrimaryAction = { listenerCommunitiesStatus.invoke(CommunitiesAction.Retry) }
+                onClickPrimaryAction = { listenerCommunitiesStatus.invoke(CommunitiesAction.Retry) },
             )
         }
         is State.Loading -> {
@@ -66,7 +66,7 @@ fun CommunityBudgetHubScreen(
                     .background(blueGrey)
                     .fillMaxWidth()
                     .fillMaxHeight()
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
             ) {
                 CommunityCard(communityStatus.value, listenerCommunitiesStatus)
             }
@@ -77,7 +77,7 @@ fun CommunityBudgetHubScreen(
 @Composable
 fun CommunityBudgetActivity(
     viewModel: CommunityBudgetViewModel,
-    listenerCommunitiesAction: (action: CommunityBudgetAction) -> Unit
+    listenerCommunitiesAction: (action: CommunityBudgetAction) -> Unit,
 ) {
     val formData = viewModel.budgetForm.collectAsStateWithLifecycle()
     val attachmentData = viewModel.attachmentFiles.collectAsStateWithLifecycle()
@@ -95,33 +95,33 @@ fun CommunityBudgetActivity(
 @Composable
 fun CommunityBudgetConditionsScreen(
     uiState: CommunityBudgetDetailsUiState,
-    listenerAction: (action: CommunityBudgetAction) -> Unit
+    listenerAction: (action: CommunityBudgetAction) -> Unit,
 ) {
     Column(
         modifier = Modifier
             .background(blueGrey)
             .fillMaxWidth()
             .fillMaxHeight()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(rememberScrollState()),
     ) {
         Card(
             shape = RoundedCornerShape(16.dp),
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(16.dp),
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp)
+                    .padding(16.dp),
             ) {
                 Row(
                     horizontalArrangement = Arrangement.Center,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 ) {
                     Image(
                         painterResource(R.drawable.ic_community_budget),
                         null,
                         modifier = Modifier
-                            .size(40.dp)
+                            .size(40.dp),
                     )
                 }
                 Spacer(modifier = Modifier.height(16.dp))
@@ -135,25 +135,25 @@ fun CommunityBudgetConditionsScreen(
                         }
                     },
                     labelRes = R.string.communities_budget_title_check,
-                    enabled = !uiState.editMode
+                    enabled = !uiState.editMode,
                 )
                 Column(modifier = Modifier.padding(start = 44.dp, top = 8.dp)) {
                     arrayListOf(
                         R.string.communities_budget_title_check_condition_1,
                         R.string.communities_budget_title_check_condition_2,
-                        R.string.communities_budget_title_check_condition_3
+                        R.string.communities_budget_title_check_condition_3,
                     ).forEach {
                         Spacer(modifier = Modifier.height(4.dp))
                         Row(
                             verticalAlignment = Alignment.Top,
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
                         ) {
                             Icon(
                                 painterResource(R.drawable.ic_check_checked),
                                 null,
                                 modifier = Modifier
                                     .size(12.dp)
-                                    .padding(top = 4.dp)
+                                    .padding(top = 4.dp),
                             )
                             Spacer(modifier = Modifier.width(12.dp))
                             TextContentSR(labelRes = it)
@@ -165,7 +165,7 @@ fun CommunityBudgetConditionsScreen(
                     Spacer(modifier = Modifier.height(16.dp))
                     TextContentSR(
                         stringResource(id = R.string.communities_budget_title_check_condition_error),
-                        color = ItmColors.errorColor
+                        color = ItmColors.errorColor,
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                 } else {
@@ -177,7 +177,7 @@ fun CommunityBudgetConditionsScreen(
                         listenerAction.invoke(CommunityBudgetAction.ValidConditions)
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    enabled = !uiState.editMode
+                    enabled = !uiState.editMode,
                 )
             }
         }

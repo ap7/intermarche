@@ -69,14 +69,14 @@ class SubstitutionActivity : BaseActivity(R.layout.substitution_activity), GaEve
         tagManager.tagEvent(
             appellant = getString(R.string.interaction_cart_replace_products_deselect_all),
             eventLabel = tagContext.cartId
-                ?: ""
+                ?: "",
         )
     }
 
     private fun saveSubstitutionStatus() = viewModel.saveSubstitutionStatus {
         tagManager.tagEvent(
             appellant = getString(R.string.interaction_cart_unavailable_replace),
-            eventLabel = "${it.first}::${it.second}"
+            eventLabel = "${it.first}::${it.second}",
         )
     }
 }

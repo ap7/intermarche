@@ -4,7 +4,7 @@ enum class ChipsState(val isSelected: Boolean, val isEnabled: Boolean) {
     ENABLED(isSelected = false, isEnabled = true),
     DISABLED(
         false,
-        false
+        false,
     ),
-    SELECTED(isSelected = true, isEnabled = true)
+    SELECTED(isSelected = true, isEnabled = true),
 }

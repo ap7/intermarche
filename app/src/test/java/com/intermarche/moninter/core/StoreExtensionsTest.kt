@@ -251,7 +251,7 @@ class StoreExtensionsTest {
         val styleSpan = decorateName.getSpans(
             modelLastCharIndex + 1,
             decorateName.length,
-            StyleSpan::class.java
+            StyleSpan::class.java,
         )
         Truth.assertThat(styleSpan.size).isEqualTo(0)
     }
@@ -262,35 +262,35 @@ class StoreExtensionsTest {
             EXCEPTIONAL_OPENING,
             date = DateSlot(
                 from = LocalDate.now().plusDays(20),
-                to = LocalDate.now().plusDays(20)
+                to = LocalDate.now().plusDays(20),
             ),
             isRecurring = false,
-            slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45))
+            slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45)),
         )
         val exceptionalDate10days = ExceptionalDate(
             EXCEPTIONAL_OPENING,
             date = DateSlot(
                 from = LocalDate.now().plusDays(10),
-                to = LocalDate.now().plusDays(10)
+                to = LocalDate.now().plusDays(10),
             ),
             isRecurring = false,
-            slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45))
+            slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45)),
         )
         val exceptionalDate1days = ExceptionalDate(
             EXCEPTIONAL_OPENING,
             date = DateSlot(
                 from = LocalDate.now().plusDays(1),
-                to = LocalDate.now().plusDays(1)
+                to = LocalDate.now().plusDays(1),
             ),
             isRecurring = false,
-            slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45))
+            slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45)),
         )
         val store = data.domain.store.copy(
             exceptionalDates = listOf(
                 exceptionalDate10days,
                 exceptionalDate20days,
-                exceptionalDate1days
-            )
+                exceptionalDate1days,
+            ),
         )
         Truth.assertThat(store.getNextExceptionalDate()).isEqualTo(exceptionalDate1days)
     }
@@ -301,10 +301,10 @@ class StoreExtensionsTest {
             EXCEPTIONAL_OPENING,
             date = DateSlot(
                 from = now().plusDays(-1).plusHours(-1).toLocalDate(),
-                to = now().plusDays(-1).plusHours(1).toLocalDate()
+                to = now().plusDays(-1).plusHours(1).toLocalDate(),
             ),
             isRecurring = false,
-            slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45))
+            slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45)),
         )
         val store = data.domain.store.copy(exceptionalDates = listOf(exceptionalDatePastDay))
 
@@ -317,10 +317,10 @@ class StoreExtensionsTest {
             EXCEPTIONAL_OPENING,
             date = DateSlot(
                 from = now().plusDays(120).plusHours(-1).toLocalDate(),
-                to = now().plusDays(120).plusHours(1).toLocalDate()
+                to = now().plusDays(120).plusHours(1).toLocalDate(),
             ),
             isRecurring = false,
-            slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45))
+            slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45)),
         )
         val store = data.domain.store.copy(exceptionalDates = listOf(exceptionalDate120days))
         Truth.assertThat(store.getNextExceptionalDate()).isNull()
@@ -334,9 +334,9 @@ class StoreExtensionsTest {
             openingDays = listOf(
                 OpeningDay(
                     TUESDAY,
-                    listOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _20_00))
-                )
-            )
+                    listOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _20_00)),
+                ),
+            ),
         )
 
         // Tuesday, January 28, 2020 1:00:00 AM GMT+01:00
@@ -358,14 +358,14 @@ class StoreExtensionsTest {
                     Triple(
                         StoreState.CLOSED_WILL_OPEN_NEXT_DAYS,
                         TimeSlot(_8_00, _12_45),
-                        "mardi"
+                        "mardi",
                     ),
                     Triple(
                         StoreState.CLOSED_WILL_OPEN_NEXT_DAYS,
                         TimeSlot(_8_00, _12_45),
-                        "terça-feira"
+                        "terça-feira",
                     ),
-                )
+                ),
             )
     }
 

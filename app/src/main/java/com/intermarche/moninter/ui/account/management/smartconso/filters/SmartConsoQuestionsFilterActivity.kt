@@ -24,7 +24,7 @@ class SmartConsoQuestionsFilterActivity :
         fun createIntent(
             source: Context,
             actualFilters: SmartConsoPreferencesQuestionnaireFilters?,
-            smartConsoPreferencesQuestionnaire: SmartConsoPreferencesQuestionnaire?
+            smartConsoPreferencesQuestionnaire: SmartConsoPreferencesQuestionnaire?,
         ): Intent {
             val intent = source.intentFor<SmartConsoQuestionsFilterActivity>()
             intent.putExtra(FILTERS_KEY, actualFilters)
@@ -93,7 +93,7 @@ class SmartConsoQuestionsFilterActivity :
                 intent.putExtra(FILTERS_KEY, viewModel.actualFilters)
                 setResult(FILTERS_ACTIVITY_RESULT_KEY, intent)
                 finish()
-            }
+            },
         )
     }
 }

@@ -32,9 +32,9 @@ import com.intermarche.moninter.ui.store.storeLocator.StoreSearchDelegateFactory
 import com.intermarche.moninter.ui.store.storeLocator.address.search.model.StoreLocatorQuery
 import com.intermarche.moninter.ui.utils.navigateBackWithNavControllerOrCloseHostActivity
 import com.intermarche.moninter.utils.injector
-import javax.inject.Inject
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class StoreLocatorSearchAddressFragment :
     BaseFragment(),
@@ -69,7 +69,7 @@ class StoreLocatorSearchAddressFragment :
         locationPermissionDelegate = LocationPermissionDelegate(
             hostActivity = baseActivity,
             registry = requireActivity().activityResultRegistry,
-            onPermissionAlreadyGranted = ::checkSettingsAndStartAroundMeSearch
+            onPermissionAlreadyGranted = ::checkSettingsAndStartAroundMeSearch,
         ).also {
             lifecycle.addObserver(it)
         }
@@ -78,7 +78,7 @@ class StoreLocatorSearchAddressFragment :
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         injector.appComponent().inject(this)
         return inflater.inflate(R.layout.fragment_store_locator_search_address, container, false)
@@ -92,7 +92,7 @@ class StoreLocatorSearchAddressFragment :
                     Column(
                         modifier = Modifier
                             .background(ItmColors.blueGrey)
-                            .fillMaxSize()
+                            .fillMaxSize(),
                     ) {
                         if (searchDelegate.isSocialAccountCompletionFlow() ||
                             searchDelegate.isAccountCreationFlow()
@@ -106,7 +106,9 @@ class StoreLocatorSearchAddressFragment :
                             onNavigateBack = {
                                 if (searchDelegate.isSocialAccountCompletionFlow()) {
                                     handleSocialAccountSignOutPopup(requireActivity(), true)
-                                } else navigateBackWithNavControllerOrCloseHostActivity()
+                                } else {
+                                    navigateBackWithNavControllerOrCloseHostActivity()
+                                }
                             },
                             onQuerySelected = {
                                 searchDelegate.resetFilters()
@@ -118,13 +120,13 @@ class StoreLocatorSearchAddressFragment :
 
                                     is StoreLocatorQuery.TextAddress -> {
                                         tagManager.tagInteractionStoreLocatorSearchType(
-                                            false
+                                            false,
                                         )
                                         saveQueryAndGoToSearchResult(it)
                                     }
                                     is StoreLocatorQuery.ZonedSearch -> Unit
                                 }
-                            }
+                            },
                         )
                     }
                 }
@@ -161,13 +163,13 @@ class StoreLocatorSearchAddressFragment :
             StoreLocatorSearchAddressFragmentDirections
                 .goToSearchMapResult(
                     storeType = args.storeType,
-                    flowType = args.flowType
+                    flowType = args.flowType,
                 )
         } else {
             StoreLocatorSearchAddressFragmentDirections
                 .goToSearchResult(
                     storeType = args.storeType,
-                    flowType = args.flowType
+                    flowType = args.flowType,
                 )
         }
         findNavController().navigate(directions)

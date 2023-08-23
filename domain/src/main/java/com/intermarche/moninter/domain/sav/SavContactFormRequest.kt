@@ -10,7 +10,7 @@ data class SavContactFormRequest(
     val demandObject: String?,
     val demandDetail: String?,
     val client: SavContactFormClient?,
-    val informations: SavContactFormInformations?
+    val informations: SavContactFormInformations?,
 )
 
 @Keep
@@ -18,7 +18,7 @@ data class SavContactFormClient(
     val lastname: String,
     val firstname: String,
     val email: String,
-    val phone: String?
+    val phone: String?,
 )
 
 @Keep
@@ -31,5 +31,5 @@ data class SavContactFormInformations(
     val productBarcode: String?,
     val productBatchNumber: String?,
     val idPdv: String?,
-    val productExpirationDate: String?
+    val productExpirationDate: String?,
 )

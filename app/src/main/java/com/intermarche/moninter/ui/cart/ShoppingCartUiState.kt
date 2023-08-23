@@ -24,7 +24,7 @@ data class ShoppingCartUiState(
     val isRefreshing: Boolean = false,
     val isLoadingMain: Boolean = false,
     val isRecommendationScreen: Boolean = false,
-    val tagScreenName: String? = null
+    val tagScreenName: String? = null,
 )
 
 data class CartUiState(
@@ -35,7 +35,7 @@ data class CartUiState(
     val itemsByUniverse: List<Pair<ProductCategory, List<ShoppingCart.Item>>> = emptyList(),
     val unavailableItems: List<ShoppingCart.Item>? = null,
     val unavailableItemsExpanded: Boolean = false,
-    val onClickExpandUnvailableItems: (Boolean, String) -> Unit
+    val onClickExpandUnvailableItems: (Boolean, String) -> Unit,
 )
 
 val uncategorized = ProductCategory(
@@ -43,7 +43,7 @@ val uncategorized = ProductCategory(
     name = "",
     imageUrl = null,
     productCount = 0,
-    hasSubCategories = false
+    hasSubCategories = false,
 )
 
 data class CartHeaderUiState(
@@ -59,5 +59,5 @@ data class CartHeaderUiState(
 data class MessageWithMoreInfoUiState(
     val message: LabelHolder,
     val moreInfosTitle: LabelHolder,
-    val moreInfosMessage: LabelHolder
+    val moreInfosMessage: LabelHolder,
 )

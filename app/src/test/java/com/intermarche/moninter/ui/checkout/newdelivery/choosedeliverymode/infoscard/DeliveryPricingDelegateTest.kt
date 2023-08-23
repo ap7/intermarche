@@ -39,7 +39,7 @@ class DeliveryPricingDelegateTest {
             minAmount = 20.0,
 
             locationFees = 10.0,
-            volumeFees = 20.0
+            volumeFees = 20.0,
         )
 
     @Test
@@ -50,7 +50,7 @@ class DeliveryPricingDelegateTest {
             normalCartNormalPricing = 0.0,
             bigCartNormalPricing = 0.0,
             locationFees = 0.0,
-            volumeFees = 0.0
+            volumeFees = 0.0,
         )
 
         // When
@@ -63,9 +63,9 @@ class DeliveryPricingDelegateTest {
                 price = 0.0,
                 hasDeliveryCostsConditions = true,
                 lowThreshold = 20.0,
-                highThreshold = Double.MAX_VALUE
+                highThreshold = Double.MAX_VALUE,
             ),
-            delegate.allFreePricing
+            delegate.allFreePricing,
         )
         assertEquals(1, delegate.pricing.size)
     }
@@ -87,7 +87,7 @@ class DeliveryPricingDelegateTest {
             bigCartPromoPricing = 0.0,
 
             locationFees = 0.0,
-            volumeFees = 0.0
+            volumeFees = 0.0,
         )
 
         // When
@@ -100,9 +100,9 @@ class DeliveryPricingDelegateTest {
                 price = 0.0,
                 hasDeliveryCostsConditions = true,
                 lowThreshold = 20.0,
-                highThreshold = Double.MAX_VALUE
+                highThreshold = Double.MAX_VALUE,
             ),
-            delegate.allFreePricing
+            delegate.allFreePricing,
         )
         assertEquals(1, delegate.pricing.size)
     }
@@ -127,9 +127,9 @@ class DeliveryPricingDelegateTest {
                 price = 3.0 + 10.0 + 20.0,
                 hasDeliveryCostsConditions = true,
                 lowThreshold = 20.0,
-                highThreshold = Double.MAX_VALUE
+                highThreshold = Double.MAX_VALUE,
             ),
-            delegate.pricing[0]
+            delegate.pricing[0],
         )
     }
 
@@ -154,18 +154,18 @@ class DeliveryPricingDelegateTest {
                 price = 3.0 + 10.0 + 20.0,
                 hasDeliveryCostsConditions = true,
                 lowThreshold = 30.0,
-                highThreshold = Double.MAX_VALUE
+                highThreshold = Double.MAX_VALUE,
             ),
-            delegate.pricing[1]
+            delegate.pricing[1],
         )
         assertEquals(
             DeliveryPricingDelegate.PriceByCartSize(
                 price = 9.0 + 10.0 + 20.0,
                 hasDeliveryCostsConditions = true,
                 lowThreshold = 20.0,
-                highThreshold = 30.0
+                highThreshold = 30.0,
             ),
-            delegate.pricing[0]
+            delegate.pricing[0],
         )
     }
 
@@ -185,27 +185,27 @@ class DeliveryPricingDelegateTest {
                 price = 3.0 + 10.0 + 20.0,
                 hasDeliveryCostsConditions = true,
                 lowThreshold = 120.0,
-                highThreshold = Double.MAX_VALUE
+                highThreshold = Double.MAX_VALUE,
             ),
-            delegate.pricing[2]
+            delegate.pricing[2],
         )
         assertEquals(
             DeliveryPricingDelegate.PriceByCartSize(
                 price = 6.0 + 10.0 + 20.0,
                 hasDeliveryCostsConditions = true,
                 lowThreshold = 30.0,
-                highThreshold = 120.0
+                highThreshold = 120.0,
             ),
-            delegate.pricing[1]
+            delegate.pricing[1],
         )
         assertEquals(
             DeliveryPricingDelegate.PriceByCartSize(
                 price = 9.0 + 10.0 + 20.0,
                 hasDeliveryCostsConditions = true,
                 lowThreshold = 20.0,
-                highThreshold = 30.0
+                highThreshold = 30.0,
             ),
-            delegate.pricing[0]
+            delegate.pricing[0],
         )
     }
 
@@ -226,36 +226,36 @@ class DeliveryPricingDelegateTest {
                 hasDeliveryCostsConditions = false,
                 isFirstDeliveryOffered = true,
                 lowThreshold = 140.0,
-                highThreshold = Double.MAX_VALUE
+                highThreshold = Double.MAX_VALUE,
             ),
-            delegate.pricing[3]
+            delegate.pricing[3],
         )
         assertEquals(
             DeliveryPricingDelegate.PriceByCartSize(
                 price = 3.0 + 10.0 + 20.0,
                 hasDeliveryCostsConditions = true,
                 lowThreshold = 120.0,
-                highThreshold = 140.0
+                highThreshold = 140.0,
             ),
-            delegate.pricing[2]
+            delegate.pricing[2],
         )
         assertEquals(
             DeliveryPricingDelegate.PriceByCartSize(
                 price = 6.0 + 10.0 + 20.0,
                 hasDeliveryCostsConditions = true,
                 lowThreshold = 30.0,
-                highThreshold = 120.0
+                highThreshold = 120.0,
             ),
-            delegate.pricing[1]
+            delegate.pricing[1],
         )
         assertEquals(
             DeliveryPricingDelegate.PriceByCartSize(
                 price = 9.0 + 10.0 + 20.0,
                 hasDeliveryCostsConditions = true,
                 lowThreshold = 20.0,
-                highThreshold = 30.0
+                highThreshold = 30.0,
             ),
-            delegate.pricing[0]
+            delegate.pricing[0],
         )
     }
 
@@ -276,27 +276,27 @@ class DeliveryPricingDelegateTest {
                 hasDeliveryCostsConditions = false,
                 isFirstDeliveryOffered = true,
                 lowThreshold = 120.0,
-                highThreshold = Double.MAX_VALUE
+                highThreshold = Double.MAX_VALUE,
             ),
-            delegate.pricing[2]
+            delegate.pricing[2],
         )
         assertEquals(
             DeliveryPricingDelegate.PriceByCartSize(
                 price = 6.0 + 10.0 + 20.0,
                 hasDeliveryCostsConditions = true,
                 lowThreshold = 30.0,
-                highThreshold = 120.0
+                highThreshold = 120.0,
             ),
-            delegate.pricing[1]
+            delegate.pricing[1],
         )
         assertEquals(
             DeliveryPricingDelegate.PriceByCartSize(
                 price = 9.0 + 10.0 + 20.0,
                 hasDeliveryCostsConditions = true,
                 lowThreshold = 20.0,
-                highThreshold = 30.0
+                highThreshold = 30.0,
             ),
-            delegate.pricing[0]
+            delegate.pricing[0],
         )
     }
 
@@ -316,9 +316,9 @@ class DeliveryPricingDelegateTest {
                 hasDeliveryCostsConditions = false,
                 isFirstDeliveryOffered = true,
                 lowThreshold = 20.0,
-                highThreshold = Double.MAX_VALUE
+                highThreshold = Double.MAX_VALUE,
             ),
-            delegate.allFreePricing
+            delegate.allFreePricing,
         )
         assertEquals(1, delegate.pricing.size)
     }
@@ -344,7 +344,7 @@ class DeliveryPricingDelegateTest {
             minAmount = 0.0,
 
             locationFees = 0.0,
-            volumeFees = 0.0
+            volumeFees = 0.0,
         )
 
         // When
@@ -359,17 +359,17 @@ class DeliveryPricingDelegateTest {
                     price = 9.0,
                     hasDeliveryCostsConditions = true,
                     lowThreshold = 0.0,
-                    highThreshold = 80.0
+                    highThreshold = 80.0,
                 ),
                 DeliveryPricingDelegate.PriceByCartSize(
                     price = 0.0,
                     hasDeliveryCostsConditions = false,
                     isFirstDeliveryOffered = true,
                     lowThreshold = 80.0,
-                    highThreshold = Double.MAX_VALUE
-                )
+                    highThreshold = Double.MAX_VALUE,
+                ),
             ),
-            delegate.pricing
+            delegate.pricing,
         )
     }
 }

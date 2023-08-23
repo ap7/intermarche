@@ -23,8 +23,8 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.isNullOrEmpty
 import com.intermarche.moninter.utils.recoverSuspendCatching
 import com.intermarche.moninter.utils.runSuspendCatching
-import kotlin.contracts.ExperimentalContracts
 import kotlinx.coroutines.rx2.await
+import kotlin.contracts.ExperimentalContracts
 
 @Suppress("LongParameterList")
 class GetDeliveriesUseCase(
@@ -59,7 +59,7 @@ class GetDeliveriesUseCase(
             deliveriesRepository.getDeliveries(
                 customerId = rcId,
                 storeId = store.id,
-                cartSnapshot = cartSnapshot
+                cartSnapshot = cartSnapshot,
             ).recoverSuspendCatching { recoverConflictErrors(it).getOrThrow() }
                 .map { enrichDeliveries(it) }
                 .getOrThrow()
@@ -76,16 +76,16 @@ class GetDeliveriesUseCase(
                             deliveries = enrichDeliveries(error.deliveries),
                             errorBody = error.errorBody,
                             throwable = error.cause ?: error,
-                            message = error.message ?: ""
-                        )
+                            message = error.message ?: "",
+                        ),
                     )
                 conflict.invalidAdvantagesProducts.isNotEmpty() -> Result.failure(
                     InvalidAdvantageException(
                         deliveries = enrichDeliveries(error.deliveries),
                         errorBody = error.errorBody,
                         throwable = error.cause ?: error,
-                        message = error.message ?: ""
-                    )
+                        message = error.message ?: "",
+                    ),
                 )
                 else -> Result.failure(error)
             }
@@ -119,30 +119,32 @@ class GetDeliveriesUseCase(
     }
 
     private suspend fun enrichDeliveries(deliveries: Deliveries): Deliveries {
-        return if (!FeatureFlippingConfig.isNewTimeslotsEnabled())
+        return if (!FeatureFlippingConfig.isNewTimeslotsEnabled()) {
             validateDeliveries(deliveries)
-        else deliveries.itmDeliveryMethods?.deliveryMethods?.entries
-            ?.map { (accessMode, deliveryMethod) ->
-                accessMode to enrichDeliveryMethod(deliveryMethod, deliveries.itmDeliveryMethods.cart)
-            }?.toMap()
-            ?.let { deliveryMethods ->
-                deliveries.copy(
-                    itmDeliveryMethods = deliveries.itmDeliveryMethods.copy(
-                        deliveryMethods = deliveryMethods
+        } else {
+            deliveries.itmDeliveryMethods?.deliveryMethods?.entries
+                ?.map { (accessMode, deliveryMethod) ->
+                    accessMode to enrichDeliveryMethod(deliveryMethod, deliveries.itmDeliveryMethods.cart)
+                }?.toMap()
+                ?.let { deliveryMethods ->
+                    deliveries.copy(
+                        itmDeliveryMethods = deliveries.itmDeliveryMethods.copy(
+                            deliveryMethods = deliveryMethods,
+                        ),
                     )
-                )
-            } ?: deliveries
+                } ?: deliveries
+        }
     }
 
     private suspend fun enrichDeliveryMethod(
         deliveryMethod: DeliveryMethod,
-        itmCart: SynchronizedItems.Cart
+        itmCart: SynchronizedItems.Cart,
     ): DeliveryMethod {
         val error = when {
             deliveryMethod.minAmount > itmCart.amount ->
                 DeliveryMethod.Error.MinimumOrderAmount(
                     minimumOrderAmount = deliveryMethod.minAmount,
-                    amount = itmCart.amount
+                    amount = itmCart.amount,
                 )
             deliveryMethod.error != null -> deliveryMethod.error
             deliveryMethod.serviceStatus == DeliveryMethod.ServiceStatus.TEMPORARILY_UNAVAILABLE ||
@@ -159,13 +161,13 @@ class GetDeliveriesUseCase(
             error != null -> deliveryMethod.copy(error = error)
             deliveryMethod.accessMode == Store.AccessMode.SHIPPING -> setShippingAddress(deliveryMethod)
             else -> deliveryMethod.copy(
-                pickupAddress = localStoreRepository.getLocalStore()?.address
+                pickupAddress = localStoreRepository.getLocalStore()?.address,
             )
         }
     }
 
     private fun buildCumbersomeProductsError(
-        itmCart: SynchronizedItems.Cart
+        itmCart: SynchronizedItems.Cart,
     ): DeliveryMethod.Error? {
         return itmCart.items.filter { it.product.isCumbersome }.takeIf { it.isNotEmpty() }
             ?.let { cumbersomeProducts ->
@@ -191,10 +193,10 @@ class GetDeliveriesUseCase(
             !shippingAddress.addressInfo.isValid -> {
                 geolocationRepository.addressAutoComplete(
                     shippingAddress.asAutocompleteInput(),
-                    defaultCountry
+                    defaultCountry,
                 ).getOrNull()?.let { suggestions ->
                     error = DeliveryMethod.Error.AddressNeedsRectification(
-                        suggestions = suggestions
+                        suggestions = suggestions,
                     )
                 }
             }
@@ -202,7 +204,7 @@ class GetDeliveriesUseCase(
 
         return shippingMethod.copy(
             shippingAddress = shippingAddress,
-            error = error
+            error = error,
         )
     }
 }
@@ -217,13 +219,13 @@ class InvalidAdvantageException(
     deliveries: Deliveries,
     errorBody: String?,
     throwable: Throwable,
-    message: String
+    message: String,
 ) : DeliveriesConflictFoundException(deliveries, errorBody, throwable, message)
 class ServicePromoUnavailableException(
     deliveries: Deliveries,
     errorBody: String?,
     throwable: Throwable,
-    message: String
+    message: String,
 ) : DeliveriesConflictFoundException(deliveries, errorBody, throwable, message)
 
 fun Deliveries.isNull(): Boolean {

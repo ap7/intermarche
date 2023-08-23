@@ -36,52 +36,52 @@ import com.intermarche.moninter.ui.designsystem.molecules.ItmOutlinedTextField
 @Composable
 fun CommunityFamilyEdit(
     uiState: CommunityChildUiState,
-    listenerAction: (action: CommunityFamilyAction) -> Unit
+    listenerAction: (action: CommunityFamilyAction) -> Unit,
 ) {
     Box(
         modifier = Modifier
             .background(blueGrey)
             .fillMaxWidth()
             .fillMaxHeight()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(rememberScrollState()),
     ) {
         Card(
             shape = RoundedCornerShape(16.dp),
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(16.dp),
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp)
+                    .padding(16.dp),
             ) {
                 Row(
                     horizontalArrangement = Arrangement.Center,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 ) {
                     Image(
                         painterResource(R.drawable.ic_community_family),
                         null,
                         modifier = Modifier
-                            .size(40.dp)
+                            .size(40.dp),
                     )
                 }
                 Spacer(modifier = Modifier.height(16.dp))
                 TextTitle2(
                     labelRes = uiState.readableNameID,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 )
                 Spacer(modifier = Modifier.height(24.dp))
                 if (uiState.optionalChild) {
                     TextContentMB(
-                        stringResource(id = R.string.community_family_child_title_alternate)
+                        stringResource(id = R.string.community_family_child_title_alternate),
                     )
                 } else {
                     TextContentMB(
                         stringResource(
                             id = R.string.community_family_child_title,
-                            stringResource(uiState.readableNameID).lowercase()
-                        )
+                            stringResource(uiState.readableNameID).lowercase(),
+                        ),
                     )
                 }
                 Spacer(modifier = Modifier.height(24.dp))
@@ -96,7 +96,7 @@ fun CommunityFamilyEdit(
                     modifier = Modifier.fillMaxWidth(),
                     isError = uiState.nameError,
                     errorMessageRes = R.string.community_family_child_error,
-                    imeAction = ImeAction.Next
+                    imeAction = ImeAction.Next,
                 )
                 Spacer(modifier = Modifier.height(48.dp))
                 ItmOutlinedTextField(
@@ -108,7 +108,7 @@ fun CommunityFamilyEdit(
                     modifier = Modifier.fillMaxWidth(),
                     isError = uiState.firstNameError,
                     errorMessageRes = R.string.community_family_child_error,
-                    imeAction = ImeAction.Done
+                    imeAction = ImeAction.Done,
                 )
                 Spacer(modifier = Modifier.height(48.dp))
                 Box {
@@ -126,7 +126,7 @@ fun CommunityFamilyEdit(
                             .height(64.dp)
                             .clickable {
                                 listenerAction.invoke(CommunityFamilyAction.DisplayDate)
-                            }
+                            },
                     )
                 }
                 Spacer(modifier = Modifier.height(24.dp))
@@ -135,7 +135,7 @@ fun CommunityFamilyEdit(
                     onClick = {
                         listenerAction.invoke(CommunityFamilyAction.ValidEditChild)
                     },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 )
             }
         }
@@ -154,8 +154,8 @@ fun PreviewEditChild() {
             "",
             false,
             "18/07/1990",
-            false
-        )
+            false,
+        ),
     ) {
     }
 }

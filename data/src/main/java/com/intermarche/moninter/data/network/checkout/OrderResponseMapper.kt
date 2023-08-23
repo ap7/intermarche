@@ -39,7 +39,7 @@ fun OfflineOrderResponseJson.toOrderResponse(countries: List<Country>): OrderRes
         shippingAddress = shippingAddress?.asUserAddress(countries.associateBy { it.code }),
         smsInfos = smsInfos?.toSmsInfo(),
         valuations = valuations?.toDomain(),
-        paymentType = paymentType.toPaymentType()
+        paymentType = paymentType.toPaymentType(),
     )
 }
 
@@ -52,7 +52,7 @@ fun OrderValidationJson.toOrderResponse(countries: List<Country>): OrderResponse
         shippingAddress = shippingAddress?.asUserAddress(countries.associateBy { it.code }),
         smsInfos = smsInfos?.toSmsInfo(),
         valuations = valuations?.toDomain(),
-        paymentType = DeliveryMethod.PaymentOption.Type.ONLINE
+        paymentType = DeliveryMethod.PaymentOption.Type.ONLINE,
     )
 }
 
@@ -97,9 +97,9 @@ fun OrderJson.toOrder(): Order {
                 type = shippingTypeToEnum(selectedShippingType),
                 name = selectedShippingName,
                 price = selectedShippingPrice,
-                totalDeliveryTime = leadTimeToShip
+                totalDeliveryTime = leadTimeToShip,
             )
-        }
+        },
     )
 }
 

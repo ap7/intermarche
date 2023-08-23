@@ -8,7 +8,7 @@ interface TicketsRepository {
     suspend fun getTickets(
         userId: String,
         page: Int,
-        size: Int
+        size: Int,
     ): Result<StoreTicketResponse>
 
     suspend fun getTicketDetail(

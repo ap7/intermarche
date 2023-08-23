@@ -53,15 +53,15 @@ import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
-import java.util.Currency
 import kotlinx.coroutines.launch
+import java.util.Currency
 
 @Composable
 fun QuickShoppingScreen(
     viewmodel: QuickShoppingViewModel,
     quickShoppingActions: (QuickShoppingActions) -> Unit,
     listener: (CellProductActions, CellProductModel) -> Unit,
-    listenerTracking: (String) -> Unit
+    listenerTracking: (String) -> Unit,
 ) {
     val lastOrder = viewmodel.lastOrderDataHolder
     val favoriteProducts = viewmodel.favoritesDataHolder
@@ -74,7 +74,7 @@ fun QuickShoppingScreen(
         isUserConnected = viewmodel.isUserSignedIn(),
         quickShoppingActions = quickShoppingActions,
         listener = listener,
-        listenerTracking = listenerTracking
+        listenerTracking = listenerTracking,
     )
 }
 
@@ -87,12 +87,12 @@ fun QuickShoppingMainScreen(
     isUserConnected: Boolean,
     quickShoppingActions: (QuickShoppingActions) -> Unit,
     listener: (CellProductActions, CellProductModel) -> Unit,
-    listenerTracking: (String) -> Unit
+    listenerTracking: (String) -> Unit,
 ) {
     val pages = arrayListOf(
         stringResource(id = R.string.quick_shopping_tab_last_order),
         stringResource(id = R.string.quick_shopping_tab_fav),
-        stringResource(id = R.string.quick_shopping_tab_list)
+        stringResource(id = R.string.quick_shopping_tab_list),
     )
 
     MonInterTheme {
@@ -116,9 +116,9 @@ fun QuickShoppingMainScreen(
                 backgroundColor = ItmColors.white,
                 indicator = { tabPositions ->
                     TabRowDefaults.Indicator(
-                        Modifier.pagerTabIndicatorOffset(pagerState, tabPositions)
+                        Modifier.pagerTabIndicatorOffset(pagerState, tabPositions),
                     )
-                }
+                },
             ) {
                 pages.forEachIndexed { index, title ->
                     ItmTab(
@@ -128,13 +128,13 @@ fun QuickShoppingMainScreen(
                             scope.launch {
                                 pagerState.animateScrollToPage(index)
                             }
-                        }
+                        },
                     )
                 }
             }
             HorizontalPager(
                 count = pages.size,
-                state = pagerState
+                state = pagerState,
             ) { page ->
                 when (page) {
                     0 -> {
@@ -142,7 +142,7 @@ fun QuickShoppingMainScreen(
                             lastOrderData = lastOrderData,
                             isUserConnected = isUserConnected,
                             quickShoppingActions = quickShoppingActions,
-                            listener = listener
+                            listener = listener,
                         )
                     }
                     1 -> {
@@ -150,13 +150,13 @@ fun QuickShoppingMainScreen(
                             listProducts = favoritesProductData.listCellProducts,
                             isUserConnected = isUserConnected,
                             quickShoppingActions = quickShoppingActions,
-                            listener = listener
+                            listener = listener,
                         )
                     }
                     2 -> {
                         CreateShoppingListView(
                             shoppingListItems.listItem,
-                            quickShoppingActions
+                            quickShoppingActions,
                         )
                     }
                 }
@@ -170,7 +170,7 @@ fun CreateLastOrderView(
     lastOrderData: QuickShoppingLastOrderUiState,
     isUserConnected: Boolean,
     quickShoppingActions: (QuickShoppingActions) -> Unit,
-    listener: (CellProductActions, CellProductModel) -> Unit
+    listener: (CellProductActions, CellProductModel) -> Unit,
 ) {
     val listProducts = lastOrderData.listCellProducts
     val availableProducts = lastOrderData.filteredAvailableProductsQuantity
@@ -184,7 +184,7 @@ fun CreateLastOrderView(
             descRes = R.string.error_unexpected,
             imageRef = R.drawable.img_warning_connect,
             primaryActionLabelRes = R.string.retry,
-            primaryAction = { quickShoppingActions.invoke(QuickShoppingActions.RetryLastOrder) }
+            primaryAction = { quickShoppingActions.invoke(QuickShoppingActions.RetryLastOrder) },
         )
     } else if (listProducts != null) {
         ConstraintLayout(modifier = Modifier.fillMaxSize()) {
@@ -197,11 +197,11 @@ fun CreateLastOrderView(
                     start.linkTo(parent.start)
                     end.linkTo(parent.end)
                     width = Dimension.fillToConstraints
-                }
+                },
             ) {
                 QuickShoppingAddAll(
                     availableProducts,
-                    availableProductsPrice
+                    availableProductsPrice,
                 ) { quickShoppingActions.invoke(QuickShoppingActions.AddAllProducts) }
             }
             LazyColumn(
@@ -212,7 +212,7 @@ fun CreateLastOrderView(
                     end.linkTo(parent.end)
                     width = Dimension.fillToConstraints
                     height = Dimension.fillToConstraints
-                }
+                },
             ) {
                 if (loading) {
                     item {
@@ -223,7 +223,7 @@ fun CreateLastOrderView(
                     CellProduct(
                         cellModel = product,
                         shoppingListAllowed = isUserConnected,
-                        listener = listener
+                        listener = listener,
                     )
                     Divider(color = ItmColors.grey50)
                 }
@@ -237,7 +237,7 @@ fun CreateFavouritesProductsView(
     listProducts: List<CellProductModel>?,
     isUserConnected: Boolean,
     quickShoppingActions: (QuickShoppingActions) -> Unit,
-    listener: (CellProductActions, CellProductModel) -> Unit
+    listener: (CellProductActions, CellProductModel) -> Unit,
 ) {
     if (listProducts == null || listProducts.isEmpty()) {
         EmptyState(
@@ -245,7 +245,7 @@ fun CreateFavouritesProductsView(
             descRes = R.string.usual_products_empty_state_msg,
             imageRef = R.drawable.img_usual_products,
             primaryActionLabelRes = R.string.usual_products_empty_state_action,
-            primaryAction = { quickShoppingActions.invoke(QuickShoppingActions.GoShopping) }
+            primaryAction = { quickShoppingActions.invoke(QuickShoppingActions.GoShopping) },
         )
     } else {
         ConstraintLayout(modifier = Modifier.fillMaxSize()) {
@@ -257,13 +257,13 @@ fun CreateFavouritesProductsView(
                     end.linkTo(parent.end)
                     width = Dimension.fillToConstraints
                     height = Dimension.fillToConstraints
-                }
+                },
             ) {
                 items(listProducts) { product ->
                     CellProduct(
                         cellModel = product,
                         shoppingListAllowed = isUserConnected,
-                        listener = listener
+                        listener = listener,
                     )
                     Divider(color = ItmColors.grey50)
                 }
@@ -275,7 +275,7 @@ fun CreateFavouritesProductsView(
 @Composable
 fun CreateShoppingListView(
     shoppingLists: List<ShoppingListItem>?,
-    quickShoppingActions: (QuickShoppingActions) -> Unit
+    quickShoppingActions: (QuickShoppingActions) -> Unit,
 ) {
     if (shoppingLists == null || shoppingLists.isEmpty()) {
         EmptyState(
@@ -283,7 +283,7 @@ fun CreateShoppingListView(
             descRes = R.string.quick_shopping_list_empty_message,
             imageRef = R.drawable.ic_quick_shopping_list_empty,
             primaryActionLabelRes = R.string.quick_shopping_list_empty_create,
-            primaryAction = { quickShoppingActions.invoke(QuickShoppingActions.CreateShoppingList) }
+            primaryAction = { quickShoppingActions.invoke(QuickShoppingActions.CreateShoppingList) },
         )
     } else {
         LazyColumn(modifier = Modifier.fillMaxSize()) {
@@ -294,17 +294,17 @@ fun CreateShoppingListView(
                         .padding(12.dp)
                         .clickable {
                             quickShoppingActions.invoke(QuickShoppingActions.CreateShoppingList)
-                        }
+                        },
                 ) {
                     Image(
                         painter = painterResource(id = R.drawable.ic_quick_shopping_add_list),
-                        contentDescription = null
+                        contentDescription = null,
                     )
                     Text(
                         stringResource(id = R.string.add_shopping_list_popup_title),
                         style = MaterialTheme.typography.headlineMedium,
                         color = ItmColors.primary,
-                        modifier = Modifier.padding(start = 8.dp)
+                        modifier = Modifier.padding(start = 8.dp),
                     )
                 }
             }
@@ -317,31 +317,31 @@ fun CreateShoppingListView(
                         .clickable {
                             val seeDetail = QuickShoppingActions.SeeShoppingListDetail(shoppingItem)
                             quickShoppingActions.invoke(seeDetail)
-                        }
+                        },
                 ) {
                     Column(modifier = Modifier.weight(9f)) {
                         Text(
                             shoppingItem.libelle,
                             fontFamily = opensansFont,
                             fontWeight = FontWeight.Bold,
-                            fontSize = 14.sp
+                            fontSize = 14.sp,
                         )
                         val productsText = quantityStringResource(
                             R.plurals.product_list_header_results_nbr,
                             shoppingItem.nbProduct,
-                            shoppingItem.nbProduct
+                            shoppingItem.nbProduct,
                         )
                         Text(
                             text = productsText,
                             fontFamily = opensansFont,
                             fontWeight = FontWeight.Normal,
-                            fontSize = 14.sp
+                            fontSize = 14.sp,
                         )
                     }
                     Image(
                         painter = painterResource(id = R.drawable.chevron_right),
                         contentDescription = null,
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f),
                     )
                 }
                 Divider(color = ItmColors.grey50)
@@ -354,13 +354,13 @@ fun CreateShoppingListView(
 fun QuickShoppingAddAll(
     products: Int?,
     price: Double?,
-    addAllListener: () -> Unit
+    addAllListener: () -> Unit,
 ) {
     Row(
         verticalAlignment = CenterVertically,
         modifier = Modifier
             .background(color = white)
-            .padding(8.dp)
+            .padding(8.dp),
     ) {
         Text(
             stringResource(id = R.string.quick_shopping_total),
@@ -368,28 +368,28 @@ fun QuickShoppingAddAll(
             modifier = Modifier
                 .padding(start = 8.dp)
                 .weight(1f)
-                .align(CenterVertically)
+                .align(CenterVertically),
         )
         Text(
             PriceFormatter.format(
                 locale = countryLocale,
                 currency = Currency.getInstance("EUR"),
                 price = price
-                    ?: 0.0
+                    ?: 0.0,
             ),
             style = MaterialTheme.typography.titleLarge,
             modifier = Modifier
                 .weight(2f)
-                .align(CenterVertically)
+                .align(CenterVertically),
         )
         ItmFilledButton(
             stringResource(
                 id = R.string.quick_shopping_add_all,
                 products
-                    ?: 0
+                    ?: 0,
             ),
             onClick = addAllListener,
-            modifier = Modifier.weight(3f)
+            modifier = Modifier.weight(3f),
         )
     }
 }

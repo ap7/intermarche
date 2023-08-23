@@ -23,14 +23,14 @@ class OrderPlacedItemViewHolder(
     private val clickOnMkpCommand: (OrderPlacedV2Created) -> Unit,
     private val remoteOrderStatusConfig: RemoteOrderStatusConfig?,
     override val layout: Int = R.layout.order_placed_layout,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
     val deliveryIcon = orderPlaced.shippingDetails?.shippingTypeEnum?.toImageResource() ?: 0
     val itemsCount = arrayOf(orderPlaced.itemCount)
     val isShippingFree = orderPlaced.shippingDetails?.price == 0.0
     val shippingPrice = PriceFormatter.format(
         price = orderPlaced.shippingDetails?.price
-            ?: 0.0
+            ?: 0.0,
     )
     val transactionId = orderPlaced.id
     val amount = PriceFormatter.format(price = orderPlaced.amount)
@@ -58,7 +58,7 @@ class OrderPlacedCreationInProgressItemView(
     private val orderPlaced: OrderPlacedV2MinimInfo,
     val remoteOrderStatusConfig: RemoteOrderStatusConfig?,
     override val layout: Int = R.layout.order_placed_creation_in_progress_layout,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
     val transactionId = orderPlaced.id
     fun getStatusText(context: Context): String {

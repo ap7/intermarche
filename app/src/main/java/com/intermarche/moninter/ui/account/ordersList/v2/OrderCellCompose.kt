@@ -39,15 +39,14 @@ fun CellOrderHistory(cellUi: CellOrderDataUi, listenerClick: () -> Unit) {
             .fillMaxWidth()
             .padding(vertical = 8.dp, horizontal = 16.dp),
         withElevation = true,
-        onClick = { listenerClick.invoke() }
+        onClick = { listenerClick.invoke() },
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(16.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp)
+                .padding(16.dp),
         ) {
-
             // Status
             cellUi.statusInfos?.let {
                 OrderCellHistoryStatus(it)
@@ -56,9 +55,8 @@ fun CellOrderHistory(cellUi: CellOrderDataUi, listenerClick: () -> Unit) {
             Box(modifier = Modifier.fillMaxWidth()) {
                 Column(
                     verticalArrangement = Arrangement.spacedBy(4.dp),
-                    modifier = Modifier.align(Alignment.TopStart)
+                    modifier = Modifier.align(Alignment.TopStart),
                 ) {
-
                     // Store
                     cellUi.pdvLabel?.takeUnless { it.isEmpty() }?.let {
                         Column {
@@ -79,7 +77,7 @@ fun CellOrderHistory(cellUi: CellOrderDataUi, listenerClick: () -> Unit) {
                         if (cellUi.mkpOrder && cellUi.orderNumber != null) {
                             TextTitle2(
                                 labelString =
-                                stringResource(id = R.string.order_recap_number, cellUi.orderNumber)
+                                stringResource(id = R.string.order_recap_number, cellUi.orderNumber),
                             )
                         } else {
                             TextTitle2(labelRes = R.string.account_tickets_no_tickets_no_data)
@@ -118,8 +116,8 @@ fun CellOrderHistory(cellUi: CellOrderDataUi, listenerClick: () -> Unit) {
                                 append(
                                     quantityStringResource(
                                         id = R.plurals.order_recap_number_products,
-                                        quantity = cellUi.orderSize
-                                    )
+                                        quantity = cellUi.orderSize,
+                                    ),
                                 )
                             }
                             append(" ${cellUi.orderSize}")
@@ -160,7 +158,7 @@ enum class CellOrderStatusType {
     POSITIVE,
     WARNING,
     DISABLED,
-    ERROR
+    ERROR,
 }
 
 data class CellOrderDataUi(
@@ -173,7 +171,7 @@ data class CellOrderDataUi(
     val price: String?,
     val mkpOrder: Boolean = false,
     val pdvVocation: String?,
-    val optionnalDesc: LabelHolder? = null
+    val optionnalDesc: LabelHolder? = null,
 )
 
 private val previewOrderCell = CellOrderDataUi(
@@ -185,7 +183,7 @@ private val previewOrderCell = CellOrderDataUi(
     5,
     "98,45€",
     false,
-    "Hyper"
+    "Hyper",
 )
 
 @Preview
@@ -193,7 +191,7 @@ private val previewOrderCell = CellOrderDataUi(
 fun CreateCellOrderPreview() {
     MonInterTheme {
         CellOrderHistory(
-            previewOrderCell
+            previewOrderCell,
         ) {}
     }
 }
@@ -207,9 +205,9 @@ fun CreateCellOrderPreviewNoSize() {
                 orderSize = 0,
                 statusInfos = Pair(
                     CellOrderStatusType.WARNING,
-                    LabelHolder.StringData("En cours de validation")
+                    LabelHolder.StringData("En cours de validation"),
                 ),
-            )
+            ),
         ) {}
     }
 }
@@ -222,11 +220,11 @@ fun CreateCellOrderPreviewMkp() {
             previewOrderCell.copy(
                 statusInfos = Pair(
                     CellOrderStatusType.ERROR,
-                    LabelHolder.StringData("Annulée")
+                    LabelHolder.StringData("Annulée"),
                 ),
                 mkpOrder = true,
-                pdvVocation = null
-            )
+                pdvVocation = null,
+            ),
         ) {}
     }
 }
@@ -239,7 +237,7 @@ fun CreateCellOrderPreviewMkpCancelled() {
             CellOrderDataUi(
                 Pair(
                     CellOrderStatusType.DISABLED,
-                    LabelHolder.StringData("Annulée")
+                    LabelHolder.StringData("Annulée"),
                 ),
                 null,
                 null,
@@ -249,8 +247,8 @@ fun CreateCellOrderPreviewMkpCancelled() {
                 null,
                 true,
                 null,
-                stringRes(R.string.order_aborted_info)
-            )
+                stringRes(R.string.order_aborted_info),
+            ),
         ) {}
     }
 }
@@ -262,8 +260,8 @@ fun CreateCellOrderPreviewTickets() {
         CellOrderHistory(
             previewOrderCell.copy(
                 statusInfos = null,
-                orderSize = 0
-            )
+                orderSize = 0,
+            ),
         ) {}
     }
 }

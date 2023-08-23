@@ -10,7 +10,7 @@ import kotlinx.coroutines.withContext
 class ManageIncompleteAccountUseCase(
     private val onlinePreferences: OnlinePreferences,
     private val userLocalStoreRepository: UserLocalStoreRepository,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) {
 
     suspend fun execute(): Action = withContext(backgroundDispatcher) {
@@ -23,8 +23,12 @@ class ManageIncompleteAccountUseCase(
         if (account?.isAccountIncomplete() == true) {
             if (!userHasLocalStore) {
                 Action.ShouldChooseStore
-            } else Action.ShouldShowAccountIncompleteForm
-        } else Action.Finish
+            } else {
+                Action.ShouldShowAccountIncompleteForm
+            }
+        } else {
+            Action.Finish
+        }
     }
 
     sealed class Action {

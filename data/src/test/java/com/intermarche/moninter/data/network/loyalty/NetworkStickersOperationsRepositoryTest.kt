@@ -1,4 +1,5 @@
 @file:Suppress("MaximumLineLength")
+
 package com.intermarche.moninter.data.network.loyalty
 
 import com.intermarche.moninter.data.cache.Cache
@@ -78,7 +79,7 @@ class NetworkStickersOperationsRepositoryTest {
                             "url": "https://pyrex.intermarche.com"
                             }]
                         }]
-                    }"""
+                    }""",
             )
         }
 
@@ -122,7 +123,7 @@ class NetworkStickersOperationsRepositoryTest {
                             "type": "landing",
                             "url": "https://pyrex.intermarche.com"
                         }]
-                    }"""
+                    }""",
             )
         }
 
@@ -167,7 +168,7 @@ class NetworkStickersOperationsRepositoryTest {
             senderCardNumber,
             recipientCardNumber,
             stickersQty,
-            recipientOpIn
+            recipientOpIn,
         )
             .test()
 
@@ -176,7 +177,7 @@ class NetworkStickersOperationsRepositoryTest {
 
         assertEquals(
             """{"header":{"loyaltyCode":"IF","language":"FR","channel":"WEB"},"body":{"senderCardNumber":"1234567890123456789","recipientCardNumber":"9876543210987654321","stickersQty":3,"recipientOptIn":true}}""",
-            request.body.readUtf8()
+            request.body.readUtf8(),
         )
         res.assertComplete()
     }
@@ -200,7 +201,7 @@ class NetworkStickersOperationsRepositoryTest {
                             "message": "Not valid request, the {{parameter=<string>}} with {{value=<string>}} is not supported"
                         }
                         ]
-                    }"""
+                    }""",
             )
         }
 
@@ -210,7 +211,7 @@ class NetworkStickersOperationsRepositoryTest {
             senderCardNumber,
             recipientCardNumber,
             stickersQty,
-            recipientOpIn
+            recipientOpIn,
         )
             .test()
 
@@ -238,7 +239,7 @@ class NetworkStickersOperationsRepositoryTest {
             logoUrl = "https://images.ctfassets.net/26cqtpvnd0cd/SdqZ1GWMwOYINEux0ugmh/445ac1490d36a014a2b3b260719ce971/pyrexx80.png",
             modalityUrl = "https://pyrex.intermarche.com/#ancre_modalite",
             landingUrl = "https://pyrex.intermarche.com",
-            bookingUrl = null
-        )
+            bookingUrl = null,
+        ),
     )
 }

@@ -11,7 +11,7 @@ import timber.log.Timber
 class BatchTagManagerOld(
     private val sender: BatchTagSender,
     private val tagContext: TagContext,
-    private val locationSource: LocationSource
+    private val locationSource: LocationSource,
 ) {
 
     /* *********************************************
@@ -27,7 +27,7 @@ class BatchTagManagerOld(
             .observeRawLocation()
             .subscribe(
                 { sender.tagGeolocation(it) },
-                Timber::w
+                Timber::w,
             )
         sender.logEvent(id = "app_launched")
     }
@@ -40,61 +40,61 @@ class BatchTagManagerOld(
         shelf: String,
         family: String,
         product: String,
-        brand: String?
+        brand: String?,
     ) {
         sender.logEvent(
             id = "add_to_cart_univers",
-            tagLabel = universe
+            tagLabel = universe,
         )
         sender.logEvent(
             id = "add_to_cart_rayon",
-            tagLabel = shelf
+            tagLabel = shelf,
         )
         sender.logEvent(
             id = "add_to_cart_family",
-            tagLabel = family
+            tagLabel = family,
         )
         sender.logEvent(
             id = "add_to_cart_product",
-            tagLabel = product
+            tagLabel = product,
         )
         sender.logEvent(
             id = "add_to_cart_brand",
-            tagLabel = brand
+            tagLabel = brand,
         )
         sender.logEvent(
             id = "add_to_cart_source",
-            tagLabel = "navigation"
+            tagLabel = "navigation",
         )
     }
 
     fun addToCartFromSearch(product: String, brand: String?) {
         sender.logEvent(
             id = "add_to_cart_product",
-            tagLabel = product
+            tagLabel = product,
         )
         sender.logEvent(
             id = "add_to_cart_brand",
-            tagLabel = brand
+            tagLabel = brand,
         )
         sender.logEvent(
             id = "add_to_cart_source",
-            tagLabel = "recherche"
+            tagLabel = "recherche",
         )
     }
 
     fun addToCartFromShop(productName: String, productBrand: String?) {
         sender.logEvent(
             id = "add_to_cart_product",
-            tagLabel = productName
+            tagLabel = productName,
         )
         sender.logEvent(
             id = "add_to_cart_brand",
-            tagLabel = productBrand
+            tagLabel = productBrand,
         )
         sender.logEvent(
             id = "add_to_cart_source",
-            tagLabel = "boutique"
+            tagLabel = "boutique",
         )
     }
 
@@ -105,14 +105,14 @@ class BatchTagManagerOld(
     fun shopVisited(shopName: String) {
         sender.logEvent(
             id = "visited_store_name",
-            tagLabel = shopName
+            tagLabel = shopName,
         )
     }
 
     fun showProspectus(prospectusName: String) {
         sender.logEvent(
             id = "selected_flyer",
-            tagLabel = prospectusName
+            tagLabel = prospectusName,
         )
     }
 
@@ -123,32 +123,32 @@ class BatchTagManagerOld(
     fun universeVisited(universeName: String) {
         sender.logEvent(
             id = "visited_univers",
-            tagLabel = universeName
+            tagLabel = universeName,
         )
     }
 
     fun shelfVisited(shelfName: String) {
         sender.logEvent(
             id = "visited_rayon",
-            tagLabel = shelfName
+            tagLabel = shelfName,
         )
     }
 
     fun familyVisited(familyName: String) {
         sender.logEvent(
             id = "visited_family",
-            tagLabel = familyName
+            tagLabel = familyName,
         )
     }
 
     fun quickViewVisited(productName: String, productBrand: String?) {
         sender.logEvent(
             id = "visited_product",
-            tagLabel = productName
+            tagLabel = productName,
         )
         sender.logEvent(
             id = "visited_product_brand",
-            tagLabel = productBrand
+            tagLabel = productBrand,
         )
     }
 
@@ -159,35 +159,35 @@ class BatchTagManagerOld(
     fun addToCartFromFavourites(productName: String) {
         sender.logEvent(
             id = "added_favorite_product",
-            tagLabel = productName
+            tagLabel = productName,
         )
     }
 
     fun filterBrand(filterBrandName: String) {
         sender.logEvent(
             id = "filtered_marque",
-            tagLabel = filterBrandName
+            tagLabel = filterBrandName,
         )
     }
 
     fun filterCategory(filterCategoryName: String) {
         sender.logEvent(
             id = "filtered_sous_famille",
-            tagLabel = filterCategoryName
+            tagLabel = filterCategoryName,
         )
     }
 
     fun filterCriteria(filterCriteriaName: String) {
         sender.logEvent(
             id = "filtered_critere",
-            tagLabel = filterCriteriaName
+            tagLabel = filterCriteriaName,
         )
     }
 
     fun filterPromo(filterPromoName: String) {
         sender.logEvent(
             id = "filtered_promos",
-            tagLabel = filterPromoName
+            tagLabel = filterPromoName,
         )
     }
 
@@ -215,12 +215,12 @@ class BatchTagManagerOld(
 
         saveAttribute(
             attributeId = "delivery_slot_order",
-            value = slot
+            value = slot,
         )
 
         saveAttribute(
             attributeId = "next_delivery_date",
-            value = nextDeliveryDate
+            value = nextDeliveryDate,
         )
         otherPageView("order_summary")
     }
@@ -243,7 +243,7 @@ class BatchTagManagerOld(
     fun favouriteQuickViewVisited(productName: String) {
         sender.logEvent(
             id = "visited_favorite_product",
-            tagLabel = productName
+            tagLabel = productName,
         )
     }
 

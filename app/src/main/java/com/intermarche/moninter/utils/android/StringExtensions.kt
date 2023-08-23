@@ -35,7 +35,7 @@ fun Spannable.withSpan(
     span: Any,
     start: Int = 0,
     end: Int = this.length,
-    flags: Int = Spannable.SPAN_INCLUSIVE_EXCLUSIVE
+    flags: Int = Spannable.SPAN_INCLUSIVE_EXCLUSIVE,
 ) = apply { setSpan(span, start, end, flags) }
 
 fun String.toHtmlSpanned(): Spanned {
@@ -72,7 +72,7 @@ fun String.isEmailValid(): Either<Boolean, Int> {
         !Pattern.compile(Field.emailValidatorPattern).matcher(this.asMailInput())
             .matches() -> Either(
             false,
-            R.string.signup_error_invalid_email
+            R.string.signup_error_invalid_email,
         )
 
         else -> Either.OK
@@ -82,7 +82,7 @@ fun String.isEmailValid(): Either<Boolean, Int> {
 fun buildCharSequence(
     labelString: String? = null,
     @StringRes labelRes: Int? = null,
-    labelCharSequence: CharSequence? = null
+    labelCharSequence: CharSequence? = null,
 ): CharSequence {
     return when {
         labelString != null -> labelString
@@ -94,7 +94,7 @@ fun buildCharSequence(
 
 fun String.generateTextWithLink(
     link: String,
-    color: Color = ItmColors.primary
+    color: Color = ItmColors.primary,
 ): AnnotatedString {
     val text = this
     return buildAnnotatedString {
@@ -103,10 +103,10 @@ fun String.generateTextWithLink(
             SpanStyle(
                 color = color,
                 fontFamily = opensansFont,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
             ),
             start = text.indexOf(link),
-            end = text.indexOf(link) + link.length
+            end = text.indexOf(link) + link.length,
         )
     }
 }

@@ -80,7 +80,7 @@ class FormTextCounterLayout(context: Context, attrs: AttributeSet? = null) :
                     s: CharSequence?,
                     start: Int,
                     count: Int,
-                    after: Int
+                    after: Int,
                 ) {
                 }
 

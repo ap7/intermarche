@@ -10,7 +10,7 @@ class ActionOnAddToCartUseCase(
     private val shoppingCartRepository: UserShoppingCartRepository,
     private val onboardingRepository: OnboardingRepository,
     private val userSession: UserSession,
-    private val remoteParamsRepository: RemoteParamsRepository
+    private val remoteParamsRepository: RemoteParamsRepository,
 ) {
 
     val displayAction: Flow<ActionOnAddToCart> =
@@ -29,7 +29,9 @@ class ActionOnAddToCartUseCase(
         ) {
             onboardingRepository.isAccountCompletionShown.set(true)
             true
-        } else false
+        } else {
+            false
+        }
     }
 
     private suspend fun showConnect(quantity: Int): Boolean = quantity > 0 &&

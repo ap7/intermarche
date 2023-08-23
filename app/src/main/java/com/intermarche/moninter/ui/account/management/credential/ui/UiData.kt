@@ -6,7 +6,7 @@ data class AccountCredentialItem(
     @StringRes val title: Int,
     @StringRes val actionLabel: Int,
     val description: String,
-    val actionType: AccountCredentialInfosAction
+    val actionType: AccountCredentialInfosAction,
 )
 
 sealed class AccountCredentialInfosAction {
@@ -21,5 +21,5 @@ data class AccountChangeMailForm(
     val isLoading: Boolean = false,
     val hasGlobalError: Boolean = false,
     val showConfirmationDialog: Boolean = false,
-    val showUsedEmailErrorDialog: Boolean = false
+    val showUsedEmailErrorDialog: Boolean = false,
 )

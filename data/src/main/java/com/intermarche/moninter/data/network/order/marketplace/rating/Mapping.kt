@@ -6,7 +6,7 @@ import com.intermarche.moninter.domain.order.marketplace.rating.RatingSubject
 fun RatingSubjectJson.toDomain() = RatingSubject(
     code = code,
     label = label,
-    type = type.toDomain()
+    type = type.toDomain(),
 )
 
 fun RatingSubjectJson.RatingSubjectTypeJson.toDomain() = when (this) {

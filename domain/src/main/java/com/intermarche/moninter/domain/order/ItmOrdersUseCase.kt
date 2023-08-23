@@ -13,7 +13,7 @@ import java.io.InputStream
 class ItmOrdersUseCase(
     private val userProfile: UserProfile,
     private val ordersPlacedRepository: OrdersPlacedRepository,
-    private val userLocalStoreRepository: UserLocalStoreRepository
+    private val userLocalStoreRepository: UserLocalStoreRepository,
 ) {
     fun getLastOrdersInProgressWithoutDetails(): Single<List<OrderPlaced>> {
         return Single.fromCallable {
@@ -29,7 +29,7 @@ class ItmOrdersUseCase(
                 withOnGoing = true,
                 resultCount = 30,
                 storeId = userLocalStoreRepository.getLocalStore()?.id
-                    ?: ""
+                    ?: "",
             )
         }.subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
@@ -41,7 +41,7 @@ class ItmOrdersUseCase(
             getLocalStoreId(),
             BiFunction { accountId, storeId ->
                 Pair(accountId, storeId)
-            }
+            },
         ).flatMap {
             ordersPlacedRepository.placedOrders(
                 accountId = it.first,
@@ -52,7 +52,7 @@ class ItmOrdersUseCase(
                 withBillingAddress = false,
                 resultCount = 100,
                 storeId = it.second,
-                numberOfMonths = numberOfMonths
+                numberOfMonths = numberOfMonths,
             )
         }.subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
@@ -64,7 +64,7 @@ class ItmOrdersUseCase(
             getLocalStoreId(),
             BiFunction { accountId, storeId ->
                 Pair(accountId, storeId)
-            }
+            },
         ).flatMap {
             ordersPlacedRepository.placedOrders(
                 accountId = it.first,
@@ -75,7 +75,7 @@ class ItmOrdersUseCase(
                 withBillingAddress = false,
                 resultCount = 100,
                 storeId = it.second,
-                year = year
+                year = year,
             )
         }.subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
@@ -86,7 +86,7 @@ class ItmOrdersUseCase(
             orderId = orderId,
             accountId = it,
             storeId = userLocalStoreRepository.getLocalStore()?.id
-                ?: ""
+                ?: "",
         )
     } ?: Result.failure(NoAccountFound())
 
@@ -94,7 +94,7 @@ class ItmOrdersUseCase(
         return userProfile.getAuthProfile()?.accountId?.let {
             ordersPlacedRepository.cancelOrder(
                 accountId = it,
-                orderNumber = orderId
+                orderNumber = orderId,
             )
         } ?: Completable.error(NoAccountFound())
     }

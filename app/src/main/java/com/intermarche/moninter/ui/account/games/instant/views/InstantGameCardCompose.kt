@@ -42,10 +42,10 @@ fun InstantGameCard(
     campaignState: InstantGameThemeUiState,
     uiState: InstantGameCardState,
     gameUiState: InstantGameUiState,
-    listener: (InstantGameAction) -> Unit
+    listener: (InstantGameAction) -> Unit,
 ) {
     Box(
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
     ) {
         if (uiState.thirdCardDisplayed) {
             ItmCard(
@@ -54,7 +54,7 @@ fun InstantGameCard(
                 modifier = Modifier
                     .defaultMinSize(minHeight = 256.dp)
                     .fillMaxWidth()
-                    .padding(horizontal = 24.dp)
+                    .padding(horizontal = 24.dp),
             ) { /* Empty Card for UI purpose */ }
         }
         if (uiState.secondCardDisplayed) {
@@ -64,40 +64,40 @@ fun InstantGameCard(
                 modifier = Modifier
                     .defaultMinSize(minHeight = 248.dp)
                     .fillMaxWidth()
-                    .padding(horizontal = 12.dp)
+                    .padding(horizontal = 12.dp),
             ) { /* Empty Card for UI purpose */ }
         }
         Card(
             border = BorderStroke(5.dp, ItmColors.grey500),
             modifier = Modifier
                 .fillMaxWidth()
-                .defaultMinSize(minHeight = 240.dp)
+                .defaultMinSize(minHeight = 240.dp),
         ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(24.dp)
+                    .padding(24.dp),
             ) {
                 Text(
                     "${uiState.chancesNumber}",
                     fontFamily = alfaSlabFont,
                     fontSize = 44.sp,
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
                 )
                 TextTitle2(
                     labelResData = quantityStringRes(
                         R.plurals.games_instant_card_title,
-                        uiState.chancesNumber
+                        uiState.chancesNumber,
                     ),
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 )
                 TextContentLR(
                     labelResData = stringRes(R.string.games_instant_card_desc, uiState.dateLimit),
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 )
                 InstantGameButtonPlay(
                     campaignState,
@@ -114,27 +114,27 @@ fun InstantGameCard(
 @Composable
 fun InstantGameCardEmpty(
     campaignState: InstantGameThemeUiState,
-    listener: (InstantGameAction) -> Unit
+    listener: (InstantGameAction) -> Unit,
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(24.dp)
+            .padding(24.dp),
     ) {
         Spacer(modifier = Modifier.height(40.dp))
         SubtitleB(
             labelRes = R.string.games_instant_card_empty_desc,
             color = ItmColors.white,
             textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         )
         InstantGameRegularButton(
             R.string.games_instant_card_empty_cta,
             campaignState,
             Modifier.fillMaxWidth(),
-            border = !campaignState.branded
+            border = !campaignState.branded,
         ) {
             listener.invoke(InstantGameAction.GoShopping)
         }
@@ -148,7 +148,7 @@ fun InstantGameCardSessions(
     gameState: InstantGameUiState,
     cardSessionsState: InstantGameCardState,
     listener: (InstantGameAction) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     when {
         gameState.playError -> {
@@ -168,7 +168,7 @@ fun InstantGameCardSessions(
                         campaignState,
                         cardSessionsState,
                         gameState,
-                        listener
+                        listener,
                     )
                 }
             }
@@ -183,7 +183,10 @@ private fun InstantGameCardEmptyComposePreview() {
         InstantGameCompose(
             InstantGameThemeUiState(),
             InstantGameUiState(type = InstantGameType.CARD),
-            UiLoyaltyState(), InstantGameCardState(), {}, {}
+            UiLoyaltyState(),
+            InstantGameCardState(),
+            {},
+            {},
         )
     }
 }
@@ -200,9 +203,14 @@ private fun InstantGameCardThreeComposePreview() {
             UiLoyaltyState(),
             InstantGameCardState(
                 listOf(session),
-                session, true, true, 2, "30 février"
+                session,
+                true,
+                true,
+                2,
+                "30 février",
             ),
-            {}, {}
+            {},
+            {},
         )
     }
 }
@@ -217,9 +225,14 @@ private fun InstantGameCardTwoComposePreview() {
             UiLoyaltyState(),
             InstantGameCardState(
                 listOf(session),
-                session, true, false, 1, "29 février"
+                session,
+                true,
+                false,
+                1,
+                "29 février",
             ),
-            {}, {}
+            {},
+            {},
         )
     }
 }
@@ -234,9 +247,14 @@ private fun InstantGameCardOneComposePreview() {
             UiLoyaltyState(),
             InstantGameCardState(
                 listOf(session),
-                session, false, false, 1, "28 février"
+                session,
+                false,
+                false,
+                1,
+                "28 février",
             ),
-            {}, {}
+            {},
+            {},
         )
     }
 }

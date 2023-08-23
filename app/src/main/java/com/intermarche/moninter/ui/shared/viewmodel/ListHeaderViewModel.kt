@@ -11,5 +11,5 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 class ListHeaderViewModel(
     @StringRes val title: Int,
     override val layout: Int = R.layout.commons_list_header,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel

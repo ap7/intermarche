@@ -31,7 +31,7 @@ class IncidentsRepositoryImp(
     private val preferencesStorage: PreferencesStorage,
     private val gson: Gson,
     remoteDatabase: RemoteDataBaseContract,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : IncidentsRepository {
 
     companion object {
@@ -98,7 +98,7 @@ fun Map<*, *>.toGlobalIncident(): GlobalIncident? {
         val severity = GlobalIncidentSeverity.valueOf(this["severity"] as String)
         val endDate = (this["endDate"] as? String)
         if (endDate != null && endDate.isNotBlank() && ZonedDateTime.parse(endDate)
-            .toCalendar().before(now().toCalendar())
+                .toCalendar().before(now().toCalendar())
         ) {
             return null
         }
@@ -106,8 +106,8 @@ fun Map<*, *>.toGlobalIncident(): GlobalIncident? {
         val startDate = this["startDate"] as? String
 
         if (startDate != null && startDate.isNotBlank() && ZonedDateTime.parse(startDate)
-            .toCalendar()
-            .after(ZonedDateTime.now().toCalendar())
+                .toCalendar()
+                .after(ZonedDateTime.now().toCalendar())
         ) {
             return null
         }
@@ -120,7 +120,7 @@ fun Map<*, *>.toGlobalIncident(): GlobalIncident? {
                 id = id,
                 severity = severity,
                 title = this["title"] as? String,
-                specificStores = (this["stores"] as? List<*>)?.filterIsInstance(String::class.java)
+                specificStores = (this["stores"] as? List<*>)?.filterIsInstance(String::class.java),
             )
         } else {
             null

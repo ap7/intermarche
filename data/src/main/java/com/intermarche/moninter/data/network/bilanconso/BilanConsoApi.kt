@@ -12,14 +12,14 @@ interface BilanConsoApi {
     fun getSavings(
         @Path("accountId") accountId: String,
         @Query("previousMonths") previousMonths: Int?,
-        @Query("year") year: Int?
+        @Query("year") year: Int?,
     ): Single<BilanConsoSavingsJson>
 
     @GET("consommateur/v1/customers/{accountId}/reports")
     fun getReports(
         @Path("accountId") accountId: String,
         @Query("previousMonths") previousMonths: Int?,
-        @Query("year") year: Int?
+        @Query("year") year: Int?,
     ): Single<BilanConsoReportsJson>
 
     @GET("consommateur/v1/products/customers/{accountId}/alternatives_products")
@@ -28,6 +28,6 @@ interface BilanConsoApi {
         @Query("category") scoreKey: String,
         @Query("previousMonths") previousMonths: Int?,
         @Query("year") year: Int?,
-        @Query("storeId") pdvId: String
+        @Query("storeId") pdvId: String,
     ): Single<List<ProductJson>>
 }

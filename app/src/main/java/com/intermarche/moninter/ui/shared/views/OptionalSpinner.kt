@@ -31,7 +31,7 @@ class OptionalSpinner @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     @AttrRes defStyleAttr: Int = 0,
-    defStyleRes: Int = 0
+    defStyleRes: Int = 0,
 ) : LinearLayout(context, attrs), FormInputValidator {
 
     private val errorView: TextView by bindView(R.id.error)
@@ -44,7 +44,7 @@ class OptionalSpinner @JvmOverloads constructor(
             hintView.wording = field
             contentDescription = context.getString(
                 if (isRequired) R.string.optional_spinner_required_content_desc else R.string.optional_spinner_content_desc,
-                value
+                value,
             )
         }
     var isEmptyAllowed = true
@@ -87,7 +87,7 @@ class OptionalSpinner @JvmOverloads constructor(
                 it,
                 R.styleable.OptionalSpinner,
                 defStyleAttr,
-                defStyleRes
+                defStyleRes,
             )
             isRequired = styledAttributes.getBoolean(R.styleable.OptionalSpinner_isRequired, true)
             isEmptyAllowed =
@@ -132,12 +132,14 @@ class OptionalSpinner @JvmOverloads constructor(
 
     fun addOnValueChangeListener(
         notifyOnFirstTime: Boolean = false,
-        listener: (newValue: Any?) -> Unit
+        listener: (newValue: Any?) -> Unit,
     ) {
         compositeListener += { newValue, isFirstTime ->
-            if (!isFirstTime || notifyOnFirstTime) listener(
-                newValue
-            )
+            if (!isFirstTime || notifyOnFirstTime) {
+                listener(
+                    newValue,
+                )
+            }
         }
     }
 
@@ -211,7 +213,7 @@ fun setPossibleValuesRes(view: OptionalSpinner, possibleValues: List<Pair<Any, I
 fun bindSpinnerData(
     view: OptionalSpinner,
     newSelectedValue: Any?,
-    changeListener: InverseBindingListener?
+    changeListener: InverseBindingListener?,
 ) {
     view.addOnValueChangeListener(true) { changeListener?.onChange() }
 

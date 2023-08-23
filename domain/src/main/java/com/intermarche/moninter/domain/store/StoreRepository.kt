@@ -22,31 +22,31 @@ interface StoreRepository {
         val latLon: LatLon? = null,
         val minResult: Int? = null,
         val zone: LatLonBounds? = null,
-        val radius: Int? = null
+        val radius: Int? = null,
     )
 
     data class StoresSearchResult(
         val storesList: List<Store>,
-        val filtersList: List<StoreFilter> = storesListLocalFilters
+        val filtersList: List<StoreFilter> = storesListLocalFilters,
     )
 
     sealed class StoreFilter(
         open val id: String,
-        open val name: String
+        open val name: String,
     ) {
         data class StoreType(
             override val id: String,
-            override val name: String
+            override val name: String,
         ) : StoreFilter(id, name)
 
         data class StoreDeliveryType(
             override val id: String,
-            override val name: String
+            override val name: String,
         ) : StoreFilter(id, name)
 
         data class StoreServiceType(
             override val id: String,
-            override val name: String
+            override val name: String,
         ) : StoreFilter(id, name)
     }
 }
@@ -56,5 +56,5 @@ val storesListLocalFilters = listOf<StoreRepository.StoreFilter>(
     StoreDeliveryType(id = AccessMode.DRIVE.value, name = "Drive"),
     StoreDeliveryType(id = AccessMode.SHIPPING.value, name = "Livraison"),
     StoreDeliveryType(id = AccessMode.PICKUP.value, name = "Drive piéton"),
-    StoreDeliveryType(id = AccessMode.DRIVE24.value, name = "Drive 24")
+    StoreDeliveryType(id = AccessMode.DRIVE24.value, name = "Drive 24"),
 )

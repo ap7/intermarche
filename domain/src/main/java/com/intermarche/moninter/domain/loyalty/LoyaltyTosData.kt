@@ -11,5 +11,5 @@ import org.threeten.bp.LocalDate
 data class LoyaltyTosData(
     val dateOfAcceptation: String = DateFormatter.format(LocalDate.now()),
     val code: String,
-    val version: String
+    val version: String,
 ) : Parcelable

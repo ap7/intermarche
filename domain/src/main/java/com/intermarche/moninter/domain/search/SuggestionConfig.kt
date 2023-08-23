@@ -15,5 +15,5 @@ enum class SuggestionType {
     SHELF,
 
     @SerializedName("product")
-    PRODUCT
+    PRODUCT,
 }

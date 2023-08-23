@@ -20,12 +20,12 @@ import kotlinx.coroutines.launch
 
 class ConsoMieuxRecapViewModelFactory(
     val useCase: SmartConsoPreferencesUseCase,
-    val updateAccountInformationsUseCase: UpdateAccountInformationsUseCase
+    val updateAccountInformationsUseCase: UpdateAccountInformationsUseCase,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return ConsoMieuxRecapViewModel(
             useCase,
-            updateAccountInformationsUseCase
+            updateAccountInformationsUseCase,
         ) as T
     }
 }
@@ -34,7 +34,7 @@ class ConsoMieuxRecapViewModel(
     private val useCase: SmartConsoPreferencesUseCase,
     private val updateAccountInformationsUseCase: UpdateAccountInformationsUseCase,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel(), LifecycleObserver {
 
     private val _recapUiState = MutableStateFlow(ConsoMieuxRecapUiState())
@@ -63,7 +63,7 @@ class ConsoMieuxRecapViewModel(
                         questionsAnswered = stepsAnswered,
                         questionsMax = maxSteps,
                         currentStep = stateForm,
-                        stepProgression = stepProgression
+                        stepProgression = stepProgression,
                     )
                 }
             }
@@ -112,11 +112,11 @@ data class ConsoMieuxRecapUiState(
     val questionsMax: Int = 0,
     val optin: Boolean? = null,
     val currentStep: ConsoMieuxRecapStep = ConsoMieuxRecapStep.ZERO,
-    val stepProgression: Float = 0f
+    val stepProgression: Float = 0f,
 )
 
 enum class ConsoMieuxRecapStep {
     ZERO,
     IN_PROGRESS,
-    FINISHED
+    FINISHED,
 }

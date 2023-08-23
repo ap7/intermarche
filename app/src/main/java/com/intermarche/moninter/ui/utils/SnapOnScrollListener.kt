@@ -7,12 +7,12 @@ import com.intermarche.moninter.ui.utils.databinding.getSnapPosition
 class SnapOnScrollListener(
     private val snapHelper: SnapHelper,
     var behavior: Behavior = Behavior.NOTIFY_ON_SCROLL,
-    var onSnapPositionChangeListener: OnSnapPositionChangeListener? = null
+    var onSnapPositionChangeListener: OnSnapPositionChangeListener? = null,
 ) : RecyclerView.OnScrollListener() {
 
     enum class Behavior {
         NOTIFY_ON_SCROLL,
-        NOTIFY_ON_SCROLL_STATE_IDLE
+        NOTIFY_ON_SCROLL_STATE_IDLE,
     }
 
     private var snapPosition = RecyclerView.NO_POSITION

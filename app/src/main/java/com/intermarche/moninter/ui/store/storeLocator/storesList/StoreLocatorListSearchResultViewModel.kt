@@ -28,7 +28,7 @@ class StoreLocatorListSearchResultViewModel(
     private val mapper: StoreUiMapper,
     private val tagManager: TagManager,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel(), SearchStoreDelegate by searchDelegate {
 
     private val _storesListUIState = MutableStateFlow(StoresListUiState(isLoading = true))
@@ -41,7 +41,7 @@ class StoreLocatorListSearchResultViewModel(
                 is StoresResultListState.Loading -> StoresListUiState(
                     content = emptyList(),
                     isLoading = true,
-                    error = null
+                    error = null,
                 )
                 is StoresResultListState.Success -> {
                     if (searchResult.storesList.isEmpty()) {
@@ -49,15 +49,17 @@ class StoreLocatorListSearchResultViewModel(
                     }
                     val uiStoresList = searchResult.storesList.mapIndexed { index, store ->
                         mapper.map(
-                            store, searchResult.centerPosition, index,
-                            FeatureFlippingConfig.isCourbeIsoStorelocatorEnabled()
+                            store,
+                            searchResult.centerPosition,
+                            index,
+                            FeatureFlippingConfig.isCourbeIsoStorelocatorEnabled(),
                         )
                     }
                     StoresListUiState(
                         position = searchResult.centerPosition,
                         content = uiStoresList,
                         isLoading = false,
-                        error = null
+                        error = null,
                     )
                 }
                 is StoresResultListState.Error -> {
@@ -66,7 +68,7 @@ class StoreLocatorListSearchResultViewModel(
                         position = null,
                         content = emptyList(),
                         isLoading = false,
-                        error = searchResult.errorType
+                        error = searchResult.errorType,
                     )
                 }
             }
@@ -80,14 +82,14 @@ class StoreLocatorSearchResultViewModelFactory @AssistedInject constructor(
     @Assisted
     private val searchDelegate: SearchStoreDelegate,
     private val mapper: StoreUiMapper,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return StoreLocatorListSearchResultViewModel(
             searchDelegate = searchDelegate,
             mapper = mapper,
-            tagManager = tagManager
+            tagManager = tagManager,
         ) as T
     }
 }

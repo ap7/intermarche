@@ -77,14 +77,14 @@ class ProductToDatabaseEntityConverterTest {
                     expirationDate = expirationDate,
                     type = AMOUNT,
                     value = 1.0,
-                    amount = 5.0
+                    amount = 5.0,
                 ),
                 LoyaltyCardBenefit(
                     maxAllowedCount = null,
                     expirationDate = expirationDate,
                     type = AMOUNT,
                     value = 1.0,
-                    amount = 5.0
+                    amount = 5.0,
                 ),
                 BundleDiscount(
                     type = BundleDiscount.Type.UNIT,
@@ -92,7 +92,7 @@ class ProductToDatabaseEntityConverterTest {
                     amount = 7.0,
                     bundleSize = 3,
                     maxAllowedCount = 1,
-                    expirationDate = expirationDate
+                    expirationDate = expirationDate,
                 ),
                 BundleDiscount(
                     type = BundleDiscount.Type.UNIT,
@@ -100,23 +100,23 @@ class ProductToDatabaseEntityConverterTest {
                     amount = 7.0,
                     bundleSize = 3,
                     maxAllowedCount = null,
-                    expirationDate = expirationDate
+                    expirationDate = expirationDate,
                 ),
                 ImmediateReduction(
                     type = PERCENTAGE,
                     value = 3.0,
                     amount = 11.0,
                     maxAllowedCount = 19,
-                    expirationDate = expirationDate
+                    expirationDate = expirationDate,
                 ),
                 ImmediateReduction(
                     type = PERCENTAGE,
                     value = 3.0,
                     amount = 11.0,
                     maxAllowedCount = null,
-                    expirationDate = expirationDate
-                )
-            )
+                    expirationDate = expirationDate,
+                ),
+            ),
         )
         val json = converter.toJson(product)
 
@@ -142,14 +142,14 @@ class ProductToDatabaseEntityConverterTest {
                     expirationDate = expirationDate,
                     type = AMOUNT,
                     value = 1.0,
-                    amount = 5.0
+                    amount = 5.0,
                 ),
                 LoyaltyCardBenefit(
                     maxAllowedCount = null,
                     expirationDate = expirationDate,
                     type = AMOUNT,
                     value = 1.0,
-                    amount = 5.0
+                    amount = 5.0,
                 ),
                 BundleDiscount(
                     type = BundleDiscount.Type.UNIT,
@@ -157,7 +157,7 @@ class ProductToDatabaseEntityConverterTest {
                     amount = 7.0,
                     bundleSize = 3,
                     maxAllowedCount = 1,
-                    expirationDate = expirationDate
+                    expirationDate = expirationDate,
                 ),
                 BundleDiscount(
                     type = BundleDiscount.Type.UNIT,
@@ -165,23 +165,23 @@ class ProductToDatabaseEntityConverterTest {
                     amount = 7.0,
                     bundleSize = 3,
                     maxAllowedCount = null,
-                    expirationDate = expirationDate
+                    expirationDate = expirationDate,
                 ),
                 ImmediateReduction(
                     type = PERCENTAGE,
                     value = 3.0,
                     amount = 11.0,
                     maxAllowedCount = 19,
-                    expirationDate = expirationDate
+                    expirationDate = expirationDate,
                 ),
                 ImmediateReduction(
                     type = PERCENTAGE,
                     value = 3.0,
                     amount = 11.0,
                     maxAllowedCount = null,
-                    expirationDate = expirationDate
-                )
-            )
+                    expirationDate = expirationDate,
+                ),
+            ),
         )
         val json = converter.toJson(product)
 

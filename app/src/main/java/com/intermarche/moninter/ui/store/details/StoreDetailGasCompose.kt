@@ -42,19 +42,19 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextTitle1
 @Composable
 fun GasStationDetailsCompose(
     detailsUiState: GasStationDetailsUi,
-    onAction: (StoreDetailActions) -> Unit
+    onAction: (StoreDetailActions) -> Unit,
 ) {
     Column(
         verticalArrangement = spacedBy(16.dp),
         modifier = Modifier
             .background(ItmColors.white)
             .fillMaxSize()
-            .padding(vertical = 16.dp, horizontal = 24.dp)
+            .padding(vertical = 16.dp, horizontal = 24.dp),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             TextTitle1(labelRes = R.string.store_detail_gas_station_timeslot_title)
             ItmTextButton(
@@ -63,10 +63,10 @@ fun GasStationDetailsCompose(
                     onAction(
                         StoreDetailActions.ChangeBottomSheetState(
                             false,
-                            BottomSheetContentType.OPENING_DAYS
-                        )
+                            BottomSheetContentType.OPENING_DAYS,
+                        ),
                     )
-                }
+                },
             )
         }
         detailsUiState.address?.takeIf { it.isNotBlank() }?.let { TextContentMR(it) }
@@ -78,7 +78,7 @@ fun GasStationDetailsCompose(
             },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 24.dp)
+                .padding(horizontal = 24.dp),
         )
         detailsUiState.gasPricesForStation?.let {
             GasStationDetailsPrices(detailsUiState.gasPricesForStation, onAction)
@@ -92,7 +92,7 @@ fun GasStationDetailsCompose(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 8.dp)
+                        .padding(vertical = 8.dp),
                 ) {
                     LoadImage(imageUrl = it.second, modifier = Modifier.size(24.dp))
                     TextContentMR(labelString = it.first)
@@ -105,25 +105,25 @@ fun GasStationDetailsCompose(
 @Composable
 fun GasStationDetailsPrices(
     gasPricesForStation: GasStationDetailsPricesUi,
-    onAction: (StoreDetailActions) -> Unit
+    onAction: (StoreDetailActions) -> Unit,
 ) {
     Column(
-        verticalArrangement = spacedBy(24.dp)
+        verticalArrangement = spacedBy(24.dp),
     ) {
         TextTitle1(labelRes = R.string.home_gas_prices_title)
         LazyVerticalGrid(
             verticalArrangement = spacedBy(16.dp),
-            columns = GridCells.Fixed(2)
+            columns = GridCells.Fixed(2),
         ) {
             items(gasPricesForStation.gasPrices) { gasPrice ->
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = spacedBy(8.dp)
+                    horizontalArrangement = spacedBy(8.dp),
                 ) {
                     TagGasPrice(
                         text = gasPrice.label,
                         color = gasPrice.color,
-                        modifier = Modifier.width(80.dp)
+                        modifier = Modifier.width(80.dp),
                     )
                     TextContentMR(gasPrice.price + "/L*")
                 }
@@ -133,8 +133,8 @@ fun GasStationDetailsPrices(
             TextContentMR(
                 stringResource(
                     id = R.string.store_detail_gas_update_text_1,
-                    gasPricesForStation.update
-                )
+                    gasPricesForStation.update,
+                ),
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TextContentMR(stringResource(id = R.string.store_detail_gas_update_text_2) + " ")
@@ -142,7 +142,7 @@ fun GasStationDetailsPrices(
                     labelRes = R.string.store_detail_gas_update_text_3,
                     modifier = Modifier.clickable {
                         onAction.invoke(StoreDetailActions.OnGasPriceInfoClicked)
-                    }
+                    },
                 )
             }
         }
@@ -154,7 +154,7 @@ fun GasStationDetailsOpenings(detailsUiState: GasStationDetailsUi, modifier: Mod
     Row(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
-        modifier = modifier
+        modifier = modifier,
     ) {
         SubtitleB(labelRes = R.string.store_detail_gas_station_hours_title)
         if (
@@ -163,7 +163,7 @@ fun GasStationDetailsOpenings(detailsUiState: GasStationDetailsUi, modifier: Mod
         ) {
             TagLightenError(
                 text = detailsUiState.openingMessage.hourMessage,
-                modifier = Modifier.padding(4.dp)
+                modifier = Modifier.padding(4.dp),
             )
         } else {
             val text = if (detailsUiState.is24) {
@@ -174,7 +174,7 @@ fun GasStationDetailsOpenings(detailsUiState: GasStationDetailsUi, modifier: Mod
             if (text.isNotBlank()) {
                 TagLightenPositive(
                     text = text,
-                    modifier = Modifier.padding(4.dp)
+                    modifier = Modifier.padding(4.dp),
                 )
             }
         }
@@ -185,14 +185,14 @@ fun GasStationDetailsOpenings(detailsUiState: GasStationDetailsUi, modifier: Mod
                 if (it.isBold) {
                     TextContentMB(
                         labelString = it.day,
-                        modifier = Modifier.defaultMinSize(minWidth = 72.dp)
+                        modifier = Modifier.defaultMinSize(minWidth = 72.dp),
                     )
                     Spacer(modifier = Modifier.width(24.dp))
                     TextContentMB(labelString = it.time)
                 } else {
                     TextContentMR(
                         labelString = it.day,
-                        modifier = Modifier.defaultMinSize(minWidth = 72.dp)
+                        modifier = Modifier.defaultMinSize(minWidth = 72.dp),
                     )
                     Spacer(modifier = Modifier.width(24.dp))
                     TextContentMR(labelString = it.time)

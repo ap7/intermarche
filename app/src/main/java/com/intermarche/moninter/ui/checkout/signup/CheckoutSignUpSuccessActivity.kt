@@ -18,7 +18,7 @@ import com.intermarche.moninter.utils.launchSignInFragment
 class CheckoutSignUpSuccessActivity :
     SignUpSuccessBaseActivity(
         signUpMessageRes = R.string.checkout_sign_up_success_message,
-        actionLabel = R.string.checkout_sign_up_success_action
+        actionLabel = R.string.checkout_sign_up_success_action,
     ),
     SignInDialog.Callbacks {
 
@@ -47,7 +47,7 @@ class CheckoutSignUpSuccessActivity :
         goTo(
             ShoppingCartActivity.createIntent(this).apply {
                 addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
-            }
+            },
         )
         overridePendingTransition(0, R.anim.slide_out_right)
     }
@@ -68,7 +68,7 @@ class CheckoutSignUpSuccessActivity :
     override fun onSignInFailure() {
         displaySnackbar(
             messageRes = R.string.signin_email_error_dialog_unknown_msg,
-            duration = Snackbar.LENGTH_LONG
+            duration = Snackbar.LENGTH_LONG,
         )
     }
 }

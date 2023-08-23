@@ -15,7 +15,7 @@ data class GasStationDetailJson(
     @SerializedName("address") val address: GasStationDetailAddressJson?,
     @SerializedName("services") val services: List<GasStationDetailServicesJson>?,
     @SerializedName("openingHours") val openings: List<StoreJson.OpeningJson>?,
-    @SerializedName("exceptionDates") val exceptionalDates: List<StoreJson.ExceptionalDateJson>?
+    @SerializedName("exceptionDates") val exceptionalDates: List<StoreJson.ExceptionalDateJson>?,
 )
 
 @Keep
@@ -40,12 +40,17 @@ internal fun GasStationDetailJson.toDomain(): GasStationDetails {
         storeId ?: "",
         address?.let {
             GasStationDetailAddress(
-                it.additionalAddress, it.address, it.zipCode, it.city, it.latitude, it.longitude
+                it.additionalAddress,
+                it.address,
+                it.zipCode,
+                it.city,
+                it.latitude,
+                it.longitude,
             )
         },
         calendar.toOpeningDays(),
         calendar.toExceptionalDates(),
-        services = services?.mapNotNull { it.toDomain() } ?: emptyList()
+        services = services?.mapNotNull { it.toDomain() } ?: emptyList(),
     )
 }
 

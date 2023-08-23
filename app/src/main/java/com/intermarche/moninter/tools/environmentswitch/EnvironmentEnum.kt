@@ -3,7 +3,7 @@ package com.intermarche.moninter.tools.environmentswitch
 enum class EnvironmentEnum(
     val urlEnvConfig: UrlEnvConfig,
     val dynatraceEnvConfig: DynatraceEnvConfig?,
-    val keyEnvConfig: KeyEnvConfig
+    val keyEnvConfig: KeyEnvConfig,
 ) {
     INT(UrlEnvConfig.INTEG, DynatraceEnvConfig.INTEG, KeyEnvConfig.INTEG),
     QA(UrlEnvConfig.QA, DynatraceEnvConfig.QA, KeyEnvConfig.QA),
@@ -13,7 +13,7 @@ enum class EnvironmentEnum(
     HOMOLOGATION_EXTERNAL(
         UrlEnvConfig.HOMOLOGATION_EXTERNAL,
         DynatraceEnvConfig.PREPROD,
-        KeyEnvConfig.HOMOLOGATION_EXTERNAL
+        KeyEnvConfig.HOMOLOGATION_EXTERNAL,
     ),
-    POSTPROD(UrlEnvConfig.POSTPROD, DynatraceEnvConfig.PREPROD, KeyEnvConfig.POSTPROD)
+    POSTPROD(UrlEnvConfig.POSTPROD, DynatraceEnvConfig.PREPROD, KeyEnvConfig.POSTPROD),
 }

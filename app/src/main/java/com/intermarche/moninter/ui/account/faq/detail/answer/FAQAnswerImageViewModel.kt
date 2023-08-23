@@ -11,7 +11,7 @@ class FAQAnswerImageViewModel(
     private val faqAnswer: FAQAnswerValues,
     private val onFAQRedirectionClicked: ((FAQAction) -> Unit)? = null,
     override val layout: Int = R.layout.account_faq_answer_image,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     fun onClick() {

@@ -34,7 +34,7 @@ class AccountInfoViewModelTest {
     fun shouldFail() = runTest(testDispatcher) {
         // Given
         given(accountWalletUseCase.getAccountMeansOfPayments()).willReturn(
-            Result.failure(Throwable())
+            Result.failure(Throwable()),
         )
 
         // When
@@ -53,7 +53,7 @@ class AccountInfoViewModelTest {
     fun shouldSucceed() = runTest(testDispatcher) {
         // Given
         given(accountWalletUseCase.getAccountMeansOfPayments()).willReturn(
-            Result.success("url")
+            Result.success("url"),
         )
 
         // When

@@ -23,8 +23,8 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
-import javax.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class AccountInfoActivity : BaseActivity(R.layout.account_info_activity) {
 
@@ -47,7 +47,7 @@ class AccountInfoActivity : BaseActivity(R.layout.account_info_activity) {
             AccountInfoCompose(
                 actionListener = actionListener,
                 loading = viewModel.isLoading,
-                accountInfoEntries = AccountInfoEntries.values().filter { it.isVisible }.toList()
+                accountInfoEntries = AccountInfoEntries.values().filter { it.isVisible }.toList(),
             )
         }
         collectEvents()
@@ -67,7 +67,7 @@ class AccountInfoActivity : BaseActivity(R.layout.account_info_activity) {
                             displaySnackbar(
                                 messageString = message,
                                 duration = Snackbar.LENGTH_LONG,
-                                view = rootView
+                                view = rootView,
                             )
                         }
 
@@ -91,25 +91,25 @@ class AccountInfoActivity : BaseActivity(R.layout.account_info_activity) {
         when (entry) {
             AccountInfoEntries.PROFILE -> {
                 accountProfileActivityLauncher.launch(
-                    AccountProfileActivity.createIntent(this)
+                    AccountProfileActivity.createIntent(this),
                 )
             }
 
             AccountInfoEntries.ADDRESS -> {
                 goTo(
-                    AccountAddressesActivity.createIntent(this)
+                    AccountAddressesActivity.createIntent(this),
                 )
             }
 
             AccountInfoEntries.CREDENTIALS -> {
                 goTo(
-                    AccountCredentialsInfosActivity.createIntent(this)
+                    AccountCredentialsInfosActivity.createIntent(this),
                 )
             }
 
             AccountInfoEntries.CONSENT -> {
                 goTo(
-                    NotificationsActivity.createIntent(this)
+                    NotificationsActivity.createIntent(this),
                 )
             }
 
@@ -125,7 +125,7 @@ class AccountInfoActivity : BaseActivity(R.layout.account_info_activity) {
                 RESULT_OK -> displaySnackbar(
                     messageRes = R.string.account_profile_update_success,
                     duration = Snackbar.LENGTH_LONG,
-                    view = rootView
+                    view = rootView,
                 )
             }
         }
@@ -134,7 +134,7 @@ class AccountInfoActivity : BaseActivity(R.layout.account_info_activity) {
     private fun tagInteractions(label: String) {
         tagManager.tagEvent(
             appellant = getString(R.string.interaction_sous_rubrique_mon_compte),
-            eventLabel = label
+            eventLabel = label,
         )
     }
 }

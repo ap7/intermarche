@@ -34,7 +34,7 @@ class CommunitiesViewModel(
     private val useCase: CommunityFamilyUseCase,
     private val now: Now,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     private val _callStatus: MutableStateFlow<State<List<CommunityStatusResponse>>> =
@@ -42,17 +42,17 @@ class CommunitiesViewModel(
     val callStatus: StateFlow<State<List<CommunityStatusResponse>>> = _callStatus
 
     private val _communityBaby = MutableStateFlow(
-        CommunitiesUIState(CommunitiesUIStateInfos.BABY, CommunityType.BABY)
+        CommunitiesUIState(CommunitiesUIStateInfos.BABY, CommunityType.BABY),
     )
     val communityBaby: StateFlow<CommunitiesUIState> = _communityBaby
 
     private val _communityFamily = MutableStateFlow(
-        CommunitiesUIState(CommunitiesUIStateInfos.FAMILY, CommunityType.BIG_FAMILY)
+        CommunitiesUIState(CommunitiesUIStateInfos.FAMILY, CommunityType.BIG_FAMILY),
     )
     val communityFamily: StateFlow<CommunitiesUIState> = _communityFamily
 
     private val _communityBudget = MutableStateFlow(
-        CommunitiesUIState(CommunitiesUIStateInfos.BUDGET, CommunityType.LIMITED_BUDGET)
+        CommunitiesUIState(CommunitiesUIStateInfos.BUDGET, CommunityType.LIMITED_BUDGET),
     )
     val communityBudget: StateFlow<CommunitiesUIState> = _communityBudget
 
@@ -94,12 +94,14 @@ class CommunitiesViewModel(
 
     private fun updateCommunityStatus(
         matchingResponse: CommunityStatusResponse,
-        community: MutableStateFlow<CommunitiesUIState>
+        community: MutableStateFlow<CommunitiesUIState>,
     ) {
         val pregnancyOngoing = if (matchingResponse.communityType == CommunityType.BABY) {
             matchingResponse.communityDetails
                 ?.children?.firstOrNull()?.birthDate?.let { false } ?: true
-        } else false
+        } else {
+            false
+        }
 
         community.update {
             it.copy(
@@ -115,7 +117,7 @@ class CommunitiesViewModel(
                 pregnancyOngoing = pregnancyOngoing,
                 validSubscription = matchingResponse.expirationDate?.let {
                     it.isAfter(now.localDate())
-                }
+                },
             )
         }
     }
@@ -158,5 +160,5 @@ data class CommunitiesUIState(
     val refusalExplanation: String? = null,
     val remainingDays: Int? = null,
     val pregnancyOngoing: Boolean? = null,
-    val validSubscription: Boolean? = null
+    val validSubscription: Boolean? = null,
 )

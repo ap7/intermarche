@@ -6,16 +6,16 @@ import com.google.android.gms.ads.identifier.AdvertisingIdClient
 import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.utils.runSuspendCatching
 import io.reactivex.Single
-import java.util.UUID
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.rx2.rxSingle
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import java.util.UUID
 
 class UniqueIdGeneratorImp(
     private val context: Context,
-    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : UniqueIdGenerator() {
     private var sessionId: String? = null
 

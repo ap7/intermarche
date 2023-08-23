@@ -23,7 +23,7 @@ import timber.log.Timber
 class SellerRatingFormViewModel(
     private val orderId: String,
     private val mkpSellerRatingUseCase: MkpSellerRatingUseCase,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     private val _formUiState = MutableStateFlow(UiRatingFormState())
@@ -41,7 +41,7 @@ class SellerRatingFormViewModel(
             it.copy(
                 ratingFormList = null,
                 error = null,
-                isLoading = true
+                isLoading = true,
             )
         }
         viewModelScope.launch(backgroundDispatcher) {
@@ -51,14 +51,14 @@ class SellerRatingFormViewModel(
                         UiRatingSubject(
                             it.code,
                             it.label,
-                            it.type
+                            it.type,
                         )
                     }
                     _formUiState.update {
                         it.copy(
                             ratingFormList = mappedList,
                             isLoading = false,
-                            error = null
+                            error = null,
                         )
                     }
                 }
@@ -68,7 +68,7 @@ class SellerRatingFormViewModel(
                         it.copy(
                             ratingFormList = null,
                             isLoading = false,
-                            error = throwable
+                            error = throwable,
                         )
                     }
                 }
@@ -78,7 +78,7 @@ class SellerRatingFormViewModel(
     fun updateGlobalRating(rating: Float) {
         _formUiState.update {
             it.copy(
-                globalRating = rating.toInt()
+                globalRating = rating.toInt(),
             )
         }
     }
@@ -90,7 +90,7 @@ class SellerRatingFormViewModel(
         }
         _formUiState.update {
             it.copy(
-                ratingFormList = ratingsFormList
+                ratingFormList = ratingsFormList,
             )
         }
     }
@@ -99,18 +99,18 @@ class SellerRatingFormViewModel(
         viewModelScope.launch(backgroundDispatcher) {
             _formUiState.update { state ->
                 state.copy(
-                    isValidationLoading = true
+                    isValidationLoading = true,
                 )
             }
             val request = prepareRequest()
             request?.let {
                 mkpSellerRatingUseCase.rateSeller(
                     orderId,
-                    it
+                    it,
                 ).onSuccess {
                     _formUiState.update { state ->
                         state.copy(
-                            isValidationLoading = false
+                            isValidationLoading = false,
                         )
                     }
                     _singleEvent.emit(SingleEvent.FinishWithSuccess)
@@ -118,17 +118,19 @@ class SellerRatingFormViewModel(
                     Timber.e(throwable)
                     _formUiState.update { state ->
                         state.copy(
-                            isValidationLoading = false
+                            isValidationLoading = false,
                         )
                     }
                     if (throwable is RatingAlreadyExistsException) {
                         _singleEvent.emit(SingleEvent.FinishWithSuccess)
-                    } else _singleEvent.emit(SingleEvent.ShowValidationError)
+                    } else {
+                        _singleEvent.emit(SingleEvent.ShowValidationError)
+                    }
                 }
             } ?: kotlin.run {
                 _formUiState.update {
                     it.copy(
-                        isValidationLoading = false
+                        isValidationLoading = false,
                     )
                 }
                 _singleEvent.emit(SingleEvent.ShowValidationError)
@@ -144,8 +146,8 @@ class SellerRatingFormViewModel(
                 responseList.add(
                     RatingToSend.FormResponse(
                         code = it.code,
-                        response = value
-                    )
+                        response = value,
+                    ),
                 )
             } ?: return null
         }
@@ -166,7 +168,7 @@ class SellerRatingFormViewModel(
 
 class SellerRatingFormViewModelFactory @AssistedInject constructor(
     @Assisted private val orderId: String,
-    private val mkpSellerRatingUseCase: MkpSellerRatingUseCase
+    private val mkpSellerRatingUseCase: MkpSellerRatingUseCase,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return SellerRatingFormViewModel(orderId, mkpSellerRatingUseCase) as T

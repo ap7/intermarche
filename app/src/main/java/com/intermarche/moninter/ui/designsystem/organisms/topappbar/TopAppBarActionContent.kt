@@ -41,28 +41,28 @@ object ItmAppBarStyles {
         fontFamily = intermarcheFont,
         fontWeight = FontWeight.Bold,
         fontSize = 8.sp,
-        lineHeight = 10.sp
+        lineHeight = 10.sp,
     )
 }
 
 data class CartSummaryUiState(
     @DrawableRes val cartIcon: Int = R.drawable.ic_cart_summary_filled,
     val badgeText: String = "",
-    val amount: String = ""
+    val amount: String = "",
 )
 
 @Composable
 fun CartComposeWithBadge(
     modifier: Modifier = Modifier,
     cartState: CartSummaryUiState,
-    onCartClickListener: () -> Unit
+    onCartClickListener: () -> Unit,
 ) {
     Column(
         modifier = modifier
             .clickable(
                 indication = rememberRipple(bounded = false),
                 interactionSource = remember { MutableInteractionSource() },
-                onClick = onCartClickListener
+                onClick = onCartClickListener,
             )
             .padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -83,7 +83,7 @@ fun CartComposeWithBadge(
 fun CartIconWithBadgeBloc(
     modifier: Modifier = Modifier,
     badgeText: String = "",
-    @DrawableRes iconRes: Int = R.drawable.ic_cart_summary_filled
+    @DrawableRes iconRes: Int = R.drawable.ic_cart_summary_filled,
 ) {
     Box(
         modifier = modifier.wrapContentSize(),
@@ -107,7 +107,7 @@ fun CartIconWithBadgeBloc(
                     .border(
                         width = 2.dp,
                         color = Color.White,
-                        shape = CircleShape
+                        shape = CircleShape,
                     ),
             ) {
                 Badge(

@@ -46,7 +46,7 @@ class StoresListFragment :
     }
 
     private val storeLocatorDetailActivityLauncher = registerForActivityResult(
-        StoreDetailsActivityResultContract()
+        StoreDetailsActivityResultContract(),
     ) {
         it?.let {
             if (searchDelegate.isSocialAccountCompletionFlow()) {
@@ -54,8 +54,8 @@ class StoresListFragment :
                     SignUpTypeActivity.createIntent(
                         requireActivity(),
                         isAccountIncompleteFlow = true,
-                        isFromStoreLoc = true
-                    )
+                        isFromStoreLoc = true,
+                    ),
                 )
             } else {
                 requireActivity().setResult(Activity.RESULT_OK, it)
@@ -70,19 +70,19 @@ class StoresListFragment :
             is StoresResultUiActions.OpenStoreDetails -> {
                 tagManager.tagInteractionStoreInfo(
                     it.uiStore.store.id,
-                    it.uiStore.indexInList
+                    it.uiStore.indexInList,
                 )
                 storeLocatorDetailActivityLauncher.launch(
-                    StoreDetailsLauncherParams(storeType, it.uiStore.store)
+                    StoreDetailsLauncherParams(storeType, it.uiStore.store),
                 )
             }
             is StoresResultUiActions.ChooseStore -> {
                 tagManager.tagInteractionOnStoreCellPosition(
-                    it.uiStore.indexInList
+                    it.uiStore.indexInList,
                 )
                 (requireActivity() as StoreLocatorActivity).saveChosenStore(
                     it.uiStore.store,
-                    false
+                    false,
                 )
             }
             is StoresResultUiActions.RetryCall -> {
@@ -91,10 +91,10 @@ class StoresListFragment :
                     is ErrorType.StoresSearchApiError -> searchDelegate.searchStores(
                         position = error.position,
                         zipCode = error.zipCode,
-                        city = error.city
+                        city = error.city,
                     )
                     is ErrorType.ReverseAddressApiError -> searchDelegate.enhanceQueryAddress(
-                        error.query
+                        error.query,
                     )
                     is ErrorType.StoresZonedSearchApiError -> Unit
                 }
@@ -105,7 +105,7 @@ class StoresListFragment :
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         injector.appComponent().inject(this)
         return ComposeView(requireContext()).apply {
@@ -123,15 +123,17 @@ class StoresListFragment :
                         onBackPressed = {
                             if (searchDelegate.isSocialAccountCompletionFlow()) {
                                 handleSocialAccountSignOutPopup(requireActivity(), true)
-                            } else navigateBackWithNavControllerOrCloseHostActivity()
+                            } else {
+                                navigateBackWithNavControllerOrCloseHostActivity()
+                            }
                         },
                         onSearchPressed = {
                             findNavController()
                                 .navigate(
                                     StoresListFragmentDirections.goToAddressSearch(
                                         args.storeType,
-                                        flowType = args.flowType
-                                    )
+                                        flowType = args.flowType,
+                                    ),
                                 )
                         },
                         onFilterSelected = {
@@ -146,10 +148,10 @@ class StoresListFragment :
                             findNavController().navigate(
                                 StoresListFragmentDirections.goToSearchMapResult(
                                     args.storeType,
-                                    flowType = args.flowType
-                                )
+                                    flowType = args.flowType,
+                                ),
                             )
-                        }
+                        },
                     )
                 }
             }

@@ -22,8 +22,8 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
-import javax.inject.Inject
 import timber.log.Timber
+import javax.inject.Inject
 
 class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_message_sav) {
     override fun actionBack() {
@@ -76,7 +76,7 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
                 viewModel.sendMessage(
                     objet = savThemeSafe.type,
                     message = binding.commentField.text.toString(),
-                    commandNumber = command
+                    commandNumber = command,
                 )
                     .subscribe(
                         {
@@ -96,8 +96,8 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
                             Timber.e(throwable.toString())
                             binding.validate.setLoading(false)
                             showPopError(throwable)
-                        }
-                    )
+                        },
+                    ),
             )
         }
     }
@@ -119,7 +119,7 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
             bindingSav.objetField.wording = getString(
                 R.string.object_patteren_with_commend,
                 savTheme?.label,
-                it
+                it,
             ).toHtmlSpanned()
         } ?: kotlin.run {
             bindingSav.objetField.wording =
@@ -154,7 +154,7 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
                     viewModel.sendMessage(
                         objet = savThemeLocal.type,
                         message = binding.commentField.text.toString(),
-                        commandNumber = command
+                        commandNumber = command,
                     )
                         .subscribe(
                             {
@@ -173,8 +173,8 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
                                 if (buttonRetry is LoadingButton) {
                                     buttonRetry.setLoading(false)
                                 }
-                            }
-                        )
+                            },
+                        ),
                 )
             }
         }

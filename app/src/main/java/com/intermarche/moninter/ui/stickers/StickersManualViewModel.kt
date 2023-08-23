@@ -28,7 +28,7 @@ import timber.log.Timber
 class StickersManualViewModel(
     private val parentViewModel: StickersViewModel,
     stickersUseCase: StickersUseCase,
-    val isOnboarding: Boolean
+    val isOnboarding: Boolean,
 ) : ViewModel() {
 
     val title =
@@ -55,8 +55,8 @@ class StickersManualViewModel(
     }
 
     /* *********************************************
-    * Lifecycle
-    * *********************************************/
+     * Lifecycle
+     * *********************************************/
     private val compositeDisposable = CompositeDisposable()
 
     init {
@@ -77,7 +77,7 @@ class StickersManualViewModel(
                             IMAGE -> StickersManualImageViewModel(it)
                             else -> null
                         }
-                    }
+                    },
                 )
             }, {
                 Timber.e(it)
@@ -95,7 +95,7 @@ class StickersManualHeaderViewModel(item: MobileLandingItem) : AutobindedViewMod
 
 class StickersManualParagraphViewModel(
     val item: MobileLandingItem,
-    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) :
     AutobindedViewModel {
     override val layout = R.layout.stickers_manual_item_paragraph
@@ -108,7 +108,7 @@ class StickersManualParagraphViewModel(
         coroutineScope.launch {
             val textFormatted = item.setSubTextAndReplace(backgroundDispatcher)
             text.set(
-                addPrefix(textFormatted)
+                addPrefix(textFormatted),
             )
         }
     }
@@ -118,8 +118,11 @@ class StickersManualParagraphViewModel(
         super.onCleared()
     }
 
-    private fun addPrefix(text: String): String = if (item.prefix.isNullOrBlank()) text else
+    private fun addPrefix(text: String): String = if (item.prefix.isNullOrBlank()) {
+        text
+    } else {
         "<b>${item.prefix}</b>$text"
+    }
 }
 
 class StickersManualImageViewModel(item: MobileLandingItem) : AutobindedViewModel {

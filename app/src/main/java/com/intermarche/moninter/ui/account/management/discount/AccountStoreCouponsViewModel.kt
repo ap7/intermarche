@@ -32,7 +32,7 @@ class AccountStoreCouponsViewModel(
     initialStoreId: String,
     private val onStoreChosen: (String) -> Unit,
     override val layout: Int = R.layout.account_store_coupons_item,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     var currentStoreId: String = initialStoreId
@@ -47,7 +47,7 @@ class AccountStoreCouponsViewModel(
         locale = countryLocale,
         currency = currency,
         price = storeCoupons.coupons.sumOf { it.amount },
-        round = true
+        round = true,
     )
 
     val coupons: List<CouponViewModel> = storeCoupons.coupons.map { CouponViewModel(it) }
@@ -64,11 +64,11 @@ class AccountStoreCouponsViewModel(
                     setSpan(
                         TextAppearanceSpan(
                             context,
-                            R.style.AppTheme_TextAppearance
+                            R.style.AppTheme_TextAppearance,
                         ),
                         0,
                         firstWhiteSpace,
-                        Spannable.SPAN_INCLUSIVE_EXCLUSIVE
+                        Spannable.SPAN_INCLUSIVE_EXCLUSIVE,
                     )
                 }
             }
@@ -80,7 +80,7 @@ class AccountStoreCouponsViewModel(
 class CouponViewModel(
     private val coupon: Coupon,
     override val layout: Int = R.layout.account_store_coupon,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     val amount = PriceFormatter.format(countryLocale, currency, coupon.amount, true)
@@ -98,12 +98,12 @@ class CouponViewModel(
         }
         append(
             context.getString(wording)
-                .withAppearance(context, R.style.AppTheme_TextAppearance)
+                .withAppearance(context, R.style.AppTheme_TextAppearance),
         )
         append('\n')
         append(
             context.getString(R.string.account_coupon_expiration, expiration)
-                .withAppearance(context, R.style.AppTheme_Legend)
+                .withAppearance(context, R.style.AppTheme_Legend),
         )
     }
 }

@@ -25,11 +25,11 @@ private fun DriveTimeSlotsPreview() {
                         timeSlotFixture, timeSlotFixture, timeSlotFixture.unavailableFixture(),
                         timeSlotFixture, timeSlotFixture, timeSlotFixture,
                         timeSlotFixture, timeSlotFixture, timeSlotFixture,
-                    )
+                    ),
                 ),
                 accessMode = Store.AccessMode.DRIVE,
                 onClickTimeSlot = {},
-                initialExpandedState = true
+                initialExpandedState = true,
             )
 
             Day(
@@ -41,11 +41,11 @@ private fun DriveTimeSlotsPreview() {
                         timeSlotFixture, timeSlotFixture, timeSlotFixture.unavailableFixture(),
                         timeSlotFixture, timeSlotFixture, timeSlotFixture,
                         timeSlotFixture, timeSlotFixture, timeSlotFixture,
-                    )
+                    ),
                 ),
                 accessMode = Store.AccessMode.DRIVE,
                 onClickTimeSlot = {},
-                initialExpandedState = true
+                initialExpandedState = true,
             )
         }
     }
@@ -67,11 +67,11 @@ private fun ShippingTimeSlotsPreview() {
                         timeSlotFixture.priceFixture(cost = "dès 9,90 €"),
                         timeSlotFixture.priceFixture(),
                         timeSlotFixture.unavailableFixture(),
-                    )
+                    ),
                 ),
                 accessMode = Store.AccessMode.SHIPPING,
                 onClickTimeSlot = {},
-                initialExpandedState = true
+                initialExpandedState = true,
             )
 
             Day(
@@ -85,11 +85,11 @@ private fun ShippingTimeSlotsPreview() {
                         timeSlotFixture.priceFixture(cost = "dès 9,90 €"),
                         timeSlotFixture.priceFixture(),
                         timeSlotFixture.unavailableFixture(),
-                    )
+                    ),
                 ),
                 accessMode = Store.AccessMode.SHIPPING,
                 onClickTimeSlot = {},
-                initialExpandedState = true
+                initialExpandedState = true,
             )
         }
     }
@@ -108,13 +108,13 @@ private fun Drive24TimeSlotsPreview() {
                         timeSlotFixture.drive24Fixture(),
                         timeSlotFixture.drive24Fixture().unavailableFixture(),
                         timeSlotFixture.drive24Fixture(
-                            label = "Du mardi 14 décembre 19h00\nau Mercredi 15 décembre 09h00"
+                            label = "Du mardi 14 décembre 19h00\nau Mercredi 15 décembre 09h00",
                         ).priceFixture(),
-                    )
+                    ),
                 ),
                 accessMode = Store.AccessMode.DRIVE24,
                 onClickTimeSlot = {},
-                initialExpandedState = true
+                initialExpandedState = true,
             )
 
             Day(
@@ -125,19 +125,19 @@ private fun Drive24TimeSlotsPreview() {
                         timeSlotFixture.drive24Fixture(),
                         timeSlotFixture.drive24Fixture().unavailableFixture(),
                         timeSlotFixture.drive24Fixture(
-                            label = "Du mardi 14 décembre 19h00\nau Mercredi 15 décembre 09h00"
+                            label = "Du mardi 14 décembre 19h00\nau Mercredi 15 décembre 09h00",
                         ).priceFixture(),
-                    )
+                    ),
                 ),
                 accessMode = Store.AccessMode.DRIVE24,
                 onClickTimeSlot = {},
-                initialExpandedState = true
+                initialExpandedState = true,
             )
         }
     }
 }
 
-private val timeSlotFixture = TimeSlotUiState(id = 1, label = LabelHolder.StringData("08:00 - 09:00"),)
+private val timeSlotFixture = TimeSlotUiState(id = 1, label = LabelHolder.StringData("08:00 - 09:00"))
 
 private fun TimeSlotUiState.unavailableFixture() = copy(available = false)
 
@@ -146,5 +146,5 @@ private fun TimeSlotUiState.priceFixture(cost: String = "9,90 €") = copy(cost 
 private fun TimeSlotUiState.offeredFixture() = copy(offered = true)
 
 private fun TimeSlotUiState.drive24Fixture(label: String = "entre 09h00 et 14h00") = copy(
-    label = LabelHolder.StringData(label)
+    label = LabelHolder.StringData(label),
 )

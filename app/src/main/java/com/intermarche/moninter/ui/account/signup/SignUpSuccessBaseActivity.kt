@@ -10,7 +10,7 @@ import com.intermarche.moninter.utils.bindView
 
 abstract class SignUpSuccessBaseActivity(
     private val signUpMessageRes: Int,
-    private val actionLabel: Int
+    private val actionLabel: Int,
 ) : BaseActivity(R.layout.signup_success_activity) {
 
     abstract val onAction: () -> Unit

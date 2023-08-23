@@ -55,7 +55,7 @@ import com.intermarche.moninter.ui.smartconsoDesignSystem.SmartConsoTheme
 @Composable
 fun ConsoMieuxRecapActivity(
     viewModel: ConsoMieuxRecapViewModel,
-    listener: (action: RecapPrefsActions) -> Unit
+    listener: (action: RecapPrefsActions) -> Unit,
 ) {
     val uiState = viewModel.recapUiState.collectAsStateWithLifecycle()
 
@@ -65,46 +65,46 @@ fun ConsoMieuxRecapActivity(
 @Composable
 fun ConsoMieuxRecapScreen(
     uiState: ConsoMieuxRecapUiState,
-    listener: (action: RecapPrefsActions) -> Unit
+    listener: (action: RecapPrefsActions) -> Unit,
 ) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(ItmColors.blueGrey)
+            .background(ItmColors.blueGrey),
     ) {
         Column(
             verticalArrangement = Arrangement.Absolute.spacedBy(16.dp),
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
-                .fillMaxSize()
+                .fillMaxSize(),
         ) {
             Box(modifier = Modifier.height(140.dp)) {
                 Image(
                     painterResource(R.drawable.img_consomieux_prefs),
                     null,
                     contentScale = ContentScale.FillWidth,
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.fillMaxSize(),
                 )
                 if (uiState.currentStep == ConsoMieuxRecapStep.IN_PROGRESS) {
                     ItmCard(
                         modifier = Modifier
                             .align(Alignment.Center)
                             .padding(horizontal = 24.dp),
-                        false
+                        false,
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Row(
                                 horizontalArrangement = Arrangement.spacedBy(16.dp),
                                 verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Modifier.fillMaxWidth(),
                             ) {
                                 TextTitle1(
                                     stringResource(
                                         id = R.string.score_form_step_title,
                                         uiState.questionsAnswered.toString(),
-                                        uiState.questionsMax.toString()
+                                        uiState.questionsMax.toString(),
                                     ),
-                                    modifier = Modifier.weight(1f)
+                                    modifier = Modifier.weight(1f),
                                 )
                                 ItmCard(Modifier.weight(1f), false) {
                                     LinearProgressIndicator(
@@ -112,13 +112,13 @@ fun ConsoMieuxRecapScreen(
                                         color = InnitColors.extInnit,
                                         modifier = Modifier
                                             .height(8.dp)
-                                            .fillMaxWidth()
+                                            .fillMaxWidth(),
                                     )
                                 }
                             }
                             TextContentLR(
                                 stringResource(R.string.questionnaire_fill_incentive),
-                                color = InnitColors.extInnit
+                                color = InnitColors.extInnit,
                             )
                         }
                     }
@@ -135,7 +135,7 @@ fun ConsoMieuxRecapScreen(
                         textAlign = TextAlign.Center,
                         modifier = Modifier
                             .padding(horizontal = 64.dp)
-                            .align(Alignment.Center)
+                            .align(Alignment.Center),
                     )
                 }
             }
@@ -143,16 +143,16 @@ fun ConsoMieuxRecapScreen(
                 Text(
                     stringResource(id = R.string.consomieux_recap_title),
                     style = ItmTextStyles.title2,
-                    modifier = Modifier.padding(horizontal = 24.dp, vertical = 24.dp)
+                    modifier = Modifier.padding(horizontal = 24.dp, vertical = 24.dp),
                 )
                 Column(
-                    verticalArrangement = Arrangement.Absolute.spacedBy(16.dp)
+                    verticalArrangement = Arrangement.Absolute.spacedBy(16.dp),
                 ) {
                     RecapBulletPointExplanation.values().forEachIndexed { index, recap ->
                         ConsoMieuxRecapExplanationText(
                             (index + 1).toString(),
                             stringResource(recap.boldText),
-                            stringResource(recap.regularText)
+                            stringResource(recap.regularText),
                         )
                     }
                     Spacer(modifier = Modifier.height(8.dp))
@@ -161,28 +161,28 @@ fun ConsoMieuxRecapScreen(
             ConsoMieuxRecapLinkText(
                 stringResource(R.string.consomieux_recap_faq),
                 RecapPrefsActions.ClickFAQ,
-                listener
+                listener,
             )
             ConsoMieuxRecapLinkText(
                 stringResource(R.string.consomieux_recap_cgu),
                 RecapPrefsActions.ClickCGU,
-                listener
+                listener,
             )
             ConsoMieuxRecapLinkText(
                 stringResource(R.string.consomieux_recap_cookies),
                 RecapPrefsActions.ClickCookies,
-                listener
+                listener,
             )
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(24.dp)
+                    .padding(24.dp),
             ) {
                 TextContentSR(
                     stringResource(id = R.string.consomieux_recap_optin),
                     modifier = Modifier
                         .align(Alignment.CenterStart)
-                        .padding(end = 64.dp)
+                        .padding(end = 64.dp),
                 )
                 ItmSwitch(
                     checked = uiState.optin ?: false,
@@ -190,7 +190,7 @@ fun ConsoMieuxRecapScreen(
                         listener.invoke(RecapPrefsActions.ClickedDataProcessing(it))
                     },
                     modifier = Modifier
-                        .align(Alignment.CenterEnd)
+                        .align(Alignment.CenterEnd),
                 )
             }
             Spacer(modifier = Modifier.height(64.dp))
@@ -200,12 +200,12 @@ fun ConsoMieuxRecapScreen(
                 .fillMaxWidth()
                 .background(Color.White)
                 .padding(vertical = 8.dp, horizontal = 16.dp)
-                .align(Alignment.BottomCenter)
+                .align(Alignment.BottomCenter),
         ) {
             ItmCard(
                 modifier = Modifier.padding(4.dp),
                 withElevation = false,
-                containerColor = white
+                containerColor = white,
             ) {
                 val wording = when (uiState.currentStep) {
                     ConsoMieuxRecapStep.ZERO -> R.string.smart_conso_start_questionnaire
@@ -218,7 +218,7 @@ fun ConsoMieuxRecapScreen(
                     modifier = Modifier.fillMaxWidth(),
                     onClick = {
                         listener.invoke(RecapPrefsActions.ClickForm)
-                    }
+                    },
                 )
             }
         }
@@ -229,11 +229,11 @@ fun ConsoMieuxRecapScreen(
 fun ConsoMieuxRecapExplanationText(
     nb: String,
     boldPart: String,
-    regularPart: String
+    regularPart: String,
 ) {
     Row(
         horizontalArrangement = Arrangement.Absolute.spacedBy(8.dp),
-        modifier = Modifier.padding(horizontal = 24.dp)
+        modifier = Modifier.padding(horizontal = 24.dp),
     ) {
         TextContentLB(
             nb,
@@ -242,7 +242,7 @@ fun ConsoMieuxRecapExplanationText(
             modifier = Modifier
                 .clip(CircleShape)
                 .size(24.dp)
-                .background(InnitColors.extInnit)
+                .background(InnitColors.extInnit),
         )
         val annotatedText = buildAnnotatedString {
             withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
@@ -258,20 +258,20 @@ fun ConsoMieuxRecapExplanationText(
 fun ConsoMieuxRecapLinkText(
     wording: String,
     action: RecapPrefsActions,
-    listener: (action: RecapPrefsActions) -> Unit
+    listener: (action: RecapPrefsActions) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.Absolute.spacedBy(8.dp)) {
         SubtitleB(
             wording,
             modifier = Modifier
                 .padding(horizontal = 24.dp)
-                .clickable { listener.invoke(action) }
+                .clickable { listener.invoke(action) },
         )
         Divider(
             color = outline,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 24.dp)
+                .padding(horizontal = 24.dp),
         )
     }
 }
@@ -281,7 +281,7 @@ fun ConsoMieuxRecapLinkText(
 fun PreviewRecapBase() {
     SmartConsoTheme {
         ConsoMieuxRecapScreen(
-            ConsoMieuxRecapUiState()
+            ConsoMieuxRecapUiState(),
         ) {
         }
     }
@@ -295,8 +295,8 @@ fun PreviewRecapOngoing() {
             ConsoMieuxRecapUiState(
                 questionsAnswered = 4,
                 questionsMax = 8,
-                currentStep = ConsoMieuxRecapStep.IN_PROGRESS
-            )
+                currentStep = ConsoMieuxRecapStep.IN_PROGRESS,
+            ),
         ) {
         }
     }
@@ -308,8 +308,8 @@ fun PreviewRecapFinished() {
     SmartConsoTheme {
         ConsoMieuxRecapScreen(
             ConsoMieuxRecapUiState(
-                currentStep = ConsoMieuxRecapStep.FINISHED
-            )
+                currentStep = ConsoMieuxRecapStep.FINISHED,
+            ),
         ) {
         }
     }

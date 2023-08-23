@@ -7,5 +7,5 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 class OrderRecapContactNumberViewHolder(
     val phoneNumber: String,
     override val layout: Int = R.layout.order_recap_contact_number_layout,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel

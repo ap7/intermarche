@@ -57,7 +57,7 @@ class RemoteConfigSyncerStartWorkerTest {
             val worker = RemoteConfigSyncerStartWorker(
                 remoteConfigContract,
                 remoteConfigSyncer,
-                exceptionReporter
+                exceptionReporter,
             )
             worker.setup(testLifecycleOwner.lifecycle)
             _onFetchFinished.value = Result.success(true)
@@ -73,7 +73,7 @@ class RemoteConfigSyncerStartWorkerTest {
             val worker = RemoteConfigSyncerStartWorker(
                 remoteConfigContract,
                 remoteConfigSyncer,
-                exceptionReporter
+                exceptionReporter,
             )
             worker.setup(testLifecycleOwner.lifecycle)
             verifyNoInteractions(remoteConfigSyncer)
@@ -88,7 +88,7 @@ class RemoteConfigSyncerStartWorkerTest {
             val worker = RemoteConfigSyncerStartWorker(
                 remoteConfigContract,
                 remoteConfigSyncer,
-                exceptionReporter
+                exceptionReporter,
             )
             worker.setup(testLifecycleOwner.lifecycle)
             _onFetchFinished.value = Result.failure(Throwable("Fetch failed"))

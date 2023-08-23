@@ -8,20 +8,20 @@ import androidx.security.crypto.MasterKey
 import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage.Companion.COMMUN_SHAREDPREF_FILENAME
 import com.intermarche.moninter.domain.SecuredSharedPref
 import com.intermarche.moninter.tools.log.ExceptionReporter
-import java.util.concurrent.locks.ReentrantReadWriteLock
-import kotlin.concurrent.read
-import kotlin.concurrent.write
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import java.util.concurrent.locks.ReentrantReadWriteLock
+import kotlin.concurrent.read
+import kotlin.concurrent.write
 
 @OptIn(DelicateCoroutinesApi::class)
 @Suppress("GlobalCoroutineUsage")
 class AndroidEncryptedSharedPreferences(
     context: Context,
     exceptionReporter: ExceptionReporter,
-    private val authStateKey: String
+    private val authStateKey: String,
 ) : SecuredSharedPref {
 
     companion object {
@@ -43,7 +43,7 @@ class AndroidEncryptedSharedPreferences(
                 FILENAME,
                 masterKey,
                 EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-                EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
+                EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM,
             )
         }.getOrElse {
             exceptionReporter.reportException(EncryptedSharedPrefException(it))

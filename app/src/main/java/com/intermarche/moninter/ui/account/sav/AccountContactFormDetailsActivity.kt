@@ -44,12 +44,12 @@ import com.intermarche.moninter.utils.wording
 import com.usabilla.sdk.ubform.Usabilla.theme
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import org.threeten.bp.LocalDate
+import timber.log.Timber
 import java.io.FileNotFoundException
 import java.io.InputStream
 import javax.inject.Inject
 import kotlin.collections.set
-import org.threeten.bp.LocalDate
-import timber.log.Timber
 
 class AccountContactFormDetailsActivity :
     BaseActivity(R.layout.account_sav_contact_form_detail_layout) {
@@ -66,18 +66,18 @@ class AccountContactFormDetailsActivity :
         val mimeTypes = arrayOf(
             "text/plain",
             "application/pdf",
-            "image/*"
+            "image/*",
         )
 
         fun createIntent(
             source: Context,
             contactFormTypesList: List<ContactFormType>,
             title: String?,
-            theme: SavContactFormThemeType?
+            theme: SavContactFormThemeType?,
         ) = source.intentFor<AccountContactFormDetailsActivity>().apply {
             putParcelableArrayListExtra(
                 CONTACT_FORM_TYPES_EXTRA_KEY,
-                contactFormTypesList.toJavaArrayList()
+                contactFormTypesList.toJavaArrayList(),
             )
             putExtra(CONTACT_FORM_TITLE_EXTRA_KEY, title)
             (theme as? Parcelable)?.let {
@@ -235,9 +235,9 @@ class AccountContactFormDetailsActivity :
                     it.getDrawableRightOnTouchListener {
                         startBarcodeScanner(
                             LOYALTY_BARCODE_REQUEST_CODE,
-                            getString(R.string.account_contact_form_detail_barcode_scan_fid)
+                            getString(R.string.account_contact_form_detail_barcode_scan_fid),
                         )
-                    }
+                    },
                 )
             }
             validator = Field.LoyaltyCardField::validate
@@ -263,9 +263,9 @@ class AccountContactFormDetailsActivity :
                     it.getDrawableRightOnTouchListener {
                         startBarcodeScanner(
                             PRODUCT_BARCODE_REQUEST_CODE,
-                            getString(R.string.account_contact_form_detail_barcode_scan)
+                            getString(R.string.account_contact_form_detail_barcode_scan),
                         )
-                    }
+                    },
                 )
             }
             textChangeListener = viewModel.productBarcode::set
@@ -323,14 +323,14 @@ class AccountContactFormDetailsActivity :
                     startActivityForResult(
                         Intent.createChooser(
                             intent,
-                            getString(R.string.account_contact_form_detail_pick_file)
+                            getString(R.string.account_contact_form_detail_pick_file),
                         ),
-                        FILE_PICKER_REQUEST_CODE
+                        FILE_PICKER_REQUEST_CODE,
                     )
                 }
             }).apply {
                 fileName.set(resources.getString(R.string.account_contact_form_detail_upload_file))
-            }
+            },
         )
 
         button.setOnClickListener { sendForm() }
@@ -363,7 +363,7 @@ class AccountContactFormDetailsActivity :
             autoCompleteCityAdapter.stores = listAutocompleteStrings
             autoCompleteCityAdapter.filter.filter(
                 binding.accountContactFormDetailCityStoreAutoComplete.text,
-                null
+                null,
             )
         }
     }
@@ -388,21 +388,21 @@ class AccountContactFormDetailsActivity :
                                 addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
                                 putExtra(
                                     AccountHelpActivity.SHOULD_SHOW_MESSAGE_SUCCESS_SENT_POPUP,
-                                    true
+                                    true,
                                 )
                             },
-                            AccountSavThemesActivity.REQUEST_SHOW_SAV
+                            AccountSavThemesActivity.REQUEST_SHOW_SAV,
                         )
                     },
                     { error ->
                         displaySnackbar(
                             messageString = error.toCommonErrorString(
                                 resources,
-                                showServiceMessage = true
+                                showServiceMessage = true,
                             ),
-                            duration = Snackbar.LENGTH_LONG
+                            duration = Snackbar.LENGTH_LONG,
                         )
-                    }
+                    },
                 )
         }
     }
@@ -413,7 +413,7 @@ class AccountContactFormDetailsActivity :
             listener,
             expirationDate,
             R.string.account_contact_form_detail_product_expiration_date,
-            LocalDate.now().plusYears(10).toEpochMilli()
+            LocalDate.now().plusYears(10).toEpochMilli(),
         )
     }
 
@@ -424,7 +424,7 @@ class AccountContactFormDetailsActivity :
     private fun showOrdersList() {
         goTo(
             OrdersListSavActivity.createIntent(this, title = themeName),
-            OrdersListSavActivity.REQUEST_SEND_SAV_ORDER
+            OrdersListSavActivity.REQUEST_SEND_SAV_ORDER,
         )
     }
 

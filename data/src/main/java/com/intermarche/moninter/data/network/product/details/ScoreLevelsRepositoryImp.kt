@@ -3,14 +3,14 @@ package com.intermarche.moninter.data.network.product.details
 import com.google.gson.GsonBuilder
 import com.intermarche.moninter.domain.product.InnitLabelContainer
 import com.intermarche.moninter.domain.product.QualityLabel
-import com.intermarche.moninter.domain.product.SORT_TYPE_LABELS
-import com.intermarche.moninter.domain.product.SORT_TYPE_LABELS.ALPHABETIC
-import com.intermarche.moninter.domain.product.SORT_TYPE_LABELS.ORDER
 import com.intermarche.moninter.domain.product.ScoreAdditiveLevel
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.ScoreLevelsContainer
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.ScoreNutritionLevel
+import com.intermarche.moninter.domain.product.SortTypeLabels
+import com.intermarche.moninter.domain.product.SortTypeLabels.ALPHABETIC
+import com.intermarche.moninter.domain.product.SortTypeLabels.ORDER
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.INNIT_LABELS_REMOTE_KEY
@@ -77,12 +77,12 @@ class ScoreLevelsRepositoryImp(private val remoteConfigContract: RemoteConfigCon
 
     override fun getLabelsByKey(
         keys: IntArray,
-        sortTypeLabels: SORT_TYPE_LABELS
+        sortTypeLabels: SortTypeLabels,
     ): Single<List<QualityLabel>> {
         if (innitLabels.isNotEmpty()) {
             return Single.just(
                 innitLabels.filter { innitLabel -> innitLabel.key in keys }
-                    .sortedBy { it.order }
+                    .sortedBy { it.order },
             )
         }
         return remoteConfigContract.getRemoteConfigString(INNIT_LABELS_REMOTE_KEY)
@@ -107,7 +107,7 @@ class ScoreLevelsRepositoryImp(private val remoteConfigContract: RemoteConfigCon
         return if (innitLabels.isNotEmpty()) {
             Single.just(
                 innitLabels.filter { innitLabel -> innitLabel.order > 0 }
-                    .sortedBy { it.order }
+                    .sortedBy { it.order },
             )
         } else {
             remoteConfigContract.getRemoteConfigString(INNIT_LABELS_REMOTE_KEY)

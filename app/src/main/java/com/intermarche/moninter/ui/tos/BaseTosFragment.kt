@@ -44,7 +44,7 @@ abstract class BaseTosFragment<T : TosViewModel> : Fragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         return inflater.inflate(layout.tos_fragment, container, false)
     }
@@ -63,7 +63,7 @@ abstract class BaseTosFragment<T : TosViewModel> : Fragment() {
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(
                 view: WebView,
-                request: WebResourceRequest
+                request: WebResourceRequest,
             ): Boolean {
                 view.loadUrl(request.url.toString())
                 return true
@@ -91,7 +91,7 @@ abstract class BaseTosFragment<T : TosViewModel> : Fragment() {
                         rawToS.toHtmlSpanned().toString(),
                         "text/html",
                         "utf-8",
-                        null
+                        null,
                     )
                     scrollListener?.let {
                         if (isAdded) {
@@ -103,7 +103,7 @@ abstract class BaseTosFragment<T : TosViewModel> : Fragment() {
                     Timber.e("Failed to load Terms of service")
                     loader.hide()
                     errorLayout.show()
-                }
+                },
             )
     }
 

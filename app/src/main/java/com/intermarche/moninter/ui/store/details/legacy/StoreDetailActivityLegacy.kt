@@ -35,9 +35,9 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
-import timber.log.Timber
 
 class StoreDetailActivityLegacy :
     BaseActivity(R.layout.store_detail_activity),
@@ -62,8 +62,8 @@ class StoreDetailActivityLegacy :
     private lateinit var store: Store
 
     /* *********************************************
-    * Lifecycle
-    * *********************************************/
+     * Lifecycle
+     * *********************************************/
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -74,8 +74,8 @@ class StoreDetailActivityLegacy :
         storeType = StoreType.fromInt(
             intent.getIntExtra(
                 EXTRA_STORE_TYPE,
-                StoreType.DRIVE.value
-            )
+                StoreType.DRIVE.value,
+            ),
         )!!
 
         storeDetailViewModel = getViewModel {
@@ -99,7 +99,7 @@ class StoreDetailActivityLegacy :
             Timber.e(it)
             CrashlyticsExceptionReporter.reportNotFatalException(
                 it,
-                "${this::class.java.simpleName}.storeMapManager.map()"
+                "${this::class.java.simpleName}.storeMapManager.map()",
             )
         })
     }
@@ -132,7 +132,7 @@ class StoreDetailActivityLegacy :
                 lastKnownLocation.longitude,
                 address.latLon.latitude,
                 address.latLon.longitude,
-                address.address
+                address.address,
             )
         } else {
             String.format(
@@ -140,7 +140,7 @@ class StoreDetailActivityLegacy :
                 "http://maps.google.com/maps?daddr=%f,%f (%s)",
                 address.latLon.latitude,
                 address.latLon.longitude,
-                address.address
+                address.address,
             )
         }
         startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(uri)))
@@ -163,7 +163,7 @@ class StoreDetailActivityLegacy :
                         compositeDisposable += storeDetailViewModel.saveStore(
                             store,
                             storeType,
-                            true
+                            true,
                         ).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
                             .doOnSubscribe { storeDetailViewModel.setLoading(true) }
                             .doFinally { storeDetailViewModel.setLoading(false) }.subscribe({
@@ -180,7 +180,7 @@ class StoreDetailActivityLegacy :
 
             else -> displaySnackbar(
                 messageRes = R.string.error_operation_failed,
-                duration = Snackbar.LENGTH_LONG
+                duration = Snackbar.LENGTH_LONG,
             )
         }
     }
@@ -197,7 +197,7 @@ class StoreDetailActivityLegacy :
             this,
             null,
             storeDetailViewModel.critizrPdvId,
-            storeDetailViewModel.critizrJsonParams
+            storeDetailViewModel.critizrJsonParams,
         )
     }
 

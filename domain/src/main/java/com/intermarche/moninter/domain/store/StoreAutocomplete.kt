@@ -10,7 +10,7 @@ data class StoreAutocomplete(
     val storeId: String,
     val modelLabel: String?,
     val tradeNameLabel: String,
-    val address: AddressAutocomplete
+    val address: AddressAutocomplete,
 ) : Parcelable {
 
     @Parcelize
@@ -26,6 +26,6 @@ data class StoreAutocomplete(
         val typeAddress: Int,
         val source: String,
         val score: Double,
-        val sourceGPS: String
+        val sourceGPS: String,
     ) : Parcelable
 }

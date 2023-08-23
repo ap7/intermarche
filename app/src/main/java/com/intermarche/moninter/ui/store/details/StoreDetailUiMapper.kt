@@ -36,7 +36,7 @@ interface StoreDetailUiMapper {
         store: Store,
         gasStation: GasStationDetails?,
         gasPrices: GasPricesForStation?,
-        now: Now
+        now: Now,
     ): StoreDetailUiState
 }
 
@@ -46,7 +46,7 @@ class StoreDetailUiMapperImpl(private val context: Context) : StoreDetailUiMappe
         store: Store,
         gasStation: GasStationDetails?,
         gasPrice: GasPricesForStation?,
-        now: Now
+        now: Now,
     ) = StoreDetailUiState(
         store = store,
         gasStation = gasStation,
@@ -74,11 +74,13 @@ class StoreDetailUiMapperImpl(private val context: Context) : StoreDetailUiMappe
                         .orEmpty(),
                     it.gasPrices?.map {
                         GasStationDetailPricesUi(
-                            PriceFormatter.format(price = it.price), it.name, it.type.getTypeColor()
+                            PriceFormatter.format(price = it.price),
+                            it.name,
+                            it.type.getTypeColor(),
                         )
-                    }.orEmpty()
+                    }.orEmpty(),
                 )
-            }
+            },
         ),
         storeOpenTillMessageUi = store.toOpenings(now.localDateTime())
             .computeOpenTillMessage(context, now),
@@ -87,7 +89,7 @@ class StoreDetailUiMapperImpl(private val context: Context) : StoreDetailUiMappe
                 it.convertToOpeningDayUi(store, context)
             },
             store.getExceptionalOpenings()?.convertToReadableExceptionalDate().orEmpty(),
-            store.getExceptionalClosings()?.convertToReadableExceptionalDate().orEmpty()
+            store.getExceptionalClosings()?.convertToReadableExceptionalDate().orEmpty(),
         ),
     )
 
@@ -96,12 +98,14 @@ class StoreDetailUiMapperImpl(private val context: Context) : StoreDetailUiMappe
         val pictoUrl = pictoUrl
         return if (label != null && pictoUrl != null) {
             label to pictoUrl
-        } else null
+        } else {
+            null
+        }
     }
 
     private fun GasStationDetails.isGasStationOpen(
         store: Store,
-        currentTime: LocalDateTime
+        currentTime: LocalDateTime,
     ): Boolean {
         val is24 = store.gasStation?.isGasStation24 ?: false
         return when {
@@ -126,7 +130,7 @@ class StoreDetailUiMapperImpl(private val context: Context) : StoreDetailUiMappe
         context: Context,
         openingDay: Store.OpeningDay,
         exceptionalClosureDates: List<Store.ExceptionalDate>?,
-        exceptionalOpeningDates: List<Store.ExceptionalDate>?
+        exceptionalOpeningDates: List<Store.ExceptionalDate>?,
     ): String = exceptionalClosureDates?.currentWeekDaysList()?.firstOrNull {
         it.dayOfWeek == openingDay.dayOfWeek
     }?.let {
@@ -137,15 +141,18 @@ class StoreDetailUiMapperImpl(private val context: Context) : StoreDetailUiMappe
         }?.let {
             it.exceptionalDate.slots.getSlotLabel().takeUnless { it.isNullOrBlank() }
                 ?: ""
-        } ?: if (openingDay.slots.isEmpty())
-            context.getString(R.string.closed) else openingDay.slots.getSlotLabel()
-            ?: ""
+        } ?: if (openingDay.slots.isEmpty()) {
+            context.getString(R.string.closed)
+        } else {
+            openingDay.slots.getSlotLabel()
+                ?: ""
+        }
     }
 
     private fun List<Store.TimeSlot?>?.getSlotLabel() = this?.sortedBy { it?.from }
         ?.joinToString(
             separator = "   ",
-            transform = { "${it?.from?.uiFormat()} - ${it?.to?.uiFormat()}" }
+            transform = { "${it?.from?.uiFormat()} - ${it?.to?.uiFormat()}" },
         )
 
     fun Store.OpeningDay.convertToOpeningDayUi(store: Store, context: Context) =
@@ -155,9 +162,9 @@ class StoreDetailUiMapperImpl(private val context: Context) : StoreDetailUiMappe
                 context,
                 this,
                 store.getExceptionalClosings(),
-                store.getExceptionalOpenings()
+                store.getExceptionalOpenings(),
             ),
-            dayOfWeek == now().dayOfWeek
+            dayOfWeek == now().dayOfWeek,
         )
 
     private fun List<Store.ExceptionalDate>?.convertToReadableExceptionalDate() =

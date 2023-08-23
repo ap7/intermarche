@@ -13,18 +13,18 @@ interface SmartConsoPreferencesApi {
     @GET("consommateur/v1/customers/{accountId}/questionnaires/{questionnaireId}/preferences")
     fun getSmartConsoPreferences(
         @Path("accountId") accountId: String,
-        @Path("questionnaireId") questionnaireId: Int
+        @Path("questionnaireId") questionnaireId: Int,
     ): Single<SmartConsoPreferencesQuestionnaireAnsweredJson>
 
     @POST("consommateur/v1/customers/{accountId}/preferences")
     fun sendSmartConsoPreferences(
         @Path("accountId") accountId: String,
-        @Body preferences: SmartConsoPreferencesQuestionnaireAnsweredJson
+        @Body preferences: SmartConsoPreferencesQuestionnaireAnsweredJson,
     ): Single<SmartConsoPreferencesQuestionnaireAnsweredJson>
 
     @DELETE("consommateur/v1/customers/{accountId}/questionnaires/{questionnaireId}/preferences")
     fun deletSmartConsoPreferences(
         @Path("accountId") accountId: String,
-        @Path("questionnaireId") questionnaireId: Int
+        @Path("questionnaireId") questionnaireId: Int,
     ): Completable
 }

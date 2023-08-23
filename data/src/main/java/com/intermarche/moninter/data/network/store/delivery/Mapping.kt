@@ -37,12 +37,12 @@ import org.threeten.bp.format.DateTimeFormatter
 
 fun StoreDeliveryJson.toCheckoutMethods(
     cartJson: SynchronizeCartResponseJson.ShoppingCartJson.CartJson? = null,
-    metadata: SynchronizeCartResponseJson.ShoppingCartJson.MetaDataJson? = null
+    metadata: SynchronizeCartResponseJson.ShoppingCartJson.MetaDataJson? = null,
 ): DeliveryMethods {
     val seller = SynchronizedItems.CartSeller(
         id = cartJson?.seller?.id ?: ITM_SELLER_ID,
         name = cartJson?.seller?.name ?: ITM_SELLER_NAME,
-        amount = cartJson?.amount
+        amount = cartJson?.amount,
     )
     return DeliveryMethods(
         isLoyaltyActive = isLoyaltyActive ?: false,
@@ -67,19 +67,19 @@ fun StoreDeliveryJson.toCheckoutMethods(
             seller = SynchronizedItems.CartSeller(
                 id = ITM_SELLER_ID,
                 name = ITM_SELLER_NAME,
-                amount = cartJson?.amount ?: 0.0
+                amount = cartJson?.amount ?: 0.0,
             ),
             conflict = null,
             delivery = null,
-            volume = 0.0
+            volume = 0.0,
         ),
-        conflict = metaData?.invalid?.shoppingCartJson?.metaData?.invalid?.toCheckoutConflicts()
+        conflict = metaData?.invalid?.shoppingCartJson?.metaData?.invalid?.toCheckoutConflicts(),
     )
 }
 
 internal fun DeliveryMethodJson.toDeliveryMethod(
     accessMode: AccessMode,
-    metadata: SynchronizeCartResponseJson.ShoppingCartJson.MetaDataJson?
+    metadata: SynchronizeCartResponseJson.ShoppingCartJson.MetaDataJson?,
 ): DeliveryMethod {
     val locationExtraCostAmount = locationExtraCostAmount ?: 0.0
     val hasPositiveLocationExtraCost =
@@ -127,17 +127,17 @@ internal fun DeliveryMethodJson.toDeliveryMethod(
                 description = it.description,
                 image = it.image,
                 label = it.label,
-                partnerType = it.partnerType
+                partnerType = it.partnerType,
             )
         },
         error = metadata.toDeliveryMethodError(accessMode),
         pickupAddress = null,
-        shippingAddress = null
+        shippingAddress = null,
     )
 }
 
 internal fun SynchronizeCartResponseJson.ShoppingCartJson.MetaDataJson?.toDeliveryMethodError(
-    accessMode: AccessMode
+    accessMode: AccessMode,
 ): DeliveryMethod.Error? {
     return this?.invalid?.volumeConflict?.firstOrNull()?.deliveryTypeAuthorizedVolume
         ?.find { it.deliveryType?.toAccessMode() == accessMode }
@@ -152,7 +152,8 @@ internal fun SynchronizeCartResponseJson.ShoppingCartJson.MetaDataJson?.toDelive
                     "DRIVE_24" -> DRIVE24 == accessMode
                     "STORE_PICK_UP" -> PICKUP == accessMode
                     "HOME_DELIVERY",
-                    "MKP_DELIVERY" -> SHIPPING == accessMode
+                    "MKP_DELIVERY",
+                    -> SHIPPING == accessMode
                     else -> false
                 }
             }?.authorizedPaymentTypes?.let {
@@ -164,12 +165,12 @@ internal fun DeliveryMethodJson.DayJson.toDay(): DeliveryMethod.Day {
     val date = LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE)
     return DeliveryMethod.Day(
         date = date,
-        timeSlots = timeSlots?.map { it.toTimeSlot(date) } ?: listOf()
+        timeSlots = timeSlots?.map { it.toTimeSlot(date) } ?: listOf(),
     )
 }
 
 internal fun List<DeliveryMethodJson.PaymentOptionJson>.toPaymentOptions(
-    exceptional: Boolean = false
+    exceptional: Boolean = false,
 ): List<DeliveryMethod.PaymentOption> {
     return this.groupBy { it.type }.entries.map { (typeString, jsons) ->
         DeliveryMethod.PaymentOption(
@@ -178,7 +179,7 @@ internal fun List<DeliveryMethodJson.PaymentOptionJson>.toPaymentOptions(
             isExceptional = exceptional,
             acceptedPaymentCards = jsons.firstOrNull {
                 it.paymentMethod.toPaymentMethod() == DeliveryMethod.PaymentOption.Method.CARD
-            }?.paymentCardsList?.map { it.toPaymentCard() }
+            }?.paymentCardsList?.map { it.toPaymentCard() },
         )
     }
 }
@@ -190,7 +191,7 @@ internal fun RayonJson.toRayonTimeSlot(): RayonTimeSlot {
         id = id,
         labelRayon = labelRayon,
         productsIds = productsIds,
-        open = status == StatusRayonJson.OUVERT.toString()
+        open = status == StatusRayonJson.OUVERT.toString(),
     )
 }
 
@@ -213,7 +214,7 @@ internal fun DeliveryMethodJson.TimeSlotJson.toTimeSlot(date: LocalDate): Delive
         type = type.toSlotType(),
         status = slotStatus,
         freeShipping = freeShipping ?: false,
-        rayonTimeSlots = rayonJson?.map { it.toRayonTimeSlot() } ?: emptyList()
+        rayonTimeSlots = rayonJson?.map { it.toRayonTimeSlot() } ?: emptyList(),
     )
 }
 
@@ -222,7 +223,7 @@ internal fun DeliveryMethodJson.ServiceProviderJson.toServiceProvider() =
         id,
         feesMin,
         privateData,
-        deliveryCost?.toDeliveryCost() ?: DeliveryCost(0.0, 0.0, 0.0, 0.0)
+        deliveryCost?.toDeliveryCost() ?: DeliveryCost(0.0, 0.0, 0.0, 0.0),
     )
 
 internal fun DeliveryCostJson.toDeliveryCost() =
@@ -236,7 +237,7 @@ internal fun NextTimeSlotJson.toNextTimeSlot(): NextTimeSlot {
         firstOrderFreeDelivery = firstOrderFreeDelivery ?: false,
         freeDeliveryThresholdAmount = freeDeliveryThresholdAmount,
         existExtraCost = existExtraCost ?: true,
-        existIncreasedPricing = existIncreasedPricing ?: true
+        existIncreasedPricing = existIncreasedPricing ?: true,
     )
 }
 
@@ -296,12 +297,18 @@ internal fun StoreDeliveryJson.ShoppingCartJson.toSynchronizedItems() =
         items = products.map { it.toItem() },
         totalLoyaltyCardBenefit = if (valorization?.totalLoyaltyCardBenefitStatus == VALORIZATION_STATUS_SUCCESS) {
             valorization.totalLoyaltyCardBenefit
-        } else null,
+        } else {
+            null
+        },
         totalDiscount =
         if (
             FeatureFlippingConfig.isAdvantagesCartEnabled() &&
             valorization?.totalDiscountStatus == VALORIZATION_STATUS_SUCCESS
-        ) valorization.totalDiscount else null,
+        ) {
+            valorization.totalDiscount
+        } else {
+            null
+        },
         acceptsSubstitution = acceptsSubstitution ?: true,
         amount = detailPaniers?.pdvCartJson?.montantTotalPanier ?: totalPrice ?: 0.0,
         itemsCount = products.size,
@@ -315,29 +322,26 @@ internal fun StoreDeliveryJson.ShoppingCartJson.toSynchronizedItems() =
         lotProductsList = lotProductsList?.map {
             it.toDomain()
         } ?: emptyList(),
-        isPresentAlcoholProduct = isPresentAlcoholProduct ?: false
+        isPresentAlcoholProduct = isPresentAlcoholProduct ?: false,
     )
 
-private fun StoreDeliveryJson.ShoppingCartJson.ItemLotJson.toDomain():
-    SynchronizedItems.LotProductItem =
+private fun StoreDeliveryJson.ShoppingCartJson.ItemLotJson.toDomain(): SynchronizedItems.LotProductItem =
     SynchronizedItems.LotProductItem(quantity = quantity, productId = productId, lotType = typeLot)
 
-private fun StoreDeliveryJson.ShoppingCartJson.DetailsPaniersJson.toDomain():
-    SynchronizedItems.DetailsPaniers =
+private fun StoreDeliveryJson.ShoppingCartJson.DetailsPaniersJson.toDomain(): SynchronizedItems.DetailsPaniers =
     SynchronizedItems.DetailsPaniers(
         markertPlaceCart = markertPlaceCart?.toDomain(),
-        pdvCar = pdvCartJson?.toDomain()
+        pdvCar = pdvCartJson?.toDomain(),
     )
 
 private fun StoreDeliveryJson.ShoppingCartJson.CartInfoJson.toDomain(): SynchronizedItems.CartInfo =
     SynchronizedItems.CartInfo(
         montantTotalPanier,
         nombreArticles,
-        valorisation = valorisation?.toDomain()
+        valorisation = valorisation?.toDomain(),
     )
 
-private fun StoreDeliveryJson.ShoppingCartJson.CartValorizationJson.toDomain():
-    SynchronizedItems.CartValorization =
+private fun StoreDeliveryJson.ShoppingCartJson.CartValorizationJson.toDomain(): SynchronizedItems.CartValorization =
     SynchronizedItems.CartValorization(
         collectors = collectors?.map {
             it.toCollector()
@@ -346,7 +350,7 @@ private fun StoreDeliveryJson.ShoppingCartJson.CartValorizationJson.toDomain():
         montantTotalFID = montantTotalFID,
         statutCalculBRI = statutCalculBRI,
         statutCalculCollectors = statutCalculCollectors,
-        statutCalculFID = statutCalculFID
+        statutCalculFID = statutCalculFID,
     )
 
 private fun StoreDeliveryJson.ShoppingCartJson.ItemJson.toItem(): ShoppingCart.Item {
@@ -357,7 +361,7 @@ private fun StoreDeliveryJson.ShoppingCartJson.ItemJson.toItem(): ShoppingCart.I
             acceptsSubstitution = acceptsSubstitution,
             isSynced = true,
             price = this.price ?: domainProduct.computePrice(quantity),
-            comment = comment
+            comment = comment,
         )
     }
 }
@@ -367,17 +371,16 @@ private fun StoreDeliveryJson.ShoppingCartJson.CollectorJson.toCollector(): Shop
         collectorId = collectorId,
         collectorLibelle = libelleCollector,
         collectorNumber = vignetteNumber,
-        collectorPictoUrl = vignettePicto
+        collectorPictoUrl = vignettePicto,
     )
 }
 
-internal fun StoreDeliveryJson.ShoppingCartJson.CheckoutConflictsJson.toCheckoutConflicts():
-    CheckoutConflicts =
+internal fun StoreDeliveryJson.ShoppingCartJson.CheckoutConflictsJson.toCheckoutConflicts(): CheckoutConflicts =
     CheckoutConflicts(
         invalidAdvantagesProducts = invalidAdvantagesProducts,
         unavailableProducts = unavailableProducts,
         noStockProducts = noStockProducts,
-        stockChanged = stockChanged
+        stockChanged = stockChanged,
     )
 
 internal fun PdvAddressesEligibilityJson.toDomain() = CityEligibility(id = id, isEligible = isEligible)

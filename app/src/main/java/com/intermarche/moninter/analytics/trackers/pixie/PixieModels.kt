@@ -13,7 +13,7 @@ data class OrderPixieTag(
     @SerializedName("order_id") var orderId: String? = null,
     @SerializedName("currency") var currency: String? = null,
     @SerializedName("products") var products: List<ProductOrderPixie> = arrayListOf(),
-    @SerializedName("user_id") var userId: String? = null
+    @SerializedName("user_id") var userId: String? = null,
 
 ) : Parcelable
 
@@ -25,14 +25,14 @@ data class ProductOrderPixie(
     @SerializedName("price")
     var price: Double? = null,
     @SerializedName("quantity")
-    var quantity: Int? = null
+    var quantity: Int? = null,
 ) : Parcelable
 
 fun ShoppingCart.Item.toProductOrderPixie(): ProductOrderPixie {
     return ProductOrderPixie(
         id = this.product.idProduit,
         price = this.price,
-        quantity = this.quantityIncrementCount
+        quantity = this.quantityIncrementCount,
     )
 }
 
@@ -49,5 +49,5 @@ data class AddToCartPixie(
     @SerializedName("product_id")
     val productID: String,
 
-    val quantity: Int
+    val quantity: Int,
 ) : Parcelable

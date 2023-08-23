@@ -21,7 +21,7 @@ import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.CUSTOM_CONTEXT
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LsCardFlow
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.sav.AccountContactFormThemesActivity
 import com.intermarche.moninter.ui.account.signup.credentials.SignUpCredentialsActivity
@@ -45,9 +45,9 @@ import com.intermarche.moninter.utils.showDatePicker
 import com.intermarche.moninter.utils.wording
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import org.threeten.bp.LocalDate
 import java.util.Locale
 import javax.inject.Inject
-import org.threeten.bp.LocalDate
 
 class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_activity) {
 
@@ -61,7 +61,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
             source: Activity,
             flowAccountCreation: Boolean? = null,
             credentialsBundle: Bundle? = null,
-            customContext: NavigableActivity.Type? = null
+            customContext: NavigableActivity.Type? = null,
         ) = source.intentFor<LoyaltyLinkingActivity>().apply {
             flowAccountCreation?.let {
                 putExtra(IS_FLOW_ACCOUNT_CREATION, flowAccountCreation)
@@ -72,11 +72,11 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
             credentialsBundle?.let {
                 putExtra(
                     SignUpCredentialsActivity.EMAIL_ARG,
-                    it.getString(SignUpCredentialsActivity.EMAIL_ARG, "")
+                    it.getString(SignUpCredentialsActivity.EMAIL_ARG, ""),
                 )
                 putExtra(
                     SignUpCredentialsActivity.PASSWORD_ARG,
-                    it.getString(SignUpCredentialsActivity.PASSWORD_ARG, "")
+                    it.getString(SignUpCredentialsActivity.PASSWORD_ARG, ""),
                 )
             }
         }
@@ -94,20 +94,20 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
 
     private val scrollView by bindView<ScrollView>(R.id.loyalty_association_form_scrollview)
     private val lastNameInput by bindView<FormTextInputLayout>(
-        R.id.loyalty_association_form_textinput_lastname
+        R.id.loyalty_association_form_textinput_lastname,
     )
     private val firstNameInput by bindView<FormTextInputLayout>(
-        R.id.loyalty_association_form_textinput_firstname
+        R.id.loyalty_association_form_textinput_firstname,
     )
     private val birthDate by bindView<FormTextInputLayout>(
-        R.id.loyalty_association_form_textinput_birthdate
+        R.id.loyalty_association_form_textinput_birthdate,
     )
     private val button by bindView<LoadingButton>(R.id.loyalty_associate_card_button)
 
     private val linkToFaq by bindView<TextView>(R.id.loyalty_link_to_faq)
 
     private val fidNumberInput by bindView<FormTextInputLayout>(
-        R.id.loyalty_association_form_textinput_card_number
+        R.id.loyalty_association_form_textinput_card_number,
     )
     private val fidNumberLength by bindView<TextView>(R.id.text_count_fid)
     private val formValidator = FormValidator()
@@ -151,7 +151,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                 R.string.activate_loyalty_card_title
             } else {
                 R.string.associate_loyalty_card_title
-            }
+            },
         )
     }
 
@@ -198,7 +198,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                         tagManager.sendAdjustFidLinkingEvent()
                         val flowAccountCreation = viewModel.flowType.withAccountCreation
                         if (!isCardOperational) {
-                            viewModel.flowType = LS_CARD_FLOW(flowAccountCreation)
+                            viewModel.flowType = LsCardFlow(flowAccountCreation)
                             viewModel.lsCardPdvId = it.infos?.storeId
                         } else {
                             viewModel.operationalCardStoreId = it.infos?.storeId
@@ -209,34 +209,34 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                             goTo(LoyaltyTosActivity.createIntent(this))
                         }
                         tagManager.tagEvent(
-                            if (viewModel.flowType is LS_CARD_FLOW) {
+                            if (viewModel.flowType is LsCardFlow) {
                                 getString(
-                                    R.string.interaction_ss_card_activate_card
+                                    R.string.interaction_ss_card_activate_card,
                                 )
                             } else {
                                 getString(
-                                    R.string.interaction_loyalty_link_validate
+                                    R.string.interaction_loyalty_link_validate,
                                 )
                             },
-                            getString(R.string.event_label_succes)
+                            getString(R.string.event_label_succes),
                         )
                     },
                     { error ->
                         tagManager.tagEvent(
-                            if (viewModel.flowType is LS_CARD_FLOW) {
+                            if (viewModel.flowType is LsCardFlow) {
                                 getString(
-                                    R.string.interaction_ss_card_activate_card
+                                    R.string.interaction_ss_card_activate_card,
                                 )
                             } else {
                                 getString(
-                                    R.string.interaction_loyalty_link_validate
+                                    R.string.interaction_loyalty_link_validate,
                                 )
                             },
-                            getString(R.string.event_label_fail)
+                            getString(R.string.event_label_fail),
                         )
                         alertDialog = showAlertDialog {
                             val title = when (viewModel.flowType) {
-                                is LINKING, is LS_CARD_FLOW ->
+                                is LINKING, is LsCardFlow ->
                                     R.string.loyalty_error_dialog_card_linking_title
 
                                 is LoyaltyFlowViewModel.FlowType.CREATION ->
@@ -247,13 +247,13 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                                 setMessage(error.toMessageRes())
                                 if (error.shouldRedirectToSav()) {
                                     setPositiveButton(
-                                        R.string.loyalty_error_dialog_contact_sav
+                                        R.string.loyalty_error_dialog_contact_sav,
                                     ) { dialog, _ ->
                                         dialog.dismiss()
                                         goTo(
                                             AccountHelpActivity.createIntent(
-                                                this@LoyaltyLinkingActivity
-                                            )
+                                                this@LoyaltyLinkingActivity,
+                                            ),
                                         )
                                     }
                                     setNegativeButton(R.string.close_dialog) { dialog, _ ->
@@ -267,15 +267,15 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                             } else {
                                 setMessage(
                                     this@LoyaltyLinkingActivity.getString(
-                                        error.toMessage()
-                                    )
+                                        error.toMessage(),
+                                    ),
                                 )
                                 setPositiveButton(R.string.understood) { dialog, _ ->
                                     dialog.dismiss()
                                 }
                             }
                         }
-                    }
+                    },
                 )
         }
     }
@@ -336,7 +336,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                     R.color.grey600
                 }
                 fidNumberLength.setTextColor(
-                    ContextCompat.getColor(this@LoyaltyLinkingActivity, textColor)
+                    ContextCompat.getColor(this@LoyaltyLinkingActivity, textColor),
                 )
                 fidNumberLength.text = "${it.length}/$MAX_CARD_NUMBER_LENGTH"
                 viewModel.form::loyaltyCardNumber::set

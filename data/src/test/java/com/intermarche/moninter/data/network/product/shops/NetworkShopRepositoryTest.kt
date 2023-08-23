@@ -54,7 +54,7 @@ class NetworkShopRepositoryTest {
             homeShopsCache,
             shopCache,
             galleryCache,
-            scoreLevelsRepository
+            scoreLevelsRepository,
         )
         given(scoreLevelsRepository.getScoreLevels()).willReturn(Single.just(emptyList()))
     }
@@ -65,9 +65,9 @@ class NetworkShopRepositoryTest {
         given(api.shopsLight("storeId")).willReturn(
             Single.create<ShopsLightJson> { emitter ->
                 emitter.onSuccess(
-                    data.json.shopsLightResponse
+                    data.json.shopsLightResponse,
                 )
-            }
+            },
         )
         // Then
         repository.getHomeShops("storeId")
@@ -101,9 +101,9 @@ class NetworkShopRepositoryTest {
         given(api.shopsLight("storeId")).willReturn(
             Single.create<ShopsLightJson> { emitter ->
                 emitter.onSuccess(
-                    data.json.shopsLightResponse
+                    data.json.shopsLightResponse,
                 )
-            }
+            },
         )
 
         // When
@@ -140,10 +140,10 @@ class NetworkShopRepositoryTest {
             api.shop(
                 "storeId",
                 "PROMOTIONS",
-                Query().toJson()
-            )
+                Query().toJson(),
+            ),
         ).willReturn(
-            Single.create<ShopJson> { emitter -> emitter.onSuccess(data.json.shopResponse) }
+            Single.create<ShopJson> { emitter -> emitter.onSuccess(data.json.shopResponse) },
         )
         // Then
         repository.getShop("storeId", "PROMOTIONS", data.json.benefits.imageUrls?.shopMain)
@@ -178,10 +178,10 @@ class NetworkShopRepositoryTest {
             api.shop(
                 "storeId",
                 "PROMOTIONS",
-                Query().toJson()
-            )
+                Query().toJson(),
+            ),
         ).willReturn(
-            Single.create<ShopJson> { emitter -> emitter.onSuccess(data.json.shopResponse) }
+            Single.create<ShopJson> { emitter -> emitter.onSuccess(data.json.shopResponse) },
         )
 
         // When
@@ -189,7 +189,7 @@ class NetworkShopRepositoryTest {
             "storeId",
             "PROMOTIONS",
             data.json.benefits.imageUrls?.shopMain,
-            forceLoad = true
+            forceLoad = true,
         ).test()
 
         // Then
@@ -210,16 +210,16 @@ class NetworkShopRepositoryTest {
                 "2875",
                 Query(
                     pageIndex = 1,
-                    shopCategory = Query.ShopCategory("PROMOTIONS", "2875")
-                ).toJson()
-            )
+                    shopCategory = Query.ShopCategory("PROMOTIONS", "2875"),
+                ).toJson(),
+            ),
         )
             .willReturn(Single.just(data.json.shopProductsByCategory))
 
         // Then
         repository.getProductByQuery(
             "storeId",
-            Query(pageIndex = 1, shopCategory = Query.ShopCategory("14421", "2875"))
+            Query(pageIndex = 1, shopCategory = Query.ShopCategory("14421", "2875")),
         )
             .test()
             .assertValue(data.domain.productList)
@@ -241,29 +241,29 @@ class NetworkShopRepositoryTest {
         val shopProductReturn = data.json.shopProductsByCategory.copy(
             products = listOf(
                 data.json.product,
-                data.json.product
-            )
+                data.json.product,
+            ),
         )
         given(
             api.shopProductsByCategory(
                 "storeId",
                 "PROMOTIONS",
                 "2875",
-                Query(pageIndex = pageIndex, pageSize = pageSize).toJson()
-            )
+                Query(pageIndex = pageIndex, pageSize = pageSize).toJson(),
+            ),
         )
             .willReturn(
                 Single.create<ShopJson.CategoryJson> { emitter ->
                     emitter.onSuccess(
-                        shopProductReturn
+                        shopProductReturn,
                     )
-                }
+                },
             )
 
         val expected = data.domain.productList.copy(
             totalCount = expectedSize,
             lastPageIndex = pageIndex,
-            products = listOf(data.domain.product, data.domain.product)
+            products = listOf(data.domain.product, data.domain.product),
         )
         // When
         val expectedValue = repository.getProductByQuery(
@@ -271,8 +271,8 @@ class NetworkShopRepositoryTest {
             Query(
                 pageSize = pageSize,
                 pageIndex = pageIndex,
-                shopCategory = Query.ShopCategory("PROMOTIONS", "2875")
-            )
+                shopCategory = Query.ShopCategory("PROMOTIONS", "2875"),
+            ),
         )
             .test()
 
@@ -294,21 +294,21 @@ class NetworkShopRepositoryTest {
                 "storeId",
                 "PROMOTIONS",
                 "2875",
-                Query(pageSize = pageSize, pageIndex = pageIndex).toJson()
-            )
+                Query(pageSize = pageSize, pageIndex = pageIndex).toJson(),
+            ),
         )
             .willReturn(
                 Single.create<ShopJson.CategoryJson> { emitter ->
                     emitter.onSuccess(
-                        shopProductReturn
+                        shopProductReturn,
                     )
-                }
+                },
             )
 
         val expected = data.domain.productList.copy(
             totalCount = expectedSize,
             lastPageIndex = pageIndex,
-            products = listOf(data.domain.product)
+            products = listOf(data.domain.product),
         )
         // When
         val expectedValue = repository.getProductByQuery(
@@ -316,8 +316,8 @@ class NetworkShopRepositoryTest {
             Query(
                 pageSize = pageSize,
                 pageIndex = pageIndex,
-                shopCategory = Query.ShopCategory("PROMOTIONS", "2875")
-            )
+                shopCategory = Query.ShopCategory("PROMOTIONS", "2875"),
+            ),
         )
             .test()
 
@@ -335,29 +335,29 @@ class NetworkShopRepositoryTest {
         val shopProductReturn = data.json.shopProductsByCategory.copy(
             products = listOf(
                 data.json.product,
-                data.json.product
-            )
+                data.json.product,
+            ),
         )
         given(
             api.shopProductsByCategory(
                 "storeId",
                 "PROMOTIONS",
                 "2875",
-                Query(pageSize = pageSize, pageIndex = pageIndex).toJson()
-            )
+                Query(pageSize = pageSize, pageIndex = pageIndex).toJson(),
+            ),
         )
             .willReturn(
                 Single.create<ShopJson.CategoryJson> { emitter ->
                     emitter.onSuccess(
-                        shopProductReturn
+                        shopProductReturn,
                     )
-                }
+                },
             )
 
         val expected = data.domain.productList.copy(
             totalCount = expectedSize,
             lastPageIndex = pageIndex,
-            products = listOf(data.domain.product, data.domain.product)
+            products = listOf(data.domain.product, data.domain.product),
         )
         // When
         val expectedValue = repository.getProductByQuery(
@@ -365,8 +365,8 @@ class NetworkShopRepositoryTest {
             Query(
                 pageSize = pageSize,
                 pageIndex = pageIndex,
-                shopCategory = Query.ShopCategory("PROMOTIONS", "2875")
-            )
+                shopCategory = Query.ShopCategory("PROMOTIONS", "2875"),
+            ),
         )
             .test()
 
@@ -388,21 +388,21 @@ class NetworkShopRepositoryTest {
                 "storeId",
                 "PROMOTIONS",
                 "2875",
-                Query(pageSize = pageSize, pageIndex = pageIndex).toJson()
-            )
+                Query(pageSize = pageSize, pageIndex = pageIndex).toJson(),
+            ),
         )
             .willReturn(
                 Single.create<ShopJson.CategoryJson> { emitter ->
                     emitter.onSuccess(
-                        shopProductReturn
+                        shopProductReturn,
                     )
-                }
+                },
             )
 
         val expected = data.domain.productList.copy(
             totalCount = expectedSize,
             lastPageIndex = pageIndex,
-            products = listOf(data.domain.product)
+            products = listOf(data.domain.product),
         )
         // When
         val expectedValue = repository.getProductByQuery(
@@ -410,8 +410,8 @@ class NetworkShopRepositoryTest {
             Query(
                 pageSize = pageSize,
                 pageIndex = pageIndex,
-                shopCategory = Query.ShopCategory("PROMOTIONS", "2875")
-            )
+                shopCategory = Query.ShopCategory("PROMOTIONS", "2875"),
+            ),
         )
             .test()
 
@@ -446,8 +446,8 @@ class NetworkShopRepositoryTest {
         given(
             api.shopGallery(
                 eq("storeId"),
-                eq("PROMOTIONS")
-            )
+                eq("PROMOTIONS"),
+            ),
         ).willReturn(Single.error(Throwable()))
 
         // When
@@ -469,8 +469,8 @@ class NetworkShopRepositoryTest {
         given(
             api.shopGallery(
                 eq("storeId"),
-                eq("PROMOTIONS")
-            )
+                eq("PROMOTIONS"),
+            ),
         ).willReturn(Single.error(Throwable()))
 
         // When
@@ -506,7 +506,7 @@ class NetworkShopRepositoryTest {
         verify(galleryCache, once()).put(
             eq("storeIdPROMOTIONS"),
             eq(galleries.promoGallery!!),
-            any()
+            any(),
         )
         verify(galleryCache, once()).put(eq("storeIdHOME"), eq(homeGallery), any())
     }
@@ -548,7 +548,7 @@ class NetworkShopRepositoryTest {
         verify(galleryCache, once()).put(
             eq("storeIdPROMOTIONS"),
             eq(galleries.promoGallery!!),
-            any()
+            any(),
         )
         verify(galleryCache, once()).put(eq("storeIdHOME"), eq(homeGallery), any())
     }
@@ -573,7 +573,7 @@ class NetworkShopRepositoryTest {
         verify(galleryCache, once()).put(
             eq("storeIdPROMOTIONS"),
             eq(galleries.promoGallery!!),
-            any()
+            any(),
         )
         verify(galleryCache, once()).put(eq("storeIdHOME"), eq(homeGallery), any())
     }

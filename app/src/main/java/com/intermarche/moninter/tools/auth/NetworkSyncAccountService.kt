@@ -22,7 +22,7 @@ class NetworkSyncAccountService(
     private val onlinePreferences: OnlinePreferences,
     private val gson: Gson,
     private val authStateManager: AuthStateManager,
-    private val userCacheService: UserCacheService
+    private val userCacheService: UserCacheService,
 ) : SyncAccountService {
 
     @VisibleForTesting
@@ -65,7 +65,7 @@ class NetworkSyncAccountService(
                 // Save local data
                 onlinePreferences.saveAccount(account)
                 onlinePreferences.saveAuthProfile(
-                    AuthProfile(accountId = accountId)
+                    AuthProfile(accountId = accountId),
                 )
                 account
             }

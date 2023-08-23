@@ -37,13 +37,13 @@ object DaggerComponentInjector {
     fun checkoutComponent(): CheckoutComponent {
         return checkoutComponent
             ?: throw UninitializedComponent(
-                "Checkout component need to be initialized, use initializeCheckoutComponent()"
+                "Checkout component need to be initialized, use initializeCheckoutComponent()",
             )
     }
 
     fun initializeCheckoutComponent(
         deliveries: Deliveries,
-        commercialGameIds: List<Int>
+        commercialGameIds: List<Int>,
     ): CheckoutComponent {
         return appComponent.checkoutComponentBuilder()
             .checkoutModule(CheckoutModule())
@@ -60,13 +60,13 @@ object DaggerComponentInjector {
     fun filterComponent(): FilterComponent {
         return filterComponent
             ?: throw UninitializedComponent(
-                "Filter component need to be initialized, use initializeFilterComponent()"
+                "Filter component need to be initialized, use initializeFilterComponent()",
             )
     }
 
     fun initializeFilterComponent(
         filtrableProductListUseCase: FiltrableProductListUseCase,
-        mode: Mode
+        mode: Mode,
     ) {
         appComponent.filterComponentBuilder()
             .bindFiltrableProductListUseCase(filtrableProductListUseCase).bindMode(mode).build()

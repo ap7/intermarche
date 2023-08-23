@@ -14,6 +14,6 @@ interface ProductCategoryApi {
     fun categories(
         @Header("If-None-Match") lastHash: String?,
         @Path("pdvId") storeId: String,
-        @Query("catalog") catalogue: List<String> = defaultCatalogType.map { it.name }
+        @Query("catalog") catalogue: List<String> = defaultCatalogType.map { it.name },
     ): Single<Response<ProductCategoryResponseJson>>
 }

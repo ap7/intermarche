@@ -14,9 +14,8 @@ object ItmSchedulers {
         computation: Scheduler = RxSchedulers.computation(),
         io: Scheduler = RxSchedulers.io(),
         trampoline: Scheduler = RxSchedulers.trampoline(),
-        mainThread: Scheduler = RxSchedulers.trampoline()
+        mainThread: Scheduler = RxSchedulers.trampoline(),
     ) {
-
         ItmSchedulers.io = io
         ItmSchedulers.computation = computation
         ItmSchedulers.trampoline = trampoline
@@ -33,6 +32,6 @@ fun ItmSchedulers.initForTests() {
     init(
         io = RxSchedulers.trampoline(),
         computation = RxSchedulers.trampoline(),
-        mainThread = RxSchedulers.trampoline()
+        mainThread = RxSchedulers.trampoline(),
     )
 }

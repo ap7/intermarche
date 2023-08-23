@@ -51,7 +51,7 @@ class RectifyAddressViewModelTest {
             editShippingAddressesUseCase,
             mock(),
             GlobalScope,
-            testDispatcher
+            testDispatcher,
         )
     }
 
@@ -70,7 +70,7 @@ class RectifyAddressViewModelTest {
             assertTrue(event is RectifyAddressViewModel.SingleEvent.EditAddress)
             assertEquals(
                 invalidAddress,
-                (event as RectifyAddressViewModel.SingleEvent.EditAddress).address
+                (event as RectifyAddressViewModel.SingleEvent.EditAddress).address,
             )
         }
     }
@@ -101,13 +101,13 @@ class RectifyAddressViewModelTest {
         val suggestion = addressAutoCompleteFixture
         val enrichAddress = addressAutoCompleteFixture.copy(
             supplements = listOf("Bat A"),
-            checksum = "new-checksum"
+            checksum = "new-checksum",
         )
         val suggestions = listOf(suggestion)
         val invalidAddress = userAddressFixture.fixtureInvalid()
 
         given(
-            editShippingAddressesUseCase.enrichWithSupplements(eq(suggestion))
+            editShippingAddressesUseCase.enrichWithSupplements(eq(suggestion)),
         )
             .willReturn(enrichAddress)
 
@@ -139,7 +139,7 @@ class RectifyAddressViewModelTest {
                 addressAutoCompleteFixture.streetNumberFixture("1"),
                 addressAutoCompleteFixture.streetNumberFixture("2"),
                 addressAutoCompleteFixture.streetNumberFixture("3"),
-            )
+            ),
         )
 
         viewModel.startRectifyAddress(invalidAddress, listOf(suggestion))

@@ -25,7 +25,7 @@ class ShortcutFactory {
                 createBasketShortcut(context),
                 createPromotionsShortcut(context),
                 createSearchShortcut(context),
-                createShelvesShortcut(context)
+                createShelvesShortcut(context),
             )
         }
     }
@@ -39,7 +39,7 @@ class ShortcutFactory {
             .setIntent(
                 Intent(context, ShortcutInterceptorActivity::class.java).apply {
                     action = ShortcutToIntentMapper.SHORTCUT_ACTION_LOYALTY
-                }
+                },
             )
             .build()
     }
@@ -53,7 +53,7 @@ class ShortcutFactory {
             .setIntent(
                 Intent(context, ShortcutInterceptorActivity::class.java).apply {
                     action = ShortcutToIntentMapper.SHORTCUT_ACTION_SHELF
-                }
+                },
             )
             .build()
     }
@@ -67,7 +67,7 @@ class ShortcutFactory {
             .setIntent(
                 Intent(context, ShortcutInterceptorActivity::class.java).apply {
                     action = ShortcutToIntentMapper.SHORTCUT_ACTION_PROMO
-                }
+                },
             )
             .build()
     }
@@ -81,7 +81,7 @@ class ShortcutFactory {
             .setIntent(
                 Intent(context, ShortcutInterceptorActivity::class.java).apply {
                     action = ShortcutToIntentMapper.SHORTCUT_ACTION_SEARCH
-                }
+                },
             )
             .build()
     }
@@ -95,7 +95,7 @@ class ShortcutFactory {
             .setIntent(
                 Intent(context, ShortcutInterceptorActivity::class.java).apply {
                     action = ShortcutToIntentMapper.SHORTCUT_ACTION_BASKET
-                }
+                },
             )
             .build()
     }

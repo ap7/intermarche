@@ -74,7 +74,7 @@ internal class DebuggerToolImpl(private val context: Context) : DebuggerTool {
                 ThreadPolicy.Builder()
                     .detectAll()
                     .penaltyLog()
-                    .build()
+                    .build(),
             )
             StrictMode.setVmPolicy(
                 VmPolicy.Builder()
@@ -83,7 +83,7 @@ internal class DebuggerToolImpl(private val context: Context) : DebuggerTool {
                     .detectAll()
                     .penaltyLog()
                     // .penaltyDeath()
-                    .build()
+                    .build(),
             )
         }
     }

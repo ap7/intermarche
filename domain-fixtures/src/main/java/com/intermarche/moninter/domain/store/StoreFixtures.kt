@@ -10,11 +10,11 @@ val storeFixture = Store(
         address = "address",
         latLon = LatLon(0.0, 0.0),
         townLabel = "townLabel",
-        postCode = "12345"
+        postCode = "12345",
     ),
     services = emptyList(),
     eCommerceServices = emptyList(),
     openingDays = emptyList(),
     distance = null,
-    exceptionalDates = emptyList()
+    exceptionalDates = emptyList(),
 )

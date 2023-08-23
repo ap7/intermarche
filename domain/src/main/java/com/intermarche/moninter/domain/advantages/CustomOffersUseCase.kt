@@ -11,13 +11,13 @@ class CustomOffersUseCase(
     private val repo: AdvantagesRepository,
     private val userProfile: UserProfile,
     private val storesManager: UserStoresManager,
-    private val scoreLevelsRepository: ScoreLevelsRepository
+    private val scoreLevelsRepository: ScoreLevelsRepository,
 ) {
 
     suspend fun getCustomOffers(
         userId: String,
         cardId: String,
-        page: Long = 0
+        page: Long = 0,
     ): Result<CustomOfferResponse> {
         return repo.getCustomOffers(userId, cardId, page, false)
     }
@@ -25,7 +25,7 @@ class CustomOffersUseCase(
     suspend fun getCustomFavOffers(
         userId: String,
         cardId: String,
-        page: Long
+        page: Long,
     ): Result<CustomOfferResponse> {
         return repo.getCustomOffers(userId, cardId, page, true)
     }
@@ -55,7 +55,7 @@ class CustomOffersUseCase(
                 getAccountID() ?: "",
                 offerId,
                 it.second.id,
-                it.first
+                it.first,
             )
         }, onFailure = {
             Result.failure(it)

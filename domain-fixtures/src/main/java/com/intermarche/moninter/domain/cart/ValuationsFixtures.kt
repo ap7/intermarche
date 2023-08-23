@@ -3,7 +3,7 @@ package com.intermarche.moninter.domain.cart
 val valuationsFixtures = SynchronizedItems.Valorization(
     totalDiscount = 1.0,
     totalLoyaltyCardBenefit = 0.0,
-    collectors = emptyList()
+    collectors = emptyList(),
 )
 
 fun SynchronizedItems.Valorization.discountFixture(discount: Double) =
@@ -16,12 +16,12 @@ fun SynchronizedItems.Valorization.collectorFixture(
     collectorId: Int = 5,
     collectorLibelle: String = "Masterchef",
     collectorNumber: Int = 2,
-    collectorPictoUrl: String? = null
+    collectorPictoUrl: String? = null,
 ) = copy(
     collectors = collectors + ShoppingCart.Collector(
         collectorId = collectorId,
         collectorLibelle = collectorLibelle,
         collectorNumber = collectorNumber,
-        collectorPictoUrl = collectorPictoUrl
-    )
+        collectorPictoUrl = collectorPictoUrl,
+    ),
 )

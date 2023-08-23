@@ -9,8 +9,6 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.ui.product.Data as productData
-import com.intermarche.moninter.ui.store.Data as storeData
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
@@ -19,7 +17,6 @@ import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.then
 import io.reactivex.Observable
 import io.reactivex.subjects.PublishSubject
-import java.util.Locale
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Before
@@ -27,6 +24,9 @@ import org.junit.Test
 import org.mockito.ArgumentMatchers
 import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
+import java.util.Locale
+import com.intermarche.moninter.ui.product.Data as productData
+import com.intermarche.moninter.ui.store.Data as storeData
 
 class ProductFamiliesViewModelTest {
 
@@ -60,7 +60,7 @@ class ProductFamiliesViewModelTest {
             retailMediaUseCase = mock(),
             onlinePreferences = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase,
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
     }
 
@@ -91,7 +91,7 @@ class ProductFamiliesViewModelTest {
         verify(quantityUpdateUseCase).addToCart(
             eq(product),
             eq(2),
-            ArgumentMatchers.isNull()
+            ArgumentMatchers.isNull(),
         )
     }
 
@@ -107,7 +107,7 @@ class ProductFamiliesViewModelTest {
         verify(quantityUpdateUseCase).addToCart(
             any(),
             eq(2),
-            eq(productData.domain.marketPlace.offerId)
+            eq(productData.domain.marketPlace.offerId),
         )
     }
 
@@ -119,9 +119,9 @@ class ProductFamiliesViewModelTest {
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
                 storeStatusPresent.copy(
-                    store.copy(eCommerceServices = listOf(mock()))
-                )
-            )
+                    store.copy(eCommerceServices = listOf(mock())),
+                ),
+            ),
         )
         // Then
         viewModel.observeSearchAvailability()
@@ -138,9 +138,9 @@ class ProductFamiliesViewModelTest {
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
                 storeStatusPresent.copy(
-                    store.copy(eCommerceServices = emptyList())
-                )
-            )
+                    store.copy(eCommerceServices = emptyList()),
+                ),
+            ),
         )
         // Then
         viewModel.observeSearchAvailability()

@@ -26,7 +26,7 @@ fun ShopAnimationJson.toShopAnimation() = ShopAnimation(
     isJackpotGame = type == JACKPOT,
     actions = actions?.toShopAnimationActions()
         ?: emptyList(),
-    images = images.toShopAnimationImages()
+    images = images.toShopAnimationImages(),
 )
 
 fun List<ShopAnimationImageJson>.toShopAnimationImages() = map { it.toShopAnimationImage() }
@@ -47,16 +47,20 @@ private fun List<ShopAnimationActionsJson>.toShopAnimationActions() = map {
 private fun ShopAnimationActionsJson.toShopAnimationAction() = ShopAnimationAction(
     text = text ?: "",
     value = value,
-    type = toActionEnum()
+    type = toActionEnum(),
 )
 
 private fun ShopAnimationActionsJson.toActionEnum(): ShopAnimationActionType {
     return when (type) {
         ActionTypeJson.SHOP -> SHOP
-        URL -> if (typeActionUrl == null) ShopAnimationActionType.URL else {
+        URL -> if (typeActionUrl == null) {
+            ShopAnimationActionType.URL
+        } else {
             if (typeActionUrl == ActionTypeUrlJson.LANDING_PAGE) {
                 ShopAnimationActionType.URL
-            } else URL_JACKPOT
+            } else {
+                URL_JACKPOT
+            }
         }
     }
 }

@@ -23,7 +23,7 @@ fun SmartConsoPreferencesQuestionnaireJson.toQuestionnaire(): SmartConsoPreferen
         smartConsoPreferencesQuestions = questions.filter { question ->
             SmartConsoPreferencesQuestionStyleType.values()
                 .any { it.name == question.style.uppercase(countryLocale) }
-        }.map { it.toQuestion() }
+        }.map { it.toQuestion() },
     )
 }
 
@@ -34,7 +34,7 @@ fun ConsoMieuxPrefsFormJson.toForm(): ConsoMieuxForm {
         description = description,
         themes = referentialQuestionnaire.themes.map { it.toQuestionnaireTheme() },
         responseType = referentialQuestionnaire.responseTypes.map { it.toQuestionnaireResponseType() },
-        steps = steps.map { step -> step.toSmartConsoPreferencesStep() }
+        steps = steps.map { step -> step.toSmartConsoPreferencesStep() },
     )
 }
 
@@ -47,7 +47,7 @@ fun ConsoMieuxPrefsFormStepJson.toSmartConsoPreferencesStep(): ConsoMieuxFormSte
         questions = questions.filter { question ->
             SmartConsoPreferencesQuestionStyleType.values()
                 .any { it.name == question.style.uppercase(countryLocale) }
-        }.map { it.toQuestion() }
+        }.map { it.toQuestion() },
     )
 }
 
@@ -56,7 +56,7 @@ fun SmartConsoPreferencesThemeJson.toQuestionnaireTheme(): SmartConsoPreferences
         themeId = themeId,
         name = name,
         description = description,
-        color = color
+        color = color,
     )
 }
 
@@ -65,9 +65,9 @@ fun SmartConsoPreferencesResponseTypeJson.toQuestionnaireResponseType(): SmartCo
         responseTypeId = responseTypeId,
         typeSmartConsoPreferencesAnswer = SmartConsoPreferencesAnswerResponseType.valueOf(
             label.uppercase(
-                countryLocale
-            )
-        )
+                countryLocale,
+            ),
+        ),
     )
 }
 
@@ -91,7 +91,7 @@ fun SmartConsoPreferencesQuestionJson.toQuestion(): SmartConsoPreferencesQuestio
         themeId = themeId,
         answers = answers?.map { it.toQuestionAnswers() },
         style = SmartConsoPreferencesQuestionStyleType.valueOf(style.uppercase(countryLocale)),
-        mandatory = mandatory ?: false
+        mandatory = mandatory ?: false,
     )
 }
 
@@ -99,7 +99,7 @@ fun SmartConsoPreferencesQuestionnaireAnsweredJson.toDomaine(): SmartConsoPrefer
     return SmartConsoPreferences(
         questionnaireId,
         this.responses?.map { it.toQuestionnaireAnsweredValue() }
-            ?: emptyList()
+            ?: emptyList(),
     )
 }
 
@@ -107,7 +107,7 @@ fun SmartConsoPreferencesQuestionnaireAnsweredValueJson.toQuestionnaireAnsweredV
     return SmartConsoPreferencesAnsweredValue(
         questionId = questionId,
         text = responseValue,
-        answersChosen = answersChosen?.map { it.id } ?: emptyList()
+        answersChosen = answersChosen?.map { it.id } ?: emptyList(),
     )
 }
 
@@ -116,32 +116,34 @@ fun SmartConsoPreferencesAnsweredValue.toJson(): SmartConsoPreferencesQuestionna
         questionId,
         responseValue = text,
         answersChosen = answersChosen?.map { SuggestionId(it) }
-            ?: emptyList()
+            ?: emptyList(),
     )
 }
 
 fun SmartConsoPreferencesAnsweredValue.toEntityDb(
     accountId: String,
-    synced: Boolean
+    synced: Boolean,
 ): SmartConsoPreferencesQuestionnaireAnsweredEvent {
     return SmartConsoPreferencesQuestionnaireAnsweredEvent(
-        questionId = questionId, answerValue = text,
+        questionId = questionId,
+        answerValue = text,
         answers = answersChosen?.joinToString("::")
             ?: "",
-        accountId = accountId, synced = synced
+        accountId = accountId,
+        synced = synced,
     )
 }
 
 fun SmartConsoPreferencesQuestionnaireAnsweredValueJson.toEntityDb(
     accountId: String,
-    synced: Boolean
+    synced: Boolean,
 ): SmartConsoPreferencesQuestionnaireAnsweredEvent {
     return SmartConsoPreferencesQuestionnaireAnsweredEvent(
         questionId,
         responseValue,
         answersChosen?.map { it.id }?.joinToString("::"),
         synced = synced,
-        accountId = accountId
+        accountId = accountId,
     )
 }
 
@@ -153,7 +155,7 @@ fun SmartConsoPreferencesQuestionnaireAnsweredEvent.toJson(): SmartConsoPreferen
             it.toIntOrNull()
         }?.map {
             SuggestionId(it)
-        } ?: emptyList()
+        } ?: emptyList(),
     )
 }
 
@@ -161,6 +163,6 @@ fun SmartConsoPreferencesQuestionnaireAnsweredEvent.toDomaine(): SmartConsoPrefe
     return SmartConsoPreferencesAnsweredValue(
         questionId,
         text = answerValue,
-        answersChosen = answers?.split("::")?.toList()?.mapNotNull { it.toIntOrNull() }
+        answersChosen = answers?.split("::")?.toList()?.mapNotNull { it.toIntOrNull() },
     )
 }

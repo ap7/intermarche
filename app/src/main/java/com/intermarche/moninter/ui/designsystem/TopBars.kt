@@ -45,27 +45,31 @@ fun TopAppBarBack(
     titleResData: LabelHolder? = null,
     actionIcon: Int? = null,
     actionContentDescription: Int? = null,
-    onClickAction: (() -> Unit)? = null
+    onClickAction: (() -> Unit)? = null,
 ) {
     ItmTopAppBar(
         onBack = onBack,
-        actions = if (actionIcon != null && onClickAction != null) { ->
-            Icon(
-                painter = painterResource(actionIcon),
-                contentDescription = toNullableString(labelRes = actionContentDescription),
-                modifier = Modifier
-                    .clickable(onClick = onClickAction)
-                    .fillMaxHeight()
-                    .padding(horizontal = 12.dp)
-            )
-        } else { -> },
+        actions = if (actionIcon != null && onClickAction != null) {
+            { ->
+                Icon(
+                    painter = painterResource(actionIcon),
+                    contentDescription = toNullableString(labelRes = actionContentDescription),
+                    modifier = Modifier
+                        .clickable(onClick = onClickAction)
+                        .fillMaxHeight()
+                        .padding(horizontal = 12.dp),
+                )
+            }
+        } else {
+            { -> }
+        },
         content = {
             Text(
                 toAnnotatedString(titleString, titleRes, titleAnnotatedString, titleResData),
                 style = ItmTextStyles.title1,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
             )
-        }
+        },
     )
 }
 
@@ -76,7 +80,7 @@ fun TopAppBarSearch(
     onValueChange: (String) -> Unit,
     hint: Int? = null,
     focusRequester: FocusRequester? = null,
-    isLoading: Boolean = false
+    isLoading: Boolean = false,
 ) {
     ItmTopAppBar(
         onBack = onBack,
@@ -87,7 +91,7 @@ fun TopAppBarSearch(
                         .padding(horizontal = 12.dp)
                         .size(20.dp),
                     color = ItmColors.primary,
-                    strokeWidth = 2.dp
+                    strokeWidth = 2.dp,
                 )
             } else if (value.isNotEmpty()) {
                 Icon(
@@ -96,10 +100,10 @@ fun TopAppBarSearch(
                     modifier = Modifier
                         .clickable(onClick = { onValueChange("") })
                         .fillMaxHeight()
-                        .padding(horizontal = 12.dp)
+                        .padding(horizontal = 12.dp),
                 )
             }
-        }
+        },
     ) {
         Box {
             BasicTextField(
@@ -110,12 +114,12 @@ fun TopAppBarSearch(
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Normal,
                     fontFamily = opensansFont,
-                    lineHeight = 24.sp
+                    lineHeight = 24.sp,
                 ),
                 singleLine = true,
                 cursorBrush = SolidColor(ItmColors.primary),
                 keyboardOptions = KeyboardOptions.Default.copy(imeAction = ImeAction.Search),
-                modifier = focusRequester?.let { Modifier.focusRequester(it) } ?: Modifier
+                modifier = focusRequester?.let { Modifier.focusRequester(it) } ?: Modifier,
             )
             if (value.isEmpty() && hint != null) {
                 TextContentLR(labelRes = hint, color = ItmColors.grey600)
@@ -129,16 +133,16 @@ fun TopAppBarWithoutAction(
     titleString: String? = null,
     @StringRes titleRes: Int? = null,
     titleAnnotatedString: AnnotatedString? = null,
-    titleResData: LabelHolder? = null
+    titleResData: LabelHolder? = null,
 ) {
     ItmTopAppBar(
         content = {
             Text(
                 toAnnotatedString(titleString, titleRes, titleAnnotatedString, titleResData),
                 style = ItmTextStyles.title1,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
             )
-        }
+        },
     )
 }
 
@@ -147,7 +151,7 @@ fun TopAppBarWithoutAction(
 private fun ItmTopAppBar(
     onBack: (() -> Unit)? = null,
     actions: @Composable RowScope.() -> Unit = {},
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     TopAppBar(
         title = content,
@@ -159,7 +163,7 @@ private fun ItmTopAppBar(
                     modifier = Modifier
                         .clickable(onClick = onBack)
                         .fillMaxHeight()
-                        .padding(horizontal = 12.dp)
+                        .padding(horizontal = 12.dp),
                 )
             }
         },

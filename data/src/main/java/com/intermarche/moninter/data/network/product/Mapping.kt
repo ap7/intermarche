@@ -41,7 +41,7 @@ internal fun ProductJson.toProduct(
     scoreLevel: List<ScoreLevel> = emptyList(),
     provider: String? = null,
     endCapTitle: String? = null,
-    isRecommended: Boolean = false
+    isRecommended: Boolean = false,
 ): Product {
     // Clean Data : in json, product price is strikethroughPrice when discount is applied
     val benefits = try {
@@ -109,7 +109,7 @@ internal fun ProductJson.toProduct(
             collectorLabel,
             collectorPoint
                 ?: 0,
-            collectorIcon
+            collectorIcon,
         ),
         offers = offers?.map { it.toDomaine() } ?: emptyList(),
         isMarketPlace = marketPlace != null,
@@ -134,36 +134,39 @@ internal fun ProductJson.toProduct(
         isSponsored = sponsored ?: false,
         sponsoredTrackingMetadata = metadataTracking,
         endCapProductLabel = endCapTitle,
-        partnerSponsorShipTag = sponsorShipTag
+        partnerSponsorShipTag = sponsorShipTag,
     )
 }
 
 private fun ProductJson.mapStrikethroughPrice(hasDiscount: Boolean): Double? {
-    return if (hasDiscount) null
-    else {
+    return if (hasDiscount) {
+        null
+    } else {
         strikethroughPrice.nullIfZero()
     }
 }
 
 fun List<ProductJson>.toProducts(
     withFilter: Boolean = false,
-    scoreLevels: List<ScoreLevel>
+    scoreLevels: List<ScoreLevel>,
 ): List<Product> {
     return if (withFilter) {
         asSequence()
             .map { it.toProduct(scoreLevels) }
             .filterNot { !it.isAvailable && it.hasBenefit }.toList()
-    } else asSequence()
-        .map { it.toProduct(scoreLevels) }
-        .filterNot { it.filterOut }
-        .toList()
+    } else {
+        asSequence()
+            .map { it.toProduct(scoreLevels) }
+            .filterNot { it.filterOut }
+            .toList()
+    }
 }
 
 fun toCollector(
     isCollectorPartner: Boolean,
     collectorLabel: String?,
     collectorPoint: Int,
-    collectorIcon: String?
+    collectorIcon: String?,
 ): Collector? {
     var collector: Collector? = null
     if (isCollectorPartner && collectorLabel != null && collectorIcon != null) {
@@ -197,7 +200,7 @@ fun SimilarOfferJson.toDomaine(): SimilarOffer {
         state = state,
         stock = stock,
         ecoparticipationDeee = ecoparticipationDeee,
-        privateCopyTax = privateCopyTax
+        privateCopyTax = privateCopyTax,
     )
 }
 
@@ -208,7 +211,7 @@ fun ProductMarketPlaceJson.toDomaine(): ProductMarketPlace {
         seller = seller,
         offerId = offerId,
         benefits = benefits?.map { it.toBenefit() },
-        offers = offers?.map { it.toDomaine() }
+        offers = offers?.map { it.toDomaine() },
 
     )
 }
@@ -220,11 +223,11 @@ internal fun ProductJson.PictogramJson.toPictogram() = Product.Pictogram(
         ?: "",
     imageUrl = imageUrl ?: "",
     idZone = idZone,
-    tooltip = tooltip ?: ""
+    tooltip = tooltip ?: "",
 )
 
 internal fun ProductJson.BenefitJson.toBenefit(
-    dataFormatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME
+    dataFormatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME,
 ) =
     when (category) {
         in BENEFIT_CATEGORY_IMMEDIATE_REDUCTION -> toImmediateReduction(dataFormatter)
@@ -236,7 +239,7 @@ internal fun ProductJson.BenefitJson.toBenefit(
     }
 
 private fun ProductJson.BenefitJson.toImmediateReduction(
-    dataFormatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME
+    dataFormatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME,
 ) =
     ImmediateReduction(
         type = type.toBenefitType(),
@@ -246,11 +249,11 @@ private fun ProductJson.BenefitJson.toImmediateReduction(
         expirationDate = endDate?.toZonedDateTime(dataFormatter),
         flashSale = flashSaleJson?.toDomain(),
         startDate = startDate?.toZonedDateTime(dataFormatter),
-        notOutOfDate = notOutOfDate
+        notOutOfDate = notOutOfDate,
     )
 
 private fun ProductJson.BenefitJson.toLoyaltyCardBenefit(
-    dataFormatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME
+    dataFormatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME,
 ) =
     LoyaltyCardBenefit(
         type = type.toBenefitType(),
@@ -260,11 +263,11 @@ private fun ProductJson.BenefitJson.toLoyaltyCardBenefit(
         expirationDate = endDate?.toZonedDateTime(dataFormatter),
         flashSale = flashSaleJson?.toDomain(),
         startDate = startDate?.toZonedDateTime(dataFormatter),
-        notOutOfDate = notOutOfDate
+        notOutOfDate = notOutOfDate,
     )
 
 private fun ProductJson.BenefitJson.toBundleDiscount(
-    dataFormatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME
+    dataFormatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME,
 ) =
     BundleDiscount(
         type = type.toBundleDiscountType(),
@@ -275,27 +278,27 @@ private fun ProductJson.BenefitJson.toBundleDiscount(
         expirationDate = endDate?.toZonedDateTime(dataFormatter),
         flashSale = flashSaleJson?.toDomain(),
         startDate = startDate?.toZonedDateTime(dataFormatter),
-        notOutOfDate = notOutOfDate
+        notOutOfDate = notOutOfDate,
     )
 
 private fun ProductJson.BenefitJson.toCurrentlyBenefit(
-    dataFormatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME
+    dataFormatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME,
 ) =
     CurrentlyBenefit(
         maxAllowedCount,
         expirationDate = endDate?.toZonedDateTime(dataFormatter),
         startDate = startDate?.toZonedDateTime(dataFormatter),
-        notOutOfDate = notOutOfDate
+        notOutOfDate = notOutOfDate,
     )
 
 private fun ProductJson.BenefitJson.toGOODDEALBenefit(
-    dataFormatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME
+    dataFormatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME,
 ) =
     GoodDealBenefit(
         maxAllowedCount,
         expirationDate = endDate?.toZonedDateTime(dataFormatter),
         startDate = startDate?.toZonedDateTime(dataFormatter),
-        notOutOfDate = notOutOfDate
+        notOutOfDate = notOutOfDate,
     )
 
 fun AdditiveDetailResponseJson.toAdditiveDetailResponse() = additives?.map { it.toAdditiveDetail() }
@@ -303,7 +306,7 @@ private fun AdditiveDetailJson.toAdditiveDetail() = AdditiveDetail(
     name?.toAdditiveDetailName(),
     type?.toAdditiveDetailType(),
     level?.toAdditiveDetailLevel(),
-    sources?.map { it.toAdditiveDetailSource() }
+    sources?.map { it.toAdditiveDetailSource() },
 )
 
 private fun AdditiveDetailNameJson.toAdditiveDetailName() = AdditiveDetailName(
@@ -311,7 +314,7 @@ private fun AdditiveDetailNameJson.toAdditiveDetailName() = AdditiveDetailName(
     display,
     code,
     description
-        ?: ""
+        ?: "",
 )
 
 private fun AdditiveDetailTypeJson.toAdditiveDetailType() = AdditiveDetailType(
@@ -320,7 +323,7 @@ private fun AdditiveDetailTypeJson.toAdditiveDetailType() = AdditiveDetailType(
         ?: "",
     display,
     description,
-    image ?: ""
+    image ?: "",
 )
 
 private fun AdditiveDetailLevelJson.toAdditiveDetailLevel() = AdditiveDetailLevel(key, display)
@@ -329,7 +332,7 @@ private fun AdditiveDetailSourceJson.toAdditiveDetailSource() = AdditiveDetailSo
     author
         ?: "",
     publisher,
-    year
+    year,
 )
 
 internal fun String.toBenefitType() = when (this) {
@@ -374,7 +377,7 @@ fun CustomBannerJson.toDomain(): Product.CustomBanner? {
             backgroundColor = this.backgroundColor,
             textColor = this.textColor,
             title = this.title,
-            redirectionId = redirectionId
+            redirectionId = redirectionId,
         )
     }
 }

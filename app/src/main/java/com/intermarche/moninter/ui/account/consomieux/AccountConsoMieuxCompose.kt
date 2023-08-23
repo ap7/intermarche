@@ -44,7 +44,7 @@ import com.intermarche.moninter.ui.smartconsoDesignSystem.SmartConsoTheme
 @Composable
 fun AccountConsoMieuxComposeActivity(
     viewModel: AccountConsoMieuxViewModel,
-    listenerConsoMieux: (ConsoMieuxActions) -> Unit
+    listenerConsoMieux: (ConsoMieuxActions) -> Unit,
 ) {
     val hubUiState = viewModel.hubUiState.collectAsStateWithLifecycle().value
     AccountConsoMieuxCompose(hubUiState, listenerConsoMieux)
@@ -54,47 +54,47 @@ fun AccountConsoMieuxComposeActivity(
 @Composable
 fun AccountConsoMieuxCompose(
     hubUiState: ConsoMieuxRecapUiState,
-    listenerConsoMieux: (ConsoMieuxActions) -> Unit
+    listenerConsoMieux: (ConsoMieuxActions) -> Unit,
 ) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(ItmColors.blueGrey)
+            .background(ItmColors.blueGrey),
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(24.dp),
-            modifier = Modifier.verticalScroll(rememberScrollState())
+            modifier = Modifier.verticalScroll(rememberScrollState()),
         ) {
             if (hubUiState.currentStep != ConsoMieuxRecapStep.FINISHED) {
                 ItmOutlineCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(start = 24.dp, end = 24.dp, top = 24.dp),
-                    containerColor = green50
+                    containerColor = green50,
                 ) {
                     Column(
                         verticalArrangement = Arrangement.spacedBy(16.dp),
-                        modifier = Modifier.padding(16.dp)
+                        modifier = Modifier.padding(16.dp),
                     ) {
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             Image(
                                 painter = painterResource(id = R.drawable.ic_idea_conso),
                                 contentDescription = null,
-                                modifier = Modifier.size(18.dp)
+                                modifier = Modifier.size(18.dp),
                             )
                             Column(
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
                                 TextContentMR(
-                                    labelRes = R.string.account_consomieux_incentive_title
+                                    labelRes = R.string.account_consomieux_incentive_title,
                                 )
                                 if (hubUiState.currentStep == ConsoMieuxRecapStep.IN_PROGRESS) {
                                     TextContentMB(
                                         labelString = pluralStringResource(
                                             id = R.plurals.account_consomieux_remaining_steps,
                                             count = hubUiState.questionsAnswered,
-                                            hubUiState.questionsAnswered
-                                        )
+                                            hubUiState.questionsAnswered,
+                                        ),
                                     )
                                 }
                                 TextContentSR(labelRes = R.string.account_consomieux_incentive_desc)
@@ -105,21 +105,23 @@ fun AccountConsoMieuxCompose(
                                             color = InnitColors.extInnit,
                                             modifier = Modifier
                                                 .height(8.dp)
-                                                .fillMaxWidth()
+                                                .fillMaxWidth(),
                                         )
                                     }
                                 }
                             }
                         }
-                        val wording = if (hubUiState.currentStep == ConsoMieuxRecapStep.ZERO)
-                            R.string.account_consomieux_incentive_cta else
+                        val wording = if (hubUiState.currentStep == ConsoMieuxRecapStep.ZERO) {
+                            R.string.account_consomieux_incentive_cta
+                        } else {
                             R.string.smart_conso_continu_questionnaire
+                        }
                         ItmFilledButton(
                             labelRes = wording,
                             onClick = {
                                 listenerConsoMieux.invoke(ConsoMieuxActions.PreferencesAction)
                             },
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
                         )
                     }
                 }
@@ -129,17 +131,17 @@ fun AccountConsoMieuxCompose(
             AccountConsoMieuxMenuEntry(
                 R.drawable.ic_conso_savings,
                 R.string.conso_mieux_saved,
-                R.string.conso_mieux_saved_desc
+                R.string.conso_mieux_saved_desc,
             ) { listenerConsoMieux.invoke(ConsoMieuxActions.SavingsAction) }
             AccountConsoMieuxMenuEntry(
                 R.drawable.ic_conso_reports,
                 R.string.conso_mieux_products,
-                R.string.conso_mieux_products_details
+                R.string.conso_mieux_products_details,
             ) { listenerConsoMieux.invoke(ConsoMieuxActions.ReportsAction) }
             AccountConsoMieuxMenuEntry(
                 R.drawable.ic_conso_prefs,
                 R.string.conso_mieux_prefs,
-                R.string.conso_mieux_prefs_details
+                R.string.conso_mieux_prefs_details,
             ) { listenerConsoMieux.invoke(ConsoMieuxActions.PreferencesAction) }
             Spacer(modifier = Modifier.height(64.dp))
         }
@@ -151,7 +153,7 @@ fun AccountConsoMieuxMenuEntry(
     @DrawableRes iconID: Int,
     @StringRes stringID: Int,
     @StringRes descStringID: Int,
-    listener: () -> Unit
+    listener: () -> Unit,
 ) {
     Column(modifier = Modifier.padding(horizontal = 24.dp)) {
         ItmCard(
@@ -160,12 +162,12 @@ fun AccountConsoMieuxMenuEntry(
             onClick = {
                 listener.invoke()
             },
-            withElevation = true
+            withElevation = true,
         ) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(start = 16.dp)
+                modifier = Modifier.padding(start = 16.dp),
             ) {
                 Image(painter = painterResource(id = iconID), null)
                 Column(
@@ -173,7 +175,7 @@ fun AccountConsoMieuxMenuEntry(
                     verticalArrangement = Arrangement.Center,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(120.dp)
+                        .height(120.dp),
                 ) {
                     Spacer(modifier = Modifier.height(8.dp))
                     TextTitle2(labelRes = stringID)
@@ -192,8 +194,8 @@ fun AccountConsoMieuxComposeActivityScoreOngoingPreview() {
             ConsoMieuxRecapUiState(
                 questionsAnswered = 2,
                 currentStep = ConsoMieuxRecapStep.IN_PROGRESS,
-                stepProgression = 0.5f
-            )
+                stepProgression = 0.5f,
+            ),
         ) {
         }
     }
@@ -205,8 +207,8 @@ fun AccountConsoMieuxComposeActivityScoreFinishedPreview() {
     SmartConsoTheme {
         AccountConsoMieuxCompose(
             ConsoMieuxRecapUiState(
-                currentStep = ConsoMieuxRecapStep.FINISHED
-            )
+                currentStep = ConsoMieuxRecapStep.FINISHED,
+            ),
         ) {
         }
     }
@@ -218,8 +220,8 @@ fun AccountConsoMieuxComposeActivityNoScorePreview() {
     SmartConsoTheme {
         AccountConsoMieuxCompose(
             ConsoMieuxRecapUiState(
-                currentStep = ConsoMieuxRecapStep.ZERO
-            )
+                currentStep = ConsoMieuxRecapStep.ZERO,
+            ),
         ) {
         }
     }

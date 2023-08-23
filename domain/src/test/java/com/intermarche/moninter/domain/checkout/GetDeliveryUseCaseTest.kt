@@ -61,16 +61,22 @@ class GetDeliveryUseCaseTest {
 
     @Mock
     lateinit var deliveriesRepository: DeliveriesRepository
+
     @Mock
     lateinit var userStoresManager: UserStoresManager
+
     @Mock
     lateinit var onlinePreferences: OnlinePreferences
+
     @Mock
     lateinit var shoppingCartRepository: ShoppingCartRepository
+
     @Mock
     lateinit var userAddressRepository: UserAddressesRepository
+
     @Mock
     lateinit var userLocalStoreRepository: UserLocalStoreRepository
+
     @Mock
     lateinit var geolocationRepository: GeolocationRepository
 
@@ -101,22 +107,22 @@ class GetDeliveryUseCaseTest {
             given(userStoresManager.getStoreOrError())
                 .willReturn(Single.just(storeFixture))
             given(shoppingCartRepository.getCartsSnapshot()).willReturn(
-                cartSnapshotFixture
+                cartSnapshotFixture,
             )
         }
     }
 
     private suspend fun testMinDeliveryValidation(
         minDeliveryAmount: Double,
-        productPrice: Double
+        productPrice: Double,
     ): Result<Deliveries> {
         given(deliveriesRepository.getDeliveries(any(), any(), any()))
             .willReturn(
                 Result.success(
                     deliveriesFixtures.setDeliveryMethodFixture(
-                        deliveryMethodFixture.minAmountFixture(minDeliveryAmount)
-                    ).setItmAmountFixture(productPrice)
-                )
+                        deliveryMethodFixture.minAmountFixture(minDeliveryAmount),
+                    ).setItmAmountFixture(productPrice),
+                ),
             )
 
         // when
@@ -136,7 +142,7 @@ class GetDeliveryUseCaseTest {
         assertTrue(res.isSuccess)
         assertEquals(
             minDeliveryAmount,
-            res.getOrNull()?.itmDeliveryMethods?.deliveryMethods?.values?.firstOrNull()?.minAmount
+            res.getOrNull()?.itmDeliveryMethods?.deliveryMethods?.values?.firstOrNull()?.minAmount,
         )
     }
 
@@ -153,7 +159,7 @@ class GetDeliveryUseCaseTest {
         assertTrue(res.isSuccess)
         assertEquals(
             minDeliveryAmount,
-            res.getOrNull()?.itmDeliveryMethods?.deliveryMethods?.values?.firstOrNull()?.minAmount
+            res.getOrNull()?.itmDeliveryMethods?.deliveryMethods?.values?.firstOrNull()?.minAmount,
         )
     }
 
@@ -174,7 +180,7 @@ class GetDeliveryUseCaseTest {
         assertEquals(
             minDeliveryAmount,
             (res.exceptionOrNull() as MinimumOrderAmountNotReachedException).minDeliveryAmount,
-            0.001
+            0.001,
         )
     }
 
@@ -182,16 +188,16 @@ class GetDeliveryUseCaseTest {
     fun should_throw_no_delivery_options() = runTest {
         // Given
         given(shoppingCartRepository.getCartsSnapshot()).willReturn(
-            com.intermarche.moninter.domain.cart.Data.cartSnapshot
+            com.intermarche.moninter.domain.cart.Data.cartSnapshot,
         )
         given(deliveriesRepository.getDeliveries(any(), any(), any()))
             .willReturn(
                 Result.success(
                     deliveriesFixtures.copy(
                         itmDeliveryMethods = deliveriesFixtures
-                            .itmDeliveryMethods?.copy(deliveryMethods = mapOf())
-                    )
-                )
+                            .itmDeliveryMethods?.copy(deliveryMethods = mapOf()),
+                    ),
+                ),
             )
 
         // When
@@ -244,13 +250,13 @@ class GetDeliveryUseCaseTest {
                     .setDeliveryMethodFixture(
                         deliveryMethodFixture
                             .deliveryTypeFixture(DeliveryType.DRIVE)
-                            .minAmountFixture(minAmount1)
+                            .minAmountFixture(minAmount1),
                     )
                     .setDeliveryMethodFixture(
                         shippingMethodFixture
-                            .minAmountFixture(minAmount2)
-                    )
-            )
+                            .minAmountFixture(minAmount2),
+                    ),
+            ),
         )
 
         // When
@@ -260,7 +266,7 @@ class GetDeliveryUseCaseTest {
         assertTrue(res.isSuccess)
         assertNull(
             res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
-                ?.get(Store.AccessMode.DRIVE)?.error
+                ?.get(Store.AccessMode.DRIVE)?.error,
         )
 
         val error = (
@@ -284,13 +290,13 @@ class GetDeliveryUseCaseTest {
             Result.success(
                 deliveriesFixtures.setDeliveryMethodFixture(
                     deliveryMethodFixture
-                        .deliveryTypeFixture(DeliveryType.DRIVE)
+                        .deliveryTypeFixture(DeliveryType.DRIVE),
                 )
                     .setDeliveryMethodFixture(
                         shippingMethodFixture
-                            .copy(serviceStatus = DeliveryMethod.ServiceStatus.TEMPORARILY_UNAVAILABLE)
-                    )
-            )
+                            .copy(serviceStatus = DeliveryMethod.ServiceStatus.TEMPORARILY_UNAVAILABLE),
+                    ),
+            ),
         )
 
         // When
@@ -300,12 +306,12 @@ class GetDeliveryUseCaseTest {
         assertTrue(res.isSuccess)
         assertNull(
             res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
-                ?.get(Store.AccessMode.DRIVE)?.error
+                ?.get(Store.AccessMode.DRIVE)?.error,
         )
 
         assertNotNull(
             res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
-                ?.get(Store.AccessMode.SHIPPING)?.error as? DeliveryMethod.Error.Unavailable
+                ?.get(Store.AccessMode.SHIPPING)?.error as? DeliveryMethod.Error.Unavailable,
         )
     }
 
@@ -318,16 +324,16 @@ class GetDeliveryUseCaseTest {
             Result.success(
                 deliveriesFixtures.setDeliveryMethodFixture(
                     deliveryMethodFixture
-                        .deliveryTypeFixture(DeliveryType.DRIVE)
+                        .deliveryTypeFixture(DeliveryType.DRIVE),
                 )
                     .setDeliveryMethodFixture(
                         shippingMethodFixture.timeSlotsFixtures(
                             listOf(
-                                timeSlotFixture.unavailableFixture()
-                            )
-                        )
-                    )
-            )
+                                timeSlotFixture.unavailableFixture(),
+                            ),
+                        ),
+                    ),
+            ),
         )
 
         // When
@@ -337,12 +343,12 @@ class GetDeliveryUseCaseTest {
         assertTrue(res.isSuccess)
         assertNull(
             res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
-                ?.get(Store.AccessMode.DRIVE)?.error
+                ?.get(Store.AccessMode.DRIVE)?.error,
         )
 
         assertNotNull(
             res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
-                ?.get(Store.AccessMode.SHIPPING)?.error as? DeliveryMethod.Error.Full
+                ?.get(Store.AccessMode.SHIPPING)?.error as? DeliveryMethod.Error.Full,
         )
     }
 
@@ -355,9 +361,9 @@ class GetDeliveryUseCaseTest {
         given(deliveriesRepository.getDeliveries(any(), any(), any())).willReturn(
             Result.success(
                 deliveriesFixtures.setDeliveryMethodFixture(
-                    deliveryMethodFixture.deliveryTypeFixture(DeliveryType.DRIVE)
-                )
-            )
+                    deliveryMethodFixture.deliveryTypeFixture(DeliveryType.DRIVE),
+                ),
+            ),
         )
 
         // When
@@ -378,13 +384,13 @@ class GetDeliveryUseCaseTest {
             .willReturn(true)
 
         given(userAddressRepository.getUserAddresses(eq(true))).willReturn(
-            Single.just(userAddressesFixture)
+            Single.just(userAddressesFixture),
         )
 
         given(deliveriesRepository.getDeliveries(any(), any(), any())).willReturn(
             Result.success(
-                deliveriesFixtures.setDeliveryMethodFixture(shippingMethodFixture)
-            )
+                deliveriesFixtures.setDeliveryMethodFixture(shippingMethodFixture),
+            ),
         )
 
         // When
@@ -405,13 +411,13 @@ class GetDeliveryUseCaseTest {
             .willReturn(true)
 
         given(userAddressRepository.getUserAddresses(eq(true))).willReturn(
-            Single.just(UserAddresses(emptyList(), emptyList()))
+            Single.just(UserAddresses(emptyList(), emptyList())),
         )
 
         given(deliveriesRepository.getDeliveries(any(), any(), any())).willReturn(
             Result.success(
-                deliveriesFixtures.setDeliveryMethodFixture(shippingMethodFixture)
-            )
+                deliveriesFixtures.setDeliveryMethodFixture(shippingMethodFixture),
+            ),
         )
 
         // When
@@ -421,11 +427,11 @@ class GetDeliveryUseCaseTest {
         assertTrue(res.isSuccess)
         assertNull(
             res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
-                ?.get(Store.AccessMode.SHIPPING)?.shippingAddress
+                ?.get(Store.AccessMode.SHIPPING)?.shippingAddress,
         )
         assertNotNull(
             res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
-                ?.get(Store.AccessMode.SHIPPING)?.error as? DeliveryMethod.Error.NoShippingAddress
+                ?.get(Store.AccessMode.SHIPPING)?.error as? DeliveryMethod.Error.NoShippingAddress,
         )
     }
 
@@ -435,13 +441,13 @@ class GetDeliveryUseCaseTest {
             .willReturn(true)
 
         given(userAddressRepository.getUserAddresses(eq(true))).willReturn(
-            Single.error(Exception())
+            Single.error(Exception()),
         )
 
         given(deliveriesRepository.getDeliveries(any(), any(), any())).willReturn(
             Result.success(
-                deliveriesFixtures.setDeliveryMethodFixture(shippingMethodFixture)
-            )
+                deliveriesFixtures.setDeliveryMethodFixture(shippingMethodFixture),
+            ),
         )
 
         // When
@@ -451,11 +457,11 @@ class GetDeliveryUseCaseTest {
         assertTrue(res.isSuccess)
         assertNull(
             res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
-                ?.get(Store.AccessMode.SHIPPING)?.shippingAddress
+                ?.get(Store.AccessMode.SHIPPING)?.shippingAddress,
         )
         assertNotNull(
             res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
-                ?.get(Store.AccessMode.SHIPPING)?.error as? DeliveryMethod.Error.Unavailable
+                ?.get(Store.AccessMode.SHIPPING)?.error as? DeliveryMethod.Error.Unavailable,
         )
     }
 
@@ -465,19 +471,19 @@ class GetDeliveryUseCaseTest {
             .willReturn(true)
 
         given(userAddressRepository.getUserAddresses(eq(true))).willReturn(
-            Single.just(UserAddresses(emptyList(), listOf(userAddressFixture.fixtureInvalid())))
+            Single.just(UserAddresses(emptyList(), listOf(userAddressFixture.fixtureInvalid()))),
         )
 
         given(deliveriesRepository.getDeliveries(any(), any(), any())).willReturn(
             Result.success(
-                deliveriesFixtures.setDeliveryMethodFixture(shippingMethodFixture)
-            )
+                deliveriesFixtures.setDeliveryMethodFixture(shippingMethodFixture),
+            ),
         )
 
         given(geolocationRepository.addressAutoComplete(any(), any())).willReturn(
             Result.success(
-                listOf(addressAutoCompleteFixture)
-            )
+                listOf(addressAutoCompleteFixture),
+            ),
         )
 
         // When
@@ -487,7 +493,7 @@ class GetDeliveryUseCaseTest {
         assertTrue(res.isSuccess)
         assertNotNull(
             res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
-                ?.get(Store.AccessMode.SHIPPING)?.shippingAddress
+                ?.get(Store.AccessMode.SHIPPING)?.shippingAddress,
         )
         val error = (
             res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
@@ -507,13 +513,13 @@ class GetDeliveryUseCaseTest {
             Result.success(
                 deliveriesFixtures.setDeliveryMethodFixture(
                     shippingMethodFixture
-                        .copy(serviceStatus = DeliveryMethod.ServiceStatus.IS_NOT_SERVED)
-                )
-            )
+                        .copy(serviceStatus = DeliveryMethod.ServiceStatus.IS_NOT_SERVED),
+                ),
+            ),
         )
 
         given(userAddressRepository.getUserAddresses(eq(true))).willReturn(
-            Single.just(userAddressesFixture)
+            Single.just(userAddressesFixture),
         )
         // When
         val res = useCase.getDeliveries()
@@ -523,7 +529,7 @@ class GetDeliveryUseCaseTest {
 
         assertNotNull(
             res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
-                ?.get(Store.AccessMode.SHIPPING)?.error as? DeliveryMethod.Error.ShippingAddressNotServed
+                ?.get(Store.AccessMode.SHIPPING)?.error as? DeliveryMethod.Error.ShippingAddressNotServed,
         )
 
         val shippingAddress = res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
@@ -541,17 +547,17 @@ class GetDeliveryUseCaseTest {
         val cumbersomeItems = listOf(
             itemFixture.productFixture(
                 productFixture.copy(
-                    isCumbersome = true
-                )
-            )
+                    isCumbersome = true,
+                ),
+            ),
         )
 
         given(deliveriesRepository.getDeliveries(any(), any(), any())).willReturn(
             Result.success(
                 deliveriesFixtures.setDeliveryMethodFixture(
-                    deliveryMethodFixture.deliveryTypeFixture(DeliveryType.DRIVE24)
-                ).setItmCartFixture(itmCartFixture.copy(items = cumbersomeItems))
-            )
+                    deliveryMethodFixture.deliveryTypeFixture(DeliveryType.DRIVE24),
+                ).setItmCartFixture(itmCartFixture.copy(items = cumbersomeItems)),
+            ),
         )
 
         // When
@@ -571,7 +577,7 @@ class GetDeliveryUseCaseTest {
             .willReturn(true)
 
         given(userAddressRepository.getUserAddresses(eq(true))).willReturn(
-            Single.just(userAddressesFixture)
+            Single.just(userAddressesFixture),
         )
 
         given(deliveriesRepository.getDeliveries(any(), any(), any())).willReturn(
@@ -581,8 +587,8 @@ class GetDeliveryUseCaseTest {
                         .setConflictFixture(CheckoutConflicts(servicePromoUnavailable = listOf("123"))),
                     errorBody = null,
                     throwable = Exception(),
-                )
-            )
+                ),
+            ),
         )
 
         // When
@@ -605,7 +611,7 @@ class GetDeliveryUseCaseTest {
             .willReturn(true)
 
         given(userAddressRepository.getUserAddresses(eq(true))).willReturn(
-            Single.just(userAddressesFixture)
+            Single.just(userAddressesFixture),
         )
 
         given(deliveriesRepository.getDeliveries(any(), any(), any())).willReturn(
@@ -615,8 +621,8 @@ class GetDeliveryUseCaseTest {
                         .setConflictFixture(CheckoutConflicts(invalidAdvantagesProducts = listOf("123"))),
                     errorBody = null,
                     throwable = Exception(),
-                )
-            )
+                ),
+            ),
         )
 
         // When

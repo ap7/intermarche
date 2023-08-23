@@ -5,7 +5,8 @@ import androidx.annotation.Keep
 @Keep
 enum class StoreType(val value: Int) {
     DRIVE(0),
-    LOYALTY(1);
+    LOYALTY(1),
+    ;
 
     companion object {
         private val map = values().associateBy(StoreType::value)

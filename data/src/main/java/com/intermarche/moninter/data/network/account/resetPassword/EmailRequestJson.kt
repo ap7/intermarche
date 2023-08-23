@@ -9,5 +9,5 @@ data class EmailRequestJson(@SerializedName("email") val email: String)
 @Keep
 data class NewPasswordRequestJson(
     @SerializedName("token") val token: String,
-    @SerializedName("password") val password: String
+    @SerializedName("password") val password: String,
 )

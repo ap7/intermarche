@@ -12,7 +12,7 @@ data class AccountCreationRequestJson(
     @SerializedName("credentials") val credentials: CredentialsJson?,
     @SerializedName("contact") val contact: ContactJson?,
     @SerializedName("optins") val optins: NewAccountJson.OptinsJson?,
-    @SerializedName("optouts") val optouts: NewAccountJson.OptoutsJson?
+    @SerializedName("optouts") val optouts: NewAccountJson.OptoutsJson?,
 )
 
 @Keep
@@ -26,20 +26,20 @@ data class IdentityJson(
     @SerializedName("siren") val siren: String?,
     @SerializedName("loyaltyCardId") val loyaltyCardId: String?,
     @SerializedName("createLoyaltyCard") val createLoyaltyCard: Boolean?,
-    @SerializedName("nif") val nif: String?
+    @SerializedName("nif") val nif: String?,
 )
 
 @Keep
 data class CredentialsJson(
     @SerializedName("email") val email: String?,
-    @SerializedName("password") val password: String?
+    @SerializedName("password") val password: String?,
 )
 
 @Keep
 data class ContactJson(
     @SerializedName("phoneNumber") val phoneNumber: String?,
     @SerializedName("mobileNumber") val mobileNumber: String?,
-    @SerializedName("address") val addressJson: ContactAddressJson?
+    @SerializedName("address") val addressJson: ContactAddressJson?,
 )
 
 @Keep
@@ -50,5 +50,5 @@ data class ContactAddressJson(
     @SerializedName("line4") val sublocality: String?,
     @SerializedName("city") val city: String?,
     @SerializedName("country") val country: String?,
-    @SerializedName("zipCode") val postalCode: String?
+    @SerializedName("zipCode") val postalCode: String?,
 )

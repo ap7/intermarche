@@ -9,5 +9,5 @@ data class LoyaltyActivationOptin(
     val mail: Boolean?,
     val groupement: Boolean?,
     val shareDetails: Boolean?,
-    val phone: Boolean? = false
+    val phone: Boolean? = false,
 )

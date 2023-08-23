@@ -13,7 +13,7 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.ADD_TO_CART_FROM.HISTORIC
+import com.intermarche.moninter.analytics.AddToCartFrom.HISTORIC
 import com.intermarche.moninter.analytics.OrderHistoryAnalyticsKeys.MoreMenuAction
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -41,9 +41,9 @@ import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import javax.inject.Inject
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import javax.inject.Inject
 
 class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
 
@@ -66,7 +66,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
             rootView.findViewById(R.id.order_details_list),
             isEcomAvailable,
             this::showCancellationDialog,
-            this::showOrderDialog
+            this::showOrderDialog,
         )
     }
 
@@ -86,7 +86,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
             setDisplayHomeAsUpEnabled(true)
             title = getString(
                 R.string.order_details_activity_title,
-                orderId
+                orderId,
             )
         }
         toolbar?.setNavigationOnClickListener { finish() }
@@ -104,7 +104,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
                         orderId?.let {
                             viewModel.fetchOrderDetails(it)
                         }
-                    }
+                    },
                 )
             }
         }
@@ -121,7 +121,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
                     loader.go()
                     viewManager.setData(
                         it.data,
-                        remoteOrderStatusConfigUseCase.remoteOrderStatusConfig
+                        remoteOrderStatusConfigUseCase.remoteOrderStatusConfig,
                     )
                 }
 
@@ -141,7 +141,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
                 Timber.e(it)
                 CrashlyticsExceptionReporter.reportNotFatalException(
                     it,
-                    "${this::class.java.simpleName}.isEcommerceAvailable()"
+                    "${this::class.java.simpleName}.isEcommerceAvailable()",
                 )
             })
 
@@ -162,7 +162,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
                             messageRes = R.string.error_ws,
                             actionLabelRes = R.string.ok,
                             duration = Snackbar.LENGTH_LONG,
-                            snackbarType = SnackbarType.ERROR
+                            snackbarType = SnackbarType.ERROR,
                         ) { it.dismiss() }
 
                         is OrderDetailEventType.ShareInvoiceFile ->
@@ -196,11 +196,11 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
             .subscribe({
                 tagManager.tagEvent(
                     appellant = getString(R.string.interaction_cancel_order),
-                    eventLabel = orderNumber
+                    eventLabel = orderNumber,
                 )
                 setResult(
                     Activity.RESULT_OK,
-                    Intent().putExtra(EXTRA_ORDER_CANCELED_RESULT, OrderType.ITM())
+                    Intent().putExtra(EXTRA_ORDER_CANCELED_RESULT, OrderType.ITM()),
                 )
                 finish()
             }, { showCancellationFailedSnackBar() })
@@ -237,12 +237,13 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
         else -> super.onOptionsItemSelected(item)
     }
 
+    /* location still missing in WS*/
     private fun addReminder(order: OrderPlaced) {
         addEventToCalendar(
             title = getString(R.string.itm_order_reminder_event_title),
             startDate = order.pickupTimeSlot?.start,
             endDate = order.pickupTimeSlot?.end,
-            location = null /* Still missing in WS*/
+            location = null,
         )
     }
 
@@ -261,7 +262,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
     private fun showCancellationFailedSnackBar() {
         displaySnackbar(
             messageRes = R.string.order_details_cancellation_failed,
-            duration = Snackbar.LENGTH_LONG
+            duration = Snackbar.LENGTH_LONG,
         )
     }
 
@@ -281,7 +282,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
 
         disposables += Observable.zip(
             availableProductsNumber,
-            availableProductsTotalPrice
+            availableProductsTotalPrice,
         ) { availableProductNumber: Int, productsTotalPrice: Double ->
             Pair(availableProductNumber, productsTotalPrice)
         }.subscribe({ (availableProductNumber: Int, productsTotalPrice: Double) ->
@@ -291,14 +292,14 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
                 showRelaunchOrderDialog(
                     order,
                     availableProductNumber,
-                    productsTotalPrice
+                    productsTotalPrice,
                 )
             }
         }, {
             Timber.e(it)
             CrashlyticsExceptionReporter.reportNotFatalException(
                 it,
-                "${this::class.java.simpleName}.Observable.zip()"
+                "${this::class.java.simpleName}.Observable.zip()",
             )
         })
     }
@@ -316,7 +317,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
     private fun showRelaunchOrderDialog(
         order: OrderPlaced,
         availableProductNumber: Int,
-        productsTotalPrice: Double
+        productsTotalPrice: Double,
     ) {
         val allProductsNumber = order.itemCount
         dialog = showAlertDialog {
@@ -326,8 +327,8 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
                     R.string.order_relaunch_product_alert_message,
                     availableProductNumber.toString(),
                     allProductsNumber.toString(),
-                    productsTotalPrice.toString()
-                ).toHtmlSpanned()
+                    productsTotalPrice.toString(),
+                ).toHtmlSpanned(),
             )
             setPositiveButton(R.string.order_relaunch_poduct_add_all) { dialog, _ ->
                 dialog.dismiss()
@@ -346,7 +347,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
                     product = product,
                     newQuantity = quantity,
                     oldQuantity = 0,
-                    from = HISTORIC
+                    from = HISTORIC,
                 )
             }
         } catch (e: Exception) {
@@ -358,7 +359,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
             Activity.RESULT_OK,
             Intent().apply {
                 putExtra(EXTRA_SYNC_CART_RESULT, true)
-            }
+            },
         )
         finish()
     }

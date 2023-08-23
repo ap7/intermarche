@@ -9,8 +9,8 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_DISCOUNT
-import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_SHOP
+import com.intermarche.moninter.domain.advertisement.LuckyCartPageType.PAGE_DISCOUNT
+import com.intermarche.moninter.domain.advertisement.LuckyCartPageType.PAGE_SHOP
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.product.Product
@@ -58,7 +58,7 @@ class ShopViewModelFactory(
     private val tagContext: TagContext,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val retailMediaUseCase: RetailMediaUseCase,
-    private val consentManager: ConsentManager
+    private val consentManager: ConsentManager,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return ShopViewModel(
@@ -69,7 +69,7 @@ class ShopViewModelFactory(
             tagContext = tagContext,
             quantityUpdateUseCase = quantityUpdateUseCase,
             retailMediaUseCase = retailMediaUseCase,
-            consentManager = consentManager
+            consentManager = consentManager,
         ) as T
     }
 }
@@ -84,7 +84,7 @@ class ShopViewModel(
     quantityUpdateUseCase: QuantityUpdateUseCase,
     private val retailMediaUseCase: RetailMediaUseCase,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    private val consentManager: ConsentManager
+    private val consentManager: ConsentManager,
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext, backgroundDispatcher) {
 
     private val retry = PublishRelay.create<Unit>()
@@ -120,7 +120,7 @@ class ShopViewModel(
     fun observeShop(
         shopId: String,
         imageUrl: String?,
-        scheduler: Scheduler = ItmSchedulers.io()
+        scheduler: Scheduler = ItmSchedulers.io(),
     ): Observable<State<Shop>> {
         return getShopUseCase.execute(shopId, imageUrl)
             .map { shop ->
@@ -154,14 +154,14 @@ class ShopViewModel(
             if (FeatureFlippingConfig.isLuckycartBannerEnabled()) {
                 compositeDisposable +=
                     Single.fromCallable {
-                        consentManager.checkVendor(Vendors.Lucky_cart)
+                        consentManager.checkVendor(Vendors.LUCKY_CART)
                     }.onErrorReturn {
                         false
                     }.flatMap {
                         luckyCartUseCase.getLuckyCartAd(
                             if (isPromoShop) PAGE_DISCOUNT else PAGE_SHOP,
                             categoryId = shopId,
-                            it
+                            it,
                         )
                     }
                         .subscribeOn(ItmSchedulers.io())
@@ -177,7 +177,9 @@ class ShopViewModel(
                         }, {
                             manageBannerImageFallback(imageUrl)
                         })
-            } else manageBannerImageFallback(imageUrl)
+            } else {
+                manageBannerImageFallback(imageUrl)
+            }
         }
     }
 
@@ -200,16 +202,16 @@ class ShopViewModel(
                     _redirectToProspectus.emit(
                         RedirectProspectusData(
                             prospectusTitle = specificPros.name,
-                            prospectusId = specificPros.catalogId
-                        )
+                            prospectusId = specificPros.catalogId,
+                        ),
                     )
                 } ?: run {
                     shop.prospectusIdAssociated?.let {
                         _redirectToProspectus.emit(
                             RedirectProspectusData(
                                 prospectusTitle = shop.title,
-                                prospectusId = it
-                            )
+                                prospectusId = it,
+                            ),
                         )
                     } ?: run {
                         bannerImageRedirectionUrl?.let {

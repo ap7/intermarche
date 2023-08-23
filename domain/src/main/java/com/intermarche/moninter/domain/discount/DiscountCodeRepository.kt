@@ -7,7 +7,7 @@ interface DiscountCodeRepository {
     fun validateDiscountCode(
         accountId: String,
         discountCode: String,
-        deliveryType: DeliveryType?
+        deliveryType: DeliveryType?,
     ): Single<BenefitCode>
 
     fun getCodes(accountId: String): Single<List<BenefitCode>>

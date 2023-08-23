@@ -7,7 +7,7 @@ internal fun ApplicationJson.toVersionInfos() = AppVersionInfos(
     status = toStatus(),
     lastAppVersion = lastAvailableVersion,
     lastAppUrl = lastAvailableVersionUrl,
-    message = update?.let { AppVersionInfos.Message(it.title, it.message) }
+    message = update?.let { AppVersionInfos.Message(it.title, it.message) },
 )
 
 private fun ApplicationJson.toStatus() = when (status) {

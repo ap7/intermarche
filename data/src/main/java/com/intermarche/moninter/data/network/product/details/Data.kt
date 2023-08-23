@@ -15,7 +15,7 @@ internal object Data {
                 "Brandade de Morue Parmentier à l'huile d'olive (5%) et aux fines herbes en " +
                 "format individuel.<br>Une petite spécialité gourmande à déguster en solo." +
                 "<br>De la morue finement cuisinée avec de l'huile d'olive et de l'ail." +
-                "<br>Une purée de pommes de terre fondante assaisonnée aux fines herbes."
+                "<br>Une purée de pommes de terre fondante assaisonnée aux fines herbes.",
         ),
         nutritionFacts = ProductNutritionFactsJson(
             energyKCal = 27.0,
@@ -27,7 +27,7 @@ internal object Data {
             protein = "33g",
             salt = "12g",
             starch = "35g",
-            sugar = "10g"
+            sugar = "10g",
         ),
         ingredients = ProductIngredientsJson(
             producer = "Tipiak",
@@ -36,24 +36,25 @@ internal object Data {
             legal = "Ce produit est élaboré à base de poisson, il pourrait donc contenir des " +
                 "arêtes.",
             notice = "Sortez la barquette de l'étui, et pensez bien à ne pas manger le plastique " +
-                "avec, parce que c'est pas bon le plastique."
+                "avec, parce que c'est pas bon le plastique.",
         ),
         origin = mutableMapOf<String, String>(
             "raisedAt" to "Melun",
             "killedAt" to "Fleury Merogis",
             "specie" to "Sauvage",
-            "bornAt" to "France"
+            "bornAt" to "France",
         ),
         vitaminsAndSalts = mapOf(
             "acide poiscaillique" to "25g",
             "urinium" to "18g",
-            "Sel de mer" to "2g"
-        )
+            "Sel de mer" to "2g",
+        ),
     )
     val productExtensionJson = ProductDetailsExtensionJson(
         nutriscore = ProductNutriscoreJson(
-            "0", "label",
-            ProductNutriscoreDetailsJson("ref", 5, "label")
+            "0",
+            "label",
+            ProductNutriscoreDetailsJson("ref", 5, "label"),
         ),
         nutrition = ProductNutritionJson("label", "url", emptyList()),
 
@@ -64,10 +65,10 @@ internal object Data {
                     id = "taxe_copie_privee",
                     value = "1",
                     label = "taxe copie prive",
-                    type = ""
-                )
-            )
-        )
+                    type = "",
+                ),
+            ),
+        ),
     )
     val offerWithPrivateCopyTax = SimilarOfferJson(
         offerId = "1",
@@ -81,7 +82,7 @@ internal object Data {
         benefits = emptyList(),
         bestOffer = true,
         delivery = null,
-        prixBarre = 0.0
+        prixBarre = 0.0,
     )
 
     @Suppress("MaximumLineLength")
@@ -94,7 +95,7 @@ internal object Data {
                     " Brandade de Morue Parmentier à l'huile d'olive (5%) et aux fines herbes " +
                     "en format individuel.<br>Une petite spécialité gourmande à déguster en " +
                     "solo.<br>De la morue finement cuisinée avec de l'huile d'olive et de" +
-                    " l'ail.<br>Une purée de pommes de terre fondante assaisonnée aux fines herbes."
+                    " l'ail.<br>Une purée de pommes de terre fondante assaisonnée aux fines herbes.",
             ),
             nutritionFacts = ProductNutritionFactsJson(
                 energyKCal = 27.0,
@@ -106,7 +107,7 @@ internal object Data {
                 protein = "33g",
                 salt = "12g",
                 starch = "35g",
-                sugar = "10g"
+                sugar = "10g",
             ),
             ingredients = ProductIngredientsJson(
                 producer = "Tipiak",
@@ -115,19 +116,19 @@ internal object Data {
                 legal = "Ce produit est élaboré à base de poisson, il pourrait donc" +
                     " contenir des arêtes.",
                 notice = "Sortez la barquette de l'étui, et pensez bien à ne pas manger " +
-                    "le plastique avec, parce que c'est pas bon le plastique."
+                    "le plastique avec, parce que c'est pas bon le plastique.",
             ),
             origin = mutableMapOf(
                 "raisedAt" to "Melun",
                 "killedAt" to "Fleury Merogis",
                 "specie" to "Sauvage",
-                "bornAt" to "France"
+                "bornAt" to "France",
             ),
             vitaminsAndSalts = mapOf(
                 "acide poiscaillique" to "25g",
                 "urinium" to "18g",
-                "Sel de mer" to "2g"
-            )
+                "Sel de mer" to "2g",
+            ),
         ),
         extension = productExtensionJson,
         productId = "3410280026190",
@@ -146,7 +147,7 @@ internal object Data {
         strikethroughPrice = 0.0,
         imageUrls = listOf(
             "http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/" +
-                "produit/zoom/B148ADF4D74D395AE3F3ACF20B05F394.jpg"
+                "produit/zoom/B148ADF4D74D395AE3F3ACF20B05F394.jpg",
         ),
         minWeight = null,
         stock = 344,
@@ -165,11 +166,11 @@ internal object Data {
             textColor = "#B00020",
             title = "LE MEILLEUR DU QUOTIDIEN AU MEILLEUR PRIX",
             redirectionId = "130589",
-            type = "1332"
+            type = "1332",
         ),
         collectorIcon = "",
         collectorLabel = "",
         productOrigin = "",
-        marketPlace = null
+        marketPlace = null,
     )
 }

@@ -16,7 +16,7 @@ class SignUpCredentialsActivity : SignUpCredentialsBaseActivity() {
         fun createIntent(
             source: Context,
             isFirstStartup: Boolean = false,
-            isFromLoyalty: Boolean = false
+            isFromLoyalty: Boolean = false,
         ) = source.intentFor<SignUpCredentialsActivity>().apply {
             putExtra(ARG_IS_FIRST_STARTUP, isFirstStartup)
             putExtra(ARG_FROM_LOYALTY, isFromLoyalty)
@@ -30,7 +30,7 @@ class SignUpCredentialsActivity : SignUpCredentialsBaseActivity() {
                 Intent().apply {
                     putExtra(EMAIL_ARG, viewModel.form.email)
                     putExtra(PASSWORD_ARG, viewModel.form.password)
-                }
+                },
             )
             finish()
         } else {

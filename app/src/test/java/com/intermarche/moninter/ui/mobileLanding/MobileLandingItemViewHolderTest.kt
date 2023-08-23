@@ -32,11 +32,11 @@ class MobileLandingItemViewHolderTest {
                     subTexts = listOf(
                         SubText(
                             text = "subtext",
-                            style = MobileLandingItemStyle(fontWegiht = MobileLandingItemStyle.FontWeight.BOLD)
-                        )
-                    )
+                            style = MobileLandingItemStyle(fontWegiht = MobileLandingItemStyle.FontWeight.BOLD),
+                        ),
+                    ),
                 ),
-                backgroundDispatcher = UnconfinedTestDispatcher()
+                backgroundDispatcher = UnconfinedTestDispatcher(),
             )
             delay(100)
             Truth.assertThat(mobileLandingItemViewHolder.text.get())
@@ -57,12 +57,12 @@ class MobileLandingItemViewHolderTest {
                             text = "subtext",
                             style = MobileLandingItemStyle(
                                 fontWegiht = MobileLandingItemStyle.FontWeight.BOLD,
-                                color = "#0ED01Z"
-                            )
-                        )
-                    )
+                                color = "#0ED01Z",
+                            ),
+                        ),
+                    ),
                 ),
-                backgroundDispatcher = UnconfinedTestDispatcher()
+                backgroundDispatcher = UnconfinedTestDispatcher(),
             )
             delay(100)
             Truth.assertThat(mobileLandingItemViewHolder.text.get())
@@ -82,12 +82,12 @@ class MobileLandingItemViewHolderTest {
                         SubText(
                             text = "subtext",
                             style = MobileLandingItemStyle(
-                                color = "#0ED01Z"
-                            )
-                        )
-                    )
+                                color = "#0ED01Z",
+                            ),
+                        ),
+                    ),
                 ),
-                backgroundDispatcher = UnconfinedTestDispatcher()
+                backgroundDispatcher = UnconfinedTestDispatcher(),
             )
             delay(100)
             Truth.assertThat(mobileLandingItemViewHolder.text.get())

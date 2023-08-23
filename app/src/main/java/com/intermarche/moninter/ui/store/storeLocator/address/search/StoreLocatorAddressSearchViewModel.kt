@@ -31,7 +31,7 @@ class StoreLocatorAddressSearchViewModel(
     private val searchDelegate: SearchStoreDelegate,
     private val usesCase: SearchAddressSuggestionUsesCase,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel(), SearchStoreDelegate by searchDelegate {
 
     private val _addressSearchState = MutableStateFlow(SearchAutocompleteAddressUiState())
@@ -40,11 +40,12 @@ class StoreLocatorAddressSearchViewModel(
     init {
         when (val lastSearch = searchDelegate.currentUserSearch().value) {
             StoreLocatorSearch.None, is StoreLocatorSearch.AroundMeSearch,
-            is StoreLocatorSearch.SearchByZone -> Unit
+            is StoreLocatorSearch.SearchByZone,
+            -> Unit
             is StoreLocatorSearch.AddressSearch -> {
                 _addressSearchState.update {
                     it.copy(
-                        currentSearchInput = lastSearch.address
+                        currentSearchInput = lastSearch.address,
                     )
                 }
             }
@@ -75,7 +76,7 @@ class StoreLocatorAddressSearchViewModel(
                         isInEditMode = false,
                         searchSuggestions = suggestions.distinctBy { suggestionItem ->
                             suggestionItem.name
-                        }
+                        },
                     )
                 }
             }.flowOn(backgroundDispatcher).launchIn(viewModelScope)
@@ -85,13 +86,13 @@ class StoreLocatorAddressSearchViewModel(
 class StoreLocatorAddressSearchViewModelFactory @AssistedInject constructor(
     @Assisted
     private val searchDelegate: SearchStoreDelegate,
-    private val usesCase: SearchAddressSuggestionUsesCase
+    private val usesCase: SearchAddressSuggestionUsesCase,
 ) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return StoreLocatorAddressSearchViewModel(
             searchDelegate = searchDelegate,
-            usesCase = usesCase
+            usesCase = usesCase,
         ) as T
     }
 }

@@ -4,5 +4,5 @@ import androidx.annotation.Keep
 
 @Keep
 data class AuthProfile(
-    val accountId: String
+    val accountId: String,
 )

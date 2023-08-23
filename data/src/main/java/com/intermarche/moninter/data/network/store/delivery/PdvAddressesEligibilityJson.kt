@@ -5,12 +5,12 @@ import com.google.gson.annotations.SerializedName
 
 @Keep
 data class PdvAddressesEligibilityRequestJson(
-    @SerializedName("addresses") val addresses: List<AddressInfoJson>
+    @SerializedName("addresses") val addresses: List<AddressInfoJson>,
 )
 
 @Keep
 data class PdvAddressesEligibilityResponseJson(
-    @SerializedName("addresses") val addresses: List<PdvAddressesEligibilityJson>
+    @SerializedName("addresses") val addresses: List<PdvAddressesEligibilityJson>,
 )
 
 @Keep
@@ -23,5 +23,5 @@ data class AddressInfoJson(
 @Keep
 data class PdvAddressesEligibilityJson(
     @SerializedName("id") val id: Int,
-    @SerializedName("eligible") val isEligible: Boolean
+    @SerializedName("eligible") val isEligible: Boolean,
 )

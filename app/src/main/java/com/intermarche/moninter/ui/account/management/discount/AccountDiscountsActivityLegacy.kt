@@ -18,7 +18,7 @@ import javax.inject.Inject
 
 class AccountDiscountsActivityLegacy :
     BaseActivity(
-        layoutId = R.layout.account_discount_activity_legacy
+        layoutId = R.layout.account_discount_activity_legacy,
     ),
     AccountDiscountsViewModel.Listener {
 
@@ -31,7 +31,7 @@ class AccountDiscountsActivityLegacy :
 
         fun createIntent(
             context: Context,
-            argument: DiscountLegacyFragmentDisplay = DiscountLegacyFragmentDisplay.MainDiscount
+            argument: DiscountLegacyFragmentDisplay = DiscountLegacyFragmentDisplay.MainDiscount,
         ): Intent =
             context.intentFor<AccountDiscountsActivityLegacy>().apply {
                 putExtra(KEY_PARAMETER, argument)
@@ -69,7 +69,7 @@ class AccountDiscountsActivityLegacy :
                     supportFragmentManager.beginTransaction()
                         .replace(
                             R.id.fragment_placeholder,
-                            AccountDiscountCodesFragment.newInstance()
+                            AccountDiscountCodesFragment.newInstance(),
                         )
                         .commit()
                 }
@@ -83,7 +83,9 @@ class AccountDiscountsActivityLegacy :
         return if (item.itemId == android.R.id.home) {
             onBackPressed()
             true
-        } else return super.onOptionsItemSelected(item)
+        } else {
+            return super.onOptionsItemSelected(item)
+        }
     }
 
     override fun onBackPressed() {
@@ -121,7 +123,7 @@ class AccountDiscountsActivityLegacy :
                 R.anim.slide_in_left,
                 R.anim.slide_out_left,
                 R.anim.slide_in_right,
-                R.anim.slide_out_right
+                R.anim.slide_out_right,
             )
             .replace(R.id.fragment_placeholder, AccountCouponsFragment.newInstance())
             .addToBackStack(null)
@@ -134,7 +136,7 @@ class AccountDiscountsActivityLegacy :
                 R.anim.slide_in_left,
                 R.anim.slide_out_left,
                 R.anim.slide_in_right,
-                R.anim.slide_out_right
+                R.anim.slide_out_right,
             )
             .replace(R.id.fragment_placeholder, AccountDiscountCodesFragment.newInstance())
             .addToBackStack(null)
@@ -147,11 +149,11 @@ class AccountDiscountsActivityLegacy :
                 R.anim.slide_in_left,
                 R.anim.slide_out_left,
                 R.anim.slide_in_right,
-                R.anim.slide_out_right
+                R.anim.slide_out_right,
             )
             .replace(
                 R.id.fragment_placeholder,
-                AccountDiscountCodeDetailsFragment.newInstance(code)
+                AccountDiscountCodeDetailsFragment.newInstance(code),
             )
             .addToBackStack(null)
             .commit()
@@ -161,7 +163,7 @@ class AccountDiscountsActivityLegacy :
         displaySnackbar(
             messageString = throwable.toCommonErrorString(resources, true),
             duration = Snackbar.LENGTH_LONG,
-            view = findViewById(R.id.coordinator)
+            view = findViewById(R.id.coordinator),
         )
     }
 }
@@ -169,5 +171,5 @@ class AccountDiscountsActivityLegacy :
 enum class DiscountLegacyFragmentDisplay {
     MainDiscount,
     Coupons,
-    Codes
+    Codes,
 }

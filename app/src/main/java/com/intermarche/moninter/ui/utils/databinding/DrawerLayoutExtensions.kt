@@ -12,10 +12,13 @@ import androidx.drawerlayout.widget.DrawerLayout.DrawerListener
 fun openDrawerLayout(
     drawerLayout: DrawerLayout,
     isOpen: Boolean,
-    changeEvent: InverseBindingListener?
+    changeEvent: InverseBindingListener?,
 ) {
-    if (isOpen) drawerLayout.openDrawer(GravityCompat.END)
-    else drawerLayout.closeDrawer(GravityCompat.END)
+    if (isOpen) {
+        drawerLayout.openDrawer(GravityCompat.END)
+    } else {
+        drawerLayout.closeDrawer(GravityCompat.END)
+    }
 
     changeEvent?.run {
         drawerLayout.addDrawerListener(object : DrawerListener {

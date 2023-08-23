@@ -4,28 +4,28 @@ import android.os.Parcelable
 import androidx.annotation.Keep
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevel
-import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
-import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.CHAQUE_JOUR
-import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_HEURES
-import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
+import com.intermarche.moninter.domain.product.details.FlashSaleType.CHAQUE_JOUR
+import com.intermarche.moninter.domain.product.details.FlashSaleType.PLUSIEURS_HEURES
+import com.intermarche.moninter.domain.product.details.FlashSaleType.PLUSIEURS_JOURS
+import com.intermarche.moninter.domain.product.details.ScoreInnitType.STANDARD
 import kotlinx.parcelize.Parcelize
 import org.threeten.bp.ZonedDateTime
 
 @Keep
-enum class SCORE_INNIT_TYPE(val typeTag: String) {
+enum class ScoreInnitType(val typeTag: String) {
     STANDARD("0"), CUSTOM("1")
 }
 
 open class BaseScoreInnitObject(
     open val standardProductScoreInnit: ProductScoreInnit? = null,
-    open val customProductScoreInnit: ProductScoreInnit? = null
+    open val customProductScoreInnit: ProductScoreInnit? = null,
 ) {
     fun getScoreInnit(): ProductScoreInnit? {
         return customProductScoreInnit ?: standardProductScoreInnit
     }
 
-    fun getScoreInnitType(): SCORE_INNIT_TYPE {
-        return if (customProductScoreInnit != null) SCORE_INNIT_TYPE.CUSTOM else STANDARD
+    fun getScoreInnitType(): ScoreInnitType {
+        return if (customProductScoreInnit != null) ScoreInnitType.CUSTOM else STANDARD
     }
 }
 
@@ -60,7 +60,7 @@ data class ProductDetails(
 data class ProductNutriscore(
     val id: String?,
     val label: String?,
-    val details: ProductNutriscoreDetails?
+    val details: ProductNutriscoreDetails?,
 ) : Parcelable
 
 @Parcelize
@@ -68,7 +68,7 @@ data class ProductNutriscore(
 data class ProductNutriscoreDetails(
     val referenceUnit: String,
     val percentage: Int,
-    val label: String
+    val label: String,
 ) : Parcelable
 
 @Parcelize
@@ -80,7 +80,7 @@ data class ProductInfo(
     val notice: String?,
     val producer: String?,
     val legal: String?,
-    val allergens: List<String>?
+    val allergens: List<String>?,
 ) : Parcelable
 
 @Parcelize
@@ -95,14 +95,14 @@ data class NutritionFacts(
     val protein: String?,
     val fibers: String?,
     val polyols: String?,
-    val fat: String?
+    val fat: String?,
 ) : Parcelable
 
 @Parcelize
 @Keep
 data class SponsoredShop(
     val label: String,
-    val shopId: String
+    val shopId: String,
 ) : Parcelable
 
 @Parcelize
@@ -110,7 +110,7 @@ data class SponsoredShop(
 data class ProductInformations(
     val label: String?,
     val pictoUrl: String?,
-    val sections: List<ProductInfoSection>?
+    val sections: List<ProductInfoSection>?,
 ) : Parcelable
 
 @Parcelize
@@ -119,7 +119,7 @@ data class ProductInfoSection(
     val id: String,
     val type: String,
     val label: String,
-    val value: String
+    val value: String,
 ) : Parcelable {
     companion object {
         const val ALLERGENE_ID = "allergenes"
@@ -131,7 +131,7 @@ data class ProductInfoSection(
 data class ProductNutrition(
     val label: String?,
     val pictoUrl: String?,
-    val sections: List<ProductNutritionSection>?
+    val sections: List<ProductNutritionSection>?,
 ) : Parcelable
 
 @Parcelize
@@ -139,7 +139,7 @@ data class ProductNutrition(
 data class ProductNutritionSection(
     val type: String,
     val label: String,
-    val groups: List<List<ProductNutritionSectionValue>>?
+    val groups: List<List<ProductNutritionSectionValue>>?,
 ) : Parcelable
 
 @Parcelize
@@ -147,7 +147,7 @@ data class ProductNutritionSection(
 data class ProductNutritionSectionValue(
     val label: String,
     val value: String,
-    val InnitRating: INNIT_NUTRITION_RATING? = null
+    val InnitRating: InnitNutritionRating? = null,
 ) : Parcelable
 
 @Parcelize
@@ -160,7 +160,7 @@ data class ProductScoreInnit(
     val isBio: Boolean = false,
     val avoidables: List<ProductInnitQualification>? = null,
     val productInnitQualifications: List<ProductInnitQualification>? = null,
-    val ecoScore: String? = null
+    val ecoScore: String? = null,
 ) : Parcelable {
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
@@ -200,7 +200,7 @@ data class ProductInnitQualification(val key: Int, val details: String?) : Parce
 
 @Parcelize
 @Keep
-data class Additive(val name: String, val rating: INNIT_ADDITIVE_RATING, val key: String = "") :
+data class Additive(val name: String, val rating: InnitAdditiveRating, val key: String = "") :
     Parcelable
 
 fun ProductInfo.isNull(): Boolean {
@@ -218,7 +218,7 @@ fun ProductInfo.isNull(): Boolean {
 data class FlashSale(
     val startCalendar: ZonedDateTime?,
     val endCalendar: ZonedDateTime?,
-    val type: TYPE_FLASH_SALE?
+    val type: FlashSaleType?,
 ) : Parcelable {
 
     fun isValid(expirationDate: ZonedDateTime?): Boolean {
@@ -233,18 +233,18 @@ data class FlashSale(
     }
 }
 
-enum class TYPE_FLASH_SALE {
+enum class FlashSaleType {
     PLUSIEURS_JOURS,
     CHAQUE_JOUR,
-    PLUSIEURS_HEURES
+    PLUSIEURS_HEURES,
 }
 
-enum class INNIT_NUTRITION_RATING(val key: String) {
+enum class InnitNutritionRating(val key: String) {
     EXCELLENT("excellent"), GOOD("good"), INSIGNIFICANT("insignificant"),
     OK("ok"), WEAK("weak"), BAD("bad")
 }
 
-enum class INNIT_ADDITIVE_RATING(val key: String) {
+enum class InnitAdditiveRating(val key: String) {
     SAFE("safe"), LOW("low"), MODERATE("moderate"), HIGH("high")
 }
 

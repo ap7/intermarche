@@ -1,6 +1,5 @@
 package com.intermarche.moninter.domain.cart
 
-import com.intermarche.moninter.domain.product.Data as ProductData
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
@@ -21,6 +20,7 @@ import org.mockito.Mockito
 import org.mockito.Mockito.times
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
+import com.intermarche.moninter.domain.product.Data as ProductData
 
 @RunWith(MockitoJUnitRunner::class)
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -79,8 +79,8 @@ class SubstitutionUseCaseTest {
         Mockito.`when`(
             shoppingCartRepository.updateCartSubstitution(
                 ArgumentMatchers.anyBoolean(),
-                any()
-            )
+                any(),
+            ),
         ).thenAnswer {
             assertTrue(it.getArgument<Boolean>(0))
             it.getArgument<() -> Unit>(1).invoke()
@@ -90,8 +90,8 @@ class SubstitutionUseCaseTest {
             shoppingCartRepository.updateSubstitution(
                 any(),
                 ArgumentMatchers.anyBoolean(),
-                any()
-            )
+                any(),
+            ),
         ).thenAnswer {
             when (it.getArgument<Product>(0)) {
                 product2 -> assertFalse(it.getArgument<Boolean>(1))
@@ -130,23 +130,23 @@ class SubstitutionUseCaseTest {
         )
 
         given(shoppingCartRepository.get(product1.itemId!!)).willReturn(
-            product1.toItem(acceptsSubstitution = false)
+            product1.toItem(acceptsSubstitution = false),
         )
 
         given(shoppingCartRepository.get(product2.itemId!!)).willReturn(
-            product2.toItem(acceptsSubstitution = false)
+            product2.toItem(acceptsSubstitution = false),
         )
 
         given(shoppingCartRepository.get(product3.itemId!!)).willReturn(
-            product3.toItem(acceptsSubstitution = true)
+            product3.toItem(acceptsSubstitution = true),
         )
 
         Mockito.`when`(
             shoppingCartRepository.updateSubstitution(
                 any(),
                 ArgumentMatchers.anyBoolean(),
-                any()
-            )
+                any(),
+            ),
         ).thenAnswer {
             when (it.getArgument<Product>(0)) {
                 product1 -> assertTrue(it.getArgument<Boolean>(1))

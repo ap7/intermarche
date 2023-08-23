@@ -1,9 +1,9 @@
 package com.intermarche.moninter.data.util
 
 import android.content.Context
+import timber.log.Timber
 import java.io.FileNotFoundException
 import java.io.InputStream
-import timber.log.Timber
 
 fun readFileFromAssets(context: Context, fileName: String): String? {
     return try {

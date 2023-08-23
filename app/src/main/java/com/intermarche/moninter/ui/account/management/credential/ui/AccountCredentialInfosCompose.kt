@@ -21,17 +21,17 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.State as UiState
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.atoms.ItmTextButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import kotlinx.coroutines.flow.StateFlow
+import com.intermarche.moninter.ui.State as UiState
 
 @Composable
 fun AccountCredentialsInfosScreenCompose(
     uiStateFlow: StateFlow<UiState<List<AccountCredentialItem>>>,
-    actionListener: (AccountCredentialInfosAction) -> Unit = {}
+    actionListener: (AccountCredentialInfosAction) -> Unit = {},
 ) {
     val uiData: State<UiState<List<AccountCredentialItem>>> = uiStateFlow.collectAsStateWithLifecycle()
 
@@ -46,12 +46,12 @@ fun AccountCredentialsInfosScreenCompose(
 @Composable
 fun AccountCredentialsContent(
     accountCredentialItems: List<AccountCredentialItem>,
-    actionListener: (AccountCredentialInfosAction) -> Unit
+    actionListener: (AccountCredentialInfosAction) -> Unit,
 ) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(rememberScrollState()),
     ) {
         accountCredentialItems.forEach { entry ->
             AccountCredentialsItemContent(entry) {
@@ -64,12 +64,12 @@ fun AccountCredentialsContent(
 @Composable
 fun AccountCredentialsItemContent(
     item: AccountCredentialItem,
-    actionListener: (AccountCredentialInfosAction) -> Unit
+    actionListener: (AccountCredentialInfosAction) -> Unit,
 ) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding()
+            .padding(),
     ) {
         Row(
             modifier = Modifier
@@ -77,18 +77,18 @@ fun AccountCredentialsItemContent(
                 .padding(horizontal = 16.dp)
                 .fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(text = stringResource(item.title), style = MaterialTheme.typography.bodyLarge)
             ItmTextButton(
                 labelRes = item.actionLabel,
-                onClick = { actionListener.invoke(item.actionType) }
+                onClick = { actionListener.invoke(item.actionType) },
             )
         }
         Text(
             modifier = Modifier.padding(16.dp),
             text = item.description,
-            style = MaterialTheme.typography.bodyLarge.copy(color = ItmColors.shadeBlack55)
+            style = MaterialTheme.typography.bodyLarge.copy(color = ItmColors.shadeBlack55),
         )
         Divider(color = ItmColors.outline)
     }
@@ -101,7 +101,7 @@ fun PreviewAccountCredentialInfosItem() {
         title = R.string.account_creadential_infos_email_title,
         actionLabel = R.string.account_creadential_infos_email_cta_label,
         description = "test@test.fr",
-        actionType = AccountCredentialInfosAction.NavigateToChangeMail
+        actionType = AccountCredentialInfosAction.NavigateToChangeMail,
     )
     MonInterTheme {
         AccountCredentialsItemContent(fakeData) {

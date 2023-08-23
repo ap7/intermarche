@@ -43,13 +43,13 @@ import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 @Composable
 fun TicketDetailScreen(
     uiState: TicketDetailUiState,
-    listener: (action: TicketDetailActions) -> Unit
+    listener: (action: TicketDetailActions) -> Unit,
 ) {
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(ItmColors.blueGrey)
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(rememberScrollState()),
     ) {
         when (uiState.returnType) {
             TicketDetailReturnType.NONE -> TicketDetailHeader(uiState, listener)
@@ -63,14 +63,14 @@ fun TicketDetailScreen(
 @Composable
 fun TicketDetailHeader(
     uiState: TicketDetailUiState,
-    listener: (action: TicketDetailActions) -> Unit
+    listener: (action: TicketDetailActions) -> Unit,
 ) {
     Column(
         verticalArrangement = spacedBy(8.dp),
         modifier = Modifier
             .fillMaxWidth()
             .background(ItmColors.white)
-            .padding(16.dp)
+            .padding(16.dp),
     ) {
         uiState.storeDetails?.let { store ->
             val annotatedPdv = buildAnnotatedString {
@@ -88,7 +88,7 @@ fun TicketDetailHeader(
             Box(modifier = Modifier.fillMaxWidth()) {
                 TextTitle2(
                     labelAnnotatedString = annotatedPdv,
-                    modifier = Modifier.align(Alignment.CenterStart)
+                    modifier = Modifier.align(Alignment.CenterStart),
                 )
                 uiState.amount?.let {
                     TextDisplay(it, modifier = Modifier.align(Alignment.CenterEnd))
@@ -96,7 +96,7 @@ fun TicketDetailHeader(
             }
             if (store.storeCity.isNotBlank()) {
                 TextContentMR(
-                    "${store.storeAddress}\n" + "${store.storeZipcode} ${store.storeCity}"
+                    "${store.storeAddress}\n" + "${store.storeZipcode} ${store.storeCity}",
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 ItmDivider(modifier = Modifier.fillMaxWidth())
@@ -107,7 +107,7 @@ fun TicketDetailHeader(
                     onClick = { listener.invoke(TicketDetailActions.DownloadTicket(it.source)) },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(8.dp)
+                        .padding(8.dp),
                 )
             }
         }
@@ -117,26 +117,26 @@ fun TicketDetailHeader(
 @Composable
 fun TicketDetailCreditHeader(
     uiState: TicketDetailUiState,
-    listener: (action: TicketDetailActions) -> Unit
+    listener: (action: TicketDetailActions) -> Unit,
 ) {
     Column(
         verticalArrangement = spacedBy(8.dp),
         modifier = Modifier
             .fillMaxWidth()
             .background(ItmColors.white)
-            .padding(16.dp)
+            .padding(16.dp),
     ) {
         uiState.amount?.let {
             TextTitle2(
-                labelString = stringResource(id = R.string.account_tickets_return_detail, it)
+                labelString = stringResource(id = R.string.account_tickets_return_detail, it),
             )
         }
         uiState.headerDetail?.expiration?.let {
             TagWarning(
                 stringResource(
                     id = R.string.account_ticket_download_entry_expire_at,
-                    it
-                )
+                    it,
+                ),
             )
         }
         uiState.headerDetail?.let {
@@ -145,7 +145,7 @@ fun TicketDetailCreditHeader(
                 onClick = { listener.invoke(TicketDetailActions.DownloadTicket(it.source)) },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(8.dp)
+                    .padding(8.dp),
             )
         }
         TextContentMR(labelRes = R.string.account_ticket_download_credit_store)
@@ -159,11 +159,11 @@ fun TicketDetailPaidHeader(uiState: TicketDetailUiState) {
         modifier = Modifier
             .fillMaxWidth()
             .background(ItmColors.white)
-            .padding(16.dp)
+            .padding(16.dp),
     ) {
         uiState.amount?.let {
             TextTitle2(
-                labelString = stringResource(id = R.string.account_tickets_return_paid_detail, it)
+                labelString = stringResource(id = R.string.account_tickets_return_paid_detail, it),
             )
         }
         uiState.storeDetails?.let { store ->
@@ -182,7 +182,7 @@ fun TicketDetailPaidHeader(uiState: TicketDetailUiState) {
             }
             if (store.storeCity.isNotBlank()) {
                 TextContentMR(
-                    "${store.storeAddress}\n" + "${store.storeZipcode} ${store.storeCity}"
+                    "${store.storeAddress}\n" + "${store.storeZipcode} ${store.storeCity}",
                 )
                 Spacer(modifier = Modifier.height(8.dp))
             }
@@ -193,13 +193,13 @@ fun TicketDetailPaidHeader(uiState: TicketDetailUiState) {
 @Composable
 fun TicketDetailDownload(
     uiState: TicketDetailUiState,
-    listener: (action: TicketDetailActions) -> Unit
+    listener: (action: TicketDetailActions) -> Unit,
 ) {
     Column(
         verticalArrangement = spacedBy(32.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(16.dp)
+            .padding(16.dp),
     ) {
         when (uiState.details) {
             is State.Success -> {
@@ -207,7 +207,7 @@ fun TicketDetailDownload(
                     TextContentMB(labelRes = R.string.account_ticket_download_subtitle)
                     uiState.linkDetails.forEach {
                         TicketDetailDownloadEntry(
-                            it
+                            it,
                         ) { listener.invoke(TicketDetailActions.DownloadTicket(it.source)) }
                     }
                 }
@@ -218,7 +218,7 @@ fun TicketDetailDownload(
                     descRef = R.string.error_tech_message,
                     imageRef = null,
                     onClickPrimaryAction = { listener.invoke(TicketDetailActions.Retry) },
-                    modifier = Modifier.background(ItmColors.blueGrey)
+                    modifier = Modifier.background(ItmColors.blueGrey),
                 )
             }
             is State.Loading -> {
@@ -231,7 +231,7 @@ fun TicketDetailDownload(
 @Composable
 fun TicketDetailDownloadEntry(
     uiState: TicketDetailReceiptUiState,
-    listener: () -> Unit
+    listener: () -> Unit,
 ) {
     Row(
         horizontalArrangement = spacedBy(16.dp),
@@ -239,12 +239,12 @@ fun TicketDetailDownloadEntry(
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = 16.dp)
-            .clickable { listener.invoke() }
+            .clickable { listener.invoke() },
     ) {
         Image(
             painter = painterResource(id = R.drawable.ic_download_receipts),
             contentDescription = null,
-            colorFilter = ColorFilter.tint(ItmColors.grey900)
+            colorFilter = ColorFilter.tint(ItmColors.grey900),
         )
         Column {
             TextContentMB(labelResData = uiState.name)
@@ -255,9 +255,9 @@ fun TicketDetailDownloadEntry(
                 TagWarning(
                     stringResource(
                         id = R.string.account_ticket_download_entry_expire_at,
-                        uiState.expiration
+                        uiState.expiration,
                     ),
-                    Modifier.padding(top = 8.dp)
+                    Modifier.padding(top = 8.dp),
                 )
             }
         }
@@ -274,12 +274,12 @@ fun TicketDetailScreenPreview() {
                     "Hyper",
                     "Amberieu en Bugey",
                     "Centre Commercial de l'aviation",
-                    "01500"
+                    "01500",
                 ),
                 "21,57€",
                 emptyList(),
-                State.Success(emptyList())
-            )
+                State.Success(emptyList()),
+            ),
         ) {
         }
     }
@@ -295,12 +295,12 @@ fun TicketDetailScreenLoadingPreview() {
                     "Hyper",
                     "Amberieu en Bugey",
                     "Centre Commercial de l'aviation",
-                    "01500"
+                    "01500",
                 ),
                 "21,57€",
                 emptyList(),
-                State.Loading()
-            )
+                State.Loading(),
+            ),
         ) {
         }
     }
@@ -316,12 +316,12 @@ fun TicketDetailScreenErrorPreview() {
                     "Hyper",
                     "Amberieu en Bugey",
                     "Centre Commercial de l'aviation",
-                    "01500"
+                    "01500",
                 ),
                 "21,57€",
                 emptyList(),
-                State.Error(Throwable(""))
-            )
+                State.Error(Throwable("")),
+            ),
         ) {
         }
     }

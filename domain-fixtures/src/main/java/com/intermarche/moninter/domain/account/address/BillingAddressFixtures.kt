@@ -10,10 +10,10 @@ val billingAddressFixture = BillingAddress(
     country = Account.Country(Account.Country.FRANCE_CODE, "France"),
     building = null,
     sublocality = null,
-    floor = Floor.FLOOR_2
+    floor = Floor.FLOOR_2,
 )
 
 val userAddressesFixture = UserAddresses(
     billingAddresses = listOf(userAddressFixture),
-    shippingAddresses = listOf(userAddressFixture)
+    shippingAddresses = listOf(userAddressFixture),
 )

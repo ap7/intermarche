@@ -33,7 +33,7 @@ class PELWebViewActivity :
             source: Activity,
             url: String,
             useCashback: Boolean = false,
-            isRetry: Boolean = false
+            isRetry: Boolean = false,
         ) =
             source.intentFor<PELWebViewActivity>().apply {
                 putExtra(URL_PARAM, url)
@@ -81,8 +81,8 @@ class PELWebViewActivity :
                     goTo(
                         ShoppingCartActivity.createIntent(
                             this,
-                            R.string.payment_validation_error_drop
-                        )
+                            R.string.payment_validation_error_drop,
+                        ),
                     )
                     finish()
                 }
@@ -104,7 +104,7 @@ class PELWebViewActivity :
 
             override fun shouldOverrideUrlLoading(
                 view: WebView,
-                request: WebResourceRequest
+                request: WebResourceRequest,
             ): Boolean {
                 return shouldOverrideUrl(request.url)
             }

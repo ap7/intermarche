@@ -28,7 +28,7 @@ fun GameCampaignResponseJson.toDomain(): GameCampaign? {
     return if (brandedCampaign != null &&
         !campaignEndDate.isNullOrBlank() &&
         details != null
-    )
+    ) {
         GameCampaign(
             campaignName,
             details.logoApp,
@@ -39,6 +39,9 @@ fun GameCampaignResponseJson.toDomain(): GameCampaign? {
             details.title3,
             brandedCampaign,
             offerValidityDates ?: "",
-            campaignEndDate
-        ) else null
+            campaignEndDate,
+        )
+    } else {
+        null
+    }
 }

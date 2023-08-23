@@ -11,7 +11,7 @@ import timber.log.Timber
 class NetworkNewsletterService(
     private val onlinePreferences: OnlinePreferences,
     private val accountApi: AccountApi,
-    private val localStorage: LocalNewsletterOptionsStorage
+    private val localStorage: LocalNewsletterOptionsStorage,
 ) : NewsletterService {
 
     override fun getNewsletterOptions(force: Boolean): Single<NewsletterOptions> {

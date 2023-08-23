@@ -16,24 +16,29 @@ import org.threeten.bp.LocalDateTime
 class DeliveryModeInfosCardBuilder(
     private val deliveryMethod: DeliveryMethod,
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
-    private val firstDeliveryOfferedThreshold: Double? = null
+    private val firstDeliveryOfferedThreshold: Double? = null,
 ) {
     fun buildInfos(): DeliveryModeInfosUiState {
         val state = DeliveryModeInfosUiState(
             timetableLabelRes = if (deliveryMethod.accessMode == Store.AccessMode.DRIVE24) {
                 R.string.delivery_card_drive24_schedule
-            } else null,
+            } else {
+                null
+            },
             storeTimetable = if (deliveryMethod.accessMode == Store.AccessMode.DRIVE ||
                 deliveryMethod.accessMode == Store.AccessMode.PICKUP
-            )
-                buildStoreTimeTable() else null,
+            ) {
+                buildStoreTimeTable()
+            } else {
+                null
+            },
             conditions = buildConditions(),
             paymentModes = buildPaymentModes(),
             hasDeliveryPricingHelp = deliveryMethod.accessMode != Store.AccessMode.SHIPPING,
             deliveryCostSubtitle = null,
             deliveryCost = emptyList(),
             deliveryCostsConditions = false,
-            deliveryOfferedPdvOnly = false
+            deliveryOfferedPdvOnly = false,
         )
 
         return addDeliveryCost(state)
@@ -42,20 +47,21 @@ class DeliveryModeInfosCardBuilder(
     private fun buildConditions(): List<LabelHolder> {
         val conditions = mutableListOf<LabelHolder>()
         conditions.add(
-            if (deliveryMethod.minAmount == 0.0)
+            if (deliveryMethod.minAmount == 0.0) {
                 stringRes(R.string.delivery_card_infos_conditions_no_min_amount)
-            else
+            } else {
                 stringRes(
                     R.string.delivery_card_infos_conditions_min_amount,
-                    PriceFormatter.format(price = deliveryMethod.minAmount, round = true)
+                    PriceFormatter.format(price = deliveryMethod.minAmount, round = true),
                 )
+            },
         )
         deliveryMethod.maxVolume?.let {
             conditions.add(
                 stringRes(
                     R.string.delivery_card_shipping_conditions_max_volume,
-                    it.toInt().toString()
-                )
+                    it.toInt().toString(),
+                ),
             )
         }
         return conditions
@@ -107,7 +113,7 @@ class DeliveryModeInfosCardBuilder(
                     addOfferedDeliveryCost(
                         state = state,
                         priceConditions = it.hasDeliveryCostsConditions,
-                        isFirstDeliveryOffered = it.isFirstDeliveryOffered
+                        isFirstDeliveryOffered = it.isFirstDeliveryOffered,
                     )
                 } ?: run {
                     addDeliveryCostPricing(state, delegate.pricing.reversed())
@@ -119,7 +125,7 @@ class DeliveryModeInfosCardBuilder(
     private fun addOfferedDeliveryCost(
         state: DeliveryModeInfosUiState,
         priceConditions: Boolean = false,
-        isFirstDeliveryOffered: Boolean = false
+        isFirstDeliveryOffered: Boolean = false,
     ): DeliveryModeInfosUiState {
         val labelRes = when (deliveryMethod.accessMode) {
             Store.AccessMode.DRIVE, Store.AccessMode.PICKUP ->
@@ -133,13 +139,15 @@ class DeliveryModeInfosCardBuilder(
                     label = stringRes(labelRes),
                     amount = if (isFirstDeliveryOffered) {
                         stringRes(R.string.delivery_card_shipping_pricing_first_offered)
-                    } else PricingDetailRowUiState.buildOfferableAmount(0.0),
+                    } else {
+                        PricingDetailRowUiState.buildOfferableAmount(0.0)
+                    },
                     amountColor = PricingDetailRowUiState.computeOfferableAmountColor(0.0),
-                    priceConditions = priceConditions
-                )
+                    priceConditions = priceConditions,
+                ),
             ),
             deliveryCostsConditions = priceConditions,
-            deliveryOfferedPdvOnly = isFirstDeliveryOffered
+            deliveryOfferedPdvOnly = isFirstDeliveryOffered,
         )
     }
 
@@ -164,11 +172,11 @@ class DeliveryModeInfosCardBuilder(
                         label = stringRes(deliveryCostSubtitle),
                         amount = PricingDetailRowUiState.buildOfferableAmount(onePricing.price),
                         amountColor = PricingDetailRowUiState.computeOfferableAmountColor(onePricing.price),
-                        priceConditions = onePricing.hasDeliveryCostsConditions
+                        priceConditions = onePricing.hasDeliveryCostsConditions,
                     ),
                 ),
                 deliveryCostsConditions = onePricing.hasDeliveryCostsConditions,
-                deliveryOfferedPdvOnly = onePricing.isFirstDeliveryOffered
+                deliveryOfferedPdvOnly = onePricing.isFirstDeliveryOffered,
             )
         } ?: state.copy(
             deliveryCost = pricing.map { rowData ->
@@ -177,36 +185,38 @@ class DeliveryModeInfosCardBuilder(
                         rowData.lowThreshold == 0.0 -> stringRes(
                             R.string.delivery_card_shipping_pricing_threshold_below,
                             PriceFormatter.format(
-                                price = rowData.highThreshold, round = true
-                            )
+                                price = rowData.highThreshold, round = true,
+                            ),
                         )
                         rowData.highThreshold == Double.MAX_VALUE ->
                             stringRes(
                                 R.string.delivery_card_shipping_pricing_threshold_above,
                                 PriceFormatter.format(
-                                    price = rowData.lowThreshold, round = true
-                                )
+                                    price = rowData.lowThreshold, round = true,
+                                ),
                             )
                         else -> stringRes(
                             R.string.delivery_card_shipping_pricing_threshold_segment,
                             PriceFormatter.format(
-                                price = rowData.lowThreshold, round = true
+                                price = rowData.lowThreshold, round = true,
                             ),
                             PriceFormatter.format(
-                                price = rowData.highThreshold, round = true
-                            )
+                                price = rowData.highThreshold, round = true,
+                            ),
                         )
                     },
                     amount = if (rowData.isFirstDeliveryOffered) {
                         stringRes(R.string.delivery_card_shipping_pricing_first_offered)
-                    } else PricingDetailRowUiState.buildOfferableAmount(rowData.price),
+                    } else {
+                        PricingDetailRowUiState.buildOfferableAmount(rowData.price)
+                    },
                     amountColor = PricingDetailRowUiState.computeOfferableAmountColor(rowData.price),
-                    priceConditions = rowData.hasDeliveryCostsConditions
+                    priceConditions = rowData.hasDeliveryCostsConditions,
                 )
             },
             deliveryCostSubtitle = deliveryCostSubtitle,
             deliveryCostsConditions = pricing.any { it.hasDeliveryCostsConditions },
-            deliveryOfferedPdvOnly = pricing.any { it.isFirstDeliveryOffered }
+            deliveryOfferedPdvOnly = pricing.any { it.isFirstDeliveryOffered },
 
         )
     }

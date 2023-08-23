@@ -21,7 +21,7 @@ data class MobileLandingItem(
     @SerializedName("height") val height: Int? = null,
     @SerializedName("width") val width: Int? = null,
     @SerializedName("subTexts") val subTexts: List<SubText>? = null,
-    @SerializedName("styles") val style: MobileLandingItemStyle? = null
+    @SerializedName("styles") val style: MobileLandingItemStyle? = null,
 ) : Parcelable {
     @Keep
     enum class Type {
@@ -61,7 +61,7 @@ data class MobileLandingItem(
 @Keep
 data class SubText(
     @SerializedName("text") val text: String,
-    @SerializedName("styles") val style: MobileLandingItemStyle
+    @SerializedName("styles") val style: MobileLandingItemStyle,
 ) : Parcelable
 
 @Parcelize
@@ -69,7 +69,7 @@ data class SubText(
 data class MobileLandingItemStyle(
     @SerializedName("color") val color: String? = null,
     @SerializedName("weight") val fontWegiht: FontWeight? = FontWeight.REGULAR,
-    @SerializedName("alignment") val textAlignment: TextAlignment = TextAlignment.START
+    @SerializedName("alignment") val textAlignment: TextAlignment = TextAlignment.START,
 ) : Parcelable {
     @Keep
     enum class FontWeight(val htmlTag: String) {
@@ -83,7 +83,7 @@ data class MobileLandingItemStyle(
         ITALIC("i"),
 
         @SerializedName("underline")
-        UnderLine("u")
+        UnderLine("u"),
     }
 
     @Keep
@@ -95,6 +95,6 @@ data class MobileLandingItemStyle(
         CENTER,
 
         @SerializedName("end")
-        END
+        END,
     }
 }

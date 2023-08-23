@@ -65,25 +65,25 @@ fun Modifier.resetImpressionWhenResumed(): Modifier = composed {
 
 fun <T : Any> Modifier.impression(
     key: T,
-    onImpression: (key: T) -> Unit
+    onImpression: (key: T) -> Unit,
 ) = composed {
     impression(
         key = key,
         impressionState = LocalImpressionState.current ?: run {
             rememberImpressionState()
         },
-        onImpression = onImpression
+        onImpression = onImpression,
     )
 }
 
 fun <T : Any> Modifier.impression(
     key: T,
     impressionState: ImpressionState,
-    onImpression: (key: T) -> Unit
+    onImpression: (key: T) -> Unit,
 ): Modifier = composed(
     inspectorInfo = {
         properties["key"] = key
-    }
+    },
 ) {
     val view = LocalView.current
     LaunchedEffect(key1 = key) {
@@ -106,7 +106,7 @@ fun <T : Any> Modifier.impression(
             key = key,
             size = coordinate.size,
             boundsRect = boundsInWindow,
-            composeViewRect = globalRootRect.toComposeRect()
+            composeViewRect = globalRootRect.toComposeRect(),
         )
     }
 }
@@ -135,13 +135,13 @@ class DefaultImpressionState(
     coroutinesLauncher: (block: suspend CoroutineScope.() -> Unit) -> Unit,
     private val impressionDurationMs: Long = DEFAULT_IMPRESSION_DURATION_MS,
     private val visibleRatio: Float = DEFAULT_VISIBLE_RATIO,
-    private val currentTimeProducer: () -> Long = { System.currentTimeMillis() }
+    private val currentTimeProducer: () -> Long = { System.currentTimeMillis() },
 ) : ImpressionState {
     constructor(
         lifecycle: Lifecycle,
         impressionDuration: Long = DEFAULT_IMPRESSION_DURATION_MS,
         visibleRatio: Float = DEFAULT_VISIBLE_RATIO,
-        currentTimeProducer: () -> Long = { System.currentTimeMillis() }
+        currentTimeProducer: () -> Long = { System.currentTimeMillis() },
     ) : this(
         coroutinesLauncher = { block ->
             lifecycle.coroutineScope.launch {
@@ -152,11 +152,13 @@ class DefaultImpressionState(
         },
         impressionDurationMs = impressionDuration,
         visibleRatio = visibleRatio,
-        currentTimeProducer = currentTimeProducer
+        currentTimeProducer = currentTimeProducer,
     )
 
     private val checkImpressionTicker: MutableSharedFlow<Unit> = MutableSharedFlow(
-        replay = 1, extraBufferCapacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST
+        replay = 1,
+        extraBufferCapacity = 1,
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
     private val mutableSharedFlow = MutableSharedFlow<Any>()
     override val impressFlow: Flow<Any> = mutableSharedFlow.asSharedFlow()
@@ -171,7 +173,7 @@ class DefaultImpressionState(
         coroutinesLauncher {
             launch {
                 checkImpressionTicker.debounce(
-                    impressionDurationMs + DEFAULT_CHECK_INTERVAL_MS
+                    impressionDurationMs + DEFAULT_CHECK_INTERVAL_MS,
                 ).collectLatest {
                     val time = currentTimeProducer()
                     val impressions = mutableVisibleItems.values.toList().filter {
@@ -193,15 +195,18 @@ class DefaultImpressionState(
         key: Any,
         size: IntSize,
         boundsRect: Rect,
-        composeViewRect: Rect
+        composeViewRect: Rect,
     ) {
         if (!mutableAlreadySentItems.contains(key)) {
             val (componentArea, visibleHeight) = computeComponentAreaAndVisibleHeight(
-                size = size, boundsRect = boundsRect, composeViewRect = composeViewRect
+                size = size,
+                boundsRect = boundsRect,
+                composeViewRect = composeViewRect,
             )
             val visibleWidth = if (visibleHeight > 0) {
                 computeVisibleWidth(
-                    boundsRect = boundsRect, composeViewRect = composeViewRect
+                    boundsRect = boundsRect,
+                    composeViewRect = composeViewRect,
                 )
             } else {
                 0f
@@ -234,9 +239,8 @@ class DefaultImpressionState(
     private fun computeComponentAreaAndVisibleHeight(
         size: IntSize,
         boundsRect: Rect,
-        composeViewRect: Rect
+        composeViewRect: Rect,
     ): Pair<Int, Float> {
-
         val componentArea = size.width * size.height
         val top = maxOf(boundsRect.top, composeViewRect.top)
         val bottom = minOf(boundsRect.bottom, composeViewRect.bottom)
@@ -267,7 +271,7 @@ interface ImpressionState {
         key: Any,
         size: IntSize,
         boundsRect: Rect,
-        composeViewRect: Rect
+        composeViewRect: Rect,
     )
 
     fun onDispose(key: Any)

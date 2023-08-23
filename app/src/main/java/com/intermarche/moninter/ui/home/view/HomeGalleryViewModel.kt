@@ -16,9 +16,9 @@ import timber.log.Timber
 
 class HomeGalleryViewModel(
     override val variable: Int = BR.model,
-    override val key: HomeItems = HomeItems.Gallerie
+    override val key: HomeItems = HomeItems.Gallerie,
 ) : BaseHomeSliderViewModel(
-    title = R.string.home_gallerys_title
+    title = R.string.home_gallerys_title,
 ),
     HomeItemViewModel {
     val onHomeGalleryLoaded: MutableLiveData<List<HomeShop>> = MutableLiveData()
@@ -37,9 +37,9 @@ class HomeGalleryViewModel(
                         it.images.mainImageUrl,
                         onItemClick = {
                             onShopSelected(it)
-                        }
+                        },
                     )
-                }
+                },
             )
             onHomeGalleryLoaded.value = galleryList
         }
@@ -62,9 +62,9 @@ class HomeGalleryViewModel(
                         imageUrl = shop.images.mainImageUrl.orEmpty(),
                         onItemClick = {
                             onShopSelected(shop)
-                        }
+                        },
                     )
-                }
+                },
             )
         } ?: let {
             displayHomeGallery.set(false)

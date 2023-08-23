@@ -38,7 +38,7 @@ fun radioButtonColors() = RadioButtonDefaults.colors(
     selectedColor = ItmColors.positiveColor,
     unselectedColor = ItmColors.defaultTextColor,
     disabledSelectedColor = ItmColors.grey300,
-    disabledUnselectedColor = ItmColors.grey300
+    disabledUnselectedColor = ItmColors.grey300,
 )
 
 @Composable
@@ -50,7 +50,7 @@ fun ItmRadioButton(
     labelResData: LabelHolder? = null,
     onSelected: () -> Unit,
     modifier: Modifier = Modifier,
-    enabled: Boolean = true
+    enabled: Boolean = true,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -62,12 +62,12 @@ fun ItmRadioButton(
                     Modifier.selectable(
                         selected = isSelected,
                         onClick = onSelected,
-                        role = Role.RadioButton
+                        role = Role.RadioButton,
                     )
                 } else {
                     Modifier
-                }
-            )
+                },
+            ),
 
     ) {
         RadioButton(
@@ -75,7 +75,7 @@ fun ItmRadioButton(
             colors = radioButtonColors(),
             modifier = Modifier.size(24.dp),
             enabled = enabled,
-            onClick = null // null recommended for accessibility with screenreaders
+            onClick = null, // null recommended for accessibility with screenreaders
         )
         TextContentLR(
             labelString,
@@ -83,7 +83,7 @@ fun ItmRadioButton(
             labelAnnotatedString,
             labelResData,
             color = ItmColors.defaultTextColor,
-            modifier = Modifier.padding(bottom = 4.dp)
+            modifier = Modifier.padding(bottom = 4.dp),
         )
     }
 }
@@ -94,7 +94,7 @@ fun ItmOutlinedRadioButton(
     onSelected: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    content: @Composable (RowScope.() -> Unit)
+    content: @Composable (RowScope.() -> Unit),
 ) {
     Row(
         verticalAlignment = CenterVertically,
@@ -103,22 +103,22 @@ fun ItmOutlinedRadioButton(
             .border(
                 border = BorderStroke(
                     2.dp,
-                    if (isSelected) ItmColors.defaultTextColor else ItmColors.outline
+                    if (isSelected) ItmColors.defaultTextColor else ItmColors.outline,
                 ),
-                shape = RoundedCornerShape(16.dp)
+                shape = RoundedCornerShape(16.dp),
             ).selectable(
                 selected = isSelected,
                 onClick = onSelected,
-                role = Role.RadioButton
+                role = Role.RadioButton,
             )
             .defaultMinSize(minHeight = 56.dp)
-            .padding(16.dp)
+            .padding(16.dp),
     ) {
         RadioButton(
             selected = isSelected,
             colors = radioButtonColors(),
             enabled = enabled,
-            onClick = null // null recommended for accessibility with screenreaders
+            onClick = null, // null recommended for accessibility with screenreaders
         )
         content()
     }
@@ -133,13 +133,13 @@ fun ItmOutlinedRadioButton(
     labelResData: LabelHolder? = null,
     onSelected: () -> Unit,
     modifier: Modifier = Modifier,
-    enabled: Boolean = true
+    enabled: Boolean = true,
 ) {
     ItmOutlinedRadioButton(
         isSelected = isSelected,
         onSelected = onSelected,
         modifier = modifier,
-        enabled = enabled
+        enabled = enabled,
     ) {
         TextContentLR(
             labelString,
@@ -147,7 +147,7 @@ fun ItmOutlinedRadioButton(
             labelAnnotatedString,
             labelResData,
             color = ItmColors.defaultTextColor,
-            modifier = Modifier.align(CenterVertically)
+            modifier = Modifier.align(CenterVertically),
         )
     }
 }
@@ -163,14 +163,14 @@ fun PreviewRadioButton() {
             ItmRadioButton(
                 isSelected = isSelected.value,
                 labelString = "test",
-                onSelected = { isSelected.value = !isSelected.value }
+                onSelected = { isSelected.value = !isSelected.value },
             )
             ItmRadioButton(isSelected = true, labelString = "test", onSelected = {})
             ItmRadioButton(
                 isSelected = false,
                 labelString = "test",
                 onSelected = {},
-                enabled = false
+                enabled = false,
             )
         }
     }

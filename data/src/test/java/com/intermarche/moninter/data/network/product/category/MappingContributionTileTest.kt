@@ -25,7 +25,7 @@ class MappingContributionTileTest {
         // GIVEN
         val desktopMedia = contributionMediaJsonFixture.copy(type = DESKTOP)
         val contributionTileJsonFixture = contributionTileJsonFixture.copy(
-            medias = listOf(desktopMedia)
+            medias = listOf(desktopMedia),
         )
         val contributionTiles = listOf(contributionTileJsonFixture)
         // WHEN
@@ -47,8 +47,8 @@ class MappingContributionTileTest {
                 malformedMediaLink,
                 malformedMediaLinkType,
                 malformedMediaType,
-                malformedMediaImage
-            )
+                malformedMediaImage,
+            ),
         )
         val contributionTiles = listOf(contributionTileJsonFixture)
         // WHEN
@@ -62,7 +62,7 @@ class MappingContributionTileTest {
         // GIVEN
         val contributionTileJsonFixture = contributionTileJsonFixture.copy(
             type = null,
-            medias = listOf(contributionMediaJsonFixture)
+            medias = listOf(contributionMediaJsonFixture),
         )
         val contributionTiles = listOf(contributionTileJsonFixture)
         // WHEN
@@ -75,10 +75,10 @@ class MappingContributionTileTest {
     fun shouldFilterEmptyMediaOnDomainMapping() {
         // GIVEN
         val contributionTileJsonFixture = contributionTileJsonFixture.copy(
-            medias = emptyList()
+            medias = emptyList(),
         )
         val contributionTileMalformedJsonFixture = contributionTileJsonFixture.copy(
-            medias = null
+            medias = null,
         )
         val contributionTiles =
             listOf(contributionTileJsonFixture, contributionTileMalformedJsonFixture)
@@ -106,7 +106,7 @@ class MappingContributionTileTest {
             contributionMediaJsonFixture.copy(linkType = SHOP, link = "1234")
 
         val contributionTileJsonFixture = contributionTileJsonFixture.copy(
-            medias = listOf(contributionMediaJsonFixture, familyTypeMedia, shopTypeMedia)
+            medias = listOf(contributionMediaJsonFixture, familyTypeMedia, shopTypeMedia),
         )
         val contributionTiles = listOf(contributionTileJsonFixture)
         // WHEN
@@ -124,7 +124,7 @@ class MappingContributionTileTest {
     fun shouldReturnContributionTilesOnDomainMapping() {
         val contributionTileListFixture = contributionTileJsonFixture.copy(
             type = TypeJson.LIST,
-            medias = listOf(contributionMediaJsonFixture)
+            medias = listOf(contributionMediaJsonFixture),
         )
         val contributionTileNavigationFixture =
             contributionTileListFixture.copy(type = TypeJson.NAVIGATION)
@@ -134,7 +134,7 @@ class MappingContributionTileTest {
         val contributionTiles = listOf(
             contributionTileListFixture,
             contributionTileNavigationFixture,
-            contributionTileBrandFixture
+            contributionTileBrandFixture,
         )
         // WHEN
         val domainTiles = contributionTiles.toDomain()

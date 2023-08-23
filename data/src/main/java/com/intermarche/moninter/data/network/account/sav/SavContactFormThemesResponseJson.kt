@@ -9,7 +9,7 @@ import com.intermarche.moninter.domain.sav.SavContactFormThemeType
 
 @Keep
 data class ContactFormThemesListJson(
-    @SerializedName("Theme") val contactFormThemesJson: List<ContactFormThemeJson>
+    @SerializedName("Theme") val contactFormThemesJson: List<ContactFormThemeJson>,
 )
 
 @Keep
@@ -19,19 +19,19 @@ data class ContactFormThemeJson(
     @SerializedName("url") val url: String?,
     @SerializedName("nomPictogramme") val pictogramName: SavContactFormThemeType?,
     @SerializedName("TypeDeDemande") val contactTypeList: List<ContactFormTypeJson>?,
-    @SerializedName("sousTheme") val underThemesList: List<ContactFormThemeJson>?
+    @SerializedName("sousTheme") val underThemesList: List<ContactFormThemeJson>?,
 )
 
 @Keep
 data class ContactFormTypeJson(
     @SerializedName("nom") val name: String?,
-    @SerializedName("Demande") val demandList: List<DemandJson>?
+    @SerializedName("Demande") val demandList: List<DemandJson>?,
 )
 
 @Keep
 data class DemandJson(
     @SerializedName("nom") val name: String?,
-    @SerializedName("type") val type: Int?
+    @SerializedName("type") val type: Int?,
 )
 
 fun ContactFormThemeJson.toDomain(): ContactFormTheme = ContactFormTheme(
@@ -40,12 +40,12 @@ fun ContactFormThemeJson.toDomain(): ContactFormTheme = ContactFormTheme(
     url,
     pictogramName,
     contactTypeList?.map { it.toDomain() },
-    underThemesList?.map { it.toDomain() }
+    underThemesList?.map { it.toDomain() },
 )
 
 fun ContactFormTypeJson.toDomain() = ContactFormType(
     name,
-    demandList?.map { it.toDomain() }
+    demandList?.map { it.toDomain() },
 )
 
 fun DemandJson.toDomain() = Demand(name, type)

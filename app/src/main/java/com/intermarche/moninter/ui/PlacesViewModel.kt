@@ -15,25 +15,25 @@ import com.intermarche.moninter.utils.empty
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Maybe
 import io.reactivex.Observable
+import timber.log.Timber
 import java.util.Locale
 import kotlin.properties.Delegates
-import timber.log.Timber
 
 open class PlacesViewModel(
     private val placeSearch: PlaceSearch,
     private val locationSource: LocationSource,
-    application: Application
+    application: Application,
 ) : AndroidViewModel(application) {
 
     val DEFAULT_BOUNDARIES = LatLonBounds(
         northEast = LatLon(
             BuildConfig.DEFAULT_BOUNDARIES_NE_LATITUDE.toDouble(),
-            BuildConfig.DEFAULT_BOUNDARIES_NE_LONGITUDE.toDouble()
+            BuildConfig.DEFAULT_BOUNDARIES_NE_LONGITUDE.toDouble(),
         ),
         southWest = LatLon(
             BuildConfig.DEFAULT_BOUNDARIES_SW_LATITUDE.toDouble(),
-            BuildConfig.DEFAULT_BOUNDARIES_SW_LONGITUDE.toDouble()
-        )
+            BuildConfig.DEFAULT_BOUNDARIES_SW_LONGITUDE.toDouble(),
+        ),
     )
 
     val autocompleteQueryRelay = PublishRelay.create<String>()
@@ -53,8 +53,7 @@ open class PlacesViewModel(
         return locationSource.observeCurrentLocation()
     }
 
-    fun observeAutoCompletePlaceResult(filter: PlaceSearch.TypeFilter? = null):
-        Observable<List<PlaceSearch.AutocompletePrediction>> {
+    fun observeAutoCompletePlaceResult(filter: PlaceSearch.TypeFilter? = null): Observable<List<PlaceSearch.AutocompletePrediction>> {
         return autocompleteQueryRelay
             .filter {
                 it.isNotBlank() && it.length >= 2
@@ -64,7 +63,7 @@ open class PlacesViewModel(
                     .map { LatLonBounds.create(it, radiusInMeter = DEFAULT_RADIUS) }
                     .onErrorComplete()
                     .defaultIfEmpty(DEFAULT_BOUNDARIES)
-                    .toObservable()
+                    .toObservable(),
             ) { query, bounds ->
                 query to bounds
             }
@@ -73,13 +72,12 @@ open class PlacesViewModel(
                     text,
                     bounds,
                     countryAutoCompleteFilter,
-                    filter
+                    filter,
                 )
             }
     }
 
-    fun observeAutoCompletePlaceResultRestrictedByCity(latLonBounds: LatLonBounds):
-        Observable<List<PlaceSearch.AutocompletePrediction>> {
+    fun observeAutoCompletePlaceResultRestrictedByCity(latLonBounds: LatLonBounds): Observable<List<PlaceSearch.AutocompletePrediction>> {
         return autocompleteQueryRelay
             .filter {
                 it.isNotEmpty()
@@ -89,7 +87,7 @@ open class PlacesViewModel(
                     it,
                     latLonBounds,
                     countryAutoCompleteFilter,
-                    filter = PlaceSearch.TypeFilter.ADDRESS
+                    filter = PlaceSearch.TypeFilter.ADDRESS,
                 )
             }
     }

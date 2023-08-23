@@ -24,7 +24,7 @@ import io.reactivex.rxkotlin.plusAssign
 class ShareStickersViewModel(
     private val model: StickersOperation,
     private val stickersUseCase: StickersUseCase,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) : ViewModel() {
 
     val actionFinishSuccess = LiveEvent<Pair<Int, String>>()
@@ -41,8 +41,11 @@ class ShareStickersViewModel(
     val logoUrl = model.logoUrl
 
     val count: String = model.balance.toString()
-    val countLabelRes = if (model.balance <= 1) R.string.stickers_item_counter_label_one
-    else R.string.stickers_item_counter_label
+    val countLabelRes = if (model.balance <= 1) {
+        R.string.stickers_item_counter_label_one
+    } else {
+        R.string.stickers_item_counter_label
+    }
 
     var recipientCardNumber = MutableLiveData<String>()
 
@@ -83,7 +86,7 @@ class ShareStickersViewModel(
         view?.context?.let {
             tagManager.tagEvent(
                 it.getString(R.string.interaction_stickers_share),
-                "$shortName ::$stickersQuantity"
+                "$shortName ::$stickersQuantity",
             )
         }
         if (isCTAActive.value == true && !isLoaderVisible.get()) {
@@ -97,7 +100,7 @@ class ShareStickersViewModel(
                     operation = model,
                     recipientCardNumber = recipientCardNumber,
                     stickersQty = quantity,
-                    recipientOptIn = consent
+                    recipientOptIn = consent,
                 )
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
@@ -109,24 +112,24 @@ class ShareStickersViewModel(
                             } else {
                                 R.string.stickers_share_done_one
                             }
-                                to quantity.toString()
+                                to quantity.toString(),
                         )
                     }, {
                         when (it) {
                             is RecipientCardUnknownException -> error.pushEvent(
-                                R.string.stickers_share_error_card_unknown to recipientCardNumber
+                                R.string.stickers_share_error_card_unknown to recipientCardNumber,
                             )
 
                             is RecipientCardInvalidException -> error.pushEvent(
-                                R.string.stickers_share_error_card_invalid to recipientCardNumber
+                                R.string.stickers_share_error_card_invalid to recipientCardNumber,
                             )
 
                             is RecipientCardIsSenderException -> error.pushEvent(
-                                R.string.stickers_share_error_card_recipient_is_sender to null
+                                R.string.stickers_share_error_card_recipient_is_sender to null,
                             )
 
                             is StickerQuantityExceededException -> error.pushEvent(
-                                R.string.stickers_share_error_quantity_exceeded to null
+                                R.string.stickers_share_error_quantity_exceeded to null,
                             )
 
                             else -> actionFinishError.pushEvent(R.string.stickers_share_error_send)
@@ -147,7 +150,7 @@ class ShareStickersViewModel(
 
 class ShareStickersViewModelFactoryBuilder(
     private val stickersUseCase: StickersUseCase,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) {
     fun build(operation: StickersOperation?): Factory {
         return object : Factory {
@@ -156,7 +159,7 @@ class ShareStickersViewModelFactoryBuilder(
                     ShareStickersViewModel(
                         it,
                         stickersUseCase,
-                        tagManager
+                        tagManager,
                     )
                 } as T
             }

@@ -40,7 +40,7 @@ class FeedbackActivity : BaseActivity(R.layout.frame_activity) {
                         intent.getStringExtra(ARG_FORM_ID) ?: "",
                         onLoadFail = { finish() },
                         onLoaded = { isUsabilaFeedBackFragmentLoaded = true },
-                        onFragmentDismissed = { finish() }
+                        onFragmentDismissed = { finish() },
                     )
                 }
 

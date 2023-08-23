@@ -31,17 +31,17 @@ import timber.log.Timber
 
 data class EditBillingAddressViewModelAssets(
     val countries: List<Country>,
-    val updateInteractor: UpdateUserBillingAddressInteractor
+    val updateInteractor: UpdateUserBillingAddressInteractor,
 )
 
 class AccountEditBillingAddressViewModelPlacesFactory(
     private val editBillingAddressViewModelAssets: EditBillingAddressViewModelAssets,
     val placeSearch: PlaceSearch,
     val locationSource: LocationSource,
-    val application: Application
+    val application: Application,
 ) {
     fun supply(
-        initialAddress: BillingAddress
+        initialAddress: BillingAddress,
     ): AccountEditBillingAddressViewModel =
         AccountEditBillingAddressViewModel(
             editBillingAddressViewModelAssets.countries,
@@ -49,7 +49,7 @@ class AccountEditBillingAddressViewModelPlacesFactory(
             initialAddress,
             placeSearch = placeSearch,
             locationSource = locationSource,
-            application = application
+            application = application,
         )
 }
 
@@ -62,7 +62,7 @@ class AccountEditBillingAddressViewModel(
     placeSearch: PlaceSearch,
     locationSource: LocationSource,
     application: Application,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : PlacesViewModel(placeSearch, locationSource, application) {
 
     private val compositeDisposable = CompositeDisposable()
@@ -129,8 +129,8 @@ class AccountEditBillingAddressViewModel(
     val countries = countries.map { it.label }.toTypedArray()
 
     /* *********************************************
-    * Validators
-    * *********************************************/
+     * Validators
+     * *********************************************/
     val addressValidator = AddressField
     val buildingValidator = BuildingField
     val cityValidator = CityField
@@ -152,7 +152,7 @@ class AccountEditBillingAddressViewModel(
                     cityName = city.get(),
                     postBox = postBox.get(),
                     building = building.get(),
-                    postCode = zipCode.get()
+                    postCode = zipCode.get(),
                 ).onSuccess {
                     isSubmitting.set(false)
                     listener?.onAddressSaved()

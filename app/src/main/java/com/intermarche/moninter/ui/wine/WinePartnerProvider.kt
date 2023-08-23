@@ -19,7 +19,7 @@ interface WinePartnerProvider {
     fun fetchWineProposal(
         idCategory: String? = null,
         idFamille: String? = null,
-        idShop: String? = null
+        idShop: String? = null,
     ): WineShelfItem?
 
     fun trackWineProposalImpression()
@@ -45,7 +45,9 @@ fun WineShelfItem?.mapToUi(): WineProposalUiData? = this?.let { wineItem ->
         WINE -> R.string.shelf_wine_proposal_wine_cta to R.drawable.ic_wine_proposal_wine
     }
     WineProposalUiData(
-        actionLabel = stringRes(label), icon = icon, wineShelfItem = wineItem
+        actionLabel = stringRes(label),
+        icon = icon,
+        wineShelfItem = wineItem,
     )
 }
 

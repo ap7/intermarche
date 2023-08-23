@@ -12,11 +12,11 @@ data class DynamicUiItemJson(
     @SerializedName("fontSize") val fontSize: Int,
     @SerializedName("textPosition") val textPosition: String?,
     @SerializedName("backgroundImage") val backgroundImage: String?,
-    @SerializedName("squareImage") val gridImage: String?
+    @SerializedName("squareImage") val gridImage: String?,
 )
 
 @Keep
 data class DynamicUiJson(
     @SerializedName("home") val homeDynamicUiJson: List<DynamicUiItemJson>,
-    @SerializedName("rayons") val rayonDynamicUiJson: List<DynamicUiItemJson>
+    @SerializedName("rayons") val rayonDynamicUiJson: List<DynamicUiItemJson>,
 )

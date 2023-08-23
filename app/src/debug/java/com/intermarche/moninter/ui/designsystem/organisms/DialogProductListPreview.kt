@@ -23,7 +23,7 @@ private fun buildItem(product: Product) = ShoppingCart.Item(
     quantityIncrementCount = 1,
     acceptsSubstitution = false,
     isSynced = false,
-    price = 0.0
+    price = 0.0,
 )
 
 @Composable
@@ -39,7 +39,7 @@ fun PresentDialogProductList() {
                 onDismissRequest = dismiss,
                 products = listOf(
                     buildItem(previewProduct1.copy(isAvailableInStore = false)),
-                    buildItem(previewProduct2.copy(isAvailableInStore = false))
+                    buildItem(previewProduct2.copy(isAvailableInStore = false)),
                 ),
 
                 titleString = "Lorem ipsum",
@@ -48,13 +48,13 @@ fun PresentDialogProductList() {
                 primaryActionLabelString = "OK",
                 primaryAction = dismiss,
                 secondaryActionLabelString = "Cancel",
-                secondaryAction = dismiss
+                secondaryAction = dismiss,
             )
         }
         Column(Modifier.padding(16.dp)) {
             ItmFilledButton(
                 labelString = "Choix sur liste de produits",
-                onClick = { dialog1Visible.value = true }
+                onClick = { dialog1Visible.value = true },
             )
         }
     }
@@ -68,8 +68,8 @@ private fun DialogContentProductListPreview() {
             message = AnnotatedString("Lorem ipsum"),
             products = listOf(
                 buildItem(previewProduct1.copy(isAvailableInStore = false)),
-                buildItem(previewProduct2.copy(isAvailableInStore = false))
-            )
+                buildItem(previewProduct2.copy(isAvailableInStore = false)),
+            ),
         )
     }
 }

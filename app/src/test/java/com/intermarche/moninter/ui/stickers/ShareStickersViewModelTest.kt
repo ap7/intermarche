@@ -63,7 +63,7 @@ class ShareStickersViewModelTest {
         assertEquals("31/03/2021", viewModel.periodEnd)
         assertEquals(
             "https://images.ctfassets.net/26cqtpvnd0cd/SdqZ1GWMwOYINEux0ugmh/445ac1490d36a014a2b3b260719ce971/pyrexx80.png",
-            viewModel.logoUrl
+            viewModel.logoUrl,
         )
         assertEquals("5", viewModel.count)
         assertEquals(R.string.stickers_item_counter_label, viewModel.countLabelRes)
@@ -137,7 +137,7 @@ class ShareStickersViewModelTest {
         // Then
         assertEquals(
             R.string.stickers_share_error_quantity_zero,
-            viewModel.stickersQuantityError.value
+            viewModel.stickersQuantityError.value,
         )
 //        assertFalse(viewModel.isCTAActive.value == true)
 
@@ -150,7 +150,7 @@ class ShareStickersViewModelTest {
         // Then
         assertEquals(
             R.string.stickers_share_error_quantity_format,
-            viewModel.stickersQuantityError.value
+            viewModel.stickersQuantityError.value,
         )
         assertFalse(viewModel.isCTAActive.value == true)
     }
@@ -164,8 +164,8 @@ class ShareStickersViewModelTest {
                 eq(operation),
                 eq("1234567890123456789"),
                 eq(2),
-                eq(true)
-            )
+                eq(true),
+            ),
         )
             .willReturn(Completable.complete())
         viewModel = ShareStickersViewModel(operation, stickersUseCase, tagManager)
@@ -204,8 +204,8 @@ class ShareStickersViewModelTest {
                 eq(operation),
                 eq("1234567890123456789"),
                 eq(2),
-                eq(true)
-            )
+                eq(true),
+            ),
         )
             .willReturn(Completable.error(RecipientCardUnknownException("1234567890123456789")))
 
@@ -223,8 +223,8 @@ class ShareStickersViewModelTest {
                 eq(operation),
                 eq("1234567890123456789"),
                 eq(2),
-                eq(true)
-            )
+                eq(true),
+            ),
         )
             .willReturn(Completable.error(RecipientCardInvalidException("1234567890123456789")))
 
@@ -242,8 +242,8 @@ class ShareStickersViewModelTest {
                 eq(operation),
                 eq("1234567890123456789"),
                 eq(2),
-                eq(true)
-            )
+                eq(true),
+            ),
         )
             .willReturn(Completable.error(StickerQuantityExceededException()))
 
@@ -260,8 +260,8 @@ class ShareStickersViewModelTest {
                 eq(operation),
                 eq("1234567890123456789"),
                 eq(2),
-                eq(true)
-            )
+                eq(true),
+            ),
         )
             .willReturn(Completable.error(RecipientCardIsSenderException()))
 
@@ -282,8 +282,8 @@ class ShareStickersViewModelTest {
                 eq(operation),
                 eq("1234567890123456789"),
                 eq(2),
-                eq(true)
-            )
+                eq(true),
+            ),
         )
             .willReturn(Completable.error(Exception()))
         viewModel = ShareStickersViewModel(operation, stickersUseCase, tagManager)

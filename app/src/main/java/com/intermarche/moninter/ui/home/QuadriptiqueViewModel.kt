@@ -64,7 +64,7 @@ class QuadriptiqueViewModel(
     } else {
         R.layout.quadriptique_layout
     },
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel, SliderProductsRetailMedia(
     format = quadriptique,
     retailFormatInteractionListener = retailFormatInteractionListener,
@@ -73,7 +73,7 @@ class QuadriptiqueViewModel(
     productListener = productListener,
     tagManager = tagManager,
     fromCalled = RetailMediaFromCalled.HOME,
-    androidResources = androidResources
+    androidResources = androidResources,
 ) {
     private val isQuadriptiqueV2Enabled: Boolean = FeatureFlippingConfig.isQuadriptiqueV2Enabled()
     val title = quadriptique.retailMediaAd.title
@@ -94,7 +94,7 @@ class QuadriptiqueViewModel(
 @Suppress("MagicNumber")
 fun bindProducts(
     viewPager: ViewPager2,
-    productItemViewModels: List<ProductItemViewModel>
+    productItemViewModels: List<ProductItemViewModel>,
 ) {
     if (viewPager.adapter == null) {
         viewPager.offscreenPageLimit = 1
@@ -108,7 +108,7 @@ fun bindProducts(
                     outRect: Rect,
                     view: View,
                     parent: RecyclerView,
-                    state: RecyclerView.State
+                    state: RecyclerView.State,
                 ) {
                     outRect.right = viewPager.context.dpToPx(4.0F).toInt()
                     outRect.left = viewPager.context.dpToPx(4.0F).toInt()
@@ -125,7 +125,7 @@ fun bindProducts(
 @BindingAdapter("bindSlider", requireAll = false)
 fun bindSlider(
     view: View,
-    productItemViewModels: List<ProductItemViewModel>
+    productItemViewModels: List<ProductItemViewModel>,
 ) {
     (view as? ComposeView)?.setContent {
         MonInterTheme {
@@ -144,7 +144,9 @@ fun QuadriptiqueProductPager(productItemViewModels: List<ProductItemViewModel>) 
             .padding(horizontal = 8.dp, vertical = 16.dp),
         horizontalArrangement = if (productItemViewModels.size > 1) {
             Arrangement.spacedBy(4.dp)
-        } else Arrangement.Center
+        } else {
+            Arrangement.Center
+        },
     ) {
         productItemViewModels.forEach {
             ProductItemViewCompose(it)
@@ -155,7 +157,7 @@ fun QuadriptiqueProductPager(productItemViewModels: List<ProductItemViewModel>) 
 @BindingAdapter("bindQuadriptyque", requireAll = false)
 fun bindQuadriptyqueV2(
     view: View?,
-    viewModel: QuadriptiqueViewModel?
+    viewModel: QuadriptiqueViewModel?,
 ) {
     if (view is ComposeView && viewModel != null) {
         val quadriptiqueRedirectionUiModel = QuadriptiqueRedirectionUiModel(
@@ -167,7 +169,7 @@ fun bindQuadriptyqueV2(
                 it != INVALID_COLOR_ID
             }?.let {
                 Color(it)
-            }
+            },
         )
         view.setContent {
             MonInterTheme {
@@ -180,7 +182,7 @@ fun bindQuadriptyqueV2(
                     onClick = viewModel::onRedirectionClicked,
                     onScrollChangeListener = { scrollDirection, _ ->
                         viewModel.onScrollChangeListener(scrollDirection)
-                    }
+                    },
                 )
             }
         }
@@ -188,7 +190,7 @@ fun bindQuadriptyqueV2(
 }
 
 fun SliderProductsRetailMedia.onScrollChangeListener(
-    scrollDirection: ScrollDirection
+    scrollDirection: ScrollDirection,
 ) {
     when (scrollDirection) {
         START_TO_END -> RIGHT

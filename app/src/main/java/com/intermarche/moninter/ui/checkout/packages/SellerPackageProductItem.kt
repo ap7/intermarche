@@ -9,5 +9,5 @@ class SellerPackageProductItem(
     val image: String?,
     val quantity: Int,
     override val layout: Int = R.layout.seller_package_product_item,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel

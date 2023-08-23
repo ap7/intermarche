@@ -8,7 +8,7 @@ import kotlinx.parcelize.Parcelize
 @Parcelize
 @Keep
 data class AdditiveDetailResponseJson(
-    @SerializedName("results") val additives: List<AdditiveDetailJson>?
+    @SerializedName("results") val additives: List<AdditiveDetailJson>?,
 ) : Parcelable
 
 @Parcelize
@@ -17,7 +17,7 @@ data class AdditiveDetailJson(
     @SerializedName("name") val name: AdditiveDetailNameJson?,
     @SerializedName("type") val type: AdditiveDetailTypeJson?,
     @SerializedName("level") val level: AdditiveDetailLevelJson?,
-    @SerializedName("sources") val sources: List<AdditiveDetailSourceJson>?
+    @SerializedName("sources") val sources: List<AdditiveDetailSourceJson>?,
 ) : Parcelable
 
 @Parcelize
@@ -26,7 +26,7 @@ data class AdditiveDetailNameJson(
     @SerializedName("key") val key: String,
     @SerializedName("display") val display: String,
     @SerializedName("code") val code: String,
-    @SerializedName("description") val description: String?
+    @SerializedName("description") val description: String?,
 ) : Parcelable
 
 @Parcelize
@@ -36,14 +36,14 @@ data class AdditiveDetailTypeJson(
     @SerializedName("displayGroup") val displayGroup: String?,
     @SerializedName("display") val display: String,
     @SerializedName("description") val description: String,
-    @SerializedName("image") val image: String?
+    @SerializedName("image") val image: String?,
 ) : Parcelable
 
 @Parcelize
 @Keep
 data class AdditiveDetailLevelJson(
     @SerializedName("key") val key: String,
-    @SerializedName("display") val display: String
+    @SerializedName("display") val display: String,
 ) : Parcelable
 
 @Parcelize
@@ -52,5 +52,5 @@ data class AdditiveDetailSourceJson(
     @SerializedName("title") val title: String,
     @SerializedName("authors") val author: String?,
     @SerializedName("publisher") val publisher: String,
-    @SerializedName("year") val year: String
+    @SerializedName("year") val year: String,
 ) : Parcelable

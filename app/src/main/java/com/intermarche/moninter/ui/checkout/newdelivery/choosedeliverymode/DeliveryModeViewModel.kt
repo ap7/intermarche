@@ -33,7 +33,7 @@ open class DeliveryModeViewModel(
     protected val chooseDeliveryUseCase: ChooseDeliveryUseCase,
     private val resources: AndroidResources,
     protected val viewModelScope: CoroutineScope,
-    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) {
     protected val singleEventMutable = MutableSharedFlow<ChooseDeliveryModeViewModel.SingleEvent>()
     val singleEvent: SharedFlow<ChooseDeliveryModeViewModel.SingleEvent> = singleEventMutable
@@ -61,15 +61,15 @@ open class DeliveryModeViewModel(
             },
             timeslotsStartLabel = buildTimeslotsDateTimeLabel(
                 deliveryMethod.firstAvailableTimeSlot()?.start,
-                R.string.delivery_card_timeslots_start
+                R.string.delivery_card_timeslots_start,
             ),
             timeslotsEndLabel = buildTimeslotsDateTimeLabel(
                 deliveryMethod.lastAvailableTimeSlot()?.start,
-                R.string.delivery_card_timeslots_end
+                R.string.delivery_card_timeslots_end,
             ),
             infos = DeliveryModeInfosUiState.empty,
-            error = buildError()
-        )
+            error = buildError(),
+        ),
     )
     val state = stateMutable.asStateFlow()
 
@@ -78,8 +78,9 @@ open class DeliveryModeViewModel(
             stateMutable.update {
                 it.copy(
                     infos = DeliveryModeInfosCardBuilder(
-                        deliveryMethod, chooseDeliveryUseCase
-                    ).buildInfos()
+                        deliveryMethod,
+                        chooseDeliveryUseCase,
+                    ).buildInfos(),
                 )
             }
         }
@@ -89,8 +90,9 @@ open class DeliveryModeViewModel(
         stateMutable.update {
             it.copy(
                 infos = DeliveryModeInfosCardBuilder(
-                    deliveryMethod, chooseDeliveryUseCase
-                ).buildInfos()
+                    deliveryMethod,
+                    chooseDeliveryUseCase,
+                ).buildInfos(),
             )
         }
     }
@@ -102,21 +104,22 @@ open class DeliveryModeViewModel(
                 singleEventMutable.emit(
                     ChooseDeliveryModeViewModel.SingleEvent.GoTo(
                         ChooseDeliveryModeFragmentDirections.gotoSelectTimeSlotsFragment(
-                            accessMode = deliveryMethod.accessMode.name
-                        )
-                    )
+                            accessMode = deliveryMethod.accessMode.name,
+                        ),
+                    ),
                 )
             }
             is DeliveryMethod.Error.MinimumOrderAmount,
-            is DeliveryMethod.Error.VolumeConflict ->
+            is DeliveryMethod.Error.VolumeConflict,
+            ->
                 singleEventMutable.emit(
                     ChooseDeliveryModeViewModel.SingleEvent.BackToCart(
-                        DeliveryActivity.DeliveryError(error = error, accessMode = deliveryMethod.accessMode)
-                    )
+                        DeliveryActivity.DeliveryError(error = error, accessMode = deliveryMethod.accessMode),
+                    ),
                 )
             else ->
                 Timber.w(
-                    UnexpectedException("onClickSelect for ${error::class.java.canonicalName}")
+                    UnexpectedException("onClickSelect for ${error::class.java.canonicalName}"),
                 )
         }
     }
@@ -127,13 +130,13 @@ open class DeliveryModeViewModel(
 
     private fun buildTimeslotsDateTimeLabel(
         dateTime: ZonedDateTime?,
-        labelRes: Int
+        labelRes: Int,
     ): LabelHolder {
         return dateTime?.let {
             stringRes(
                 labelRes,
                 it.toLocalDate().formatTodayTomorrowDate(resources),
-                it.formatTime(resources)
+                it.formatTime(resources),
             )
         } ?: LabelHolder.StringData("")
     }
@@ -145,18 +148,18 @@ open class DeliveryModeViewModel(
             is DeliveryMethod.Error.MinimumOrderAmount -> buildMinimumErrorOrderAmount(error)
             DeliveryMethod.Error.Full -> DeliveryModeErrorUiState(
                 title = stringRes(R.string.delivery_card_error_full_title),
-                message = stringRes(R.string.delivery_card_error_full_message)
+                message = stringRes(R.string.delivery_card_error_full_message),
             )
             is DeliveryMethod.Error.AuthorizedPaymentTypes -> DeliveryModeErrorUiState(
                 title = stringRes(R.string.delivery_card_error_invalid_title),
-                message = stringRes(R.string.delivery_card_error_invalid_message)
+                message = stringRes(R.string.delivery_card_error_invalid_message),
             )
             is DeliveryMethod.Error.VolumeConflict -> buildMaxVolumeError(error)
 
             else -> // DeliveryMethod.Error.Unavailable or unhandled errors
                 DeliveryModeErrorUiState(
                     title = stringRes(R.string.delivery_card_error_unavailable_title),
-                    message = stringRes(R.string.delivery_card_error_unavailable_message)
+                    message = stringRes(R.string.delivery_card_error_unavailable_message),
                 )
         }
     }
@@ -176,7 +179,7 @@ open class DeliveryModeViewModel(
                     Store.AccessMode.DRIVE24 -> R.string.delivery_card_drive24_error_minimum_amount_message
                 },
                 PriceFormatter.format(price = remainingAmount),
-                boldFontWeight = FontWeight.SemiBold
+                boldFontWeight = FontWeight.SemiBold,
             ),
             cta = R.string.delivery_card_error_cta_continue_shopping,
             isBlocking = false,
@@ -184,16 +187,18 @@ open class DeliveryModeViewModel(
     }
 
     private fun buildMaxVolumeError(
-        error: DeliveryMethod.Error.VolumeConflict
+        error: DeliveryMethod.Error.VolumeConflict,
     ): DeliveryModeErrorUiState {
         val authorizedVolume = error.authorizedVolume.toString()
         return DeliveryModeErrorUiState(
             title = stringRes(R.string.delivery_card_error_max_volume_title, authorizedVolume),
             message = stringRes(
-                if (deliveryMethod.accessMode == Store.AccessMode.DRIVE24)
+                if (deliveryMethod.accessMode == Store.AccessMode.DRIVE24) {
                     R.string.delivery_card_drive24_error_max_volume_message
-                else R.string.delivery_card_shipping_error_max_volume_message,
-                authorizedVolume
+                } else {
+                    R.string.delivery_card_shipping_error_max_volume_message
+                },
+                authorizedVolume,
             ),
             cta = R.string.payment_max_volume_cta,
             isBlocking = false,

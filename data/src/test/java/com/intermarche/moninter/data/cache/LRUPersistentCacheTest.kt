@@ -26,14 +26,14 @@ class LRUPersistentCacheTest : CommonCacheTests() {
             RuntimeEnvironment.application.cacheDir,
             1,
             3,
-            1 * 1024 * 1024
+            1 * 1024 * 1024,
         )
 
         cache = LRUPersistentCache(
             defaultTtl = TTL.expiringTomorrow(),
             gson = Gson(),
             type = Long::class.java,
-            diskLruCache = diskLruCache
+            diskLruCache = diskLruCache,
         )
     }
 }

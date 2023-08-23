@@ -29,7 +29,7 @@ class LoyaltyLinkingActivityTest {
     fun should_map_bad_matching_exception() {
         Truth.assertThat(LoyaltyException(LoyaltyException.Type.BAD_MATCHING).toMessage())
             .isEqualTo(
-                R.string.loyalty_error_dialog_user_info_incorrect
+                R.string.loyalty_error_dialog_user_info_incorrect,
             )
     }
 
@@ -37,7 +37,7 @@ class LoyaltyLinkingActivityTest {
     fun should_map_canceled_exception() {
         Truth.assertThat(LoyaltyException(LoyaltyException.Type.CARD_RESILATED).toMessage())
             .isEqualTo(
-                R.string.loyalty_error_dialog_card_resiliated
+                R.string.loyalty_error_dialog_card_resiliated,
             )
     }
 
@@ -45,7 +45,7 @@ class LoyaltyLinkingActivityTest {
     fun should_map_bad_card_number_exception() {
         Truth.assertThat(LoyaltyException(LoyaltyException.Type.CARD_INVALID).toMessage())
             .isEqualTo(
-                R.string.loyalty_error_dialog_invalid_card
+                R.string.loyalty_error_dialog_invalid_card,
             )
     }
 
@@ -53,7 +53,7 @@ class LoyaltyLinkingActivityTest {
     fun should_map_service_unavailable_exception() {
         Truth.assertThat(ServiceUnavailableException().toMessage())
             .isEqualTo(
-                R.string.loyalty_error_dialog_verify_msg_unavailable
+                R.string.loyalty_error_dialog_verify_msg_unavailable,
             )
     }
 
@@ -61,7 +61,7 @@ class LoyaltyLinkingActivityTest {
     fun should_map_generic_exception() {
         Truth.assertThat(Exception().toMessage())
             .isEqualTo(
-                R.string.loyalty_error_dialog_general_error
+                R.string.loyalty_error_dialog_general_error,
             )
     }
 }

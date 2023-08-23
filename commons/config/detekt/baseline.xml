@@ -2,13 +2,8 @@
 <SmellBaseline>
   <ManuallySuppressedIssues></ManuallySuppressedIssues>
   <CurrentIssues>
-    <ID>BracesOnIfStatements:Optional.kt$else</ID>
-    <ID>BracesOnIfStatements:Optional.kt$if</ID>
     <ID>DataClassContainsFunctions:Optional.kt$Optional$fun get(): T</ID>
     <ID>EmptyDefaultConstructor:PairWithPreviousExtension.kt$StreamPair.Initial$()</ID>
-    <ID>ImportOrdering:DateFormatter.kt$import java.text.SimpleDateFormat import java.util.Calendar import org.threeten.bp.LocalDate import org.threeten.bp.LocalDateTime import org.threeten.bp.Month import org.threeten.bp.ZoneId import org.threeten.bp.ZonedDateTime import org.threeten.bp.format.DateTimeFormatter</ID>
-    <ID>ImportOrdering:DateTimeExtension.kt$import java.text.DecimalFormat import java.text.NumberFormat import java.util.Calendar import java.util.Date import org.threeten.bp.DayOfWeek import org.threeten.bp.Instant import org.threeten.bp.LocalDate import org.threeten.bp.LocalDateTime import org.threeten.bp.LocalTime import org.threeten.bp.ZoneId import org.threeten.bp.ZonedDateTime import org.threeten.bp.format.DateTimeFormatter import org.threeten.bp.format.TextStyle</ID>
-    <ID>Indentation:DateTimeExtension.kt$ </ID>
     <ID>LateinitUsage:ExceptionReporter.kt$ExceptionReporter.Companion$lateinit var defaultReporter: ExceptionReporter</ID>
     <ID>LateinitUsage:ItmSchedulers.kt$ItmSchedulers$private lateinit var computation: Scheduler</ID>
     <ID>LateinitUsage:ItmSchedulers.kt$ItmSchedulers$private lateinit var io: Scheduler</ID>

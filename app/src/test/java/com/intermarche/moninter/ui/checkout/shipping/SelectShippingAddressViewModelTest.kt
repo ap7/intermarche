@@ -55,15 +55,15 @@ class SelectShippingAddressViewModelTest {
             Result.success(
                 CheckoutAddressesUseCase.CandidateShippingAddress.OtherShippingAddress(
                     null,
-                    emptyList()
-                )
-            )
+                    emptyList(),
+                ),
+            ),
         )
         viewModel =
             SelectShippingAddressViewModel(
                 checkoutAddressesUseCase,
                 upsertShippingAddressInteractor,
-                testDispatcher
+                testDispatcher,
             )
     }
 
@@ -110,8 +110,8 @@ class SelectShippingAddressViewModelTest {
                 null,
                 listOf(
                     address to true,
-                    address2 to true
-                )
+                    address2 to true,
+                ),
             )
         given(checkoutAddressesUseCase.getOtherShippingAddress())
             .willReturn(Result.success(shippingAddresses))
@@ -139,15 +139,15 @@ class SelectShippingAddressViewModelTest {
                 null,
                 listOf(
                     address to true,
-                    address2 to true
-                )
+                    address2 to true,
+                ),
             )
 
         given(checkoutAddressesUseCase.getOtherShippingAddress())
             .willReturn(Result.success(shippingAddresses))
 
         given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(
-            Result.success(Unit)
+            Result.success(Unit),
         )
 
         // When
@@ -201,8 +201,8 @@ class SelectShippingAddressViewModelTest {
                 null,
                 listOf(
                     address to true,
-                    address2 to true
-                )
+                    address2 to true,
+                ),
             )
 
         given(checkoutAddressesUseCase.getOtherShippingAddress())
@@ -213,8 +213,8 @@ class SelectShippingAddressViewModelTest {
                 eq(address.id),
                 eq(address.label),
                 eq(true),
-                eq(address.addressInfo)
-            )
+                eq(address.addressInfo),
+            ),
         ).willReturn(Result.success(Unit))
 
         // When
@@ -226,7 +226,7 @@ class SelectShippingAddressViewModelTest {
             eq(address.id),
             eq(address.label),
             eq(true),
-            eq(address.addressInfo)
+            eq(address.addressInfo),
         )
     }
 

@@ -130,14 +130,14 @@ fun setExpandable(view: View, expand: Boolean?) {
     "backgroundRes",
     "backgroundColorCode",
     "backgroundColor",
-    requireAll = false
+    requireAll = false,
 )
 fun setBackgroundColor(
     view: View,
     @ColorRes color: Int?,
     @DrawableRes drawableRes: Int?,
     colorCode: String?,
-    colorValue: Int?
+    colorValue: Int?,
 ) {
     when {
         color == null && drawableRes == null && colorCode == null && colorValue == null ->
@@ -148,8 +148,8 @@ fun setBackgroundColor(
             ResourcesCompat.getColor(
                 view.resources,
                 color,
-                null
-            )
+                null,
+            ),
         )
         colorCode != null -> if (view is CardView) {
             view.setCardBackgroundColor(Color.parseColor(colorCode))
@@ -198,13 +198,13 @@ fun enable(view: View, enable: Boolean) {
     "backgroundUrl",
     "backgroundPlaceholder",
     "backgroundPlaceholderRes",
-    requireAll = false
+    requireAll = false,
 )
 fun setBackgroundUrl(
     view: View,
     url: String?,
     placeholder: Drawable?,
-    @DrawableRes placeholderRes: Int?
+    @DrawableRes placeholderRes: Int?,
 ) {
     placeholderRes?.let { view.setBackgroundResource(it) }
     placeholder?.let { view.background = it }
@@ -224,7 +224,7 @@ fun setBackgroundUrl(
                 oldLeft: Int,
                 oldTop: Int,
                 oldRight: Int,
-                oldBottom: Int
+                oldBottom: Int,
             ) {
                 if (loadIntoBackground(view, url)) view.removeOnLayoutChangeListener(this)
             }
@@ -252,7 +252,6 @@ private class BackgroundTarget(private val view: View) :
 
 @BindingAdapter("solid")
 fun setSolid(view: View, color: Int?) {
-
     if (color != null) {
         (view.background as? GradientDrawable)?.setColor(color)
     }
@@ -264,7 +263,7 @@ fun setStroke(view: View, color: Int?) {
         (view.background as? GradientDrawable)?.setStroke(
             view.context?.convertDpToPixel(1)
                 ?: 1,
-            color
+            color,
         )
     }
 }
@@ -277,7 +276,7 @@ fun setMargin(view: View, margin: Int) {
             view.context.convertDpToPixel(margin),
             view.context.convertDpToPixel(margin),
             view.context.convertDpToPixel(margin),
-            view.context.convertDpToPixel(margin)
+            view.context.convertDpToPixel(margin),
         )
         view.requestLayout()
     }
@@ -373,7 +372,7 @@ fun setViewFocus(editText: EditText, isFocused: Boolean) {
         editText.windowToken?.let {
             editText.context.inputMethodManager.hideSoftInputFromWindow(
                 it,
-                0
+                0,
             )
         }
     }

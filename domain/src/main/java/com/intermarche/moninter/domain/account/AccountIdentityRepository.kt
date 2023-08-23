@@ -7,7 +7,7 @@ interface AccountIdentityRepository {
     suspend fun updateAccountPassword(
         userId: String,
         oldPassword: String,
-        newPassword: String
+        newPassword: String,
     ): Result<Unit>
 
     suspend fun verifyPasswordUpdatable(accountId: String): Result<Unit>

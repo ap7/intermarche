@@ -25,19 +25,19 @@ interface ProductSearchApi {
     @POST("produits/v4/pdvs/{storeId}/products/byKeywordAndCategory")
     fun search(
         @Path("storeId") storeId: String,
-        @Body body: ProductSearchRequestJson
+        @Body body: ProductSearchRequestJson,
     ): Single<ProductsSearchResponseJson>
 
     @GET("produits/v2/pdvs/{storeId}/products/byProperty")
     fun getProductDetailsByIdNtf(
         @Path("storeId") storeId: String,
-        @Query("nfProductid") listIds: IntArray
+        @Query("nfProductid") listIds: IntArray,
     ): Single<ProductsSearchResponseJson>
 
     @DELETE("/produits/v2/consommateurs/{accountId}/produits-favoris")
     fun deleteUsualProducts(
         @Path("accountId") accountId: String,
-        @Query("eans") eans: List<String>
+        @Query("eans") eans: List<String>,
     ): Completable
 
     @GET("produits/v2/consommateurs/{accountId}/produits-favoris")
@@ -50,7 +50,7 @@ interface ProductSearchApi {
     fun shop(
         @Path("storeId") storeId: String,
         @Path("shopId") shopId: String,
-        @Body body: ProductSearchRequestJson
+        @Body body: ProductSearchRequestJson,
     ): Single<ShopJson>
 
     @POST("produits/v2/pdvs/{storeId}/boutiques/{shopId}/rubriques/{categoryId}")
@@ -58,7 +58,7 @@ interface ProductSearchApi {
         @Path("storeId") storeId: String,
         @Path("shopId") shopId: String,
         @Path("categoryId") categoryId: String,
-        @Body body: ProductSearchRequestJson
+        @Body body: ProductSearchRequestJson,
     ): Single<ShopJson.CategoryJson>
 
     @GET("produits/v2/pdvs/{storeId}/produits/{productId}")
@@ -67,13 +67,13 @@ interface ProductSearchApi {
         @Path("productId") productId: String,
         @Query("extensions") extension: List<String>,
         @Query("catalog") catalog: String?,
-        @Query("itemId") itemId: String? = null
+        @Query("itemId") itemId: String? = null,
     ): Single<ProductDetailsJson>
 
     @GET("produits/v2/pdvs/{pdvId}/galeries/{type}?scope=BOUTIQUES")
     fun shopGallery(
         @Path("pdvId") storeId: String,
-        @Path("type") galleryType: String
+        @Path("type") galleryType: String,
     ): Single<ShopGalleryJson>
 
     @GET("produits/v2/pdvs/{pdvId}/galeries?scope=BOUTIQUES")
@@ -85,31 +85,31 @@ interface ProductSearchApi {
     @GET("produits/v3/pdvs/{storeId}/products/suggestions")
     fun autocompleteV3(
         @Path("storeId") storeId: String,
-        @Query("keyword") keyword: String
+        @Query("keyword") keyword: String,
     ): Single<ProductsSearchSuggestionsResponse>
 
     @GET("produits/v1/products/{productId}/scan")
     fun scan(
         @Path("productId") productId: String,
         @Query("storeId") storeId: String,
-        @Query("extensions") extension: String
+        @Query("extensions") extension: String,
     ): Single<ProductDetailsJson>
 
     @POST("produits/v3/stores/{storeId}/products/recommendations")
     fun getRecommendation(
         @Path("storeId") storeId: String,
-        @Body body: RecommendationRequestJson
+        @Body body: RecommendationRequestJson,
     ): Single<List<ProductJson>>
 
     @POST("produits/v3/stores/{storeId}/products/byEans")
     fun getProductsByEans(
         @Path("storeId") storeId: String,
-        @Body body: ProductsEansRequestJson
+        @Body body: ProductsEansRequestJson,
     ): Single<ProductsResponseJson>
 
     @POST("produits/v3/pdvs/{storeId}/products/retrieve")
     suspend fun getProductsByIds(
         @Path("storeId") storeId: String,
-        @Body body: RetrieveByIdsRequestJson
+        @Body body: RetrieveByIdsRequestJson,
     ): ProductsResponseJson
 }

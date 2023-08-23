@@ -14,9 +14,9 @@ import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.safeCreateFile
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
+import timber.log.Timber
 import java.io.BufferedWriter
 import java.io.File
-import timber.log.Timber
 
 class PDMGeneratorViewModel(private val tagManager: TagManager) : ViewModel(), LifecycleObserver {
 
@@ -59,7 +59,7 @@ class PDMGeneratorViewModel(private val tagManager: TagManager) : ViewModel(), L
                 }, {
                     Timber.e(it)
                     failedFileCreation.postValue(it)
-                })
+                }),
         )
     }
 
@@ -81,7 +81,7 @@ class PDMGeneratorViewModel(private val tagManager: TagManager) : ViewModel(), L
                                 ?: event.second.second.get(id.lowercase(countryLocale))
                                     ?.toString()
                                 ?: getInsideBundleValue(id, event.second.second)
-                                ?: "No Value"
+                                ?: "No Value",
                         )
                     }
                 }
@@ -145,8 +145,8 @@ class PDMGeneratorViewModel(private val tagManager: TagManager) : ViewModel(), L
                 "store_timeslot_delivery_partner",
                 "store_petrol_station",
                 "page_boutique_category",
-                "basket_type"
-            )
+                "basket_type",
+            ),
         ),
         INTERACTION(
             fileName = PDM_INTERACTION_NAME,
@@ -156,8 +156,8 @@ class PDMGeneratorViewModel(private val tagManager: TagManager) : ViewModel(), L
                 "event_category",
                 "event_action",
                 "event_label",
-                "event_screen"
-            )
+                "event_screen",
+            ),
         ),
         ECOM(
             fileName = PDM_ECOM_NAME,
@@ -211,9 +211,9 @@ class PDMGeneratorViewModel(private val tagManager: TagManager) : ViewModel(), L
                 "dimension84",
                 "dimension85",
                 "dimension86",
-                "dimension127"
-            )
-        )
+                "dimension127",
+            ),
+        ),
         // Ecom not in json "shelf_tree" "list_name" "order_delivery_value" "order_tax" "order_voucher_name" "checkout_delivery_partner" "order_tax_bis" "order_preparation_value" "order_delivery_extracost" "order_voucher_code_name"
     }
 
@@ -245,7 +245,9 @@ class PDMGeneratorViewModel(private val tagManager: TagManager) : ViewModel(), L
 
         return if (resultStringList.isEmpty()) {
             null
-        } else resultStringList.joinToString(separator = "#")
+        } else {
+            resultStringList.joinToString(separator = "#")
+        }
     }
 }
 

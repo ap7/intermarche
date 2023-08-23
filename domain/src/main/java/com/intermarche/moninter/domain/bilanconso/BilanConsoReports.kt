@@ -10,7 +10,7 @@ data class BilanConsoReports(
     val customScore: Boolean,
     val reports: List<BilanConsoReportType>,
     val isUpToDate: Boolean,
-    val updatedDate: Long?
+    val updatedDate: Long?,
 ) : Parcelable {
     enum class ReportType {
         SCORE,
@@ -19,7 +19,7 @@ data class BilanConsoReports(
         ENVIRONMENT,
         ANIMAL,
         FAIR,
-        ADDITIVES
+        ADDITIVES,
     }
 }
 
@@ -27,7 +27,7 @@ data class BilanConsoReports(
 @Parcelize
 data class BilanConsoReportType(
     val type: BilanConsoReports.ReportType,
-    val reports: List<BilanConsoReportEntry>
+    val reports: List<BilanConsoReportEntry>,
 ) : Parcelable
 
 @Keep
@@ -36,14 +36,14 @@ data class BilanConsoReportEntry(
     val id: String,
     val value: Double,
     val totalQuantity: Int,
-    val products: List<BilanConsoReportProduct>
+    val products: List<BilanConsoReportProduct>,
 ) : Parcelable
 
 @Keep
 @Parcelize
 data class BilanConsoReportProduct(
     val productId: String,
-    val quantity: Int
+    val quantity: Int,
 ) : Parcelable
 
 fun BilanConsoReports.getReportType(type: BilanConsoReports.ReportType) =

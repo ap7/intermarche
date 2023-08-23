@@ -46,7 +46,7 @@ class Data {
             isAvailableInStore = true,
             collector = null,
             imageUrls = emptyList(),
-            idProduitNtf = ""
+            idProduitNtf = "",
         )
         val offerId = "091313"
         val marketPlace = ProductMarketPlace(
@@ -55,7 +55,7 @@ class Data {
             offers = emptyList(),
             seller = Seller(name = "Test", ratings = Ratings(3.5F, 12), detailSeller = ""),
             state = "Neuf",
-            benefits = emptyList()
+            benefits = emptyList(),
         )
 
         val productDetails = ProductDetails(
@@ -66,7 +66,7 @@ class Data {
                 allergens = listOf("oeufs", "lait"),
                 legal = "Attention, peut contenir des traces de cornes.",
                 notice = "Ouvrir la barquette. Manger.",
-                advantages = "C'est bon le boeuf."
+                advantages = "C'est bon le boeuf.",
             ),
             NutritionFacts(
                 energyKCal = 12,
@@ -78,7 +78,7 @@ class Data {
                 protein = "12g",
                 energyKJ = 34,
                 starch = "12g",
-                sugar = "12g"
+                sugar = "12g",
             ),
             product = product,
             nutriscore = ProductNutriscore(id = "1", label = "E", details = null),
@@ -86,7 +86,7 @@ class Data {
             nutrition = ProductNutrition(
                 label = "ProductNutrition",
                 pictoUrl = "",
-                sections = emptyList()
+                sections = emptyList(),
             ),
             origin = null,
             ecoparticipationDeee = 3.9,
@@ -94,7 +94,7 @@ class Data {
             idTypeStockage = "3",
             customProductScoreInnit = null,
             standardProductScoreInnit = null,
-            productHeterogeneous = emptyList()
+            productHeterogeneous = emptyList(),
         )
 
         val itemsWithCumbersome = listOf(
@@ -102,40 +102,40 @@ class Data {
                 product = product.copy(idProduit = "1", isCumbersome = false),
                 quantityIncrementCount = 3,
                 acceptsSubstitution = product.isSubstitutable,
-                isSynced = true
+                isSynced = true,
             ),
             ShoppingCart.Item(
                 product = product.copy(idProduit = "2", isCumbersome = true),
                 quantityIncrementCount = 2,
                 acceptsSubstitution = product.isSubstitutable,
-                isSynced = true
+                isSynced = true,
             ),
             ShoppingCart.Item(
                 product = product.copy(idProduit = "3", isCumbersome = false),
                 quantityIncrementCount = 4,
                 acceptsSubstitution = product.isSubstitutable,
-                isSynced = true
-            )
+                isSynced = true,
+            ),
         )
         val itemsWithoutCumbersome = listOf(
             ShoppingCart.Item(
                 product = product.copy(idProduit = "1", isCumbersome = false),
                 quantityIncrementCount = 3,
                 acceptsSubstitution = product.isSubstitutable,
-                isSynced = true
+                isSynced = true,
             ),
             ShoppingCart.Item(
                 product = product.copy(idProduit = "2", isCumbersome = false),
                 quantityIncrementCount = 2,
                 acceptsSubstitution = product.isSubstitutable,
-                isSynced = true
+                isSynced = true,
             ),
             ShoppingCart.Item(
                 product = product.copy(idProduit = "3", isCumbersome = false),
                 quantityIncrementCount = 4,
                 acceptsSubstitution = product.isSubstitutable,
-                isSynced = true
-            )
+                isSynced = true,
+            ),
         )
 
         val mode = Mode(
@@ -143,7 +143,7 @@ class Data {
             label = "fakeString",
             code = "777",
             freeDeliveryThresholdAmount = 7777.777,
-            price = 77777.77777
+            price = 77777.77777,
         )
 
         val delivery = Delivery(
@@ -156,38 +156,38 @@ class Data {
                     label = "Express",
                     code = "2",
                     freeDeliveryThresholdAmount = null,
-                    price = null
+                    price = null,
                 ),
                 Mode(
                     isPriceFixed = null,
                     label = "Livraison au pied du domicile",
                     code = "3",
                     freeDeliveryThresholdAmount = null,
-                    price = null
+                    price = null,
                 ),
                 Mode(
                     isPriceFixed = null,
                     label = "Livraison dans la pièce de votre choix",
                     code = "4",
                     freeDeliveryThresholdAmount = null,
-                    price = null
+                    price = null,
                 ),
                 Mode(
                     isPriceFixed = null,
                     label = "Standard",
                     code = "5",
                     freeDeliveryThresholdAmount = null,
-                    price = null
+                    price = null,
                 ),
                 Mode(
                     isPriceFixed = null,
                     label = "En magasin",
                     code = "RETPDV",
                     freeDeliveryThresholdAmount = null,
-                    price = null
-                )
+                    price = null,
+                ),
             ),
-            type = null
+            type = null,
         )
     }
 }

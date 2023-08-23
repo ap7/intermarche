@@ -16,7 +16,7 @@ class ProductAdditiveViewHolder(
     val listenerSeeSources: ((detail: AdditiveDetail) -> Any?)?,
     var opened: Boolean = false,
     override val layout: Int = R.layout.product_additive_explanation,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     val color = Color.parseColor(additiveLevel?.color)

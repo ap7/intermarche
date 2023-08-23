@@ -16,11 +16,11 @@ data class SmartConsoPreferencesQuestionnaire(
     val description: String,
     val themes: List<SmartConsoPreferencesThemes>,
     val responseType: List<SmartConsoPreferencesResponseType>,
-    var smartConsoPreferencesQuestions: List<SmartConsoPreferencesQuestion>
+    var smartConsoPreferencesQuestions: List<SmartConsoPreferencesQuestion>,
 ) : Parcelable
 
 fun SmartConsoPreferencesQuestionnaire.getAvailableQuestions(
-    filters: SmartConsoPreferencesQuestionnaireFilters
+    filters: SmartConsoPreferencesQuestionnaireFilters,
 ): List<SmartConsoPreferencesQuestion> {
     return smartConsoPreferencesQuestions.filter {
         if (filters.themesSelected.isEmpty()) {
@@ -65,7 +65,7 @@ data class SmartConsoPreferencesThemes(
     val themeId: Int,
     val name: String,
     val description: String?,
-    val color: String
+    val color: String,
 ) : Parcelable
 
 fun SmartConsoPreferencesThemes.getColorFromTheme() = Color.parseColor(color)
@@ -74,7 +74,7 @@ fun SmartConsoPreferencesThemes.getColorFromTheme() = Color.parseColor(color)
 @Keep
 data class SmartConsoPreferencesResponseType(
     val responseTypeId: Int,
-    val typeSmartConsoPreferencesAnswer: SmartConsoPreferencesAnswerResponseType
+    val typeSmartConsoPreferencesAnswer: SmartConsoPreferencesAnswerResponseType,
 ) : Parcelable
 
 @Parcelize
@@ -82,7 +82,7 @@ data class SmartConsoPreferencesResponseType(
 enum class SmartConsoPreferencesAnswerResponseType : Parcelable {
     SINGLE_SELECT,
     MULTI_SELECT,
-    NUMERIC
+    NUMERIC,
 }
 
 @Parcelize
@@ -93,7 +93,7 @@ data class ConsoMieuxForm(
     val description: String,
     val themes: List<SmartConsoPreferencesThemes>,
     val responseType: List<SmartConsoPreferencesResponseType>,
-    val steps: List<ConsoMieuxFormStep>
+    val steps: List<ConsoMieuxFormStep>,
 ) : Parcelable
 
 @Parcelize
@@ -103,7 +103,7 @@ data class ConsoMieuxFormStep(
     val category: String,
     val tooltip: String?,
     val title: String,
-    val questions: List<SmartConsoPreferencesQuestion>
+    val questions: List<SmartConsoPreferencesQuestion>,
 ) : Parcelable
 
 fun ConsoMieuxFormStep.areQuestionsAnswered(answers: List<Pair<Int, Any>>): Boolean {
@@ -131,7 +131,7 @@ data class SmartConsoPreferencesQuestion(
     val style: SmartConsoPreferencesQuestionStyleType,
     val mandatory: Boolean,
     var answeredValue: String = "",
-    var temporaryAnsweredValue: String? = null
+    var temporaryAnsweredValue: String? = null,
 ) : Parcelable
 
 fun SmartConsoPreferencesQuestion.isAnswered(): Boolean {
@@ -166,7 +166,7 @@ enum class SmartConsoPreferencesQuestionStyleType : Parcelable {
     CHECKBOX,
     COLLECTION,
     LIST,
-    DATEPICKER
+    DATEPICKER,
 }
 
 @Parcelize
@@ -179,7 +179,7 @@ data class SmartConsoPreferencesQuestionAnswer(
     var selected: Boolean = false,
     var temporarySelected: Boolean? = null,
     val explanationTitle: String? = null,
-    val explanationMessage: String? = null
+    val explanationMessage: String? = null,
 ) : Parcelable
 
 fun SmartConsoPreferencesQuestionAnswer.getChosenValue(): Boolean {

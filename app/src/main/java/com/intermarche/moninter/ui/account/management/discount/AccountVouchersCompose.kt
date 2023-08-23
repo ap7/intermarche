@@ -28,22 +28,22 @@ fun VoucherAmount(vouchers: VoucherInfosUIData?) {
         modifier = Modifier
             .fillMaxWidth()
             .background(white)
-            .padding(start = 32.dp, end = 32.dp, top = 8.dp, bottom = 16.dp)
+            .padding(start = 32.dp, end = 32.dp, top = 8.dp, bottom = 16.dp),
     ) {
         Box(
             modifier = Modifier
-                .fillMaxWidth()
+                .fillMaxWidth(),
         ) {
             Column(
                 verticalArrangement = Arrangement.Center,
-                modifier = Modifier.align(Alignment.CenterStart)
+                modifier = Modifier.align(Alignment.CenterStart),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         stringResource(id = R.string.loyalty_voucher_title),
                         fontFamily = intermarcheFont,
                         fontWeight = FontWeight.Bold,
-                        fontSize = 18.sp
+                        fontSize = 18.sp,
                     )
                 }
                 Text(
@@ -51,7 +51,7 @@ fun VoucherAmount(vouchers: VoucherInfosUIData?) {
                     fontFamily = opensansFont,
                     fontWeight = FontWeight.Normal,
                     fontSize = 12.sp,
-                    modifier = Modifier.padding(top = 4.dp)
+                    modifier = Modifier.padding(top = 4.dp),
                 )
             }
             Text(
@@ -60,7 +60,7 @@ fun VoucherAmount(vouchers: VoucherInfosUIData?) {
                 fontFamily = intermarcheFont,
                 fontWeight = FontWeight.Bold,
                 fontSize = 24.sp,
-                modifier = Modifier.align(Alignment.CenterEnd)
+                modifier = Modifier.align(Alignment.CenterEnd),
             )
         }
     }

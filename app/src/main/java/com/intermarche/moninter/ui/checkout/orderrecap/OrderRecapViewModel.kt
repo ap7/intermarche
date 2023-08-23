@@ -57,8 +57,8 @@ import com.intermarche.moninter.utils.android.toHtmlSpanned
 import io.reactivex.Maybe
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
-import java.util.concurrent.TimeUnit.MILLISECONDS
 import timber.log.Timber
+import java.util.concurrent.TimeUnit.MILLISECONDS
 
 @Suppress("LongParameterList", "TooManyFunctions")
 class OrderRecapViewModel(
@@ -75,7 +75,7 @@ class OrderRecapViewModel(
     userProfile: UserProfile,
     recommendationUseCase: RecommendationUseCase,
     private val tagManager: TagManager,
-    private val consentManager: ConsentManager
+    private val consentManager: ConsentManager,
 ) : ViewModel(), DefaultLifecycleObserver {
 
     private val disposables = CompositeDisposable()
@@ -95,7 +95,7 @@ class OrderRecapViewModel(
         benefitsUiState = orderRecap?.valuations?.let { valuations ->
             mapBenefits(
                 valuations = valuations,
-                userProfile = userProfile
+                userProfile = userProfile,
             )
         }
 
@@ -104,7 +104,7 @@ class OrderRecapViewModel(
             lastName = recapUseCase.account?.lastName,
             billingAddress = orderRecap?.billingAddress,
             shippingAddress = if (orderRecap?.isShippingMode() == true) orderRecap?.shippingAddress else null,
-            pickUpAddress = if (orderRecap?.isDriveMode() == true) checkoutAddressesUseCase.getStore() else null
+            pickUpAddress = if (orderRecap?.isDriveMode() == true) checkoutAddressesUseCase.getStore() else null,
         )
 
         disposables.add(
@@ -128,7 +128,7 @@ class OrderRecapViewModel(
                     }
                 }, {
                     Timber.e(it)
-                })
+                }),
         )
 
         recommendationUseCase.resetShouldShowCartRecommendation()
@@ -160,8 +160,8 @@ class OrderRecapViewModel(
                     pickedDeliveryMethod = chooseDeliveryUseCase.getSelectedMethod(),
                     pickedTimeSlot = chooseDeliveryUseCase.getSelectedSlot(),
                     pickedServiceProvider = chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas(),
-                    tagManager = tagManager
-                )
+                    tagManager = tagManager,
+                ),
             )
             orderRecapViewHoldersList.add(ItemSeparatorViewModel())
         }
@@ -223,11 +223,11 @@ class OrderRecapViewModel(
                     {
                         CrashlyticsExceptionReporter.reportNotFatalException(
                             it,
-                            "${OrderRecapViewModel::class.java.simpleName}inValidateCacheAfterOrder"
+                            "${OrderRecapViewModel::class.java.simpleName}inValidateCacheAfterOrder",
                         )
                         Timber.e(it.toString())
-                    }
-                )
+                    },
+                ),
         )
     }
 
@@ -239,7 +239,7 @@ class OrderRecapViewModel(
                 if (it) {
                     luckyCartUseCase.getGameBanner(
                         consent =
-                        consentManager.checkVendor(Vendors.Lucky_cart)
+                        consentManager.checkVendor(Vendors.LUCKY_CART),
                     )
                         .toMaybe()
                         .delaySubscription(500, MILLISECONDS).subscribeOn(ItmSchedulers.io())
@@ -288,7 +288,7 @@ class OrderRecapViewModelFactory(
     val userProfile: UserProfile,
     val recommendationUseCase: RecommendationUseCase,
     val tagManager: TagManager,
-    val consentManager: ConsentManager
+    val consentManager: ConsentManager,
 ) : Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return OrderRecapViewModel(
@@ -305,7 +305,7 @@ class OrderRecapViewModelFactory(
             userProfile,
             recommendationUseCase,
             tagManager = tagManager,
-            consentManager = consentManager
+            consentManager = consentManager,
         ) as T
     }
 }
@@ -314,7 +314,7 @@ class OrderRecapStatusViewHolder(
     private val cartOrdersStatus: CartOrdersStatus,
     private val orderRecap: OrderData?,
     override val layout: Int = R.layout.order_recap_status_bloc_layout,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     fun getTitle(context: Context): String {
@@ -349,7 +349,7 @@ class OrderRecapStatusViewHolder(
                             R.string.order_recap_status_desc_success_lad_mkp
                         else ->
                             R.string.order_recap_status_desc_success_drive_mkp
-                    }
+                    },
                 )
                 isPaymentOnline -> res.getString(
                     when (itmOrder?.deliveryType) {
@@ -357,7 +357,7 @@ class OrderRecapStatusViewHolder(
                             R.string.order_recap_status_desc_success_lad_online
                         else ->
                             R.string.order_recap_status_desc_success_drive_online
-                    }
+                    },
                 )
                 else -> when (itmOrder?.deliveryType) {
                     Store.AccessMode.SHIPPING ->
@@ -365,13 +365,13 @@ class OrderRecapStatusViewHolder(
                             R.string.order_recap_status_desc_success_lad_delivery,
                             paymentOption.methods.joinToString(
                                 res.getString(
-                                    R.string.order_recap_status_desc_success_lad_delivery_separator
-                                )
-                            ) { it.toLabel() }
+                                    R.string.order_recap_status_desc_success_lad_delivery_separator,
+                                ),
+                            ) { it.toLabel() },
                         )
                     else -> res.getString(
                         R.string.order_recap_status_desc_success_drive_terminal,
-                        paymentOption.methods.joinToString(", ") { it.toLabel() }
+                        paymentOption.methods.joinToString(", ") { it.toLabel() },
                     )
                 }
             }
@@ -386,7 +386,7 @@ class OrderRecapStatusViewHolder(
 
 class LuckyCartBannerViewHolder(
     private val banner: LuckyCartGameAd,
-    private val onClick: ((String) -> Unit)
+    private val onClick: ((String) -> Unit),
 ) : AutobindedViewModel {
     override val layout: Int = R.layout.lucky_cart_banner_layout
     override val variable: Int = BR.model
@@ -399,7 +399,7 @@ class LuckyCartBannerViewHolder(
 }
 
 data class CheckoutShopAnimationsViewModel(
-    val animationViewModels: List<CheckoutShopAnimationViewModel>
+    val animationViewModels: List<CheckoutShopAnimationViewModel>,
 )
 
 data class CheckoutShopAnimationViewModel(
@@ -410,7 +410,7 @@ data class CheckoutShopAnimationViewModel(
     val imageUrl: String?,
     val action: () -> Unit,
     override val layout: Int = R.layout.order_recap_shop_animation_item,
-    override val variable: Int = com.intermarche.moninter.BR.model
+    override val variable: Int = com.intermarche.moninter.BR.model,
 ) : AutobindedViewModel {
 
     val formattedText = text.toHtmlSpanned()
@@ -432,7 +432,7 @@ private fun ShopAnimation.toShopAnimationViewModel(onAnimationClick: (url: Strin
             if (action != null) {
                 onAnimationClick(action.value)
             }
-        }
+        },
     )
 }
 

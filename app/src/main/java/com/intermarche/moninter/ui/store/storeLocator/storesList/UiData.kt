@@ -26,7 +26,7 @@ data class UiStore(
     val distanceUi: String?,
     val servicesList: List<StoreServiceUi>,
     val gasStationInfo: StoreGasStationUiState,
-    val indexInList: Int
+    val indexInList: Int,
 )
 
 @Immutable
@@ -52,13 +52,13 @@ sealed class StoresResultListState {
 
     @Immutable
     data class Error(
-        val errorType: ErrorType
+        val errorType: ErrorType,
     ) : StoresResultListState()
 
     @Immutable
     data class Success(
         val storesList: List<Store>,
-        val centerPosition: LatLon
+        val centerPosition: LatLon,
     ) : StoresResultListState()
 }
 
@@ -79,7 +79,7 @@ sealed class ErrorType(open val throwable: Throwable) {
         override val throwable: Throwable,
         val position: LatLon,
         val city: String,
-        val zipCode: String
+        val zipCode: String,
     ) :
         ErrorType(throwable)
 
@@ -88,13 +88,13 @@ sealed class ErrorType(open val throwable: Throwable) {
         override val throwable: Throwable,
         val zonedSearch: StoreLocatorQuery.ZonedSearch,
         val city: String,
-        val zipCode: String
+        val zipCode: String,
     ) : ErrorType(throwable)
 
     @Immutable
     data class ReverseAddressApiError(
         override val throwable: Throwable,
-        val query: StoreLocatorQuery
+        val query: StoreLocatorQuery,
     ) : ErrorType(throwable)
 }
 
@@ -102,7 +102,7 @@ sealed class StoreResultUiState<T>(
     open val position: LatLon? = null,
     open val error: ErrorType? = null,
     open val isLoading: Boolean = false,
-    open val content: T
+    open val content: T,
 ) {
     abstract fun showFab(): Boolean
     abstract fun isEmpty(): Boolean
@@ -113,12 +113,12 @@ data class StoresListUiState(
     override val position: LatLon? = null,
     override val content: List<UiStore> = emptyList(),
     override val error: ErrorType? = null,
-    override val isLoading: Boolean = false
+    override val isLoading: Boolean = false,
 ) : StoreResultUiState<List<UiStore>>(
     position = position,
     error = error,
     isLoading = isLoading,
-    content = content
+    content = content,
 ) {
     override fun showFab(): Boolean = error == null && !isLoading && content.isNotEmpty()
     override fun isEmpty(): Boolean = error == null && content.isEmpty()
@@ -129,12 +129,12 @@ data class StoresMapUiState(
     override val position: LatLon? = null,
     override val error: ErrorType? = null,
     override val isLoading: Boolean = false,
-    override val content: StoreMapUiContent = StoreMapUiContent()
+    override val content: StoreMapUiContent = StoreMapUiContent(),
 ) : StoreResultUiState<StoreMapUiContent>(
     position = position,
     error = error,
     isLoading = isLoading,
-    content = content
+    content = content,
 ) {
     override fun showFab(): Boolean = error == null && !isLoading
     override fun isEmpty(): Boolean = error == null && !isLoading && content.markerList.isEmpty()
@@ -144,7 +144,7 @@ data class StoresMapUiState(
 data class StoreMapUiContent(
     val markerList: List<StoreMapPin> = emptyList(),
     val selectedStore: StoreMapPin? = null,
-    val preferredMapBounds: LatLngBounds? = null
+    val preferredMapBounds: LatLngBounds? = null,
 )
 
 @Immutable
@@ -153,7 +153,7 @@ data class UiStoreQuickFilter(
     val label: String,
     val priority: Int,
     val filterIds: List<String>,
-    val state: ChipsState = ChipsState.ENABLED
+    val state: ChipsState = ChipsState.ENABLED,
 )
 
 sealed class StoresResultUiActions {
@@ -188,7 +188,7 @@ fun Store.getGasStationUiState() = when {
 enum class StoreGasStationUiState {
     NONE,
     GAS,
-    GAS_24
+    GAS_24,
 }
 
 @Immutable
@@ -196,35 +196,35 @@ enum class StoreTypeUi(@StringRes val valueRes: Int? = null) {
     PRIVATE(R.string.store_locator_list_item_store_state_label_private),
     ECOMMERCE_ONLY(R.string.store_locator_ecommerce_only),
     IN_STORE_ONLY(R.string.store_locator_ecommerce_not_available),
-    OTHER
+    OTHER,
 }
 
 @Immutable
 enum class StoreServiceUi(
     @StringRes val text: Int,
     @DrawableRes val blackImageRes: Int,
-    @DrawableRes val whiteImageRes: Int
+    @DrawableRes val whiteImageRes: Int,
 ) {
     DRIVE(
         R.string.store_locator_list_item_access_mode_drive,
         R.drawable.ic_drive,
-        R.drawable.ic_drive_white
+        R.drawable.ic_drive_white,
     ),
     DRIVE24(
         R.string.store_locator_list_item_access_mode_drive24,
         R.drawable.ic_drive_24,
-        R.drawable.ic_drive_24_white
+        R.drawable.ic_drive_24_white,
     ),
     PICKUP(
         R.string.store_locator_list_item_access_mode_pickup,
         R.drawable.ic_drive_pieton,
-        R.drawable.ic_drive_pieton_white
+        R.drawable.ic_drive_pieton_white,
     ),
     SHIPPING(
         R.string.store_locator_list_item_access_mode_shipping,
         R.drawable.ic_mode_de_livraison,
-        R.drawable.ic_mode_de_livraison_white
-    )
+        R.drawable.ic_mode_de_livraison_white,
+    ),
 }
 
 fun Store.AccessMode.toStoreServiceUi(deliverCoordinates: Boolean = true) = when (this) {

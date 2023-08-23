@@ -7,10 +7,14 @@ fun showAddProductLimitationDialog(context: Context, numberOfProductsToDelete: I
     context.showAlertDialog {
         setTitle(context.resources.getString(R.string.dialog_products_limitation_title))
         setMessage(
-            if (numberOfProductsToDelete == 0) context.resources.getString(R.string.dialog_products_limitation_description) else context.resources.getString(
-                R.string.dialog_products_limitation_description_with_products_to_delete_number,
-                numberOfProductsToDelete
-            )
+            if (numberOfProductsToDelete == 0) {
+                context.resources.getString(R.string.dialog_products_limitation_description)
+            } else {
+                context.resources.getString(
+                    R.string.dialog_products_limitation_description_with_products_to_delete_number,
+                    numberOfProductsToDelete,
+                )
+            },
         )
         setPositiveButton(R.string.ok) { dialog, _ ->
             dialog.dismiss()

@@ -6,19 +6,19 @@ interface AccountService {
     suspend fun validateCredentials(
         email: String,
         password: String?,
-        recaptchaToken: String?
+        recaptchaToken: String?,
     ): Result<Unit>
 
     suspend fun createAccount(account: AccountRequest, captchaToken: String? = null): Result<Unit>
     suspend fun updateAccountNew(
         accountId: String,
-        accountRequest: AccountRequest
+        accountRequest: AccountRequest,
     ): Result<Unit>
 
     suspend fun updateSocialAccount(
         accountId: String,
         storeId: String,
-        accountRequest: AccountRequest
+        accountRequest: AccountRequest,
     ): Result<Unit>
 
     fun fetchAccount(accountId: String): Single<Account>
@@ -27,14 +27,14 @@ interface AccountService {
         firstName: String,
         lastName: String,
         accountId: String,
-        storeId: String
+        storeId: String,
     ): Result<String>
 }
 
 class UpdateAccountException(
     val apiErrorMessage: String,
     val apiErrorCode: String,
-    cause: Throwable
+    cause: Throwable,
 ) : Exception(cause) {
     companion object {
         const val ERROR_LINKED = "erreur.synchro.compte.actif.impossible"

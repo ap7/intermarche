@@ -17,7 +17,7 @@ sealed class UserEvent {
         override fun action(context: Activity) {
             context.goTo(
                 MemoInputActivity.createIntent(context, memoItem = memoItem),
-                MemoInputActivity.REQUEST_MEMO_INPUT
+                MemoInputActivity.REQUEST_MEMO_INPUT,
             )
         }
     }

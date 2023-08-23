@@ -35,7 +35,7 @@ fun StoreCouponsJson.toModel(): StoreCoupons =
         cityName = store.cityName,
         vocation = store.vocation,
         coupons = coupons.map { it.toCouponModel() },
-        expiration = expirationDate
+        expiration = expirationDate,
     )
 
 private fun CouponJson.toCouponModel(): Coupon =
@@ -51,7 +51,7 @@ private fun CouponJson.toCouponModel(): Coupon =
         internalComment = internalComment,
         motive = motive,
         orderId = orderId,
-        usageDate = usageDate
+        usageDate = usageDate,
     )
 
 private fun String?.toDeliveryMethods(): List<AccessMode> = when (this) {

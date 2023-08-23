@@ -20,13 +20,13 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 fun SliderSeeMoreProductBloc(modifier: Modifier = Modifier, onClick: () -> Unit) {
     ItmCard(
         modifier = modifier,
-        withElevation = true
+        withElevation = true,
     ) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .clickable(onClick = onClick)
-                .padding(8.dp)
+                .padding(8.dp),
         ) {
             TextContentSR(
                 labelString = stringResource(string.home_promo_shops_card_see_more_products),
@@ -34,7 +34,7 @@ fun SliderSeeMoreProductBloc(modifier: Modifier = Modifier, onClick: () -> Unit)
                 modifier = Modifier.align(Alignment.Center),
                 color = ItmColors.primary,
                 overflow = TextOverflow.Ellipsis,
-                maxLines = 3
+                maxLines = 3,
             )
         }
     }

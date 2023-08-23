@@ -26,7 +26,7 @@ class DeliverySlotsDrive24Fragment : DeliverySlotsFragment(), PagerAware {
         fun newInstance(
             deliveryMethod: DeliveryMethod,
             isInSingleMode: Boolean,
-            cumbersome: List<ShoppingCart.Item>
+            cumbersome: List<ShoppingCart.Item>,
         ): DeliverySlotsDrive24Fragment {
             val bundle = createBundle(deliveryMethod, isInSingleMode).apply {
                 putParcelableArray(CUMBERSOME_LIST_ARG, cumbersome.toTypedArray())
@@ -42,19 +42,21 @@ class DeliverySlotsDrive24Fragment : DeliverySlotsFragment(), PagerAware {
             val cumbersome: List<ShoppingCart.Item> =
                 getParcelableArray(CUMBERSOME_LIST_ARG)!!.map { it as ShoppingCart.Item }
 
-            if (!isInEmptyState) initCumbersomeView(
-                cumbersome,
-                activityViewModel?.getProductCount()
-                    ?: 0,
-                view
-            )
+            if (!isInEmptyState) {
+                initCumbersomeView(
+                    cumbersome,
+                    activityViewModel?.getProductCount()
+                        ?: 0,
+                    view,
+                )
+            }
         }
     }
 
     private fun initCumbersomeView(
         cumbersomeProducts: List<ShoppingCart.Item>,
         totalProductCount: Int,
-        view: View
+        view: View,
     ) {
         if (cumbersomeProducts.isNotEmpty()) {
             view.findViewById<ComposeView>(R.id.delivery_empty_view).apply {
@@ -63,7 +65,7 @@ class DeliverySlotsDrive24Fragment : DeliverySlotsFragment(), PagerAware {
                         CumbersomeView(
                             cumbersomeProducts,
                             totalProductCount,
-                            ::showCumbersomeDeletionDialog
+                            ::showCumbersomeDeletionDialog,
                         )
                     }
                 }

@@ -22,8 +22,8 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import javax.inject.Inject
 import timber.log.Timber
+import javax.inject.Inject
 
 class SmartConsoOptinActivity : BaseSmartConsoActivity(R.layout.smart_conso_optin_activity) {
 
@@ -49,8 +49,8 @@ class SmartConsoOptinActivity : BaseSmartConsoActivity(R.layout.smart_conso_opti
                             goTo(
                                 SmartConsoPreferencesQuestionnaireActivity.createIntent(
                                     this@SmartConsoOptinActivity,
-                                    smartConsoPreferences = null
-                                )
+                                    smartConsoPreferences = null,
+                                ),
                             )
                             finish()
                         }
@@ -67,7 +67,7 @@ class SmartConsoOptinActivity : BaseSmartConsoActivity(R.layout.smart_conso_opti
                             Timber.e("redirection unknown")
                         }
                     }
-                }
+                },
             )
             updateOptinFailed.observe(
                 this@SmartConsoOptinActivity,
@@ -77,11 +77,11 @@ class SmartConsoOptinActivity : BaseSmartConsoActivity(R.layout.smart_conso_opti
                             messageString = it.toCommonErrorString(
                                 resources,
                                 true,
-                                showServiceMessage = true
-                            )
+                                showServiceMessage = true,
+                            ),
                         )
                     }
-                }
+                },
             )
         }
     }

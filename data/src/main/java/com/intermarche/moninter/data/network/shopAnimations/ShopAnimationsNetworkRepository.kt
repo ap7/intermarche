@@ -7,7 +7,7 @@ import io.reactivex.Single
 
 class ShopAnimationsNetworkRepository(
     private val shopApi: ShopAnimationsApi,
-    private val homeShopAnimationCache: Cache<Array<ShopAnimation>>
+    private val homeShopAnimationCache: Cache<Array<ShopAnimation>>,
 ) : ShopAnimationsRepository {
 
     companion object {
@@ -16,21 +16,22 @@ class ShopAnimationsNetworkRepository(
 
     override fun getHomeShopAnimations(
         idStore: String,
-        forceLoad: Boolean
+        forceLoad: Boolean,
     ): Single<List<ShopAnimation>> {
         val homeShopAnimationsFromCache =
             if (forceLoad) null else homeShopAnimationCache.get(HOME_ANIMATIONS_CACHE_KEY)
 
-        return if (homeShopAnimationsFromCache != null) Single.just(
-            homeShopAnimationsFromCache.toList()
-        )
-        else {
+        return if (homeShopAnimationsFromCache != null) {
+            Single.just(
+                homeShopAnimationsFromCache.toList(),
+            )
+        } else {
             shopApi.getHomeShopAnimations(idStore)
                 .map { it.toShopAnimationsList() }
                 .doOnSuccess {
                     homeShopAnimationCache.put(
                         HOME_ANIMATIONS_CACHE_KEY,
-                        it.toTypedArray()
+                        it.toTypedArray(),
                     )
                 }
                 .onErrorReturn {

@@ -8,5 +8,5 @@ data class UiBenefit(
     val leftText: Spanned?,
     val rightText: Spanned,
     val leftTextWidth: Int,
-    @DrawableRes val endIcon: Int = 0
+    @DrawableRes val endIcon: Int = 0,
 )

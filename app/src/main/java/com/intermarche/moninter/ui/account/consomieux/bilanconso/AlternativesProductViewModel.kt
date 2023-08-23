@@ -41,7 +41,7 @@ class AlternativesProductViewModelFactory(
             resources,
             userSession,
             quantityUpdateUseCase,
-            tagContext
+            tagContext,
         ) as T
     }
 }
@@ -52,7 +52,7 @@ class AlternativesProductViewModel(
     private val resources: AndroidResources,
     private val userSession: UserSession,
     quantityUpdateUseCase: QuantityUpdateUseCase,
-    tagContext: TagContext
+    tagContext: TagContext,
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext) {
 
     private val compositeDisposable = CompositeDisposable()
@@ -91,7 +91,9 @@ class AlternativesProductViewModel(
                 listProducts = it
                 val trackingValue = if (it.isEmpty()) {
                     SCREEN_REPORTS_DETAILS_PRODUCTS_ALT_0
-                } else SCREEN_REPORTS_DETAILS_PRODUCTS_ALT
+                } else {
+                    SCREEN_REPORTS_DETAILS_PRODUCTS_ALT
+                }
                 trackingScreen.postValue(trackingValue)
 
                 listCellProductsAlternatives.value = it.map { alternative ->
@@ -118,10 +120,10 @@ class AlternativesProductViewModel(
                     listCellProductsAlternatives.postValue(
                         listProducts.map { alternative ->
                             createCellModel(alternative)
-                        }
+                        },
                     )
                 }, {
-                })
+                }),
         )
     }
 
@@ -129,7 +131,7 @@ class AlternativesProductViewModel(
         return product.toCellModel(
             shoppingCart[product.getIdProduct()],
             countryLocale,
-            resources
+            resources,
         )
     }
 

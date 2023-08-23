@@ -16,9 +16,9 @@ val itmCartFixture = SynchronizedItems.Cart(
     seller = SynchronizedItems.CartSeller(
         id = ITM_SELLER_ID,
         name = ITM_SELLER_NAME,
-        amount = 0.0
+        amount = 0.0,
     ),
     conflict = null,
     delivery = null,
-    volume = 0.0
+    volume = 0.0,
 )

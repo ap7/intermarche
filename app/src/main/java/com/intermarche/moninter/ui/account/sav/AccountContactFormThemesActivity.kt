@@ -25,7 +25,7 @@ class AccountContactFormThemesActivity :
             source.intentFor<AccountContactFormThemesActivity>().apply {
                 putParcelableArrayListExtra(
                     UNDER_CONTACT_FORM_THEMES_EXTRAS_KEY,
-                    underThemesList.toJavaArrayList()
+                    underThemesList.toJavaArrayList(),
                 )
             }
     }
@@ -50,7 +50,7 @@ class AccountContactFormThemesActivity :
             factory.supply(underThemesList = underThemesListExtra, onSavContactFormThemeClick = {
                 tagManager.tagEvent(
                     getString(R.string.interaction_help_select_theme),
-                    it.name
+                    it.name,
                 )
                 it.url?.let { url ->
                     openCustomTab(url)
@@ -63,8 +63,8 @@ class AccountContactFormThemesActivity :
                                 this,
                                 contactFormTypeList,
                                 it.name,
-                                it.pictogramName
-                            )
+                                it.pictogramName,
+                            ),
                         )
                     }
                 }

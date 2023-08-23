@@ -15,7 +15,7 @@ data class ProductList(
     val containsAlcohol: Boolean,
     val redirectionShopId: String? = null,
     val luckyCartSearchCategoryId: String? = null,
-    val contributionTiles: List<ContributionTile> = emptyList()
+    val contributionTiles: List<ContributionTile> = emptyList(),
 ) : Iterable<Product> by products {
     val size = products.size
 
@@ -27,7 +27,7 @@ data class ProductList(
             products = emptyList(),
             filters = emptyList(),
             itemsByPage = 0,
-            containsAlcohol = false
+            containsAlcohol = false,
         )
     }
 }

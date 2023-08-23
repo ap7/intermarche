@@ -30,7 +30,7 @@ class DaggerStartup : Initializer<Unit> {
             .appModule(AppModule(context.applicationContext as Application))
             .networkModule(NetworkModule()).dataModule(DataModule()).domainModule(DomainModule())
             .coroutineDispatcherModule(
-                CoroutineDispatcherModule()
+                CoroutineDispatcherModule(),
             ).build()
         DaggerComponentInjector.setAppComponent(appComponent)
     }

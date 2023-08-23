@@ -22,7 +22,7 @@ fun ProductCategory.retrieveNavigationMedia(): List<ContributionTileUi> =
                     imageUrl = contributionMedia.imageUrl,
                     uri = uri,
                     trackingLabel = tile.label,
-                    type = tile.type
+                    type = tile.type,
                 )
             }
         }

@@ -46,7 +46,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 @Composable
 fun CommunityFamilyAttachmentActivity(
     uiState: CommunityFamilyAttachmentViewModel,
-    listenerAction: (action: CommunityFamilyAttachmentAction) -> Unit
+    listenerAction: (action: CommunityFamilyAttachmentAction) -> Unit,
 ) {
     val attachmentData = uiState.attachmentFiles.collectAsStateWithLifecycle().value
 
@@ -56,33 +56,33 @@ fun CommunityFamilyAttachmentActivity(
 @Composable
 fun CommunityFamilyAttachementScreen(
     uiState: CommunityAttachmentState,
-    listenerAction: (action: CommunityFamilyAttachmentAction) -> Unit
+    listenerAction: (action: CommunityFamilyAttachmentAction) -> Unit,
 ) {
     Column(
         modifier = Modifier
             .background(blueGrey)
             .fillMaxWidth()
             .fillMaxHeight()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(rememberScrollState()),
     ) {
         Card(
             shape = RoundedCornerShape(16.dp),
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(16.dp),
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp)
+                    .padding(16.dp),
             ) {
                 Row(
                     horizontalArrangement = Arrangement.Center,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 ) {
                     Image(
                         painterResource(R.drawable.ic_community_family),
                         null,
                         modifier = Modifier
-                            .size(40.dp)
+                            .size(40.dp),
                     )
                 }
                 Spacer(modifier = Modifier.height(16.dp))
@@ -92,16 +92,16 @@ fun CommunityFamilyAttachementScreen(
                 Spacer(modifier = Modifier.height(16.dp))
                 TextContentMR(
                     stringResource(
-                        id = R.string.community_family_attachment_text1
+                        id = R.string.community_family_attachment_text1,
                     ),
-                    modifier = Modifier.padding(start = 8.dp)
+                    modifier = Modifier.padding(start = 8.dp),
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 TextContentMR(
                     stringResource(
-                        id = R.string.community_family_attachment_text2
+                        id = R.string.community_family_attachment_text2,
                     ),
-                    modifier = Modifier.padding(start = 8.dp)
+                    modifier = Modifier.padding(start = 8.dp),
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 TextContentSB(
@@ -110,12 +110,12 @@ fun CommunityFamilyAttachementScreen(
                         .padding(start = 28.dp)
                         .clickable {
                             listenerAction.invoke(CommunityFamilyAttachmentAction.DownloadExample)
-                        }
+                        },
                 )
                 Spacer(modifier = Modifier.height(40.dp))
                 Row(
                     horizontalArrangement = Arrangement.Center,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 ) {
                     Row(
                         horizontalArrangement = Arrangement.Center,
@@ -124,24 +124,24 @@ fun CommunityFamilyAttachementScreen(
                             .border(
                                 width = 2.dp,
                                 color = defaultTextColor,
-                                shape = RoundedCornerShape(8.dp)
+                                shape = RoundedCornerShape(8.dp),
                             )
                             .clickable {
                                 listenerAction.invoke(CommunityFamilyAttachmentAction.AddAttachment)
                             }
                             .width(184.dp)
-                            .padding(8.dp)
+                            .padding(8.dp),
                     ) {
                         Image(
                             painterResource(R.drawable.ic_community_upload),
                             contentDescription = null,
-                            modifier = Modifier.size(16.dp)
+                            modifier = Modifier.size(16.dp),
                         )
                         Spacer(modifier = Modifier.width(16.dp))
                         TextContentMB(
                             labelString = stringResource(
-                                id = R.string.community_family_attachment_upload_cta
-                            )
+                                id = R.string.community_family_attachment_upload_cta,
+                            ),
                         )
                         Spacer(modifier = Modifier.width(16.dp))
                     }
@@ -149,34 +149,34 @@ fun CommunityFamilyAttachementScreen(
                 Spacer(modifier = Modifier.height(16.dp))
                 TextContentSR(
                     stringResource(
-                        id = R.string.community_family_attachment_upload_allowed
-                    )
+                        id = R.string.community_family_attachment_upload_allowed,
+                    ),
                 )
                 Spacer(modifier = Modifier.height(32.dp))
                 uiState.attachmentsInfos.forEachIndexed { index, pair ->
                     Card(
                         shape = RoundedCornerShape(16.dp),
                         modifier = Modifier
-                            .fillMaxWidth()
+                            .fillMaxWidth(),
                     ) {
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .background(grey50)
-                                .padding(horizontal = 16.dp, vertical = 8.dp)
+                                .padding(horizontal = 16.dp, vertical = 8.dp),
                         ) {
                             Column(modifier = Modifier.align(Alignment.CenterStart)) {
                                 TextContentSB(pair.first, modifier = Modifier.padding(end = 104.dp))
                                 Spacer(modifier = Modifier.height(8.dp))
                                 TextContentSB(
                                     pair.second.toString() + stringResource(
-                                        R.string.community_family_attachment_size_suffix
-                                    )
+                                        R.string.community_family_attachment_size_suffix,
+                                    ),
                                 )
                             }
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.align(Alignment.CenterEnd)
+                                modifier = Modifier.align(Alignment.CenterEnd),
                             ) {
                                 Image(
                                     painterResource(R.drawable.ic_community_attachment_doc),
@@ -186,10 +186,10 @@ fun CommunityFamilyAttachementScreen(
                                         .clickable {
                                             listenerAction.invoke(
                                                 CommunityFamilyAttachmentAction.SeeAttachment(
-                                                    index
-                                                )
+                                                    index,
+                                                ),
                                             )
-                                        }
+                                        },
                                 )
                                 Spacer(modifier = Modifier.width(32.dp))
                                 Image(
@@ -200,10 +200,10 @@ fun CommunityFamilyAttachementScreen(
                                         .clickable {
                                             listenerAction.invoke(
                                                 CommunityFamilyAttachmentAction.DeleteAttachment(
-                                                    index
-                                                )
+                                                    index,
+                                                ),
                                             )
-                                        }
+                                        },
                                 )
                             }
                         }
@@ -214,7 +214,7 @@ fun CommunityFamilyAttachementScreen(
                     Spacer(modifier = Modifier.height(16.dp))
                     TextContentSR(
                         stringResource(id = it),
-                        color = ItmColors.errorColor
+                        color = ItmColors.errorColor,
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                 } ?: kotlin.run {
@@ -227,21 +227,23 @@ fun CommunityFamilyAttachementScreen(
                     onClick = { listenerAction.invoke(CommunityFamilyAttachmentAction.ValidateAttachments) },
                     modifier = Modifier.fillMaxWidth(),
                     enabled = uiState.validateEnabled,
-                    isLoading = uiState.loading
+                    isLoading = uiState.loading,
                 )
             }
         }
         CommunitiesConditionsText(
             uiState.conditionsExtended,
-            R.string.community_family_conditions_explanation, {
+            R.string.community_family_conditions_explanation,
+            {
                 listenerAction.invoke(CommunityFamilyAttachmentAction.ExtendConditionsText)
-            }, {
-            listenerAction.invoke(CommunityFamilyAttachmentAction.ExtendConditionsText)
-        }
+            },
+            {
+                listenerAction.invoke(CommunityFamilyAttachmentAction.ExtendConditionsText)
+            },
         )
         TextContentSR(
             stringResource(R.string.community_family_attachment_valid_cta_conditions),
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(16.dp),
         )
         Spacer(modifier = Modifier.height(24.dp))
         TextContentSB(
@@ -250,7 +252,7 @@ fun CommunityFamilyAttachementScreen(
                 .padding(horizontal = 40.dp)
                 .clickable {
                     listenerAction.invoke(CommunityFamilyAttachmentAction.SeeCGU)
-                }
+                },
         )
         Spacer(modifier = Modifier.height(8.dp))
     }
@@ -264,9 +266,9 @@ fun PreviewAttachmentChild() {
             listOf(
                 Pair("very-very-very-very-very-very-very-very-very-long-name.pdf", 656),
                 Pair("file.jpg", 1289),
-                Pair("test_file.png", 323)
-            )
-        )
+                Pair("test_file.png", 323),
+            ),
+        ),
     ) {
         // Nothing
     }

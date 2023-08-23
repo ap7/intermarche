@@ -24,7 +24,6 @@ import com.intermarche.moninter.utils.DateFormatter.format
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.runSuspendCatching
-import kotlin.math.absoluteValue
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
@@ -32,6 +31,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlin.math.absoluteValue
 
 class TicketsDetailViewModelFactory(
     val useCase: TicketsUseCase,
@@ -49,7 +49,7 @@ class TicketsDetailViewModel(
     val localStorageDelegate: LocalStorageDelegate,
     val tagManager: TagManager,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     private val _ticketDetail = MutableStateFlow(TicketDetailUiState())
@@ -68,9 +68,11 @@ class TicketsDetailViewModel(
             runSuspendCatching {
                 endDateTicket =
                     ticket.endDate.format(DateFormatter.formatter.withLocale(countryLocale))
-                val wordingId = if (ticket.priceTicket < 0)
-                    R.string.account_ticket_download_title_return else
+                val wordingId = if (ticket.priceTicket < 0) {
+                    R.string.account_ticket_download_title_return
+                } else {
                     R.string.account_ticket_download_title
+                }
                 titleScreen.postValue(Pair(wordingId, endDateTicket))
                 _ticketDetail.update {
                     it.copy(
@@ -78,9 +80,9 @@ class TicketsDetailViewModel(
                             ticket.storeLabel,
                             ticket.storeCity,
                             ticket.storeAddress,
-                            ticket.storePostCode
+                            ticket.storePostCode,
                         ),
-                        amount = PriceFormatter.format(price = ticket.priceTicket.absoluteValue)
+                        amount = PriceFormatter.format(price = ticket.priceTicket.absoluteValue),
                     )
                 }
             }
@@ -94,7 +96,7 @@ class TicketsDetailViewModel(
                 result.exceptionOrNull()?.let { throwable ->
                     _ticketDetail.update {
                         it.copy(
-                            details = State.Error(throwable)
+                            details = State.Error(throwable),
                         )
                     }
                 }
@@ -104,17 +106,19 @@ class TicketsDetailViewModel(
 
     private fun convertTicketDetailToUiState(
         detail: TicketDetail,
-        multipleUnknown: Boolean = false
+        multipleUnknown: Boolean = false,
     ): TicketDetailReceiptUiState {
         val baseUiState = TicketDetailReceiptUiState(
-            stringRes(R.string.account_ticket_download_entry_receipt), detail
+            stringRes(R.string.account_ticket_download_entry_receipt),
+            detail,
         )
         return when (detail.type) {
             ReceiptType.RECEIPT_TRANSACTION -> {
                 baseUiState
             }
             ReceiptType.CREDIT_CARD_RECEIPT,
-            ReceiptType.AMERICAN_EXPRESS_RECEIPT -> {
+            ReceiptType.AMERICAN_EXPRESS_RECEIPT,
+            -> {
                 baseUiState.copy(name = stringRes(R.string.account_ticket_download_entry_card))
             }
             ReceiptType.CREDIT_PURCHASE -> {
@@ -122,10 +126,11 @@ class TicketsDetailViewModel(
                     name = detail.creditAmount?.let {
                         stringRes(
                             R.string.account_ticket_download_entry_credit_amount,
-                            PriceFormatter.format(price = it)
+                            PriceFormatter.format(price = it),
                         )
                     } ?: stringRes(R.string.account_ticket_download_entry_credit),
-                    expiration = detail.expirationDate?.let { format(it) }, storeOnly = true
+                    expiration = detail.expirationDate?.let { format(it) },
+                    storeOnly = true,
                 )
             }
             ReceiptType.VOUCHER -> {
@@ -133,10 +138,11 @@ class TicketsDetailViewModel(
                     name = detail.creditAmount?.let {
                         stringRes(
                             R.string.account_ticket_download_entry_voucher_amount,
-                            PriceFormatter.format(price = it)
+                            PriceFormatter.format(price = it),
                         )
                     } ?: stringRes(R.string.account_ticket_download_entry_voucher),
-                    expiration = detail.expirationDate?.let { format(it) }, storeOnly = true
+                    expiration = detail.expirationDate?.let { format(it) },
+                    storeOnly = true,
                 )
             }
             ReceiptType.UNKNOWN -> {
@@ -146,7 +152,7 @@ class TicketsDetailViewModel(
                 } else {
                     stringRes(
                         R.string.account_ticket_download_entry_unknown_other,
-                        unKnownTicketNumber
+                        unKnownTicketNumber,
                     )
                 }
                 baseUiState.copy(name = label)
@@ -175,7 +181,9 @@ class TicketsDetailViewModel(
         val convertedTickets = tickets.mapNotNull {
             if (it.receiptId != headerDetail?.source?.receiptId) {
                 convertTicketDetailToUiState(it, multipleUnknown)
-            } else null
+            } else {
+                null
+            }
         }
 
         _ticketDetail.update {
@@ -183,7 +191,7 @@ class TicketsDetailViewModel(
                 linkDetails = convertedTickets,
                 headerDetail = headerDetail,
                 details = State.Success(tickets),
-                returnType = returnType
+                returnType = returnType,
             )
         }
     }
@@ -196,7 +204,8 @@ class TicketsDetailViewModel(
                     localStorageDelegate.deleteFile(uri)
                 }
                 val uri = localStorageDelegate.saveInvoiceFile(
-                    "${endDateTicket.replace("/", "-")}_${ticketDetail.fileName}", it
+                    "${endDateTicket.replace("/", "-")}_${ticketDetail.fileName}",
+                    it,
                 )
                 lastInvoiceUri = uri
                 downloadUri.postValue(uri)
@@ -218,7 +227,7 @@ class TicketsDetailViewModel(
 enum class TicketDetailReturnType {
     NONE,
     CREDIT,
-    PAID
+    PAID,
 }
 
 data class TicketDetailStoreUiState(
@@ -241,5 +250,5 @@ data class TicketDetailUiState(
     val linkDetails: List<TicketDetailReceiptUiState> = emptyList(),
     val details: State<List<TicketDetail>> = loading(),
     val returnType: TicketDetailReturnType = TicketDetailReturnType.NONE,
-    val headerDetail: TicketDetailReceiptUiState? = null
+    val headerDetail: TicketDetailReceiptUiState? = null,
 )

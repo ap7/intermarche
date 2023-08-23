@@ -5,7 +5,7 @@ import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.viewModels
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.ADD_TO_CART_FROM
+import com.intermarche.moninter.analytics.AddToCartFrom
 import com.intermarche.moninter.databinding.ProductShopActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.tools.databinding.bind
@@ -45,7 +45,7 @@ class ShopActivity :
             source: Context,
             shopId: String,
             imageUrl: String? = null,
-            auctionId: String? = null
+            auctionId: String? = null,
         ) = source.intentFor<ShopActivity>().apply {
             putExtra(ARG_SHOP_ID, shopId)
             putExtra(ARG_AUCTION_ID, auctionId)
@@ -69,7 +69,7 @@ class ShopActivity :
             bindings,
             supportFragmentManager,
             true,
-            expandToolbar = false
+            expandToolbar = false,
         )
     }
 
@@ -95,7 +95,7 @@ class ShopActivity :
             product,
             viewModel.getShoppingCartItemQuantity(product = product, offerId = offerId),
             offerId = offerId,
-            auctionId = this@ShopActivity.auctionId
+            auctionId = this@ShopActivity.auctionId,
         )
     }
 
@@ -104,7 +104,7 @@ class ShopActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?
+        auctionId: String?,
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
         tagManager.tagAddToCart(
@@ -112,7 +112,7 @@ class ShopActivity :
             newQuantity = 1,
             oldQuantity = 0,
             auctionId = this.auctionId,
-            from = ADD_TO_CART_FROM.CLASSIC
+            from = AddToCartFrom.CLASSIC,
         )
     }
 

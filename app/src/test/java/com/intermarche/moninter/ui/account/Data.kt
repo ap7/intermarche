@@ -36,7 +36,7 @@ object Data {
         storeId = "storeId",
         isLoyaltyPending = false,
         loyaltyCard = null,
-        nif = null
+        nif = null,
     )
 
     val store = Store(
@@ -51,7 +51,7 @@ object Data {
             LatLon(0.0, 0.0),
             "postCode",
             "townLabel",
-            "region"
+            "region",
         ),
         listOf(Service("serviceCode", "serviceName")),
         emptyList(),
@@ -59,7 +59,7 @@ object Data {
         null,
         1,
         isPrivate = false,
-        isEcommerceOnly = false
+        isEcommerceOnly = false,
     )
 
     private val country = Account.Country(Country.FRANCE_CODE, "France Métropolitaine et Corse")
@@ -83,7 +83,7 @@ object Data {
             country,
             null,
             null,
-            null
+            null,
         ),
         optins = Account.Optins(
             email = true,
@@ -95,20 +95,20 @@ object Data {
             emailPartner = false,
             smsItm = false,
             smsPartner = false,
-            smartConso = false
+            smartConso = false,
         ),
         corporation = Account.Corporation("companyName", "siren"),
         storeId = "storeId",
         isLoyaltyPending = false,
         loyaltyCard = Account.LoyaltyCard("cardNumber", "storeId"),
-        nif = null
+        nif = null,
     )
 
     val authProfile = AuthProfile("accountId")
 
     val cancelledLoyaltyState = LoyaltyState(
         infos = null,
-        status = LoyaltyState.Status.CANCELED
+        status = LoyaltyState.Status.CANCELED,
     )
 
     val loyaltyState = LoyaltyState(
@@ -122,9 +122,9 @@ object Data {
             "Encore 2 visites !",
             BalanceReset(1, LocalDate.now(), LocalDate.now().plusDays(1)),
             true,
-            emptyList()
+            emptyList(),
         ),
-        status = LoyaltyState.Status.OK
+        status = LoyaltyState.Status.OK,
     )
 
     val address = UserAddress(
@@ -142,13 +142,13 @@ object Data {
             building = "Bat G1",
             country = Country("FRA", "France Métropolitaine et Corse"),
             mainAddress = "33 rue du chemin vert",
-            postBox = "BP 467"
+            postBox = "BP 467",
         ),
         userInfo = UserInfo(
             firstName = "Marcèle",
             lastName = "Michu",
             mobilePhoneNumber = "0600000000",
-            homePhoneNumber = "0100000000"
-        )
+            homePhoneNumber = "0100000000",
+        ),
     )
 }

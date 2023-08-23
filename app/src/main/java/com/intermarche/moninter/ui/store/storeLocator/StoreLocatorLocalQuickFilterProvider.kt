@@ -12,8 +12,9 @@ object StoreLocatorLocalQuickFilterProvider {
     private const val QUICK_FILTER_SHIPPING_PRIORITY = 10
     private val driveListIds by lazy {
         listOf(
-            Store.AccessMode.DRIVE.value, Store.AccessMode.DRIVE24.value,
-            Store.AccessMode.PICKUP.value
+            Store.AccessMode.DRIVE.value,
+            Store.AccessMode.DRIVE24.value,
+            Store.AccessMode.PICKUP.value,
         )
     }
 
@@ -23,8 +24,8 @@ object StoreLocatorLocalQuickFilterProvider {
                 id = Store.AccessMode.SHIPPING.value,
                 label = getStringI18N(R.string.store_locator_quick_filter_shipping),
                 priority = QUICK_FILTER_SHIPPING_PRIORITY,
-                filterIds = listOf(Store.AccessMode.SHIPPING.value)
-            )
+                filterIds = listOf(Store.AccessMode.SHIPPING.value),
+            ),
         )
 
         if (filtersList.any { it.id in driveListIds }) {
@@ -32,7 +33,7 @@ object StoreLocatorLocalQuickFilterProvider {
                 id = Store.AccessMode.DRIVE.value,
                 label = getStringI18N(R.string.store_locator_quick_filter_drive),
                 priority = QUICK_FILTER_DRIVE_PRIORITY,
-                filterIds = driveListIds
+                filterIds = driveListIds,
             )
         }
         return listQuickFilters.sortedByDescending { it.priority }

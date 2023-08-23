@@ -24,8 +24,8 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.monInterApplication
-import javax.inject.Inject
 import timber.log.Timber
+import javax.inject.Inject
 
 /**
  * Edit an address.
@@ -44,7 +44,7 @@ class AccountEditShippingAddressActivity :
             source: Context,
             address: UserAddress? = null,
             markAsFavorite: Boolean = false,
-            restrictToCurrentStore: Boolean = false
+            restrictToCurrentStore: Boolean = false,
         ): Intent =
             source.intentFor<AccountEditShippingAddressActivity>().apply {
                 address?.let { putExtra(INITIAL_ADDRESS_EXTRA, address) }
@@ -59,15 +59,15 @@ class AccountEditShippingAddressActivity :
     val viewModelFactory by lazy {
         val placeSearch = GooglePlaceSearch(
             geocoder = Geocoder(this, countryLocale),
-            client = monInterApplication.placesClient
+            client = monInterApplication.placesClient,
         )
 
         val locationSource = AndroidLocationSource(
             context = this,
             AndroidLocationProvider(
                 client = LocationServices.getFusedLocationProviderClient(this),
-                context = this
-            )
+                context = this,
+            ),
         )
 
         AccountEditShippingAddressViewModelPlacesFactory(
@@ -80,7 +80,7 @@ class AccountEditShippingAddressActivity :
             placeSearch,
             locationSource,
             floors = mapFloorsText(),
-            application = application
+            application = application,
         )
     }
 
@@ -109,8 +109,8 @@ class AccountEditShippingAddressActivity :
                         R.id.fragment_placeholder,
                         AccountEditShippingAddressRestrictZipcodeFragment.newInstance(
                             forceFavorite,
-                            viewModelFactory
-                        )
+                            viewModelFactory,
+                        ),
 
                     )
                     .commit()
@@ -118,7 +118,7 @@ class AccountEditShippingAddressActivity :
                 supportFragmentManager.beginTransaction()
                     .replace(
                         R.id.fragment_placeholder,
-                        AccountEditShippingAddressMainFragment.newInstance(forceFavorite)
+                        AccountEditShippingAddressMainFragment.newInstance(forceFavorite),
                     )
                     .commit()
             }
@@ -129,9 +129,9 @@ class AccountEditShippingAddressActivity :
         displaySnackbar(
             messageString = throwable.toCommonErrorString(
                 resources = resources,
-                isWriteOperation = true
+                isWriteOperation = true,
             ),
-            duration = Snackbar.LENGTH_LONG
+            duration = Snackbar.LENGTH_LONG,
         )
     }
 
@@ -148,7 +148,7 @@ class AccountEditShippingAddressActivity :
         supportFragmentManager.beginTransaction()
             .replace(
                 R.id.fragment_placeholder,
-                AccountEditShippingAddressMainFragment.newInstance(forceFavorite, true)
+                AccountEditShippingAddressMainFragment.newInstance(forceFavorite, true),
             )
             .addToBackStack(null)
             .commit()

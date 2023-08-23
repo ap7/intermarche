@@ -67,7 +67,7 @@ class AccountIdentityUseCasesTest {
     @Test
     fun updateEmailShouldReturnErrorWhenAccountIdIsBlank() = runTest {
         given(userProfile.getAuthProfile()).willReturn(
-            AuthProfile(accountId = "  ")
+            AuthProfile(accountId = "  "),
         )
         val result = usesCases.updateEmail("newMail@gmail.com")
         then(userProfile).should().getAuthProfile()
@@ -95,8 +95,8 @@ class AccountIdentityUseCasesTest {
         given(userProfile.getAccount()).willReturn(accountFixture.copy(email = fakeMail))
         given(identityRepository.updateAccountEmail(eq(fakeAccountId), any())).willReturn(
             Result.failure(
-                IllegalStateException()
-            )
+                IllegalStateException(),
+            ),
         )
 
         val result = usesCases.updateEmail("new_part@part.fr")
@@ -113,7 +113,7 @@ class AccountIdentityUseCasesTest {
         given(userProfile.getAuthProfile()).willReturn(AuthProfile(fakeAccountId))
         given(userProfile.getAccount()).willReturn(accountFixture.copy(email = fakeMail))
         given(identityRepository.updateAccountEmail(eq(fakeAccountId), any())).willReturn(
-            Result.success(Unit)
+            Result.success(Unit),
         )
 
         val result = usesCases.updateEmail("new_part@part.fr")
@@ -149,7 +149,7 @@ class AccountIdentityUseCasesTest {
     fun updatePasswordShouldReturnErrorWhenRequestFail() = runTest {
         given(userProfile.getAuthProfile()).willReturn(AuthProfile(fakeAccountId))
         given(identityRepository.updateAccountPassword(eq(fakeAccountId), any(), any())).willReturn(
-            Result.failure(NetworkErrorException())
+            Result.failure(NetworkErrorException()),
         )
 
         val result = usesCases.updatePassword(fakeCurrentPassword, fakeNewPassword)
@@ -164,7 +164,7 @@ class AccountIdentityUseCasesTest {
     fun updatePasswordShouldReturnSuccessWhenRequestSuccess() = runTest {
         given(userProfile.getAuthProfile()).willReturn(AuthProfile(fakeAccountId))
         given(identityRepository.updateAccountPassword(eq(fakeAccountId), any(), any())).willReturn(
-            Result.success(Unit)
+            Result.success(Unit),
         )
 
         val result = usesCases.updatePassword(fakeCurrentPassword, fakeNewPassword)

@@ -26,7 +26,7 @@ import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 @Composable
 fun OrdersHistoryItm(
     orders: OrdersHistoryUIData,
-    listener: (action: OrdersHistoryActions) -> Unit
+    listener: (action: OrdersHistoryActions) -> Unit,
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
         ItmDropdownOutlinedField(
@@ -34,7 +34,7 @@ fun OrdersHistoryItm(
             selectedOption = orders.temporalityPosSelected,
             onSelectOption = { listener.invoke(OrdersHistoryActions.OrderTemporalityChanged(it)) },
             labelString = stringResource(R.string.orders_list_filter_title),
-            modifier = Modifier.padding(8.dp)
+            modifier = Modifier.padding(8.dp),
         )
         when (orders.listOrders) {
             is State.Success -> {
@@ -46,7 +46,7 @@ fun OrdersHistoryItm(
                         imageRef = R.drawable.ic_orders_history,
                         primaryActionLabelRes = R.string.account_orders_no_history_button,
                         primaryAction = { listener.invoke(OrdersHistoryActions.SeePromos) },
-                        modifier = Modifier.background(ItmColors.blueGrey)
+                        modifier = Modifier.background(ItmColors.blueGrey),
                     )
                 } else {
                     OrdersHistoryItmList(ordersReceived, listener)
@@ -58,7 +58,7 @@ fun OrdersHistoryItm(
                     descRef = R.string.error_tech_message,
                     imageRef = null,
                     onClickPrimaryAction = { listener.invoke(OrdersHistoryActions.RetryItmOrders) },
-                    modifier = Modifier.background(ItmColors.blueGrey)
+                    modifier = Modifier.background(ItmColors.blueGrey),
                 )
             }
             is State.Loading -> {
@@ -71,13 +71,13 @@ fun OrdersHistoryItm(
 @Composable
 fun OrdersHistoryItmList(
     orders: List<OrderItmSegmentUIData>,
-    listener: (action: OrdersHistoryActions) -> Unit
+    listener: (action: OrdersHistoryActions) -> Unit,
 ) {
     LazyColumn(
         verticalArrangement = Arrangement.spacedBy(4.dp),
         modifier = Modifier
             .fillMaxSize()
-            .background(ItmColors.blueGrey)
+            .background(ItmColors.blueGrey),
     ) {
         orders.forEach { (type, listOrders) ->
             item {
@@ -86,7 +86,7 @@ fun OrdersHistoryItmList(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(ItmColors.blueGrey)
-                        .padding(start = 16.dp, end = 16.dp, bottom = 8.dp, top = 12.dp)
+                        .padding(start = 16.dp, end = 16.dp, bottom = 8.dp, top = 12.dp),
                 )
             }
             items(items = listOrders) { order ->

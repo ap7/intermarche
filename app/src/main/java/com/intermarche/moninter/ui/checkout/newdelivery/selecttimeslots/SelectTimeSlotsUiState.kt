@@ -10,14 +10,14 @@ data class TimeSlotsUiState(
     val accessMode: Store.AccessMode,
     val days: List<DayUiState>,
     val shippingAddress: String?,
-    val shouldShowLegalNoticeDialog: Boolean = false
+    val shouldShowLegalNoticeDialog: Boolean = false,
 )
 
 data class DayUiState(
     val label: String,
     val remainingSlots: LabelHolder? = null,
     val full: Boolean = false,
-    val timeSlots: List<TimeSlotUiState>
+    val timeSlots: List<TimeSlotUiState>,
 )
 
 data class TimeSlotUiState(

@@ -29,7 +29,7 @@ import timber.log.Timber
 
 class AccountAddressesViewModelFactory(
     private val addressesRepository: UserAddressesRepository,
-    private val onlinePreferences: OnlinePreferences
+    private val onlinePreferences: OnlinePreferences,
 ) {
     fun supply() = AccountAddressesViewModel(addressesRepository, onlinePreferences)
 }
@@ -39,7 +39,7 @@ class AccountAddressesViewModelFactory(
  */
 class AccountAddressesViewModel(
     private val addressesRepository: UserAddressesRepository,
-    private val onlinePreferences: OnlinePreferences
+    private val onlinePreferences: OnlinePreferences,
 ) : ViewModel(), DefaultLifecycleObserver {
 
     /* *********************************************
@@ -76,8 +76,8 @@ class AccountAddressesViewModel(
             ActionListHeaderViewModel(
                 string.account_addresses_delivery_addresses,
                 R.drawable.ic_add,
-                ::onNewShippingAddress
-            )
+                ::onNewShippingAddress,
+            ),
         )
         addressItems.addAll(
             when {
@@ -98,7 +98,7 @@ class AccountAddressesViewModel(
                     state.asError().throwable.toErrorViewModels()
                 }
                 else -> throw IllegalStateException("Unexpected state $state")
-            }
+            },
         )
     }
 
@@ -111,10 +111,10 @@ class AccountAddressesViewModel(
                     ActionViewModel(
                         actionRes = R.string.retry,
                         onClick = { fetchData() },
-                        isPrimary = false
-                    )
-                )
-            )
+                        isPrimary = false,
+                    ),
+                ),
+            ),
         )
 
     private fun List<UserAddress>.toSuccessViewModels(): List<AutobindedViewModel> =
@@ -124,8 +124,8 @@ class AccountAddressesViewModel(
                 EmptyStateViewModel(
                     titleRes = string.account_addresses_no_delivery_address_title,
                     imageRes = drawable.img_shipping,
-                    infoRes = string.account_addresses_no_delivery_address_desc
-                )
+                    infoRes = string.account_addresses_no_delivery_address_desc,
+                ),
             )
         } else {
             hasNoDeliveryAddress = false

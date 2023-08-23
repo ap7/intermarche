@@ -34,7 +34,7 @@ import com.intermarche.moninter.ui.wine.WineShelfItem
 fun MatchaWineBlocCompose(
     modifier: Modifier = Modifier,
     data: WineProposalUiData,
-    onClick: (WineShelfItem) -> Unit = { }
+    onClick: (WineShelfItem) -> Unit = { },
 ) {
     Column(
         modifier = modifier
@@ -45,18 +45,18 @@ fun MatchaWineBlocCompose(
             }
             .padding(vertical = 12.dp, horizontal = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Icon(
             modifier = Modifier.size(48.dp),
             painter = painterResource(data.icon),
             contentDescription = null,
-            tint = Color.Unspecified
+            tint = Color.Unspecified,
         )
         SubtitleB(stringResource(R.string.shelf_wine_proposal_title))
         ItmFilledButton(
             labelResData = data.actionLabel,
-            onClick = { onClick(data.wineShelfItem) }
+            onClick = { onClick(data.wineShelfItem) },
         )
     }
 }
@@ -65,7 +65,7 @@ fun MatchaWineBlocCompose(
 data class WineProposalUiData(
     val actionLabel: LabelHolder,
     @DrawableRes val icon: Int,
-    val wineShelfItem: WineShelfItem
+    val wineShelfItem: WineShelfItem,
 )
 
 @Preview
@@ -74,18 +74,18 @@ private fun MatchaWineBlocComposePreview() {
     val fakeBeer = WineProposalUiData(
         actionLabel = stringRes(R.string.shelf_wine_proposal_beer_cta),
         icon = R.drawable.ic_wine_proposal_beer,
-        wineShelfItem = WineShelfItem("test", BEER)
+        wineShelfItem = WineShelfItem("test", BEER),
     )
     val fakeWine = fakeBeer.copy(
         actionLabel = stringRes(R.string.shelf_wine_proposal_wine_cta),
         icon = R.drawable.ic_wine_proposal_wine,
-        wineShelfItem = WineShelfItem("test", WINE)
+        wineShelfItem = WineShelfItem("test", WINE),
     )
 
     val fakeSpirit = WineProposalUiData(
         actionLabel = stringRes(R.string.shelf_wine_proposal_spirit_cta),
         icon = R.drawable.ic_wine_proposal_spirits,
-        wineShelfItem = WineShelfItem("test", BEER)
+        wineShelfItem = WineShelfItem("test", BEER),
     )
 
     MonInterTheme {
@@ -94,7 +94,7 @@ private fun MatchaWineBlocComposePreview() {
             modifier = Modifier
                 .fillMaxSize()
                 .background(ItmColors.white),
-            verticalArrangement = Arrangement.spacedBy(24.dp)
+            verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
             previewList.forEach {
                 MatchaWineBlocCompose(data = it)

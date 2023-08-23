@@ -12,17 +12,17 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.product.Data as ProductData
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import java.util.Currency
-import java.util.Locale
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.util.Currency
+import java.util.Locale
+import com.intermarche.moninter.ui.product.Data as ProductData
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -86,7 +86,7 @@ class ProductExtensionsTest {
         val styleSpan = decoratePrice.getSpans(
             decimalSeparatorIndex,
             decoratePrice.length,
-            RelativeSizeSpan::class.java
+            RelativeSizeSpan::class.java,
         )
         Truth.assertThat((styleSpan.size)).isEqualTo(0)
     }
@@ -137,14 +137,14 @@ class ProductExtensionsTest {
             price = 1.3,
             benefits = emptyList(),
             seller = null,
-            offerId = "12"
+            offerId = "12",
         )
         val product = defaultProduct.copy(
             pricePerUnit = 35.29,
             priceUnitLabel = "€/Kilo",
             marketPlace = productData.domain.marketPlace.copy(
-                offers = listOf(offer)
-            )
+                offers = listOf(offer),
+            ),
         )
         val expected = "1,40 €/Kilo"
         // when
@@ -282,7 +282,7 @@ class ProductExtensionsTest {
         val product = defaultProduct.copy(
             initialPrice = 37.00,
             benefits = emptyList(),
-            strikethroughPrice = 38.00
+            strikethroughPrice = 38.00,
         )
         val expected = "38,00 €"
         // when
@@ -305,7 +305,7 @@ class ProductExtensionsTest {
             pricePerUnit = 3.29, // Price for 1 KG
             benefits = listOf(discount),
             volume = 600,
-            type = Product.ProductType.PVI
+            type = Product.ProductType.PVI,
         )
         val expected = "3,45 €" // for 4 quantity = 1050g price = 3.45
         // when
@@ -328,7 +328,7 @@ class ProductExtensionsTest {
         val styleSpan = decorateTotalPrice!!.getSpans(
             0,
             decorateTotalPrice.length,
-            StrikethroughSpan::class.java
+            StrikethroughSpan::class.java,
         )
         Truth.assertThat(styleSpan[0] is StrikethroughSpan).isTrue()
     }

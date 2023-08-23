@@ -44,7 +44,7 @@ class EditShippingAddressUseCaseTest {
         useCase = EditShippingAddressUseCase(
             geolocationRepository,
             userAddressesRepository,
-            onlinePreferences
+            onlinePreferences,
         )
     }
 
@@ -105,8 +105,8 @@ class EditShippingAddressUseCaseTest {
         given(
             geolocationRepository.addressSupplements(
                 eq(addressAutoComplete),
-                eq(SupplementScope.ACCOUNT)
-            )
+                eq(SupplementScope.ACCOUNT),
+            ),
         )
             .willReturn(Result.success(addressSupplement))
 
@@ -128,8 +128,8 @@ class EditShippingAddressUseCaseTest {
         given(
             geolocationRepository.addressSupplements(
                 eq(addressAutoComplete),
-                eq(SupplementScope.ACCOUNT)
-            )
+                eq(SupplementScope.ACCOUNT),
+            ),
         )
             .willReturn(Result.failure(Exception()))
 
@@ -146,7 +146,7 @@ class EditShippingAddressUseCaseTest {
         val zipcode = "02430"
         val cities = listOf("Gauchy")
         given(userAddressesRepository.getCityNamesForZipcode(eq(zipcode))).willReturn(
-            Single.just(cities)
+            Single.just(cities),
         )
 
         // When
@@ -161,7 +161,7 @@ class EditShippingAddressUseCaseTest {
         // Given
         val zipcode = "02430"
         given(userAddressesRepository.getCityNamesForZipcode(eq(zipcode))).willReturn(
-            Single.error(Exception(""))
+            Single.error(Exception("")),
         )
 
         // When
@@ -189,14 +189,14 @@ class EditShippingAddressUseCaseTest {
                 country = useCase.country,
                 mainAddress = "33 rue du chemin vert",
                 postBox = "BP 467",
-                checksum = "#1234"
+                checksum = "#1234",
             ),
             userInfo = UserInfo(
                 firstName = "Marcèle",
                 lastName = "Michu",
                 mobilePhoneNumber = "0600000000",
-                homePhoneNumber = "0100000000"
-            )
+                homePhoneNumber = "0100000000",
+            ),
         )
 
         given(userAddressesRepository.upsertAddress(eq(userAddress)))
@@ -207,8 +207,8 @@ class EditShippingAddressUseCaseTest {
                 firstName = "Marcèle",
                 lastName = "Michu",
                 cellPhone = "0600000000",
-                phone = "0100000000"
-            )
+                phone = "0100000000",
+            ),
         )
 
         // When
@@ -220,7 +220,7 @@ class EditShippingAddressUseCaseTest {
                 streetName = "rue du chemin vert",
                 postalCode = "75001",
                 city = "Paris",
-                checksum = "#1234"
+                checksum = "#1234",
             ),
             supplement = "BP 467",
             isFlat = true,
@@ -228,7 +228,7 @@ class EditShippingAddressUseCaseTest {
             floor = Floor.FLOOR_2,
             digiCode = "DigiCode",
             adviceForDeliveryMan = "Caution !",
-            isMainAddress = true
+            isMainAddress = true,
         )
 
         // Then
@@ -254,14 +254,14 @@ class EditShippingAddressUseCaseTest {
                 mainAddress = "33 rue du chemin vert",
                 postBox = "BP 467",
                 checksum = null,
-                ignoreValidation = true
+                ignoreValidation = true,
             ),
             userInfo = UserInfo(
                 firstName = "Marcèle",
                 lastName = "Michu",
                 mobilePhoneNumber = "0600000000",
-                homePhoneNumber = "0100000000"
-            )
+                homePhoneNumber = "0100000000",
+            ),
         )
 
         given(userAddressesRepository.upsertAddress(eq(userAddress)))
@@ -272,8 +272,8 @@ class EditShippingAddressUseCaseTest {
                 firstName = "Marcèle",
                 lastName = "Michu",
                 cellPhone = "0600000000",
-                phone = "0100000000"
-            )
+                phone = "0100000000",
+            ),
         )
 
         // When
@@ -286,7 +286,7 @@ class EditShippingAddressUseCaseTest {
                 postalCode = "75001",
                 city = "Paris",
                 checksum = "",
-                isFreeEntry = true
+                isFreeEntry = true,
             ),
             supplement = "BP 467",
             isFlat = true,
@@ -294,7 +294,7 @@ class EditShippingAddressUseCaseTest {
             floor = Floor.FLOOR_2,
             digiCode = "DigiCode",
             adviceForDeliveryMan = "Caution !",
-            isMainAddress = true
+            isMainAddress = true,
         )
 
         // Then
@@ -318,28 +318,28 @@ class EditShippingAddressUseCaseTest {
                 isFlat = true,
                 country = useCase.country,
                 mainAddress = "33 rue du chemin vert",
-                postBox = "BP 467"
+                postBox = "BP 467",
             ),
             userInfo = UserInfo(
                 firstName = "Marcèle",
                 lastName = "Michu",
                 mobilePhoneNumber = "0600000000",
-                homePhoneNumber = "0100000000"
-            )
+                homePhoneNumber = "0100000000",
+            ),
         )
         val validAddress = addressAutoCompleteFixture.copy(
             streetNumber = "33",
             streetName = "rue du chemin vert",
             postalCode = "75001",
             city = "Paris",
-            checksum = "#1234"
+            checksum = "#1234",
         )
 
         val expectedAddress = invalidAddress.copy(
             addressInfo = invalidAddress.addressInfo.copy(
                 checksum = "#1234",
-                postBox = "Complement"
-            )
+                postBox = "Complement",
+            ),
         )
 
         given(userAddressesRepository.upsertAddress(eq(expectedAddress)))
@@ -354,10 +354,10 @@ class EditShippingAddressUseCaseTest {
             invalidAddress.copy(
                 addressInfo = invalidAddress.addressInfo.copy(
                     checksum = "#1234",
-                    postBox = "Complement"
-                )
+                    postBox = "Complement",
+                ),
             ),
-            res.getOrNull()
+            res.getOrNull(),
         )
     }
 
@@ -367,7 +367,7 @@ class EditShippingAddressUseCaseTest {
         given(onlinePreferences.getAuthProfile()).willReturn(Data.authProfile)
         given(userAddressesRepository.deleteShippingAddress(eq("accountId"), eq(2)))
             .willReturn(
-                Result.success(Unit)
+                Result.success(Unit),
             )
 
         // When

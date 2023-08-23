@@ -29,24 +29,24 @@ fun ItmRatingPost(
     postName: String,
     postDate: String?,
     comment: String?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier) {
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             IndicatorRatingCompose(rating)
             Text(
                 postName,
-                style = MaterialTheme.typography.headlineLarge
+                style = MaterialTheme.typography.headlineLarge,
             )
         }
         if (postDate != null) {
             Text(
                 postDate,
                 color = ItmColors.grey600,
-                style = MaterialTheme.typography.bodyMedium
+                style = MaterialTheme.typography.bodyMedium,
             )
         }
         if (comment != null) {
@@ -61,12 +61,12 @@ fun ItmRatingGlobal(rating: Float, globalLabel: String, modifier: Modifier = Mod
     Row(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         IndicatorRatingCompose(rating)
         Text(
             globalLabel,
-            style = MaterialTheme.typography.titleMedium
+            style = MaterialTheme.typography.titleMedium,
         )
     }
 }
@@ -77,7 +77,7 @@ private fun Rating(
     numberOfStar: Int = 5,
     stepSize: Float? = null,
     onRatingChangeListener: ((Float) -> Unit)? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     AndroidView(factory = { context ->
         AppCompatRatingBar(context, null, android.R.attr.ratingBarStyleSmall).apply {
@@ -87,7 +87,7 @@ private fun Rating(
                 (progressDrawable as LayerDrawable).getDrawable(2).colorFilter =
                     BlendModeColorFilterCompat.createBlendModeColorFilterCompat(
                         ItmColors.ratingColor.toArgb(),
-                        BlendModeCompat.SRC_ATOP
+                        BlendModeCompat.SRC_ATOP,
                     )
             }
             stepSize?.let {
@@ -107,7 +107,7 @@ private fun Rating(
 fun IndicatorRatingCompose(
     rating: Float,
     numberOfStar: Int = 5,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) = Rating(rating = rating, numberOfStar = numberOfStar, modifier = modifier)
 
 @Composable
@@ -116,13 +116,13 @@ fun ModifiableRatingCompose(
     numberOfStar: Int = 5,
     stepSize: Float = 0.5F,
     onRatingChangeListener: ((Float) -> Unit),
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) = Rating(
     rating = rating,
     numberOfStar = numberOfStar,
     stepSize = stepSize,
     onRatingChangeListener = onRatingChangeListener,
-    modifier = modifier
+    modifier = modifier,
 )
 
 @Preview

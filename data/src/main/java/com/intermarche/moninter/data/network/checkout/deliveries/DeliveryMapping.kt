@@ -17,12 +17,12 @@ fun CartDeliveryResponseJson.toDomain(): Deliveries {
         mkpDeliveries = carts?.filter { it.catalog == CatalogType.MKP }?.map { it.toMkpDelivery() },
         defaultPaymentTypes = defaultPayments?.map { it.paymentType.toPaymentType() } ?: emptyList(),
         conflict = metaData?.toCheckoutConflicts(),
-        synchronizeDateTime = lastSynchronizedDate
+        synchronizeDateTime = lastSynchronizedDate,
     )
 }
 
 fun CartDeliveryResponseJson.MetaDataJson?.toDeliveryMethodError(
-    json: CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2Json
+    json: CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2Json,
 ): DeliveryMethod.Error? {
     return buildVolumeError(this, json)
         ?: buildAuthorizedPaymentTypeError(this, json)
@@ -30,7 +30,7 @@ fun CartDeliveryResponseJson.MetaDataJson?.toDeliveryMethodError(
 
 private fun buildVolumeError(
     metdataDataJson: CartDeliveryResponseJson.MetaDataJson?,
-    deliveryMethodjson: CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2Json
+    deliveryMethodjson: CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2Json,
 ): DeliveryMethod.Error? {
     return metdataDataJson?.invalid?.volume?.firstOrNull { it.catalog == CatalogType.PDV.name }
         ?.deliveryTypeAuthorizedVolume
@@ -42,7 +42,7 @@ private fun buildVolumeError(
 
 private fun buildAuthorizedPaymentTypeError(
     metdataDataJson: CartDeliveryResponseJson.MetaDataJson?,
-    deliveryMethodjson: CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2Json
+    deliveryMethodjson: CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2Json,
 ): DeliveryMethod.Error? {
     return metdataDataJson?.invalid?.deliveryMethods?.firstOrNull {
         when (deliveryMethodjson.deliveryType?.toAccessMode()) {

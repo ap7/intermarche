@@ -10,7 +10,7 @@ import kotlinx.coroutines.withContext
 
 class AccountChangePasswordViewModelFactory(
     private val userProfile: UserProfile,
-    private val accountIdentityUseCases: AccountIdentityUseCases
+    private val accountIdentityUseCases: AccountIdentityUseCases,
 ) {
     fun supply() = AccountChangePasswordViewModel(userProfile, accountIdentityUseCases)
 }
@@ -18,7 +18,7 @@ class AccountChangePasswordViewModelFactory(
 class AccountChangePasswordViewModel(
     val userProfile: UserProfile,
     private val accountIdentityUseCases: AccountIdentityUseCases,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     var currentPassword: String? = null

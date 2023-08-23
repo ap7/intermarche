@@ -8,8 +8,8 @@ import com.intermarche.moninter.domain.gasstation.GasPrice.Type.SP98
 import com.intermarche.moninter.domain.gasstation.GasPricesForStation
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
-import java.util.Calendar
 import org.threeten.bp.Instant
+import java.util.Calendar
 
 class Data {
 
@@ -24,21 +24,22 @@ class Data {
             modelLabel = "modelLabel",
             contact = Store.Contact("tel", "mail", "fax", "mobile"),
             address = Store.Address(
-                "address", null,
+                "address",
+                null,
                 LatLon(0.0, 0.0),
                 "postCode",
                 "townLabel",
-                "region"
+                "region",
             ),
             services = listOf(Store.Service("serviceCode", "serviceName")),
             eCommerceServices = listOf(
                 Store.ECommerceService(Store.AccessMode.DRIVE),
-                Store.ECommerceService(Store.AccessMode.DRIVE24)
+                Store.ECommerceService(Store.AccessMode.DRIVE24),
             ),
             openingDays = emptyList(),
             distance = 1,
             geoIdentity = null,
-            exceptionalDates = null
+            exceptionalDates = null,
         )
     }
 
@@ -64,26 +65,26 @@ class Data {
                 type = E10,
                 name = "E10",
                 price = 1.275,
-                updateDate = instant
+                updateDate = instant,
             ),
             GasPrice(
                 type = SP98,
                 name = "SP98",
                 price = 1.349,
-                updateDate = instant
+                updateDate = instant,
             ),
             GasPrice(
                 type = SP95,
                 name = "SP95",
                 price = 1.329,
-                updateDate = instant
+                updateDate = instant,
             ),
             GasPrice(
                 type = GAZOLE,
                 name = "Gazole",
                 price = 1.179,
-                updateDate = instant
-            )
-        )
+                updateDate = instant,
+            ),
+        ),
     )
 }

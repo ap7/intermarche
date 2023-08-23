@@ -20,15 +20,15 @@ class TouchableMapFragment : SupportMapFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         touchableView = TouchableWrapper(requireContext()).apply {
             addView(
                 super.onCreateView(
                     inflater,
                     container,
-                    savedInstanceState
-                )
+                    savedInstanceState,
+                ),
             )
         }
         return touchableView

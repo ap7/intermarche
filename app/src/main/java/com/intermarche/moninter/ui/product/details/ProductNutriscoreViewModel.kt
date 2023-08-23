@@ -11,7 +11,7 @@ import com.intermarche.moninter.ui.product.details.NutriscoreIdValues.D
 
 class ProductNutriscoreViewModel(
     val productNutriscore: ProductNutriscore?,
-    nutrition: ProductNutrition?
+    nutrition: ProductNutrition?,
 ) {
     val hasNutriscore: Boolean
         get() = firstSectionVisibility || secondSectionVisibility
@@ -32,7 +32,9 @@ fun getPercentage(context: Context, productNutriscore: ProductNutriscore?): Stri
     return percentage?.let {
         if (it < 1) {
             context.getString(R.string.product_details_nutriscore_less_than_one)
-        } else percentage.toString()
+        } else {
+            percentage.toString()
+        }
     } ?: ""
 }
 

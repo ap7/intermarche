@@ -12,12 +12,12 @@ data class ProductItemJson(
     @SerializedName("ean") val ean: String,
     @SerializedName("privateData") val privateData: String?,
     @SerializedName("itemId") val itemId: String?,
-    @SerializedName("quantity") val quantity: Int
+    @SerializedName("quantity") val quantity: Int,
 )
 
 fun Product.toProductItemJson(quantity: Int) = ProductItemJson(
     ean = this.idProduit,
     privateData = this.privateData,
     quantity = quantity,
-    itemId = this.itemId
+    itemId = this.itemId,
 )

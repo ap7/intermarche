@@ -14,7 +14,7 @@ fun NewsletterOptionsJson.toDomain(): NewsletterOptions {
         fid = optionsPerCode.findNewsLetterOption(FID_INFO),
         driveInfo = optionsPerCode.findNewsLetterOption(DRIVE_INFO),
         promo = optionsPerCode.findNewsLetterOption(PROMO_INFO),
-        storeNews = optionsPerCode.findNewsLetterOption(STORE_NEWS)
+        storeNews = optionsPerCode.findNewsLetterOption(STORE_NEWS),
     )
 }
 

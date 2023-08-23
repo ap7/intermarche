@@ -33,7 +33,7 @@ class SignUpTypeActivity :
         fun createIntent(
             source: Context,
             isAccountIncompleteFlow: Boolean = false,
-            isFromStoreLoc: Boolean = false
+            isFromStoreLoc: Boolean = false,
         ) = source.intentFor<SignUpTypeActivity>().apply {
             putExtra(IS_ACCOUNT_INCOMPLETE_FLOW_KEY, isAccountIncompleteFlow)
             putExtra(IS_FROM_STORE_LOC_KEY, isFromStoreLoc)
@@ -70,7 +70,9 @@ class SignUpTypeActivity :
             viewModel.fillFormWithAccountInfo()
             setTitle(R.string.account_incomplete_title)
             onBackPressedDispatcher.addCallback(this, backPressedCallback)
-        } else setTitle(R.string.signup_type_title)
+        } else {
+            setTitle(R.string.signup_type_title)
+        }
     }
 
     override fun onResume() {
@@ -91,7 +93,9 @@ class SignUpTypeActivity :
     private fun manageBackPress() {
         if (isAccountIncompleteFlow) {
             if (isFromStoreLoc) finish() else handleSocialAccountSignOutPopup(this, true)
-        } else finish()
+        } else {
+            finish()
+        }
     }
 
     override fun onTabSelected(tab: Tab) {

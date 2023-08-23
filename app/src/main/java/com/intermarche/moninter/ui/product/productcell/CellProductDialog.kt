@@ -28,8 +28,8 @@ fun CellProductForDialogs(item: ShoppingCart.Item) {
             quantityLabel = item.getQuantityLabel(),
             quantity = item.quantityIncrementCount,
             strikeThroughPrice = null,
-            price = PriceFormatter.itmPriceFormat(price = item.price)
-        )
+            price = PriceFormatter.itmPriceFormat(price = item.price),
+        ),
     )
 }
 
@@ -43,30 +43,30 @@ fun CellProductForDialogs(model: CellProductUiState) {
             .background(color = Color.White)
             .fillMaxWidth()
             .height(IntrinsicSize.Min)
-            .padding(vertical = 8.dp, horizontal = 16.dp)
+            .padding(vertical = 8.dp, horizontal = 16.dp),
     ) {
         CartProductImage(
             imageUrl = model.imageUrl,
-            size = 64.dp
+            size = 64.dp,
         )
 
         Column(
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         ) {
             Description(
                 brand = model.brand,
                 label = model.label,
                 conditioning = model.conditioning,
-                isAvailable = true
+                isAvailable = true,
             )
             Spacer(
                 modifier = Modifier
                     .weight(1f)
-                    .defaultMinSize(minHeight = 8.dp)
+                    .defaultMinSize(minHeight = 8.dp),
             )
             QuantityOrdered(
                 quantityLabel = model.quantityLabel,
-                modifier = Modifier.align(Alignment.End)
+                modifier = Modifier.align(Alignment.End),
             )
         }
     }

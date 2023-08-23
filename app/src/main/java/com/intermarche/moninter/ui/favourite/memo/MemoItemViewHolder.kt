@@ -17,7 +17,7 @@ data class MemoItemViewHolder(
     override val variable: Int = BR.model,
     private val onChecked: (MemoItem) -> Unit,
     private val onSelectedItemChanged: () -> Unit,
-    private val isAlreadySelected: Boolean
+    private val isAlreadySelected: Boolean,
 ) :
     AutobindedViewModel, BaseObservable() {
 

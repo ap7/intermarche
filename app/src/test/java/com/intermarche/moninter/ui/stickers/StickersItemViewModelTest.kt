@@ -127,7 +127,7 @@ class StickersItemViewModelTest {
         // Given
         val operation = Data.stickersOperation.copy(
             shortName = "PYREX",
-            landingUrl = "http://landingpyrex"
+            landingUrl = "http://landingpyrex",
         )
 
         viewModel = StickersItemViewModel(operation, parentViewModel, tagManager)
@@ -144,7 +144,7 @@ class StickersItemViewModelTest {
         // Given
         val operation = Data.stickersOperation.copy(
             shortName = "PYREX",
-            modalityUrl = null
+            modalityUrl = null,
         )
 
         // When
@@ -158,7 +158,7 @@ class StickersItemViewModelTest {
     fun should_hide_digital_data_when_paper() {
         // Given
         val operation = Data.stickersOperation.copy(
-            type = StickersOperation.Type.PAPER
+            type = StickersOperation.Type.PAPER,
         )
 
         // When
@@ -172,7 +172,7 @@ class StickersItemViewModelTest {
     fun should_show_digital_data_when_digital_sticker() {
         // Given
         val operation = Data.stickersOperation.copy(
-            type = StickersOperation.Type.DIGITAL
+            type = StickersOperation.Type.DIGITAL,
         )
 
         // When
@@ -187,7 +187,7 @@ class StickersItemViewModelTest {
         // Given
         val operation = Data.stickersOperation.copy(
             shortName = "PYREX",
-            modalityUrl = "http://modalitiespyrex"
+            modalityUrl = "http://modalitiespyrex",
         )
 
         viewModel = StickersItemViewModel(operation, parentViewModel, tagManager)
@@ -203,7 +203,7 @@ class StickersItemViewModelTest {
         // Given
         val operation = Data.stickersOperation.copy(
             shortName = "PYREX",
-            associatedStoreId = "1234"
+            associatedStoreId = "1234",
         )
 
         viewModel = StickersItemViewModel(operation, parentViewModel, tagManager)
@@ -220,7 +220,7 @@ class StickersItemViewModelTest {
         // Given
         val operation = Data.stickersOperation.copy(
             shortName = "PYREX",
-            associatedStoreId = null
+            associatedStoreId = null,
         )
 
         // When

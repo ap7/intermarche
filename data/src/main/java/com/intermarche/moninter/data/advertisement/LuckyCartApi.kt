@@ -13,14 +13,14 @@ interface LuckyCartApi {
     fun getEmplacements(
         @Path("account_id") accountId: String,
         @Query("store") pdvId: String,
-        @Query("optin") optIn: Boolean
+        @Query("optin") optIn: Boolean,
     ): Single<AdsEmplacements>
 
     @GET("{account_id}/banner/mobile/{page_type}/{banner_id}")
     fun getAd(
         @Path("account_id") accountId: String,
         @Path("page_type") pageType: String,
-        @Path("banner_id") bannerId: String
+        @Path("banner_id") bannerId: String,
     ): Single<LuckyCartAd>
 
     @GET("{account_id}/click/{campaign}/{space}/{store}/?device=mobile")
@@ -28,6 +28,6 @@ interface LuckyCartApi {
         @Path("account_id") accountId: String,
         @Path("campaign") compain: String,
         @Path("space") space: String,
-        @Path("store") pdvId: String
+        @Path("store") pdvId: String,
     ): Single<List<String>>
 }

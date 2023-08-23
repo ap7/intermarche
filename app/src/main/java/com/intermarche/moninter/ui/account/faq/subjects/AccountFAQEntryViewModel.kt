@@ -10,7 +10,7 @@ class AccountFAQEntryViewModel(
     private val faqEntry: FAQEntry,
     private val onFAQClicked: ((FAQEntry) -> Unit)? = null,
     override val layout: Int = R.layout.faq_tile,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     val label = faqEntry.label

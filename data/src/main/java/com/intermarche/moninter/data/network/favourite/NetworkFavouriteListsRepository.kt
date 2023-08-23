@@ -21,7 +21,7 @@ class NetworkFavouriteListsRepository(
     private val storesManager: UserStoresManager,
     val cache: Cache<Array<ShoppingListItem>>,
     val gson: Gson,
-    val scoreLevelsRepository: ScoreLevelsRepository
+    val scoreLevelsRepository: ScoreLevelsRepository,
 ) : FavouriteListsRepository {
 
     companion object {
@@ -33,19 +33,21 @@ class NetworkFavouriteListsRepository(
         val rcId = onlinePreferences.getAuthProfile()?.accountId ?: ""
         return if (favouriteLists != null && !force) {
             Single.just(favouriteLists.toList())
-        } else favouriteListsApi.getShoppingList(rcId)
-            .map { it.toDomain().shoppingList }
-            .doOnSubscribe {
-                dropFavouriteShoppingListsCache()
-            }
-            .doOnSuccess {
-                cache.put(FAVOURITE_SHOPPING_LISTS_CACHE_KEY, it.toTypedArray())
-            }
+        } else {
+            favouriteListsApi.getShoppingList(rcId)
+                .map { it.toDomain().shoppingList }
+                .doOnSubscribe {
+                    dropFavouriteShoppingListsCache()
+                }
+                .doOnSuccess {
+                    cache.put(FAVOURITE_SHOPPING_LISTS_CACHE_KEY, it.toTypedArray())
+                }
+        }
     }
 
     override fun getFavouriteShoppingListDetails(
         listId: String,
-        query: Query
+        query: Query,
     ): Single<List<Product>> {
         val rcId = onlinePreferences.getAuthProfile()?.accountId ?: ""
         return scoreLevelsRepository.getScoreLevels()
@@ -56,12 +58,12 @@ class NetworkFavouriteListsRepository(
                             rcId = rcId,
                             listId = listId,
                             pdvId = it.id,
-                            body = query.toJson(true)
+                            body = query.toJson(true),
                         )
                     }.map { category ->
                         category.toProductList(
                             withFilter = false,
-                            scoreLevels = scoreLevels
+                            scoreLevels = scoreLevels,
                         ).products
                     }
             }
@@ -70,7 +72,7 @@ class NetworkFavouriteListsRepository(
     override fun updateProductsInList(
         listId: String,
         productList: List<Product>,
-        isAddCall: Boolean
+        isAddCall: Boolean,
     ): Completable {
         val rcId = onlinePreferences.getAuthProfile()?.accountId ?: ""
         return storesManager.getStoreOrError()
@@ -82,8 +84,8 @@ class NetworkFavouriteListsRepository(
                     request = ProductListRequestJson(
                         products = productList.map { currentProduct ->
                             currentProduct.toProductItemJson(quantity = if (isAddCall) 1 else 0)
-                        }.toList()
-                    )
+                        }.toList(),
+                    ),
                 )
             }.doOnComplete {
                 dropFavouriteShoppingListsCache()
@@ -98,7 +100,7 @@ class NetworkFavouriteListsRepository(
         val rcId = onlinePreferences.getAuthProfile()?.accountId ?: ""
         return favouriteListsApi.createNewShoppingList(
             rcId,
-            NameShoppingListRequest(name).toJson()
+            NameShoppingListRequest(name).toJson(),
         )
             .flatMapCompletable { itemJson ->
                 val newListElement = itemJson.toDomain()
@@ -118,7 +120,7 @@ class NetworkFavouriteListsRepository(
         return favouriteListsApi.updateShoppingListName(
             rcId = rcId,
             listId = listId.toString(),
-            request = NameShoppingListRequest(name).toJson()
+            request = NameShoppingListRequest(name).toJson(),
         )
             .doOnComplete {
                 val favouriteLists = cache.get(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)?.toMutableList()
@@ -141,7 +143,7 @@ class NetworkFavouriteListsRepository(
 
         return favouriteListsApi.deleteShoppingList(
             rcId = rcId,
-            listId = listId.toString()
+            listId = listId.toString(),
         )
             .doOnComplete {
                 val favouriteLists = cache.get(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)?.toMutableList()

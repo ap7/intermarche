@@ -20,7 +20,7 @@ inline fun <T> runSuspendCatching(block: () -> T): Result<T> {
 
 @ExperimentalContracts
 inline fun <R, T : R> Result<T>.recoverSuspendCatching(
-    transform: (exception: Throwable) -> R
+    transform: (exception: Throwable) -> R,
 ): Result<R> {
     return when (val exception = exceptionOrNull()) {
         null -> this

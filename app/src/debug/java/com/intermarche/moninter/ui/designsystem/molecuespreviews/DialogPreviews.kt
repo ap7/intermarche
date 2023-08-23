@@ -29,7 +29,7 @@ fun PresentDialogs() {
                 messageString = "Utilisée pour informer l'utilisateur " +
                     "(erreur impactante sur son parcours, ...)",
                 supportErrorCode = "E123-25e2f0d2d1c5ca8a",
-                primaryActionLabelRes = R.string.ok
+                primaryActionLabelRes = R.string.ok,
             )
         }
 
@@ -42,19 +42,19 @@ fun PresentDialogs() {
                 supportErrorCode = "E123-25e2f0d2d1c5ca8a",
                 primaryActionLabelString = "Primaire",
                 secondaryActionLabelString = "Secondaire",
-                secondaryAction = { dialog2Visible.value = false }
+                secondaryAction = { dialog2Visible.value = false },
             )
         }
 
         Column(Modifier.padding(16.dp)) {
             ItmFilledButton(
                 labelString = "Informer l'utilisateur",
-                onClick = { dialog1Visible.value = true }
+                onClick = { dialog1Visible.value = true },
             )
             Spacer(modifier = Modifier.height(16.dp))
             ItmFilledButton(
                 labelString = "Proposer 1 choix",
-                onClick = { dialog2Visible.value = true }
+                onClick = { dialog2Visible.value = true },
             )
         }
     }

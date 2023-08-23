@@ -32,7 +32,7 @@ data class Store(
     val deliversCoordinates: Boolean = false,
     val paymentModesPictoUrls: List<String>? = emptyList(),
     val gasStation: GasStation? = null,
-    val storeGroupedServices: List<ServiceGroup>? = emptyList()
+    val storeGroupedServices: List<ServiceGroup>? = emptyList(),
 ) : Parcelable {
     @Parcelize
     @Keep
@@ -40,20 +40,20 @@ data class Store(
         DRIVE("DRIVE"),
         DRIVE24("CONSIGNE"),
         PICKUP("DRIVE_PIETON"),
-        SHIPPING("A_DOMICILE")
+        SHIPPING("A_DOMICILE"),
     }
 
     @Parcelize
     @Keep
     data class GasStation(
-        val isGasStation24: Boolean
+        val isGasStation24: Boolean,
     ) : Parcelable
 
     @Parcelize
     @Keep
     data class ServiceGroup(
         val title: String,
-        val serviceList: List<StoreService>
+        val serviceList: List<StoreService>,
     ) : Parcelable
 
     @Parcelize
@@ -62,7 +62,7 @@ data class Store(
         val label: String,
         val description: String?,
         val pictoUrl: String,
-        val redirectionUrl: String?
+        val redirectionUrl: String?,
     ) : Parcelable
 
     @Parcelize
@@ -73,7 +73,7 @@ data class Store(
         val latLon: LatLon,
         val postCode: String?,
         val townLabel: String? = "",
-        val region: String? = null
+        val region: String? = null,
     ) : Parcelable {
 
         override fun toString() = "$address ${additionalAddress ?: ""}\n" +
@@ -93,14 +93,14 @@ data class Store(
         val tel: String?,
         val mail: String?,
         val fax: String?,
-        val web: String?
+        val web: String?,
     ) : Parcelable
 
     @Parcelize
     @Keep
     data class Service(
         val serviceCode: String,
-        val serviceName: String
+        val serviceName: String,
     ) : Parcelable
 
     @Parcelize
@@ -112,7 +112,7 @@ data class Store(
     @Keep
     data class OpeningDay(
         val dayOfWeek: DayOfWeek?,
-        val slots: List<TimeSlot>
+        val slots: List<TimeSlot>,
     ) : Parcelable
 
     @Parcelize
@@ -121,14 +121,15 @@ data class Store(
         val type: ExceptionalDateType?,
         val date: DateSlot?,
         val slots: List<TimeSlot?>?,
-        val isRecurring: Boolean
+        val isRecurring: Boolean,
     ) : Parcelable {
 
         @Parcelize
         @Keep
         enum class ExceptionalDateType(val value: String) : Parcelable {
             EXCEPTIONAL_OPENING("exceptional_opening"),
-            EXCEPTIONAL_CLOSING("exceptional_closing");
+            EXCEPTIONAL_CLOSING("exceptional_closing"),
+            ;
 
             companion object {
                 private val map =
@@ -143,14 +144,14 @@ data class Store(
     @Keep
     data class TimeSlot(
         val from: LocalTime,
-        val to: LocalTime
+        val to: LocalTime,
     ) : Parcelable
 
     @Parcelize
     @Keep
     data class DateSlot(
         val from: LocalDate,
-        val to: LocalDate
+        val to: LocalDate,
     ) : Parcelable
 
     @Parcelize
@@ -159,13 +160,13 @@ data class Store(
         val region: String,
         val departmentCode: String,
         val department: String,
-        val countryCode: String
+        val countryCode: String,
     ) : Parcelable
 
     fun getStoreNews(): String? {
         return storeNewsList?.filter {
             it.beginDate.isBefore(ZonedDateTime.now()) && it.endDate.isAfter(
-                ZonedDateTime.now()
+                ZonedDateTime.now(),
             ) && it.isActive
         }?.run {
             (
@@ -183,19 +184,19 @@ data class StoreNews(
     val endDate: ZonedDateTime,
     val isActive: Boolean,
     val message: String,
-    val highestPriority: Boolean
+    val highestPriority: Boolean,
 ) : Parcelable
 
 @Keep
 data class City(
     val city: String,
-    val postalCode: String
+    val postalCode: String,
 )
 
 @Keep
 data class CityEligibility(
     val id: Int,
-    val isEligible: Boolean
+    val isEligible: Boolean,
 )
 
 class StoreNotSelectedException : Exception()

@@ -42,10 +42,12 @@ class ResetPasswordRepositoryImp(private val accountApi: AccountApi, private val
                     if (throwable is BadRequestException) {
                         if (throwable.getErrorCode(gson) == TOKEN_NOT_VALID_CODE) {
                             TokenNewPasswordNotValidError()
-                        } else throwable
+                        } else {
+                            throwable
+                        }
                     } else {
                         UnexpectedException(throwable)
-                    }
+                    },
                 )
             }
     }
@@ -55,5 +57,7 @@ fun BadRequestException.getErrorCode(gson: Gson): String? {
     val errorBody = this.errorBody
     return if (errorBody != null) {
         gson.fromJson(errorBody, ErrorJson::class.java).errors?.firstOrNull()?.code
-    } else null
+    } else {
+        null
+    }
 }

@@ -13,19 +13,19 @@ import kotlinx.coroutines.withContext
 data class EComTag(
     override val bundle: Bundle,
     override val type: String,
-    override val debugName: String
+    override val debugName: String,
 ) : TAG(bundle = bundle, type = type, debugName = debugName)
 
 class EcomTagMapper(
     tagContext: TagContext,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : BaseTagMapper(tagContext) {
 
     suspend fun map(
         eComTag: TagAnalyticsResponseJson.EventTagJson,
         extra: ArrayList<Bundle>?,
         eventLabel: String?,
-        singleElement: Boolean = false
+        singleElement: Boolean = false,
     ): EComTag {
         return withContext(backgroundDispatcher) {
             val type = eComTag.value.name.toSlugify()

@@ -21,13 +21,14 @@ import io.reactivex.rxkotlin.plusAssign
 
 class AccountDiscountCodesViewModel(
     private val interactor: GetUserDiscountCodesInteractor,
-    private val userStoresManager: UserStoresManager
+    private val userStoresManager: UserStoresManager,
 ) : BaseObservable() {
 
     val isLoading = ObservableBoolean(false)
 
     val count: Int
-        @Bindable("items") get() = items.size
+        @Bindable("items")
+        get() = items.size
 
     @get:Bindable
     var emptyState: EmptyStateViewModel? by bindable(null, BR.emptyState)
@@ -75,7 +76,7 @@ class AccountDiscountCodesViewModel(
             EmptyStateViewModel(
                 titleRes = R.string.account_discount_codes_none,
                 infoRes = R.string.account_discount_codes_none_details,
-                imageRes = R.drawable.img_discount_codes_empty
+                imageRes = R.drawable.img_discount_codes_empty,
             )
         } else {
             null
@@ -98,9 +99,9 @@ class AccountDiscountCodesViewModel(
                 ActionViewModel(
                     actionRes = R.string.retry,
                     isPrimary = false,
-                    onClick = ::loadData
-                )
-            )
+                    onClick = ::loadData,
+                ),
+            ),
         )
     }
 }

@@ -279,13 +279,13 @@ import com.intermarche.moninter.ui.wine.WinePartnerProvider
 import com.jakewharton.disklrucache.DiskLruCache
 import dagger.Module
 import dagger.Provides
-import java.io.File
-import javax.inject.Named
-import javax.inject.Singleton
 import kotlinx.coroutines.GlobalScope
 import okhttp3.OkHttpClient
 import org.threeten.bp.Duration
 import org.threeten.bp.temporal.ChronoUnit
+import java.io.File
+import javax.inject.Named
+import javax.inject.Singleton
 
 @Suppress("ToManyFunctions")
 @Module
@@ -306,14 +306,14 @@ class DataModule {
         gson: Gson,
         accountService: AccountService,
         authStateManager: AuthStateManager,
-        userCacheService: UserCacheService
+        userCacheService: UserCacheService,
     ): SyncAccountService {
         return NetworkSyncAccountService(
             accountService = accountService,
             onlinePreferences = onlinePreferences,
             gson = gson,
             authStateManager = authStateManager,
-            userCacheService = userCacheService
+            userCacheService = userCacheService,
         )
     }
 
@@ -328,14 +328,14 @@ class DataModule {
         authStateManager: AuthStateManager,
         newsletterOptionsStorage: LocalNewsletterOptionsStorage,
         shoppingCartSyncer: ShoppingCartSyncer,
-        userCacheService: UserCacheService
+        userCacheService: UserCacheService,
     ): UserSession {
         return ItmUserSession(
             onlinePreferences,
             authStateManager,
             newsletterOptionsStorage,
             shoppingCartSyncer,
-            userCacheService
+            userCacheService,
         )
     }
 
@@ -345,7 +345,7 @@ class DataModule {
         return Room.databaseBuilder(
             application,
             MonInterDatabase::class.java,
-            "MonInterDatabase"
+            "MonInterDatabase",
         )
             .addMigrations(*provideSQLiteMigrations().map { it.toRoomMigration() }.toTypedArray())
             .build()
@@ -353,20 +353,18 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideQuestionnaireDataBase(application: Application):
-        SmartConsoPreferencesQuestionnaireDataBase {
+    fun provideQuestionnaireDataBase(application: Application): SmartConsoPreferencesQuestionnaireDataBase {
         return Room.databaseBuilder(
             application,
             SmartConsoPreferencesQuestionnaireDataBase::class.java,
-            "QuestionnaireDataBase"
+            "QuestionnaireDataBase",
         )
             .build()
     }
 
     @Provides
     @Singleton
-    fun provideQuestionnaireDao(questionnaireDataBase: SmartConsoPreferencesQuestionnaireDataBase):
-        SmartConsoPreferencesQuestionnaireDao {
+    fun provideQuestionnaireDao(questionnaireDataBase: SmartConsoPreferencesQuestionnaireDataBase): SmartConsoPreferencesQuestionnaireDao {
         return questionnaireDataBase.questionnaireDab()
     }
 
@@ -379,7 +377,7 @@ class DataModule {
             File(pathName),
             BuildConfig.VERSION_CODE,
             3,
-            (1 * 1024 * 1024).toLong() // 1Mo maximum (for all persisted data)
+            (1 * 1024 * 1024).toLong(), // 1Mo maximum (for all persisted data)
         )
     }
 
@@ -391,12 +389,12 @@ class DataModule {
     @Provides
     fun provideLocalProductCategoryRepository(
         db: MonInterDatabase,
-        configRepository: LocalConfigRepository
+        configRepository: LocalConfigRepository,
     ): LocalProductCategoryRepository {
         return LocalProductCategoryRepository(
             Transaction(db),
             db.productCategoryDao(),
-            configRepository
+            configRepository,
         )
     }
 
@@ -404,13 +402,13 @@ class DataModule {
     @Singleton
     fun provideRawProductCategoriesCache(
         gson: Gson,
-        diskLruCache: DiskLruCache
+        diskLruCache: DiskLruCache,
     ): Cache<RawProductCategories> {
         return LRUPersistentCache(
             gson,
             RawProductCategories::class.java,
             diskLruCache,
-            TTL.expiringOnNextHour()
+            TTL.expiringOnNextHour(),
         )
     }
 
@@ -418,7 +416,7 @@ class DataModule {
     @Singleton
     fun provideNetworkProductCategoryRepository(
         categoryApi: ProductCategoryApi,
-        cache: Cache<RawProductCategories>
+        cache: Cache<RawProductCategories>,
     ): NetworkProductCategoryRepository {
         return NetworkProductCategoryRepository(categoryApi, cache)
     }
@@ -427,11 +425,11 @@ class DataModule {
     @Singleton
     fun provideProductCategoryRepository(
         networkProductCategoryRepository: NetworkProductCategoryRepository,
-        localProductCategoryRepository: LocalProductCategoryRepository
+        localProductCategoryRepository: LocalProductCategoryRepository,
     ): ProductCategoryRepository {
         return DataProductCategoryRepository(
             networkProductCategoryRepository,
-            localProductCategoryRepository
+            localProductCategoryRepository,
         )
     }
 
@@ -447,14 +445,14 @@ class DataModule {
         localShoppingCartDao: LocalShoppingCartDao,
         converter: ProductToDatabaseEntityConverter,
         onlinePreferences: OnlinePreferences,
-        exceptionReporter: ExceptionReporter
+        exceptionReporter: ExceptionReporter,
     ): ShoppingCartRepository {
         return LocalShoppingCartRepository(
             localShoppingCartDao,
             converter,
             isUserConnectedInit = onlinePreferences.containsAccount(),
             onlinePreferences = onlinePreferences,
-            exceptionReporter = exceptionReporter
+            exceptionReporter = exceptionReporter,
         )
     }
 
@@ -462,7 +460,7 @@ class DataModule {
     @Singleton
     fun provideDeliveriesTimeSlotsRepository(
         checkoutTunnelApi: CheckoutTunnelApi,
-        gson: Gson
+        gson: Gson,
     ): DeliveriesRepository {
         return DeliveriesRepositoryImpl(checkoutTunnelApi, gson)
     }
@@ -471,7 +469,7 @@ class DataModule {
     @Singleton
     fun provideLocalShoppingCartDao(
         shoppingcartItemsDao: ShoppingCartItemsDao,
-        context: Context
+        context: Context,
     ): LocalShoppingCartDao {
         return LocalShoppingCartDao(shoppingcartItemsDao, context)
     }
@@ -491,7 +489,7 @@ class DataModule {
         cartApi: CartApi,
         networkInfoStream: NetworkInfoStream,
         onlinePreferences: OnlinePreferences,
-        gson: Gson
+        gson: Gson,
     ): ShoppingCartSyncer {
         return NetworkShoppingCartSyncer(
             cartRepository,
@@ -500,7 +498,7 @@ class DataModule {
             networkInfoStream,
             onlinePreferences,
             gson = gson,
-            trackingContextCollector = PartnerTrackingContextCollector.defaultTrackingProvider
+            trackingContextCollector = PartnerTrackingContextCollector.defaultTrackingProvider,
         )
     }
 
@@ -514,13 +512,13 @@ class DataModule {
     @Singleton
     fun provideHomeProspectusCache(
         gson: Gson,
-        diskLruCache: DiskLruCache
+        diskLruCache: DiskLruCache,
     ): Cache<Array<ProspectusSummary>> {
         return LRUPersistentCache(
             gson,
             Array<ProspectusSummary>::class.java,
             diskLruCache,
-            TTL.expiringAfter(Duration.of(PROSPECTUS_TTL, ChronoUnit.HOURS))
+            TTL.expiringAfter(Duration.of(PROSPECTUS_TTL, ChronoUnit.HOURS)),
         )
     }
 
@@ -531,7 +529,7 @@ class DataModule {
             gson,
             Array<SavTheme>::class.java,
             diskLruCache,
-            TTL.expiringTomorrow()
+            TTL.expiringTomorrow(),
         )
     }
 
@@ -539,13 +537,13 @@ class DataModule {
     @Singleton
     fun provideContactFormCache(
         gson: Gson,
-        diskLruCache: DiskLruCache
+        diskLruCache: DiskLruCache,
     ): Cache<Array<ContactFormTheme>> {
         return LRUPersistentCache(
             gson,
             Array<ContactFormTheme>::class.java,
             diskLruCache,
-            TTL.expiringTomorrow()
+            TTL.expiringTomorrow(),
         )
     }
 
@@ -556,7 +554,7 @@ class DataModule {
             gson,
             Prospectus::class.java,
             diskLruCache,
-            TTL.expiringAfter(Duration.of(PROSPECTUS_TTL, ChronoUnit.HOURS))
+            TTL.expiringAfter(Duration.of(PROSPECTUS_TTL, ChronoUnit.HOURS)),
         )
     }
 
@@ -564,13 +562,13 @@ class DataModule {
     @Singleton
     fun provideProspectusProductListCache(
         gson: Gson,
-        diskLruCache: DiskLruCache
+        diskLruCache: DiskLruCache,
     ): Cache<ProspectusProductListResponseJson> {
         return LRUPersistentCache(
             gson,
             ProspectusProductListResponseJson::class.java,
             diskLruCache,
-            TTL.expiringAfter(Duration.of(PROSPECTUS_TTL, ChronoUnit.HOURS))
+            TTL.expiringAfter(Duration.of(PROSPECTUS_TTL, ChronoUnit.HOURS)),
         )
     }
 
@@ -580,13 +578,13 @@ class DataModule {
         apiWs: ProspectusITMApi,
         cacheProspectusSummary: Cache<Array<ProspectusSummary>>,
         cacheProspectus: Cache<Prospectus>,
-        cacheProducts: Cache<ProspectusProductListResponseJson>
+        cacheProducts: Cache<ProspectusProductListResponseJson>,
     ): ProspectusRepository {
         return NetworkProspectusRepository(
             apiWs,
             cacheProspectusSummary,
             cacheProspectus,
-            cacheProducts
+            cacheProducts,
         )
     }
 
@@ -597,7 +595,7 @@ class DataModule {
             gson,
             Store::class.java,
             diskLruCache,
-            TTL.expiringAfter(Duration.of(1, ChronoUnit.DAYS))
+            TTL.expiringAfter(Duration.of(1, ChronoUnit.DAYS)),
         )
     }
 
@@ -605,13 +603,13 @@ class DataModule {
     @Singleton
     fun provideShoppingListCache(
         gson: Gson,
-        diskLruCache: DiskLruCache
+        diskLruCache: DiskLruCache,
     ): Cache<Array<ShoppingListItem>> {
         return LRUPersistentCache(
             gson,
             Array<ShoppingListItem>::class.java,
             diskLruCache,
-            TTL.expiringTomorrow()
+            TTL.expiringTomorrow(),
         )
     }
 
@@ -620,12 +618,12 @@ class DataModule {
     fun provideStoreLocatorRepository(
         api: StoreApi,
         storeDetailsCache: Cache<Store>,
-        itmInterceptor: ItmInterceptor
+        itmInterceptor: ItmInterceptor,
     ): StoreRepository {
         return NetworkStoreRepository(
             api,
             storeDetailsCache,
-            itmInterceptor
+            itmInterceptor,
         )
     }
 
@@ -639,7 +637,7 @@ class DataModule {
     @Singleton
     fun providePagedOrderPlacedRepository(
         api: OrdersPlacedApi,
-        gson: Gson
+        gson: Gson,
     ): PagedOrderPlacedRepository {
         return PagedOrderPlacedRepositoryImpl(api, gson, getStringI18N(R.string.days))
     }
@@ -654,7 +652,7 @@ class DataModule {
     @Singleton
     fun provideBilanConsoReportsRepository(
         api: BilanConsoApi,
-        dao: ProductsByScoreDao
+        dao: ProductsByScoreDao,
     ): BilanConsoReportsRepository {
         return BilanConsoReportsRepositoryImp(api, dao)
     }
@@ -664,7 +662,7 @@ class DataModule {
     fun provideScanHistoryRepository(
         scanHistoryDao: ScanHistoryDao,
         productSearchApi: ProductSearchApi,
-        scoreLevelsRepository: ScoreLevelsRepository
+        scoreLevelsRepository: ScoreLevelsRepository,
     ): ScanHistoryRepository {
         return ScanHistoryRepositoryImp(scanHistoryDao, productSearchApi, scoreLevelsRepository)
     }
@@ -680,14 +678,14 @@ class DataModule {
         productSearchApi: ProductSearchApi,
         cacheSearch: Cache<ProductsSearchResponseJson>,
         cacheUsualProduct: Cache<Array<ProductJson>>,
-        scoreLevelsRepository: ScoreLevelsRepository
+        scoreLevelsRepository: ScoreLevelsRepository,
     ): ProductSearchRepository {
         return NetworkProductSearchRepository(
             productSearchApi = productSearchApi,
             cacheSearch = cacheSearch,
             cacheUsualProducts = cacheUsualProduct,
             scoreLevelsRepository = scoreLevelsRepository,
-            trackingContextCollector = PartnerTrackingContextCollector.defaultTrackingProvider
+            trackingContextCollector = PartnerTrackingContextCollector.defaultTrackingProvider,
         )
     }
 
@@ -695,12 +693,12 @@ class DataModule {
     @Singleton
     fun provideProductDetailsRepository(
         productSearchApi: ProductSearchApi,
-        itmInterceptor: ItmInterceptor
+        itmInterceptor: ItmInterceptor,
     ): ProductDetailsRepository {
         return NetworkProductDetailsRepository(
             productSearchApi = productSearchApi,
             itmInterceptor = itmInterceptor,
-            trackingContextCollector = PartnerTrackingContextCollector.defaultTrackingProvider
+            trackingContextCollector = PartnerTrackingContextCollector.defaultTrackingProvider,
         )
     }
 
@@ -711,7 +709,7 @@ class DataModule {
             gson = gson,
             type = HomeShops::class.java,
             diskLruCache = diskLruCache,
-            defaultTtl = TTL.expiringTomorrow()
+            defaultTtl = TTL.expiringTomorrow(),
         )
     }
 
@@ -722,7 +720,7 @@ class DataModule {
             gson = gson,
             type = Shop::class.java,
             diskLruCache = diskLruCache,
-            defaultTtl = TTL.expiringTomorrow()
+            defaultTtl = TTL.expiringTomorrow(),
         )
     }
 
@@ -733,7 +731,7 @@ class DataModule {
             gson = gson,
             type = Gallery::class.java,
             diskLruCache = diskLruCache,
-            defaultTtl = TTL.expiringTomorrow()
+            defaultTtl = TTL.expiringTomorrow(),
         )
     }
 
@@ -749,9 +747,9 @@ class DataModule {
                 File(pathName),
                 BuildConfig.VERSION_CODE,
                 3,
-                (8 * 1024 * 1024).toLong() // 1Mo maximum (for all persisted data)
+                (8 * 1024 * 1024).toLong(), // 1Mo maximum (for all persisted data)
             ),
-            defaultTtl = TTL.expiringTomorrow()
+            defaultTtl = TTL.expiringTomorrow(),
 
         )
     }
@@ -763,14 +761,14 @@ class DataModule {
         homeShopsCache: Cache<HomeShops>,
         shopCache: Cache<Shop>,
         galleryCache: Cache<Gallery>,
-        scoreLevelsRepository: ScoreLevelsRepository
+        scoreLevelsRepository: ScoreLevelsRepository,
     ): ShopRepository {
         return NetworkShopRepository(
             productApi,
             homeShopsCache,
             shopCache,
             galleryCache,
-            scoreLevelsRepository
+            scoreLevelsRepository,
         )
     }
 
@@ -797,7 +795,7 @@ class DataModule {
         userStoresManager: UserStoresManager,
         cache: Cache<Array<ShoppingListItem>>,
         gson: Gson,
-        scoreLevelsRepository: ScoreLevelsRepository
+        scoreLevelsRepository: ScoreLevelsRepository,
     ): FavouriteListsRepository {
         return NetworkFavouriteListsRepository(
             favouriteListsApi,
@@ -805,7 +803,7 @@ class DataModule {
             userStoresManager,
             cache = cache,
             gson = gson,
-            scoreLevelsRepository = scoreLevelsRepository
+            scoreLevelsRepository = scoreLevelsRepository,
         )
     }
 
@@ -813,7 +811,7 @@ class DataModule {
     @Singleton
     fun provideUserLocalStoreRepository(
         application: Application,
-        gson: Gson
+        gson: Gson,
     ): UserLocalStoreRepository {
         return SharedPrefUserLocalStoreRepository(application, gson)
     }
@@ -826,7 +824,7 @@ class DataModule {
             type = LoyaltyState::class.java,
             diskLruCache = diskLruCache,
             defaultTtl = TTL.expiringAfter(Duration.of(1, ChronoUnit.DAYS)),
-            shouldExpire = false
+            shouldExpire = false,
         )
     }
 
@@ -835,13 +833,13 @@ class DataModule {
         loyaltyApi: LoyaltyApi,
         onlinePreferences: OnlinePreferences,
         gson: Gson,
-        cache: Cache<LoyaltyState>
+        cache: Cache<LoyaltyState>,
     ): LoyaltyRepository {
         return NetworkLoyaltyRepository(
             loyaltyApi,
             onlinePreferences,
             gson,
-            cache
+            cache,
         )
     }
 
@@ -849,13 +847,13 @@ class DataModule {
     @Singleton
     fun provideProductsSearchResponseJson(
         gson: Gson,
-        diskLruCache: DiskLruCache
+        diskLruCache: DiskLruCache,
     ): Cache<ProductsSearchResponseJson> {
         return LRUPersistentCache(
             gson,
             ProductsSearchResponseJson::class.java,
             diskLruCache,
-            TTL.expiringAfter(Duration.of(30, ChronoUnit.MINUTES))
+            TTL.expiringAfter(Duration.of(30, ChronoUnit.MINUTES)),
         )
     }
 
@@ -864,7 +862,7 @@ class DataModule {
     fun provideSavRepository(
         savApi: SavApi,
         cache: Cache<Array<SavTheme>>,
-        contactFormCache: Cache<Array<ContactFormTheme>>
+        contactFormCache: Cache<Array<ContactFormTheme>>,
     ): SavRepository {
         return NetworkSavRepository(savApi, cache, contactFormCache)
     }
@@ -873,7 +871,7 @@ class DataModule {
     @Singleton
     fun provideSavService(
         savRepository: SavRepository,
-        onlinePreferences: OnlinePreferences
+        onlinePreferences: OnlinePreferences,
     ): SavService {
         return NetworkSavService(savRepository, onlinePreferences)
     }
@@ -888,7 +886,7 @@ class DataModule {
     @Singleton
     fun provideShopAnimationsNetworkRepository(
         shopAnimationApi: ShopAnimationsApi,
-        cacheHomeAnimations: Cache<Array<ShopAnimation>>
+        cacheHomeAnimations: Cache<Array<ShopAnimation>>,
     ): ShopAnimationsRepository {
         return ShopAnimationsNetworkRepository(shopAnimationApi, cacheHomeAnimations)
     }
@@ -897,13 +895,13 @@ class DataModule {
     @Singleton
     fun provideHomeAnimationsCache(
         gson: Gson,
-        diskLruCache: DiskLruCache
+        diskLruCache: DiskLruCache,
     ): Cache<Array<ShopAnimation>> {
         return LRUPersistentCache(
             gson,
             Array<ShopAnimation>::class.java,
             diskLruCache,
-            TTL.expiringTomorrow()
+            TTL.expiringTomorrow(),
         )
     }
 
@@ -920,7 +918,7 @@ class DataModule {
     @Provides
     fun provideCustomOffersRepository(
         api: AdvantagesAPI,
-        exceptionReporter: ExceptionReporter
+        exceptionReporter: ExceptionReporter,
     ): AdvantagesRepository {
         return AdvantagesRepositoryImpl(api, exceptionReporter)
     }
@@ -938,7 +936,7 @@ class DataModule {
     @Provides
     fun provideGamesRepository(
         api: GamesApi,
-        exceptionReporter: ExceptionReporter
+        exceptionReporter: ExceptionReporter,
     ): GamesRepository {
         return GamesRepositoryImpl(api, exceptionReporter)
     }
@@ -954,7 +952,7 @@ class DataModule {
         onlinePreferences: OnlinePreferences,
         batchTagSender: BatchTagSender,
         userStoresManager: UserStoresManager,
-        fetchDataLayerUseCase: FetchDataLayerUseCase
+        fetchDataLayerUseCase: FetchDataLayerUseCase,
     ) =
         TagContext(
             productCategoryRepository = productCategoryRepository,
@@ -962,7 +960,7 @@ class DataModule {
             fetchDataLayerUseCase = fetchDataLayerUseCase,
             onlinePreferences = onlinePreferences,
             batchTagSender = batchTagSender,
-            userStoresManager = userStoresManager
+            userStoresManager = userStoresManager,
         )
 
     @Singleton
@@ -971,8 +969,7 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideBatchTagSender(mobileNotificationsManager: MobileNotificationsManager):
-        BatchTagSender {
+    fun provideBatchTagSender(mobileNotificationsManager: MobileNotificationsManager): BatchTagSender {
         return BatchTagSender(mobileNotificationsManager.isSystemNotificationEnabled())
     }
 
@@ -1007,7 +1004,7 @@ class DataModule {
         retailMediaUseCase: RetailMediaUseCase,
         pixieTagManager: PixieTagManager,
         winePartnerProvider: WinePartnerProvider,
-        pdmParser: PDMParser
+        pdmParser: PDMParser,
     ): TagManager {
         return TagManager(
             tagLooper = tagLooper,
@@ -1021,7 +1018,7 @@ class DataModule {
             retailMediaUseCase = retailMediaUseCase,
             pixieTagManager = pixieTagManager,
             winePartnerProvider = winePartnerProvider,
-            pdmParser = pdmParser
+            pdmParser = pdmParser,
         )
     }
 
@@ -1039,8 +1036,7 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideUserLastSearchQueriesRepository(userQueryDao: UserQueryDao):
-        UserLastSearchQueriesRepository {
+    fun provideUserLastSearchQueriesRepository(userQueryDao: UserQueryDao): UserLastSearchQueriesRepository {
         return LocalUserQueryRepository(userQueryDao)
     }
 
@@ -1058,7 +1054,7 @@ class DataModule {
     @Singleton
     fun provideTgtgRepository(
         assetsManager: AssetManager,
-        remoteConfigApi: RemoteConfigContract
+        remoteConfigApi: RemoteConfigContract,
     ): TGTGRepository =
         if (FeatureFlippingConfig.isTooGoodToGoRemoteEnabled()) {
             TGTGRepositoryImpl(remoteConfigApi)
@@ -1073,21 +1069,21 @@ class DataModule {
         luckyCartGameApi: LuckyCartGameApi,
         onlinePreferences: OnlinePreferences,
         luckyCartShopperEventsApi: LuckyCartShopperEventsApi,
-        luckyCartShopperExperienceApi: LuckyCartShopperExperienceApi
+        luckyCartShopperExperienceApi: LuckyCartShopperExperienceApi,
     ): LuckyCartRepository = LuckyCartRepositoryImpl(
         luckyCartApi = luckCartApi,
         luckyCartGameApi = luckyCartGameApi,
         onlinePreferences = onlinePreferences,
         shopperEventsApi = luckyCartShopperEventsApi,
         shopperExperienceApi = luckyCartShopperExperienceApi,
-        siteKey = BuildConfig.LUCKY_CART_SITE_KEY
+        siteKey = BuildConfig.LUCKY_CART_SITE_KEY,
     )
 
     @Provides
     @Singleton
     fun provideHomeRowRemote(
         remoteConfigApi: RemoteConfigContract,
-        onlinePreferences: OnlinePreferences
+        onlinePreferences: OnlinePreferences,
     ): RemoteHomeRowRepo = RemoteHomeRowRepoImpl(remoteConfigApi, onlinePreferences)
 
     @Provides
@@ -1107,7 +1103,7 @@ class DataModule {
             WordingCache::class.java,
             diskLruCache,
             defaultTtl = TTL.expiringOnNextHour(),
-            shouldExpire = false
+            shouldExpire = false,
         )
     }
 
@@ -1115,7 +1111,7 @@ class DataModule {
     @Singleton
     fun provideWordingRemoteRepository(
         remoteConfigContract: RemoteConfigContract,
-        cache: Cache<WordingCache>
+        cache: Cache<WordingCache>,
     ): WordingRepository {
         return WordingRepositoryImp(remoteConfigContract, cache)
     }
@@ -1129,13 +1125,12 @@ class DataModule {
     @Singleton
     fun provideNotificationRepository(
         batchInboxFetcher: BatchInboxFetcher,
-        context: Context
+        context: Context,
     ): NotificationRepository = NotificationRepositoryImpl(batchInboxFetcher, context)
 
     @Provides
     @Singleton
-    fun provideFeatureFlippgingRepository(remoteConfigContract: RemoteConfigContract):
-        FeatureFlippingRepository =
+    fun provideFeatureFlippgingRepository(remoteConfigContract: RemoteConfigContract): FeatureFlippingRepository =
         FeatureFlippingRepositoryImp(remoteConfigContract)
 
     @Provides
@@ -1148,7 +1143,7 @@ class DataModule {
     @Singleton
     fun provideAppVersionStatusRepository(
         appVersionStatusApi: VersionStatusApi,
-        remoteConfigContract: RemoteConfigContract
+        remoteConfigContract: RemoteConfigContract,
     ): VersionStatusRepo {
         return VersionStatusRepoImpl(appVersionStatusApi, remoteConfigContract)
     }
@@ -1159,20 +1154,19 @@ class DataModule {
         productSearchRepository: ProductSearchRepository,
         favouriteListsRepository: FavouriteListsRepository,
         onlinePreference: OnlinePreferences,
-        storesManager: UserStoresManager
+        storesManager: UserStoresManager,
     ): UserCacheService {
         return UserCacheService(
             productSearchRepository,
             favouriteListsRepository,
             onlinePreference,
-            storesManager
+            storesManager,
         )
     }
 
     @Provides
     @Singleton
-    fun provideSuggestionsRemoteRepository(remoteConfigContract: RemoteConfigContract):
-        SuggestionsConfigRepository {
+    fun provideSuggestionsRemoteRepository(remoteConfigContract: RemoteConfigContract): SuggestionsConfigRepository {
         return SuggestionsConfigRepositoryImpl(remoteConfigContract)
     }
 
@@ -1199,15 +1193,14 @@ class DataModule {
     @Singleton
     fun provideStickersOperationsRepository(
         loyaltyApi: LoyaltyApi,
-        cache: Cache<List<StickersOperation>>
+        cache: Cache<List<StickersOperation>>,
     ): StickersOperationsRepository {
         return NetworkStickersOperationsRepository(loyaltyApi = loyaltyApi, cache = cache)
     }
 
     @Provides
     @Singleton
-    fun provideDynamicUiRepository(remoteConfigContract: RemoteConfigContract):
-        DynamicUiRepository {
+    fun provideDynamicUiRepository(remoteConfigContract: RemoteConfigContract): DynamicUiRepository {
         return DynamicUiRepositoryImp(remoteConfigContract)
     }
 
@@ -1215,7 +1208,7 @@ class DataModule {
     @Singleton
     fun provideRemoteBannersRepository(
         remoteConfigContract: RemoteConfigContract,
-        gson: Gson
+        gson: Gson,
     ): RemoteBannersRepository {
         return RemoteBannersRepositoryImpl(remoteConfigContract, gson)
     }
@@ -1228,7 +1221,7 @@ class DataModule {
         monInterDatabase: MonInterDatabase,
         smartConsoPreferencesQuestionnaireDataBase: SmartConsoPreferencesQuestionnaireDataBase,
         newsletterOptionsStorage: LocalNewsletterOptionsStorage,
-        userLocalStoreRepository: UserLocalStoreRepository
+        userLocalStoreRepository: UserLocalStoreRepository,
     ): ResetAppDataManager {
         return ResetAppDataManagerImp(
             onlinePreferences,
@@ -1236,14 +1229,13 @@ class DataModule {
             monInterDatabase,
             smartConsoPreferencesQuestionnaireDataBase,
             userLocalStoreRepository,
-            newsletterOptionsStorage
+            newsletterOptionsStorage,
         )
     }
 
     @Provides
     @Singleton
-    fun provideRemoteActionsRepository(remoteConfigContract: RemoteConfigContract):
-        RemoteActionsRepository {
+    fun provideRemoteActionsRepository(remoteConfigContract: RemoteConfigContract): RemoteActionsRepository {
         return RemoteActionsRepositoryImp(remoteConfigContract)
     }
 
@@ -1255,7 +1247,7 @@ class DataModule {
     @Singleton
     fun provideGasStationRepository(
         gasStationApi: GasStationApi,
-        cache: Cache<GasPricesForStation>
+        cache: Cache<GasPricesForStation>,
     ): GasStationRepository {
         return GasStationRepositoryImp(gasStationApi, cache)
     }
@@ -1281,8 +1273,7 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideRemoteOrderStatusRepository(remoteConfigContract: RemoteConfigContract):
-        RemoteOrderStatusRepository {
+    fun provideRemoteOrderStatusRepository(remoteConfigContract: RemoteConfigContract): RemoteOrderStatusRepository {
         return RemoteOrderStatusRepositoryImpl(remoteConfigContract)
     }
 
@@ -1291,12 +1282,12 @@ class DataModule {
     fun provideAuthStateManager(
         securedSharedPref: SecuredSharedPref,
         exceptionReporter: ExceptionReporter,
-        urlEnvConfig: UrlEnvConfig
+        urlEnvConfig: UrlEnvConfig,
     ): AuthStateManager {
         return AuthStateManager(
             securedSharedPref,
             exceptionReporter,
-            urlEnvConfig
+            urlEnvConfig,
         )
     }
 
@@ -1308,15 +1299,13 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideOnboardingTemplatesRepo(remoteConfigContract: RemoteConfigContract):
-        RemoteOnboardingTemplatesRepo {
+    fun provideOnboardingTemplatesRepo(remoteConfigContract: RemoteConfigContract): RemoteOnboardingTemplatesRepo {
         return RemoteOnboardingTemplatesImpl(remoteConfigContract)
     }
 
     @Provides
     @Singleton
-    fun provideRemoteParamsRepository(remoteConfigContract: RemoteConfigContract):
-        RemoteParamsRepository {
+    fun provideRemoteParamsRepository(remoteConfigContract: RemoteConfigContract): RemoteParamsRepository {
         return RemoteParamsRepositoryImp(remoteConfigContract)
     }
 
@@ -1324,7 +1313,7 @@ class DataModule {
     @Singleton
     fun provideRecommendationRepository(
         searchApi: ProductSearchApi,
-        scoreLevelsRepository: ScoreLevelsRepository
+        scoreLevelsRepository: ScoreLevelsRepository,
     ): RecommendationRepository {
         return RecommendationRepositoryImp(searchApi, scoreLevelsRepository)
     }
@@ -1335,13 +1324,13 @@ class DataModule {
         remoteConfigContract: RemoteConfigContract,
         gson: Gson,
         @Named("incident") remoteDataBaseContract: RemoteDataBaseContract,
-        preferencesStorage: PreferencesStorage
+        preferencesStorage: PreferencesStorage,
     ): IncidentsRepository {
         return IncidentsRepositoryImp(
             remoteConfigContract,
             preferencesStorage,
             gson,
-            remoteDataBaseContract
+            remoteDataBaseContract,
         )
     }
 
@@ -1349,7 +1338,7 @@ class DataModule {
     @Singleton
     fun provideResetPasswordRepository(
         accountApi: AccountApi,
-        gson: Gson
+        gson: Gson,
     ): ResetPasswordRepository = ResetPasswordRepositoryImp(accountApi, gson)
 
     @Provides
@@ -1363,69 +1352,69 @@ class DataModule {
         xanderApi: XanderApi,
         gson: Gson,
         okHttpClient: OkHttpClient,
-        uniqueIdGenerator: UniqueIdGenerator
+        uniqueIdGenerator: UniqueIdGenerator,
     ): RetailMediaRepository {
         return RetailMediaRepositoryImp(
             xanderApi = xanderApi,
             gson = gson,
             okHttpClient = okHttpClient,
-            uniqueIdGenerator = uniqueIdGenerator
+            uniqueIdGenerator = uniqueIdGenerator,
         )
     }
 
     @Provides
     @Singleton
     fun provideMkpSellerContactRepository(
-        mkpSellerContactApi: MkpSellerContactApi
+        mkpSellerContactApi: MkpSellerContactApi,
     ): MkpSellerContactRepository {
         return MkpSellerContactRepositoryImpl(
-            mkpSellerContactApi
+            mkpSellerContactApi,
         )
     }
 
     @Provides
     @Singleton
     fun provideMkpSellerInfoRepository(
-        mkpSellerInfoApi: MkpSellerInfoApi
+        mkpSellerInfoApi: MkpSellerInfoApi,
     ): MkpSellerInfoRepository {
         return MkpSellerRepositoryImpl(mkpSellerInfoApi)
     }
 
     @Provides
     fun provideGeolocationRepository(
-        geolocationApi: GeolocationApi
+        geolocationApi: GeolocationApi,
     ): GeolocationRepository = GeolocationRepositoryImpl(geolocationApi)
 
     @Provides
     fun provideSearchAddressSuggestionRepository(
         placeSearch: PlaceSearch,
         locationSource: LocationSource,
-        geolocationRepository: GeolocationRepository
+        geolocationRepository: GeolocationRepository,
     ): SearchAddressSuggestionRepository =
         if (FeatureFlippingConfig.isStoreLocatorDqeSearchEnabled()) {
             DqeSearchAddressSuggestionRepository(
                 geolocationRepository = geolocationRepository,
                 fallback = GooglePlaceSearchAddressSuggestionRepository(
                     placeSearch = placeSearch,
-                    locationSource = locationSource
-                )
+                    locationSource = locationSource,
+                ),
             )
         } else {
             GooglePlaceSearchAddressSuggestionRepository(
                 placeSearch = placeSearch,
-                locationSource = locationSource
+                locationSource = locationSource,
             )
         }
 
     @Provides
     fun provideStoreSearchAddressRepository(
         geolocationRepository: GeolocationRepository,
-        placeSearch: PlaceSearch
+        placeSearch: PlaceSearch,
     ): StoreSearchAddressRepository =
         if (FeatureFlippingConfig.isStoreLocatorDqeSearchEnabled()) {
             DqePlaceSearchRepository(
                 geolocationRepository = geolocationRepository,
-                fallbackRepository = GooglePlaceSearchRepository(placeSearch = placeSearch)
+                fallbackRepository = GooglePlaceSearchRepository(placeSearch = placeSearch),
             )
         } else {
             GooglePlaceSearchRepository(placeSearch = placeSearch)
@@ -1434,11 +1423,11 @@ class DataModule {
     @Provides
     fun provideServerCartsRepository(
         cartApi: CartApi,
-        gson: Gson
+        gson: Gson,
     ): ServerCartsRepository = ServerCartsRepositoryImpl(
         cartApi = cartApi,
         gson = gson,
-        trackingContextCollector = PartnerTrackingContextCollector.defaultTrackingProvider
+        trackingContextCollector = PartnerTrackingContextCollector.defaultTrackingProvider,
     )
 
     @Provides
@@ -1449,19 +1438,18 @@ class DataModule {
     @Provides
     fun provideMkpSellerRatingRepository(
         mkpSellerRatingApi: MkpSellerRatingApi,
-        gson: Gson
-    ):
-        MkpSellerRatingRepository = MkpSellerRatingRepositoryImpl(
+        gson: Gson,
+    ): MkpSellerRatingRepository = MkpSellerRatingRepositoryImpl(
         mkpSellerRatingApi,
-        gson
+        gson,
     )
 
     @Provides
     fun provideMkpSellerOfferRepository(
-        sellerProductApi: MkpSellerProductApi
+        sellerProductApi: MkpSellerProductApi,
     ): MkpSellerOfferRepository {
         return MkpSellerOfferRepository(
-            sellerProductApi = sellerProductApi
+            sellerProductApi = sellerProductApi,
         )
     }
 
@@ -1469,7 +1457,7 @@ class DataModule {
     @Singleton
     fun provideEncapProductRepository(
         api: EndCapApi,
-        scoreLevelsRepository: ScoreLevelsRepository
+        scoreLevelsRepository: ScoreLevelsRepository,
     ): EndCapRepository {
         return EndCapRepositoryImpl(api = api, scoreLevelsRepository)
     }
@@ -1478,11 +1466,11 @@ class DataModule {
     @Singleton
     fun provideConsumerPromotionProductRepository(
         api: ConsumerPromotionProductApi,
-        scoreLevelsRepository: ScoreLevelsRepository
+        scoreLevelsRepository: ScoreLevelsRepository,
     ): ConsumerPromotionProductRepository {
         return ConsumerPromotionProductRepositoryImpl(
             api = api,
-            scoreLevelsRepository = scoreLevelsRepository
+            scoreLevelsRepository = scoreLevelsRepository,
         )
     }
 }

@@ -5,14 +5,14 @@ interface OrderRepository {
         customerInfo: CustomerInfo,
         checkoutData: CheckoutData,
         storeId: String,
-        isExceptionalFallback: Boolean? = null
+        isExceptionalFallback: Boolean? = null,
     ): Result<OrderResponse>
 
     suspend fun onlineOrder(
         customerInfo: CustomerInfo,
         checkoutData: CheckoutData,
         storeId: String,
-        isRetry: Boolean = false
+        isRetry: Boolean = false,
     ): Result<String>
 
     suspend fun validateOrder(token: String, rcId: String, isRetry: Boolean): Result<OrderResponse>

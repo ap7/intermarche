@@ -14,16 +14,16 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import javax.inject.Inject
 import kotlinx.android.parcel.Parcelize
 import timber.log.Timber
+import javax.inject.Inject
 
 class TimeSlotsActivity : PagerViewBaseActivity(R.layout.time_slots_activity) {
     override var id: Int? = R.id.time_slots_viewpager
     override var screenNamesList: List<String>? = listOf(
         SCREEN_EVENT_DRIVE_STEP,
         SCREEN_EVENT_LIVRAISON_STEP,
-        SCREEN_EVENT_LIVRAISON_DOMICILE_STEP
+        SCREEN_EVENT_LIVRAISON_DOMICILE_STEP,
     )
 
     companion object {
@@ -31,7 +31,7 @@ class TimeSlotsActivity : PagerViewBaseActivity(R.layout.time_slots_activity) {
 
         fun createIntent(
             source: Context,
-            params: Params? = null
+            params: Params? = null,
         ) = source.intentFor<TimeSlotsActivity>().apply {
             params?.let { putExtra(EXTRA_ACCESS_MODE_PARAM, it) }
         }
@@ -58,12 +58,12 @@ class TimeSlotsActivity : PagerViewBaseActivity(R.layout.time_slots_activity) {
                         rootView,
                         supportFragmentManager,
                         checkoutMethods,
-                        defaultTimeSlotsParams?.accessMode
+                        defaultTimeSlotsParams?.accessMode,
                     )
                 },
                 { t ->
                     Timber.e(t)
-                }
+                },
             )
     }
 

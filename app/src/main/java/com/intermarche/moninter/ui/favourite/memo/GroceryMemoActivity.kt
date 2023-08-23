@@ -19,7 +19,7 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class GroceryMemoActivity : BaseShoppingCartToolbarActivity(
-    layoutId = R.layout.activity_grocery_memo
+    layoutId = R.layout.activity_grocery_memo,
 ) {
     companion object {
         fun createIntent(source: Context) = source.intentFor<GroceryMemoActivity>()
@@ -40,8 +40,8 @@ class GroceryMemoActivity : BaseShoppingCartToolbarActivity(
                 leftImageRes = R.drawable.ic_trash_white,
                 rightImageRes = R.drawable.ic_edit,
                 onLeftSwipe = { viewModel.dispatchUserIntent(UserIntent.DeleteMemo(it)) },
-                onRightSwipe = { viewModel.dispatchUserIntent(UserIntent.RenameMemoRequest(it)) }
-            )
+                onRightSwipe = { viewModel.dispatchUserIntent(UserIntent.RenameMemoRequest(it)) },
+            ),
         )
     }
 
@@ -58,7 +58,7 @@ class GroceryMemoActivity : BaseShoppingCartToolbarActivity(
             this,
             Observer {
                 it.action(this)
-            }
+            },
         )
         itemTouchHelper.attachToRecyclerView(bindings.items)
     }

@@ -30,7 +30,7 @@ import timber.log.Timber
 
 class FavouriteViewModel(
     private val storesManager: UserStoresManager,
-    private val userSession: UserSession
+    private val userSession: UserSession,
 ) : ViewModel() {
 
     val isConnected: Boolean
@@ -73,7 +73,9 @@ class FavouriteViewModel(
                         if (it.store.eCommerceIsAvailable()) {
                             emptyStateViewModel.set(null)
                             layoutVisibility.set(true)
-                        } else showNotEcomEmptyState()
+                        } else {
+                            showNotEcomEmptyState()
+                        }
                     }
                     else -> {
                         _callback.value = HandleStoreState(it)
@@ -101,10 +103,10 @@ class FavouriteViewModel(
                         onClick = {
                             _callback.value = OnChangePdv
                         },
-                        isPrimary = true
-                    )
-                )
-            )
+                        isPrimary = true,
+                    ),
+                ),
+            ),
         )
     }
 
@@ -118,23 +120,23 @@ class FavouriteViewModel(
                     ActionViewModel(
                         actionRes = string.usual_products_not_signed_state_sign_up,
                         onClick = { _callback.value = OnSignUpClick },
-                        isPrimary = true
+                        isPrimary = true,
                     ),
                     ActionViewModel(
                         actionRes = string.usual_products_not_signed_state_sign_in,
                         onClick = { _callback.value = OnSignInClick },
                         isPrimary = false,
-                        actionDescriptionRes = string.favourite_activity_create_account
-                    )
-                )
-            )
+                        actionDescriptionRes = string.favourite_activity_create_account,
+                    ),
+                ),
+            ),
         )
     }
 }
 
 class FavouriteViewModelFactory(
     val storesManager: UserStoresManager,
-    val userSession: UserSession
+    val userSession: UserSession,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return FavouriteViewModel(storesManager, userSession = userSession) as T

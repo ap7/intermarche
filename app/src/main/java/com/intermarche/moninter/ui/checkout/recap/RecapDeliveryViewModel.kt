@@ -17,7 +17,7 @@ class RecapDeliveryViewModel(
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
     totalCommandUseCase: TotalCommandUseCase,
     backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) : RecapBaseViewModel(totalCommandUseCase, backgroundDispatcher) {
 
     val deliveryRecap = ObservableArrayList<AutobindedViewModel>()
@@ -40,11 +40,11 @@ class RecapDeliveryViewModel(
                     itmMethod.accessMode,
                     deliveryServiceProvider,
                     ShippingExtraCostViewModel(itmMethod),
-                    tagManager = tagManager
-                )
+                    tagManager = tagManager,
+                ),
             )
             tagManager.tagContext.updateUserDeliveryPartnerProperties(
-                deliveryServiceProvider?.label
+                deliveryServiceProvider?.label,
             )
         }
 
@@ -56,8 +56,8 @@ class RecapDeliveryViewModel(
                         packId = index + 1,
                         timeToShip = packages.leadTimeToShip,
                         shippingType = packages.pickedShippingType!!,
-                        days = resources.getString(R.string.days)
-                    )
+                        days = resources.getString(R.string.days),
+                    ),
                 )
             }
         }
@@ -69,13 +69,13 @@ class RecapDeliveryViewModel(
 class RecapDeliveryViewModelFactory(
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
     private val totalCommandUseCase: TotalCommandUseCase,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) {
     fun supply(): RecapDeliveryViewModel {
         return RecapDeliveryViewModel(
             chooseDeliveryUseCase,
             totalCommandUseCase,
-            tagManager = tagManager
+            tagManager = tagManager,
         )
     }
 }

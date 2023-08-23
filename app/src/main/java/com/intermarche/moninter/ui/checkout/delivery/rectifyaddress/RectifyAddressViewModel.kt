@@ -22,7 +22,7 @@ class RectifyAddressViewModel(
     private val tagManager: TagManager,
     private val viewModelScope: CoroutineScope,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) {
     private val _state: MutableStateFlow<RectifyAddressUiState?> = MutableStateFlow(null)
     val state: StateFlow<RectifyAddressUiState?> = _state
@@ -39,9 +39,8 @@ class RectifyAddressViewModel(
 
     fun startRectifyAddress(
         invalidAddress: UserAddress,
-        suggestions: List<AddressAutoComplete>
+        suggestions: List<AddressAutoComplete>,
     ) = viewModelScope.launch(backgroundDispatcher) {
-
         if (suggestions.isEmpty()) {
             _singleEvent.emit(SingleEvent.EditAddress(address = invalidAddress))
         } else {
@@ -52,7 +51,7 @@ class RectifyAddressViewModel(
                     invalidAddress = invalidAddress,
                     address = invalidAddress.asOneLine(),
                     supplement = invalidAddress.addressInfo.postBox,
-                    suggestions = EditShippingAddressViewModel.buildSuggestionsList(suggestions)
+                    suggestions = EditShippingAddressViewModel.buildSuggestionsList(suggestions),
                 )
             }
         }
@@ -73,12 +72,12 @@ class RectifyAddressViewModel(
                     _state.update {
                         it?.copy(
                             selectedAddress = null,
-                            isSuggestionsExpanded = false
+                            isSuggestionsExpanded = false,
                         )
                     }
 
                     _singleEvent.emit(
-                        SingleEvent.EditAddress(address = _state.value?.invalidAddress)
+                        SingleEvent.EditAddress(address = _state.value?.invalidAddress),
                     )
                     tagManager.tagAddressNotFound()
                 }
@@ -89,8 +88,8 @@ class RectifyAddressViewModel(
                     _state.update {
                         it?.copy(
                             suggestions = EditShippingAddressViewModel.buildSuggestionsList(
-                                editShippingAddressesUseCase.expandStreetNumbers(suggestion)
-                            )
+                                editShippingAddressesUseCase.expandStreetNumbers(suggestion),
+                            ),
                         )
                     }
                 } else {
@@ -98,7 +97,7 @@ class RectifyAddressViewModel(
                         it?.copy(
                             selectedAddress = suggestion,
                             addressError = false,
-                            isSuggestionsExpanded = false
+                            isSuggestionsExpanded = false,
                         )
                     }
 
@@ -106,9 +105,11 @@ class RectifyAddressViewModel(
                         _state.update { state ->
                             state?.copy(
                                 suggestions = state.suggestions?.map { item ->
-                                    if (item.first == suggestion)
+                                    if (item.first == suggestion) {
                                         address to item.second
-                                    else item
+                                    } else {
+                                        item
+                                    }
                                 },
                                 selectedAddress = address,
                                 supplements = address.supplements,
@@ -145,7 +146,7 @@ class RectifyAddressViewModel(
                 editShippingAddressesUseCase.rectifyAddress(
                     invalidAddress = baseAddress,
                     validAddress = suggestion,
-                    supplement = _state.value?.supplement
+                    supplement = _state.value?.supplement,
                 ).onSuccess {
                     _singleEvent.emit(SingleEvent.Done)
                 }.onFailure {

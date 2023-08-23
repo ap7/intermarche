@@ -37,7 +37,7 @@ data class AccountRequest(
     val isCreatingLoyaltyCard: Boolean?,
     val activeCard: Boolean?,
     val listOfTos: List<TosData>? = emptyList(),
-    val nif: String?
+    val nif: String?,
 )
 
 class AccountRequestBuilder private constructor() {
@@ -104,7 +104,7 @@ class AccountRequestBuilder private constructor() {
                     } ?: emptyList()
                 } ?: emptyList(),
                 activeCard = accountCreationBuilder.activeCard,
-                nif = accountCreationBuilder.nif
+                nif = accountCreationBuilder.nif,
             )
         }
     }
@@ -153,7 +153,7 @@ class AccountRequestBuilder private constructor() {
             smsItm = optinsBuilder.smsItm,
             emailPartner = optinsBuilder.emailPartner,
             smsPartner = optinsBuilder.smsPartner,
-            smartConso = optinsBuilder.smartConso
+            smartConso = optinsBuilder.smartConso,
         )
     }
 
@@ -163,7 +163,7 @@ class AccountRequestBuilder private constructor() {
         optOuts = OptOuts(
             communications = optoutBuilder.communication,
             navigation = optoutBuilder.navigation,
-            cibling = optoutBuilder.cibling
+            cibling = optoutBuilder.cibling,
         )
     }
 
@@ -172,7 +172,7 @@ class AccountRequestBuilder private constructor() {
         corporationBuilder.f()
         corporation = Corporation(
             companyName = corporationBuilder.companyName,
-            companyId = corporationBuilder.companyId
+            companyId = corporationBuilder.companyId,
         )
     }
 }
@@ -180,5 +180,5 @@ class AccountRequestBuilder private constructor() {
 data class TosData(
     val dateOfAcceptation: String = DateFormatter.format(LocalDate.now()),
     val code: String,
-    val version: String
+    val version: String,
 )

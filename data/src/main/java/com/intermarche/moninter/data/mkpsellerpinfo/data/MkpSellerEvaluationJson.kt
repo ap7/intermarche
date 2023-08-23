@@ -9,7 +9,7 @@ import com.intermarche.moninter.utils.DateFormatter
 @Keep
 data class MkpSellerEvaluationRootJson(
     @SerializedName("evaluations") val evaluationJson: List<MkpSellerEvaluationJson>? = emptyList(),
-    @SerializedName("totalCount") val totalCount: Int = 0
+    @SerializedName("totalCount") val totalCount: Int = 0,
 )
 
 @Keep
@@ -18,7 +18,7 @@ data class MkpSellerEvaluationJson(
     @SerializedName("grade") val rating: Double?,
     @SerializedName("firstname") val firstName: String?,
     @SerializedName("lastName") val lastName: String?,
-    @SerializedName("date") val date: String?
+    @SerializedName("date") val date: String?,
 )
 
 @Suppress("SwallowedException", "TooGenericExceptionCaught")
@@ -42,7 +42,7 @@ fun MkpSellerEvaluationJson.toDomaine(): MkpSellerEvaluation? {
         comment = comment,
         name = name,
         rating = rating,
-        date = formattedDate
+        date = formattedDate,
     )
 }
 
@@ -50,6 +50,6 @@ fun MkpSellerEvaluationRootJson.toMkpSellerEvaluationResult(): MkpSellerEvaluati
     return MkpSellerEvaluationResult(
         totalCount = totalCount,
         evaluations = evaluationJson?.mapNotNull { it.toDomaine() } ?: emptyList(),
-        pageCount = evaluationJson?.count() ?: 0
+        pageCount = evaluationJson?.count() ?: 0,
     )
 }

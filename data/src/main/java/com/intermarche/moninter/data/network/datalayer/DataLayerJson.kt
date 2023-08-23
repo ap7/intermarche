@@ -64,6 +64,6 @@ data class DataLayerJson(
     @SerializedName("user_cmty_mem")
     val userCommunities: String?,
     @SerializedName("order_rank")
-    val userOrdersCountInMonth: Int?
+    val userOrdersCountInMonth: Int?,
 
 )

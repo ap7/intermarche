@@ -42,13 +42,13 @@ class MkpSellerContactUseCasesTest {
     @Before
     fun setUp() = runTest {
         given(userProfile.getAuthProfile()).willReturn(
-            AuthProfile(accountId = "accountId")
+            AuthProfile(accountId = "accountId"),
         )
         given(
             repository.fetchUserDiscussionForCommand(
                 any(),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(Result.success(emptyList()))
     }
 
@@ -63,7 +63,7 @@ class MkpSellerContactUseCasesTest {
             val result = useCases.fetchUserDiscussionForOrder("orderId")
             then(repository).should().fetchUserDiscussionForCommand(
                 customerId = "accountId",
-                orderId = "orderId"
+                orderId = "orderId",
             )
             then(userProfile).should().getAuthProfile()
             assertThat(result.isSuccess).isTrue()
@@ -87,13 +87,13 @@ class MkpSellerContactUseCasesTest {
             given(
                 repository.fetchUserDiscussionForCommand(
                     any(),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn(Result.failure(NullPointerException()))
             val result = useCases.fetchUserDiscussionForOrder("orderId")
             then(repository).should().fetchUserDiscussionForCommand(
                 customerId = "accountId",
-                orderId = "orderId"
+                orderId = "orderId",
             )
             then(userProfile).should().getAuthProfile()
             assertThat(result.isFailure).isTrue()

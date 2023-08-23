@@ -14,6 +14,6 @@ interface MkpSellerInfoApi {
     suspend fun getMkpSellerEvaluation(
         @Path("selleId") sellerId: String,
         @Query("page") page: Int = 1,
-        @Query("size") size: Int = 10
+        @Query("size") size: Int = 10,
     ): MkpSellerEvaluationRootJson
 }

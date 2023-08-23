@@ -20,7 +20,7 @@ class OrderDetailsRecapView(
     override val view: View,
     private val isEcommerceAvailable: Boolean,
     private val onCancelOrderClicked: (orderNumber: String) -> Unit,
-    private val onRelaunchButtonClicked: (order: OrderPlaced) -> Unit
+    private val onRelaunchButtonClicked: (order: OrderPlaced) -> Unit,
 ) : ViewHolderDelegate<UiOrderDetailsRecap> {
 
     private val statusView = view.findViewById<TextView>(R.id.order_detail_status)
@@ -54,7 +54,9 @@ class OrderDetailsRecapView(
                 go()
                 storeAddressView.go()
                 storeIcon.go()
-            } else wording = item.storeLabel
+            } else {
+                wording = item.storeLabel
+            }
         }
         storeAddressView.wording = item.storeAddress
         paymentLabelView.wording = item.paymentLabel

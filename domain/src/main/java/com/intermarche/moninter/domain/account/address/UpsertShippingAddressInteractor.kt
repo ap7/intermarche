@@ -12,7 +12,7 @@ import kotlinx.coroutines.withContext
 class UpsertShippingAddressInteractor(
     private val userAddressesRepository: UserAddressesRepository,
     private val onlinePreferences: OnlinePreferences,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) {
 
     /**
@@ -22,13 +22,13 @@ class UpsertShippingAddressInteractor(
         id: Int?,
         label: String,
         isMainAddress: Boolean,
-        addressInfo: UserAddressInfo
+        addressInfo: UserAddressInfo,
     ): Result<Unit> = withContext(backgroundDispatcher) {
         val userInfo = onlinePreferences.getAccount()?.toUserInfo()
             ?: return@withContext Result.failure(
                 IllegalStateException(
-                    "Missing account data that should be present at that point !"
-                )
+                    "Missing account data that should be present at that point !",
+                ),
             )
         userAddressesRepository.upsertAddress(
             UserAddress(
@@ -36,8 +36,8 @@ class UpsertShippingAddressInteractor(
                 label = label,
                 addressInfo = addressInfo,
                 userInfo = userInfo,
-                isMainAddress = isMainAddress
-            )
+                isMainAddress = isMainAddress,
+            ),
         )
     }
 }
@@ -48,6 +48,6 @@ fun Account.toUserInfo(): UserInfo? {
         firstName = firstName ?: return null,
         lastName = lastName ?: return null,
         mobilePhoneNumber = cellPhone,
-        homePhoneNumber = phone
+        homePhoneNumber = phone,
     )
 }

@@ -23,14 +23,14 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.product.QualityLabel
-import com.intermarche.moninter.domain.product.SORT_TYPE_LABELS.ALPHABETIC
-import com.intermarche.moninter.domain.product.SORT_TYPE_LABELS.ORDER
 import com.intermarche.moninter.domain.product.ScoreAdditiveLevel
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
+import com.intermarche.moninter.domain.product.SortTypeLabels.ALPHABETIC
+import com.intermarche.moninter.domain.product.SortTypeLabels.ORDER
 import com.intermarche.moninter.domain.product.details.Additive
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
-import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE
-import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.CUSTOM
+import com.intermarche.moninter.domain.product.details.ScoreInnitType
+import com.intermarche.moninter.domain.product.details.ScoreInnitType.CUSTOM
 import com.intermarche.moninter.domain.product.details.getEcoScoreImage
 import com.intermarche.moninter.domain.product.details.getEcoScoreSmallImage
 import com.intermarche.moninter.domain.product.details.isAvoidableScore
@@ -43,13 +43,13 @@ import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.Observable
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
-import kotlin.math.roundToInt
 import timber.log.Timber
+import kotlin.math.roundToInt
 
 @Suppress("LongParameterList", "TooManyFunctions")
 class ScoreInnitViewModel(
     val productScoreInnit: ProductScoreInnit,
-    val scoreInnitType: SCORE_INNIT_TYPE,
+    val scoreInnitType: ScoreInnitType,
     private val explanationInnitClicked: (() -> Unit)?,
     private val explanationEcoscoreClicked: (() -> Unit)?,
     val goToSmartConsoPreferences: (() -> Unit)?,
@@ -58,7 +58,7 @@ class ScoreInnitViewModel(
     val userSession: UserSession,
     private val goToPreferencesNutritionInnit: (() -> Unit)?,
     private val goToAdditivesExplanation: (() -> Unit)?,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) {
     companion object {
         const val bioInnit: String = "${BuildConfig.CDN_URL}BIO.png"
@@ -71,7 +71,7 @@ class ScoreInnitViewModel(
         ObservableField(productScoreInnit.formattedScore())
     val label: ObservableField<String> = ObservableField(
         productScoreInnit.scoreLevel?.labelHeader
-            ?: ""
+            ?: "",
     )
     val barsColors: ObservableField<IntArray> = ObservableField()
     val indicatorColor: ObservableField<Int?> = ObservableField()
@@ -87,7 +87,7 @@ class ScoreInnitViewModel(
         addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
             override fun onPropertyChanged(
                 sender: androidx.databinding.Observable?,
-                propertyId: Int
+                propertyId: Int,
             ) {
                 avoidablesVisibility.set(this@apply.get()?.isNotBlank() ?: false)
             }
@@ -109,8 +109,8 @@ class ScoreInnitViewModel(
             tagManager.tagEvent(
                 appellant = it.getString(R.string.interaction_more_info_innit),
                 eventLabel = it.getString(
-                    R.string.interaction_score_innit_perso_score_product_detail
-                )
+                    R.string.interaction_score_innit_perso_score_product_detail,
+                ),
             )
         }
         goToSmartConsoPreferences?.invoke()
@@ -138,7 +138,7 @@ class ScoreInnitViewModel(
                 if (qualifcations.isNotEmpty()) {
                     scoreLevelsRepository.getLabelsByKey(
                         qualifcations.map { it.key }.toIntArray(),
-                        sortTypeLabels = ORDER
+                        sortTypeLabels = ORDER,
                     )
                         .subscribeOn(Schedulers.io())
                         .flatMapObservable {
@@ -149,9 +149,9 @@ class ScoreInnitViewModel(
                                             if (details.isNotBlank()) {
                                                 String.format(
                                                     WordingService.getStringByName(
-                                                        innitLabel.display
+                                                        innitLabel.display,
                                                     ) ?: "",
-                                                    details
+                                                    details,
                                                 )
                                             } else {
                                                 ""
@@ -160,11 +160,11 @@ class ScoreInnitViewModel(
                                     ProductInnitQualificationViewModel(
                                         label = display,
                                         pictoUrl = "${BuildConfig.CDN_URL}${innitLabel.picto}.png",
-                                        first = index == 0
+                                        first = index == 0,
                                     ).apply {
                                         isVisible.set(index < intialQualificationToShow)
                                     }
-                                }
+                                },
                             )
                         }
                         .filter {
@@ -193,15 +193,15 @@ class ScoreInnitViewModel(
                                                     qualificationViewModels.filterIsInstance<ProductInnitQualificationViewModel>()
                                                         .forEachIndexed { index, itemViewModel ->
                                                             itemViewModel.isVisible.set(
-                                                                index < intialQualificationToShow
+                                                                index < intialQualificationToShow,
                                                             )
                                                         }
                                                 }
-                                            }
-                                        )
+                                            },
+                                        ),
                                     )
                                 }
-                            }
+                            },
                         )
                 }
             }
@@ -243,7 +243,7 @@ class ScoreInnitViewModel(
                 .map { scoreAdditiveLevel ->
                     Pair<ScoreAdditiveLevel, List<Additive>>(
                         scoreAdditiveLevel,
-                        productScoreInnit.additives.filter { it.rating.key == scoreAdditiveLevel.key }
+                        productScoreInnit.additives.filter { it.rating.key == scoreAdditiveLevel.key },
                     )
                 }
                 .filter { !it.second.isNullOrEmpty() }
@@ -360,12 +360,12 @@ fun setColorIndicator(view: ImageView, color: Int?) {
             ResourcesCompat.getDrawable(
                 context.resources,
                 R.drawable.innit_gauge_indicator,
-                null
+                null,
             ) as? LayerDrawable
             )?.apply {
             color?.let {
                 (this.findDrawableByLayerId(R.id.init_indicator_color) as? GradientDrawable)?.setColor(
-                    color
+                    color,
                 )
                 view.setImageDrawable(this)
             }

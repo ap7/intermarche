@@ -51,7 +51,11 @@ fun ShoppingCartJson.toSynchronizedItems() = SynchronizedItems.FilledSynchronize
     totalLoyaltyCardBenefit = if (valorization?.loyaltyStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalLoyaltyCardBenefit else null,
     totalDiscount = if (valorization?.discountStatus == VALORIZATION_STATUS_SUCCESS &&
         FeatureFlippingConfig.isAdvantagesCartEnabled()
-    ) valorization.totalDiscount else null,
+    ) {
+        valorization.totalDiscount
+    } else {
+        null
+    },
     acceptsSubstitution = carts?.firstOrNull { it.cartType == PDV }?.acceptsSubstitution ?: true,
     amount = amount,
     itemsCount = numberItems,
@@ -68,7 +72,7 @@ fun ShoppingCartJson.toSynchronizedItems() = SynchronizedItems.FilledSynchronize
     defaultPayments = defaultPayments?.map {
         it.paymentType.toPaymentType()
     },
-    isPresentAlcoholProduct = isPresentAlcoholProduct ?: false
+    isPresentAlcoholProduct = isPresentAlcoholProduct ?: false,
 )
 
 private fun CartJson.toDomain(metadata: ShoppingCartJson.MetaDataJson?): Cart = Cart(
@@ -85,22 +89,22 @@ private fun CartJson.toDomain(metadata: ShoppingCartJson.MetaDataJson?): Cart = 
     seller = seller.toDomain(cartType == PDV, cartAmount = amount),
     conflict = metaData?.toCheckoutConflicts(),
     delivery = delivery?.toDomain(this, metadata),
-    volume = volume
+    volume = volume,
 )
 
 private fun DeliveryJson.toDomain(
     cartJson: SynchronizeCartResponseJson.ShoppingCartJson.CartJson,
-    metadata: ShoppingCartJson.MetaDataJson?
+    metadata: ShoppingCartJson.MetaDataJson?,
 ) = Delivery(
     catalog = catalog,
     timeSlots = timeSlots?.toCheckoutMethods(cartJson, metadata),
-    packages = packages?.map { it.toDomain() }
+    packages = packages?.map { it.toDomain() },
 )
 
 private fun PackageJson.toDomain() = Package(
     leadTimeToShip = leadTimeToShip,
     allowedShippingTypes = allowedShippingTypes?.map { it.toDomain() },
-    items = items.map { it.toDomain() }
+    items = items.map { it.toDomain() },
 )
 
 fun PackageItemJson.toDomain() = PackageItem(
@@ -108,14 +112,14 @@ fun PackageItemJson.toDomain() = PackageItem(
     catalog = catalog,
     unitPrice = price,
     amount = amount,
-    quantity = quantity
+    quantity = quantity,
 )
 
 private fun ShippingTypeJson.toDomain() = ShippingType(
     type = shippingTypeToEnum(id),
     name = name,
     price = price,
-    totalDeliveryTime = null
+    totalDeliveryTime = null,
 )
 
 fun shippingTypeToEnum(id: String?): ShippingTypeEnum? {
@@ -138,7 +142,7 @@ private fun AnimationJson.toDomain() = ShopAnimation(
     isJackpotGame = type == JACKPOT,
     actions = actions?.toDomain()
         ?: emptyList(),
-    images = images.toShopAnimationImages()
+    images = images.toShopAnimationImages(),
 )
 
 fun List<AnimationActionJson>.toDomain() = map {
@@ -148,13 +152,15 @@ fun List<AnimationActionJson>.toDomain() = map {
 private fun AnimationActionJson.toDomain() = ShopAnimationAction(
     text = text ?: "",
     value = value,
-    type = toActionEnum()
+    type = toActionEnum(),
 )
 
 private fun AnimationActionJson.toActionEnum(): ShopAnimationActionType {
     return when (type) {
         ActionTypeJson.SHOP -> SHOP
-        URL -> if (typeActionUrl == null) ShopAnimationActionType.URL else {
+        URL -> if (typeActionUrl == null) {
+            ShopAnimationActionType.URL
+        } else {
             if (typeActionUrl == ActionTypeUrlJson.LANDING_PAGE) ShopAnimationActionType.URL else URL_JACKPOT
         }
     }
@@ -170,26 +176,32 @@ fun ShoppingCartJson.ItemJson.toItem(seller: CartSeller): Item {
             price = this.amount ?: domainProduct.computePrice(quantity),
             comment = comment,
             seller = seller,
-            modificationDate = modificationDate
+            modificationDate = modificationDate,
         )
     }
 }
 
 private fun CartSellerJson.toDomain(isItm: Boolean, cartAmount: Double? = null) =
-    if (isItm) CartSeller(
-        ITM_SELLER_ID,
-        ITM_SELLER_NAME,
-        amount = cartAmount
-    ) else CartSeller(id = id, name = name, amount = cartAmount)
+    if (isItm) {
+        CartSeller(
+            ITM_SELLER_ID,
+            ITM_SELLER_NAME,
+            amount = cartAmount,
+        )
+    } else {
+        CartSeller(id = id, name = name, amount = cartAmount)
+    }
 
 fun ValorizationJson.toDomain(): Valorization =
     Valorization(
         totalDiscount = if (FeatureFlippingConfig.isAdvantagesCartEnabled()) {
             if (discountStatus == VALORIZATION_STATUS_SUCCESS) totalDiscount else null
-        } else null,
+        } else {
+            null
+        },
         totalLoyaltyCardBenefit = if (loyaltyStatus == VALORIZATION_STATUS_SUCCESS) totalLoyaltyCardBenefit else null,
         collectors = collectors?.map { it.toCollector() }
-            ?: emptyList()
+            ?: emptyList(),
     )
 
 fun ShoppingCartJson.ItemLotJson.toDomain(): LotProductItem =
@@ -217,7 +229,7 @@ fun ShoppingCartJson.CollectorJson.toCollector(): Collector {
         collectorId = collectorId,
         collectorLibelle = libelleCollector,
         collectorNumber = vignetteNumber,
-        collectorPictoUrl = vignettePicto
+        collectorPictoUrl = vignettePicto,
     )
 }
 
@@ -247,17 +259,19 @@ fun ShoppingCartJson.InvalidCartItemJson.toDomain(): Item =
             stock = availableStock ?: 0,
             type = null,
             universeId = null,
-            volume = 0
+            volume = 0,
         ),
 
         quantityIncrementCount = quantity ?: 1,
         acceptsSubstitution = false,
         isSynced = false,
-        price = 0.0
+        price = 0.0,
     )
 
 fun ShoppingCartJson.ServiceConflictJson.itemsWithUnavailablePromo(): List<String>? {
     return if (service == "PROMO" && catalog == "PDV") {
         items
-    } else null
+    } else {
+        null
+    }
 }

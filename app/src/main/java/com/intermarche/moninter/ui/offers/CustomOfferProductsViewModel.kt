@@ -31,7 +31,7 @@ class CustomOfferProductsViewModelFactory(
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return CustomOfferProductsViewModel(
             useCase,
-            resources
+            resources,
         ) as T
     }
 }
@@ -40,7 +40,7 @@ class CustomOfferProductsViewModel(
     private val useCase: CustomOffersUseCase,
     private val resources: AndroidResources,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     private val compositeDisposable = CompositeDisposable()

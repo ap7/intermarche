@@ -12,7 +12,6 @@ import com.intermarche.moninter.domain.checkout.deliveries.deliveriesFixtures
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.toJavaArrayList
-import java.util.Locale
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -21,14 +20,17 @@ import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class CheckoutConflictViewModelTest {
 
     @Mock lateinit var shoppingCart: ShoppingCart
+
     @Mock
     private lateinit var quantityUpdateUseCase: QuantityUpdateUseCase
+
     @Mock
     private lateinit var shoppingCartsUseCase: ShoppingCartsUseCase
     private lateinit var resources: AndroidResources
@@ -41,21 +43,24 @@ class CheckoutConflictViewModelTest {
             valuations = SynchronizedItems.Valorization(
                 totalDiscount = 1.0,
                 totalLoyaltyCardBenefit = null,
-                collectors = emptyList()
+                collectors = emptyList(),
             ),
             itmDeliveryMethods = deliveriesFixtures.itmDeliveryMethods!!.copy(
                 deliveryMethods = mapOf(),
-                conflict = checkoutConflicts
+                conflict = checkoutConflicts,
             ),
             conflict = checkoutConflicts,
-            mkpDeliveries = null
+            mkpDeliveries = null,
         )
         return CheckoutConflictViewModel(
-            shoppingCart, resources, locale, deliveries,
+            shoppingCart,
+            resources,
+            locale,
+            deliveries,
             tagContext = mock(),
             conflict = checkoutConflicts,
             quantityUpdateUseCase = quantityUpdateUseCase,
-            shoppingCartsUseCase = shoppingCartsUseCase
+            shoppingCartsUseCase = shoppingCartsUseCase,
         )
     }
 
@@ -71,7 +76,7 @@ class CheckoutConflictViewModelTest {
         val checkoutConflicts = CheckoutConflicts(
             invalidAdvantagesProducts = listOf("1").toJavaArrayList(),
             unavailableProducts = ArrayList(),
-            noStockProducts = ArrayList()
+            noStockProducts = ArrayList(),
         )
         val viewModel = buildViewModel(checkoutConflicts)
         Truth.assertThat(viewModel.getRedirectionOnActionButton())
@@ -80,11 +85,10 @@ class CheckoutConflictViewModelTest {
 
     @Test
     fun should_redirect_to_shopping_cart_when_invalid_advantages_empty_or_with_others() {
-
         val checkoutConflicts = CheckoutConflicts(
             invalidAdvantagesProducts = listOf("1").toJavaArrayList(),
             unavailableProducts = (listOf("2").toJavaArrayList()),
-            noStockProducts = ArrayList()
+            noStockProducts = ArrayList(),
         )
         val viewModel = buildViewModel(checkoutConflicts)
         Truth.assertThat(viewModel.getRedirectionOnActionButton())
@@ -93,7 +97,7 @@ class CheckoutConflictViewModelTest {
         val checkoutConflicts2 = CheckoutConflicts(
             invalidAdvantagesProducts = listOf("1").toJavaArrayList(),
             unavailableProducts = ArrayList(),
-            noStockProducts = (listOf("2").toJavaArrayList())
+            noStockProducts = (listOf("2").toJavaArrayList()),
         )
         val viewModel2 = buildViewModel(checkoutConflicts2)
         Truth.assertThat(viewModel2.getRedirectionOnActionButton())
@@ -102,7 +106,7 @@ class CheckoutConflictViewModelTest {
         val checkoutConflicts3 = CheckoutConflicts(
             invalidAdvantagesProducts = listOf("1").toJavaArrayList(),
             unavailableProducts = (listOf("3").toJavaArrayList()),
-            noStockProducts = (listOf("2").toJavaArrayList())
+            noStockProducts = (listOf("2").toJavaArrayList()),
         )
         val viewModel3 = buildViewModel(checkoutConflicts3)
         Truth.assertThat(viewModel3.getRedirectionOnActionButton())
@@ -111,7 +115,7 @@ class CheckoutConflictViewModelTest {
         val checkoutConflicts4 = CheckoutConflicts(
             invalidAdvantagesProducts = ArrayList(),
             unavailableProducts = (listOf("3").toJavaArrayList()),
-            noStockProducts = (listOf("2").toJavaArrayList())
+            noStockProducts = (listOf("2").toJavaArrayList()),
         )
         val viewModel4 = buildViewModel(checkoutConflicts4)
         Truth.assertThat(viewModel4.getRedirectionOnActionButton())

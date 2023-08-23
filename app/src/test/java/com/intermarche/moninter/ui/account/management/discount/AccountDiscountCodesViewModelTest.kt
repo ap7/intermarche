@@ -76,9 +76,9 @@ class AccountDiscountCodesViewModelTest {
         given(interactor.execute()).willReturn(
             Single.just(
                 listOf(
-                    discount("code1")
-                )
-            )
+                    discount("code1"),
+                ),
+            ),
         )
 
         // When
@@ -97,9 +97,9 @@ class AccountDiscountCodesViewModelTest {
         given(interactor.execute()).willReturn(
             Single.just(
                 listOf(
-                    discount("code1")
-                )
-            )
+                    discount("code1"),
+                ),
+            ),
         )
 
         // When
@@ -117,9 +117,9 @@ class AccountDiscountCodesViewModelTest {
         given(interactor.execute()).willReturn(
             Single.just(
                 listOf(
-                    discount("code1")
-                )
-            )
+                    discount("code1"),
+                ),
+            ),
         )
 
         // When

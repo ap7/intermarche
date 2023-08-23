@@ -27,7 +27,7 @@ fun storeCoupons(currentStore: Store = Data.store, coupons: List<Coupon>): Store
         currentStore.tradeNameLabel,
         coupons = coupons,
         expiration = coupons.minByOrNull { it.endDate }?.endDate
-            ?: ZonedDateTime.now()
+            ?: ZonedDateTime.now(),
     )
 
 fun coupon(
@@ -39,7 +39,7 @@ fun coupon(
     usageDate: ZonedDateTime = now().plusHours(5),
     status: CouponStatus = ACTIVE,
     type: CouponType = COMMERCIAL_GESTURE,
-    deliveryModes: List<Store.AccessMode> = listOf(DRIVE, DRIVE24, PICKUP)
+    deliveryModes: List<Store.AccessMode> = listOf(DRIVE, DRIVE24, PICKUP),
 ): Coupon =
     Coupon(
         id,
@@ -53,7 +53,7 @@ fun coupon(
         "motive",
         status,
         type,
-        deliveryModes
+        deliveryModes,
     )
 
 fun discount(
@@ -65,7 +65,7 @@ fun discount(
     deferredDiscountEndDate: ZonedDateTime? = null,
     amount: Double = 1.0,
     isImmediate: Boolean = true,
-    minCartAmount: Double = 0.0
+    minCartAmount: Double = 0.0,
 ): DiscountBenefit = DiscountBenefit(
     code = code,
     startDate = startDate,
@@ -76,5 +76,5 @@ fun discount(
     discountAmount = amount,
     isImmediate = isImmediate,
     minCartAmount = minCartAmount,
-    termsOfUse = TermsOfUse(minCartAmount, null, ALL)
+    termsOfUse = TermsOfUse(minCartAmount, null, ALL),
 )

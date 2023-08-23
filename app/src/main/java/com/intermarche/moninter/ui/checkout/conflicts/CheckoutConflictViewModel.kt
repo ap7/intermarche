@@ -31,7 +31,6 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.util.Locale
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -39,6 +38,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import java.util.Locale
 
 @Suppress("LongParameterList")
 class CheckoutConflictViewModel(
@@ -50,7 +50,7 @@ class CheckoutConflictViewModel(
     private val conflict: CheckoutConflicts,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val shoppingCartsUseCase: ShoppingCartsUseCase,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext), LifecycleObserver {
 
     val compositeDisposable: CompositeDisposable = CompositeDisposable()
@@ -59,8 +59,8 @@ class CheckoutConflictViewModel(
 
     private val _state = MutableStateFlow(
         CheckoutFooterUiState(
-            actionLabelRes = R.string.checkout_conflict_validation
-        )
+            actionLabelRes = R.string.checkout_conflict_validation,
+        ),
     )
     val state: StateFlow<CheckoutFooterUiState> = _state
 
@@ -86,7 +86,7 @@ class CheckoutConflictViewModel(
     private fun onSuccess() {
         /*
       Add section header if list of invalidAdvantagesProducts not emty
-       */
+         */
         unavailableProductsList.value?.clear()
         val productsList = ArrayList<UiConflictCartHeaderItem>()
 
@@ -113,7 +113,7 @@ class CheckoutConflictViewModel(
     private fun setListProducts(
         conflictItemType: ConflictItemType,
         productList: ArrayList<UiConflictCartHeaderItem>,
-        conflictEan13List: List<String>?
+        conflictEan13List: List<String>?,
     ) {
         val uiConflictCartItemList = mutableListOf<UiConflictCartItem>()
         conflictEan13List?.forEach {
@@ -124,8 +124,8 @@ class CheckoutConflictViewModel(
                         isHeader = false,
                         locale = locale,
                         currency = currency,
-                        resources = androidResources
-                    )
+                        resources = androidResources,
+                    ),
                 )
             }
         }
@@ -182,13 +182,13 @@ class CheckoutConflictViewModelFactory(
     private val resources: AndroidResources,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val shoppingCartsUseCase: ShoppingCartsUseCase,
-    private val locale: Locale = countryLocale
+    private val locale: Locale = countryLocale,
 ) {
 
     fun supply(
         deliveries: Deliveries?,
         tagContext: TagContext,
-        conflicts: CheckoutConflicts
+        conflicts: CheckoutConflicts,
     ) = CheckoutConflictViewModel(
         shoppingCart = shoppingCart,
         androidResources = resources,
@@ -197,7 +197,7 @@ class CheckoutConflictViewModelFactory(
         conflict = conflicts,
         tagContext = tagContext,
         quantityUpdateUseCase = quantityUpdateUseCase,
-        shoppingCartsUseCase = shoppingCartsUseCase
+        shoppingCartsUseCase = shoppingCartsUseCase,
     )
 }
 

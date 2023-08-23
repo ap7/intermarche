@@ -41,6 +41,7 @@ const val INTERACTION_SELLER_OFFER =
     "interaction_open_seller_offer_page_from_detail_product"
 
 const val INTERACTION_PRODUT_ADD_TO_LIST = "produt_add_to_list"
+
 // CHECKOUT
 const val INTERACTION_ADD_CART_COMMENT_PRODUCT = "interaction_cart_add_comment_product"
 const val INTERACTION_PRODUCT_CUMBERSOME = "interaction_product_cumbersome"

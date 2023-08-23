@@ -22,7 +22,7 @@ data class AddressJson(
     @SerializedName("checksum") val checksum: String?,
     @SerializedName("locality") val locality: String?,
     @SerializedName("type") val type: String?,
-    @SerializedName("streetNumberList") val streetNumberList: List<String>?
+    @SerializedName("streetNumberList") val streetNumberList: List<String>?,
 )
 
 fun AddressJson.toAddressAutoComplete() = kotlin.runCatching {
@@ -32,7 +32,9 @@ fun AddressJson.toAddressAutoComplete() = kotlin.runCatching {
             city = city!!,
             streetNumber = if (streetNumber.isNullOrBlank() && streetNumberList?.size == 1) {
                 streetNumberList.first()
-            } else streetNumber!!,
+            } else {
+                streetNumber!!
+            },
             streetName = streetName!!,
             country = country!!,
             streetId = streetId!!,
@@ -40,15 +42,19 @@ fun AddressJson.toAddressAutoComplete() = kotlin.runCatching {
             latitude = latitude,
             checksum = checksum!!,
             locality = locality,
-            streetNumberList = streetNumberList ?: emptyList()
+            streetNumberList = streetNumberList ?: emptyList(),
         )
-    } else null
+    } else {
+        null
+    }
 }.getOrNull()
 
 fun AddressJson.toStoreStoreAutoCompleteAddress() = kotlin.runCatching {
     val latLon = if (longitude != null && latitude != null) {
         LatLon(latitude = latitude, longitude = longitude)
-    } else null
+    } else {
+        null
+    }
     StoreAutoCompleteAddress(
         name = label!!,
         zipCode = postalCode!!,
@@ -57,7 +63,7 @@ fun AddressJson.toStoreStoreAutoCompleteAddress() = kotlin.runCatching {
         latLon = latLon,
         identifier = streetId,
         type = type?.let { StoreAutoCompleteAddressType.valueOf(type) },
-        streetNumber = streetNumber
+        streetNumber = streetNumber,
     )
 }.getOrNull()
 
@@ -75,5 +81,5 @@ fun AddressAutoComplete.toAddressJson() = AddressJson(
     checksum = checksum,
     locality = locality,
     type = null,
-    streetNumberList = streetNumberList
+    streetNumberList = streetNumberList,
 )

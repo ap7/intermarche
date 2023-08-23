@@ -20,7 +20,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyException
  */
 fun Throwable.toCommonErrorStringRes(
     isWriteOperation: Boolean = false,
-    specificMessageRes: Int? = null
+    specificMessageRes: Int? = null,
 ) = when (this) {
     is NetworkUnavailableException -> R.string.error_no_network
     is ServiceUnavailableException -> R.string.error_no_network
@@ -37,7 +37,7 @@ fun Throwable.toCommonErrorString(
     resources: Resources,
     isWriteOperation: Boolean = false,
     specificMessageRes: Int? = null,
-    showServiceMessage: Boolean = false
+    showServiceMessage: Boolean = false,
 ): String {
     return when (this) {
         is NetworkBaseException -> generateMessage(
@@ -45,7 +45,7 @@ fun Throwable.toCommonErrorString(
             resources,
             isWriteOperation,
             specificMessageRes,
-            showServiceMessage
+            showServiceMessage,
         )
         else -> resources.getString(toCommonErrorStringRes(isWriteOperation, specificMessageRes))
     }
@@ -66,7 +66,8 @@ fun LoyaltyException.toMessageRes(): Int {
         LoyaltyException.Type.LOYALTY_CLOSED_STORE,
         LoyaltyException.Type.UNKNOWN_ERROR,
         LoyaltyException.Type.INVALID_CARD_STATUS,
-        LoyaltyException.Type.BIN_INVALID -> R.string.loyalty_error_dialog_general_error
+        LoyaltyException.Type.BIN_INVALID,
+        -> R.string.loyalty_error_dialog_general_error
     }
 }
 
@@ -75,7 +76,7 @@ fun generateMessage(
     resources: Resources,
     writeOperation: Boolean,
     specificMessageRes: Int?,
-    showServiceMessage: Boolean
+    showServiceMessage: Boolean,
 ): String {
     return if (error is ApiException && showServiceMessage) {
         error.errorBody?.let { body ->
@@ -84,40 +85,40 @@ fun generateMessage(
                     it + "\n\n" + error.message
                 }
                     ?: "${
-                    resources.getString(
-                        error.toCommonErrorStringRes(
-                            writeOperation,
-                            specificMessageRes
+                        resources.getString(
+                            error.toCommonErrorStringRes(
+                                writeOperation,
+                                specificMessageRes,
+                            ),
                         )
-                    )
                     }\n\n${error.message}"
             } catch (exception: JsonSyntaxException) {
                 "${
-                resources.getString(
-                    error.toCommonErrorStringRes(
-                        writeOperation,
-                        specificMessageRes
+                    resources.getString(
+                        error.toCommonErrorStringRes(
+                            writeOperation,
+                            specificMessageRes,
+                        ),
                     )
-                )
                 }\n\n${error.message}"
             }
         }
             ?: "${
-            resources.getString(
-                error.toCommonErrorStringRes(
-                    writeOperation,
-                    specificMessageRes
+                resources.getString(
+                    error.toCommonErrorStringRes(
+                        writeOperation,
+                        specificMessageRes,
+                    ),
                 )
-            )
             }\n\n${error.message}"
     } else {
         "${
-        resources.getString(
-            error.toCommonErrorStringRes(
-                writeOperation,
-                specificMessageRes
+            resources.getString(
+                error.toCommonErrorStringRes(
+                    writeOperation,
+                    specificMessageRes,
+                ),
             )
-        )
         }\n\n${error.message}"
     }
 }

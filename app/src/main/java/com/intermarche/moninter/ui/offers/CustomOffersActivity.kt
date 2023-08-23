@@ -43,7 +43,7 @@ class CustomOffersActivity :
             }
             CustomOffersAction.SeePromotions -> {
                 goTo(
-                    PromoShopActivity.createIntent(this)
+                    PromoShopActivity.createIntent(this),
                 )
             }
             is CustomOffersAction.ClickFavorite -> {

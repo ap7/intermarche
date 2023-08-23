@@ -49,7 +49,7 @@ class OrdersHistoryActivity :
 
         fun createIntent(
             source: Context,
-            redirection: OrdersRedirectionType = OrdersRedirectionType.NONE
+            redirection: OrdersRedirectionType = OrdersRedirectionType.NONE,
         ) =
             source.intentFor<OrdersHistoryActivity>().apply {
                 putExtra(REDIRECTION_PAGE, redirection.name)
@@ -81,7 +81,7 @@ class OrdersHistoryActivity :
                         viewModelItm,
                         viewModelMkp,
                         viewModelTickets,
-                        ordersAction
+                        ordersAction,
                     )
                 }
             }
@@ -89,14 +89,14 @@ class OrdersHistoryActivity :
             viewModelMkp.getMkpOrders()
             viewModelTickets.getTickets()
             viewModelItm.updateStartingPage(
-                valueOf(intent.getStringExtra(REDIRECTION_PAGE), OrdersRedirectionType.NONE)
+                valueOf(intent.getStringExtra(REDIRECTION_PAGE), OrdersRedirectionType.NONE),
             )
         } else {
             findViewById<ComposeView>(R.id.generic_compose_view).setContent {
                 MonInterTheme {
                     ItmOrdersHistoryOnlyScreen(
                         viewModelItm,
-                        ordersAction
+                        ordersAction,
                     )
                 }
             }
@@ -134,10 +134,10 @@ class OrdersHistoryActivity :
                             is OrderType.MKP -> {
                                 showAlertDialog {
                                     setTitle(
-                                        getString(R.string.order_mkp_cancellation_success_title)
+                                        getString(R.string.order_mkp_cancellation_success_title),
                                     )
                                     setMessage(
-                                        getString(R.string.order_mkp_cancellation_success_message)
+                                        getString(R.string.order_mkp_cancellation_success_message),
                                     )
                                     setPositiveButton(R.string.ok) { _, _ ->
                                     }
@@ -154,7 +154,7 @@ class OrdersHistoryActivity :
         displaySnackbar(
             messageRes = R.string.order_relaunch_poduct_successfully_added,
             duration = Snackbar.LENGTH_LONG,
-            snackbarType = SnackbarType.ERROR
+            snackbarType = SnackbarType.ERROR,
         ).apply {
             setAction(getString(R.string.order_details_see_cart)) {
                 dismiss()
@@ -175,7 +175,8 @@ class OrdersHistoryActivity :
             }
 
             OrdersHistoryActions.RetryMkpOrders,
-            OrdersHistoryActions.SeeMoreMkpOrders -> {
+            OrdersHistoryActions.SeeMoreMkpOrders,
+            -> {
                 viewModelMkp.getMkpOrders()
             }
 
@@ -186,7 +187,7 @@ class OrdersHistoryActivity :
             OrdersHistoryActions.SeePromos -> {
                 tagManager.tagGoToPromosFromEmptyOrderHistory()
                 goTo(
-                    PromoShopActivity.createIntent(this)
+                    PromoShopActivity.createIntent(this),
                 )
             }
 

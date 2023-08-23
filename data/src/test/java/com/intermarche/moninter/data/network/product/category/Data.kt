@@ -19,7 +19,7 @@ class Data {
                 name = "name1",
                 imageUrl = "imageUrl1",
                 productCount = 0,
-                categories = listOf(category2)
+                categories = listOf(category2),
             )
         }
         val category2 by lazy {
@@ -28,7 +28,7 @@ class Data {
                 name = "name2",
                 imageUrl = "imageUrl2",
                 productCount = 4,
-                categories = null
+                categories = null,
             )
         }
         val category3 by lazy {
@@ -37,7 +37,7 @@ class Data {
                 name = "name2",
                 imageUrl = "imageUrl2",
                 productCount = null,
-                categories = listOf()
+                categories = listOf(),
             )
         }
         val category4 by lazy {
@@ -46,19 +46,20 @@ class Data {
                 name = "name2",
                 imageUrl = "imageUrl2",
                 productCount = 3,
-                categories = listOf()
+                categories = listOf(),
             )
         }
         val contributionMediaJsonFixture = ContributionMediaJson(
             link = "linkUrl",
             type = MOBILE,
             imageUrl = "imageUrl1",
-            linkType = URL
+            linkType = URL,
         )
         val contributionTileJsonFixture = ContributionTileJson(
-            id = "id", label = "label",
+            id = "id",
+            label = "label",
             type = LIST,
-            medias = listOf(contributionMediaJsonFixture)
+            medias = listOf(contributionMediaJsonFixture),
         )
     }
 

@@ -8,27 +8,27 @@ interface LoyaltyRepository {
         loyaltyIdentifiers: LoyaltyIdentifiers,
         dateTime: ZonedDateTime = ZonedDateTime.now(),
         forceLoad: Boolean = false,
-        withCacheFallBack: Boolean = true
+        withCacheFallBack: Boolean = true,
     ): Single<LoyaltyState>
 
     suspend fun deleteLoyaltyCard(
         accountId: String,
         firstName: String?,
         lastName: String?,
-        oldCartNumber: String?
+        oldCartNumber: String?,
     ): Result<Unit>
 
     suspend fun getWalletActivationUrl(
-        customerId: String
+        customerId: String,
     ): Result<LoyaltyWallet>
 
     suspend fun getLoyaltyToken(
-        customerId: String
+        customerId: String,
     ): Result<String>
 
     suspend fun issueLoyaltyCard(
         accountId: String,
         cardNumber: String?,
-        tosData: List<LoyaltyTosData>
+        tosData: List<LoyaltyTosData>,
     ): Result<Unit>
 }

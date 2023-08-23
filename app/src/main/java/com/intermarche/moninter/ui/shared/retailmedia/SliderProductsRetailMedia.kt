@@ -30,7 +30,7 @@ abstract class SliderProductsRetailMedia(
     productListener: FavouriteProductsViewModel.ProductRegularListener?,
     onlinePreferences: OnlinePreferences,
     tagManager: TagManager,
-    androidResources: AndroidResources
+    androidResources: AndroidResources,
 ) : RetailFormatViewModel(
     format,
     shoppingCart,
@@ -38,7 +38,7 @@ abstract class SliderProductsRetailMedia(
     productListener = productListener,
     onlinePreferences = onlinePreferences,
     retailFormatInteractionListener = retailFormatInteractionListener,
-    tagManager = tagManager
+    tagManager = tagManager,
 ) {
     var productViewModels: ObservableArrayList<ProductItemViewModel> = ObservableArrayList()
 
@@ -51,35 +51,35 @@ abstract class SliderProductsRetailMedia(
                         cellModel = it.toCellModel(
                             item = shoppingCart[it.getIdProduct()],
                             locale = countryLocale,
-                            resources = androidResources
+                            resources = androidResources,
                         ),
                         resources = androidResources,
                         listener = object : FavouriteProductsViewModel.ProductRegularListener {
                             override fun onShoppingCartClick(
                                 model: CellProductModel,
-                                auctionId: String?
+                                auctionId: String?,
                             ) {
                                 productListener?.onShoppingCartClick(
                                     model,
-                                    format.retailMediaAd.auctionId
+                                    format.retailMediaAd.auctionId,
                                 )
                             }
 
                             override fun onShoppingCartQuantityClick(
                                 model: CellProductModel,
-                                auctionId: String?
+                                auctionId: String?,
                             ) {
                                 productListener?.onShoppingCartQuantityClick(
                                     model,
-                                    format.retailMediaAd.auctionId
+                                    format.retailMediaAd.auctionId,
                                 )
                             }
 
                             override fun onAddToFavouriteListClick(
-                                product: Product
+                                product: Product,
                             ) {
                                 productListener?.onAddToFavouriteListClick(
-                                    product = product
+                                    product = product,
                                 )
                             }
 
@@ -88,10 +88,10 @@ abstract class SliderProductsRetailMedia(
                             }
 
                             override fun onShowDetails(
-                                productItemViewModel: ProductItemViewModel
+                                productItemViewModel: ProductItemViewModel,
                             ) {
                                 productListener?.onShowDetails(
-                                    productItemViewModel
+                                    productItemViewModel,
                                 )
                             }
                         },
@@ -101,7 +101,7 @@ abstract class SliderProductsRetailMedia(
                             R.layout.compose_view_quadriptique_cell_product_binded
                         } else {
                             R.layout.quadriptique_list_item
-                        }
+                        },
                     )
                 }
             }
@@ -122,7 +122,7 @@ abstract class SliderProductsRetailMedia(
         retailMediaAdFormat.retailMediaAd.auctionId?.let { auctionId ->
             tagManager.sendRetailMediaInteraction(
                 auctionId = auctionId,
-                direction = scrollDirection
+                direction = scrollDirection,
             )
         }
     }
@@ -130,7 +130,7 @@ abstract class SliderProductsRetailMedia(
     private fun onFormatShowed() {
         tagManager.sendRetailMediaImpression(
             retailMediaAd = retailMediaAdFormat.retailMediaAd,
-            from = fromCalled
+            from = fromCalled,
         )
     }
 }

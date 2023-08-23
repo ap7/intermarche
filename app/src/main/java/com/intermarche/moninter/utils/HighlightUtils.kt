@@ -17,7 +17,7 @@ import kotlinx.coroutines.flow.Flow
 class HighlightUtils(
     private val isHighlightShownUseCase: IsHighlightShownUseCase,
     actionOnAddToCartUseCase: ActionOnAddToCartUseCase,
-    val context: Context
+    val context: Context,
 ) {
 
     fun canShowHighlight(key: Highlights): Boolean = isHighlightShownUseCase.canShowHighlight(key)
@@ -30,7 +30,7 @@ class HighlightUtils(
         viewbounds: View,
         title: Int,
         desc: Int,
-        onTargetDismissed: ((TapTargetView?, Boolean) -> Unit)? = null
+        onTargetDismissed: ((TapTargetView?, Boolean) -> Unit)? = null,
     ) {
         if (canShowHighlight(key)) {
             val seen = showHighlightView(activity, viewbounds, title, desc, onTargetDismissed)
@@ -43,14 +43,14 @@ class HighlightUtils(
         viewbounds: View,
         titleRes: Int?,
         descRes: Int?,
-        onTargetDismissed: ((TapTargetView?, Boolean) -> Unit)? = null
+        onTargetDismissed: ((TapTargetView?, Boolean) -> Unit)? = null,
     ): Boolean {
         return showHighlightView(
             activity,
             viewbounds,
             if (titleRes != null) activity.getString(titleRes) else null,
             if (descRes != null) activity.getString(descRes) else null,
-            onTargetDismissed
+            onTargetDismissed,
         )
     }
 
@@ -59,7 +59,7 @@ class HighlightUtils(
         viewbounds: View,
         title: CharSequence?,
         desc: CharSequence?,
-        onTargetDismissed: ((TapTargetView?, Boolean) -> Unit)? = null
+        onTargetDismissed: ((TapTargetView?, Boolean) -> Unit)? = null,
     ): Boolean {
         // Last safety check with the viewbounds
         if (viewbounds.isShown && viewbounds.isFullyVisible() &&
@@ -72,8 +72,8 @@ class HighlightUtils(
                         FontProvider.getFont(
                             activity,
                             FontProvider.FontType.INTER,
-                            Typeface.NORMAL
-                        )
+                            Typeface.NORMAL,
+                        ),
                     )
                     .descriptionTextSize(13)
             } else {
@@ -88,13 +88,14 @@ class HighlightUtils(
                 .targetRadius(44)
 
             TapTargetView.showFor(
-                activity, tapTarget,
+                activity,
+                tapTarget,
                 object : TapTargetView.Listener() {
                     override fun onTargetDismissed(view: TapTargetView?, userInitiated: Boolean) {
                         super.onTargetDismissed(view, userInitiated)
                         onTargetDismissed?.invoke(view, userInitiated)
                     }
-                }
+                },
             )
             return true
         }
@@ -104,7 +105,7 @@ class HighlightUtils(
     fun displayFeatureHighlightIfAvailable(
         highlightView: View,
         key: Highlights,
-        needUserConnected: Boolean = false
+        needUserConnected: Boolean = false,
     ) {
         if (isHighlightShownUseCase.canShowHighlight(key, needUserConnected)) {
             highlightView.show(true)

@@ -12,13 +12,13 @@ data class MkpSellerInfo(
     val description: String?,
     val returnPolicy: String?,
     val shippingMkpSellerInfoList: List<ShippingMkpSellerInfo> = emptyList(),
-    val offersCount: Int?
+    val offersCount: Int?,
 )
 
 @Keep
 data class ShippingMkpSellerInfo(
     val code: String,
-    val label: String
+    val label: String,
 )
 
 @Keep
@@ -26,12 +26,12 @@ data class MkpSellerEvaluation(
     val comment: String?,
     val name: String,
     val date: String?,
-    val rating: Double
+    val rating: Double,
 )
 
 @Keep
 data class MkpSellerEvaluationResult(
     val totalCount: Int,
     val pageCount: Int,
-    val evaluations: List<MkpSellerEvaluation>
+    val evaluations: List<MkpSellerEvaluation>,
 )

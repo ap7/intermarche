@@ -25,7 +25,7 @@ import com.intermarche.moninter.ui.designsystem.utils.OnBottomReached
 @Composable
 fun OrdersMkpHistory(
     orders: MkpHistoryUIData,
-    listener: (action: OrdersHistoryActions) -> Unit
+    listener: (action: OrdersHistoryActions) -> Unit,
 ) {
     when (orders.listOrders) {
         is State.Success -> {
@@ -37,7 +37,7 @@ fun OrdersMkpHistory(
                     imageRef = R.drawable.ic_orders_history,
                     primaryActionLabelRes = R.string.account_orders_no_history_button,
                     primaryAction = { listener.invoke(OrdersHistoryActions.SeePromos) },
-                    modifier = Modifier.background(ItmColors.blueGrey)
+                    modifier = Modifier.background(ItmColors.blueGrey),
                 )
             } else {
                 MkpHistoryItmList(ordersReceived, listener)
@@ -49,7 +49,7 @@ fun OrdersMkpHistory(
                 descRef = R.string.error_tech_message,
                 imageRef = null,
                 onClickPrimaryAction = { listener.invoke(OrdersHistoryActions.RetryMkpOrders) },
-                modifier = Modifier.background(ItmColors.blueGrey)
+                modifier = Modifier.background(ItmColors.blueGrey),
             )
         }
         is State.Loading -> {
@@ -69,7 +69,7 @@ fun MkpHistoryItmList(
         verticalArrangement = Arrangement.spacedBy(4.dp),
         modifier = Modifier
             .fillMaxSize()
-            .background(ItmColors.blueGrey)
+            .background(ItmColors.blueGrey),
     ) {
         orders.forEach { (type, listOrders) ->
             item {
@@ -78,7 +78,7 @@ fun MkpHistoryItmList(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(ItmColors.blueGrey)
-                        .padding(start = 16.dp, end = 16.dp, bottom = 8.dp, top = 12.dp)
+                        .padding(start = 16.dp, end = 16.dp, bottom = 8.dp, top = 12.dp),
                 )
             }
             items(items = listOrders) { order ->

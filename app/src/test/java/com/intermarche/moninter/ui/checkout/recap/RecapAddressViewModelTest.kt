@@ -54,8 +54,8 @@ class RecapAddressViewModelTest {
             given(
                 mockPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getGlobalSmsNotificationId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
             advanceUntilIdle()
 
@@ -69,8 +69,8 @@ class RecapAddressViewModelTest {
             given(
                 mockPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getGlobalSmsNotificationId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
 
             given(recapUseCase.phoneNumber).willReturn { "1234123" }
@@ -87,8 +87,8 @@ class RecapAddressViewModelTest {
             given(
                 mockPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getGlobalSmsNotificationId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
 
             given(recapUseCase.phoneNumber).willReturn { null }
@@ -105,8 +105,8 @@ class RecapAddressViewModelTest {
             given(
                 mockPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getGlobalSmsNotificationId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { false }
 
             advanceUntilIdle()

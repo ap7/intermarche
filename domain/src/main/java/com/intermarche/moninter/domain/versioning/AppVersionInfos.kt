@@ -9,14 +9,14 @@ data class AppVersionInfos(
     val status: Status,
     val lastAppVersion: String?,
     val lastAppUrl: String,
-    val message: Message?
+    val message: Message?,
 ) {
 
     @Parcelize
     @Keep
     data class Message(
         val title: String,
-        val text: String
+        val text: String,
     ) : Parcelable
 
     @Keep

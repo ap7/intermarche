@@ -6,5 +6,5 @@ import com.google.gson.annotations.SerializedName
 @Keep
 data class LoyaltyRequestJson(
     @SerializedName("header") val header: HeaderJsonContract,
-    @SerializedName("identClient") val clientIdentification: ClientIdentificationContract
+    @SerializedName("identClient") val clientIdentification: ClientIdentificationContract,
 )

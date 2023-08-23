@@ -25,13 +25,13 @@ class ModelsRetailMediaKtTest {
                     textColor = "#f4f3f5",
                     redirectionUrl = "redirectionUrl",
                     shopId = "3010",
-                    textHoverColor = "#f6f3f5"
+                    textHoverColor = "#f6f3f5",
                 ),
                 productsRetailMedia = listOf(
                     ProductRetailMediaJson(productIds = listOf("1", "2", "3"), callToAction = null),
                     ProductRetailMediaJson(productIds = listOf("5", "6", "7"), callToAction = null),
-                )
-            )
+                ),
+            ),
         )
     }
 
@@ -40,8 +40,8 @@ class ModelsRetailMediaKtTest {
         val test = retailMediaPlacementJsonDyp.copy(
             template = TemplateRetailMediaFormat.DISPLAY,
             content = retailMediaPlacementJsonDyp.content?.copy(
-                productsRetailMedia = null
-            )
+                productsRetailMedia = null,
+            ),
         ).mapToModel()
 
         Truth.assertThat(test).isEqualTo(Data().expectedDisplay)
@@ -51,12 +51,12 @@ class ModelsRetailMediaKtTest {
     fun should_return_null_when_content_is_null() {
         val test = retailMediaPlacementJsonDyp.copy(
             template = TemplateRetailMediaFormat.DISPLAY,
-            content = null
+            content = null,
         ).mapToModel()
         Truth.assertThat(test).isNull()
         val test2 = retailMediaPlacementJsonDyp.copy(
             template = TemplateRetailMediaFormat.DIPTIQUEV1,
-            content = null
+            content = null,
         ).mapToModel()
         Truth.assertThat(test2).isNull()
     }
@@ -64,11 +64,11 @@ class ModelsRetailMediaKtTest {
     @Test
     fun should_return_null_when_products_is_empty_diptyque() {
         val testEmpty = retailMediaPlacementJsonDyp.copy(
-            content = retailMediaPlacementJsonDyp.content?.copy(productsRetailMedia = listOf())
+            content = retailMediaPlacementJsonDyp.content?.copy(productsRetailMedia = listOf()),
         ).mapToModel()
         Truth.assertThat(testEmpty).isNull()
         val testNull = retailMediaPlacementJsonDyp.copy(
-            content = retailMediaPlacementJsonDyp.content?.copy(productsRetailMedia = listOf())
+            content = retailMediaPlacementJsonDyp.content?.copy(productsRetailMedia = listOf()),
         ).mapToModel()
         Truth.assertThat(testNull).isNull()
         val testNull2 = retailMediaPlacementJsonDyp.copy(
@@ -83,11 +83,11 @@ class ModelsRetailMediaKtTest {
                             textColor = "#f4f3f5",
                             redirectionUrl = "redirectionUrl",
                             shopId = "3010",
-                            textHoverColor = "#f6f3f5"
-                        )
-                    )
-                )
-            )
+                            textHoverColor = "#f6f3f5",
+                        ),
+                    ),
+                ),
+            ),
         ).mapToModel()
 
         Truth.assertThat(testNull2).isNull()
@@ -104,7 +104,7 @@ class ModelsRetailMediaKtTest {
         val test = RetailMediaRequest(searchKeyword = "soda", placementID = 1).prepareRequest("")
         Truth.assertThat(test.tags[0].id).isEqualTo(1)
         Truth.assertThat(test.tags[0].keywords).isEqualTo(
-            listOf(KeywordJson(key = SEARCH_KEY, listOf("soda")))
+            listOf(KeywordJson(key = SEARCH_KEY, listOf("soda"))),
         )
     }
 
@@ -115,7 +115,7 @@ class ModelsRetailMediaKtTest {
             secondCategoryId = "soda2",
             thirdCategoryId = "soda3",
             filterId = "sodaFilter",
-            placementID = 2
+            placementID = 2,
         ).prepareRequest("")
         Truth.assertThat(test.tags[0].id).isEqualTo(2)
         Truth.assertThat(test.tags[0].keywords)
@@ -125,9 +125,10 @@ class ModelsRetailMediaKtTest {
                     KeywordJson(key = CAT_2_KEY, value = listOf("soda2")),
                     KeywordJson(key = CAT_3_KEY, value = listOf("soda3")),
                     KeywordJson(
-                        key = CAT_4_KEY, value = listOf("sodaFilter")
-                    )
-                )
+                        key = CAT_4_KEY,
+                        value = listOf("sodaFilter"),
+                    ),
+                ),
             )
     }
 
@@ -155,7 +156,7 @@ class ModelsRetailMediaKtTest {
     @Test
     fun should_drop_blank_title() {
         val test = retailMediaPlacementJsonDyp.copy(
-            content = retailMediaPlacementJsonDyp.content?.copy(title = "")
+            content = retailMediaPlacementJsonDyp.content?.copy(title = ""),
         ).mapToModel()
         Truth.assertThat(test?.title).isNull()
     }
@@ -163,7 +164,7 @@ class ModelsRetailMediaKtTest {
     @Test
     fun should_drop_empty_title() {
         val test = retailMediaPlacementJsonDyp.copy(
-            content = retailMediaPlacementJsonDyp.content?.copy(title = " ")
+            content = retailMediaPlacementJsonDyp.content?.copy(title = " "),
         ).mapToModel()
         Truth.assertThat(test?.title).isNull()
     }
@@ -171,7 +172,7 @@ class ModelsRetailMediaKtTest {
     @Test
     fun should_map_title() {
         val test = retailMediaPlacementJsonDyp.copy(
-            content = retailMediaPlacementJsonDyp.content?.copy(title = "quadriptique")
+            content = retailMediaPlacementJsonDyp.content?.copy(title = "quadriptique"),
         ).mapToModel()
         Truth.assertThat(test?.title).isEqualTo("quadriptique")
     }
@@ -189,10 +190,10 @@ class Data {
                 textColor = "#f4f3f5",
                 redirectionUrl = "redirectionUrl",
                 shopId = "3010",
-                textHoverColor = "#f6f3f5"
+                textHoverColor = "#f6f3f5",
             ),
             productsRetailMedia = emptyList(),
-            title = null
+            title = null,
         )
     }
 
@@ -207,17 +208,19 @@ class Data {
                 textColor = "#f4f3f5",
                 redirectionUrl = "redirectionUrl",
                 shopId = "3010",
-                textHoverColor = "#f6f3f5"
+                textHoverColor = "#f6f3f5",
             ),
             productsRetailMedia = listOf(
                 ProductRetailMedia(
-                    productIds = listOf("1", "2", "3"), callToAction = null
+                    productIds = listOf("1", "2", "3"),
+                    callToAction = null,
                 ),
                 ProductRetailMedia(
-                    productIds = listOf("5", "6", "7"), callToAction = null
+                    productIds = listOf("5", "6", "7"),
+                    callToAction = null,
                 ),
             ),
-            title = null
+            title = null,
         )
     }
 }

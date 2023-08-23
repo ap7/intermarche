@@ -17,7 +17,7 @@ import com.intermarche.moninter.ui.store.storeLocator.storesList.StoreMapPin
 class StoreMapPinClusterRenderer(
     context: Context,
     private val map: GoogleMap,
-    private val clusterManager: ClusterManager<StoreMapPin>
+    private val clusterManager: ClusterManager<StoreMapPin>,
 ) : DefaultClusterRenderer<StoreMapPin>(context, map, clusterManager) {
 
     companion object {

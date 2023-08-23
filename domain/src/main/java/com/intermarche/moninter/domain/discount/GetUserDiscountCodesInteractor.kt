@@ -5,7 +5,7 @@ import io.reactivex.Single
 
 class GetUserDiscountCodesInteractor(
     private val userProfile: UserProfile,
-    private val discountCodeRepository: DiscountCodeRepository
+    private val discountCodeRepository: DiscountCodeRepository,
 ) {
 
     fun execute(): Single<List<BenefitCode>> {

@@ -27,9 +27,9 @@ import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.utils.SnackBarComposeDataHolder
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.injector
-import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class ChooseDeliveryModeFragment : BaseFragment() {
     @Inject
@@ -58,7 +58,7 @@ class ChooseDeliveryModeFragment : BaseFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         injector.checkoutComponent().inject(this)
         return inflater.inflate(R.layout.generic_compose_view, container, false)
@@ -69,7 +69,8 @@ class ChooseDeliveryModeFragment : BaseFragment() {
         view.findViewById<ComposeView>(R.id.compose_view).setContent {
             MonInterTheme {
                 ChooseDeliveryModeScreen(
-                    viewModel = viewModel, snackbarData = snackbarMessages
+                    viewModel = viewModel,
+                    snackbarData = snackbarMessages,
                 )
             }
         }
@@ -81,13 +82,15 @@ class ChooseDeliveryModeFragment : BaseFragment() {
                 event.error?.let { error ->
                     activity?.setResult(
                         DELIVERY_ERROR,
-                        activity?.intent?.apply { putExtra(DELIVERY_ERROR_PARAM, error) }
+                        activity?.intent?.apply { putExtra(DELIVERY_ERROR_PARAM, error) },
                     )
                 } ?: run {
                     activity?.setResult(
-                        if (event.reloadDeliveries)
+                        if (event.reloadDeliveries) {
                             DeliveryActivity.RESULT_RELOAD_DELIVERIES
-                        else AppCompatActivity.RESULT_CANCELED
+                        } else {
+                            AppCompatActivity.RESULT_CANCELED
+                        },
                     )
                 }
                 injector.releaseCheckoutComponent()
@@ -100,24 +103,24 @@ class ChooseDeliveryModeFragment : BaseFragment() {
                         event.address,
                         isMainAddress = true,
                         restrictToCurrentStore = true,
-                        isFromCheckout = true
-                    )
+                        isFromCheckout = true,
+                    ),
                 )
             }
             is ChooseDeliveryModeViewModel.SingleEvent.SelectShippingAddress -> {
                 refreshDeliveriesOnResultLauncher.launch(
                     SelectShippingAddressActivity.createIntent(
                         requireContext(),
-                        event.shippingAddress
-                    )
+                        event.shippingAddress,
+                    ),
                 )
             }
             is ChooseDeliveryModeViewModel.SingleEvent.ToastError -> {
                 snackbarMessages.emit(
                     SnackBarComposeDataHolder(
                         event.throwable.toCommonErrorString(resources, isWriteOperation = true),
-                        SnackbarDuration.Long
-                    )
+                        SnackbarDuration.Long,
+                    ),
                 )
             }
             is ChooseDeliveryModeViewModel.SingleEvent.ToastPositive ->
@@ -130,7 +133,7 @@ class ChooseDeliveryModeFragment : BaseFragment() {
     }
 
     val refreshDeliveriesOnResultLauncher = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
+        ActivityResultContracts.StartActivityForResult(),
     ) {
         viewModel.refreshDeliveries()
     }

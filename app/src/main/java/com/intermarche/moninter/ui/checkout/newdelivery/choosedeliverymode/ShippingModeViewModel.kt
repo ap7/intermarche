@@ -34,13 +34,13 @@ class ShippingModeViewModel(
     tagManager: TagManager,
     resources: AndroidResources,
     viewModelScope: CoroutineScope,
-    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : DeliveryModeViewModel(deliveryMethod, chooseDeliveryUseCase, resources, viewModelScope) {
 
     val rectifyAddressViewModel = RectifyAddressViewModel(
         editShippingAddressesUseCase = editShippingAddressUseCase,
         tagManager = tagManager,
-        viewModelScope = viewModelScope
+        viewModelScope = viewModelScope,
     )
 
     init {
@@ -50,21 +50,21 @@ class ShippingModeViewModel(
             val error = deliveryMethod.error?.let {
                 DeliveryActivity.DeliveryError(
                     accessMode = Store.AccessMode.SHIPPING,
-                    error = it
+                    error = it,
                 )
             }
 
             when (event) {
                 RectifyAddressViewModel.SingleEvent.Cancel -> {}
                 RectifyAddressViewModel.SingleEvent.Done -> singleEventMutable.emit(
-                    ChooseDeliveryModeViewModel.SingleEvent.ReloadDeliveries(error)
+                    ChooseDeliveryModeViewModel.SingleEvent.ReloadDeliveries(error),
                 )
                 is RectifyAddressViewModel.SingleEvent.EditAddress ->
                     singleEventMutable.emit(
                         ChooseDeliveryModeViewModel.SingleEvent.CreateShippingAddress(
                             address = deliveryMethod.shippingAddress,
-                            error = error
-                        )
+                            error = error,
+                        ),
                     )
                 is RectifyAddressViewModel.SingleEvent.ShowError ->
                     ChooseDeliveryModeViewModel.SingleEvent.ToastError(event.throwable)
@@ -81,8 +81,8 @@ class ShippingModeViewModel(
                     deliveryMethod = deliveryMethod,
                     chooseDeliveryUseCase = chooseDeliveryUseCase,
                     firstDeliveryOfferedThreshold = freeThreshold?.threshold
-                        ?.takeIf { freeThreshold.isFristDeliveryOffered }
-                ).buildInfos()
+                        ?.takeIf { freeThreshold.isFristDeliveryOffered },
+                ).buildInfos(),
             )
         }
     }
@@ -92,24 +92,24 @@ class ShippingModeViewModel(
         when (error) {
             is DeliveryMethod.Error.NoShippingAddress -> singleEventMutable.emit(
                 ChooseDeliveryModeViewModel.SingleEvent.CreateShippingAddress(
-                    error = DeliveryActivity.DeliveryError(Store.AccessMode.SHIPPING, error)
-                )
+                    error = DeliveryActivity.DeliveryError(Store.AccessMode.SHIPPING, error),
+                ),
             )
             is DeliveryMethod.Error.ShippingAddressNotServed -> singleEventMutable.emit(
                 ChooseDeliveryModeViewModel.SingleEvent.SelectShippingAddress(
                     shippingAddress = deliveryMethod.shippingAddress,
-                    error = DeliveryActivity.DeliveryError(Store.AccessMode.SHIPPING, error)
-                )
+                    error = DeliveryActivity.DeliveryError(Store.AccessMode.SHIPPING, error),
+                ),
             )
             is DeliveryMethod.Error.AddressNeedsRectification -> {
                 deliveryMethod.shippingAddress?.let {
                     rectifyAddressViewModel.startRectifyAddress(
                         invalidAddress = it,
-                        suggestions = error.suggestions
+                        suggestions = error.suggestions,
                     )
                 } ?: run {
                     CrashlyticsExceptionReporter.reportNotFatalException(
-                        UnexpectedException("Try to rectify null shippingAddress")
+                        UnexpectedException("Try to rectify null shippingAddress"),
                     )
                 }
             }
@@ -120,7 +120,7 @@ class ShippingModeViewModel(
     fun onClickChangeUserAddress() {
         viewModelScope.launch {
             singleEventMutable.emit(
-                ChooseDeliveryModeViewModel.SingleEvent.SelectShippingAddress()
+                ChooseDeliveryModeViewModel.SingleEvent.SelectShippingAddress(),
             )
         }
     }
@@ -130,40 +130,49 @@ class ShippingModeViewModel(
     }
 
     private fun shippingOfferedLabels(
-        thresholds: FreeShippingConditionUseCase.ThresholdForFreeShipping?
+        thresholds: FreeShippingConditionUseCase.ThresholdForFreeShipping?,
     ): MessageWithMoreInfoUiState? {
         return when {
             thresholds == null -> null
             thresholds.showRemainingAmount ->
                 MessageWithMoreInfoUiState(
                     message = stringRes(
-                        if (thresholds.isFristDeliveryOffered) R.string.delivery_card_shipping_first_offered_threshold
-                        else R.string.delivery_card_shipping_offered_threshold,
-                        PriceFormatter.format(price = thresholds.threshold, round = true)
+                        if (thresholds.isFristDeliveryOffered) {
+                            R.string.delivery_card_shipping_first_offered_threshold
+                        } else {
+                            R.string.delivery_card_shipping_offered_threshold
+                        },
+                        PriceFormatter.format(price = thresholds.threshold, round = true),
                     ),
                     moreInfosTitle = stringRes(
-                        if (thresholds.isFristDeliveryOffered)
+                        if (thresholds.isFristDeliveryOffered) {
                             R.string.delivery_card_shipping_first_offered_more_info_title
-                        else R.string.delivery_card_shipping_offered_more_info_title
+                        } else {
+                            R.string.delivery_card_shipping_offered_more_info_title
+                        },
                     ),
                     moreInfosMessage = stringRes(
-                        R.string.delivery_card_shipping_offered_more_info_message
-                    )
+                        R.string.delivery_card_shipping_offered_more_info_message,
+                    ),
                 )
             thresholds.isAboveThreshold -> MessageWithMoreInfoUiState(
                 message = stringRes(
-                    if (thresholds.isFristDeliveryOffered)
+                    if (thresholds.isFristDeliveryOffered) {
                         R.string.delivery_card_shipping_first_offered
-                    else R.string.delivery_card_shipping_offered
+                    } else {
+                        R.string.delivery_card_shipping_offered
+                    },
                 ),
                 moreInfosTitle = stringRes(
-                    if (thresholds.isFristDeliveryOffered)
+                    if (thresholds.isFristDeliveryOffered) {
                         R.string.delivery_card_shipping_first_offered_more_info_title
-                    else R.string.delivery_card_shipping_offered_more_info_title
+                    } else {
+                        R.string.delivery_card_shipping_offered_more_info_title
+                    },
                 ),
                 moreInfosMessage = stringRes(
-                    R.string.delivery_card_shipping_offered_more_info_message
-                )
+                    R.string.delivery_card_shipping_offered_more_info_message,
+                ),
             )
             else -> null
         }
@@ -178,14 +187,14 @@ class ShippingModeViewModel(
                 message = stringRes(R.string.delivery_card_shipping_error_no_address_message),
                 cta = R.string.delivery_card_shipping_error_no_address_cta,
                 isBlocking = false,
-                isAddressError = false
+                isAddressError = false,
             )
             is DeliveryMethod.Error.ShippingAddressNotServed -> DeliveryModeErrorUiState(
                 title = LabelHolder.StringData(deliveryMethod.shippingAddress?.asOneLine() ?: ""),
                 message = stringRes(R.string.delivery_card_shipping_error_not_served_message),
                 cta = R.string.delivery_card_shipping_error_not_served_cta,
                 isBlocking = false,
-                isAddressError = true
+                isAddressError = true,
             )
             is DeliveryMethod.Error.AddressNeedsRectification -> DeliveryModeErrorUiState(
                 title = LabelHolder.StringData(deliveryMethod.shippingAddress?.asOneLine() ?: ""),
@@ -193,7 +202,7 @@ class ShippingModeViewModel(
                 cta = R.string.delivery_card_shipping_error_rectification_cta,
                 isBlocking = false,
                 isAddressError = true,
-                isAddressRectificationError = true
+                isAddressRectificationError = true,
             )
             else -> super.buildError()
         }

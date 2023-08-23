@@ -19,8 +19,8 @@ class MkpSellerContactActivity : BaseActivity(R.layout.mkp_seller_contact_activi
                 putExtras(
                     bundleOf(
                         ORDER_ID_KEY to orderId,
-                        SELLER_ID_KEY to sellerId
-                    )
+                        SELLER_ID_KEY to sellerId,
+                    ),
                 )
             }
     }

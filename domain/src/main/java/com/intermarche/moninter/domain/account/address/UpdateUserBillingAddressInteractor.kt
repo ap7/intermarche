@@ -15,7 +15,7 @@ class UpdateUserBillingAddressInteractor(
     private val onlinePreferences: OnlinePreferences,
     private val userAddressesRepository: UserAddressesRepository,
     private val accountService: AccountService,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) {
 
     suspend fun execute(
@@ -25,7 +25,7 @@ class UpdateUserBillingAddressInteractor(
         cityName: String,
         country: Country,
         postCode: String,
-        postBox: String?
+        postBox: String?,
     ): Result<Unit> = withContext(backgroundDispatcher) {
         val billingAddress = BillingAddress(
             id = id,
@@ -35,7 +35,7 @@ class UpdateUserBillingAddressInteractor(
             country = country,
             zipCode = postCode,
             sublocality = postBox.orEmpty(),
-            floor = null
+            floor = null,
         )
 
         userAddressesRepository.updateBillingAddress(billingAddress)

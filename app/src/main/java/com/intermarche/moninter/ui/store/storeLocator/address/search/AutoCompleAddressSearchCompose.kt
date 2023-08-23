@@ -64,7 +64,7 @@ fun SearchAppBar(
     onSearchTextChanged: (String) -> Unit = {},
     onClearClick: () -> Unit = {},
     onNavigateBack: () -> Unit = {},
-    onSearchAction: () -> Boolean = { false }
+    onSearchAction: () -> Boolean = { false },
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
     val focusRequester = remember { FocusRequester() }
@@ -77,7 +77,7 @@ fun SearchAppBar(
         shadowElevation = 4.dp,
         color = ItmColors.white,
         shape = RoundedCornerShape(ROUND_CORNER_PERCENT),
-        border = BorderStroke(width = 1.dp, color = ItmColors.outline)
+        border = BorderStroke(width = 1.dp, color = ItmColors.outline),
     ) {
         TopAppBar(
             title = {
@@ -85,7 +85,7 @@ fun SearchAppBar(
                     Modifier
                         .fillMaxHeight()
                         .wrapContentHeight(),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     OutlinedTextField(
                         modifier = Modifier
@@ -102,19 +102,19 @@ fun SearchAppBar(
                             unfocusedIndicatorColor = Color.Transparent,
                             containerColor = Color.Transparent,
                             cursorColor =
-                            LocalContentColor.current.copy(alpha = LocalContentAlpha.current)
+                            LocalContentColor.current.copy(alpha = LocalContentAlpha.current),
                         ),
                         textStyle = ItmTextStyles.contentMR,
                         trailingIcon = {
                             AnimatedVisibility(
                                 visible = searchText.isNotBlank(),
                                 enter = fadeIn(),
-                                exit = fadeOut()
+                                exit = fadeOut(),
                             ) {
                                 IconButton(onClick = { onClearClick() }) {
                                     Icon(
                                         imageVector = Icons.Filled.Close,
-                                        contentDescription = null
+                                        contentDescription = null,
                                     )
                                 }
                             }
@@ -122,13 +122,13 @@ fun SearchAppBar(
                         maxLines = 1,
                         singleLine = true,
                         keyboardOptions = KeyboardOptions.Default.copy(
-                            imeAction = ImeAction.Search
+                            imeAction = ImeAction.Search,
                         ),
                         keyboardActions = KeyboardActions(onSearch = {
                             if (onSearchAction()) {
                                 keyboardController?.hide()
                             }
-                        })
+                        }),
                     )
                 }
             },
@@ -142,15 +142,15 @@ fun SearchAppBar(
                             modifier = Modifier
                                 .clickable(onClick = onNavigateBack)
                                 .fillMaxHeight()
-                                .padding(horizontal = 8.dp)
+                                .padding(horizontal = 8.dp),
                         )
-                    }
+                    },
                 )
             },
             colors = TopAppBarDefaults.smallTopAppBarColors(containerColor = ItmColors.white),
             modifier = Modifier
                 .background(ItmColors.white)
-                .fillMaxWidth()
+                .fillMaxWidth(),
         )
     }
     LaunchedEffect(Unit) {
@@ -172,7 +172,7 @@ fun RoundSearchView(onClick: () -> Unit = {}, content: @Composable () -> Unit = 
         shadowElevation = AppBarDefaults.TopAppBarElevation,
         color = ItmColors.white,
         shape = RoundedCornerShape(ROUND_CORNER_PERCENT),
-        border = BorderStroke(width = 1.dp, color = ItmColors.outline)
+        border = BorderStroke(width = 1.dp, color = ItmColors.outline),
     ) {
         Box(
             modifier = Modifier
@@ -181,7 +181,7 @@ fun RoundSearchView(onClick: () -> Unit = {}, content: @Composable () -> Unit = 
                 .clickable {
                     onClick()
                 },
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             content()
         }
@@ -197,10 +197,10 @@ fun SearchSuggestionPositionItem(aroundMeAction: () -> Unit) {
             Icon(
                 painter = painterResource(id = R.drawable.ic_address),
                 contentDescription = null,
-                tint = ItmColors.defaultTextColor
+                tint = ItmColors.defaultTextColor,
             )
         },
-        modifier = Modifier.clickable { aroundMeAction() }
+        modifier = Modifier.clickable { aroundMeAction() },
     )
     ItmDivider()
 }
@@ -209,11 +209,11 @@ fun SearchSuggestionPositionItem(aroundMeAction: () -> Unit) {
 @OptIn(ExperimentalMaterial3Api::class)
 fun SearchSuggestionTextItem(
     suggestion: String,
-    addressSelectedAction: (textAddress: String) -> Unit
+    addressSelectedAction: (textAddress: String) -> Unit,
 ) {
     ListItem(
         headlineText = { TextContentMR(labelString = suggestion) },
-        modifier = Modifier.clickable { addressSelectedAction(suggestion) }
+        modifier = Modifier.clickable { addressSelectedAction(suggestion) },
     )
     ItmDivider()
 }
@@ -225,9 +225,9 @@ fun NoSuggestionTextItem() {
         headlineText = {
             TextContentMR(
                 labelString = stringResource(id = R.string.store_locator_no_suggestion_result),
-                color = ItmColors.errorColor
+                color = ItmColors.errorColor,
             )
-        }
+        },
     )
     ItmDivider()
 }

@@ -27,7 +27,7 @@ class AccountAdvantagesUseCase(
     private val userProfile: UserProfile,
     private val accountService: AccountService,
     private val remoteParamsRepository: RemoteParamsRepository,
-    private val now: Now
+    private val now: Now,
 ) {
 
     fun getLoyaltyStatus(forceRefresh: Boolean = false): Single<LoyaltyStatus> {
@@ -61,7 +61,7 @@ class AccountAdvantagesUseCase(
         loyaltyRepository.getLoyaltyInfos(
             loyaltyIdentifiers = it,
             dateTime = ZonedDateTime.now(),
-            forceLoad = true
+            forceLoad = true,
         )
     }
 
@@ -76,7 +76,7 @@ class AccountAdvantagesUseCase(
 
     fun getCurrentMonth(): Single<Int> {
         return Single.just(
-            now.localDate().month.ordinal
+            now.localDate().month.ordinal,
         )
     }
 
@@ -159,7 +159,7 @@ class AccountAdvantagesUseCase(
                     accountId,
                     firstName = userAccount?.firstName,
                     lastName = userAccount?.lastName,
-                    oldCartNumber = userAccount?.loyaltyCard?.cardNumber
+                    oldCartNumber = userAccount?.loyaltyCard?.cardNumber,
                 )
             } ?: run {
                 Result.failure(UserNotConnectedException())

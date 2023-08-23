@@ -9,13 +9,13 @@ import com.intermarche.moninter.domain.order.OrderPlaced.TimeSlot
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.mock
-import java.util.Currency
 import org.junit.Before
 import org.junit.Test
 import org.mockito.MockitoAnnotations
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
+import java.util.Currency
 
 class OrderPlacedTest {
 
@@ -248,7 +248,7 @@ class OrderPlacedTest {
         itemCount = 3,
         pickupTimeSlot = TimeSlot(
             ZonedDateTime.of(LocalDateTime.of(2017, 3, 4, 10, 30), ZONE_ID_PARIS),
-            ZonedDateTime.of(LocalDateTime.of(2017, 3, 4, 12, 30), ZONE_ID_PARIS)
+            ZonedDateTime.of(LocalDateTime.of(2017, 3, 4, 12, 30), ZONE_ID_PARIS),
         ),
         deliveryDateTime = null,
         paymentOption = PaymentOption(Method.CARD, Type.TERMINAL),
@@ -257,6 +257,6 @@ class OrderPlacedTest {
         items = listOf(),
         currency = Currency.getInstance("EUR"),
         invoiceUrl = null,
-        totalPaid = 35.5
+        totalPaid = 35.5,
     )
 }

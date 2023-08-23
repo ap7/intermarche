@@ -5,7 +5,7 @@ import com.google.gson.annotations.SerializedName
 
 @Keep
 data class ShopGaleriesJson(
-    @SerializedName("galeries") val galleries: List<ShopGalleryJson>
+    @SerializedName("galeries") val galleries: List<ShopGalleryJson>,
 )
 
 @Keep
@@ -14,5 +14,5 @@ data class ShopGalleryJson(
     @SerializedName("libelle") val title: String,
     @SerializedName("description") val text: String,
     @SerializedName("image") val imageUrl: String?,
-    @SerializedName("boutiques") val shops: List<ShopLightJson>?
+    @SerializedName("boutiques") val shops: List<ShopLightJson>?,
 )

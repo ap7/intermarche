@@ -24,7 +24,7 @@ class AccountHelpActivity : BaseActivity(R.layout.account_help_activity) {
         fun createIntent(
             source: Context,
             notLogOnUserUi: Boolean? = null,
-            showSuccessPopup: Boolean = false
+            showSuccessPopup: Boolean = false,
         ) = source.intentFor<AccountHelpActivity>().apply {
             if (notLogOnUserUi != null) {
                 putExtra(NOT_LOGON_USER_UI, notLogOnUserUi)
@@ -57,7 +57,7 @@ class AccountHelpActivity : BaseActivity(R.layout.account_help_activity) {
         bindings.messenger.setOnClickListener {
             tagManager.tagEvent(
                 getString(R.string.interaction_start_chatbot),
-                eventLabel = null
+                eventLabel = null,
             )
             tagManager.setStartTimeChatBot()
             openMessenger()
@@ -66,7 +66,7 @@ class AccountHelpActivity : BaseActivity(R.layout.account_help_activity) {
             onlinePreferences.getAuthProfile()?.accountId?.let { rcId ->
                 tagManager.tagEvent(
                     getString(R.string.interaction_open_help_contact),
-                    eventLabel = rcId
+                    eventLabel = rcId,
                 )
             }
             goTo(AccountContactFormThemesActivity.createIntent(this))

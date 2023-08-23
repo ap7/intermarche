@@ -53,7 +53,7 @@ class ProductAdditivesExplanationActivity : BaseActivity(R.layout.product_additi
             this,
             Observer { detail ->
                 goTo(ProductAdditivesExplanationSourcesActivity.createIntent(this, detail))
-            }
+            },
         )
     }
 

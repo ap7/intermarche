@@ -27,7 +27,7 @@ class CommunityFamilyAttachmentViewModelFactory(val useCase: CommunityFamilyUseC
 class CommunityFamilyAttachmentViewModel(
     private val useCase: CommunityFamilyUseCase,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : CommunityBaseViewModel(useCase) {
 
     private val _singleEvent = MutableSharedFlow<SubscriptionEvent>()
@@ -45,7 +45,7 @@ class CommunityFamilyAttachmentViewModel(
                 listFiles.map {
                     Pair(it.first, it.third)
                 },
-                type
+                type,
             )
             _singleEvent.emit(
                 if (response.isSuccess) {
@@ -55,9 +55,9 @@ class CommunityFamilyAttachmentViewModel(
                         it.copy(loading = false)
                     }
                     SubscriptionEvent.SubscriptionFailure(
-                        R.string.community_family_attachment_upload_error_generic
+                        R.string.community_family_attachment_upload_error_generic,
                     )
-                }
+                },
             )
             Timber.d(response.toString())
         }

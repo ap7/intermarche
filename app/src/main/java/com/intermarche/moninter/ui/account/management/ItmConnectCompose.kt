@@ -36,7 +36,7 @@ fun ItmConnectScreen(
     state: ItmConnectUiState,
     onSelectOption: (MergeCartsOnAuthUseCase.MergeOptions) -> Unit,
     onValidateLocalCartChoice: () -> Unit,
-    onUserBlocked: () -> Unit
+    onUserBlocked: () -> Unit,
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
         state.apply {
@@ -79,13 +79,13 @@ private fun CheckLocalCartDialogLegacy(
             onDismissRequest = {},
             titleRes = R.string.delete_local_cart_before_auth_dialog_title,
             primaryActionLabelRes = R.string.validate,
-            primaryAction = onValidateLocalCartChoice
+            primaryAction = onValidateLocalCartChoice,
         ) {
             Column(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 24.dp, vertical = 16.dp)
+                    .padding(horizontal = 24.dp, vertical = 16.dp),
             ) {
                 TextContentMR(labelRes = R.string.delete_local_cart_before_auth_dialog_msg)
                 options.forEach { option ->
@@ -93,7 +93,7 @@ private fun CheckLocalCartDialogLegacy(
                         isSelected = selectedLocalCartOption == option.type,
                         labelRes = option.label,
                         onSelected = { onSelectOption(option.type) },
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
                     )
                 }
             }
@@ -112,24 +112,24 @@ private fun CheckLocalCartDialog(
             onDismissRequest = {},
             titleRes = R.string.merge_carts_on_auth_dialog_title,
             primaryActionLabelRes = R.string.validate,
-            primaryAction = onValidateLocalCartChoice
+            primaryAction = onValidateLocalCartChoice,
         ) {
             Column(
                 verticalArrangement = spacedBy(16.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 24.dp, vertical = 16.dp)
+                    .padding(horizontal = 24.dp, vertical = 16.dp),
             ) {
                 TextContentMR(labelRes = R.string.merge_carts_on_auth_dialog_msg)
                 options.forEach { option ->
                     ItmOutlinedRadioButton(
                         isSelected = selectedLocalCartOption == option.type,
                         onSelected = { onSelectOption(option.type) },
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
                     ) {
                         Column(
                             modifier = Modifier.align(Alignment.CenterVertically),
-                            verticalArrangement = spacedBy(2.dp)
+                            verticalArrangement = spacedBy(2.dp),
                         ) {
                             TextContentMSB(
                                 labelRes = option.label,
@@ -149,19 +149,19 @@ fun AccountBlockedComposeDialog(onUserBlocked: () -> Unit) {
     ItmDialogCustomContent(
         onDismissRequest = onUserBlocked,
         titleRes = R.string.account_login_blocked_title,
-        primaryActionLabelRes = R.string.understood
+        primaryActionLabelRes = R.string.understood,
     ) {
         val annotatedText = buildAnnotatedString {
             append(stringResource(id = R.string.account_login_blocked_message_prefix))
             pushStringAnnotation(
                 tag = SAV_TEL_TAG,
-                annotation = stringResource(id = R.string.account_sav_phone_number_uri)
+                annotation = stringResource(id = R.string.account_sav_phone_number_uri),
             )
             withStyle(
                 style = SpanStyle(
                     color = ItmColors.primary,
-                    fontWeight = FontWeight.Bold
-                )
+                    fontWeight = FontWeight.Bold,
+                ),
             ) {
                 append(stringResource(id = R.string.account_sav_phone_number))
             }
@@ -176,12 +176,12 @@ fun AccountBlockedComposeDialog(onUserBlocked: () -> Unit) {
                 annotatedText.getStringAnnotations(
                     tag = SAV_TEL_TAG,
                     start = offset,
-                    end = offset
+                    end = offset,
                 ).firstOrNull()?.let { annotation ->
                     context.dialPhoneNumber(annotation.item.toUri())
                 }
             },
-            modifier = Modifier.padding(horizontal = 24.dp).padding(bottom = 16.dp)
+            modifier = Modifier.padding(horizontal = 24.dp).padding(bottom = 16.dp),
         )
     }
 }

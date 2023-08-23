@@ -11,7 +11,7 @@ import kotlinx.coroutines.Dispatchers
 
 class IntermarcheLocalPreferences(
     private val preferencesStorage: PreferencesStorage,
-    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : LocalPreferences {
 
     companion object {
@@ -226,7 +226,7 @@ class IntermarcheLocalPreferences(
     override fun increaseInnitFeedbackScanNumber() {
         preferencesStorage.save(
             SCAN_INNIT_FEEDBACK_NUMBER,
-            (getInnitFeedbackScanNumber() + 1).toLong()
+            (getInnitFeedbackScanNumber() + 1).toLong(),
         )
     }
 

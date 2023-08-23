@@ -15,11 +15,11 @@ data class UiHomeProspectus(
     val thumbnailUrl: String,
     val validity: String,
     val catalogUrl: String,
-    val catalogId: Long
+    val catalogId: Long,
 )
 
 fun ProspectusSummary.toUiProspectusSummary(
-    zoneId: ZoneId = defaultZone
+    zoneId: ZoneId = defaultZone,
 ) = UiHomeProspectus(
     prospectusSummary = this,
     name = name,
@@ -27,10 +27,10 @@ fun ProspectusSummary.toUiProspectusSummary(
     validity = MonInterApplication.getStringI18N(
         R.string.home_prospectus_list_item_validity,
         validityStartDate.toLabel(zoneId),
-        validityEndDate.toLabel(zoneId)
+        validityEndDate.toLabel(zoneId),
     ),
     catalogUrl = catalogUrl,
-    catalogId = catalogId
+    catalogId = catalogId,
 )
 
 internal fun ZonedDateTime.toLabel(zoneId: ZoneId): String = format(DAY_MONTH_FORMATTER, zoneId)

@@ -34,14 +34,14 @@ class UiConflictCartItem(
     val benefit: UiBenefit?,
     val isAvailable: Boolean,
     typeConflict: ConflictItemType,
-    isHeaderView: Boolean
+    isHeaderView: Boolean,
 ) : UiConflictCartHeaderItem(typeConflict, isHeaderView) {
     override val viewType = R.id.type_shopping_cart_item
 }
 
 open class UiConflictCartHeaderItem(
     val typeConflict: ConflictItemType,
-    val isHeaderView: Boolean
+    val isHeaderView: Boolean,
 ) : MixedDelegate.Item {
     override val viewType = R.id.type_shopping_cart_item
 }
@@ -50,7 +50,7 @@ enum class ConflictItemType(val readOnly: Boolean) {
     NO_STOCK(false),
     UNAVAILABLE(false),
     INVALID_ADVANTAGE(true),
-    STOCK_CHANGED(true)
+    STOCK_CHANGED(true),
 }
 
 /* ***************** */
@@ -60,7 +60,7 @@ enum class ConflictItemType(val readOnly: Boolean) {
 fun ShoppingCart.Item.decoratePrice(
     resources: AndroidResources,
     locale: Locale,
-    currency: Currency
+    currency: Currency,
 ): Spannable {
     product.marketPlace?.offerId = offerId
     return decoratePrice(price, locale, currency, resources, product, isInCart = true)
@@ -76,7 +76,7 @@ fun Item.toUiConflictCartItem(
     locale: Locale,
     currency: Currency,
     resources: AndroidResources,
-    isAvailable: Boolean = product.isAvailable
+    isAvailable: Boolean = product.isAvailable,
 ) = UiConflictCartItem(
     cartItem = this,
     id = product.idProduit,
@@ -91,5 +91,5 @@ fun Item.toUiConflictCartItem(
     benefit = product.benefit?.toUiBenefit(resources, locale, currency),
     isAvailable = isAvailable, // don't have Stock
     typeConflict = type,
-    isHeaderView = isHeader
+    isHeaderView = isHeader,
 )

@@ -61,9 +61,9 @@ class GetUniversesUseCase(
                     Observable.just(
                         StoreStatusExceptionResult(
                             storeStatusException = StoreStatusException(
-                                storeStatus
-                            )
-                        )
+                                storeStatus,
+                            ),
+                        ),
                     )
                 }
             }
@@ -71,7 +71,7 @@ class GetUniversesUseCase(
 
     private fun observeShopGalleries(
         store: Store,
-        forceLoad: Boolean
+        forceLoad: Boolean,
     ): Observable<Optional<Gallery>> {
         return shopRepository.getShopGalleries(storeId = store.id, forceLoad)
             .toObservable()
@@ -111,6 +111,6 @@ sealed class GetUniversesUseCaseResult {
     data class SuccessResult(
         val promotionShop: Gallery?,
         val productCategories: List<ProductCategory>,
-        val failedToLoad: Boolean
+        val failedToLoad: Boolean,
     ) : GetUniversesUseCaseResult()
 }

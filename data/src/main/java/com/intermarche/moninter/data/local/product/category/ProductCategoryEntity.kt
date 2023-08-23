@@ -14,10 +14,10 @@ import com.intermarche.moninter.data.network.product.category.ContributionTileJs
         ForeignKey(
             entity = ProductCategoryEntity::class,
             parentColumns = ["category_id"],
-            childColumns = ["parent_category_id"]
-        )
+            childColumns = ["parent_category_id"],
+        ),
     ],
-    indices = [Index("parent_category_id"), Index("sequence")]
+    indices = [Index("parent_category_id"), Index("sequence")],
 )
 @Keep
 data class ProductCategoryEntity(

@@ -55,7 +55,9 @@ class IncidentsRepositoryImpTest {
     @get:Rule
     var coroutinesTestRule = CoroutinesTestRule(testDispatcher)
     val testMapGlobalIncident: MutableSharedFlow<Map<*, *>?> = MutableSharedFlow(
-        replay = 1, extraBufferCapacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST
+        replay = 1,
+        extraBufferCapacity = 1,
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     fun buildRepo(): IncidentsRepositoryImp {
@@ -64,7 +66,7 @@ class IncidentsRepositoryImpTest {
             preferencesStorage,
             gson,
             remoteDataBaseContract,
-            testDispatcher
+            testDispatcher,
         )
     }
 
@@ -72,7 +74,7 @@ class IncidentsRepositoryImpTest {
     fun setup() {
         MockitoAnnotations.openMocks(this)
         given(remoteDataBaseContract.observeValue(globalIncidentRefKey)).willReturn(
-            testMapGlobalIncident
+            testMapGlobalIncident,
         )
         repositoryImp = buildRepo()
     }
@@ -81,8 +83,8 @@ class IncidentsRepositoryImpTest {
     fun should_get_no_incident_when_empty_from_remote_config() {
         given(remoteConfigContract.getRemoteConfigString(INCIDENTS_KEY)).willReturn(
             Observable.just(
-                ""
-            )
+                "",
+            ),
         )
         repositoryImp.getIncidentByType(PEL)
             .test()
@@ -95,8 +97,8 @@ class IncidentsRepositoryImpTest {
     fun should_get_no_incident_when_not_formated_data_from_remote_config() {
         given(remoteConfigContract.getRemoteConfigString(INCIDENTS_KEY)).willReturn(
             Observable.just(
-                "[{\"frequency\":\"always\",\"type\":\"PEL\",\"status\":\"open\"}]"
-            )
+                "[{\"frequency\":\"always\",\"type\":\"PEL\",\"status\":\"open\"}]",
+            ),
         )
         repositoryImp.getIncidentByType(PEL)
             .test()
@@ -109,8 +111,8 @@ class IncidentsRepositoryImpTest {
     fun should_get_incident_when_formated_data_from_remote_config() {
         given(remoteConfigContract.getRemoteConfigString(INCIDENTS_KEY)).willReturn(
             Observable.just(
-                "[{\"frequency\":\"always\",\"type\":\"PEL\",\"status\":\"live\"}]"
-            )
+                "[{\"frequency\":\"always\",\"type\":\"PEL\",\"status\":\"live\"}]",
+            ),
         )
         repositoryImp.getIncidentByType(PEL)
             .test()
@@ -124,8 +126,8 @@ class IncidentsRepositoryImpTest {
     fun should_get_incident_when_formated_data_from_remote_config_2() {
         given(remoteConfigContract.getRemoteConfigString(INCIDENTS_KEY)).willReturn(
             Observable.just(
-                "[{\"frequency\":\"once\",\"type\":\"PEL\",\"status\":\"live\"}]"
-            )
+                "[{\"frequency\":\"once\",\"type\":\"PEL\",\"status\":\"live\"}]",
+            ),
         )
         repositoryImp.getIncidentByType(PEL)
             .test()
@@ -139,8 +141,8 @@ class IncidentsRepositoryImpTest {
     fun should_get_incident_when_formated_data_from_remote_config_3() {
         given(remoteConfigContract.getRemoteConfigString(INCIDENTS_KEY)).willReturn(
             Observable.just(
-                "[{\"frequency\":\"once\",\"type\":\"PEL\",\"status\":\"closed\"}]"
-            )
+                "[{\"frequency\":\"once\",\"type\":\"PEL\",\"status\":\"closed\"}]",
+            ),
         )
         repositoryImp.getIncidentByType(PEL)
             .test()
@@ -165,8 +167,8 @@ class IncidentsRepositoryImpTest {
                     severity = GlobalIncidentSeverity.CRITICAL,
                     title = null,
                     id = "1234",
-                    specificStores = listOf("01039")
-                )
+                    specificStores = listOf("01039"),
+                ),
             )
         }
     }
@@ -179,7 +181,7 @@ class IncidentsRepositoryImpTest {
             "message" to "",
             "severity" to "WARNING",
             "title" to "Test title",
-            "stores" to listOf("store1", "store2")
+            "stores" to listOf("store1", "store2"),
         )
 
         val globalIncident = input.toGlobalIncident()
@@ -201,8 +203,8 @@ class IncidentsRepositoryImpTest {
                     severity = GlobalIncidentSeverity.CRITICAL,
                     title = null,
                     id = "1234",
-                    specificStores = null
-                )
+                    specificStores = null,
+                ),
             )
         }
     }
@@ -280,8 +282,8 @@ class IncidentsRepositoryImpTest {
                     message = "message",
                     severity = GlobalIncidentSeverity.CRITICAL,
                     specificStores = null,
-                    title = null
-                )
+                    title = null,
+                ),
             )
     }
 
@@ -302,8 +304,8 @@ class IncidentsRepositoryImpTest {
                     message = "message",
                     severity = GlobalIncidentSeverity.CRITICAL,
                     specificStores = null,
-                    title = null
-                )
+                    title = null,
+                ),
             )
     }
 
@@ -324,7 +326,6 @@ class IncidentsRepositoryImpTest {
     @Test
     fun should_accept_incident_not_seen_by_user() {
         runTest {
-
             val testMap = mutableMapOf<String, Any>()
             testMap["id"] = "1234"
             testMap["message"] = "message"
@@ -338,8 +339,8 @@ class IncidentsRepositoryImpTest {
                     message = "message",
                     severity = GlobalIncidentSeverity.CRITICAL,
                     specificStores = null,
-                    title = null
-                )
+                    title = null,
+                ),
             )
         }
     }

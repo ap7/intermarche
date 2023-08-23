@@ -20,10 +20,10 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.observeClicks
 import io.reactivex.Observable
 import io.reactivex.disposables.Disposable
-import java.util.concurrent.TimeUnit.SECONDS
-import javax.inject.Inject
 import kotlinx.coroutines.rx2.rxCompletable
 import timber.log.Timber
+import java.util.concurrent.TimeUnit.SECONDS
+import javax.inject.Inject
 
 class LoyaltyDeleteActivity : BaseActivity(R.layout.loyalty_delete_activity) {
 
@@ -59,7 +59,7 @@ class LoyaltyDeleteActivity : BaseActivity(R.layout.loyalty_delete_activity) {
                     state.success -> {
                         tagManager.tagEvent(
                             appellant = getString(R.string.interaction_loyalty_unlink_validate),
-                            eventLabel = getString(R.string.event_label_succes)
+                            eventLabel = getString(R.string.event_label_succes),
                         )
                         button.revertAnimation()
                         setResult(Activity.RESULT_OK)
@@ -68,14 +68,14 @@ class LoyaltyDeleteActivity : BaseActivity(R.layout.loyalty_delete_activity) {
                     state.error -> {
                         tagManager.tagEvent(
                             appellant = getString(R.string.interaction_loyalty_unlink_validate),
-                            eventLabel = getString(R.string.event_label_fail)
+                            eventLabel = getString(R.string.event_label_fail),
                         )
                         button.revertAnimation()
                         displaySnackbar(
                             messageRes = R.string.error_ws,
                             actionLabelRes = R.string.ok,
                             duration = Snackbar.LENGTH_INDEFINITE,
-                            snackbarType = SnackbarType.ERROR
+                            snackbarType = SnackbarType.ERROR,
                         ) { it.dismiss() }
                     }
                 }
@@ -94,7 +94,7 @@ class LoyaltyDeleteActivity : BaseActivity(R.layout.loyalty_delete_activity) {
 
 class LoyaltyDeleteViewModel @Inject constructor(
     private val loyaltyRepository: LoyaltyRepository,
-    private val userProfile: UserProfile
+    private val userProfile: UserProfile,
 ) {
 
     fun deleteLoyaltyCard(): Observable<LoyaltyDeleteState> {
@@ -103,7 +103,7 @@ class LoyaltyDeleteViewModel @Inject constructor(
                 userProfile.getAuthProfile()!!.accountId,
                 firstName = userProfile.getAccount()?.firstName,
                 lastName = userProfile.getAccount()?.lastName,
-                oldCartNumber = userProfile.getAccount()?.loyaltyCard?.cardNumber
+                oldCartNumber = userProfile.getAccount()?.loyaltyCard?.cardNumber,
             ).getOrThrow()
         }.delay(2, SECONDS)
             .andThen(Observable.fromCallable { LoyaltyDeleteState(false, true, false) })

@@ -27,7 +27,7 @@ class BilanConsoProductByScoreViewModelFactory(
     private val resources: AndroidResources,
     private val userSession: UserSession,
     private val tagContext: TagContext,
-    private val quantityUpdateUseCase: QuantityUpdateUseCase
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return BilanConsoProductByScoreViewModel(
@@ -35,7 +35,7 @@ class BilanConsoProductByScoreViewModelFactory(
             resources,
             userSession,
             tagContext,
-            quantityUpdateUseCase
+            quantityUpdateUseCase,
         ) as T
     }
 }
@@ -45,7 +45,7 @@ class BilanConsoProductByScoreViewModel(
     private val resources: AndroidResources,
     private val userSession: UserSession,
     tagContext: TagContext,
-    quantityUpdateUseCase: QuantityUpdateUseCase
+    quantityUpdateUseCase: QuantityUpdateUseCase,
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext) {
 
     private val compositeDisposable = CompositeDisposable()
@@ -60,16 +60,18 @@ class BilanConsoProductByScoreViewModel(
     fun getProductsByScore(
         scoreLevel: ScoreLevel,
         date: BilanConsoDateSelected,
-        reportEntry: BilanConsoReportEntry?
+        reportEntry: BilanConsoReportEntry?,
     ) {
         val listProductsRequest = when (date) {
             BilanConsoDateSelected.CURRENT_MONTH,
-            BilanConsoDateSelected.LAST_THREE_MONTHS -> {
+            BilanConsoDateSelected.LAST_THREE_MONTHS,
+            -> {
                 val months = if (date == BilanConsoDateSelected.CURRENT_MONTH) 1 else 3
                 useCase.getProductsForScoreByMonths(scoreLevel.key ?: "", months)
             }
             BilanConsoDateSelected.CURRENT_YEAR,
-            BilanConsoDateSelected.LAST_YEAR -> {
+            BilanConsoDateSelected.LAST_YEAR,
+            -> {
                 var year = Calendar.getInstance().get(Calendar.YEAR)
                 if (date == BilanConsoDateSelected.LAST_YEAR) year--
                 useCase.getProductsForScoreByYear(scoreLevel.key ?: "", year)
@@ -83,11 +85,14 @@ class BilanConsoProductByScoreViewModel(
                     detail.toHistoryCellModel(
                         findQuantityFromReport(reportEntry, detail.idProduit),
                         countryLocale,
-                        resources
+                        resources,
                     )
                 }
-                val trackingValue = if (listProducts.isEmpty()) SCREEN_REPORTS_DETAILS_PRODUCTS_0
-                else SCREEN_REPORTS_DETAILS_PRODUCTS
+                val trackingValue = if (listProducts.isEmpty()) {
+                    SCREEN_REPORTS_DETAILS_PRODUCTS_0
+                } else {
+                    SCREEN_REPORTS_DETAILS_PRODUCTS
+                }
                 trackingScreen.postValue(trackingValue)
             }, {
                 listCellProductsByScore.value = null

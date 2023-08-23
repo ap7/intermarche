@@ -44,7 +44,7 @@ class ChooseBetweenStoresDialogViewModelTest {
             interactor,
             arrayOf(store1, store2),
             userProfile,
-            productSearchRepository
+            productSearchRepository,
         )
     }
 

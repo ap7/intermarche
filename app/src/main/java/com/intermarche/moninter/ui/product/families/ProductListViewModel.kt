@@ -20,9 +20,9 @@ import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.Category
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelFactory
 import com.intermarche.moninter.ui.wine.WinePartnerProvider
-import java.util.Locale
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import java.util.Locale
 
 @Suppress("LongParameterList")
 class ProductListViewModel(
@@ -62,7 +62,7 @@ class ProductListViewModel(
     getShopUseCase = getShopUseCase,
     consentManager = consentManager,
     endCapUseCase = endCapUseCase,
-    winePartnerProvider = winePartnerProvider
+    winePartnerProvider = winePartnerProvider,
 ) {
 
     override fun onProductListUpdated(productList: ProductList): ProductList {
@@ -88,7 +88,7 @@ class ProductListViewModelFamilyFactory(
     private val getShopUseCase: GetShopUseCase,
     private val consentManager: ConsentManager,
     private val endCapUseCase: EndCapUseCase,
-    private val winePartnerProvider: WinePartnerProvider
+    private val winePartnerProvider: WinePartnerProvider,
 ) : ProductListViewModelFactory {
     override fun supply(): BaseViewModelProductList {
         return ProductListViewModel(
@@ -108,7 +108,7 @@ class ProductListViewModelFamilyFactory(
             getShopUseCase = getShopUseCase,
             consentManager = consentManager,
             endCapUseCase = endCapUseCase,
-            winePartnerProvider = winePartnerProvider
+            winePartnerProvider = winePartnerProvider,
         )
     }
 }

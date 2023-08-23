@@ -45,14 +45,14 @@ class OrderErrorMapperTest {
             }""",
             throwable = Exception(),
             code = "UNSUPPORTED_PAYMENT_PROVIDER",
-            traceId = "abcd123"
+            traceId = "abcd123",
         )
 
         // When
         val throwable = orderErrorRepository.getBadRequestException(
             errorCode = "UNSUPPORTED_PAYMENT_PROVIDER",
             errorMessage = "The marketplace cart is not supported by Paybox payment",
-            throwable = cause
+            throwable = cause,
         )
 
         // Then
@@ -80,14 +80,14 @@ class OrderErrorMapperTest {
             }""",
             throwable = Exception(),
             code = errorCode,
-            traceId = "abcd123"
+            traceId = "abcd123",
         )
 
         // When
         val throwable = orderErrorRepository.getBadRequestException(
             errorCode = errorCode,
             errorMessage = message,
-            throwable = cause
+            throwable = cause,
         )
 
         // Then
@@ -116,14 +116,14 @@ class OrderErrorMapperTest {
             }""",
             throwable = Exception(),
             code = errorCode,
-            traceId = "abcd123"
+            traceId = "abcd123",
         )
 
         // When
         val throwable = orderErrorRepository.getBadRequestException(
             errorCode = errorCode,
             errorMessage = message,
-            throwable = cause
+            throwable = cause,
         )
 
         // Then
@@ -152,14 +152,14 @@ class OrderErrorMapperTest {
             }""",
             throwable = Exception(),
             code = errorCode,
-            traceId = "abcd123"
+            traceId = "abcd123",
         )
 
         // When
         val throwable = orderErrorRepository.getBadRequestException(
             errorCode = errorCode,
             errorMessage = message,
-            throwable = cause
+            throwable = cause,
         )
 
         // Then
@@ -188,14 +188,14 @@ class OrderErrorMapperTest {
             }""",
             throwable = Exception(),
             code = errorCode,
-            traceId = "abcd123"
+            traceId = "abcd123",
         )
 
         // When
         val throwable = orderErrorRepository.getBadRequestException(
             errorCode = errorCode,
             errorMessage = message,
-            throwable = cause
+            throwable = cause,
         )
 
         // Then

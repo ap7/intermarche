@@ -35,7 +35,7 @@ class SelectShippingAddressActivity :
         fun createIntent(
             source: Context,
             currentAddress: UserAddress?,
-            restrictedToCurrentStore: Boolean = true
+            restrictedToCurrentStore: Boolean = true,
         ): Intent {
             return source.intentFor<SelectShippingAddressActivity>().apply {
                 putExtra(EXTRA_CURRENT_CHOSEN_ADDRESS, currentAddress)
@@ -49,7 +49,7 @@ class SelectShippingAddressActivity :
 
     private val viewModel by viewModels<SelectShippingAddressViewModel> { viewModelFactory }
     private val bindings by bind<DeliveryShippingAddressesActivityBinding>(
-        R.id.delivery_shipping_addresses
+        R.id.delivery_shipping_addresses,
     )
 
     override var id: Int? = null
@@ -76,7 +76,8 @@ class SelectShippingAddressActivity :
 
         when (requestCode) {
             REQUEST_CODE_CREATE,
-            REQUEST_CODE_UPDATE -> finishActivity(true)
+            REQUEST_CODE_UPDATE,
+            -> finishActivity(true)
         }
     }
 
@@ -100,7 +101,7 @@ class SelectShippingAddressActivity :
                 } else {
                     putExtra(EXTRA_CURRENT_CHOSEN_ADDRESS, viewModel.selectedAddress)
                 }
-            }
+            },
         )
         finish()
     }
@@ -114,9 +115,9 @@ class SelectShippingAddressActivity :
                         address = redirection.address,
                         isMainAddress = true,
                         restrictToCurrentStore = redirection.isRestrictedToCurrentStore,
-                        isFromCheckout = true
+                        isFromCheckout = true,
                     ),
-                    REQUEST_CODE_UPDATE
+                    REQUEST_CODE_UPDATE,
                 )
 
             is SelectShippingAddressRedirection.CreateAddress ->
@@ -125,9 +126,9 @@ class SelectShippingAddressActivity :
                         this,
                         isMainAddress = true,
                         restrictToCurrentStore = redirection.isRestrictedToCurrentStore,
-                        isFromCheckout = true
+                        isFromCheckout = true,
                     ),
-                    REQUEST_CODE_CREATE
+                    REQUEST_CODE_CREATE,
                 )
 
             is SelectShippingAddressRedirection.AddressSelected -> finishActivity()

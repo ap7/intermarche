@@ -19,7 +19,7 @@ import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LsCardFlow
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.showAlertDialog
@@ -33,8 +33,8 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
-import javax.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class LoyaltyTosFragment : BaseTosFragment<LoyaltyFlowViewModel>() {
     @Inject
@@ -107,7 +107,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
                                 } else {
                                     getString(R.string.ls_card)
                                 },
-                                eventPageName = getString(R.string.screen_sscard_has_card_choice)
+                                eventPageName = getString(R.string.screen_sscard_has_card_choice),
                             )
                             viewModel.submitRequest()
                         }
@@ -118,7 +118,8 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
                         }
 
                         SingleEvent.AttachCardSuccess, SingleEvent.CreateAccountWithCardSuccess,
-                        SingleEvent.CreateCardSuccess -> {
+                        SingleEvent.CreateCardSuccess,
+                        -> {
                             button.revertAnimation()
                             manageSuccessRedirection()
                         }
@@ -197,12 +198,12 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
                             viewModel.tosVersion?.let { version ->
                                 LoyaltyTosData(
                                     code = code,
-                                    version = version
+                                    version = version,
                                 )
                             }
                         }
                         putExtra(TOS_EXTRA_KEY, tos)
-                    }
+                    },
                 )
                 finish()
             } else {
@@ -217,11 +218,11 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
         } else {
             tagManager.tagEvent(
                 getString(R.string.interaction_loyalty_cgu_validate),
-                if (viewModel.flowType is LS_CARD_FLOW) {
+                if (viewModel.flowType is LsCardFlow) {
                     getString(R.string.ls_card)
                 } else {
                     getString(R.string.op_card)
-                }
+                },
             )
             button.startAnimation()
             viewModel.submitRequest()
@@ -259,7 +260,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
 
     private fun generateErrorBody(throwable: Throwable): Pair<Int, Int> {
         val title = when (viewModel.flowType) {
-            is LINKING, is LS_CARD_FLOW -> R.string.loyalty_error_dialog_card_linking_title
+            is LINKING, is LsCardFlow -> R.string.loyalty_error_dialog_card_linking_title
             is CREATION -> R.string.loyalty_error_dialog_card_creation_title
         }
         val message = when {
@@ -301,8 +302,8 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
             goTo(
                 EmailActivationActivity.createFirstStepIntent(
                     this,
-                    viewModel.getUserEmail()
-                )
+                    viewModel.getUserEmail(),
+                ),
             )
             finishAffinity()
         } else {

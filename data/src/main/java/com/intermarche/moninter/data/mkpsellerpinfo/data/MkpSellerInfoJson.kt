@@ -7,7 +7,7 @@ import com.intermarche.moninter.domain.mkpsellerinfo.ShippingMkpSellerInfo
 
 @Keep
 data class MkpSellerInfoContainerJson(
-    @SerializedName("shop") val mkpSellerInfo: MkpSellerInfoJson?
+    @SerializedName("shop") val mkpSellerInfo: MkpSellerInfoJson?,
 )
 
 @Keep
@@ -20,21 +20,21 @@ data class MkpSellerInfoJson(
     @SerializedName("shippingCountry") val shippingCountry: String?,
     @SerializedName("returnPolicy") val returnPolicy: String?,
     @SerializedName("description") val description: String?,
-    @SerializedName("offersCount") val offersCount: Int?
+    @SerializedName("offersCount") val offersCount: Int?,
 )
 
 @Keep
 data class ShippingSellerInfoJson(
     @SerializedName("shippingFreeAmount") val shippingFreeAmount: String?,
     @SerializedName("shippingTypeCode") val shippingTypeCode: String?,
-    @SerializedName("shippingTypelabel") val shippingTypelabel: String?
+    @SerializedName("shippingTypelabel") val shippingTypelabel: String?,
 )
 
 fun ShippingSellerInfoJson.toDomain(): ShippingMkpSellerInfo? {
     if (shippingTypelabel == null || shippingTypeCode == null) return null
     return ShippingMkpSellerInfo(
         code = shippingTypeCode,
-        label = shippingTypelabel
+        label = shippingTypelabel,
     )
 }
 
@@ -49,6 +49,6 @@ fun MkpSellerInfoJson.toDomain(): MkpSellerInfo? {
         description = if (!description.isNullOrBlank()) description else null,
         returnPolicy = if (!returnPolicy.isNullOrBlank()) returnPolicy else null,
         shippingMkpSellerInfoList = shipping?.mapNotNull { it.toDomain() } ?: emptyList(),
-        offersCount = offersCount
+        offersCount = offersCount,
     )
 }

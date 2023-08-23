@@ -8,7 +8,7 @@ object TestResourceMockResponseParse {
     fun createDefaultMockResponse(
         request: RecordedRequest,
         fileName: String,
-        pathMatcher: String
+        pathMatcher: String,
     ): MockResponse = request.path?.takeIf { it.contains(pathMatcher) }?.let { _ ->
         createMockResponseFromTestResource(fileName)
     } ?: MockResponse().setResponseCode(404)

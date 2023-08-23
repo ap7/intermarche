@@ -18,7 +18,7 @@ class StoreLocatorActivityResultContract :
 
     override fun createIntent(
         context: Context,
-        input: StoreLocatorLauncherParams
+        input: StoreLocatorLauncherParams,
     ): Intent {
         return context.intentFor<StoreLocatorActivity>().apply {
             putExtra(EXTRA_STORE_TYPE, input.storeType)
@@ -33,5 +33,5 @@ class StoreLocatorActivityResultContract :
 @Keep
 class StoreLocatorLauncherParams(
     val storeType: StoreType,
-    val flowType: StoreLocFlowType = StoreLocFlowType.USUAL_FLOW
+    val flowType: StoreLocFlowType = StoreLocFlowType.USUAL_FLOW,
 )

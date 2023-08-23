@@ -18,8 +18,8 @@ val loyaltyStatusCard = LoyaltyStatus.Card(
         null, null, null, null,
         null, null, null, null,
         null, null, false, null,
-        null
-    )
+        null,
+    ),
 )
 
 val loyaltyInfosFull = LoyaltyInfosUIData("29,12 €", "12/01/2022", "11,58 €", "25/03/2022")
@@ -30,8 +30,8 @@ val loyaltyInfosPtFull = LoyaltyInfosUIData(
     "25/03/2022",
     balanceUiState = listOf(
         LoyaltyBalanceUiState("Saldo disponivel", "1,2 €"),
-        LoyaltyBalanceUiState("Saldo disponivel loja", "1,3 €")
-    )
+        LoyaltyBalanceUiState("Saldo disponivel loja", "1,3 €"),
+    ),
 
 )
 val loyaltyInfosNoRemaining = LoyaltyInfosUIData("29,12 €", "12/01/2022", null, null)
@@ -46,8 +46,8 @@ val noVisitsAdvantages = VisitDiscountUIData(
     listVisits = arrayListOf(
         VisitDiscountInfosUIData(),
         VisitDiscountInfosUIData(),
-        VisitDiscountInfosUIData(discountAmount = 10)
-    )
+        VisitDiscountInfosUIData(discountAmount = 10),
+    ),
 )
 
 val someVisitsAdvantages = VisitDiscountUIData(
@@ -55,8 +55,8 @@ val someVisitsAdvantages = VisitDiscountUIData(
     listVisits = arrayListOf(
         VisitDiscountInfosUIData(activated = true),
         VisitDiscountInfosUIData(activated = true),
-        VisitDiscountInfosUIData(discountAmount = 10)
-    )
+        VisitDiscountInfosUIData(discountAmount = 10),
+    ),
 )
 
 val fullVisitsAdvantages = VisitDiscountUIData(
@@ -64,8 +64,8 @@ val fullVisitsAdvantages = VisitDiscountUIData(
     listVisits = arrayListOf(
         VisitDiscountInfosUIData(activated = true),
         VisitDiscountInfosUIData(activated = true),
-        VisitDiscountInfosUIData(activated = true, discountAmount = 10)
-    )
+        VisitDiscountInfosUIData(activated = true, discountAmount = 10),
+    ),
 )
 
 @Preview
@@ -76,7 +76,7 @@ fun PreviewAdvantagesFull() {
         loyaltyInfosFull,
         someVisitsAdvantages,
         loyaltyVouchersFull,
-        emptyList()
+        emptyList(),
     ) {
     }
 }
@@ -89,7 +89,7 @@ fun PreviewAdvantagesFullWithPt() {
         loyaltyInfosPtFull,
         null,
         loyaltyVouchersFull,
-        emptyList()
+        emptyList(),
     ) {
     }
 }
@@ -102,7 +102,7 @@ fun PreviewAdvantagesNoReset() {
         loyaltyInfosNoRemaining,
         fullVisitsAdvantages,
         loyaltyVouchersFull,
-        emptyList()
+        emptyList(),
     ) {
     }
 }
@@ -115,7 +115,7 @@ fun PreviewAdvantagesNoAmount() {
         loyaltyInfosEmpty,
         someVisitsAdvantages,
         loyaltyVouchersNone,
-        emptyList()
+        emptyList(),
     ) {
     }
 }
@@ -128,7 +128,7 @@ fun PreviewAdvantagesNone() {
         loyaltyInfosNone,
         noVisitsAdvantages,
         loyaltyVouchersNone,
-        arrayListOf()
+        arrayListOf(),
     ) { }
 }
 
@@ -146,7 +146,7 @@ fun PreviewAdvantagesDefault() {
         LoyaltyInfosUIData(),
         noVisitsAdvantages,
         VoucherInfosUIData(amount = "0.0 €"),
-        arrayListOf()
+        arrayListOf(),
     ) { }
 }
 
@@ -159,7 +159,7 @@ fun PreviewAdvantagesNoCard() {
             LoyaltyInfosUIData(),
             noVisitsAdvantages,
             VoucherInfosUIData(amount = "0.0 €"),
-            arrayListOf()
+            arrayListOf(),
         ) { }
     }
 }

@@ -16,7 +16,7 @@ import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
 import com.intermarche.moninter.domain.advantages.CustomOffer
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
-import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
+import com.intermarche.moninter.domain.product.details.ScoreInnitType.STANDARD
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
@@ -68,7 +68,7 @@ class ProductDetailsActivity :
             shelfName: String? = null,
             familyName: String? = null,
             quantityTextInitial: String = "",
-            customOffer: CustomOffer? = null
+            customOffer: CustomOffer? = null,
         ): Intent =
             context.intentFor<ProductDetailsActivity>()
                 .apply {
@@ -100,7 +100,7 @@ class ProductDetailsActivity :
                 R.id.search_result_cell_origin_price,
                 R.id.search_result_cell_volume_price,
                 R.id.search_result_cell_quantity,
-                R.id.search_result_cell_cart_button
+                R.id.search_result_cell_cart_button,
             )
 
             return activity.run {
@@ -112,14 +112,14 @@ class ProductDetailsActivity :
                         } catch (e: Exception) {
                             null
                         }
-                    }
+                    },
                 )
                 views.add(
                     try {
                         findViewById<View>(R.id.toolbar)
                     } catch (e: Exception) {
                         null
-                    }
+                    },
                 )
 
                 val transitions = views.mapNotNull { view ->
@@ -134,7 +134,7 @@ class ProductDetailsActivity :
 
                 ActivityOptions.makeSceneTransitionAnimation(
                     this,
-                    *transitions.toTypedArray()
+                    *transitions.toTypedArray(),
                 )
             }
         }
@@ -177,7 +177,7 @@ class ProductDetailsActivity :
             customOffer = intent.getParcelableExtra(CUSTOM_OFFER)
             displaySnackbar(
                 messageRes = R.string.advantages_custom_offer_startup_message,
-                duration = Snackbar.LENGTH_LONG
+                duration = Snackbar.LENGTH_LONG,
             )
         }
         product = intent.getParcelableExtra(EXTRA_PRODUCT) ?: return finish()
@@ -201,7 +201,7 @@ class ProductDetailsActivity :
                 intent.getStringExtra(QUANTITY_IN_CART_NAME)
                     ?: "",
                 openedFrom = openedFrom,
-                customOffer = customOffer
+                customOffer = customOffer,
             )
         }
 
@@ -221,7 +221,7 @@ class ProductDetailsActivity :
             tagManager.sendProductDetailECom(
                 product = product,
                 quantity = viewModel.currentQuantityIncrement.value,
-                productNutrition = productDetails?.nutrition
+                productNutrition = productDetails?.nutrition,
             )
         }
     }
@@ -258,20 +258,20 @@ class ProductDetailsActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?
+        auctionId: String?,
     ) {
         viewModel.updateItemQuantity(
             product,
             newQuantity,
             oldQuantity,
-            offerId = viewModel.currentOfferId
+            offerId = viewModel.currentOfferId,
         )
         tagManager.tagAddToCart(
             product,
             newQuantity,
             oldQuantity,
             isInDetails = true,
-            productNutrition = productDetails?.nutrition
+            productNutrition = productDetails?.nutrition,
         )
     }
 
@@ -289,7 +289,7 @@ class ProductDetailsActivity :
         private val titleId: Int,
         val viewId: Int,
         var titleTab: String = "",
-        var shouldBeDisplayed: Boolean = false
+        var shouldBeDisplayed: Boolean = false,
     ) {
         SELLER(string.about_seller_title, R.id.about_seller_title),
         INFOS(string.product_details_section_infos, R.id.section_infos),
@@ -297,7 +297,8 @@ class ProductDetailsActivity :
         ALTERNATE(string.product_details_section_alternate, R.id.section_alternatives),
         LABELS(string.product_details_section_labels, R.id.section_qualifs),
         INDEXES(string.product_details_section_indexes, R.id.section_qualifs),
-        OFFERS(string.similar_offer_title_one, R.id.similar_offer_title);
+        OFFERS(string.similar_offer_title_one, R.id.similar_offer_title),
+        ;
 
         fun fetchValues(view: View) {
             titleTab = titleTab.ifBlank { view.context.getString(titleId) }

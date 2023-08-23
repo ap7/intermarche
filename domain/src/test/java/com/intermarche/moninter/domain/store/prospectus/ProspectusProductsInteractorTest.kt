@@ -20,6 +20,7 @@ class ProspectusProductsInteractorTest {
 
     @Mock
     private lateinit var repository: ProspectusRepository
+
     @Mock
     private lateinit var userLocalStoreRepository: UserLocalStoreRepository
 
@@ -37,7 +38,7 @@ class ProspectusProductsInteractorTest {
         // Given
         val prospectusProducts = listOf(
             prosp(1),
-            prosp(2)
+            prosp(2),
         ).toProducts()
         given(
             repository.getProspectusProductsAndFilters(
@@ -46,8 +47,8 @@ class ProspectusProductsInteractorTest {
                 eq("query"),
                 eq(listOf(1)),
                 eq(listOf("brand")),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(Single.just(prospectusProducts))
 
         // When
@@ -56,7 +57,7 @@ class ProspectusProductsInteractorTest {
             1,
             query = "query",
             universes = listOf(1),
-            brands = listOf("brand")
+            brands = listOf("brand"),
         ).test()
 
         // Then
@@ -82,7 +83,7 @@ private fun prosp(
     origin: String? = null,
     conditioning: String? = null,
     benefit: Benefit? = null,
-    mentions: String? = null
+    mentions: String? = null,
 ) = ProspectusProduct(
     id = id,
     ean13 = ean13,
@@ -103,6 +104,6 @@ private fun prosp(
     type = PU,
     pricePerUnitLabel = "Kg",
     firstQuantityIncrement = 0,
-    maxQuantityIncrementCount = 10
+    maxQuantityIncrementCount = 10,
 
 )

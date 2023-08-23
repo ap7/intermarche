@@ -42,7 +42,7 @@ class GraphicCharterViewModel(private var context: Context?) {
         R.color.transparent_white,
         R.color.benefit_voucher_transparent,
         R.color.cart_footer_disabled,
-        R.color.white_unavailable
+        R.color.white_unavailable,
     )
 
     val otherColorItems: List<AutobindedViewModel> by lazy {
@@ -50,7 +50,7 @@ class GraphicCharterViewModel(private var context: Context?) {
             otherColors.map {
                 GraphicCharterColorItem(
                     it, safeContext.resources.getResourceName(it).split("/").last(),
-                    ContextCompat.getColor(safeContext, it)
+                    ContextCompat.getColor(safeContext, it),
                 )
             }
         } ?: emptyList()
@@ -66,8 +66,8 @@ class GraphicCharterViewModel(private var context: Context?) {
             LoaderAutobindedViewModel(),
             EmptyStateViewModel(
                 titleRes = R.string.error_no_network_title,
-                actions = listOf(ActionViewModel(string.retry, { }))
-            )
+                actions = listOf(ActionViewModel(string.retry, { })),
+            ),
         )
     }
 
@@ -85,7 +85,7 @@ class GraphicCharterViewModel(private var context: Context?) {
         view.context.showAlertDialog {
             setTitle("Alert dialog information")
             setMessage(
-                "Utilisée pour informer l'utilisateur (erreur impactantes sur son parcours, ...)"
+                "Utilisée pour informer l'utilisateur (erreur impactantes sur son parcours, ...)",
             )
             setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
         }
@@ -94,14 +94,14 @@ class GraphicCharterViewModel(private var context: Context?) {
     fun showSnackBar(view: View) {
         (view.context as? Activity)?.displaySnackbar(
             messageString = "Un message d'erreur",
-            duration = Snackbar.LENGTH_SHORT
+            duration = Snackbar.LENGTH_SHORT,
         )
     }
 
     fun showSnackBarWithRetry(view: View) {
         (view.context as? Activity)?.displaySnackbar(
             messageString = "Un message d'erreur avec retry",
-            actionLabelRes = R.string.retry
+            actionLabelRes = R.string.retry,
         ) {}
     }
 

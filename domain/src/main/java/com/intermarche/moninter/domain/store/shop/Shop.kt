@@ -19,12 +19,12 @@ data class HomeShop(
     val shopId: String,
     val title: String,
     val description: String?,
-    val images: ShopImages
+    val images: ShopImages,
 ) {
 
     data class ShopImages(
         val mainImageUrl: String?,
-        val headerImageUrl: String?
+        val headerImageUrl: String?,
     )
 }
 
@@ -38,14 +38,14 @@ data class Shop(
     val defaultCategoryProducts: List<Product>,
     val images: ShopImg,
     val prospectusIdAssociated: Long? = null,
-    val campaignDesignation: String? = null
+    val campaignDesignation: String? = null,
 ) : Parcelable {
 
     @Parcelize
     @Keep
     data class ShopImg(
         val mainImageUrl: String?,
-        val headerImageUrl: String?
+        val headerImageUrl: String?,
     ) : Parcelable
 
     @Parcelize
@@ -53,7 +53,7 @@ data class Shop(
     data class Category(
         val id: String,
         val title: String,
-        val productsCount: Int
+        val productsCount: Int,
     ) : Parcelable
 }
 

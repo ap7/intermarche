@@ -22,7 +22,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.batch.android.Batch
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.ADD_TO_CART_FROM.CONSUMER_PROMOTION_PRODUCT
+import com.intermarche.moninter.analytics.AddToCartFrom.CONSUMER_PROMOTION_PRODUCT
 import com.intermarche.moninter.analytics.ConsumerLoyaltyCardType
 import com.intermarche.moninter.analytics.ConsumerPromotionType
 import com.intermarche.moninter.analytics.GalleriesFromCalled.HOME
@@ -114,18 +114,18 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.launchSignInFragment
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import javax.inject.Inject
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import javax.inject.Inject
 
 @Suppress("TooManyFunctions")
 class HomeActivity :
     NavigableShoppingCartToolbarActivity(
         layoutId = R.layout.home_activity,
         type = Type.HOME,
-        isRootActivity = true
+        isRootActivity = true,
     ),
     QuantityPickerDialog.OnDialogInteractionListener,
     ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback,
@@ -136,13 +136,13 @@ class HomeActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?
+        auctionId: String?,
     ) {
         tagManager.tagAddToCart(
             product,
             newQuantity = newQuantity,
             oldQuantity = oldQuantity,
-            auctionId = auctionId
+            auctionId = auctionId,
         )
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
     }
@@ -156,7 +156,7 @@ class HomeActivity :
         fun createIntent(
             source: Context,
             showLogoutPopup: Boolean = false,
-            showAccountCreationConfirmation: Boolean = false
+            showAccountCreationConfirmation: Boolean = false,
         ) =
             source.intentFor<HomeActivity>().apply {
                 if (showLogoutPopup) {
@@ -216,7 +216,7 @@ class HomeActivity :
             when (action) {
                 CellProductActions.PRODUCT -> {
                     viewModel.tagEcommerceConsumerPromotionProductSelection(
-                        product = productCell.product
+                        product = productCell.product,
                     )
                     showDetailsProduct(productCell.product)
                 }
@@ -232,7 +232,7 @@ class HomeActivity :
                         from = CONSUMER_PROMOTION_PRODUCT,
                         action = { quantity ->
                             viewModel.updateItemQuantity(productCell.product, quantity)
-                        }
+                        },
                     )
                 }
 
@@ -245,8 +245,8 @@ class HomeActivity :
                         RecommendationActivity.createIntent(
                             this,
                             productCell.product,
-                            screenName = RecommendationScreenTag.SHOP
-                        )
+                            screenName = RecommendationScreenTag.SHOP,
+                        ),
                     )
                 }
 
@@ -283,7 +283,7 @@ class HomeActivity :
         bindings.model = viewModel
         bindings.lifecycleOwner = this
         viewModel.goToUrl.observe(
-            this
+            this,
         ) { pair ->
             pair?.let {
                 it.second?.let {
@@ -347,7 +347,7 @@ class HomeActivity :
             MonInterTheme {
                 CompositionLocalProvider(
                     LocalImpressionState provides rememberDefaultImpressionState(),
-                    LocalTagManager provides tagManager
+                    LocalTagManager provides tagManager,
                 ) {
                     StoreAndLastOrderCompose(
                         modifier = Modifier.resetImpressionWhenResumed(),
@@ -360,14 +360,14 @@ class HomeActivity :
                             val storeCity = tagContext.screensVariables[STORE_ID_ITM_KEY]
                             tagManager.tagEvent(
                                 appellant = getString(R.string.interaction_home_show_shop_details),
-                                eventLabel = "$storeItm::$storeCity"
+                                eventLabel = "$storeItm::$storeCity",
                             )
                             viewModel.state.value.store?.let {
                                 goTo(
                                     StoreDetailsActivityResultContract().createIntent(
                                         this,
-                                        StoreDetailsLauncherParams(StoreType.DRIVE, it)
-                                    )
+                                        StoreDetailsLauncherParams(StoreType.DRIVE, it),
+                                    ),
                                 )
                             }
                         },
@@ -376,8 +376,8 @@ class HomeActivity :
                             tagManager.tagEvent(INTERACT_CHANGE_STORE_EVENT)
                             storeLocatorActivityResultLauncher.launch(
                                 StoreLocatorLauncherParams(
-                                    StoreType.DRIVE
-                                )
+                                    StoreType.DRIVE,
+                                ),
                             )
                         },
                         onClickTimeSlots = {
@@ -414,14 +414,14 @@ class HomeActivity :
                                 EmptyLoyaltyUiData -> {
                                     goTo(AccountActivity.createIntent(this))
                                     tagManager.tagInteractionLoyaltyBloc(
-                                        type = ConsumerLoyaltyCardType.WITHOUT_LOYALTY_CARD
+                                        type = ConsumerLoyaltyCardType.WITHOUT_LOYALTY_CARD,
                                     )
                                 }
 
                                 is LoyaltyCardUiData -> {
                                     goTo(AccountAdvantagesActivity.createIntent(this))
                                     tagManager.tagInteractionLoyaltyBloc(
-                                        type = ConsumerLoyaltyCardType.WITH_LOYALTY_CARD
+                                        type = ConsumerLoyaltyCardType.WITH_LOYALTY_CARD,
                                     )
                                 }
 
@@ -431,7 +431,7 @@ class HomeActivity :
                         onReceiptClick = {
                             redirectToDeeplink(TICKETS_HISTORY_PATH)
                             tagManager.tagEvent(INTERACTION_BLOC_HOME_RECEIPT)
-                        }
+                        },
                     )
                 }
             }
@@ -462,12 +462,13 @@ class HomeActivity :
                         viewModel.retryFetchHomeShopProductList()
                     },
                     listenerCellProduct = { action: CellProductActions,
-                        cell: CellProductModel ->
+                                            cell: CellProductModel,
+                        ->
                         when (action) {
                             CellProductActions.PRODUCT -> {
                                 showDetailsProduct(cell.product)
                                 tagManager.tagInteractionOnHomeSliderProduct(
-                                    cell.product.idProduit
+                                    cell.product.idProduit,
                                 )
                             }
 
@@ -487,7 +488,7 @@ class HomeActivity :
                                 // Nothing to do
                             }
                         }
-                    }
+                    },
                 )
             }
         }
@@ -498,14 +499,14 @@ class HomeActivity :
         inflate(
             R.layout.consumer_promotion_product_bottom_sheet,
             findViewById(R.id.navigable_constraint_layout),
-            true
+            true,
         )
         val composeView: ComposeView = findViewById(R.id.home_cosumer_promotion_bottom_sheet)
 
         composeView.setContent {
             val listProductCell =
                 consumerPromotionProductListViewModel.productListData.collectAsStateWithLifecycle(
-                    initialValue = ProductListData(emptyList(), false)
+                    initialValue = ProductListData(emptyList(), false),
                 )
             if (listProductCell.value.list.isEmpty()) {
                 viewModel.hideAllConsumerProducts()
@@ -515,20 +516,20 @@ class HomeActivity :
                 onContentVisible = {
                     viewModel.tagEcommerceConsumerPromotionProductImpression(
                         listProductCell.value.list,
-                        viewModel.shoppingCart
+                        viewModel.shoppingCart,
                     )
                     tagManager.tagScreenView(HOME_PROMOTION_LIST_SCREEN)
-                }
+                },
             ) {
                 val subtitle = quantityStringRes(
                     R.plurals.home_high_light_message_connected_user_product_number,
                     listProductCell.value.list.size,
-                    listProductCell.value.list.size
+                    listProductCell.value.list.size,
                 )
                 ConsumerPromotionProductBottomSheetContent(
                     subTitle = subtitle,
                     data = listProductCell.value,
-                    listener = consumerProductListListener
+                    listener = consumerProductListListener,
                 ) {
                     goTo(FavouriteProductsActivity.createIntent(applicationContext))
                     tagManager.tagInteractionUsualProductBottomSheet()
@@ -580,7 +581,7 @@ class HomeActivity :
         super.onResume()
         if (ActivityCompat.shouldShowRequestPermissionRationale(
                 this,
-                android.Manifest.permission.POST_NOTIFICATIONS
+                android.Manifest.permission.POST_NOTIFICATIONS,
             )
         ) {
             Batch.Push.requestNotificationPermission(this)
@@ -607,7 +608,7 @@ class HomeActivity :
                 showBusinessExceptionDialog(
                     getString(R.string.incidents_pel_title_closed),
                     getString(R.string.incidents_pel_end),
-                    cta = getString(R.string.close_dialog)
+                    cta = getString(R.string.close_dialog),
                 )
             }, {
             })
@@ -623,9 +624,9 @@ class HomeActivity :
                         getString(
                             R.string.title_change_pdv_force,
                             storeName.uppercase(
-                                countryLocale
-                            )
-                        )
+                                countryLocale,
+                            ),
+                        ),
                     )
                     setMessage(getString(R.string.message_change_pdv_force))
                     setCancelable(false)
@@ -647,7 +648,7 @@ class HomeActivity :
     private fun trackRemoteRowClick(eventName: String) {
         tagManager.tagEvent(
             appellant = eventName,
-            eventLabel = getString(R.string.interaction_score_innit_perso_score_home)
+            eventLabel = getString(R.string.interaction_score_innit_perso_score_home),
         )
     }
 
@@ -741,7 +742,7 @@ class HomeActivity :
                 product,
                 viewModel.shoppingCart[product.getIdProduct()]?.quantityIncrementCount,
                 offerId = null,
-                auctionId = auctionId
+                auctionId = auctionId,
             )
         } else {
             addToShoppingCart(
@@ -751,9 +752,9 @@ class HomeActivity :
                     viewModel.updateItemQuantity(product, quantity)
                 },
                 isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
-                    product
+                    product,
                 ),
-                auctionId = auctionId
+                auctionId = auctionId,
             )?.show()
         }
     }
@@ -763,8 +764,8 @@ class HomeActivity :
             ProductDetailsActivity.createIntent(
                 this@HomeActivity,
                 product,
-                FROM_FLAGSHIP
-            )
+                FROM_FLAGSHIP,
+            ),
         )
     }
 
@@ -782,14 +783,14 @@ class HomeActivity :
             PromotionType.PROMOTION_PRODUCT -> {
                 viewModel.showAllConsumerProducts()
                 tagManager.tagInteractionConsumerPromotionBloc(
-                    type = ConsumerPromotionType.WITH_PROMOTION_PRODUCT
+                    type = ConsumerPromotionType.WITH_PROMOTION_PRODUCT,
                 )
             }
 
             PromotionType.NEUTRAL_PROMOTION_PRODUCT -> {
                 viewModel.showAllConsumerProducts()
                 tagManager.tagInteractionConsumerPromotionBloc(
-                    type = ConsumerPromotionType.NEUTRAL_PROMOTION_PRODUCT
+                    type = ConsumerPromotionType.NEUTRAL_PROMOTION_PRODUCT,
                 )
             }
 
@@ -797,11 +798,11 @@ class HomeActivity :
                 goTo(
                     ShopActivity.createIntent(
                         source = this,
-                        shopId = PROMOTION_SHOP_ID
-                    )
+                        shopId = PROMOTION_SHOP_ID,
+                    ),
                 )
                 tagManager.tagInteractionConsumerPromotionBloc(
-                    type = ConsumerPromotionType.WITHOUT_PROMOTION_PRODUCT
+                    type = ConsumerPromotionType.WITHOUT_PROMOTION_PRODUCT,
                 )
             }
         }

@@ -34,10 +34,10 @@ class MappingTest {
     @Test
     fun should_map_is_available_store_false_when_is_null_from_json() {
         Truth.assertThat(
-            data.json.product.copy(isAvailableInStore = null).toProduct().isAvailableInStore
+            data.json.product.copy(isAvailableInStore = null).toProduct().isAvailableInStore,
         ).isNull()
         Truth.assertThat(
-            data.json.product.copy(isAvailableInStore = null, stock = null).toProduct().stock
+            data.json.product.copy(isAvailableInStore = null, stock = null).toProduct().stock,
         ).isEqualTo(0)
     }
 
@@ -47,12 +47,12 @@ class MappingTest {
         val json = data.json.product.copy(
             type = ProductJson.ProductTypeJson("PVI", ""),
             minWeight = 0,
-            pviIncrement = 6
+            pviIncrement = 6,
         )
         val expected = data.domain.puProduct.copy(
             type = Product.ProductType.PVI,
             firstQuantityIncrement = 6,
-            quantityIncrement = 6
+            quantityIncrement = 6,
         )
         // When
         val product = json.toProduct()
@@ -65,7 +65,7 @@ class MappingTest {
         // Given
         val json = data.json.product.copy(
             type = ProductJson.ProductTypeJson("PVI", ""),
-            pviIncrement = 200
+            pviIncrement = 200,
         )
         val expected =
             data.domain.puProduct.copy(type = Product.ProductType.PVI, quantityIncrement = 200)
@@ -80,7 +80,7 @@ class MappingTest {
         // Given
         val json = data.json.product.copy(
             type = ProductJson.ProductTypeJson("PUP", ""),
-            pviIncrement = 200
+            pviIncrement = 200,
         )
         val expected =
             data.domain.puProduct.copy(type = Product.ProductType.PUP, quantityIncrement = 1)
@@ -95,7 +95,7 @@ class MappingTest {
         // Given
         val json = data.json.product.copy(
             type = ProductJson.ProductTypeJson("PPV", ""),
-            pviIncrement = 200
+            pviIncrement = 200,
         )
         val expected =
             data.domain.puProduct.copy(type = Product.ProductType.PPV, quantityIncrement = 1)
@@ -110,7 +110,7 @@ class MappingTest {
         // Given
         val json = data.json.product.copy(
             type = ProductJson.ProductTypeJson("PUV", ""),
-            pviIncrement = 200
+            pviIncrement = 200,
         )
         val expected =
             data.domain.puProduct.copy(type = Product.ProductType.PUV, quantityIncrement = 1)
@@ -126,12 +126,12 @@ class MappingTest {
         val json = data.json.product.copy(
             type = ProductJson.ProductTypeJson("PVI", ""),
             minWeight = null,
-            pviIncrement = 6
+            pviIncrement = 6,
         )
         val expected = data.domain.puProduct.copy(
             type = Product.ProductType.PVI,
             firstQuantityIncrement = 6,
-            quantityIncrement = 6
+            quantityIncrement = 6,
         )
         // When
         val product = json.toProduct()
@@ -145,12 +145,12 @@ class MappingTest {
         val json = data.json.product.copy(
             price = 10.0,
             strikethroughPrice = 20.0,
-            benefits = listOf(data.json.amountImmediateReduction)
+            benefits = listOf(data.json.amountImmediateReduction),
         )
         val expected = data.domain.puProduct.copy(
             initialPrice = 20.0,
             strikethroughPrice = null,
-            benefits = listOf(data.domain.amountImmediateReduction)
+            benefits = listOf(data.domain.amountImmediateReduction),
         )
         // When
         val product = json.toProduct()
@@ -164,7 +164,7 @@ class MappingTest {
         val json = data.json.product.copy(
             price = 10.0,
             strikethroughPrice = 20.0,
-            benefits = listOf(data.json.unkownTypeBenefit)
+            benefits = listOf(data.json.unkownTypeBenefit),
         )
         val expected = data.domain.puProduct.copy(
             initialPrice = 10.0,
@@ -172,7 +172,7 @@ class MappingTest {
             benefits = emptyList(),
             benefitsJson = "{\"avantages\":[{\"categorie\":\"RI\",\"type\":\"unknown\"," +
                 "\"valeur\":2.5,\"remise\":1.0,\"dateFin\":\"2018-12-03T10:15:30+01:00\"," +
-                "\"maxDeclenchement\":3}]}"
+                "\"maxDeclenchement\":3}]}",
         )
         // When
         val product = json.toProduct()
@@ -186,13 +186,13 @@ class MappingTest {
         val json = data.json.product.copy(
             price = 10.0,
             strikethroughPrice = 0.0,
-            benefits = emptyList()
+            benefits = emptyList(),
         )
         val expected = data.domain.puProduct.copy(
             initialPrice = 10.0,
             benefits = emptyList(),
             strikethroughPrice = null,
-            benefitsJson = "{\"avantages\":[]}"
+            benefitsJson = "{\"avantages\":[]}",
         )
         // When
         val product = json.toProduct()
@@ -206,12 +206,12 @@ class MappingTest {
         val json = data.json.product.copy(
             type = ProductJson.ProductTypeJson("PVI", ""),
             minWeight = 150,
-            pviIncrement = 50
+            pviIncrement = 50,
         )
         val expected = data.domain.puProduct.copy(
             type = Product.ProductType.PVI,
             firstQuantityIncrement = 150,
-            quantityIncrement = 50
+            quantityIncrement = 50,
         )
         // When
         val product = json.toProduct()
@@ -225,12 +225,12 @@ class MappingTest {
         val json = data.json.product.copy(
             type = ProductJson.ProductTypeJson("PU", ""),
             minWeight = 150,
-            pviIncrement = 1
+            pviIncrement = 1,
         )
         val expected = data.domain.puProduct.copy(
             type = Product.ProductType.PU,
             firstQuantityIncrement = 1,
-            quantityIncrement = 1
+            quantityIncrement = 1,
         )
         // When
         val product = json.toProduct()
@@ -299,7 +299,7 @@ class MappingTest {
             isCollectorPartners = true,
             collectorLabel = collectorLabel,
             collectorPoint = collectorPoint,
-            collectorIcon = collectorIcon
+            collectorIcon = collectorIcon,
         )
         val expected = Collector(collectorLabel, collectorIcon, collectorPoint)
 
@@ -321,7 +321,7 @@ class MappingTest {
             isCollectorPartners = false,
             collectorLabel = collectorLabel,
             collectorPoint = collectorPoint,
-            collectorIcon = collectorIcon
+            collectorIcon = collectorIcon,
         )
 
         // When
@@ -342,7 +342,7 @@ class MappingTest {
             isCollectorPartners = true,
             collectorLabel = collectorLabel,
             collectorPoint = collectorPoint,
-            collectorIcon = collectorIcon
+            collectorIcon = collectorIcon,
         )
 
         // When
@@ -362,7 +362,7 @@ class MappingTest {
             isCollectorPartners = true,
             collectorLabel = collectorLabel,
             collectorPoint = collectorPoint,
-            collectorIcon = collectorIcon
+            collectorIcon = collectorIcon,
         )
 
         // When
@@ -458,7 +458,7 @@ class MappingTest {
         // Given
         val productJson = data.json.product.copy(
             trackingCode = "code_old",
-            tracking = TrackingJson(code = "code_new", type = "NEW_TYPE")
+            tracking = TrackingJson(code = "code_new", type = "NEW_TYPE"),
         )
 
         // When
@@ -474,7 +474,7 @@ class MappingTest {
         // Given
         val productJson = data.json.product.copy(
             trackingCode = "code_old",
-            tracking = null
+            tracking = null,
         )
 
         // When
@@ -488,7 +488,7 @@ class MappingTest {
     @Test
     fun should_drop_strikethroughPrice_when_is_equal_zero() {
         val productJson = data.json.product.copy(
-            strikethroughPrice = 0.0
+            strikethroughPrice = 0.0,
         )
         val product = productJson.toProduct()
         Truth.assertThat(product.strikethroughPrice).isNull()
@@ -497,7 +497,7 @@ class MappingTest {
     @Test
     fun should_drop_strikethroughPrice_when_we_have_a_benefit() {
         val productJson = data.json.product.copy(
-            strikethroughPrice = 10.0
+            strikethroughPrice = 10.0,
         )
         val product = productJson.toProduct()
         Truth.assertThat(product.strikethroughPrice).isNull()
@@ -531,8 +531,8 @@ class MappingTest {
                 offers = emptyList(),
                 state = "",
                 benefits = emptyList(),
-                seller = null
-            )
+                seller = null,
+            ),
         )
         val mkpProductTotalDeliveryMinDays = mkpProduct.marketPlace?.delivery?.modes?.find {
             it.isStandard
@@ -550,14 +550,14 @@ class MappingTest {
                     shippingPrice = 20.2,
                     shippingMode = "Livraison en magasin",
                     modes = null,
-                    type = null
+                    type = null,
                 ),
                 offerId = "",
                 offers = emptyList(),
                 state = "",
                 benefits = emptyList(),
-                seller = null
-            )
+                seller = null,
+            ),
         )
         val mkpProductTotalDeliveryMinDays = mkpProduct.marketPlace?.delivery?.modes?.find {
             it.isStandard
@@ -570,7 +570,7 @@ class MappingTest {
         val customBannerJson = data.domain.customBannerJson.copy(
             backgroundColor = "#000000",
             textColor = "#FFFFFF",
-            title = "Custom Banner"
+            title = "Custom Banner",
         )
 
         val customBanner = customBannerJson.toDomain()
@@ -585,7 +585,7 @@ class MappingTest {
         val customBannerJson = data.domain.customBannerJson.copy(
             backgroundColor = null,
             textColor = "#FFFFFF",
-            title = "Custom Banner"
+            title = "Custom Banner",
         )
 
         val customBanner = customBannerJson.toDomain()
@@ -598,7 +598,7 @@ class MappingTest {
         val customBannerJson = data.domain.customBannerJson.copy(
             backgroundColor = "#000000",
             textColor = null,
-            title = "Custom Banner"
+            title = "Custom Banner",
         )
 
         val customBanner = customBannerJson.toDomain()
@@ -611,7 +611,7 @@ class MappingTest {
         val customBannerJson = data.domain.customBannerJson.copy(
             backgroundColor = "#000000",
             textColor = "#FFFFFF",
-            title = null
+            title = null,
         )
 
         val customBanner = customBannerJson.toDomain()

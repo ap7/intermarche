@@ -43,8 +43,8 @@ class GetOptInsUseCasesTest {
                 emailItm = false,
                 emailPartner = false,
                 smsItm = false,
-                smsPartner = false
-            )
+                smsPartner = false,
+            ),
         )
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
@@ -53,8 +53,8 @@ class GetOptInsUseCasesTest {
             NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher, storeNews = null)
         given(newsletterService.getNewsletterOptions(eq(false))).willReturn(
             Single.just(
-                newsletterOptions
-            )
+                newsletterOptions,
+            ),
         )
         given(userPreferences.getAccount()).willReturn(account)
 
@@ -82,8 +82,8 @@ class GetOptInsUseCasesTest {
             NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher, storeNews = null)
         given(newsletterService.getNewsletterOptions(eq(false))).willReturn(
             Single.just(
-                newsletterOptions
-            )
+                newsletterOptions,
+            ),
         )
         given(userPreferences.getAccount()).willReturn(account)
 
@@ -116,8 +116,8 @@ class GetOptInsUseCasesTest {
                 emailItm = false,
                 emailPartner = false,
                 smsItm = false,
-                smsPartner = false
-            )
+                smsPartner = false,
+            ),
         )
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
@@ -127,8 +127,8 @@ class GetOptInsUseCasesTest {
         given(userPreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
         given(newsletterService.getNewsletterOptions(eq(true))).willReturn(
             Single.just(
-                newsletterOptions
-            )
+                newsletterOptions,
+            ),
         )
         given(accountService.fetchAccount(eq("accountId"))).willReturn(Single.just(account))
 
@@ -157,14 +157,14 @@ class GetOptInsUseCasesTest {
                 emailItm = false,
                 emailPartner = false,
                 smsItm = false,
-                smsPartner = false
-            )
+                smsPartner = false,
+            ),
         )
         given(userPreferences.getAccount()).willReturn(account)
         given(newsletterService.getNewsletterOptions(any())).willReturn(
             Single.error(
-                RuntimeException("Test error")
-            )
+                RuntimeException("Test error"),
+            ),
         )
 
         // When
@@ -181,8 +181,8 @@ class GetOptInsUseCasesTest {
                         null,
                         null,
                         null,
-                        null
-                    )
+                        null,
+                    ),
                 )
             }
     }
@@ -199,14 +199,14 @@ class GetOptInsUseCasesTest {
                 emailItm = false,
                 emailPartner = false,
                 smsItm = false,
-                smsPartner = false
-            )
+                smsPartner = false,
+            ),
         )
         given(userPreferences.getAccount()).willReturn(account)
         given(newsletterService.getNewsletterOptions(any())).willReturn(
             Single.error(
-                RuntimeException("Test error")
-            )
+                RuntimeException("Test error"),
+            ),
         )
 
         // When

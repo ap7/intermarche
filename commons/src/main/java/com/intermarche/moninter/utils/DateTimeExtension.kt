@@ -1,9 +1,5 @@
 package com.intermarche.moninter.utils
 
-import java.text.DecimalFormat
-import java.text.NumberFormat
-import java.util.Calendar
-import java.util.Date
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.Instant
 import org.threeten.bp.LocalDate
@@ -13,6 +9,10 @@ import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import org.threeten.bp.format.TextStyle
+import java.text.DecimalFormat
+import java.text.NumberFormat
+import java.util.Calendar
+import java.util.Date
 
 fun LocalDate.toEpochMilli(): Long {
     return this.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
@@ -35,16 +35,16 @@ fun ZonedDateTime.toEpochMilli(): Long = toInstant().toEpochMilli()
 
 fun ZonedDateTime.format(
     formatter: DateTimeFormatter,
-    zoneId: ZoneId
+    zoneId: ZoneId,
 ): String = withZoneSameInstant(zoneId).format(formatter)
 
 fun LocalDateTime.format(
     formatter: DateTimeFormatter,
-    zoneId: ZoneId
+    zoneId: ZoneId,
 ): String = atZone(zoneId).format(formatter)
 
 fun String.toZonedDateTime(
-    formatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME
+    formatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME,
 ): ZonedDateTime {
     return try {
         ZonedDateTime.parse(this, formatter)
@@ -59,9 +59,9 @@ fun Long.fromTimestampToDayMonthYear(): String {
         val cal = Calendar.getInstance()
         cal.timeInMillis = this * 1000
         "${f.format(cal.get(Calendar.DAY_OF_MONTH))}/${f.format(cal.get(Calendar.MONTH) + 1)}/${
-        cal.get(
-            Calendar.YEAR
-        )
+            cal.get(
+                Calendar.YEAR,
+            )
         }"
     } catch (exception: Exception) {
         ""
@@ -69,7 +69,8 @@ fun Long.fromTimestampToDayMonthYear(): String {
 }
 
 fun Long.toZonedDateTime() = ZonedDateTime.ofInstant(
-    Instant.ofEpochMilli(this), ZONE_ID_PARIS
+    Instant.ofEpochMilli(this),
+    ZONE_ID_PARIS,
 )
 
 fun String.millisToZonedDateTime(): ZonedDateTime =
@@ -86,8 +87,12 @@ fun LocalTime.uiFormat(): String = this.format(uiFormatter)
 fun ZonedDateTime.toCalendar(): Calendar {
     val calendar = Calendar.getInstance()
     calendar.set(
-        this.year, this.monthValue - 1, this.dayOfMonth,
-        this.hour, this.minute, this.second
+        this.year,
+        this.monthValue - 1,
+        this.dayOfMonth,
+        this.hour,
+        this.minute,
+        this.second,
     )
     return calendar
 }

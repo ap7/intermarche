@@ -43,7 +43,7 @@ class TimeSlotsView(
     private val shippingExtraCostViewModel: ShippingExtraCostViewModel?,
     private val price: Double? = null,
     private val bagsItemViewModel: OwnBagsItemViewModel? = null,
-    val tagManager: TagManager
+    val tagManager: TagManager,
 ) {
 
     private val adapter by unsafeLazy {
@@ -51,35 +51,35 @@ class TimeSlotsView(
             MixedDelegate(
                 Binder(
                     R.id.type_delivery_slot_legal,
-                    R.layout.delivery_slot_legal_notice
+                    R.layout.delivery_slot_legal_notice,
                 ) { view -> LegalNoticeView(view) { onLegalNoticeMoreInfo?.invoke() } },
                 Binder(
                     R.id.type_delivery_slot_desc,
-                    R.layout.delivery_slot_desc
+                    R.layout.delivery_slot_desc,
                 ) { view -> DeliverySlotDescView(view) },
                 Binder(
                     R.id.type_delivery_slot_bag_management,
-                    R.layout.delivery_slot_bag_management
+                    R.layout.delivery_slot_bag_management,
                 ) { view -> BagManagementView(view) },
                 Binder(
                     R.id.type_delivery_slot_item,
-                    R.layout.delivery_slot_list_item
+                    R.layout.delivery_slot_list_item,
                 ) { view -> TimeSlotItemView(view, onDeliverySlotSelected, tagManager) },
                 Binder(
                     R.id.type_delivery_slot_header,
-                    R.layout.delivery_slot_list_header
+                    R.layout.delivery_slot_list_header,
                 ) { view -> HeaderView(view, accessMode) },
                 Binder(
                     R.id.type_delivery_slot_bonus_expiration,
-                    R.layout.delivery_slot_ac_warrning
+                    R.layout.delivery_slot_ac_warrning,
                 ) { view -> BonusExpirationErrorMessageView(view) },
                 Binder<Item, ClosedRayonErrorMessage>(
                     R.id.type_delivery_slot_closed_rayon,
-                    R.layout.delivery_slots_error_message
+                    R.layout.delivery_slots_error_message,
                 ) { view ->
                     ClosedRayonErrorMessageView(view)
-                }
-            )
+                },
+            ),
         ).also { view.adapter = it }
         also
     }
@@ -123,9 +123,9 @@ class TimeSlotsView(
                     isInSingleMode,
                     AndroidResources(view.context),
                     price,
-                    shippingExtraCostViewModel
+                    shippingExtraCostViewModel,
                 )
-            }
+            },
         )
 
         bagsItemViewModel?.let {
@@ -256,7 +256,7 @@ class TimeSlotsView(
 // TODO: test
 fun Day.toSlotsAvailableCount(resources: AndroidResources) = when {
     unavailableSlots.size == timeSlots.size -> resources.getString(
-        R.string.delivery_slot_picker_list_header_unavailable
+        R.string.delivery_slot_picker_list_header_unavailable,
     )
     availableSlots.isEmpty() -> resources.getString(R.string.delivery_slot_picker_list_header_full)
     else -> resources.getString(R.string.delivery_shipping_slots_left, availableSlots.size)

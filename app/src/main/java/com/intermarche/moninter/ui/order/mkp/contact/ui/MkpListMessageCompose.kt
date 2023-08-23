@@ -31,18 +31,18 @@ fun MkpDiscussionSubjectItemCompose(subject: String) {
     Row(
         Modifier
             .fillMaxWidth()
-            .padding(16.dp)
+            .padding(16.dp),
     ) {
         TextContentMB(
             stringResource(R.string.order_mkp_contact_seller_subject_prefix),
-            color = ItmColors.defaultTextColor
+            color = ItmColors.defaultTextColor,
         )
         TextContentMR(
             labelAnnotatedString = htmlString(subject),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(start = 8.dp),
-            color = ItmColors.defaultTextColor
+            color = ItmColors.defaultTextColor,
         )
     }
 }
@@ -62,7 +62,7 @@ fun MkpDiscussionMessageItemCompose(message: UiMessage) {
             Modifier
                 .fillMaxWidth()
                 .background(ItmColors.blueGrey)
-                .padding(16.dp)
+                .padding(16.dp),
         ) {
             TextContentMB(message.senderLabel, color = ItmColors.defaultTextColor)
             TextContentMR(
@@ -70,13 +70,13 @@ fun MkpDiscussionMessageItemCompose(message: UiMessage) {
                 modifier = Modifier
                     .weight(1f)
                     .padding(start = 8.dp),
-                color = ItmColors.defaultTextColor
+                color = ItmColors.defaultTextColor,
             )
         }
         TextContentMR(
             labelAnnotatedString = htmlString(message.message),
             color = ItmColors.defaultTextColor,
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp)
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp),
         )
     }
 }
@@ -90,8 +90,8 @@ fun PreviewMkpDiscussionMessageItemCompose() {
                 id = "id",
                 senderLabel = "Test Vendeur",
                 date = "23/02/2022",
-                message = "Message pour le vendeur"
-            )
+                message = "Message pour le vendeur",
+            ),
         )
     }
 }
@@ -101,11 +101,11 @@ fun MkpMessageContentCompose(
     discussion: UiDiscussion,
     isRefreshing: Boolean,
     onRefresh: () -> Unit = {},
-    onNewMessage: (threadId: String) -> Unit = {}
+    onNewMessage: (threadId: String) -> Unit = {},
 ) {
     SwipeRefresh(
         state = rememberSwipeRefreshState(isRefreshing),
-        onRefresh = { onRefresh() }
+        onRefresh = { onRefresh() },
     ) {
         Column(Modifier.fillMaxSize()) {
             MkpDiscussionSubjectItemCompose(discussion.subject)
@@ -113,11 +113,11 @@ fun MkpMessageContentCompose(
             LazyColumn(
                 modifier = Modifier.weight(1f),
                 reverseLayout = true,
-                verticalArrangement = Arrangement.Top
+                verticalArrangement = Arrangement.Top,
             ) {
                 items(
                     items = discussion.messages.asReversed(),
-                    key = { it.id }
+                    key = { it.id },
                 ) { message ->
                     MkpDiscussionMessageItemCompose(message)
                     ItmDivider()
@@ -129,7 +129,7 @@ fun MkpMessageContentCompose(
                 onClick = { onNewMessage(discussion.id) },
                 modifier = Modifier
                     .align(Alignment.End)
-                    .padding(16.dp)
+                    .padding(16.dp),
             )
         }
     }
@@ -144,7 +144,7 @@ fun PreviewMkpMessageContentCompose() {
                 id = it.toString(),
                 senderLabel = "Sender",
                 date = "23/02/2022",
-                message = "Message num $it"
+                message = "Message num $it",
             )
         }.let {
             MkpMessageContentCompose(
@@ -152,9 +152,9 @@ fun PreviewMkpMessageContentCompose() {
                     id = "id",
                     subject = "subject",
                     messages = it,
-                    lastModificationDate = ""
+                    lastModificationDate = "",
                 ),
-                isRefreshing = false
+                isRefreshing = false,
             )
         }
     }

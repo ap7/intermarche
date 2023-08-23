@@ -26,7 +26,7 @@ class LocalNewsletterOptionsStorage(context: Context) {
                 driveInfo = opt(DRIVE_INFO),
                 promo = opt(PROMO_INFO),
                 fid = opt(FID_INFO),
-                storeNews = opt(STORE_NEWS)
+                storeNews = opt(STORE_NEWS),
             )
         }
         set(value) {

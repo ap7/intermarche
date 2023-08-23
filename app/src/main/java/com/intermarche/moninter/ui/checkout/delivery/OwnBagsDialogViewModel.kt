@@ -15,7 +15,7 @@ class OwnBagsDialogViewModel(
     private val parentViewModel: DeliveryMethodsMainViewModel,
     private val bagUserChoiceUseCase: OwnBagsChoiceUseCase,
     private val viewModelScope: CoroutineScope,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) {
     val actionDismiss = EmptyLiveEvent()
     val rememberChoice = MutableLiveData<Boolean>(false)

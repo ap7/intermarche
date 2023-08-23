@@ -7,7 +7,7 @@ sealed class State<T>(
     val loading: Boolean = false,
     val success: Boolean = false,
     val error: Boolean = false,
-    open val data: T?
+    open val data: T?,
 ) {
 
     data class Loading<T>(override val data: T? = null) : State<T>(loading = true, data = data)

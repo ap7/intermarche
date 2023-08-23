@@ -8,7 +8,7 @@ object Data {
         type = DeliveryMethod.PaymentOption.Type.TERMINAL,
         methods = listOf(
             DeliveryMethod.PaymentOption.Method.CARD,
-            DeliveryMethod.PaymentOption.Method.CHECK
-        )
+            DeliveryMethod.PaymentOption.Method.CHECK,
+        ),
     )
 }

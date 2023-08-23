@@ -16,7 +16,7 @@ import net.openid.appauth.AuthorizationServiceConfiguration
 class ManageAuthUseCase(
     private val authStateManager: AuthStateManager,
     private val syncAccountService: SyncAccountService,
-    private val urlEnvConfig: UrlEnvConfig
+    private val urlEnvConfig: UrlEnvConfig,
 ) {
 
     companion object {
@@ -53,7 +53,7 @@ private fun createWithItmConfig(baseUrl: String) = AuthorizationServiceConfigura
     baseUrl.toOpenidUri(AUTHORIZATION_ENDPOINT),
     baseUrl.toOpenidUri(TOKEN_ENDPOINT),
     baseUrl.toOpenidUri(REGISTRATION_ENDPOINT),
-    baseUrl.toOpenidUri(END_SESSION_ENDPOINT)
+    baseUrl.toOpenidUri(END_SESSION_ENDPOINT),
 )
 
 private fun String.toOpenidUri(path: String): Uri = Uri.parse("$this$path")

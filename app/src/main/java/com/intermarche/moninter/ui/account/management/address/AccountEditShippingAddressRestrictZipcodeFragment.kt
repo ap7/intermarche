@@ -21,7 +21,7 @@ class AccountEditShippingAddressRestrictZipcodeFragment : BaseFragment(), Listen
 
         fun newInstance(
             forceFavorite: Boolean,
-            vmFactory: AccountEditShippingAddressViewModelPlacesFactory
+            vmFactory: AccountEditShippingAddressViewModelPlacesFactory,
         ) =
             AccountEditShippingAddressRestrictZipcodeFragment().apply {
                 setViewModelFactory(vmFactory)
@@ -60,13 +60,13 @@ class AccountEditShippingAddressRestrictZipcodeFragment : BaseFragment(), Listen
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         DataBindingUtil.inflate<AccountAddressEditZipcodeFragmentBinding>(
             inflater,
             R.layout.account_address_edit_zipcode_fragment,
             container,
-            false
+            false,
         ).let {
             binding = it
             return it.root
@@ -106,7 +106,7 @@ class AccountEditShippingAddressRestrictZipcodeFragment : BaseFragment(), Listen
     override fun onAddressValidated() {
         callbacks?.onZipcodeValidated(
             binding.accountAddressEditZipcode,
-            binding.accountAddressEditZipcode
+            binding.accountAddressEditZipcode,
         )
     }
 }

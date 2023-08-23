@@ -29,7 +29,7 @@ class Data {
         "Qualité",
         "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",
         1,
-        "100% Lait Français"
+        "100% Lait Français",
     )
 
     val localProducerPicto = Product.Pictogram(
@@ -38,7 +38,7 @@ class Data {
         "Producteurs d'ici",
         "https://driveimg1.intermarche.com/fr/Ressources/images/publication/29017.png",
         2,
-        "Producteurs d'ici"
+        "Producteurs d'ici",
 
     )
     val notQualityPictogram = Product.Pictogram(
@@ -47,7 +47,7 @@ class Data {
         "Capacité",
         "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",
         1,
-        ""
+        "",
     )
 
     val puProduct = Product(
@@ -78,7 +78,7 @@ class Data {
         isAvailableInStore = true,
         collector = null,
         imageUrls = emptyList(),
-        idProduitNtf = ""
+        idProduitNtf = "",
     )
 
     val localProduct = Product(
@@ -108,7 +108,7 @@ class Data {
         isAvailableInStore = true,
         collector = null,
         imageUrls = emptyList(),
-        idProduitNtf = ""
+        idProduitNtf = "",
     )
 
     val pviProduct = Product(
@@ -137,6 +137,6 @@ class Data {
         pictograms = listOf(qualityPictogram, notQualityPictogram),
         collector = null,
         imageUrls = emptyList(),
-        idProduitNtf = ""
+        idProduitNtf = "",
     )
 }

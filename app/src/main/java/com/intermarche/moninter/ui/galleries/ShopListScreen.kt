@@ -21,7 +21,7 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 fun ShopListScreen(
     viewModel: GalleriesViewModel,
     onRetry: () -> Unit,
-    onItemShopClicked: (HomeShop) -> Unit
+    onItemShopClicked: (HomeShop) -> Unit,
 ) {
     Surface {
         val shopList = viewModel.shopList.observeAsState(emptyList())
@@ -31,7 +31,7 @@ fun ShopListScreen(
             EmptyState(
                 titleRes = it.toCommonErrorStringRes(),
                 primaryActionLabelRes = string.retry,
-                primaryAction = { onRetry() }
+                primaryAction = { onRetry() },
             )
         } ?: run {
             when {
@@ -43,25 +43,25 @@ fun ShopListScreen(
                         titleRes = R.string.error_unexpected,
                         descRes = string.shop_no_product,
                         primaryActionLabelRes = string.usual_products_empty_state_action,
-                        primaryAction = { onRetry() }
+                        primaryAction = { onRetry() },
                     )
                 }
                 else -> {
                     LazyColumn(
                         modifier = Modifier.fillMaxWidth(),
                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         itemsIndexed(
-                            items = shopList.value ?: emptyList()
+                            items = shopList.value ?: emptyList(),
                         ) { _, shop ->
                             ShopListItem(
                                 shop = shop,
                                 onItemClick = { shopClicked: HomeShop ->
                                     onItemShopClicked(
-                                        shopClicked
+                                        shopClicked,
                                     )
-                                }
+                                },
                             )
                         }
                     }

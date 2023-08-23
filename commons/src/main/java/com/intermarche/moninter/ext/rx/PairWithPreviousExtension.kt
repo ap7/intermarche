@@ -14,7 +14,7 @@ fun <T> Observable<T>.pairWithPrevious(): Observable<StreamPair<T>> =
 sealed class StreamPair<T>(
     val isInitial: Boolean = false,
     val isFirst: Boolean = false,
-    val isValid: Boolean = false
+    val isValid: Boolean = false,
 ) {
 
     class Initial<T>() : StreamPair<T>(isInitial = true)

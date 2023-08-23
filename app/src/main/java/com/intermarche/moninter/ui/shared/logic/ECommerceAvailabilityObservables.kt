@@ -21,7 +21,7 @@ private fun observeECommerceAvailability(storesManager: UserStoresManager): Obse
                             TEXT_AND_SCAN
                         } else {
                             SCAN_ONLY
-                        }
+                        },
                     )
                 }
 
@@ -44,16 +44,16 @@ enum class SearchType(
     val isTextAvailable: Boolean,
     @DrawableRes
     val iconToolBar: Int,
-    val visibleToolbar: Boolean
+    val visibleToolbar: Boolean,
 ) {
     SCAN_ONLY(
         isTextAvailable = false,
         iconToolBar = R.drawable.ic_search_barcode_scan,
-        visibleToolbar = true
+        visibleToolbar = true,
     ),
     TEXT_AND_SCAN(
         isTextAvailable = true,
         iconToolBar = R.drawable.ic_search_filled,
-        visibleToolbar = true
-    )
+        visibleToolbar = true,
+    ),
 }

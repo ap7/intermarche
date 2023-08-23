@@ -9,5 +9,5 @@ enum class CBPaymentStatus {
     FAIL,
     FAIL_SECURITY,
     TIMEOUT,
-    ERROR
+    ERROR,
 }

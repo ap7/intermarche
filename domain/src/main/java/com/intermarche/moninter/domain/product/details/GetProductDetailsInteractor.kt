@@ -12,7 +12,7 @@ import timber.log.Timber
 class GetProductDetailsInteractor(
     private val productDetailsRepository: ProductDetailsRepository,
     private val storesManager: UserStoresManager,
-    private val scoreLevelsRepository: ScoreLevelsRepository
+    private val scoreLevelsRepository: ScoreLevelsRepository,
 ) {
 
     fun get(product: Product): Single<ProductDetails> {
@@ -21,7 +21,7 @@ class GetProductDetailsInteractor(
             isMarketPlace = product.marketPlace != null,
             tracking = product.tracking,
             itemId = product.itemId,
-            partnerSponsorShipTag = product.partnerSponsorShipTag
+            partnerSponsorShipTag = product.partnerSponsorShipTag,
         )
             .map {
                 it.get()
@@ -35,7 +35,7 @@ class GetProductDetailsInteractor(
         fromScan: Boolean = false,
         tracking: Tracking? = null,
         itemId: String? = null,
-        partnerSponsorShipTag: String? = null
+        partnerSponsorShipTag: String? = null,
     ): Single<Optional<ProductDetails>> {
         return scoreLevelsRepository.getScoreLevels()
             .onErrorReturn {
@@ -52,7 +52,7 @@ class GetProductDetailsInteractor(
                             considerStock = fromScan,
                             tracking = tracking,
                             itemId = itemId,
-                            sponsorShipTag = partnerSponsorShipTag
+                            sponsorShipTag = partnerSponsorShipTag,
                         )
                     }
             }

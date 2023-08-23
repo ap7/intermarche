@@ -55,7 +55,7 @@ class StoreOpeningViewModelTest {
             emptyList(),
             openings,
             null,
-            distance = 1
+            distance = 1,
         )
 
         // When
@@ -85,14 +85,14 @@ class StoreOpeningViewModelTest {
             emptyList(),
             storeOpening,
             null,
-            distance = 1
+            distance = 1,
         )
 
         given(
             context.getString(
                 eq(R.string.store_locator_cell_open_till_msg),
-                any()
-            )
+                any(),
+            ),
         ).willReturn("Open sentence")
 
         val clock = Clock.fixed(dateTime.toInstant(ZoneOffset.UTC), ZONE_ID_PARIS)
@@ -105,8 +105,8 @@ class StoreOpeningViewModelTest {
         assertThat(
             viewModel.getCurrentOpenings(
                 context,
-                now = clock.millis()
-            )
+                now = clock.millis(),
+            ),
         ).isEqualTo("Open sentence")
     }
 
@@ -130,15 +130,15 @@ class StoreOpeningViewModelTest {
             emptyList(),
             storeOpening,
             null,
-            distance = 1
+            distance = 1,
         )
 
         given(
             context.getString(
                 eq(R.string.store_locator_cell_closed_will_open_next_days_msg),
                 any(),
-                any()
-            )
+                any(),
+            ),
         ).willReturn("Open next day sentence")
 
         val clock = Clock.fixed(dateTime.toInstant(ZoneOffset.UTC), ZONE_ID_PARIS)
@@ -150,8 +150,8 @@ class StoreOpeningViewModelTest {
         assertThat(
             viewModel.getCurrentOpenings(
                 context,
-                now = clock.millis()
-            )
+                now = clock.millis(),
+            ),
         ).isEqualTo("Open next day sentence")
     }
 }

@@ -12,7 +12,7 @@ import timber.log.Timber
 
 class WordingRepositoryImp(
     private val remoteConfigContract: RemoteConfigContract,
-    val cache: Cache<WordingCache>
+    val cache: Cache<WordingCache>,
 ) : WordingRepository {
 
     companion object {
@@ -56,7 +56,7 @@ class WordingRepositoryImp(
                 },
                 {
                     Timber.e(it)
-                }
+                },
             )
     }
 }

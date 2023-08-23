@@ -55,7 +55,7 @@ class GaugeExplanationDialogFragment : DialogFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         val contextThemeWrapper =
             ContextThemeWrapper(activity, R.style.AppTheme)
@@ -63,7 +63,7 @@ class GaugeExplanationDialogFragment : DialogFragment() {
             inflater.cloneInContext(contextThemeWrapper),
             R.layout.gauge_explanations_dialog,
             container,
-            false
+            false,
         )
         nutritionBinding.model = viewModel
         return nutritionBinding.root
@@ -75,7 +75,7 @@ class GaugeExplanationDialogFragment : DialogFragment() {
             this,
             Observer {
                 if (it == true) dismiss()
-            }
+            },
         )
     }
 

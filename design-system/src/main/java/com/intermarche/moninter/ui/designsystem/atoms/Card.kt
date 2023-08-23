@@ -27,7 +27,7 @@ fun ItmCard(
     withElevation: Boolean,
     containerColor: Color? = null,
     onClick: (() -> Unit)? = null,
-    content: @Composable ColumnScope.() -> Unit
+    content: @Composable ColumnScope.() -> Unit,
 ) {
     val defaultElevation = if (withElevation) ELEVATION_XS else 0.dp
 
@@ -35,7 +35,7 @@ fun ItmCard(
         defaultElevation = defaultElevation,
         pressedElevation = defaultElevation,
         focusedElevation = defaultElevation,
-        hoveredElevation = defaultElevation
+        hoveredElevation = defaultElevation,
     )
     val colors = containerColor?.let {
         CardDefaults.cardColors(containerColor = it)
@@ -46,14 +46,14 @@ fun ItmCard(
             modifier = modifier,
             elevation = elevation,
             content = content,
-            colors = colors
+            colors = colors,
         )
     } else {
         Card(
             modifier = modifier,
             elevation = elevation,
             content = content,
-            colors = colors
+            colors = colors,
         )
     }
 }
@@ -65,7 +65,7 @@ fun ItmOutlineCard(
     containerColor: Color? = null,
     onClick: (() -> Unit)? = null,
     outlineColor: Color? = null,
-    content: @Composable ColumnScope.() -> Unit
+    content: @Composable ColumnScope.() -> Unit,
 ) {
     val cardColors =
         containerColor?.let {
@@ -77,7 +77,7 @@ fun ItmOutlineCard(
             modifier = modifier,
             colors = cardColors,
             content = content,
-            border = border
+            border = border,
         )
     } else {
         OutlinedCard(
@@ -85,7 +85,7 @@ fun ItmOutlineCard(
             colors = cardColors,
             content = content,
             border = border,
-            onClick = onClick
+            onClick = onClick,
         )
     }
 }

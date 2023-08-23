@@ -30,20 +30,20 @@ interface AccountApi {
         @Query("email", encoded = true) email: String,
         @Query("scope") scope: String = VERIFY_EMAIL_SCOPE,
         @Header(CAPTCHA_HEADER_KEY) captchaToken: String?,
-        @Header(CAPTCHA_HEADER_VERSION_KEY) captchaVersion: String?
+        @Header(CAPTCHA_HEADER_VERSION_KEY) captchaVersion: String?,
     ): Response<Unit>
 
     @POST("gestiondecompte/v2/moncompte/validation")
     suspend fun validateFields(
         @Body fields: AccountJson,
-        @Header(CAPTCHA_HEADER_KEY) captchaToken: String?
+        @Header(CAPTCHA_HEADER_KEY) captchaToken: String?,
     ): Response<Unit>
 
     @POST("registration/v2/users")
     suspend fun createAccount(
         @Body request: AccountCreationRequestJson,
         @Header(CAPTCHA_HEADER_KEY) captchaToken: String?,
-        @Header(CAPTCHA_HEADER_VERSION_KEY) captchaVersion: String?
+        @Header(CAPTCHA_HEADER_VERSION_KEY) captchaVersion: String?,
     ): Response<ErrorJson>
 
     @GET("profile/v1/profiles/{accountId}")
@@ -52,13 +52,13 @@ interface AccountApi {
     @PUT("profile/v1/profiles/{accountId}")
     suspend fun updateSocialAccount(
         @Path("accountId") accountId: String,
-        @Body accountRequest: NewAccountJson
+        @Body accountRequest: NewAccountJson,
     ): NewAccountJson
 
     @PATCH("profile/v1/profiles/{accountId}")
     suspend fun updateAccountNew(
         @Path("accountId") accountId: String,
-        @Body account: NewAccountJson
+        @Body account: NewAccountJson,
     ): NewAccountJson
 
     @DELETE("profile/v1/profiles/{accountId}")
@@ -71,34 +71,33 @@ interface AccountApi {
     @GET("profile/v1/profiles/{accountId}/addresses")
     fun getUserAddresses(
         @Path("accountId") accountId: String,
-        @Query("cart") fromCheckout: Boolean?
+        @Query("cart") fromCheckout: Boolean?,
     ): Single<List<NewAccountJson.NewAddressJson>>
 
     @POST("profile/v1/profiles/{accountId}/addresses")
     suspend fun createUserAddress(
         @Path("accountId") accountId: String,
-        @Body userAddress: NewAccountJson.NewAddressJson
+        @Body userAddress: NewAccountJson.NewAddressJson,
     ): NewAccountJson.NewAddressJson
 
     @PATCH("profile/v1/profiles/{accountId}/addresses/{addressId}")
     suspend fun updateUserAddress(
         @Path("accountId") accountId: String,
         @Path("addressId") addressId: Int,
-        @Body userAddress: NewAccountJson.NewAddressJson
+        @Body userAddress: NewAccountJson.NewAddressJson,
     ): NewAccountJson.NewAddressJson
 
     @DELETE("profile/v1/profiles/{accountId}/addresses/{addressId}")
     suspend fun deleteUserAddress(
         @Path("accountId") accountId: String,
-        @Path("addressId") addressId: Int
+        @Path("addressId") addressId: Int,
     ): Response<Unit>
 
     /* *****************************************************
      * wallet
      * *****************************************************/
     @POST("payment/v2/wallets")
-    suspend fun getPELWalletUrl(@Body meansOfPaymentRequestJson: MeansOfPaymentRequestJson):
-        MeansOfPaymentResponseJson
+    suspend fun getPELWalletUrl(@Body meansOfPaymentRequestJson: MeansOfPaymentRequestJson): MeansOfPaymentResponseJson
 
     @POST("registration/v2/users/activate_account")
     suspend fun activationEmail(@Body request: EmailActivationRequestJson): Response<Unit>
@@ -109,7 +108,7 @@ interface AccountApi {
     @PATCH("profile/v1/profiles/{userId}/newsletters")
     fun updateNewsletterOptions(
         @Path("userId") accountId: String,
-        @Body options: NewsletterOptionsJson
+        @Body options: NewsletterOptionsJson,
     ): Completable
 
     @POST("registration/v1/users/password_reset")

@@ -27,7 +27,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.ADD_TO_CART_FROM.SHOPPING_LIST
+import com.intermarche.moninter.analytics.AddToCartFrom.SHOPPING_LIST
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.product.details.ProductDetails
@@ -79,7 +79,7 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
         const val FROM_SCAN_KEY = "from scan"
         fun newInstance(
             productDetails: ProductDetails,
-            isFromScan: Boolean
+            isFromScan: Boolean,
         ): ProductQuickViewFragment {
             return ProductQuickViewFragment().apply {
                 val bundle = Bundle()
@@ -112,14 +112,14 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                     } else {
                         activity?.handleSearchType(searchType)
                     }
-                }
+                },
             )
             this.lifecycle.addObserver(shoppingCartToolbarViewModel)
             context?.let {
                 tagManager.tagScreenView(this.javaClass.simpleName)
                 tagManager.sendProductScanECom(
                     productDetails.product,
-                    productNutrition = productDetails.nutrition
+                    productNutrition = productDetails.nutrition,
                 )
             }
         } ?: kotlin.run {
@@ -133,16 +133,18 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         binding =
             DataBindingUtil.inflate(
                 inflater,
                 if (CellProductRenderChooser.isProductCellRedesignEnabled) {
                     R.layout.product_quick_vew_new_layout
-                } else R.layout.product_quick_view_layout,
+                } else {
+                    R.layout.product_quick_view_layout
+                },
                 container,
-                false
+                false,
             )
         binding.setVariable(BR.model, viewModel)
         binding.root.findViewById<ComposeView>(R.id.toolbar_compose_content).setContent {
@@ -160,7 +162,7 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                     val heightQuickView = scanRoot[0].bottom
                     bottomSheetBehavior.peekHeight = heightQuickView
                     if (heightQuickView > 0 && childFragmentManager.findFragmentByTag(
-                            ScanProductDetailsFragment.TAG
+                            ScanProductDetailsFragment.TAG,
                         ) == null
                     ) {
                         // We add the product detail fragment to the BottomSheet only once the quickview finished settling
@@ -173,7 +175,7 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                             .replace(
                                 R.id.product_details_fragment,
                                 productDetailsFragment,
-                                ScanProductDetailsFragment.TAG
+                                ScanProductDetailsFragment.TAG,
                             )
                             .commit()
                         binding.root.findViewById<FrameLayout>(R.id.product_details_fragment).show()
@@ -181,72 +183,72 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                 }
 
                 bottomSheetBehavior.addBottomSheetCallback(object :
-                        BottomSheetBehavior.BottomSheetCallback() {
-                        override fun onSlide(bottomSheet: View, slideOffset: Float) {
-                            viewModel.alphaProductDetails.set(slideOffset)
-                            val quickView = bottomSheet.findViewById<View>(R.id.quick_view)
-                            val productDetails = bottomSheet.findViewById<View>(R.id.product_details)
-                            quickView?.let {
-                                if (initialProductCellHeight == null) {
-                                    initialProductCellHeight = quickView.height
+                    BottomSheetBehavior.BottomSheetCallback() {
+                    override fun onSlide(bottomSheet: View, slideOffset: Float) {
+                        viewModel.alphaProductDetails.set(slideOffset)
+                        val quickView = bottomSheet.findViewById<View>(R.id.quick_view)
+                        val productDetails = bottomSheet.findViewById<View>(R.id.product_details)
+                        quickView?.let {
+                            if (initialProductCellHeight == null) {
+                                initialProductCellHeight = quickView.height
+                            }
+                            productDetails?.let {
+                                val layoutParamsProductDetails =
+                                    productDetails.layoutParams as? MarginLayoutParams
+                                layoutParamsProductDetails?.setMargins(
+                                    0,
+                                    (-initialProductCellHeight!! * correctSlideOffset(slideOffset)).toInt(),
+                                    0,
+                                    0,
+                                )
+                                it.layoutParams = layoutParamsProductDetails
+                            }
+                        }
+                    }
+
+                    private fun correctSlideOffset(slideOffset: Float): Float {
+                        return if (slideOffset > 1.0f) {
+                            1.0f
+                        } else {
+                            if (slideOffset < 0.0) 0.0F else slideOffset
+                        }
+                    }
+
+                    override fun onStateChanged(bottomSheet: View, newState: Int) {
+                        // Here listen all of action bottomsheet
+                        (activity as? SearchBarCodeScannerActivity)?.onBottomSheetStatusChanged(
+                            newState,
+                        )
+                        when (newState) {
+                            STATE_EXPANDED -> {
+                                bottomSheet.findViewById<View>(R.id.app_bar_layout).expand {
+                                    toolbarExpanded = true
                                 }
-                                productDetails?.let {
-                                    val layoutParamsProductDetails =
-                                        productDetails.layoutParams as? MarginLayoutParams
-                                    layoutParamsProductDetails?.setMargins(
-                                        0,
-                                        (-initialProductCellHeight!! * correctSlideOffset(slideOffset)).toInt(),
-                                        0,
-                                        0
+                                previousState = newState
+                                (activity as? BaseActivity)?.let { baseActivity ->
+                                    baseActivity.setSupportActionBar(
+                                        bottomSheet.findViewById(R.id.toolbar_scan),
                                     )
-                                    it.layoutParams = layoutParamsProductDetails
+                                    baseActivity.displayUpAsBack(true)
                                 }
                             }
-                        }
+                            STATE_DRAGGING -> {
+                                (activity as? SearchBarCodeScannerActivity)?.onBottomSheetStatusChanged(
+                                    newState,
+                                )
+                                if (previousState == STATE_EXPANDED) {
+                                    bottomSheet.findViewById<View>(R.id.app_bar_layout)
+                                        .collapse()
+                                }
+                                previousState = newState
+                            }
 
-                        private fun correctSlideOffset(slideOffset: Float): Float {
-                            return if (slideOffset > 1.0f) {
-                                1.0f
-                            } else {
-                                if (slideOffset < 0.0) 0.0F else slideOffset
+                            STATE_COLLAPSED -> {
+                                previousState = newState
                             }
                         }
-
-                        override fun onStateChanged(bottomSheet: View, newState: Int) {
-                            // Here listen all of action bottomsheet
-                            (activity as? SearchBarCodeScannerActivity)?.onBottomSheetStatusChanged(
-                                newState
-                            )
-                            when (newState) {
-                                STATE_EXPANDED -> {
-                                    bottomSheet.findViewById<View>(R.id.app_bar_layout).expand {
-                                        toolbarExpanded = true
-                                    }
-                                    previousState = newState
-                                    (activity as? BaseActivity)?.let { baseActivity ->
-                                        baseActivity.setSupportActionBar(
-                                            bottomSheet.findViewById(R.id.toolbar_scan)
-                                        )
-                                        baseActivity.displayUpAsBack(true)
-                                    }
-                                }
-                                STATE_DRAGGING -> {
-                                    (activity as? SearchBarCodeScannerActivity)?.onBottomSheetStatusChanged(
-                                        newState
-                                    )
-                                    if (previousState == STATE_EXPANDED) {
-                                        bottomSheet.findViewById<View>(R.id.app_bar_layout)
-                                            .collapse()
-                                    }
-                                    previousState = newState
-                                }
-
-                                STATE_COLLAPSED -> {
-                                    previousState = newState
-                                }
-                            }
-                        }
-                    })
+                    }
+                })
             }
             viewModel.checkFeedbackAvailability()
         }
@@ -267,9 +269,9 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                 onSearchRequest = shoppingCartToolbarViewModel::onSearchClicked,
                 onCartClickListener = {
                     goTo(
-                        ShoppingCartActivity.createIntent(source = requireActivity())
+                        ShoppingCartActivity.createIntent(source = requireActivity()),
                     )
-                }
+                },
             )
         }
     }
@@ -288,14 +290,14 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                         viewModel.updateItemQuantity(
                             addToCartParams.product,
                             quantity,
-                            offerId = addToCartParams.offerId
+                            offerId = addToCartParams.offerId,
                         )
                     },
                     isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
-                        addToCartParams.product
-                    )
+                        addToCartParams.product,
+                    ),
                 )
-            }
+            },
         )
         viewModel.onTrackingProductReady.observe(viewLifecycleOwner) { value ->
             activity?.let { _ ->
@@ -311,12 +313,12 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                             ProductDetailsActivity.createIntent(
                                 context,
                                 productLocal,
-                                from = if (productLocal.addToCartRules != null) FROM_PROSPECTUS else null
-                            )
+                                from = if (productLocal.addToCartRules != null) FROM_PROSPECTUS else null,
+                            ),
                         )
                     }
                 }
-            }
+            },
         )
         viewModel.onOpenQuantityPicker.observe(
             viewLifecycleOwner,
@@ -327,11 +329,11 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                             context,
                             paramas.product,
                             paramas.quantityIncrementCount,
-                            offerId = paramas.offerId
+                            offerId = paramas.offerId,
                         )
                     }
                 }
-            }
+            },
         )
         viewModel.onAddToShoppingListClick.observe(
             viewLifecycleOwner,
@@ -344,12 +346,12 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                             0,
                             from = SHOPPING_LIST,
                             isInDetails = true,
-                            productNutrition = it.productNutrition
+                            productNutrition = it.productNutrition,
                         )
                         context.addToShoppingCartList(it.product)
                     }
                 }
-            }
+            },
         )
         viewModel.shouldAskFeedbackLiveData.observe(viewLifecycleOwner, {
             if (it) showFeedbackDialog()
@@ -361,8 +363,8 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                     RecommendationActivity.createIntent(
                         it,
                         product,
-                        screenName = RecommendationScreenTag.SCAN
-                    )
+                        screenName = RecommendationScreenTag.SCAN,
+                    ),
                 )
             }
         }
@@ -387,7 +389,7 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
 
     override fun onDismiss(dialog: DialogInterface) {
         (activity as? SearchBarCodeScannerActivity)?.onBottomSheetStatusChanged(
-            BottomSheetBehavior.STATE_HIDDEN
+            BottomSheetBehavior.STATE_HIDDEN,
         )
         super.onCancel(dialog)
     }
@@ -396,7 +398,9 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
         return if (previousState == STATE_EXPANDED && item.itemId == android.R.id.home) {
             dismiss()
             true
-        } else super.onOptionsItemSelected(item)
+        } else {
+            super.onOptionsItemSelected(item)
+        }
     }
 
     fun collapseBottomSheet() {

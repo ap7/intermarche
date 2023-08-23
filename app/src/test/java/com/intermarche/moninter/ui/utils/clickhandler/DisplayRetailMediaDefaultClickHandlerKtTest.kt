@@ -21,8 +21,8 @@ class DisplayRetailMediaDefaultClickHandlerKtTest {
                 bannerImageUrl = "imageUrl2",
                 clickTrackers = listOf("url1", "url2"),
                 brandImageUrl = null,
-                impressionTrackers = emptyList()
-            )
+                impressionTrackers = emptyList(),
+            ),
         )
         val tagManager = mock<TagManager>()
         val context = mock<Context>()
@@ -32,7 +32,7 @@ class DisplayRetailMediaDefaultClickHandlerKtTest {
             tagManager = tagManager,
             shopId = "12",
             fromCalled = fromCalled,
-            auctionId = null
+            auctionId = null,
         )
         BDDMockito.verify(tagManager)
             .sendRetailMediaClick(testFormat.retailMediaAd, fromCalled)

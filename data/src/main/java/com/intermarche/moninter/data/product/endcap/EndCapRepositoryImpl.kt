@@ -8,12 +8,12 @@ import io.reactivex.Single
 
 class EndCapRepositoryImpl(
     private val api: EndCapApi,
-    private val scoreLevelsRepository: ScoreLevelsRepository
+    private val scoreLevelsRepository: ScoreLevelsRepository,
 ) : EndCapRepository {
     override fun getEndCapProducts(
         storeId: String,
         familyId: Int,
-        eans: List<String>
+        eans: List<String>,
     ): Single<List<Product>> {
         return scoreLevelsRepository.getScoreLevels()
             .onErrorReturn { emptyList() }
@@ -24,7 +24,7 @@ class EndCapRepositoryImpl(
                         val title = endCapResponse.title.orEmpty()
                         endCapResponse.blockProduct.toProduct(
                             scoreLevel = listScoreLevel,
-                            endCapTitle = title
+                            endCapTitle = title,
                         )
                     }
                 }

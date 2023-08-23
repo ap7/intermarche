@@ -11,7 +11,7 @@ import kotlinx.parcelize.Parcelize
 
 class ManageAuthSuccessUseCase(
     private val userLocalStoreRepository: UserLocalStoreRepository,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) {
     suspend fun execute(account: Account): Action {
         return withContext(backgroundDispatcher) {
@@ -20,8 +20,11 @@ class ManageAuthSuccessUseCase(
             }.getOrDefault(false)
             if (account.isAccountIncomplete()) {
                 Action.ShouldShowAccountIncompleteFlow
-            } else if (!userHasLocalPdv) Action.ShouldChooseStore
-            else Action.FinishWithSuccess
+            } else if (!userHasLocalPdv) {
+                Action.ShouldChooseStore
+            } else {
+                Action.FinishWithSuccess
+            }
         }
     }
 
@@ -37,5 +40,5 @@ class ManageAuthSuccessUseCase(
 data class MinimalAccountInfo(
     val email: String?,
     val firstName: String?,
-    val lastName: String?
+    val lastName: String?,
 ) : Parcelable

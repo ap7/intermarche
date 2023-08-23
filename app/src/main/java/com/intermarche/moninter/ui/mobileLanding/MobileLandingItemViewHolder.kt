@@ -30,7 +30,7 @@ class MobileLandingItemViewHolder(
     private val onTileClicked: ((MobileLandingItem) -> Unit)? = null,
     override val layout: Int = R.layout.mobile_landing_header_tile,
     override val variable: Int = BR.model,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : AutobindedViewModel {
 
     val imageUrl = BuildConfig.CDN_URL + item.value
@@ -48,7 +48,7 @@ class MobileLandingItemViewHolder(
     init {
         coroutineScope.launch {
             text.set(
-                item.setSubTextAndReplace(backgroundDispatcher)
+                item.setSubTextAndReplace(backgroundDispatcher),
             )
         }
     }
@@ -56,31 +56,33 @@ class MobileLandingItemViewHolder(
     fun getFontFamily(context: Context): Typeface? {
         return if (item.type == MobileLandingItem.Type.HEADER || item.type ==
             MobileLandingItem.Type.HEADER_TITLE
-        ) FontProvider.getFont(
-            context,
-            FontProvider.FontType.OPENSANS,
-            Typeface.BOLD
-        ) else {
+        ) {
+            FontProvider.getFont(
+                context,
+                FontProvider.FontType.OPENSANS,
+                Typeface.BOLD,
+            )
+        } else {
             when (item.style?.fontWegiht) {
                 MobileLandingItemStyle.FontWeight.BOLD -> FontProvider.getFont(
                     context,
                     FontProvider.FontType.OPENSANS,
-                    Typeface.BOLD
+                    Typeface.BOLD,
                 )
                 MobileLandingItemStyle.FontWeight.REGULAR -> FontProvider.getFont(
                     context,
                     FontProvider.FontType.OPENSANS,
-                    Typeface.NORMAL
+                    Typeface.NORMAL,
                 )
                 MobileLandingItemStyle.FontWeight.ITALIC -> FontProvider.getFont(
                     context,
                     FontProvider.FontType.OPENSANS,
-                    Typeface.ITALIC
+                    Typeface.ITALIC,
                 )
                 else -> FontProvider.getFont(
                     context,
                     FontProvider.FontType.OPENSANS,
-                    Typeface.NORMAL
+                    Typeface.NORMAL,
                 )
             }
         }
@@ -109,11 +111,15 @@ suspend fun MobileLandingItem.setSubTextAndReplace(backgroundDispatcher: Corouti
             val textToReplace = if (htmlTag.isNotBlank()) {
                 if (textColor != null) {
                     "<font color=\"${textColor}\"><$htmlTag>${it.text}</$htmlTag></font>"
-                } else "<$htmlTag>${it.text}</$htmlTag>"
+                } else {
+                    "<$htmlTag>${it.text}</$htmlTag>"
+                }
             } else {
                 if (textColor != null) {
                     "<font color=\"${textColor}\">${it.text}</font>"
-                } else ""
+                } else {
+                    ""
+                }
             }
             Timber.e("textContient\n ${it.text}\n ${text.contains(it.text)}")
             text = text.replace(it.text, textToReplace)

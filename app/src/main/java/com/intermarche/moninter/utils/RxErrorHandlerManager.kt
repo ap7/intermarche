@@ -3,9 +3,9 @@ package com.intermarche.moninter.utils
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import io.reactivex.exceptions.UndeliverableException
 import io.reactivex.plugins.RxJavaPlugins
+import timber.log.Timber
 import java.io.IOException
 import java.net.SocketException
-import timber.log.Timber
 
 object RxErrorHandlerManager {
     var isHandlerInitialized = false
@@ -17,7 +17,7 @@ object RxErrorHandlerManager {
                     error = error.cause ?: Throwable("Undefined")
                     CrashlyticsExceptionReporter.reportNotFatalException(
                         error,
-                        "Undeliverable exception received"
+                        "Undeliverable exception received",
                     )
                 }
                 if (error is IOException || error is SocketException) {
@@ -32,7 +32,7 @@ object RxErrorHandlerManager {
                     // that's likely a bug in the application
                     Thread.currentThread().uncaughtExceptionHandler?.uncaughtException(
                         Thread.currentThread(),
-                        error
+                        error,
                     )
                     return@setErrorHandler
                 }
@@ -40,7 +40,7 @@ object RxErrorHandlerManager {
                     // that's a bug in RxJava or in a custom operator
                     Thread.currentThread().uncaughtExceptionHandler?.uncaughtException(
                         Thread.currentThread(),
-                        error
+                        error,
                     )
                     return@setErrorHandler
                 }

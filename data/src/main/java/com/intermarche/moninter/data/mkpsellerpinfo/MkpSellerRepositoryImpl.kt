@@ -12,7 +12,7 @@ import kotlinx.coroutines.withContext
 
 class MkpSellerRepositoryImpl(
     private val api: MkpSellerInfoApi,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : MkpSellerInfoRepository {
 
     override suspend fun getMkpSellerInfo(sellerId: String): Result<MkpSellerInfo> {
@@ -27,7 +27,7 @@ class MkpSellerRepositoryImpl(
 
     override suspend fun getMkpSellerEvaluation(
         sellerId: String,
-        page: Int
+        page: Int,
     ): Result<MkpSellerEvaluationResult> {
         return withContext(backgroundDispatcher) {
             executeSafeApiCall {

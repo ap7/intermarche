@@ -24,7 +24,6 @@ import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -32,6 +31,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import javax.inject.Inject
 
 class CheckoutAlcoholWarningActivity : BaseActivity(R.layout.checkout_warning_activity) {
 
@@ -81,7 +81,7 @@ class CheckoutAlcoholWarningActivity : BaseActivity(R.layout.checkout_warning_ac
             MonInterTheme {
                 CheckoutFooter(
                     state = state.value,
-                    bottomSheetBehaviour = bottomSheetBehaviour
+                    bottomSheetBehaviour = bottomSheetBehaviour,
                 )
             }
         }
@@ -108,15 +108,15 @@ class CheckoutAlcoholWarningActivity : BaseActivity(R.layout.checkout_warning_ac
 class CheckoutAlcoholWarningViewModel(
     private val totalCommandUseCase: TotalCommandUseCase,
     private val tagManager: TagManager,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
     val actionNextActivity = MutableLiveData<Boolean>()
 
     private val _state = MutableStateFlow(
         CheckoutFooterUiState(
             actionLabelRes = R.string.checkout_warning_footer_next_action,
-            onClick = ::onClickOk
-        )
+            onClick = ::onClickOk,
+        ),
     )
     val state: StateFlow<CheckoutFooterUiState> = _state
 
@@ -134,7 +134,7 @@ class CheckoutAlcoholWarningViewModel(
 
 class CheckoutAlcoholWarningViewModelFactory(
     private val totalCommandUseCase: TotalCommandUseCase,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {

@@ -21,7 +21,7 @@ class NetworkStoreRepository(
     private val storeApi: StoreApi,
     private val storeDetailsCache: Cache<Store>,
     private val itmInterceptor: ItmInterceptor,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : StoreRepository {
     override suspend fun fetchStores(query: StoreRepository.Query): Result<StoresSearchResult> =
         executeSafeApiCall {
@@ -33,7 +33,7 @@ class NetworkStoreRepository(
                 query.minResult,
                 query.latLon?.latitude,
                 query.latLon?.longitude,
-                query.radius
+                query.radius,
             )
         }.mapCatching { response ->
             val resultList = response.results.map { it.toStore() }
@@ -51,7 +51,7 @@ class NetworkStoreRepository(
 
     override suspend fun fetchStoresIdDelivered(
         city: String,
-        zipCode: String
+        zipCode: String,
     ): Result<List<String>> =
         executeSafeApiCall {
             storeApi.getStoresShippingForCity(city, zipCode)
@@ -70,7 +70,7 @@ class NetworkStoreRepository(
             query.minResult,
             query.latLon?.latitude,
             query.latLon?.longitude,
-            query.radius
+            query.radius,
         ).map { response ->
             response.body()?.let { it.results.map { it.toStore() } } ?: listOf()
         }

@@ -33,7 +33,7 @@ data class EditShippingAddressUiState(
     val checksum: String? = null,
     val needRectification: Boolean = false,
     val isLoading: Boolean = false,
-    val addressNotFoundError: DialogUIState? = null
+    val addressNotFoundError: DialogUIState? = null,
 ) {
     val showSearchView get() = suggestions != null
 }

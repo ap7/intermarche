@@ -31,7 +31,7 @@ fun setCheckboxTint(checkBox: CheckBox, checkboxTint: Int, checkboxCustomDrawabl
     val stateListDrawable = StateListDrawable()
     stateListDrawable.addState(
         intArrayOf(android.R.attr.state_checked),
-        iconFull
+        iconFull,
     ) // if activated true
     stateListDrawable.addState(StateSet.WILD_CARD, iconEmpty) // rest all the state
 

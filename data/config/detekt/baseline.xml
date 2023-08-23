@@ -2,53 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues></ManuallySuppressedIssues>
   <CurrentIssues>
-    <ID>BlockCommentInitialStarAlignment:DeliveriesRepositoryImplTest.kt$DeliveriesRepositoryImplTest$/* Waiting for dataset to generate the error to get a true response. @Test fun should_parse_409_advantages_v2() { --&gt; it.synchronizedItems.conflict?.invalidAdvantagesProducts == listOf("12345") } @Test fun should_parse_409_no_stocks_v2() --&gt; it.synchronizedItems.conflict?.noStockProducts == listOf("12345") } */</ID>
-    <ID>BlockCommentInitialStarAlignment:UserCacheService.kt$UserCacheService$/*DROP APP LIST PRODUCT CACHE WHEN : -singout -signin -change in preference smart conso */</ID>
-    <ID>BracesOnIfStatements:AddToCartRulesJson.kt$else</ID>
-    <ID>BracesOnIfStatements:AddressJson.kt$else</ID>
-    <ID>BracesOnIfStatements:CheckoutRequestJson.kt$else</ID>
-    <ID>BracesOnIfStatements:DeliveriesRepositoryImpl.kt$DeliveriesRepositoryImpl$else</ID>
-    <ID>BracesOnIfStatements:GameCampaignResponseJson.kt$else</ID>
-    <ID>BracesOnIfStatements:GameCampaignResponseJson.kt$if</ID>
-    <ID>BracesOnIfStatements:GameSessionResponseJson.kt$else</ID>
-    <ID>BracesOnIfStatements:GeolocationRepositoryImpl.kt$GeolocationRepositoryImpl$else</ID>
-    <ID>BracesOnIfStatements:IntermarcheOnlinePreferences.kt$IntermarcheOnlinePreferences$else</ID>
-    <ID>BracesOnIfStatements:IntermarcheOnlinePreferences.kt$IntermarcheOnlinePreferences$if</ID>
-    <ID>BracesOnIfStatements:ItmDeliveryMapping.kt$if</ID>
-    <ID>BracesOnIfStatements:ItmInterceptor.kt$ItmInterceptor$if</ID>
-    <ID>BracesOnIfStatements:LocalShoppingCartDao.kt$LocalShoppingCartDao$else</ID>
-    <ID>BracesOnIfStatements:LocalShoppingCartRepository.kt$LocalShoppingCartRepository$else</ID>
-    <ID>BracesOnIfStatements:LocalShoppingCartRepository.kt$if</ID>
-    <ID>BracesOnIfStatements:LuckyCartRepositoryImpl.kt$LuckyCartRepositoryImpl$else</ID>
-    <ID>BracesOnIfStatements:LuckyCartRepositoryImpl.kt$LuckyCartRepositoryImpl$if</ID>
-    <ID>BracesOnIfStatements:Mapping.kt$else</ID>
-    <ID>BracesOnIfStatements:Mapping.kt$if</ID>
-    <ID>BracesOnIfStatements:MkpSellerContactRepositoryImpl.kt$MkpSellerContactRepositoryImpl$else</ID>
-    <ID>BracesOnIfStatements:MkpSellerContactRepositoryImpl.kt$MkpSellerContactRepositoryImpl$if</ID>
-    <ID>BracesOnIfStatements:MkpSellerRatingRepositoryImpl.kt$MkpSellerRatingRepositoryImpl$else</ID>
-    <ID>BracesOnIfStatements:NetworkFavouriteListsRepository.kt$NetworkFavouriteListsRepository$else</ID>
-    <ID>BracesOnIfStatements:NetworkLoyaltyRepository.kt$NetworkLoyaltyRepository$else</ID>
-    <ID>BracesOnIfStatements:NetworkProspectusRepository.kt$NetworkProspectusRepository$else</ID>
-    <ID>BracesOnIfStatements:NetworkSavRepository.kt$NetworkSavRepository$else</ID>
-    <ID>BracesOnIfStatements:NetworkShopRepository.kt$NetworkShopRepository$else</ID>
-    <ID>BracesOnIfStatements:NetworkShopRepository.kt$NetworkShopRepository$if</ID>
-    <ID>BracesOnIfStatements:NetworkShoppingCartSyncer.kt$NetworkShoppingCartSyncer$else</ID>
-    <ID>BracesOnIfStatements:NetworkShoppingCartSyncer.kt$NetworkShoppingCartSyncer$if</ID>
-    <ID>BracesOnIfStatements:NetworkUserAddressesRepository.kt$NetworkUserAddressesRepository$else</ID>
-    <ID>BracesOnIfStatements:NetworkUserAddressesRepository.kt$NetworkUserAddressesRepository$if</ID>
-    <ID>BracesOnIfStatements:NotificationRepositoryImpl.kt$NotificationRepositoryImpl$else</ID>
-    <ID>BracesOnIfStatements:OnboardingTemplatesJson.kt$OnboardingTemplatesJson.PageButtonJson$else</ID>
-    <ID>BracesOnIfStatements:OnboardingTemplatesJson.kt$OnboardingTemplatesJson.PageTemplateJson$else</ID>
-    <ID>BracesOnIfStatements:OnboardingTemplatesJson.kt$OnboardingTemplatesJson.PageTemplateJson$if</ID>
-    <ID>BracesOnIfStatements:PagedOrderPlacedRepositoryImpl.kt$PagedOrderPlacedRepositoryImpl$else</ID>
-    <ID>BracesOnIfStatements:ResetPasswordRepositoryImp.kt$ResetPasswordRepositoryImp$else</ID>
-    <ID>BracesOnIfStatements:ResetPasswordRepositoryImp.kt$else</ID>
-    <ID>BracesOnIfStatements:ShopAnimationsNetworkRepository.kt$ShopAnimationsNetworkRepository$if</ID>
-    <ID>BracesOnIfStatements:Slugify.kt$else</ID>
-    <ID>BracesOnIfStatements:SmartConsoPreferencesQuestionnaireRepositoryImp.kt$SmartConsoPreferencesQuestionnaireRepositoryImp$else</ID>
-    <ID>BracesOnIfStatements:SmartConsoPreferencesQuestionnaireRepositoryImp.kt$SmartConsoPreferencesQuestionnaireRepositoryImp$if</ID>
-    <ID>BracesOnIfStatements:SmartConsoPresencesRepositoryImp.kt$SmartConsoPresencesRepositoryImp$else</ID>
-    <ID>BracesOnIfStatements:SmartConsoPresencesRepositoryImp.kt$SmartConsoPresencesRepositoryImp$if</ID>
     <ID>BracesOnWhenStatements:CartsRequestMapping.kt$-&gt;</ID>
     <ID>BracesOnWhenStatements:GlobalNetworkErrorMapper.kt$GlobalNetworkErrorMapper$-&gt;</ID>
     <ID>BracesOnWhenStatements:IntermarcheOnlinePreferences.kt$IntermarcheOnlinePreferences$-&gt;</ID>
@@ -65,32 +18,12 @@
     <ID>BracesOnWhenStatements:RxJava2ErrorHandlingCallAdapterFactory.kt$RxJava2ErrorHandlingCallAdapterFactory.RxCallAdapterWrapper$-&gt;</ID>
     <ID>BracesOnWhenStatements:ServerCartsRepositoryImpl.kt$ServerCartsRepositoryImpl$-&gt;</ID>
     <ID>BracesOnWhenStatements:UpdateAccountThrowableWrapper.kt$-&gt;</ID>
-    <ID>ClassNaming:ITmMigration_13_14.kt$ITmMigration_13_14 : SQLiteMigration</ID>
-    <ID>ClassNaming:ItmMigration_10_11.kt$ItmMigration_10_11 : SQLiteMigration</ID>
-    <ID>ClassNaming:ItmMigration_11_12.kt$ItmMigration_11_12 : SQLiteMigration</ID>
-    <ID>ClassNaming:ItmMigration_12_13.kt$ItmMigration_12_13 : SQLiteMigration</ID>
-    <ID>ClassNaming:ItmMigration_14_15.kt$ItmMigration_14_15 : SQLiteMigration</ID>
-    <ID>ClassNaming:ItmMigration_15_16.kt$ItmMigration_15_16 : SQLiteMigration</ID>
-    <ID>ClassNaming:ItmMigration_16_17.kt$ItmMigration_16_17 : SQLiteMigration</ID>
-    <ID>ClassNaming:ItmMigration_17_18.kt$ItmMigration_17_18 : SQLiteMigration</ID>
-    <ID>ClassNaming:ItmMigration_18_19.kt$ItmMigration_18_19 : SQLiteMigration</ID>
-    <ID>ClassNaming:ItmMigration_19_20.kt$ItmMigration_19_20 : SQLiteMigration</ID>
-    <ID>ClassNaming:ItmMigration_1_2.kt$ItmMigration_1_2 : SQLiteMigration</ID>
-    <ID>ClassNaming:ItmMigration_2_3.kt$ItmMigration_2_3 : SQLiteMigration</ID>
-    <ID>ClassNaming:ItmMigration_3_4.kt$ItmMigration_3_4 : SQLiteMigration</ID>
-    <ID>ClassNaming:ItmMigration_4_5.kt$ItmMigration_4_5 : SQLiteMigration</ID>
-    <ID>ClassNaming:ItmMigration_5_6.kt$ItmMigration_5_6 : SQLiteMigration</ID>
-    <ID>ClassNaming:ItmMigration_6_7.kt$ItmMigration_6_7 : SQLiteMigration</ID>
-    <ID>ClassNaming:ItmMigration_7_8.kt$ItmMigration_7_8 : SQLiteMigration</ID>
-    <ID>ClassNaming:ItmMigration_8_9.kt$ItmMigration_8_9 : SQLiteMigration</ID>
-    <ID>ClassNaming:ItmMigration_9_10.kt$ItmMigration_9_10 : SQLiteMigration</ID>
-    <ID>CommentWrapping:MappingTest.kt$MappingTest$/* And unknown will be evicted */</ID>
     <ID>ComplexCondition:AddToCartRulesJson.kt$addToCart != null &amp;&amp; isApplicable != null &amp;&amp; hasSamePrice != null &amp;&amp; isInStock != null &amp;&amp; isAvailableInStore != null</ID>
     <ID>ComplexCondition:Mapping.kt$!isResetPeriod || resetBalance == null || resetBalanceMeasuredDate == null || resetEndDate == null</ID>
     <ID>ComplexCondition:Mapping.kt$!parsedDates.contains(exDate) &amp;&amp; dateSlot != null &amp;&amp; (dateSlot.to.isAfter(LocalDate.now()) || dateSlot.to.isEqual(LocalDate.now()))</ID>
     <ID>ComplexCondition:Mapping.kt$createdDate != null &amp;&amp; seller != null &amp;&amp; items != null &amp;&amp; status != null &amp;&amp; amount != null</ID>
     <ID>ComplexCondition:OnboardingTemplatesJson.kt$OnboardingTemplatesJson.PageTemplateJson$id != null &amp;&amp; title != null &amp;&amp; image != null &amp;&amp; description != null &amp;&amp; rank != null</ID>
-    <ID>CyclomaticComplexMethod:Mapping.kt$internal fun DeliveryMethodJson.toDeliveryMethod( accessMode: AccessMode, metadata: SynchronizeCartResponseJson.ShoppingCartJson.MetaDataJson? ): DeliveryMethod</ID>
+    <ID>CyclomaticComplexMethod:Mapping.kt$internal fun DeliveryMethodJson.toDeliveryMethod( accessMode: AccessMode, metadata: SynchronizeCartResponseJson.ShoppingCartJson.MetaDataJson?, ): DeliveryMethod</ID>
     <ID>DataClassContainsFunctions:GasStationPricesJson.kt$GasStationPricesJson$private fun gasNameToType(gasId: Int): GasPrice.Type</ID>
     <ID>DataClassContainsFunctions:ProductSearchFilterJson.kt$ProductSearchFilterJson$fun isEqualsTo(other: Any?): Boolean</ID>
     <ID>DataClassShouldBeImmutable:LuckyCartEventJson.kt$LuckyCartEventJson$@SerializedName("eventName") var eventName: String? = null</ID>
@@ -142,130 +75,72 @@
     <ID>DataClassShouldBeImmutable:LuckyCartExperiencesJson.kt$LuckyCartExperiencesJson.PayloadJson$@SerializedName("priority") var priority: Double? = null</ID>
     <ID>DataClassShouldBeImmutable:LuckyCartExperiencesJson.kt$LuckyCartExperiencesJson.PayloadJson$@SerializedName("threshold") var threshold: Int? = null</ID>
     <ID>DataClassShouldBeImmutable:LuckyCartExperiencesJson.kt$LuckyCartExperiencesJson.PayloadJson$@SerializedName("webmobileUrl") var webmobileUrl: String? = null</ID>
-    <ID>DataClassShouldBeImmutable:PDMJsonParser.kt$TagAnalyticsResponseJson.FieldJson$@SerializedName("value") var value: Any?</ID>
-    <ID>DataClassShouldBeImmutable:PDMJsonParser.kt$TagAnalyticsResponseJson.ScreenTAG$@SerializedName("name") var name: String</ID>
     <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaireJson.kt$ConsoMieuxPrefsFormJson$@SerializedName("steps") var steps: List&lt;ConsoMieuxPrefsFormStepJson&gt;</ID>
     <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaireJson.kt$ConsoMieuxPrefsFormStepJson$@SerializedName("questions") var questions: List&lt;SmartConsoPreferencesQuestionJson&gt;</ID>
     <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaireJson.kt$SmartConsoPreferencesQuestionnaireJson$@SerializedName("questions") var questions: List&lt;SmartConsoPreferencesQuestionJson&gt;</ID>
     <ID>DataClassShouldBeImmutable:StoreJson.kt$StoreJson.StoreNewsJson$@SerializedName("endDate") var endDate: String?</ID>
-    <ID>DestructuringDeclarationWithTooManyEntries:LocalShoppingCartRepository.kt$LocalShoppingCartRepository$val (newEvents, lastSnapshotDate, isSubstitutable, snapshotPrice, detailsPanier: DetailsPaniers?, isPresentAlcoholProduct) = when (synchronizedItems) { is Empty -&gt; tuple( emptyList&lt;DaoCartEvent&gt;(), null, false, null, null, false ) is FilledSynchronizedItems -&gt; { synchronizedItems.conflict?.exceededQuantities?.let(::saveExceededQuantities) val eventsV2 = getNewSnapshotEvents(synchronizedItems) tuple( eventsV2, synchronizedItems.lastSynchronizedDateTime, synchronizedItems.acceptsSubstitution, synchronizedItems.amount, synchronizedItems.detailPaniers, synchronizedItems.isPresentAlcoholProduct ) } }</ID>
+    <ID>DestructuringDeclarationWithTooManyEntries:LocalShoppingCartRepository.kt$LocalShoppingCartRepository$val (newEvents, lastSnapshotDate, isSubstitutable, snapshotPrice, detailsPanier: DetailsPaniers?, isPresentAlcoholProduct) = when (synchronizedItems) { is Empty -&gt; tuple( emptyList&lt;DaoCartEvent&gt;(), null, false, null, null, false, ) is FilledSynchronizedItems -&gt; { synchronizedItems.conflict?.exceededQuantities?.let(::saveExceededQuantities) val eventsV2 = getNewSnapshotEvents(synchronizedItems) tuple( eventsV2, synchronizedItems.lastSynchronizedDateTime, synchronizedItems.acceptsSubstitution, synchronizedItems.amount, synchronizedItems.detailPaniers, synchronizedItems.isPresentAlcoholProduct, ) } }</ID>
     <ID>EmptyDefaultConstructor:CheckoutRequestJson.kt$CheckoutRequestJson.CartJson.RequestDeliveryJson$()</ID>
     <ID>EmptyDefaultConstructor:LocalUserQueryRepository.kt$ThrowableEmptyList$()</ID>
     <ID>EmptyFunctionBlock:NoCache.kt$NoCache${ }</ID>
     <ID>EmptyFunctionBlock:NoCache.kt$NoCache${}</ID>
-    <ID>Filename:PDMJsonParser.kt$com.intermarche.moninter.data.util.PDMJsonParser.kt</ID>
     <ID>ForbiddenComment:Mapping.kt$// TODO: To delete - Default value due to uncertainty of service interface contract</ID>
     <ID>FunctionParameterNaming:LoyaltyApi.kt$LoyaltyApi$@Path("infoEndpoint", encoded = true) info_endpoint: String</ID>
-    <ID>FunctionReturnTypeSpacing:AccountApi.kt$AccountApi$@POST("payment/v2/wallets") suspend fun getPELWalletUrl(@Body meansOfPaymentRequestJson: MeansOfPaymentRequestJson): MeansOfPaymentResponseJson</ID>
-    <ID>FunctionReturnTypeSpacing:GeolocationRepositoryImpl.kt$GeolocationRepositoryImpl$override suspend fun getLocationForAddress( address: StoreAutoCompleteAddress, scope: SupplementScope ): Result&lt;StoreAutoCompleteAddress&gt;</ID>
-    <ID>FunctionReturnTypeSpacing:Mapping.kt$@Suppress("ComplexCondition") private fun LoyaltyResponseExtendedJson.DeferredBalances.toLoyaltyBalance(): LoyaltyState.LoyaltyBalance.Deferred?</ID>
-    <ID>FunctionReturnTypeSpacing:Mapping.kt$internal fun ProductScoreInnitJson?.toDomain(scoreLevels: List&lt;ScoreLevel&gt;? = emptyList()): ProductScoreInnit?</ID>
-    <ID>FunctionReturnTypeSpacing:Mapping.kt$internal fun StoreDeliveryJson.ShoppingCartJson.CheckoutConflictsJson.toCheckoutConflicts(): CheckoutConflicts</ID>
-    <ID>FunctionReturnTypeSpacing:Mapping.kt$private fun List&lt;ProductInfoSectionsJson&gt;.toDomain(features: ProductFeaturesJson?): List&lt;ProductInfoSection&gt;</ID>
-    <ID>FunctionReturnTypeSpacing:Mapping.kt$private fun LoyaltyResponseExtendedJson.BalanceAvailable.toLoyaltyBalance(): LoyaltyState.LoyaltyBalance.Available?</ID>
-    <ID>FunctionReturnTypeSpacing:Mapping.kt$private fun LoyaltyResponseExtendedJson.PendingBalances.toLoyaltyBalance(): LoyaltyState.LoyaltyBalance.Pending?</ID>
-    <ID>FunctionReturnTypeSpacing:Mapping.kt$private fun StoreDeliveryJson.ShoppingCartJson.CartValorizationJson.toDomain(): SynchronizedItems.CartValorization</ID>
-    <ID>FunctionReturnTypeSpacing:Mapping.kt$private fun StoreDeliveryJson.ShoppingCartJson.DetailsPaniersJson.toDomain(): SynchronizedItems.DetailsPaniers</ID>
-    <ID>FunctionReturnTypeSpacing:Mapping.kt$private fun StoreDeliveryJson.ShoppingCartJson.ItemLotJson.toDomain(): SynchronizedItems.LotProductItem</ID>
-    <ID>FunctionReturnTypeSpacing:NetworkAccountService.kt$NetworkAccountService$override suspend fun getPELWalletUrl( firstName: String, lastName: String, accountId: String, storeId: String ): Result&lt;String&gt;</ID>
-    <ID>FunctionTypeReferenceSpacing:ItmDeliveryMapping.kt$@Suppress("CyclomaticComplexMethod") internal fun CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2Json .toDeliveryMethod( accessMode: Store.AccessMode, metaData: CartDeliveryResponseJson.MetaDataJson? ): DeliveryMethod</ID>
-    <ID>FunctionTypeReferenceSpacing:ItmDeliveryMapping.kt$private fun CartDeliveryResponseJson.DeliveryMethodsJson.CreneauV2Json .toTimeSlot( date: LocalDate, deliveryMethodJson: CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2Json ): Deliveries.TimeSlot</ID>
-    <ID>ImportOrdering:AndroidEncryptedSharedPreferences.kt$import android.content.Context import android.content.SharedPreferences import androidx.core.content.edit import androidx.security.crypto.EncryptedSharedPreferences import androidx.security.crypto.MasterKey import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage.Companion.COMMUN_SHAREDPREF_FILENAME import com.intermarche.moninter.domain.SecuredSharedPref import com.intermarche.moninter.tools.log.ExceptionReporter import java.util.concurrent.locks.ReentrantReadWriteLock import kotlin.concurrent.read import kotlin.concurrent.write import kotlinx.coroutines.DelicateCoroutinesApi import kotlinx.coroutines.Dispatchers import kotlinx.coroutines.GlobalScope import kotlinx.coroutines.launch</ID>
-    <ID>ImportOrdering:BatchTagSender.kt$import android.location.Location import com.batch.android.Batch import com.intermarche.moninter.data.BuildConfig import com.intermarche.moninter.data.util.toSlugify import com.intermarche.moninter.utils.toDate import java.util.Date import org.threeten.bp.LocalDate import org.threeten.bp.ZonedDateTime import timber.log.Timber</ID>
-    <ID>ImportOrdering:CommunityFamilyRepositoryImpl.kt$import com.intermarche.moninter.data.network.executeSafeApiResponse import com.intermarche.moninter.domain.community.CommunitiesStatusResponse import com.intermarche.moninter.domain.community.CommunityRepository import com.intermarche.moninter.domain.community.CommunityRequest import com.intermarche.moninter.domain.community.CommunityResponse import java.io.InputStream import okhttp3.MediaType.Companion.toMediaTypeOrNull import okhttp3.MultipartBody import okhttp3.RequestBody.Companion.toRequestBody</ID>
-    <ID>ImportOrdering:CoroutineRetrofitExtension.kt$import com.intermarche.moninter.data.network.utils.GlobalNetworkErrorMapper import com.intermarche.moninter.utils.recoverSuspendCatching import com.intermarche.moninter.utils.runSuspendCatching import kotlin.contracts.ExperimentalContracts import retrofit2.HttpException import retrofit2.Response</ID>
-    <ID>ImportOrdering:Data.kt$import com.intermarche.moninter.data.network.product.Data as productData import com.intermarche.moninter.domain.cart.CatalogType import com.intermarche.moninter.domain.product.search.FilterType import com.intermarche.moninter.domain.product.search.ProductList import com.intermarche.moninter.domain.product.search.Query</ID>
-    <ID>ImportOrdering:Data.kt$import com.intermarche.moninter.domain.order.OrderPlaced import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption.Method import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption.Type import com.intermarche.moninter.domain.order.OrderPlaced.Status import com.intermarche.moninter.domain.order.OrderPlaced.TimeSlot import com.intermarche.moninter.domain.store.Store import com.intermarche.moninter.domain.store.delivery.DeliveryType import java.util.Currency import org.threeten.bp.ZonedDateTime import org.threeten.bp.format.DateTimeFormatter</ID>
-    <ID>ImportOrdering:FileUtils.kt$import android.content.Context import java.io.FileNotFoundException import java.io.InputStream import timber.log.Timber</ID>
-    <ID>ImportOrdering:GasStationRepositoryImpTest.kt$import com.intermarche.moninter.data.cache.Cache import com.intermarche.moninter.data.network.HttpApiFactory import com.intermarche.moninter.data.utils.MockServer import com.intermarche.moninter.domain.gasstation.GasPrice import com.intermarche.moninter.domain.gasstation.GasPrice.Type.E10 import com.intermarche.moninter.domain.gasstation.GasPrice.Type.GAZOLE import com.intermarche.moninter.domain.gasstation.GasPrice.Type.SP95 import com.intermarche.moninter.domain.gasstation.GasPrice.Type.SP98 import com.intermarche.moninter.domain.gasstation.GasPricesForStation import com.intermarche.moninter.domain.gasstation.GasStationRepository import com.intermarche.moninter.utils.any import java.util.Calendar import kotlinx.coroutines.ExperimentalCoroutinesApi import kotlinx.coroutines.test.UnconfinedTestDispatcher import kotlinx.coroutines.test.runTest import okhttp3.mockwebserver.MockResponse import org.junit.Assert import org.junit.Before import org.junit.Rule import org.junit.Test import org.junit.runner.RunWith import org.mockito.BDDMockito.given import org.mockito.Mock import org.mockito.junit.MockitoJUnitRunner</ID>
-    <ID>ImportOrdering:GeolocationRepositoryImpl.kt$import com.intermarche.moninter.data.network.executeSafeApiCall import com.intermarche.moninter.domain.account.Account import com.intermarche.moninter.domain.account.GeolocationRepository import com.intermarche.moninter.domain.account.address.AddressAutoComplete import com.intermarche.moninter.domain.account.address.AddressSupplement import com.intermarche.moninter.domain.account.address.SupplementScope import com.intermarche.moninter.domain.account.defaultCountry import com.intermarche.moninter.domain.store.LatLon import com.intermarche.moninter.domain.store.storeLocator.data.StoreAutoCompleteAddress import java.io.InvalidObjectException import kotlinx.coroutines.CoroutineDispatcher import kotlinx.coroutines.Dispatchers import kotlinx.coroutines.withContext</ID>
-    <ID>ImportOrdering:GlobalNetworkErrorMapper.kt$import com.intermarche.moninter.data.network.ErrorJson import com.intermarche.moninter.data.network.ItmInterceptor import com.intermarche.moninter.data.network.getErrorTextValues import com.intermarche.moninter.domain.BadRequestException import com.intermarche.moninter.domain.BusinessException import com.intermarche.moninter.domain.CommonConflictFoundException import com.intermarche.moninter.domain.ConflictNameSoppingListException import com.intermarche.moninter.domain.NetworkUnavailableException import com.intermarche.moninter.domain.ServiceNotFoundException import com.intermarche.moninter.domain.ServiceUnavailableException import com.intermarche.moninter.domain.UnauthorizedException import com.intermarche.moninter.domain.UnavailableServiceException import com.intermarche.moninter.domain.UnexpectedException import com.intermarche.moninter.domain.UnexpectedHttpException import com.intermarche.moninter.domain.utils.buildGson import java.net.ConnectException import java.net.HttpURLConnection.HTTP_BAD_GATEWAY import java.net.HttpURLConnection.HTTP_BAD_REQUEST import java.net.HttpURLConnection.HTTP_CONFLICT import java.net.HttpURLConnection.HTTP_FORBIDDEN import java.net.HttpURLConnection.HTTP_GATEWAY_TIMEOUT import java.net.HttpURLConnection.HTTP_INTERNAL_ERROR import java.net.HttpURLConnection.HTTP_NOT_FOUND import java.net.HttpURLConnection.HTTP_UNAUTHORIZED import java.net.HttpURLConnection.HTTP_UNAVAILABLE import java.net.SocketTimeoutException import java.net.UnknownHostException import org.json.JSONException import org.json.JSONObject import retrofit2.HttpException</ID>
-    <ID>ImportOrdering:HttpApiFactory.kt$import com.intermarche.moninter.data.BuildConfig import com.intermarche.moninter.domain.utils.buildGson import java.util.concurrent.TimeUnit.SECONDS import okhttp3.OkHttpClient import okhttp3.OkHttpClient.Builder import okhttp3.logging.HttpLoggingInterceptor import okhttp3.logging.HttpLoggingInterceptor.Level.BODY import okhttp3.logging.HttpLoggingInterceptor.Level.NONE import retrofit2.Retrofit import retrofit2.converter.gson.GsonConverterFactory</ID>
-    <ID>ImportOrdering:ItmInterceptor.kt$import androidx.annotation.Keep import com.intermarche.moninter.domain.OnlinePreferences import com.intermarche.moninter.domain.UniqueIdGenerator import com.intermarche.moninter.domain.product.Tracking import com.intermarche.moninter.domain.tools.analytics.partner.PartnerTrackingContextCollector import com.intermarche.moninter.tools.log.ExceptionReporter import com.intermarche.moninter.utils.ZONE_ID_PARIS import java.net.HttpURLConnection import okhttp3.Headers import okhttp3.HttpUrl import okhttp3.Interceptor import okhttp3.Interceptor.Chain import okhttp3.MediaType.Companion.toMediaTypeOrNull import okhttp3.Protocol import okhttp3.Request import okhttp3.Response import okhttp3.ResponseBody.Companion.toResponseBody import org.threeten.bp.ZonedDateTime import org.threeten.bp.format.DateTimeFormatter</ID>
-    <ID>ImportOrdering:Jwt.kt$import android.util.Base64 import java.io.UnsupportedEncodingException import java.nio.charset.Charset import timber.log.Timber</ID>
-    <ID>ImportOrdering:LRUPersistentCache.kt$import com.google.gson.Gson import com.intermarche.moninter.data.util.toSlugify import com.intermarche.moninter.utils.toZonedDateTime import com.jakewharton.disklrucache.DiskLruCache import java.io.InputStreamReader import java.math.BigInteger import java.security.MessageDigest import timber.log.Timber</ID>
-    <ID>ImportOrdering:LocalShoppingCartRepository.kt$import android.annotation.SuppressLint import com.intermarche.moninter.data.cart.DaoCartEventType.CART_SUBSTITUTION import com.intermarche.moninter.data.cart.DaoCartEventType.COMMENT import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY_MKP import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION import com.intermarche.moninter.domain.OnlinePreferences import com.intermarche.moninter.domain.cart.CartEvent import com.intermarche.moninter.domain.cart.CartEventType import com.intermarche.moninter.domain.cart.CartSnapshot import com.intermarche.moninter.domain.cart.CartType import com.intermarche.moninter.domain.cart.CartType.ALL import com.intermarche.moninter.domain.cart.CartType.ITM import com.intermarche.moninter.domain.cart.CartType.MKP import com.intermarche.moninter.domain.cart.CatalogType import com.intermarche.moninter.domain.cart.CatalogType.PDV import com.intermarche.moninter.domain.cart.ElementsForSync import com.intermarche.moninter.domain.cart.ShoppingCart.Item import com.intermarche.moninter.domain.cart.ShoppingCartRepository import com.intermarche.moninter.domain.cart.SnapshotItem import com.intermarche.moninter.domain.cart.SynchronizedItems import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers import com.intermarche.moninter.domain.cart.SynchronizedItems.Empty import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems import com.intermarche.moninter.domain.product.ITM_SELLER_ID import com.intermarche.moninter.domain.product.ITM_SELLER_NAME import com.intermarche.moninter.domain.product.Product import com.intermarche.moninter.domain.product.ProductMarketPlace import com.intermarche.moninter.domain.product.getChosenOffer import com.intermarche.moninter.domain.product.getIdProduct import com.intermarche.moninter.domain.product.isAvailable import com.intermarche.moninter.ext.rx.ItmSchedulers import com.intermarche.moninter.featureflipping.FeatureFlippingConfig import com.intermarche.moninter.tools.log.ExceptionReporter import com.intermarche.moninter.utils.Optional import com.intermarche.moninter.utils.countryLocale import com.intermarche.moninter.utils.empty import com.intermarche.moninter.utils.runSuspendCatching import com.intermarche.moninter.utils.some import com.intermarche.moninter.utils.toEpochMilli import com.intermarche.moninter.utils.toZonedDateTime import com.intermarche.moninter.utils.tuple import io.reactivex.Completable import io.reactivex.Single import io.reactivex.subjects.PublishSubject import java.text.SimpleDateFormat import java.util.Calendar import java.util.concurrent.ConcurrentHashMap import java.util.concurrent.ConcurrentMap import java.util.concurrent.atomic.AtomicReference import kotlinx.coroutines.CoroutineDispatcher import kotlinx.coroutines.Dispatchers import kotlinx.coroutines.flow.MutableSharedFlow import kotlinx.coroutines.rx2.await import kotlinx.coroutines.withContext import org.threeten.bp.ZonedDateTime import timber.log.Timber</ID>
-    <ID>ImportOrdering:LoyaltyApi.kt$import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.IssueCardRequestJson import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.LoyaltyRequestJson import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.ShareStickersRequestJson import io.reactivex.Completable import io.reactivex.Single import retrofit2.Response as HttpResponse import retrofit2.http.Body import retrofit2.http.DELETE import retrofit2.http.GET import retrofit2.http.POST import retrofit2.http.Path</ID>
-    <ID>ImportOrdering:Mapping.kt$import androidx.annotation.Keep import com.intermarche.moninter.data.network.order.OrdersPlacedResponse.OrderPlacedJson import com.intermarche.moninter.data.network.order.OrdersPlacedResponse.OrderPlacedJson.TimeSlotJson import com.intermarche.moninter.data.network.product.toProduct import com.intermarche.moninter.data.network.product.toType import com.intermarche.moninter.data.network.store.firstWord import com.intermarche.moninter.domain.account.Account import com.intermarche.moninter.domain.account.address.UserAddress import com.intermarche.moninter.domain.account.address.UserAddressInfo import com.intermarche.moninter.domain.account.address.UserInfo import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller import com.intermarche.moninter.domain.order.ORDER_STATUS import com.intermarche.moninter.domain.order.ORDER_STATUS.UNKNOWN import com.intermarche.moninter.domain.order.OrderPlaced import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption import com.intermarche.moninter.domain.order.OrderPlaced.Status import com.intermarche.moninter.domain.order.OrderPlaced.TimeSlot import com.intermarche.moninter.domain.order.OrderPlacedPageResult import com.intermarche.moninter.domain.order.OrderPlacedSlot import com.intermarche.moninter.domain.order.OrderPlacedV2 import com.intermarche.moninter.domain.order.OrderPlacedV2Created import com.intermarche.moninter.domain.order.OrderPlacedV2MinimInfo import com.intermarche.moninter.domain.order.ShippingDetails import com.intermarche.moninter.domain.store.delivery.formatDeliveryDatePackages import com.intermarche.moninter.utils.ZONE_ID_PARIS import com.intermarche.moninter.utils.capitalize import com.intermarche.moninter.utils.parseInstantDate import com.intermarche.moninter.utils.toCalendar import com.intermarche.moninter.utils.toZonedDateTime import java.util.Currency import org.threeten.bp.LocalDate import org.threeten.bp.LocalTime import org.threeten.bp.ZonedDateTime import org.threeten.bp.format.DateTimeFormatter</ID>
-    <ID>ImportOrdering:MappingTest.kt$import android.content.SharedPreferences import com.google.common.truth.Truth import com.google.common.truth.Truth.assertThat import com.intermarche.moninter.data.cache.noCache import com.intermarche.moninter.data.network.account.AccountApi import com.intermarche.moninter.data.network.checkout.Data as DeliveryMethodsData import com.intermarche.moninter.data.network.store.StoreJson.CalendarJson import com.intermarche.moninter.data.network.store.StoreJson.ConfigurationStoreJson import com.intermarche.moninter.data.network.store.StoreJson.OpeningJson import com.intermarche.moninter.domain.OnlinePreferences import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24 import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING import com.intermarche.moninter.domain.store.Store.OpeningDay import com.intermarche.moninter.domain.store.Store.TimeSlot import com.intermarche.moninter.featureflipping.FeatureFlippingLocal import com.intermarche.moninter.utils.any import com.intermarche.moninter.utils.given import com.intermarche.moninter.utils.mock import io.reactivex.Single import org.junit.Before import org.junit.Test import org.mockito.ArgumentMatchers.isNull import org.threeten.bp.DayOfWeek.FRIDAY import org.threeten.bp.DayOfWeek.MONDAY import org.threeten.bp.DayOfWeek.SATURDAY import org.threeten.bp.DayOfWeek.SUNDAY import org.threeten.bp.DayOfWeek.THURSDAY import org.threeten.bp.DayOfWeek.TUESDAY import org.threeten.bp.DayOfWeek.WEDNESDAY import org.threeten.bp.LocalTime</ID>
-    <ID>ImportOrdering:MigrationTestHelper.kt$import androidx.room.Room import androidx.room.RoomDatabase.MigrationContainer import androidx.room.migration.bundle.DatabaseBundle import androidx.room.migration.bundle.EntityBundle import androidx.room.migration.bundle.FieldBundle import androidx.room.migration.bundle.ForeignKeyBundle import androidx.room.migration.bundle.IndexBundle import androidx.room.migration.bundle.PrimaryKeyBundle import androidx.room.migration.bundle.SchemaBundle import androidx.room.util.TableInfo import androidx.room.util.TableInfo.Column import androidx.room.util.TableInfo.ForeignKey import androidx.room.util.TableInfo.Index import com.intermarche.moninter.data.local.sqlite.SQLiteMigration import com.intermarche.moninter.data.local.sqlite.toRoomMigration import java.io.Closeable import java.io.File import java.sql.Connection import java.sql.DriverManager import java.sql.ResultSet import java.util.TreeMap import org.junit.rules.ExternalResource</ID>
-    <ID>ImportOrdering:NetworkLoyaltyRepository.kt$import com.google.gson.Gson import com.intermarche.moninter.data.cache.Cache import com.intermarche.moninter.data.network.ErrorJson import com.intermarche.moninter.data.network.executeNoBodyApiResponse import com.intermarche.moninter.data.network.executeSafeApiCall import com.intermarche.moninter.data.network.executeSafeApiResponse import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.IssueCardRequestJson import com.intermarche.moninter.domain.BadRequestException import com.intermarche.moninter.domain.OnlinePreferences import com.intermarche.moninter.domain.ServiceUnavailableException import com.intermarche.moninter.domain.UnexpectedException import com.intermarche.moninter.domain.loyalty.LoyaltyException import com.intermarche.moninter.domain.loyalty.LoyaltyIdentifiers import com.intermarche.moninter.domain.loyalty.LoyaltyRepository import com.intermarche.moninter.domain.loyalty.LoyaltyState import com.intermarche.moninter.domain.loyalty.LoyaltyTosData import com.intermarche.moninter.domain.loyalty.LoyaltyWallet import io.reactivex.Single import io.reactivex.SingleSource import java.net.HttpURLConnection.HTTP_UNAVAILABLE import org.threeten.bp.ZonedDateTime import retrofit2.Response</ID>
-    <ID>ImportOrdering:NetworkOrdersPlacedRepository.kt$import com.intermarche.moninter.data.network.executeSafeApiCall import com.intermarche.moninter.data.network.executeSafeApiResponse import com.intermarche.moninter.domain.order.OrderPlaced import com.intermarche.moninter.domain.order.OrdersPlacedRepository import io.reactivex.Completable import io.reactivex.Single import java.io.InputStream import kotlinx.coroutines.CoroutineDispatcher import kotlinx.coroutines.Dispatchers import kotlinx.coroutines.withContext</ID>
-    <ID>ImportOrdering:NetworkSavRepository.kt$import com.google.gson.Gson import com.intermarche.moninter.data.cache.Cache import com.intermarche.moninter.data.network.store.toStoreAutocomplete import com.intermarche.moninter.domain.sav.ContactFormTheme import com.intermarche.moninter.domain.sav.SavContactFormRequest import com.intermarche.moninter.domain.sav.SavRepository import com.intermarche.moninter.domain.sav.SavTheme import com.intermarche.moninter.domain.sav.SendMessageRequest import com.intermarche.moninter.domain.store.StoreAutocomplete import io.reactivex.Completable import io.reactivex.Single import java.io.InputStream import okhttp3.MediaType.Companion.toMediaTypeOrNull import okhttp3.MultipartBody import okhttp3.RequestBody.Companion.toRequestBody</ID>
-    <ID>ImportOrdering:NetworkShoppingCartSyncerTest.kt$import android.content.SharedPreferences import com.google.common.truth.Truth.assertThat import com.intermarche.moninter.data.network.cart.CartApi import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.ShoppingCartJson import com.intermarche.moninter.data.network.cart.newcart.EventJson.ProductSubstitutionEventJson import com.intermarche.moninter.data.network.cart.newcart.EventJson.QuantityEventJson import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartRequestJson import com.intermarche.moninter.data.network.product.Data import com.intermarche.moninter.data.network.store.Data as StoreData import com.intermarche.moninter.domain.NetworkInfo import com.intermarche.moninter.domain.NetworkInfoStream import com.intermarche.moninter.domain.OnlinePreferences import com.intermarche.moninter.domain.auth.AuthProfile import com.intermarche.moninter.domain.cart.CartEvent import com.intermarche.moninter.domain.cart.CartEventType.QUANTITY import com.intermarche.moninter.domain.cart.CartEventType.SUBSTITUTION import com.intermarche.moninter.domain.cart.CartSnapshot import com.intermarche.moninter.domain.cart.CatalogType.PDV import com.intermarche.moninter.domain.cart.ElementsForSync import com.intermarche.moninter.domain.cart.SnapshotItem import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems import com.intermarche.moninter.domain.product.Product import com.intermarche.moninter.domain.store.user.UserStoresManager import com.intermarche.moninter.domain.tools.analytics.partner.OriginType import com.intermarche.moninter.domain.tools.analytics.partner.PartnerTrackingContextCollector import com.intermarche.moninter.ext.rx.ItmSchedulers import com.intermarche.moninter.ext.rx.initForTests import com.intermarche.moninter.featureflipping.FeatureFlippingConfig import com.intermarche.moninter.featureflipping.FeatureFlippingLocal import com.intermarche.moninter.utils.any import com.intermarche.moninter.utils.argThat import com.intermarche.moninter.utils.eq import com.intermarche.moninter.utils.given import com.intermarche.moninter.utils.inOrder import com.intermarche.moninter.utils.kapture import com.intermarche.moninter.utils.mock import com.intermarche.moninter.utils.never import com.intermarche.moninter.utils.now import com.intermarche.moninter.utils.once import com.intermarche.moninter.utils.times import com.intermarche.moninter.utils.twice import io.reactivex.Single import io.reactivex.subjects.PublishSubject import java.util.concurrent.TimeUnit.MILLISECONDS import org.junit.After import org.junit.Before import org.junit.Test import org.junit.runner.RunWith import org.mockito.ArgumentCaptor import org.mockito.ArgumentMatchers import org.mockito.Mock import org.mockito.Mockito.atMost import org.mockito.Mockito.verify import org.mockito.Mockito.verifyNoInteractions import org.mockito.Mockito.verifyNoMoreInteractions import org.mockito.junit.MockitoJUnitRunner</ID>
-    <ID>ImportOrdering:RemoteConfigApi.kt$import com.google.android.gms.tasks.Tasks import com.google.firebase.remoteconfig.FirebaseRemoteConfig import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract import com.intermarche.moninter.utils.runSuspendCatching import io.reactivex.Observable import java.util.concurrent.TimeUnit import kotlinx.coroutines.CoroutineDispatcher import kotlinx.coroutines.flow.MutableSharedFlow import kotlinx.coroutines.flow.SharedFlow import kotlinx.coroutines.withContext</ID>
-    <ID>ImportOrdering:RxJava2ErrorHandlingCallAdapterFactory.kt$import androidx.annotation.Keep import com.intermarche.moninter.data.network.utils.GlobalNetworkErrorMapper.handleError import io.reactivex.Completable import io.reactivex.Flowable import io.reactivex.Maybe import io.reactivex.Single import java.lang.reflect.Type import retrofit2.Call import retrofit2.CallAdapter import retrofit2.Retrofit import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory</ID>
-    <ID>ImportOrdering:SharedPrefUserLocalStoreRepository.kt$import android.app.Application import android.content.Context import com.google.gson.Gson import com.intermarche.moninter.domain.store.Store import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository import java.util.concurrent.atomic.AtomicReference import timber.log.Timber</ID>
-    <ID>ImportOrdering:UniqueIdGeneratorImp.kt$import android.content.Context import android.content.SharedPreferences import com.google.android.gms.ads.identifier.AdvertisingIdClient import com.intermarche.moninter.domain.UniqueIdGenerator import com.intermarche.moninter.utils.runSuspendCatching import io.reactivex.Single import java.util.UUID import kotlinx.coroutines.CoroutineDispatcher import kotlinx.coroutines.Dispatchers import kotlinx.coroutines.rx2.rxSingle import kotlinx.coroutines.withContext import timber.log.Timber</ID>
-    <ID>Indentation:CartDeliveryResponseJson.kt$CartDeliveryResponseJson.MetaDataJson.VolumeJson$ </ID>
-    <ID>Indentation:CheckoutRequestJson.kt$CheckoutRequestJson.CartJson$ </ID>
-    <ID>Indentation:CheckoutRequestJson.kt$CheckoutRequestJson.CartJson.ItmDeliveryJson$ </ID>
-    <ID>Indentation:IncidentsRepositoryImp.kt$ </ID>
-    <ID>Indentation:ItmDeliveryMapping.kt$ </ID>
-    <ID>Indentation:ItmInterceptor.kt$ItmInterceptor$ </ID>
-    <ID>Indentation:NetworkProductDetailsRepositoryTest.kt$NetworkProductDetailsRepositoryTest$ </ID>
-    <ID>Indentation:NetworkShopRepository.kt$NetworkShopRepository$ </ID>
-    <ID>Indentation:RetailMediaRepositoryImp.kt$RetailMediaRepositoryImp$ </ID>
-    <ID>Indentation:ShopsRequestJson.kt$ShopJson.CategoryJson$ </ID>
-    <ID>Indentation:SmartConsoPreferencesQuestionnaireAnsweredValueJson.kt$SmartConsoPreferencesQuestionnaireAnsweredJson$ </ID>
-    <ID>Indentation:SmartConsoPreferencesQuestionnaireJson.kt$ConsoMieuxPrefsFormJson$ </ID>
-    <ID>Indentation:SmartConsoPreferencesQuestionnaireJson.kt$SmartConsoPreferencesQuestionnaireJson$ </ID>
-    <ID>Indentation:SynchronizeCartResponseJson.kt$SynchronizeCartResponseJson.ShoppingCartJson.CheckoutConflictsJson$ </ID>
-    <ID>Indentation:SynchronizeCartResponseJson.kt$SynchronizeCartResponseJson.ShoppingCartJson.DeliveryJson.PackageJson$ </ID>
-    <ID>Indentation:SynchronizeCartResponseJson.kt$SynchronizeCartResponseJson.ShoppingCartJson.VolumeConflict$ </ID>
     <ID>LargeClass:LocalShoppingCartRepository.kt$LocalShoppingCartRepository : ShoppingCartRepository</ID>
     <ID>LargeClass:LocalShoppingCartRepositoryTest.kt$LocalShoppingCartRepositoryTest</ID>
-    <ID>LongMethod:LocalShoppingCartRepository.kt$LocalShoppingCartRepository$override fun addMkpProductToCart( product: Product, offerId: String, quantityDiff: Int, onSuccess: (() -&gt; Unit)?, isUserConnected: Boolean ): Item</ID>
+    <ID>LongMethod:LocalShoppingCartRepository.kt$LocalShoppingCartRepository$override fun addMkpProductToCart( product: Product, offerId: String, quantityDiff: Int, onSuccess: (() -&gt; Unit)?, isUserConnected: Boolean, ): Item</ID>
     <ID>LongMethod:LocalShoppingCartRepositoryTest.kt$LocalShoppingCartRepositoryTest$@Test fun should_squash_dao_contents_when_set_snapshot_after_sync()</ID>
     <ID>LongMethod:MappingTest.kt$MappingTest$@Test fun should_map_delivery_method_with_null_values()</ID>
+    <ID>LongMethod:MappingTest.kt$MappingTest$@Test fun should_map_pending_pt_balances_with_right_order()</ID>
     <ID>LongMethod:MappingTest.kt$MappingTest$@Test fun should_map_valorization_success()</ID>
     <ID>LongMethod:NetworkProspectusRepositoryTest.kt$NetworkProspectusRepositoryTest$@Test fun should_use_different_keys_for_cache_when_queries_change()</ID>
     <ID>LongMethod:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$@Test fun should_abort_previous_sync_when_starting_new_one_is_connected()</ID>
     <ID>LongMethod:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$@Test fun should_abort_previous_sync_when_starting_new_one_is_not_connected()</ID>
     <ID>LongMethod:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$@Test fun should_call_force_synch_and_save_and_return_valorisation_when_force_sync()</ID>
     <ID>LongMethod:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$@Test fun should_group_and_limit_API_calls_when_multiple_calls_happen_at_the_same_time()</ID>
+    <ID>LongMethod:ProductSearchApiTest.kt$ProductSearchApiTest$@Test fun should_parse_search_response()</ID>
     <ID>LongMethod:ProductSearchApiTest.kt$ProductSearchApiTest$@Test fun should_parse_usual_products_response()</ID>
-    <ID>LongMethod:SmartConsoPresencesRepositoryImp.kt$SmartConsoPresencesRepositoryImp$@SuppressLint("CheckResult") override fun sendSmartConsoPreferencesResponse( accountId: String, questionnaireId: Int, questionnaireAnsweredValue: List&lt;SmartConsoPreferencesAnsweredValue&gt; ): Single&lt;SmartConsoPreferences&gt;</ID>
+    <ID>LongMethod:SmartConsoPresencesRepositoryImp.kt$SmartConsoPresencesRepositoryImp$@SuppressLint("CheckResult") override fun sendSmartConsoPreferencesResponse( accountId: String, questionnaireId: Int, questionnaireAnsweredValue: List&lt;SmartConsoPreferencesAnsweredValue&gt;, ): Single&lt;SmartConsoPreferences&gt;</ID>
     <ID>MagicNumber:FlashSaleJson.kt$200</ID>
     <ID>MagicNumber:GasStationPricesJson.kt$GasStationPricesJson$3</ID>
     <ID>MagicNumber:GasStationPricesJson.kt$GasStationPricesJson$4</ID>
     <ID>MagicNumber:GasStationPricesJson.kt$GasStationPricesJson$5</ID>
     <ID>MagicNumber:GasStationPricesJson.kt$GasStationPricesJson$6</ID>
-    <ID>MagicNumber:ITmMigration_13_14.kt$ITmMigration_13_14$13</ID>
-    <ID>MagicNumber:ITmMigration_13_14.kt$ITmMigration_13_14$14</ID>
-    <ID>MagicNumber:ItmMigration_10_11.kt$ItmMigration_10_11$10</ID>
-    <ID>MagicNumber:ItmMigration_10_11.kt$ItmMigration_10_11$11</ID>
-    <ID>MagicNumber:ItmMigration_11_12.kt$ItmMigration_11_12$11</ID>
-    <ID>MagicNumber:ItmMigration_11_12.kt$ItmMigration_11_12$12</ID>
-    <ID>MagicNumber:ItmMigration_12_13.kt$ItmMigration_12_13$12</ID>
-    <ID>MagicNumber:ItmMigration_12_13.kt$ItmMigration_12_13$13</ID>
-    <ID>MagicNumber:ItmMigration_14_15.kt$ItmMigration_14_15$14</ID>
-    <ID>MagicNumber:ItmMigration_14_15.kt$ItmMigration_14_15$15</ID>
-    <ID>MagicNumber:ItmMigration_15_16.kt$ItmMigration_15_16$15</ID>
-    <ID>MagicNumber:ItmMigration_15_16.kt$ItmMigration_15_16$16</ID>
-    <ID>MagicNumber:ItmMigration_16_17.kt$ItmMigration_16_17$16</ID>
-    <ID>MagicNumber:ItmMigration_16_17.kt$ItmMigration_16_17$17</ID>
-    <ID>MagicNumber:ItmMigration_17_18.kt$ItmMigration_17_18$17</ID>
-    <ID>MagicNumber:ItmMigration_17_18.kt$ItmMigration_17_18$18</ID>
-    <ID>MagicNumber:ItmMigration_18_19.kt$ItmMigration_18_19$18</ID>
-    <ID>MagicNumber:ItmMigration_18_19.kt$ItmMigration_18_19$19</ID>
-    <ID>MagicNumber:ItmMigration_19_20.kt$ItmMigration_19_20$19</ID>
-    <ID>MagicNumber:ItmMigration_19_20.kt$ItmMigration_19_20$20</ID>
-    <ID>MagicNumber:ItmMigration_2_3.kt$ItmMigration_2_3$3</ID>
-    <ID>MagicNumber:ItmMigration_3_4.kt$ItmMigration_3_4$3</ID>
-    <ID>MagicNumber:ItmMigration_3_4.kt$ItmMigration_3_4$4</ID>
-    <ID>MagicNumber:ItmMigration_4_5.kt$ItmMigration_4_5$4</ID>
-    <ID>MagicNumber:ItmMigration_4_5.kt$ItmMigration_4_5$5</ID>
-    <ID>MagicNumber:ItmMigration_5_6.kt$ItmMigration_5_6$5</ID>
-    <ID>MagicNumber:ItmMigration_5_6.kt$ItmMigration_5_6$6</ID>
-    <ID>MagicNumber:ItmMigration_6_7.kt$ItmMigration_6_7$6</ID>
-    <ID>MagicNumber:ItmMigration_6_7.kt$ItmMigration_6_7$7</ID>
-    <ID>MagicNumber:ItmMigration_7_8.kt$ItmMigration_7_8$7</ID>
-    <ID>MagicNumber:ItmMigration_7_8.kt$ItmMigration_7_8$8</ID>
-    <ID>MagicNumber:ItmMigration_8_9.kt$ItmMigration_8_9$8</ID>
-    <ID>MagicNumber:ItmMigration_8_9.kt$ItmMigration_8_9$9</ID>
-    <ID>MagicNumber:ItmMigration_9_10.kt$ItmMigration_9_10$10</ID>
-    <ID>MagicNumber:ItmMigration_9_10.kt$ItmMigration_9_10$9</ID>
+    <ID>MagicNumber:ITmMigration1314.kt$ITmMigration1314$13</ID>
+    <ID>MagicNumber:ITmMigration1314.kt$ITmMigration1314$14</ID>
+    <ID>MagicNumber:ItmMigration1011.kt$ItmMigration1011$10</ID>
+    <ID>MagicNumber:ItmMigration1011.kt$ItmMigration1011$11</ID>
+    <ID>MagicNumber:ItmMigration1112.kt$ItmMigration1112$11</ID>
+    <ID>MagicNumber:ItmMigration1112.kt$ItmMigration1112$12</ID>
+    <ID>MagicNumber:ItmMigration1213.kt$ItmMigration1213$12</ID>
+    <ID>MagicNumber:ItmMigration1213.kt$ItmMigration1213$13</ID>
+    <ID>MagicNumber:ItmMigration1415.kt$ItmMigration1415$14</ID>
+    <ID>MagicNumber:ItmMigration1415.kt$ItmMigration1415$15</ID>
+    <ID>MagicNumber:ItmMigration1516.kt$ItmMigration1516$15</ID>
+    <ID>MagicNumber:ItmMigration1516.kt$ItmMigration1516$16</ID>
+    <ID>MagicNumber:ItmMigration1617.kt$ItmMigration1617$16</ID>
+    <ID>MagicNumber:ItmMigration1617.kt$ItmMigration1617$17</ID>
+    <ID>MagicNumber:ItmMigration1718.kt$ItmMigration1718$17</ID>
+    <ID>MagicNumber:ItmMigration1718.kt$ItmMigration1718$18</ID>
+    <ID>MagicNumber:ItmMigration1819.kt$ItmMigration1819$18</ID>
+    <ID>MagicNumber:ItmMigration1819.kt$ItmMigration1819$19</ID>
+    <ID>MagicNumber:ItmMigration1920.kt$ItmMigration1920$19</ID>
+    <ID>MagicNumber:ItmMigration1920.kt$ItmMigration1920$20</ID>
+    <ID>MagicNumber:ItmMigration23.kt$ItmMigration23$3</ID>
+    <ID>MagicNumber:ItmMigration34.kt$ItmMigration34$3</ID>
+    <ID>MagicNumber:ItmMigration34.kt$ItmMigration34$4</ID>
+    <ID>MagicNumber:ItmMigration45.kt$ItmMigration45$4</ID>
+    <ID>MagicNumber:ItmMigration45.kt$ItmMigration45$5</ID>
+    <ID>MagicNumber:ItmMigration56.kt$ItmMigration56$5</ID>
+    <ID>MagicNumber:ItmMigration56.kt$ItmMigration56$6</ID>
+    <ID>MagicNumber:ItmMigration67.kt$ItmMigration67$6</ID>
+    <ID>MagicNumber:ItmMigration67.kt$ItmMigration67$7</ID>
+    <ID>MagicNumber:ItmMigration78.kt$ItmMigration78$7</ID>
+    <ID>MagicNumber:ItmMigration78.kt$ItmMigration78$8</ID>
+    <ID>MagicNumber:ItmMigration89.kt$ItmMigration89$8</ID>
+    <ID>MagicNumber:ItmMigration89.kt$ItmMigration89$9</ID>
+    <ID>MagicNumber:ItmMigration910.kt$ItmMigration910$10</ID>
+    <ID>MagicNumber:ItmMigration910.kt$ItmMigration910$9</ID>
     <ID>MagicNumber:LRUPersistentCache.kt$LRUPersistentCache$16</ID>
     <ID>MagicNumber:LRUPersistentCache.kt$LRUPersistentCache$63</ID>
     <ID>MagicNumber:LRUPersistentCache.kt$LRUPersistentCache$64</ID>
@@ -278,6 +153,7 @@
     <ID>MagicNumber:Mapping.kt$5</ID>
     <ID>MatchingDeclarationName:ShareStickersResquestJson.kt$ShareStickersRequestJson</ID>
     <ID>MaxLineLength:AddToCartRulesJson.kt$if</ID>
+    <ID>MaxLineLength:CoroutineRetrofitExtension.kt$suspend</ID>
     <ID>MaxLineLength:Data.kt$Data.Domain$"https://catalogue-assets-inte.oneplace.neo9-solutions.fr/media/image/5d10fff278672db4a63cbd21/d3da70c959c14688860ad604b6451343"</ID>
     <ID>MaxLineLength:Data.kt$Data.Domain$"https://catalogue-assets-inte.oneplace.neo9-solutions.fr/media/image/5d10fff2a2b251799bb92279/1c1ec46a4dd4467bb97b530e4bd96f46"</ID>
     <ID>MaxLineLength:Data.kt$Data.Domain$"https://catalogue-assets-inte.oneplace.neo9-solutions.fr/media/image/5d10fff2b13dbc40b6ea0122/4d7194bb9db244849e5652eafee539db"</ID>
@@ -302,10 +178,10 @@
     <ID>MaxLineLength:Data.kt$Data.Json$shopHeader = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header12552.png"</ID>
     <ID>MaxLineLength:Data.kt$Data.Json$shopHeader = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header9725.png"</ID>
     <ID>MaxLineLength:IntermarcheOnlinePreferences.kt$IntermarcheOnlinePreferences$filterValues?.joinToString(separator = ANIMATION_CONSENT_KEY_DELIMITER) + "$ANIMATION_CONSENT_KEY_DELIMITER$newValue"</ID>
-    <ID>MaxLineLength:ItmMigration_10_11.kt$ItmMigration_10_11$"CREATE TABLE IF NOT EXISTS 'dao_cart_event' ('product_id' TEXT NOT NULL, 'private_data' TEXT NOT NULL, 'product_json' TEXT NOT NULL, 'quantity' INTEGER NOT NULL, 'accept_substitution' INTEGER NOT NULL, 'type' TEXT NOT NULL, 'date' INTEGER NOT NULL, 'id' INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL)"</ID>
-    <ID>MaxLineLength:ItmMigration_1_2.kt$ItmMigration_1_2$add("CREATE INDEX `index_product_category_parent_category_id` ON `product_category` (`parent_category_id`)")</ID>
-    <ID>MaxLineLength:ItmMigration_1_2.kt$ItmMigration_1_2$add("CREATE TABLE IF NOT EXISTS `product_category` (`category_id` INTEGER NOT NULL, `name` TEXT NOT NULL, `image_url` TEXT, `product_count` INTEGER NOT NULL, `has_children` INTEGER NOT NULL, `parent_category_id` INTEGER, `sequence` INTEGER NOT NULL, PRIMARY KEY(`category_id`), FOREIGN KEY(`parent_category_id`) REFERENCES `product_category`(`category_id`) ON UPDATE NO ACTION ON DELETE NO ACTION )")</ID>
-    <ID>MaxLineLength:ItmMigration_8_9.kt$ItmMigration_8_9$" acceptsSubstitution INTEGER NOT NULL,"</ID>
+    <ID>MaxLineLength:ItmMigration1011.kt$ItmMigration1011$"CREATE TABLE IF NOT EXISTS 'dao_cart_event' ('product_id' TEXT NOT NULL, 'private_data' TEXT NOT NULL, 'product_json' TEXT NOT NULL, 'quantity' INTEGER NOT NULL, 'accept_substitution' INTEGER NOT NULL, 'type' TEXT NOT NULL, 'date' INTEGER NOT NULL, 'id' INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL)"</ID>
+    <ID>MaxLineLength:ItmMigration12.kt$ItmMigration12$add("CREATE INDEX `index_product_category_parent_category_id` ON `product_category` (`parent_category_id`)")</ID>
+    <ID>MaxLineLength:ItmMigration12.kt$ItmMigration12$add("CREATE TABLE IF NOT EXISTS `product_category` (`category_id` INTEGER NOT NULL, `name` TEXT NOT NULL, `image_url` TEXT, `product_count` INTEGER NOT NULL, `has_children` INTEGER NOT NULL, `parent_category_id` INTEGER, `sequence` INTEGER NOT NULL, PRIMARY KEY(`category_id`), FOREIGN KEY(`parent_category_id`) REFERENCES `product_category`(`category_id`) ON UPDATE NO ACTION ON DELETE NO ACTION )")</ID>
+    <ID>MaxLineLength:ItmMigration89.kt$ItmMigration89$" acceptsSubstitution INTEGER NOT NULL,"</ID>
     <ID>MaxLineLength:LRUPersistentCache.kt$LRUPersistentCache$"LRU cache for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key') seems to be corrupted and will be deleted"</ID>
     <ID>MaxLineLength:LRUPersistentCache.kt$LRUPersistentCache$?:</ID>
     <ID>MaxLineLength:LRUPersistentCache.kt$LRUPersistentCache$Timber.d("LRU cache for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key') was removed because ttl was expired (${expiration.toZonedDateTime()})")</ID>
@@ -347,6 +223,7 @@
     <ID>MaxLineLength:ProductSearchApiTest.kt$ProductSearchApiTest$"http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/E40EB69A4A04D12619C366068D966ACD.jpg"</ID>
     <ID>MaxLineLength:RemoteHomeRowRepoImpl.kt$RemoteHomeRowRepoImpl$override</ID>
     <ID>MaxLineLength:SmartConsoPresencesRepositoryImp.kt$SmartConsoPresencesRepositoryImp$// Empty list from server means our local saved answers are not up to date, and we need to delete them</ID>
+    <ID>MaximumLineLength:AccountApi.kt$AccountApi$ </ID>
     <ID>MaximumLineLength:AccountMappingTest.kt$AccountMappingTest$ </ID>
     <ID>MaximumLineLength:AddToCartRulesJson.kt$ </ID>
     <ID>MaximumLineLength:CartDeliveryResponseJson.kt$CartDeliveryResponseJson.CartResponseJson$ </ID>
@@ -357,16 +234,18 @@
     <ID>MaximumLineLength:CartDeliveryResponseJson.kt$CartDeliveryResponseJson.PackageJson$ </ID>
     <ID>MaximumLineLength:CartsSyncerJobsRepositoryImpl.kt$CartsSyncerJobsRepositoryImpl$ </ID>
     <ID>MaximumLineLength:ConsumerPromotionProductRepositoryImpl.kt$ConsumerPromotionProductRepositoryImpl$ </ID>
+    <ID>MaximumLineLength:CoroutineRetrofitExtension.kt$suspend</ID>
     <ID>MaximumLineLength:Data.kt$Data.Domain$ </ID>
     <ID>MaximumLineLength:Data.kt$Data.Json$ </ID>
     <ID>MaximumLineLength:DeliveryMapping.kt$ </ID>
     <ID>MaximumLineLength:IntermarcheOnlinePreferences.kt$IntermarcheOnlinePreferences$ </ID>
     <ID>MaximumLineLength:ItmDeliveryMapping.kt$ </ID>
+    <ID>MaximumLineLength:ItmDeliveryMapping.kt$internal</ID>
     <ID>MaximumLineLength:ItmDeliveryMapping.kt$private</ID>
     <ID>MaximumLineLength:ItmInterceptor.kt$ItmInterceptor$ </ID>
-    <ID>MaximumLineLength:ItmMigration_10_11.kt$ItmMigration_10_11$ </ID>
-    <ID>MaximumLineLength:ItmMigration_1_2.kt$ItmMigration_1_2$ </ID>
-    <ID>MaximumLineLength:ItmMigration_8_9.kt$ItmMigration_8_9$ </ID>
+    <ID>MaximumLineLength:ItmMigration1011.kt$ItmMigration1011$ </ID>
+    <ID>MaximumLineLength:ItmMigration12.kt$ItmMigration12$ </ID>
+    <ID>MaximumLineLength:ItmMigration89.kt$ItmMigration89$ </ID>
     <ID>MaximumLineLength:LRUPersistentCache.kt$LRUPersistentCache$ </ID>
     <ID>MaximumLineLength:LocalShoppingCartDao.kt$LocalShoppingCartDao$ </ID>
     <ID>MaximumLineLength:LocalShoppingCartDao.kt$ShoppingCartItemsDao$ </ID>
@@ -392,8 +271,6 @@
     <ID>MaximumLineLength:NetworkShopRepositoryTest.kt$NetworkShopRepositoryTest$ </ID>
     <ID>MaximumLineLength:NetworkShoppingCartSyncer.kt$NetworkShoppingCartSyncer$ </ID>
     <ID>MaximumLineLength:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$ </ID>
-    <ID>MaximumLineLength:NetworkUserAddressesRepository.kt$NetworkUserAddressesRepository$ </ID>
-    <ID>MaximumLineLength:NetworkUserAddressesRepositoryTest.kt$NetworkUserAddressesRepositoryTest$ </ID>
     <ID>MaximumLineLength:OrderErrorMapperTest.kt$OrderErrorMapperTest$ </ID>
     <ID>MaximumLineLength:PaymentApi.kt$PaymentApi$ </ID>
     <ID>MaximumLineLength:ProductCategoryDao.kt$ProductCategoryDao$ </ID>
@@ -410,15 +287,16 @@
     <ID>MaximumLineLength:ServerCartsRepositoryImplTest.kt$ServerCartsRepositoryImplTest$ </ID>
     <ID>MaximumLineLength:ShopAnimationsNetworkRepositoryTest.kt$ShopAnimationsNetworkRepositoryTest$ </ID>
     <ID>MaximumLineLength:SmartConsoPreferencesQuestionnaireDao.kt$SmartConsoPreferencesQuestionnaireDao$ </ID>
-    <ID>MaximumLineLength:SmartConsoPreferencesQuestionnaireRepositoryImp.kt$SmartConsoPreferencesQuestionnaireRepositoryImp$ </ID>
     <ID>MaximumLineLength:SmartConsoPresencesRepositoryImp.kt$SmartConsoPresencesRepositoryImp$ </ID>
     <ID>MayBeConst:NetworkLoyaltyRepository.kt$NetworkLoyaltyRepository.Companion$private val LOYALTY_INFO_ENDPOINT_MAINSTREAM = "loyalty_card/infos"</ID>
     <ID>MemberNameEqualsClassName:MemoDatabase.kt$MemoDatabase$abstract fun memoDatabase(): MemoDao</ID>
-    <ID>ModifierListSpacing:MonInterDatabase.kt$MonInterDatabase$@TypeConverters( Converters::class, DaoCartEventTypeConverters::class, DaoCatalogTypeConverters::class, ContributionTileTypeConverter::class ) @Database( entities = [ ProductCategoryEntity::class, ConfigEntity::class, UserQuery::class, DaoCartEvent::class ], version = MonInterDatabase.VERSION ) abstract</ID>
-    <ID>NestedBlockDepth:MigrationTestHelper.kt$MigrationHelper$private fun validateMigration( expectedDatabase: DatabaseBundle, validateDroppedTables: Boolean )</ID>
+    <ID>NestedBlockDepth:MigrationTestHelper.kt$MigrationHelper$private fun validateMigration( expectedDatabase: DatabaseBundle, validateDroppedTables: Boolean, )</ID>
     <ID>NestedBlockDepth:OrderErrorMapper.kt$OrderErrorMapper$override fun getErrorFromException(throwable: Throwable): Throwable</ID>
-    <ID>NoSemicolons:LocalShoppingCartDao.kt$DaoCartEventType.CART_SUBSTITUTION$;</ID>
+    <ID>ParameterListWrapping:AccountApi.kt$AccountApi$(@Body meansOfPaymentRequestJson: MeansOfPaymentRequestJson)</ID>
     <ID>ParameterListWrapping:ConsumerPromotionProductRepositoryImpl.kt$ConsumerPromotionProductRepositoryImpl$(customerId: String)</ID>
+    <ID>ParameterListWrapping:CoroutineRetrofitExtension.kt$(crossinline apiResponse: suspend () -&gt; Response&lt;T&gt;)</ID>
+    <ID>ParameterListWrapping:CoroutineRetrofitExtension.kt$(crossinline apiResponse: suspend () -&gt; Response&lt;Unit&gt;)</ID>
+    <ID>ParameterListWrapping:Mapping.kt$(features: ProductFeaturesJson?)</ID>
     <ID>ParameterListWrapping:NetworkLoyaltyRepository.kt$NetworkLoyaltyRepository$(response: Response&lt;LoyaltyResponseExtendedJson&gt;)</ID>
     <ID>ParameterListWrapping:PaymentApi.kt$PaymentApi$(@Body orderValidationRequestBody: OrderValidationRequestBody)</ID>
     <ID>ParameterListWrapping:ProspectusITMApi.kt$ProspectusITMApi$(@Path("storeId") storeId: String)</ID>
@@ -431,10 +309,6 @@
     <ID>ReturnCount:NetworkNewsletterService.kt$NetworkNewsletterService$override fun updateNewsletterIfNecessary(options: NewsletterOptions): Completable</ID>
     <ID>ReturnCount:OrderErrorMapper.kt$OrderErrorMapper$override fun getErrorFromException(throwable: Throwable): Throwable</ID>
     <ID>ReturnCount:ProductSearchFilterJson.kt$ProductSearchFilterJson$fun isEqualsTo(other: Any?): Boolean</ID>
-    <ID>SerialVersionUIDInSerializableClass:PDMJsonParser.kt$TagAnalyticsResponseJson$FieldJson : Serializable</ID>
-    <ID>SerialVersionUIDInSerializableClass:PDMJsonParser.kt$TagAnalyticsResponseJson$ParamJson : Serializable</ID>
-    <ID>SerialVersionUIDInSerializableClass:PDMJsonParser.kt$TagAnalyticsResponseJson$ScreenTAG : Serializable</ID>
-    <ID>SerialVersionUIDInSerializableClass:PDMJsonParser.kt$TagAnalyticsResponseJson$ValueJson : Serializable</ID>
     <ID>SpreadOperator:SmartConsoPresencesRepositoryImp.kt$SmartConsoPresencesRepositoryImp$(*arrayItem)</ID>
     <ID>SpreadOperator:SmartConsoPresencesRepositoryImp.kt$SmartConsoPresencesRepositoryImp$(*it.toTypedArray())</ID>
     <ID>SpreadOperator:UserMemoRepositoryImp.kt$UserMemoRepositoryImp$(*memoItems.map { it.toEntity() }.toTypedArray())</ID>
@@ -477,18 +351,18 @@
     <ID>UnusedPrivateProperty:Mapping.kt$private const val STATUS_CARD_FAILED = 10</ID>
     <ID>UnusedPrivateProperty:Mapping.kt$private const val STATUS_CARD_OK = 2</ID>
     <ID>UnusedPrivateProperty:Mapping.kt$private const val STATUS_UP_TO_DATE = "validated"</ID>
-    <ID>UnusedPrivateProperty:MappingTest.kt$MappingTest$private val cartItem = ShoppingCart.Item( product, 12, product.isSubstitutable, true )</ID>
+    <ID>UnusedPrivateProperty:MappingTest.kt$MappingTest$private val cartItem = ShoppingCart.Item( product, 12, product.isSubstitutable, true, )</ID>
     <ID>UnusedPrivateProperty:OrderRepositoryImpl.kt$OrderRepositoryImpl$private val gson: Gson</ID>
     <ID>UnusedPrivateProperty:SharedPrefUserLocalStoreRepositoryTest.kt$SharedPrefUserLocalStoreRepositoryTest$i</ID>
     <ID>UseDataClass:UserAddressesJson.kt$UserAddressesJson</ID>
     <ID>UseDataClass:UserAddressesJson.kt$UserAddressesJson$UserAddressJson</ID>
     <ID>UseDataClass:UserAddressesJson.kt$UserAddressesJson$ValidityJson</ID>
-    <ID>UseLet:GameSessionResponseJson.kt$if (chanceId != null) { GameSessionChance(chanceId) } else null</ID>
-    <ID>UseLet:Mapping.kt$if (dateTime != null) ZonedDateTime.parse(dateTime, DateTimeFormatter.ISO_OFFSET_DATE_TIME) else null</ID>
-    <ID>UseLet:Mapping.kt$if (shippingDetails != null) { OrderPlacedV2Created( id = id, seller = CartSeller(id = seller.id, name = seller.name), itemCount = items.size, amount = amount, createdDate = createdDateFormatted, status = statusParsed, shippingDetails = shippingDetails, items = items.map { it.toItemMKP() }, billingAddress = billingAddress, shippingAddress = shippingAddress, invoices = invoiceList?.map { it.toDomain() } ?: emptyList(), sellerRating = sellerRating?.grade ) } else { null }</ID>
+    <ID>UseLet:GameSessionResponseJson.kt$if (chanceId != null) { GameSessionChance(chanceId) } else { null }</ID>
+    <ID>UseLet:Mapping.kt$if (dateTime != null) { ZonedDateTime.parse(dateTime, DateTimeFormatter.ISO_OFFSET_DATE_TIME) } else { null }</ID>
+    <ID>UseLet:Mapping.kt$if (shippingDetails != null) { OrderPlacedV2Created( id = id, seller = CartSeller(id = seller.id, name = seller.name), itemCount = items.size, amount = amount, createdDate = createdDateFormatted, status = statusParsed, shippingDetails = shippingDetails, items = items.map { it.toItemMKP() }, billingAddress = billingAddress, shippingAddress = shippingAddress, invoices = invoiceList?.map { it.toDomain() } ?: emptyList(), sellerRating = sellerRating?.grade, ) } else { null }</ID>
     <ID>UseLet:Mapping.kt$if (type != null) Query.Filter(id.toString(), type, name, productCount) else null</ID>
-    <ID>UseLet:OnboardingTemplatesJson.kt$OnboardingTemplatesJson.PageButtonJson$if (label != null) { OnboardingTemplates.PageButton(label = label, deeplink = action) } else null</ID>
-    <ID>UseLet:ResetPasswordRepositoryImp.kt$if (errorBody != null) { gson.fromJson(errorBody, ErrorJson::class.java).errors?.firstOrNull()?.code } else null</ID>
+    <ID>UseLet:OnboardingTemplatesJson.kt$OnboardingTemplatesJson.PageButtonJson$if (label != null) { OnboardingTemplates.PageButton(label = label, deeplink = action) } else { null }</ID>
+    <ID>UseLet:ResetPasswordRepositoryImp.kt$if (errorBody != null) { gson.fromJson(errorBody, ErrorJson::class.java).errors?.firstOrNull()?.code } else { null }</ID>
     <ID>UseLet:SellerOffersRequestJson.kt$if (formattedSortCriteria != null) { sortOrder.toJson() } else { null }</ID>
     <ID>UseRequire:Mapping.kt$throw IllegalArgumentException("Unparseable time $this")</ID>
     <ID>VariableNaming:SharedPreferenceOnboardingRepository.kt$SharedPreferenceOnboardingRepository$private val SHARED_PREFS_HIGHLIGHT = "sharedprefs_highlight"</ID>

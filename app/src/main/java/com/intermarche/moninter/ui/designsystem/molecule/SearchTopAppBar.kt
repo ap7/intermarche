@@ -65,7 +65,7 @@ fun AppBarSearchViewInteractiveExpanded(
             Row(
                 modifier = Modifier
                     .fillMaxHeight(),
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 SearchTextField(
                     modifier = Modifier.focusRequester(focusRequester),
@@ -76,7 +76,7 @@ fun AppBarSearchViewInteractiveExpanded(
                     enabled = enabled,
                     singleLine = true,
                     keyboardOptions = keyboardOptions,
-                    keyboardActions = keyboardActions
+                    keyboardActions = keyboardActions,
                 )
 
                 if (enabled) {
@@ -99,10 +99,11 @@ fun AppBarSearchExpanded(
     placeholderText: String = "",
     onSearchRequest: () -> Unit = {},
     onScanBarCodeRequest: () -> Unit = {},
-    searchModifier: Modifier = Modifier
+    searchModifier: Modifier = Modifier,
 ) {
     BaseTopAppBarRoundSearch(
-        modifier = modifier, onClick = onSearchRequest
+        modifier = modifier,
+        onClick = onSearchRequest,
     ) {
         CompositionLocalProvider(LocalMinimumTouchTargetEnforcement provides false) {
             Row(
@@ -110,23 +111,23 @@ fun AppBarSearchExpanded(
                     .fillMaxHeight()
                     .fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.End
+                horizontalArrangement = Arrangement.End,
             ) {
                 SearchTextField(
                     modifier = Modifier
                         .weight(1f),
                     value = searchText,
                     hintText = placeholderText,
-                    enabled = false
+                    enabled = false,
                 )
                 ItmDivider(
                     modifier = Modifier
                         .fillMaxHeight()
-                        .width(1.dp)
+                        .width(1.dp),
                 )
                 IconButton(
                     modifier = Modifier,
-                    onClick = onScanBarCodeRequest
+                    onClick = onScanBarCodeRequest,
                 ) {
                     Icon(
                         modifier = Modifier.size(24.dp),
@@ -143,7 +144,7 @@ fun AppBarSearchExpanded(
 fun BaseTopAppBarRoundSearch(
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {},
-    content: @Composable () -> Unit = {}
+    content: @Composable () -> Unit = {},
 ) {
     Surface(
         modifier = modifier
@@ -153,7 +154,7 @@ fun BaseTopAppBarRoundSearch(
         shadowElevation = AppBarDefaults.TopAppBarElevation,
         color = ItmColors.white,
         shape = RoundedCornerShape(SEARCH_ROUND_CORNER_PERCENT),
-        border = BorderStroke(width = 1.dp, color = ItmColors.outline)
+        border = BorderStroke(width = 1.dp, color = ItmColors.outline),
     ) {
         Box(
             modifier = Modifier
@@ -163,7 +164,7 @@ fun BaseTopAppBarRoundSearch(
                     onClick()
                 }
                 .padding(horizontal = 8.dp),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             content()
         }
@@ -179,7 +180,7 @@ fun SearchTopAppBarExpandedPreview() {
             modifier = Modifier
                 .fillMaxSize()
                 .background(ItmColors.blueGrey),
-            verticalArrangement = Arrangement.spacedBy(24.dp)
+            verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
             Box(
                 modifier = Modifier
@@ -208,7 +209,8 @@ fun SearchTopAppBarExpandedPreview() {
                     .padding(8.dp),
             ) {
                 AppBarSearchViewInteractiveExpanded(
-                    placeholderText = "Lait, chocolas", enabled = false
+                    placeholderText = "Lait, chocolas",
+                    enabled = false,
                 )
             }
 
@@ -247,7 +249,7 @@ fun SearchTopAppBarExpandedPreview() {
                 Row(
                     modifier = Modifier.fillMaxSize(),
                     horizontalArrangement = Arrangement.End,
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     AppBarSearchExpanded(
                         Modifier
@@ -258,7 +260,7 @@ fun SearchTopAppBarExpandedPreview() {
 
                     CompositionLocalProvider(LocalMinimumTouchTargetEnforcement provides false) {
                         IconButton(
-                            onClick = { }
+                            onClick = { },
                         ) {
                             Icon(
                                 modifier = Modifier.size(24.dp),
@@ -269,7 +271,7 @@ fun SearchTopAppBarExpandedPreview() {
                     }
 
                     IconButton(
-                        onClick = { }
+                        onClick = { },
                     ) {
                         Icon(
                             modifier = Modifier.size(24.dp),

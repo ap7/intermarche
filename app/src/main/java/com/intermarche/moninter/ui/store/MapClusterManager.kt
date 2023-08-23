@@ -11,7 +11,7 @@ import com.intermarche.moninter.ui.store.StoreCellLayout.Model
 
 class MapClusterManager(
     private val context: Context,
-    private val map: GoogleMap
+    private val map: GoogleMap,
 ) : ClusterManager<StoreClusterItem>(context, map), OnClusterItemClickListener<StoreClusterItem> {
 
     private var lastSelectedClusterItem: StoreClusterItem? = null
@@ -39,7 +39,7 @@ class MapClusterManager(
 
         lastSelectedMarker = map.addMarker(
             MarkerOptions().icon(item, selected = true, context = context)
-                .position(item.position)
+                .position(item.position),
         )
         lastSelectedMarker?.tag = item.store
         lastSelectedClusterItem = item
@@ -80,7 +80,7 @@ class MapClusterManager(
     fun addMarker(latLng: LatLng, isEcommerceOnly: Boolean) {
         map.addMarker(
             MarkerOptions().icon(if (isEcommerceOnly) ICON_ECOMMERCE_ONLY else ICON_STORE, context)
-                .position(latLng)
+                .position(latLng),
         )
     }
 }

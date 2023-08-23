@@ -66,7 +66,7 @@ fun setTextResource(
     stringRes: Int?,
     args: Array<Any?>?,
     isPlural: Boolean?,
-    textStringValue: String?
+    textStringValue: String?,
 ) {
     if (stringRes == null && textStringValue == null) return
     val stringRes = stringRes ?: 0
@@ -115,7 +115,7 @@ fun setImagesAsText(view: TextView, images: List<Int>?) {
     "drawableTint", "drawableTintRes",
     "totalPaddingStart", "totalPaddingTop", "totalPaddingEnd", "totalPaddingBottom",
     "drawableStartWidthDp", "drawableTopHeightDp", "drawableEndWidthDp", "drawableBottomHeightDp",
-    requireAll = false
+    requireAll = false,
 )
 fun drawableRes(
     view: TextView,
@@ -132,7 +132,7 @@ fun drawableRes(
     drawableStartWidthDp: Int?,
     drawableTopHeightDp: Int?,
     drawableEndWidthDp: Int?,
-    drawableBottomHeightDp: Int?
+    drawableBottomHeightDp: Int?,
 ) {
     try {
         val drawables = listOf(start, top, end, bottom).map { drawble ->
@@ -143,7 +143,7 @@ fun drawableRes(
         drawable(
             view, drawables[0], drawables[1], drawables[2], drawables[3], color, colorRes,
             totalPaddingStart, totalPaddingTop, totalPaddingEnd, totalPaddingBottom,
-            drawableStartWidthDp, drawableTopHeightDp, drawableEndWidthDp, drawableBottomHeightDp
+            drawableStartWidthDp, drawableTopHeightDp, drawableEndWidthDp, drawableBottomHeightDp,
         )
     } catch (e: Exception) {
         Timber.e(e)
@@ -155,7 +155,7 @@ fun drawableRes(
     "drawableTint", "drawableTintRes",
     "totalPaddingStart", "totalPaddingTop", "totalPaddingEnd", "totalPaddingBottom",
     "drawableStartWidthDp", "drawableTopHeightDp", "drawableEndWidthDp", "drawableBottomHeightDp",
-    requireAll = false
+    requireAll = false,
 )
 fun drawable(
     view: TextView,
@@ -172,7 +172,7 @@ fun drawable(
     drawableStartWidthDp: Int?,
     drawableTopHeightDp: Int?,
     drawableEndWidthDp: Int?,
-    drawableBottomHeightDp: Int?
+    drawableBottomHeightDp: Int?,
 ) {
     val drawables = mutableListOf(start, top, end, bottom)
     val paddings =
@@ -205,7 +205,10 @@ fun drawable(
 
     view.setPadding(paddings[0], paddings[1], paddings[2], paddings[3])
     view.setCompoundDrawablesRelativeWithIntrinsicBounds(
-        drawables[0], drawables[1], drawables[2], drawables[3]
+        drawables[0],
+        drawables[1],
+        drawables[2],
+        drawables[3],
     )
 }
 
@@ -213,12 +216,12 @@ private fun getBitmap(
     context: Context,
     drawable: Drawable,
     desireWidth: Int? = null,
-    desireHeight: Int? = null
+    desireHeight: Int? = null,
 ): Bitmap? {
     val bitmap = Bitmap.createBitmap(
         desireWidth ?: drawable.intrinsicWidth,
         desireHeight ?: drawable.intrinsicHeight,
-        Bitmap.Config.ARGB_8888
+        Bitmap.Config.ARGB_8888,
     )
     val canvas = Canvas(bitmap)
     drawable.setBounds(0, 0, canvas.width, canvas.height)
@@ -248,8 +251,8 @@ fun setTextViewFlags(view: TextView, strikeThrough: Boolean) {
     BindingMethod(
         type = TextView::class,
         attribute = "maxLines",
-        method = "setMaxLines"
-    )
+        method = "setMaxLines",
+    ),
 )
 class TextViewExtensionsExtensions
 
@@ -260,13 +263,13 @@ fun setStyleResource(view: TextView, resourceString: String) {
             view.context.resources.getIdentifier(
                 resourceString,
                 "style",
-                view.context.packageName
-            )
+                view.context.packageName,
+            ),
         )
     } else {
         view.setTextAppearance(
             view.context,
-            view.context.resources.getIdentifier(resourceString, "style", view.context.packageName)
+            view.context.resources.getIdentifier(resourceString, "style", view.context.packageName),
         )
     }
 }
@@ -276,11 +279,15 @@ fun setPrice(view: TextView, price: Double?, specialMention: Boolean?) {
     var priceText: String = ""
     if (price != null) {
         priceText =
-            if (price == 0.0) view.context.getString(R.string.gratuit) else PriceFormatter.format(
-                countryLocale,
-                currency = currency,
-                price = price
-            )
+            if (price == 0.0) {
+                view.context.getString(R.string.gratuit)
+            } else {
+                PriceFormatter.format(
+                    countryLocale,
+                    currency = currency,
+                    price = price,
+                )
+            }
     }
     if (specialMention != null && specialMention) {
         priceText = "$priceText*"
@@ -293,11 +300,15 @@ fun setPriceWithFormat(view: TextView, price: Double?) {
     var priceText: String = ""
     if (price != null) {
         priceText =
-            if (price == 0.0) view.context.getString(R.string.gratuit) else PriceFormatter.format(
-                countryLocale,
-                currency = currency,
-                price = price
-            )
+            if (price == 0.0) {
+                view.context.getString(R.string.gratuit)
+            } else {
+                PriceFormatter.format(
+                    countryLocale,
+                    currency = currency,
+                    price = price,
+                )
+            }
     }
     view.wording = priceText
 }
@@ -342,7 +353,7 @@ fun setTextHtml(textView: TextView, textHtml: String?) {
             ItmLinkSpan(),
             spannable.getSpanStart(urlSpan),
             spannable.getSpanEnd(urlSpan),
-            0
+            0,
         )
     }
     textView.text = spannable

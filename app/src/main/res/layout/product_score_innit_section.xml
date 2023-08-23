@@ -9,7 +9,7 @@
             name="model"
             type="com.intermarche.moninter.ui.product.ScoreInnitViewModel" />
 
-        <import type="com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE" />
+        <import type="com.intermarche.moninter.domain.product.details.ScoreInnitType" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -244,7 +244,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/value_8dp"
-                            android:text="@{model.scoreInnitType==SCORE_INNIT_TYPE.STANDARD?@string/socre_standard :@string/socre_custom}"
+                            android:text="@{model.scoreInnitType==ScoreInnitType.STANDARD?@string/socre_standard :@string/socre_custom}"
                             android:textColor="@color/default_text_color"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toStartOf="@+id/anchor_title"
@@ -353,7 +353,7 @@
                         android:padding="@dimen/value_4dp" />
 
                     <LinearLayout
-                        visible="@{model.productScoreInnit.bio &amp;&amp; model.scoreInnitType==SCORE_INNIT_TYPE.STANDARD}"
+                        visible="@{model.productScoreInnit.bio &amp;&amp; model.scoreInnitType==ScoreInnitType.STANDARD}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/value_8dp"
@@ -476,7 +476,7 @@
                             android:layout_marginTop="@dimen/value_24dp"
                             android:onClick="@{model::goToSmartConsoPreferencesClicked}"
                             android:paddingHorizontal="@dimen/value_32dp"
-                            android:text="@{model.scoreInnitType == SCORE_INNIT_TYPE.CUSTOM ? @string/conso_mieux_reports_questionnaire_fill_cta_perso : @string/conso_mieux_reports_questionnaire_fill_cta_standard}"
+                            android:text="@{model.scoreInnitType == ScoreInnitType.CUSTOM ? @string/conso_mieux_reports_questionnaire_fill_cta_perso : @string/conso_mieux_reports_questionnaire_fill_cta_standard}"
                             app:layout_constraintLeft_toLeftOf="parent"
                             app:layout_constraintRight_toRightOf="parent"
                             app:layout_constraintTop_toBottomOf="@id/text_innit_incentive"

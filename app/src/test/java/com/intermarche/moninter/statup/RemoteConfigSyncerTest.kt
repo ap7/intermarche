@@ -5,7 +5,7 @@ import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteO
 import com.intermarche.moninter.domain.wording.WordingRepository
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.featureflipping.FeatureFlippingRepository
-import com.intermarche.moninter.i_annotation.Feature
+import com.intermarche.moninter.iannotation.Feature
 import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.utils.CoroutinesTestRule
@@ -53,15 +53,15 @@ class RemoteConfigSyncerTest {
     fun `doSync calls the expected functions`() = runTest(testDispatcher) {
         val remoteConfigSyncer = RemoteConfigSyncer(
             featureFlippingRepository,
-            getRemoteOrderStatusConfigUseCase
+            getRemoteOrderStatusConfigUseCase,
         )
 
         given(featureFlippingRepository.fetchAppFeatures()).willReturn(
             Observable.just(
                 listOf(
-                    Feature("id_test", name = "test", isEnabled = true)
-                )
-            )
+                    Feature("id_test", name = "test", isEnabled = true),
+                ),
+            ),
         )
 
         // Call the function under test

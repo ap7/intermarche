@@ -37,14 +37,14 @@ class LoyaltyAdvantagesActivity : BaseActivity(R.layout.generic_activity_nocart_
                     tagManager.tagEvent(
                         getString(R.string.interaction_loyalty_new_card),
                         getString(R.string.op_card),
-                        eventPageName = getString(R.string.screen_sscard_has_card_choice)
+                        eventPageName = getString(R.string.screen_sscard_has_card_choice),
                     )
                     goTo(LoyaltyTosActivity.createIntent(this))
                 }, {
                     tagManager.tagEvent(
                         getString(R.string.interaction_loyalty_keep_card),
                         getString(R.string.op_card),
-                        eventPageName = getString(R.string.screen_sscard_has_card_choice)
+                        eventPageName = getString(R.string.screen_sscard_has_card_choice),
                     )
                     goTo(LoyaltyLinkingActivity.createIntent(this))
                 }, {

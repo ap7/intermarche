@@ -17,7 +17,7 @@ import com.intermarche.moninter.utils.convertDpToPixel
 class MapClusterRenderer(
     private val context: Context,
     map: GoogleMap,
-    clusterManager: ClusterManager<StoreClusterItem>
+    clusterManager: ClusterManager<StoreClusterItem>,
 ) : DefaultClusterRenderer<StoreClusterItem>(context, map, clusterManager) {
 
     override fun onBeforeClusterItemRendered(item: StoreClusterItem, markerOptions: MarkerOptions) {
@@ -33,7 +33,7 @@ class MapClusterRenderer(
 
     override fun onBeforeClusterRendered(
         cluster: Cluster<StoreClusterItem>,
-        markerOptions: MarkerOptions
+        markerOptions: MarkerOptions,
     ) {
         createClusterBitmap(cluster) {
             markerOptions.icon(BitmapDescriptorFactory.fromBitmap(it))
@@ -43,7 +43,7 @@ class MapClusterRenderer(
 
     private fun createClusterBitmap(
         cluster: Cluster<StoreClusterItem>,
-        drawAction: (Bitmap) -> Unit
+        drawAction: (Bitmap) -> Unit,
     ) {
         IconGenerator(context).apply {
             when (cluster.size) {
@@ -51,19 +51,19 @@ class MapClusterRenderer(
                     context.convertDpToPixel(20),
                     context.convertDpToPixel(13),
                     0,
-                    0
+                    0,
                 )
                 in 10..99 -> setContentPadding(
                     context.convertDpToPixel(16),
                     context.convertDpToPixel(13),
                     0,
-                    0
+                    0,
                 )
                 else -> setContentPadding(
                     context.convertDpToPixel(13),
                     context.convertDpToPixel(13),
                     0,
-                    0
+                    0,
                 )
             }
             setTextAppearance(R.style.AppTheme_TextAppearanceWhite_Center)

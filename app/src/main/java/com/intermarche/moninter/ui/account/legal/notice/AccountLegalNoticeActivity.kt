@@ -39,12 +39,12 @@ class AccountLegalNoticeActivity :
                         openCustomTab(action.url)
                     }
                     is LegalNoticeAction.NavigateToCguFid -> goTo(
-                        LoyaltyTosActivity.createIntent(this, true)
+                        LoyaltyTosActivity.createIntent(this, true),
                     )
                 }
                 tagManager.tagEvent(
                     appellant = getString(R.string.interaction_sous_rubrique_mon_compte),
-                    eventLabel = action.type.interactionTag
+                    eventLabel = action.type.interactionTag,
                 )
                 action.type.screenName?.let {
                     tagManager.tagScreenView(it)

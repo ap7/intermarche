@@ -72,7 +72,7 @@ class TotalCommandUseCaseTest {
                         valuations = SynchronizedItems.Valorization(
                             totalDiscount = discount,
                             totalLoyaltyCardBenefit = 0.0,
-                            collectors = emptyList()
+                            collectors = emptyList(),
                         ),
                         itmDeliveryMethods =
                         Data.deliveryMethods.copy(
@@ -94,17 +94,17 @@ class TotalCommandUseCaseTest {
                                                                 locationFees = locationFees,
                                                                 volumeFees = volumeFees,
                                                                 cost = cost,
-                                                                totalCost = 0.0
-                                                            )
-                                                        )
-                                                    )
-                                                )
-                                            )
-                                        )
-                                    )
-                                )
-                            )
-                        )
+                                                                totalCost = 0.0,
+                                                            ),
+                                                        ),
+                                                    ),
+                                                ),
+                                            ),
+                                        ),
+                                    ),
+                                ),
+                            ),
+                        ),
                     ),
                     pickedPackages = mutableMapOf(
                         Data.seller to listOf(
@@ -113,13 +113,13 @@ class TotalCommandUseCaseTest {
                                 SynchronizedItems.Delivery.Package.ShippingType(
                                     type = null,
                                     name = null,
-                                    price = pkgShippingCost
-                                )
-                            )
-                        )
-                    )
-                )
-            )
+                                    price = pkgShippingCost,
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            ),
         )
 
         useCase = TotalCommandUseCase(checkoutInfosRepository, userProfile)
@@ -155,8 +155,8 @@ class TotalCommandUseCaseTest {
                         valuations = SynchronizedItems.Valorization(
                             totalDiscount = 0.0,
                             totalLoyaltyCardBenefit = 0.0,
-                            collectors = emptyList()
-                        )
+                            collectors = emptyList(),
+                        ),
                     ).setDeliveryMethodFixture(
                         deliveryMethodFixture.copy(
                             accessMode = Store.AccessMode.SHIPPING,
@@ -169,15 +169,15 @@ class TotalCommandUseCaseTest {
                                         com.intermarche.moninter.domain.store.Data.availableSlot1.copy(
                                             id = 1,
                                             fees = cost,
-                                            freeShipping = costOffered
-                                        )
-                                    )
-                                )
-                            )
-                        )
-                    )
-                )
-            )
+                                            freeShipping = costOffered,
+                                        ),
+                                    ),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            ),
         )
 
         useCase = TotalCommandUseCase(checkoutInfosRepository, userProfile)
@@ -214,8 +214,8 @@ class TotalCommandUseCaseTest {
                         valuations = SynchronizedItems.Valorization(
                             totalDiscount = 0.0,
                             totalLoyaltyCardBenefit = 0.0,
-                            collectors = emptyList()
-                        )
+                            collectors = emptyList(),
+                        ),
                     ).setDeliveryMethodFixture(
                         deliveryMethodFixture.copy(
                             accessMode = Store.AccessMode.SHIPPING,
@@ -228,15 +228,15 @@ class TotalCommandUseCaseTest {
                                         com.intermarche.moninter.domain.store.Data.availableSlot1.copy(
                                             id = 1,
                                             fees = cost,
-                                            freeShipping = costOffered
-                                        )
-                                    )
-                                )
-                            )
-                        )
-                    )
-                )
-            )
+                                            freeShipping = costOffered,
+                                        ),
+                                    ),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            ),
         )
 
         useCase = TotalCommandUseCase(checkoutInfosRepository, userProfile)

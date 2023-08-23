@@ -28,11 +28,11 @@ class MkpSellerOfferViewModel(
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
     quantityUpdateUseCase: QuantityUpdateUseCase,
-    tagContext: TagContext
+    tagContext: TagContext,
 ) : QuantityUpdateViewModel(
     quantityUpdateUseCase = quantityUpdateUseCase,
     tagContext = tagContext,
-    backgroundDispatcher = backgroundDispatcher
+    backgroundDispatcher = backgroundDispatcher,
 ) {
 
     private val _state = MutableStateFlow<State<MkpSellerOfferState>>(loading())
@@ -52,7 +52,7 @@ class MkpSellerOfferViewModel(
                 .map { item -> item.toSellerOfferUiData() }
                 .onSuccess {
                     _state.value = State.Success(
-                        MkpSellerOfferState(it)
+                        MkpSellerOfferState(it),
                     )
                 }.onFailure {
                     _state.value = State.Error(it)
@@ -68,14 +68,14 @@ class MkpSellerOfferViewModelFactory @AssistedInject constructor(
     private val getMkpSellerInfoUseCase: GetMkpSellerInfoUseCase,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val tagContext: TagContext,
-    @Assisted private val sellerId: String
+    @Assisted private val sellerId: String,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return MkpSellerOfferViewModel(
             getMkpSellerInfoUseCase = getMkpSellerInfoUseCase,
             sellerId = sellerId,
             quantityUpdateUseCase = quantityUpdateUseCase,
-            tagContext = tagContext
+            tagContext = tagContext,
         ) as T
     }
 }

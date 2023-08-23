@@ -48,31 +48,31 @@ import com.intermarche.moninter.ui.store.storeLocator.storesList.StoreServiceUi
 @Composable
 fun WelcomeScreenCompose(
     onSearchClick: () -> Unit,
-    onLoginClick: () -> Unit
+    onLoginClick: () -> Unit,
 ) {
     MonInterTheme {
         Scaffold(
             topBar = {
                 TopAppBarWithoutAction(
-                    titleRes = R.string.welcome_title
+                    titleRes = R.string.welcome_title,
                 )
             },
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(top = it.calculateTopPadding())
+                    .padding(top = it.calculateTopPadding()),
             ) {
                 Image(
                     painter = painterResource(id = R.drawable.welcome_page_image),
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.FillBounds,
-                    contentDescription = null
+                    contentDescription = null,
                 )
                 Surface(
                     color = ItmColors.grey900.copy(alpha = 0.7f),
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.fillMaxSize(),
                 ) {
                     Column(
                         modifier = Modifier
@@ -80,17 +80,17 @@ fun WelcomeScreenCompose(
                             .padding(horizontal = 16.dp)
                             .verticalScroll(rememberScrollState()),
                         verticalArrangement = Arrangement.Center,
-                        horizontalAlignment = CenterHorizontally
+                        horizontalAlignment = CenterHorizontally,
                     ) {
                         Image(
                             painter = painterResource(id = R.drawable.intermarche_white_logo),
-                            contentDescription = null
+                            contentDescription = null,
                         )
                         Spacer(modifier = Modifier.height(48.dp))
                         SubtitleB(
                             labelRes = R.string.welcome_start_shopping_title,
                             color = ItmColors.white,
-                            textAlign = TextAlign.Center
+                            textAlign = TextAlign.Center,
                         )
                         StoreServicesCompose()
                         DisabledSearchBarCompose(onClick = {
@@ -100,12 +100,12 @@ fun WelcomeScreenCompose(
                         TextContentMR(
                             labelRes = R.string.welcome_start_shopping_description,
                             color = ItmColors.white,
-                            textAlign = TextAlign.Center
+                            textAlign = TextAlign.Center,
                         )
                         Spacer(modifier = Modifier.height(16.dp))
                         TextDisplay(
                             labelRes = R.string.or,
-                            color = ItmColors.white
+                            color = ItmColors.white,
                         )
                         Spacer(modifier = Modifier.height(24.dp))
                         ItmFilledButton(
@@ -113,7 +113,7 @@ fun WelcomeScreenCompose(
                             modifier = Modifier
                                 .padding(horizontal = 8.dp)
                                 .fillMaxWidth(),
-                            onClick = { onLoginClick.invoke() }
+                            onClick = { onLoginClick.invoke() },
                         )
                     }
                 }
@@ -132,20 +132,20 @@ fun DisabledSearchBarCompose(onClick: () -> Unit) {
         shadowElevation = 4.dp,
         color = ItmColors.white,
         shape = RoundedCornerShape(ROUND_CORNER_PERCENT),
-        border = BorderStroke(width = 1.dp, color = ItmColors.outline)
+        border = BorderStroke(width = 1.dp, color = ItmColors.outline),
     ) {
         Row(
             Modifier
                 .fillMaxWidth()
                 .clickable {
                     onClick.invoke()
-                }
+                },
         ) {
             Spacer(modifier = Modifier.width(24.dp))
             Icon(
                 painter = painterResource(R.drawable.ic_search_filled),
                 contentDescription = null,
-                modifier = Modifier.align(CenterVertically)
+                modifier = Modifier.align(CenterVertically),
             )
             Spacer(modifier = Modifier.width(8.dp))
             TextContentMR(
@@ -153,7 +153,7 @@ fun DisabledSearchBarCompose(onClick: () -> Unit) {
                 modifier = Modifier
                     .weight(1f)
                     .padding(vertical = 16.dp),
-                color = ItmColors.grey400
+                color = ItmColors.grey400,
             )
             Spacer(modifier = Modifier.width(24.dp))
         }
@@ -174,18 +174,18 @@ fun StoreServiceCompose(storeServiceUi: StoreServiceUi) {
     Row(
         modifier = Modifier
             .height(56.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Image(
             painter = painterResource(
-                id = storeServiceUi.whiteImageRes
+                id = storeServiceUi.whiteImageRes,
             ),
-            contentDescription = ""
+            contentDescription = "",
         )
         TextContentMSB(
             labelRes = storeServiceUi.text,
             modifier = Modifier.padding(8.dp),
-            color = ItmColors.white
+            color = ItmColors.white,
         )
     }
 }

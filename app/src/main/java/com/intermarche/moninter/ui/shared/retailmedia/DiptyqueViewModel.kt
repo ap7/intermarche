@@ -36,7 +36,7 @@ class DiptyqueV1ViewModel(
     onlinePreferences: OnlinePreferences,
     override val layout: Int = R.layout.diptyque_layout,
     override val variable: Int = BR.model,
-    fromCalled: RetailMediaFromCalled
+    fromCalled: RetailMediaFromCalled,
 ) : AutobindedViewModel,
     DiptyqueViewModel,
     RetailFormatViewModel(
@@ -46,7 +46,7 @@ class DiptyqueV1ViewModel(
         onlinePreferences = onlinePreferences,
         shoppingCart = shoppingCart,
         productListener = productListener,
-        fromCalled = fromCalled
+        fromCalled = fromCalled,
     ) {
 
     val borderColor: ObservableField<Color?> =
@@ -64,35 +64,35 @@ class DiptyqueV1ViewModel(
                     diptyque.product.toCellModel(
                         item = shoppingCart[diptyque.product.getIdProduct()],
                         locale = countryLocale,
-                        resources = androidResources
+                        resources = androidResources,
                     ),
                     resources = androidResources,
                     listener = object : FavouriteProductsViewModel.ProductRegularListener {
                         override fun onShoppingCartClick(
                             model: CellProductModel,
-                            auctionId: String?
+                            auctionId: String?,
                         ) {
                             productListener?.onShoppingCartClick(
                                 model,
-                                diptyque.retailMediaAd.auctionId
+                                diptyque.retailMediaAd.auctionId,
                             )
                         }
 
                         override fun onShoppingCartQuantityClick(
                             model: CellProductModel,
-                            auctionId: String?
+                            auctionId: String?,
                         ) {
                             productListener?.onShoppingCartQuantityClick(
                                 model,
-                                diptyque.retailMediaAd.auctionId
+                                diptyque.retailMediaAd.auctionId,
                             )
                         }
 
                         override fun onAddToFavouriteListClick(
-                            product: Product
+                            product: Product,
                         ) {
                             productListener?.onAddToFavouriteListClick(
-                                product = product
+                                product = product,
                             )
                         }
 
@@ -101,14 +101,14 @@ class DiptyqueV1ViewModel(
                         }
 
                         override fun onShowDetails(
-                            productItemViewModel: ProductItemViewModel
+                            productItemViewModel: ProductItemViewModel,
                         ) {
                             productListener?.onShowDetails(
-                                productItemViewModel
+                                productItemViewModel,
                             )
                         }
                     },
-                    isUserConnected = it.second
+                    isUserConnected = it.second,
                 )
             }.subscribe({
                 productItemViewModel.set(it)

@@ -36,7 +36,7 @@ class AccountEditShippingAddressMainFragment : BaseFragment() {
 
         fun newInstance(
             forceFavorite: Boolean,
-            restrictToStore: Boolean = false
+            restrictToStore: Boolean = false,
         ): AccountEditShippingAddressMainFragment =
             AccountEditShippingAddressMainFragment().apply {
                 arguments = Bundle().apply {
@@ -69,13 +69,13 @@ class AccountEditShippingAddressMainFragment : BaseFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         DataBindingUtil.inflate<AccountAddressEditMainFragmentBinding>(
             inflater,
             R.layout.account_address_edit_main_fragment,
             container,
-            false
+            false,
         ).let {
             bindings = it
             return it.root
@@ -105,7 +105,7 @@ class AccountEditShippingAddressMainFragment : BaseFragment() {
                 .subscribeOn(ItmSchedulers.io())
                 .subscribe({ latLonBounds ->
                     compositeDisposable += viewModel.observeAutoCompletePlaceResultRestrictedByCity(
-                        latLonBounds = latLonBounds
+                        latLonBounds = latLonBounds,
                     )
                         .observeOn(ItmSchedulers.mainThread())
                         .map { autocompletePredictions ->
@@ -113,7 +113,7 @@ class AccountEditShippingAddressMainFragment : BaseFragment() {
                                 PlaceQuery(
                                     id = it.placeId,
                                     fullText = it.fullText.toString(),
-                                    primaryText = it.primaryText.toString()
+                                    primaryText = it.primaryText.toString(),
                                 )
                             }
                         }
@@ -126,7 +126,7 @@ class AccountEditShippingAddressMainFragment : BaseFragment() {
                                     val fullText = it.fullText
                                     placesQueryList[fullText] = it
                                     fullText
-                                }.toTypedArray()
+                                }.toTypedArray(),
                             )
 
                             Log.e("placeQuery", it.toString())
@@ -151,9 +151,9 @@ class AccountEditShippingAddressMainFragment : BaseFragment() {
                             requireActivity().displaySnackbar(
                                 messageString = it.throwable.toCommonErrorString(
                                     resources,
-                                    isWriteOperation = true
+                                    isWriteOperation = true,
                                 ),
-                                duration = Snackbar.LENGTH_LONG
+                                duration = Snackbar.LENGTH_LONG,
                             )
                         }
 
@@ -195,7 +195,7 @@ class AccountEditShippingAddressMainFragment : BaseFragment() {
                     list.map {
                         placesQueryList[it.fullText] = it
                         it.fullText
-                    }.toTypedArray()
+                    }.toTypedArray(),
                 )
             }, {
                 Timber.e(it.toString())

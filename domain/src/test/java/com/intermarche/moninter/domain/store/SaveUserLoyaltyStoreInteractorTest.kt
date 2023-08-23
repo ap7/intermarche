@@ -60,8 +60,8 @@ class SaveUserLoyaltyStoreInteractorTest {
         val loyaltyStore = Data.store
         given(storeRepository.getStoreDetails(loyaltyStore.id)).willReturn(
             Result.success(
-                loyaltyStore
-            )
+                loyaltyStore,
+            ),
         )
 
         // When

@@ -25,7 +25,8 @@ enum class ValidationErrorCode {
     ONLINE_PAYMENT_NOT_RECOMMENDED,
     EXCEPTIONAL_PAYMENT_RECOMMENDED,
     DUPLICATED_PAYMENT,
-    UNEXPECTED;
+    UNEXPECTED,
+    ;
 
     @Suppress("CyclomaticComplexMethod")
     fun toSupportCode() = when (this) {

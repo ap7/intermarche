@@ -17,7 +17,7 @@ class ProductInfoViewModelTest {
     @Test
     fun should_remove_dash_form_origin_value() {
         given(context.getString(R.string.not_disclosed)).willReturn(
-            "Non communiqué"
+            "Non communiqué",
         )
         val originItems: Map<String, String> = mutableMapOf("paysNaissance" to "-")
         Truth.assertThat(originItems.entries.first().value.formatOriginValue(context))
@@ -29,7 +29,7 @@ class ProductInfoViewModelTest {
         val originItems: Map<String, String> = mutableMapOf("paysNaissance" to "mer du nord")
 
         Truth.assertThat(
-            originItems.entries.first().value.formatOriginValue(context, true)
+            originItems.entries.first().value.formatOriginValue(context, true),
         )
             .isEqualTo("<big>Mer Du Nord</big>")
     }

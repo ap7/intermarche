@@ -19,7 +19,7 @@ class AppStartUp : Initializer<Unit> {
             UsabillaInitializer::class.java,
             SmartConsoRefreshStrategyInitializer::class.java,
             ABTestInitializer::class.java,
-            ConsentManagerInitializer::class.java
+            ConsentManagerInitializer::class.java,
         )
     }
 }

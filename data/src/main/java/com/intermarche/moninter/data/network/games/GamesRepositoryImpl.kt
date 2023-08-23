@@ -14,7 +14,7 @@ import kotlinx.coroutines.withContext
 class GamesRepositoryImpl(
     val api: GamesApi,
     val exceptionReporter: ExceptionReporter,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) :
     GamesRepository {
 
@@ -30,14 +30,14 @@ class GamesRepositoryImpl(
 
     override suspend fun playSession(
         userId: String,
-        sessionId: String
+        sessionId: String,
     ): Result<GameSessionPlay> {
         return executeSafeApiResponse {
             api.playSession(userId, sessionId)
         }.mapCatching { burnSession ->
             burnSession.toDomain() ?: kotlin.run {
                 val exception = PlaySessionMalFormedDataException(
-                    "Burn session data consistency error: $burnSession"
+                    "Burn session data consistency error: $burnSession",
                 )
                 exceptionReporter.reportException(exception)
                 throw exception
@@ -52,7 +52,7 @@ class GamesRepositoryImpl(
             }.mapCatching { campaign ->
                 campaign.toDomain() ?: kotlin.run {
                     val exception = NoCampaignThemeException(
-                        "No campaign found: $campaign"
+                        "No campaign found: $campaign",
                     )
                     exceptionReporter.reportException(exception)
                     throw exception

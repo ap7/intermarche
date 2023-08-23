@@ -15,7 +15,7 @@ fun bindIndicator(viewPager: ViewPager2, tabLayout: TabLayout) {
 @BindingAdapter("app:onPageChangeListener")
 fun bindOnPageChangeListener(
     viewPager: ViewPager2,
-    onPageChangeListener: ViewPager2.OnPageChangeCallback
+    onPageChangeListener: ViewPager2.OnPageChangeCallback,
 ) {
     viewPager.unregisterOnPageChangeCallback(onPageChangeListener)
     viewPager.registerOnPageChangeCallback(onPageChangeListener)

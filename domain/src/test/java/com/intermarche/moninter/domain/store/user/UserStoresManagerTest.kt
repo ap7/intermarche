@@ -59,7 +59,7 @@ class UserStoresManagerTest {
             userLocalStoreRepository,
             storeRepository,
             onlinePreferences,
-            updateAccountInformationsUseCase
+            updateAccountInformationsUseCase,
         )
     }
 
@@ -104,10 +104,10 @@ class UserStoresManagerTest {
             Observable.just(
                 some(
                     accountFixture.copy(
-                        storeId = "storeId"
-                    )
-                )
-            )
+                        storeId = "storeId",
+                    ),
+                ),
+            ),
         )
         given(userLocalStoreRepository.getLocalStore()).willReturn(store.copy(id = "storeId"))
 
@@ -130,10 +130,10 @@ class UserStoresManagerTest {
             Observable.just(
                 some(
                     accountFixture.copy(
-                        storeId = "storeId_1"
-                    )
-                )
-            )
+                        storeId = "storeId_1",
+                    ),
+                ),
+            ),
         )
         given(storeRepository.getStoreDetails("storeId_1"))
             .willReturn(Result.success(distantStore))
@@ -157,10 +157,10 @@ class UserStoresManagerTest {
             Observable.just(
                 some(
                     accountFixture.copy(
-                        storeId = "storeId_1"
-                    )
-                )
-            )
+                        storeId = "storeId_1",
+                    ),
+                ),
+            ),
         )
         given(storeRepository.getStoreDetails("storeId_1"))
             .willReturn(Result.success(distantStore))
@@ -184,17 +184,17 @@ class UserStoresManagerTest {
             Observable.just(
                 some(
                     accountFixture.copy(
-                        storeId = "storeId_1"
-                    )
-                )
-            )
+                        storeId = "storeId_1",
+                    ),
+                ),
+            ),
         )
         given(storeRepository.getStoreDetails("storeId_1")).willReturn(
             Result.failure(
                 RuntimeException(
-                    "Test error"
-                )
-            )
+                    "Test error",
+                ),
+            ),
         )
 
         given(userLocalStoreRepository.getLocalStore()).willReturn(null)
@@ -218,11 +218,11 @@ class UserStoresManagerTest {
                 Observable.just(
                     some(
                         accountFixture.copy(
-                            storeId = "driveStoreId"
-                        )
-                    )
+                            storeId = "driveStoreId",
+                        ),
+                    ),
                 )
-                )
+                ),
         )
         given(storeRepository.getStoreDetails("driveStoreId"))
             .willReturn(Result.success(driveStore))
@@ -233,7 +233,7 @@ class UserStoresManagerTest {
         // Then
         assert(
             value is UserShouldChooseBetween && value.stores.contains(localStore) &&
-                value.stores.contains(driveStore)
+                value.stores.contains(driveStore),
         )
 
         verify(userLocalStoreRepository, never()).saveLocalStore(any())
@@ -249,17 +249,17 @@ class UserStoresManagerTest {
                 Observable.just(
                     some(
                         accountFixture.copy(
-                            storeId = null
-                        )
-                    )
+                            storeId = null,
+                        ),
+                    ),
                 )
-                )
+                ),
         )
         given(userLocalStoreRepository.getLocalStore()).willReturn(localStore)
         given(
             updateAccountInformationsUseCase.execute(
-                any()
-            )
+                any(),
+            ),
         ).willReturn(Result.success(Unit))
 
         // When
@@ -281,12 +281,12 @@ class UserStoresManagerTest {
         given(storeRepository.getStoreDetails("driveStoreId")).willReturn(Result.success(store))
         given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
         given(onlinePreferences.getAccount()).willReturn(
-            accountFixture.copy(storeId = "driveStoreId")
+            accountFixture.copy(storeId = "driveStoreId"),
         )
         given(
             updateAccountInformationsUseCase.execute(
-                any()
-            )
+                any(),
+            ),
         ).willReturn(Result.success(Unit))
 
         val accountSubject = BehaviorSubject.create<Optional<Account>>()
@@ -313,13 +313,13 @@ class UserStoresManagerTest {
     fun should_write_store_to_storage_and_save_it_to_RCU_when_saveStore() = runTest {
         // Given
         given(onlinePreferences.getAuthProfile()).willReturn(
-            AuthProfile("accountId")
+            AuthProfile("accountId"),
         )
         given(onlinePreferences.getAccount()).willReturn(accountFixture)
         given(
             updateAccountInformationsUseCase.execute(
-                any()
-            )
+                any(),
+            ),
         ).willReturn(Result.success(Unit))
 
         // When
@@ -329,7 +329,7 @@ class UserStoresManagerTest {
         // Then
         test.assertComplete()
         verify(updateAccountInformationsUseCase).execute(
-            argThat { it.storeId == store.id }
+            argThat { it.storeId == store.id },
         )
         verify(userLocalStoreRepository).saveLocalStore(eq(store))
     }
@@ -338,13 +338,13 @@ class UserStoresManagerTest {
     fun should_not_write_store_to_local_storage_when_RCU_update_failed() = runTest {
         // Given
         given(onlinePreferences.getAuthProfile()).willReturn(
-            AuthProfile("accountId")
+            AuthProfile("accountId"),
         )
         given(onlinePreferences.getAccount()).willReturn(accountFixture)
         given(updateAccountInformationsUseCase.execute(any())).willReturn(
             Result.failure(
-                RuntimeException("Test error")
-            )
+                RuntimeException("Test error"),
+            ),
         )
 
         // When
@@ -364,7 +364,7 @@ class UserStoresManagerTest {
         val myStore = store.copy(id = "myStoreId")
 
         given(onlinePreferences.getAuthProfile()).willReturn(
-            AuthProfile(accountId = "accountId")
+            AuthProfile(accountId = "accountId"),
         )
         given(onlinePreferences.getAccount()).willReturn(accountFixture.copy(storeId = "myStoreId"))
         given(userLocalStoreRepository.getLocalStore()).willReturn(myStore)
@@ -400,12 +400,12 @@ class UserStoresManagerTest {
             // Given
             given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
             given(onlinePreferences.getAccount()).willReturn(
-                accountFixture.copy(storeId = "myStoreId")
+                accountFixture.copy(storeId = "myStoreId"),
             )
             given(
                 updateAccountInformationsUseCase.execute(
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn(Result.success(Unit))
             // When
             val driveStore = store.copy(id = "driveStore", eCommerceServices = listOf(mock()))
@@ -413,7 +413,7 @@ class UserStoresManagerTest {
 
             // Then
             verify(updateAccountInformationsUseCase).execute(
-                argThat { it.storeId == driveStore.id }
+                argThat { it.storeId == driveStore.id },
             )
             verify(userLocalStoreRepository).saveLocalStore(driveStore)
             test.assertComplete()
@@ -425,12 +425,12 @@ class UserStoresManagerTest {
             // Given
             given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
             given(onlinePreferences.getAccount()).willReturn(
-                accountFixture.copy(storeId = "myStoreId")
+                accountFixture.copy(storeId = "myStoreId"),
             )
             given(
                 updateAccountInformationsUseCase.execute(
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn(Result.success(Unit))
             // When
             val driveStore = store.copy(id = "myStoreId", eCommerceServices = listOf(mock()))
@@ -438,7 +438,7 @@ class UserStoresManagerTest {
 
             // Then
             verify(updateAccountInformationsUseCase).execute(
-                argThat { it.storeId == driveStore.id }
+                argThat { it.storeId == driveStore.id },
             )
             verify(userLocalStoreRepository).saveLocalStore(driveStore)
             test.assertComplete()
@@ -452,8 +452,8 @@ class UserStoresManagerTest {
             given(onlinePreferences.getAccount()).willReturn(accountFixture.copy(storeId = null))
             given(
                 updateAccountInformationsUseCase.execute(
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn(Result.success(Unit))
 
             // When
@@ -474,8 +474,8 @@ class UserStoresManagerTest {
             given(onlinePreferences.getAccount()).willReturn(accountFixture.copy(storeId = null))
             given(
                 updateAccountInformationsUseCase.execute(
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn(Result.success(Unit))
 
             // When

@@ -14,7 +14,7 @@ data class SavContactFormRequestJson(
     @SerializedName("sujetDemande") val demandObject: String?,
     @SerializedName("detailDemande") val demandDetail: String?,
     @SerializedName("client") val client: SavContactFormClientJson?,
-    @SerializedName("informations") val informations: SavContactFormInformationsJson?
+    @SerializedName("informations") val informations: SavContactFormInformationsJson?,
 )
 
 @Keep
@@ -22,7 +22,7 @@ data class SavContactFormClientJson(
     @SerializedName("nom") val lastname: String,
     @SerializedName("prenom") val firstname: String,
     @SerializedName("email") val email: String,
-    @SerializedName("numeroTelephone") val phone: String?
+    @SerializedName("numeroTelephone") val phone: String?,
 )
 
 @Keep
@@ -35,7 +35,7 @@ data class SavContactFormInformationsJson(
     @SerializedName("identifiantProduit") val productBarcode: String?,
     @SerializedName("numeroLot") val productBatchNumber: String?,
     @SerializedName("idPdv") val idPdv: String?,
-    @SerializedName("dateLimiteConsommation") val productExpirationDate: String?
+    @SerializedName("dateLimiteConsommation") val productExpirationDate: String?,
 )
 
 fun SavContactFormRequest.toJson(): SavContactFormRequestJson {
@@ -46,7 +46,7 @@ fun SavContactFormRequest.toJson(): SavContactFormRequestJson {
         demandObject,
         demandDetail,
         client?.toJson(),
-        informations?.toJson()
+        informations?.toJson(),
     )
 }
 
@@ -64,6 +64,6 @@ fun SavContactFormInformations.toJson(): SavContactFormInformationsJson {
         productBarcode,
         productBatchNumber,
         idPdv,
-        productExpirationDate
+        productExpirationDate,
     )
 }

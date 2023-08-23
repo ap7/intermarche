@@ -41,7 +41,6 @@ import org.robolectric.annotation.LooperMode.Mode.PAUSED
 
 @RunWith(RobolectricTestRunner::class)
 @LooperMode(PAUSED)
-
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class NetworkSyncAccountServiceTest {
 
@@ -88,7 +87,7 @@ class NetworkSyncAccountServiceTest {
         storeId = "01171",
         isLoyaltyPending = false,
         loyaltyCard = null,
-        nif = null
+        nif = null,
     )
 
     @Before
@@ -106,7 +105,7 @@ class NetworkSyncAccountServiceTest {
             onlinePreferences = onlinePreferences,
             gson = gson,
             authStateManager = authStateManager,
-            userCacheService = mock()
+            userCacheService = mock(),
         )
     }
 
@@ -118,9 +117,9 @@ class NetworkSyncAccountServiceTest {
         given(accountService.fetchAccount(EXPECTED_TOKEN_ID)).willReturn(
             Single.create { emitter ->
                 emitter.onSuccess(
-                    account
+                    account,
                 )
-            }
+            },
         )
         // then
         val test = itmConnectService.syncUserInfo().test()
@@ -136,9 +135,9 @@ class NetworkSyncAccountServiceTest {
         given(accountService.fetchAccount(any())).willReturn(
             Single.create { emitter ->
                 emitter.onSuccess(
-                    any()
+                    any(),
                 )
-            }
+            },
         )
         // when
         itmConnectService.syncUserInfo().test()
@@ -154,9 +153,9 @@ class NetworkSyncAccountServiceTest {
         given(accountService.fetchAccount(any())).willReturn(
             Single.create { emitter ->
                 emitter.onSuccess(
-                    any()
+                    any(),
                 )
-            }
+            },
         )
         // when
         itmConnectService.syncUserInfo().test()
@@ -172,9 +171,9 @@ class NetworkSyncAccountServiceTest {
         given(accountService.fetchAccount(any())).willReturn(
             Single.create { emitter ->
                 emitter.onSuccess(
-                    any()
+                    any(),
                 )
-            }
+            },
         )
         // when
         itmConnectService.syncUserInfo().test()
@@ -285,15 +284,15 @@ class NetworkSyncAccountServiceTest {
         given(onlinePreferences.containsAuthProfile()).willReturn(true)
         given(onlinePreferences.getAuthProfile()).willReturn(
             authProfile.copy(
-                accountId = "fake id so local account is never the one inside the token"
-            )
+                accountId = "fake id so local account is never the one inside the token",
+            ),
         )
         given(accountService.fetchAccount(any())).willReturn(
             Single.just(account),
             Single.just(account),
             Single.error(RuntimeException("test error")), // Will throw an error at 3rd call
             Single.just(account),
-            Single.just(account)
+            Single.just(account),
         )
 
         itmConnectService.reloadUponTokenChanges().test()

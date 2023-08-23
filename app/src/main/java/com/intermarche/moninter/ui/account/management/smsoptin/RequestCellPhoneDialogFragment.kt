@@ -18,8 +18,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountPreferencesRequestCellphoneDialogBinding
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.injector
-import javax.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class RequestCellPhoneDialogFragment : DialogFragment() {
 
@@ -38,7 +38,7 @@ class RequestCellPhoneDialogFragment : DialogFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         val contextThemeWrapper =
             ContextThemeWrapper(activity, R.style.AppTheme)
@@ -46,7 +46,7 @@ class RequestCellPhoneDialogFragment : DialogFragment() {
             inflater.cloneInContext(contextThemeWrapper),
             R.layout.account_preferences_request_cellphone_dialog,
             container,
-            false
+            false,
         )
         bindings.model = viewModel
         return bindings.root
@@ -77,7 +77,7 @@ class RequestCellPhoneDialogFragment : DialogFragment() {
                         }
                         is RequestCellPhoneViewModel.SingleEvent.UpdateFailed -> {
                             viewModel.serverError.set(
-                                it.throwable.toCommonErrorStringRes(isWriteOperation = true)
+                                it.throwable.toCommonErrorStringRes(isWriteOperation = true),
                             )
                         }
                         RequestCellPhoneViewModel.SingleEvent.UpdateSuccessful -> {

@@ -24,7 +24,7 @@ import io.reactivex.observers.TestObserver
  */
 inline fun <T> TestObserver<T>.check(
     index: Int,
-    crossinline assertions: (T) -> Unit
+    crossinline assertions: (T) -> Unit,
 ): TestObserver<T> = this.assertValueAt(index) {
     assertions(it)
     true

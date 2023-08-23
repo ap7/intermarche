@@ -55,7 +55,7 @@ class UpdateUserBillingAddressInteractorTest {
             onlinePreferences,
             userAddressesRepository,
             accountService,
-            testDispatcher
+            testDispatcher,
         )
     }
 
@@ -65,8 +65,8 @@ class UpdateUserBillingAddressInteractorTest {
         given(onlinePreferences.getAuthProfile()).willReturn(authProfile)
         given(
             accountService.fetchAccount(
-                eq("accountId")
-            )
+                eq("accountId"),
+            ),
         ).willReturn(Single.just(accountFixture))
         given(userAddressesRepository.updateBillingAddress(any())).willReturn(Result.success(Unit))
 
@@ -78,7 +78,7 @@ class UpdateUserBillingAddressInteractorTest {
             cityName = "cityName",
             country = Country("FRA", "France"),
             postCode = "postCode",
-            postBox = "postBox"
+            postBox = "postBox",
         )
 
         // Then
@@ -91,7 +91,7 @@ class UpdateUserBillingAddressInteractorTest {
                     it.country == Country("FRA", "France") &&
                     it.zipCode == "postCode" &&
                     it.sublocality == "postBox"
-            }
+            },
         )
     }
 
@@ -100,8 +100,8 @@ class UpdateUserBillingAddressInteractorTest {
         // Given
         given(userAddressesRepository.updateBillingAddress(any())).willReturn(
             Result.failure(
-                RuntimeException("Test error")
-            )
+                RuntimeException("Test error"),
+            ),
         )
 
         // When
@@ -112,7 +112,7 @@ class UpdateUserBillingAddressInteractorTest {
             cityName = "cityName",
             country = Country("FRA", "France"),
             postCode = "postCode",
-            postBox = "postBox"
+            postBox = "postBox",
         )
 
         // Then

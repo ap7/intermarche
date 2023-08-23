@@ -10,13 +10,13 @@ import com.intermarche.moninter.ui.utils.databinding.setSpinnerListener
 
 @BindingAdapter(
     value = ["reportDate", "selectedReportDate", "selectedReportDateAttrChanged"],
-    requireAll = false
+    requireAll = false,
 )
 fun setReportsDate(
     spinner: Spinner,
     reportDate: ArrayList<String>?,
     selectedDate: BilanConsoDateSelected,
-    listener: InverseBindingListener
+    listener: InverseBindingListener,
 ) {
     if (reportDate == null) return
     val adapter = ArrayAdapter<String>(spinner.context, layout.simple_spinner_item, reportDate)

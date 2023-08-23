@@ -23,7 +23,7 @@ class AccountLegalNoticeViewModel(
     private val userStoresManager: UserStoresManager,
     private val mapper: LegalNoticeMapper,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<State<List<LegalNoticeItem>>>(loading())
@@ -49,7 +49,7 @@ class AccountLegalNoticeViewModel(
 @Suppress("UNCHECKED_CAST")
 class AccountLegalNoticeViewModelFactory(
     private val userStoresManager: UserStoresManager,
-    private val mapper: LegalNoticeMapper
+    private val mapper: LegalNoticeMapper,
 ) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {

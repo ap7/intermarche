@@ -15,7 +15,7 @@ class CartItemCommentViewModel(
     private val shoppingCartsUseCase: ShoppingCartsUseCase,
     private val tagManager: TagManager,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     fun addOrUpdateComment(product: Product, comment: String) = viewModelScope.launch(backgroundDispatcher) {
@@ -26,12 +26,12 @@ class CartItemCommentViewModel(
 
 class CartItemCommentViewModelFactory(
     private val shoppingCartsUseCase: ShoppingCartsUseCase,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return CartItemCommentViewModel(
             shoppingCartsUseCase = shoppingCartsUseCase,
-            tagManager = tagManager
+            tagManager = tagManager,
         ) as T
     }
 }

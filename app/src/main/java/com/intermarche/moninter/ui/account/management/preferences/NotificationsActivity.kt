@@ -62,7 +62,7 @@ class NotificationsActivity :
             this,
             Observer {
                 openCustomTab(getString(R.string.full_form_partenaire_section_link))
-            }
+            },
         )
 
         viewModel.onNotificationPrefsChanged.observe(
@@ -85,7 +85,7 @@ class NotificationsActivity :
                         bindings.notificationsSwitch.isChecked = !isChecked
                     }
                 }
-            }
+            },
         )
     }
 
@@ -107,7 +107,7 @@ class NotificationsActivity :
         displaySnackbar(
             messageRes = R.string.preferences_notifications_saved,
             duration = Snackbar.LENGTH_SHORT,
-            view = bindings.notifications
+            view = bindings.notifications,
         )
     }
 
@@ -130,7 +130,7 @@ class NotificationsActivity :
         displaySnackbar(
             messageRes = R.string.preferences_notifications_saved,
             duration = Snackbar.LENGTH_SHORT,
-            view = bindings.notifications
+            view = bindings.notifications,
         )
         viewModel.refresh(true)
     }
@@ -143,7 +143,7 @@ class NotificationsActivity :
         fun createIntent(
             source: Activity,
             forceOptin: Boolean = false,
-            showAppSettings: Boolean = false
+            showAppSettings: Boolean = false,
         ) = source.intentFor<NotificationsActivity>()
             .apply {
                 if (forceOptin) {

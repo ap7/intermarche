@@ -76,10 +76,6 @@ import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import dagger.Module
 import dagger.Provides
-import java.io.File
-import java.util.concurrent.TimeUnit.SECONDS
-import javax.inject.Named
-import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import net.openid.appauth.AuthorizationService
 import okhttp3.Cache
@@ -92,6 +88,10 @@ import okhttp3.logging.HttpLoggingInterceptor.Level.BODY
 import okhttp3.logging.HttpLoggingInterceptor.Level.NONE
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import java.io.File
+import java.util.concurrent.TimeUnit.SECONDS
+import javax.inject.Named
+import javax.inject.Singleton
 
 @Suppress("LargeClass")
 @Module
@@ -129,7 +129,7 @@ class NetworkModule {
     fun provideTokenProvider(
         authStateManager: AuthStateManager,
         authorizationService: AuthorizationService,
-        exceptionReporter: ExceptionReporter
+        exceptionReporter: ExceptionReporter,
     ): TokenProvider {
         return ItmConnectTokenProvider(authStateManager, authorizationService, exceptionReporter)
     }
@@ -141,7 +141,7 @@ class NetworkModule {
         reporter: ExceptionReporter,
         onlinePreferences: OnlinePreferences,
         uniqueIdGenerator: UniqueIdGenerator,
-        urlEnvConfig: UrlEnvConfig
+        urlEnvConfig: UrlEnvConfig,
     ) =
         ItmInterceptor(
             tokenProvider = tokenProvider,
@@ -150,7 +150,7 @@ class NetworkModule {
             onlinePreferences = onlinePreferences,
             uniqueIdGenerator = uniqueIdGenerator,
             authorizationDomain = urlEnvConfig.baseAuthorizationDomain,
-            partnerTrackingProvider = PartnerTrackingContextCollector.defaultTrackingProvider
+            partnerTrackingProvider = PartnerTrackingContextCollector.defaultTrackingProvider,
 
         )
 
@@ -160,7 +160,7 @@ class NetworkModule {
         return DataDomeSDK.with(
             application,
             BuildConfig.DATA_DOME_API_KEY,
-            BuildConfig.VERSION_NAME
+            BuildConfig.VERSION_NAME,
         ).apply {
             if (FeatureFlippingConfig.isDatadomeUserAgentEnabled()) {
                 agent(DATADOME_USER_AGENT)
@@ -174,7 +174,7 @@ class NetworkModule {
     fun provideRetrofitItmApi(
         urlEnvConfig: UrlEnvConfig,
         okHttpClient: OkHttpClient,
-        gsonConverterFactory: GsonConverterFactory
+        gsonConverterFactory: GsonConverterFactory,
     ): Retrofit {
         return buildRetrofit(okHttpClient, urlEnvConfig.baseUrl, gsonConverterFactory)
     }
@@ -185,7 +185,7 @@ class NetworkModule {
     fun provideRetrofitCatalinaApi(
         urlEnvConfig: UrlEnvConfig,
         okHttpClient: OkHttpClient,
-        gsonConverterFactory: GsonConverterFactory
+        gsonConverterFactory: GsonConverterFactory,
     ): Retrofit {
         return buildRetrofit(okHttpClient, urlEnvConfig.catalinaBaseUrl, gsonConverterFactory)
     }
@@ -196,7 +196,7 @@ class NetworkModule {
     fun provideLuckyCartRetrofit(
         @Named("defaultHttpClient") okHttpClient: OkHttpClient,
         urlEnvConfig: UrlEnvConfig,
-        gsonConverterFactory: GsonConverterFactory
+        gsonConverterFactory: GsonConverterFactory,
     ): Retrofit {
         return buildRetrofit(okHttpClient, urlEnvConfig.luckyCartBaseUrl, gsonConverterFactory)
     }
@@ -207,7 +207,7 @@ class NetworkModule {
     fun provideLuckyCartGameRetrofit(
         @Named("defaultHttpClient") okHttpClient: OkHttpClient,
         urlEnvConfig: UrlEnvConfig,
-        gsonConverterFactory: GsonConverterFactory
+        gsonConverterFactory: GsonConverterFactory,
     ): Retrofit {
         return buildRetrofit(okHttpClient, urlEnvConfig.luckyCartGameUrl, gsonConverterFactory)
     }
@@ -218,12 +218,12 @@ class NetworkModule {
     fun provideLuckyCartShopperEventRetrofit(
         @Named("defaultHttpClient") okHttpClient: OkHttpClient,
         urlEnvConfig: UrlEnvConfig,
-        gsonConverterFactory: GsonConverterFactory
+        gsonConverterFactory: GsonConverterFactory,
     ): Retrofit {
         return buildRetrofit(
             okHttpClient,
             urlEnvConfig.luckyCartShopperEventsUrl,
-            gsonConverterFactory
+            gsonConverterFactory,
         )
     }
 
@@ -233,12 +233,12 @@ class NetworkModule {
     fun provideLuckyCartExperienceShopperRetrofit(
         @Named("defaultHttpClient") okHttpClient: OkHttpClient,
         urlEnvConfig: UrlEnvConfig,
-        gsonConverterFactory: GsonConverterFactory
+        gsonConverterFactory: GsonConverterFactory,
     ): Retrofit {
         return buildRetrofit(
             okHttpClient,
             urlEnvConfig.luckyCartShopperExperienceUrl,
-            gsonConverterFactory
+            gsonConverterFactory,
         )
     }
 
@@ -248,12 +248,12 @@ class NetworkModule {
     fun provideDmpRetrofit(
         @Named("defaultHttpClient") okHttpClient: OkHttpClient,
         urlEnvConfig: UrlEnvConfig,
-        gsonConverterFactory: GsonConverterFactory
+        gsonConverterFactory: GsonConverterFactory,
     ): Retrofit {
         return buildRetrofit(
             okHttpClient,
             urlEnvConfig.dmpBaseUrl,
-            gsonConverterFactory
+            gsonConverterFactory,
         )
     }
 
@@ -267,20 +267,24 @@ class NetworkModule {
     fun provideOkHttpClient(
         cache: Cache,
         itmInterceptor: ItmInterceptor,
-        dataDomeInterceptor: DataDomeInterceptor
+        dataDomeInterceptor: DataDomeInterceptor,
     ): OkHttpClient {
         val builder = Builder()
             .connectTimeout(
                 if (BuildConfig.DEBUG && FeatureFlippingConfig.isLongRequestTimeoutEnabled()) {
                     DEBUG_LONG_CONNECTION_TIMEOUT
-                } else CONNECTION_TIMEOUT,
-                SECONDS
+                } else {
+                    CONNECTION_TIMEOUT
+                },
+                SECONDS,
             )
             .readTimeout(
                 if (BuildConfig.DEBUG && FeatureFlippingConfig.isLongRequestTimeoutEnabled()) {
                     DEBUG_LONG_READ_TIMEOUT
-                } else READ_TIMEOUT,
-                SECONDS
+                } else {
+                    READ_TIMEOUT
+                },
+                SECONDS,
             )
             .addInterceptor(itmInterceptor)
             .addNetworkInterceptor { chain ->
@@ -288,13 +292,13 @@ class NetworkModule {
                 chain.proceed(
                     request.newBuilder()
                         .header(USER_AGENT_HEADER, "$USER_AGENT_ITM-v${BuildConfig.VERSION_NAME}")
-                        .build()
+                        .build(),
                 )
             }
             .addInterceptor(
                 HttpLoggingInterceptor().apply {
                     level = if (BuildConfig.DEBUG) BODY else NONE
-                }
+                },
             )
             .cache(cache)
         if (FeatureFlippingConfig.isDatadomeEnabled()) {
@@ -317,7 +321,7 @@ class NetworkModule {
             chain.request()
                 .newBuilder()
                 .header("User-Agent", DATADOME_USER_AGENT)
-                .build()
+                .build(),
         )
     }
 
@@ -333,13 +337,13 @@ class NetworkModule {
                 chain.proceed(
                     request.newBuilder()
                         .header(USER_AGENT_HEADER, "$USER_AGENT_ITM-v${BuildConfig.VERSION_NAME}")
-                        .build()
+                        .build(),
                 )
             }
             .addInterceptor(
                 HttpLoggingInterceptor().apply {
                     level = if (BuildConfig.DEBUG) BODY else NONE
-                }
+                },
             )
             .build()
     }
@@ -353,7 +357,7 @@ class NetworkModule {
     private fun buildRetrofit(
         okHttpClient: OkHttpClient,
         baseUrl: String,
-        gsonConverterFactory: GsonConverterFactory
+        gsonConverterFactory: GsonConverterFactory,
     ): Retrofit {
         return Retrofit.Builder()
             .addConverterFactory(gsonConverterFactory)
@@ -378,7 +382,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideAccountApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): AccountApi {
         return retrofit.create(AccountApi::class.java)
     }
@@ -386,7 +390,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideAccountIdentityApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): AccountIdentityApi {
         return retrofit.create(AccountIdentityApi::class.java)
     }
@@ -394,28 +398,28 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideCustomOffersApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): AdvantagesAPI {
         return retrofit.create(AdvantagesAPI::class.java)
     }
 
     @Provides
     fun provideCommunityApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): CommunityApi {
         return retrofit.create(CommunityApi::class.java)
     }
 
     @Provides
     fun provideTicketsApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): TicketsApi {
         return retrofit.create(TicketsApi::class.java)
     }
 
     @Provides
     fun provideGamesApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): GamesApi {
         return retrofit.create(GamesApi::class.java)
     }
@@ -423,7 +427,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideGeolocationApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): GeolocationApi {
         return retrofit.create(GeolocationApi::class.java)
     }
@@ -431,7 +435,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideProductApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): ProductSearchApi {
         return retrofit.create(ProductSearchApi::class.java)
     }
@@ -439,7 +443,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideStoreApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): StoreApi {
         return retrofit.create(StoreApi::class.java)
     }
@@ -447,7 +451,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideDeliveryApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): DeliveryApi {
         return retrofit.create(DeliveryApi::class.java)
     }
@@ -455,7 +459,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideCartApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): CartApi {
         return retrofit.create(CartApi::class.java)
     }
@@ -463,7 +467,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideCheckoutTunnelApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): CheckoutTunnelApi {
         return retrofit.create(CheckoutTunnelApi::class.java)
     }
@@ -471,14 +475,14 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideProductCategoryApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): ProductCategoryApi {
         return retrofit.create(ProductCategoryApi::class.java)
     }
 
     @Provides
     fun provideLoyaltyApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): LoyaltyApi {
         return retrofit.create(LoyaltyApi::class.java)
     }
@@ -488,19 +492,19 @@ class NetworkModule {
     fun provideAppVersioningApi(
         okHttpClient: OkHttpClient,
         gsonConverterFactory: GsonConverterFactory,
-        urlEnvConfig: UrlEnvConfig
+        urlEnvConfig: UrlEnvConfig,
     ): AppVersioningApi {
         return buildRetrofit(
             okHttpClient = okHttpClient,
             baseUrl = urlEnvConfig.appVersionApiBaseUrl,
-            gsonConverterFactory = gsonConverterFactory
+            gsonConverterFactory = gsonConverterFactory,
         ).create(AppVersioningApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideProspectusWsApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): ProspectusITMApi {
         return retrofit.create(ProspectusITMApi::class.java)
     }
@@ -508,7 +512,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideOrdersPlacedApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): OrdersPlacedApi {
         return retrofit.create(OrdersPlacedApi::class.java)
     }
@@ -516,7 +520,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideMkpSellerContactApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): MkpSellerContactApi {
         return retrofit.create(MkpSellerContactApi::class.java)
     }
@@ -524,7 +528,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideDicountCodeApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): DiscountCodeApi {
         return retrofit.create(DiscountCodeApi::class.java)
     }
@@ -532,7 +536,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideCouponApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): CouponApi {
         return retrofit.create(CouponApi::class.java)
     }
@@ -540,7 +544,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideTermsOfServiceApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): TermsOfServiceApi {
         return retrofit.create(TermsOfServiceApi::class.java)
     }
@@ -548,7 +552,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideFavouriteListsApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): FavouriteListsApi {
         return retrofit
             .create(FavouriteListsApi::class.java)
@@ -557,7 +561,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideShopAnimationsApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): ShopAnimationsApi {
         return retrofit
             .create(ShopAnimationsApi::class.java)
@@ -566,7 +570,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideSavApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): SavApi {
         return retrofit
             .create(SavApi::class.java)
@@ -575,7 +579,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideDataLayerApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): DataLayerApi {
         return retrofit
             .create(DataLayerApi::class.java)
@@ -584,7 +588,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideLuckyCartApi(
-        @Named(RETROFIT_LUCKY_CART_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_LUCKY_CART_PROVIDER_NAME) retrofit: Retrofit,
     ): LuckyCartApi {
         return retrofit
             .create(LuckyCartApi::class.java)
@@ -593,7 +597,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideLuckyCartGameApi(
-        @Named(RETROFIT_LUCKY_CART_GAME_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_LUCKY_CART_GAME_PROVIDER_NAME) retrofit: Retrofit,
     ): LuckyCartGameApi {
         return retrofit
             .create(LuckyCartGameApi::class.java)
@@ -601,14 +605,14 @@ class NetworkModule {
 
     @Provides
     fun provideLuckyCartShopperEventsApi(
-        @Named(RETROFIT_LUCKY_CART_EVENT_SHOPPER_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_LUCKY_CART_EVENT_SHOPPER_PROVIDER_NAME) retrofit: Retrofit,
     ): LuckyCartShopperEventsApi {
         return retrofit.create(LuckyCartShopperEventsApi::class.java)
     }
 
     @Provides
     fun provideLuckyCartShopperExperienceApi(
-        @Named(RETROFIT_LUCKY_CART_EXPERIENCE_SHOPPER_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_LUCKY_CART_EXPERIENCE_SHOPPER_PROVIDER_NAME) retrofit: Retrofit,
     ): LuckyCartShopperExperienceApi {
         return retrofit.create(LuckyCartShopperExperienceApi::class.java)
     }
@@ -617,20 +621,20 @@ class NetworkModule {
     @Singleton
     fun provideRemoteConfigContract(
         @BackgroundDispatcher
-        backgroundDispatcher: CoroutineDispatcher
+        backgroundDispatcher: CoroutineDispatcher,
     ): RemoteConfigContract {
         val isDebugMode = BuildConfig.DEBUG
         return RemoteConfigApi(
             if (isDebugMode) 60 else (60 * 15).toLong(),
             R.xml.remote_config_defaults,
-            backgroundDispatcher
+            backgroundDispatcher,
         ) // 1 minute for debug and for users the refresh will be every 15 minutes.
     }
 
     @Provides
     @Singleton
     fun provideSmartConsoPreferencesApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): SmartConsoPreferencesApi {
         return retrofit.create(SmartConsoPreferencesApi::class.java)
     }
@@ -638,7 +642,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideBilanConsoApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): BilanConsoApi {
         return retrofit.create(BilanConsoApi::class.java)
     }
@@ -648,13 +652,13 @@ class NetworkModule {
         smartConsoPrefrencesApi: SmartConsoPreferencesApi,
         questionnaireDao: SmartConsoPreferencesQuestionnaireDao,
         exceptionReporter: ExceptionReporter,
-        userCacheService: UserCacheService
+        userCacheService: UserCacheService,
     ): SmartConsoPreferencesRepository {
         return SmartConsoPresencesRepositoryImp(
             smartConsoPrefrencesApi,
             questionnaireDao,
             exceptionReporter,
-            userCacheService
+            userCacheService,
         )
     }
 
@@ -666,7 +670,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun providePaymentApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): PaymentApi {
         return retrofit
             .create(PaymentApi::class.java)
@@ -675,7 +679,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideAppVersionStatusApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): VersionStatusApi {
         return retrofit
             .create(VersionStatusApi::class.java)
@@ -684,7 +688,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideGasStationApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): GasStationApi {
         return retrofit
             .create(GasStationApi::class.java)
@@ -693,7 +697,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideDmpApi(
-        @Named(Retrofit_DMP_NAME) retrofit: Retrofit
+        @Named(Retrofit_DMP_NAME) retrofit: Retrofit,
     ): DmpApi {
         return retrofit
             .create(DmpApi::class.java)
@@ -712,21 +716,21 @@ class NetworkModule {
     fun provideXanderApi(
         urlEnvConfig: UrlEnvConfig,
         gsonConverterFactory: GsonConverterFactory,
-        xanderCookiesManager: XanderCookieJar
+        xanderCookiesManager: XanderCookieJar,
     ): XanderApi {
         val okHttpClient = OkHttpClient.Builder()
             .connectTimeout(
                 CONNECTION_TIMEOUT,
-                SECONDS
+                SECONDS,
             )
             .readTimeout(
                 READ_TIMEOUT,
-                SECONDS
+                SECONDS,
             )
             .addInterceptor(
                 HttpLoggingInterceptor().apply {
                     level = if (BuildConfig.DEBUG) BODY else NONE
-                }
+                },
             )
             .cookieJar(xanderCookiesManager)
             .build()
@@ -737,21 +741,21 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideMkpSellerApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): MkpSellerInfoApi {
         return retrofit.create(MkpSellerInfoApi::class.java)
     }
 
     @Provides
     fun provideMkpSellerRatingApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): MkpSellerRatingApi {
         return retrofit.create(MkpSellerRatingApi::class.java)
     }
 
     @Provides
     fun provideMkpSellerProductApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): MkpSellerProductApi {
         return retrofit.create(MkpSellerProductApi::class.java)
     }
@@ -765,14 +769,14 @@ class NetworkModule {
 
     @Provides
     fun provideEndCapApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): EndCapApi {
         return retrofit.create(EndCapApi::class.java)
     }
 
     @Provides
     fun provideConsumerPromotionProductApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): ConsumerPromotionProductApi {
         return retrofit.create(ConsumerPromotionProductApi::class.java)
     }

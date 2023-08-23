@@ -29,7 +29,7 @@ open class SignOutViewModel(
     val authConfig: AppAuthConfiguration,
     private val luckyCartUseCase: LuckyCartUseCase,
     private val tagManager: TagManager,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel(), DefaultLifecycleObserver {
     protected val compositeDisposable = CompositeDisposable()
 
@@ -37,14 +37,14 @@ open class SignOutViewModel(
         MutableSharedFlow(
             extraBufferCapacity = 1,
             onBufferOverflow = BufferOverflow.DROP_OLDEST,
-            replay = 0
+            replay = 0,
         )
     val actionShowLogoutTab: SharedFlow<String> = _actionShowLogoutTab
 
     private val _forceSessionEnd: MutableSharedFlow<Unit> = MutableSharedFlow(
         extraBufferCapacity = 1,
         onBufferOverflow = BufferOverflow.DROP_OLDEST,
-        replay = 0
+        replay = 0,
     )
     val forceSessionEnd: SharedFlow<Unit> = _forceSessionEnd
 
@@ -95,12 +95,12 @@ class SignOutViewModelFactory(
     private val signOutUseCase: SignOutUseCase,
     private val authConfig: AppAuthConfiguration,
     private val luckyCartUseCase: LuckyCartUseCase,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) {
     fun supply(): SignOutViewModel = SignOutViewModel(
         signOutUseCase = signOutUseCase,
         authConfig = authConfig,
         luckyCartUseCase = luckyCartUseCase,
-        tagManager = tagManager
+        tagManager = tagManager,
     )
 }

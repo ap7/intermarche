@@ -13,7 +13,7 @@ import com.intermarche.moninter.utils.isNullOrEmpty
 class ChooseDeliveryUseCase(
     private val checkoutInfosRepository: CheckoutInfosRepository,
     private val localPreferences: LocalPreferences,
-    private val localStoreRepository: UserLocalStoreRepository
+    private val localStoreRepository: UserLocalStoreRepository,
 ) {
 
     private val data get() = checkoutInfosRepository.checkoutData
@@ -72,14 +72,14 @@ class ChooseDeliveryUseCase(
 
     fun selectPackageShippingType(
         sellerId: String,
-        packagesWithShippingChosen: List<SynchronizedItems.Delivery.Package>
+        packagesWithShippingChosen: List<SynchronizedItems.Delivery.Package>,
     ) {
         val mkpDelivery = data.deliveries.mkpDeliveries?.find { it.cart.seller.id == sellerId }
         val pickedPackages = data.pickedPackages.toMutableMap()
         if (mkpDelivery != null) {
             pickedPackages.put(
                 mkpDelivery.cart.seller,
-                packagesWithShippingChosen
+                packagesWithShippingChosen,
             )
             checkoutInfosRepository.updateData(data.copy(pickedPackages = pickedPackages))
         }
@@ -110,7 +110,7 @@ class ChooseDeliveryUseCase(
 
     fun zipWithCartItems(
         sellerId: String,
-        packageItems: List<SynchronizedItems.Delivery.Package.PackageItem>
+        packageItems: List<SynchronizedItems.Delivery.Package.PackageItem>,
     ): List<Pair<SynchronizedItems.Delivery.Package.PackageItem, ShoppingCart.Item>> {
         val cartItems = data.deliveries.mkpDeliveries?.find { it.cart.seller.id == sellerId }
             ?.cart?.items ?: emptyList()

@@ -36,17 +36,17 @@ abstract class BasePlacesFragment : BaseFragment(), OnConnectionFailedListener {
 
         val placeSearch = GooglePlaceSearch(
             geocoder = Geocoder(requireContext(), countryLocale),
-            client = monInterApplication.placesClient
+            client = monInterApplication.placesClient,
         )
 
         val localSource = AndroidLocationSource(
             requireContext(),
             AndroidLocationProvider(
                 client = LocationServices.getFusedLocationProviderClient(
-                    requireActivity()
+                    requireActivity(),
                 ),
-                context = requireContext()
-            )
+                context = requireContext(),
+            ),
         )
 
         addressSearchViewModel =

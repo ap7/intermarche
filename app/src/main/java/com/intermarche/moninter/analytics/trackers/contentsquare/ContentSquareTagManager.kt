@@ -26,7 +26,7 @@ class ContentSquareTagManager(private val consentManager: ConsentManager) {
 
     fun sendScreenView(screenName: String?, technicalName: String) {
         tagDebug.addTag("Screen" to (screenName ?: technicalName))
-        if (consentManager.checkVendor(Vendors.Content_Square)) {
+        if (consentManager.checkVendor(Vendors.CONTENT_SQUARE)) {
             screenName?.let {
                 Contentsquare.send(screenName)
             } ?: Contentsquare.send(technicalName)
@@ -38,7 +38,7 @@ class ContentSquareTagManager(private val consentManager: ConsentManager) {
     init {
         ProcessLifecycleOwner.get().lifecycleScope.launch(Dispatchers.IO) {
             ProcessLifecycleOwner.get().repeatOnLifecycle(Lifecycle.State.CREATED) {
-                consentManager.observeVendor(Vendors.Content_Square).collectLatest {
+                consentManager.observeVendor(Vendors.CONTENT_SQUARE).collectLatest {
                     if (it && queueTags.isNotEmpty()) {
                         queueTags.forEach {
                             Contentsquare.send(it)
@@ -55,9 +55,9 @@ class ContentSquareTagManager(private val consentManager: ConsentManager) {
         orderNumber: String,
         orderType: String,
         itmOrderValue: String,
-        itmOrderId: String
+        itmOrderId: String,
     ) {
-        if (consentManager.checkVendor(Vendors.Content_Square)) {
+        if (consentManager.checkVendor(Vendors.CONTENT_SQUARE)) {
             tagDebug.addTag("Order recap" to "Price: $price - Order number: $orderNumber")
             Contentsquare.send(Transaction.builder(price, Currencies.EUR).id(orderNumber).build())
 

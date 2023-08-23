@@ -40,7 +40,7 @@ class SmartConsoPreferencesQuestionnaireViewModelFactory(
     private val smartConsoPreferencesRepository: SmartConsoPreferencesRepository,
     val userProfile: UserProfile,
     private val questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
-    val smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase
+    val smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase,
 ) {
     fun supply(screenSize: DisplayMetrics, smartConsoPreferences: SmartConsoPreferences? = null) =
         SmartConsoPreferencesQuestionnaireViewModel(
@@ -49,7 +49,7 @@ class SmartConsoPreferencesQuestionnaireViewModelFactory(
             screenSize = screenSize,
             userProfile = userProfile,
             smartConsoPreferences = smartConsoPreferences,
-            smartConsoPreferencesUseCase = smartConsoPreferencesUseCase
+            smartConsoPreferencesUseCase = smartConsoPreferencesUseCase,
         )
 }
 
@@ -62,7 +62,7 @@ class SmartConsoPreferencesQuestionnaireViewModel(
     val questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
     private val screenSize: DisplayMetrics,
     var smartConsoPreferences: SmartConsoPreferences?,
-    private val smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase
+    private val smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase,
 ) : BaseBetaSmartConsoViewModel(), LifecycleObserver {
 
     val compositeDisposable = CompositeDisposable()
@@ -105,7 +105,7 @@ class SmartConsoPreferencesQuestionnaireViewModel(
         return LinearLayoutManager(
             context,
             if (horizontalScroll.get()) LinearLayoutManager.HORIZONTAL else LinearLayoutManager.VERTICAL,
-            false
+            false,
         )
     }
     //endregion
@@ -145,20 +145,20 @@ class SmartConsoPreferencesQuestionnaireViewModel(
     }
 
     private fun sortQuestionnairesQuestions(
-        smartConsoPreferencesQuestions: List<SmartConsoPreferencesQuestion>
+        smartConsoPreferencesQuestions: List<SmartConsoPreferencesQuestion>,
     ): ArrayList<SmartConsoPreferencesQuestion> {
         val listAnsweredQuestions = arrayListOf<SmartConsoPreferencesQuestion>().apply {
             addAll(
                 smartConsoPreferencesQuestions.filter { question ->
                     question.answeredValue.isNotEmpty() || question.answers?.any { answers -> answers.selected } ?: false
-                }
+                },
             )
         }
         val listUnansweredQuestions = arrayListOf<SmartConsoPreferencesQuestion>().apply {
             addAll(
                 smartConsoPreferencesQuestions.filter { question ->
                     question.answeredValue.isEmpty() && question.answers?.none { answers -> answers.selected } ?: true
-                }
+                },
             )
         }
 
@@ -171,7 +171,7 @@ class SmartConsoPreferencesQuestionnaireViewModel(
     }
 
     private fun transformQuestionsForAdapter(
-        smartConsoPreferencesQuestions: List<SmartConsoPreferencesQuestion>
+        smartConsoPreferencesQuestions: List<SmartConsoPreferencesQuestion>,
     ) {
         smartConsoPreferencesQuestionnaire?.let {
             val endQuestionCardOffset = if (!hasQuestionsRemaining()) 1 else 0
@@ -179,8 +179,8 @@ class SmartConsoPreferencesQuestionnaireViewModel(
             rawDisplayedQuestionsEntriesList.clear()
             rawDisplayedQuestionsEntriesList.addAll(
                 sortQuestionnairesQuestions(
-                    smartConsoPreferencesQuestions
-                )
+                    smartConsoPreferencesQuestions,
+                ),
             )
             displayedQuestionsEntriesList.clear()
             displayedQuestionsEntriesList.addAll(
@@ -193,17 +193,17 @@ class SmartConsoPreferencesQuestionnaireViewModel(
                         screenSize,
                         horizontalScroll.get(),
                         ::onQuestionIgnored,
-                        ::onQuestionValidated
+                        ::onQuestionValidated,
                     )
-                }
+                },
             )
             scrollToPositionAfterUserAction.value = Pair(lastPositionViewed, SCROLL_SMALL_DELAY)
             displayedQuestionsEntriesList.add(
                 SmartConsoPreferencesEndQuestionsViewHolder(
                     screenSize,
                     horizontalScroll.get(),
-                    { action -> endCardButtonLiveData.value = action }
-                )
+                    { action -> endCardButtonLiveData.value = action },
+                ),
             )
         }
     }
@@ -238,7 +238,7 @@ class SmartConsoPreferencesQuestionnaireViewModel(
         if (answersUpdated) {
             compositeDisposable += smartConsoPreferencesUseCase.sendStoredSmartConsoPreferencesResponse(
                 questionnaireId = smartConsoPreferencesQuestionnaire?.questionnaireId
-                    ?: 0
+                    ?: 0,
             ).subscribe({
                 Timber.d("All prefs answers sent with success")
             }, {
@@ -292,14 +292,15 @@ class SmartConsoPreferencesQuestionnaireViewModel(
     }
 
     private fun goToNextQuestionIfPossible(
-        smartConsoPreferencesQuestion: SmartConsoPreferencesQuestion
+        smartConsoPreferencesQuestion: SmartConsoPreferencesQuestion,
     ) {
         getCurrentPositionFromQuestion(smartConsoPreferencesQuestion)?.let { position ->
             val cardsRemaining = position + 1 < displayedQuestionsEntriesList.size
             val penultimatePos = position + 1 == displayedQuestionsEntriesList.size - 1
             // We auto scroll to the next card only if we have remaining cards AND if we won't trigger the "confetti" screen (either if we skipped some question or if we are modifying an already filled questionnaire)
-            if (cardsRemaining && ((!penultimatePos || hasQuestionsRemaining()) || (penultimatePos && finished.seen)))
+            if (cardsRemaining && ((!penultimatePos || hasQuestionsRemaining()) || (penultimatePos && finished.seen))) {
                 scrollToPositionAfterUserAction.value = Pair(position + 1, SCROLL_NO_DELAY)
+            }
         }
         milestoneDisplay()
     }
@@ -335,7 +336,7 @@ class SmartConsoPreferencesQuestionnaireViewModel(
     private fun hasQuestionsRemaining() = rawDisplayedQuestionsEntriesList.any { !it.isAnswered() }
 
     private fun getCurrentPositionFromQuestion(
-        smartConsoPreferencesQuestion: SmartConsoPreferencesQuestion
+        smartConsoPreferencesQuestion: SmartConsoPreferencesQuestion,
     ): Int? {
         return rawDisplayedQuestionsEntriesList.indexOf(rawDisplayedQuestionsEntriesList.firstOrNull { it.questionId == smartConsoPreferencesQuestion.questionId })
     }

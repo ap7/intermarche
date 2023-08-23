@@ -5,5 +5,5 @@ import com.google.gson.annotations.SerializedName
 
 @Keep
 data class IssueLoyaltyCardResponseJson(
-    @SerializedName("cardNumber") val cardNumber: String?
+    @SerializedName("cardNumber") val cardNumber: String?,
 )

@@ -20,7 +20,7 @@ import kotlin.math.roundToInt
 class OngoingVisitsView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
-    defStyleAttr: Int = 0
+    defStyleAttr: Int = 0,
 ) : View(context, attrs, defStyleAttr) {
 
     private val visitedColor = ContextCompat.getColor(context, R.color.loyalty_color)
@@ -84,7 +84,7 @@ class OngoingVisitsView @JvmOverloads constructor(
         contentDescription = resources.getString(
             R.string.loyalty_ongoing_visits_content_desc,
             currentCadisCount,
-            maxCadisCount
+            maxCadisCount,
         )
     }
 
@@ -95,13 +95,13 @@ class OngoingVisitsView @JvmOverloads constructor(
         val styleAttrs = context.obtainStyledAttributes(attrs, R.styleable.OngoingVisitsView)
         distanceBetweenCadis = styleAttrs.getDimensionPixelSize(
             R.styleable.OngoingVisitsView_spacing,
-            resources.getDimensionPixelSize(R.dimen.value_8dp)
+            resources.getDimensionPixelSize(R.dimen.value_8dp),
         )
         drawableSpacing =
             styleAttrs.getDimensionPixelSize(R.styleable.OngoingVisitsView_drawableSpacing, 0)
         fontSize = styleAttrs.getDimensionPixelSize(
             R.styleable.OngoingVisitsView_fontSize,
-            resources.getDimensionPixelSize(R.dimen.value_16dp)
+            resources.getDimensionPixelSize(R.dimen.value_16dp),
         )
         visitedPaint.textSize = fontSize.toFloat()
         notVisitedPaint.textSize = fontSize.toFloat()
@@ -121,14 +121,14 @@ class OngoingVisitsView @JvmOverloads constructor(
         val width = when (widthMeasureSpec) {
             MeasureSpec.EXACTLY, MeasureSpec.AT_MOST -> getDefaultSize(
                 suggestedMinimumWidth,
-                widthMeasureSpec
+                widthMeasureSpec,
             )
             else -> computeWidth()
         }
         val height = when (heightMeasureSpec) {
             MeasureSpec.EXACTLY, MeasureSpec.AT_MOST -> getDefaultSize(
                 suggestedMinimumHeight,
-                heightMeasureSpec
+                heightMeasureSpec,
             )
             else -> computeHeight()
         }
@@ -139,7 +139,7 @@ class OngoingVisitsView @JvmOverloads constructor(
         return cadisDrawable?.let {
             paddingLeft + paddingRight + it.intrinsicWidth * nbHorizontalCadis + distanceBetweenCadis * maxOf(
                 nbHorizontalCadis - 1,
-                0
+                0,
             )
         } ?: 0
     }
@@ -181,7 +181,7 @@ class OngoingVisitsView @JvmOverloads constructor(
                 currentX,
                 startCadisY,
                 currentX + cadisWidth,
-                startCadisY + cadisHeight
+                startCadisY + cadisHeight,
             )
             currentDrawable?.draw(canvas)
         }

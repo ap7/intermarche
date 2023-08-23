@@ -7,7 +7,7 @@ import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.featureflipping.FeatureFlippingRepository
-import com.intermarche.moninter.i_annotation.Feature
+import com.intermarche.moninter.iannotation.Feature
 import com.intermarche.moninter.statup.RemoteConfigSyncer
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.tools.wording.WordingService
@@ -81,11 +81,11 @@ class SplashViewModelTest {
             mock(),
             isFreshVisitorUseCase = isFreshVisitorUseCase,
             remoteConfigSyncer = RemoteConfigSyncer(
-                featureFlippingRepository, mock()
+                featureFlippingRepository, mock(),
             ),
             backgroundDispatcher = testDispatcher,
             remoteConfigContract = remoteConfigContract,
-            appVersionStatusManager = mock()
+            appVersionStatusManager = mock(),
         )
     }
 
@@ -96,8 +96,8 @@ class SplashViewModelTest {
             val mock = mock<AppVersionInfos>()
             given(appVersionManager.observeAppVersionInfo()).willReturn(
                 Result.success(
-                    mock
-                )
+                    mock,
+                ),
             )
 
             // Then
@@ -112,15 +112,15 @@ class SplashViewModelTest {
             given(featureFlippingRepository.fetchAppFeatures()).willReturn(
                 Observable.just(
                     listOf(
-                        Feature("id_test", name = "test", isEnabled = true)
-                    )
-                )
+                        Feature("id_test", name = "test", isEnabled = true),
+                    ),
+                ),
             )
 
             viewModel.doSplashScreen()
             // List of Feature contain also default values
             Truth.assertThat(FeatureFlippingLocal.appFeatures).contains(
-                Feature("id_test", name = "test", isEnabled = true)
+                Feature("id_test", name = "test", isEnabled = true),
 
             )
         }

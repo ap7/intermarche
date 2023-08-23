@@ -15,7 +15,7 @@ class Data {
                 "url",
                 "validated",
                 "1.0.0",
-                null
+                null,
             )
         }
         val notFound by lazy {
@@ -25,7 +25,7 @@ class Data {
                 "url",
                 "not_found",
                 "1.0.0",
-                null
+                null,
             )
         }
         val optionalUpdate by lazy {
@@ -35,7 +35,7 @@ class Data {
                 "url",
                 "deprecated",
                 "0.9.0",
-                VersionResponseJson.ApplicationJson.UpdateJson("title", "message")
+                VersionResponseJson.ApplicationJson.UpdateJson("title", "message"),
             )
         }
         val mandatoryUpdate by lazy {
@@ -45,7 +45,7 @@ class Data {
                 "url",
                 "blocked",
                 "0.9.0",
-                VersionResponseJson.ApplicationJson.UpdateJson("title", "message")
+                VersionResponseJson.ApplicationJson.UpdateJson("title", "message"),
             )
         }
         val blocked by lazy {
@@ -55,7 +55,7 @@ class Data {
                 "url",
                 "blocked",
                 "1.0.0",
-                VersionResponseJson.ApplicationJson.UpdateJson("title", "message")
+                VersionResponseJson.ApplicationJson.UpdateJson("title", "message"),
             )
         }
     }
@@ -66,7 +66,7 @@ class Data {
                 AppVersionInfos.Status.UP_TO_DATE,
                 "1.0.0",
                 "url",
-                null
+                null,
             )
         }
         val notFound by lazy {
@@ -74,7 +74,7 @@ class Data {
                 AppVersionInfos.Status.NOT_FOUND,
                 "1.0.0",
                 "url",
-                null
+                null,
             )
         }
         val optionalUpdate by lazy {
@@ -82,7 +82,7 @@ class Data {
                 AppVersionInfos.Status.OPTIONAL_UPDATE,
                 "1.0.0",
                 "url",
-                AppVersionInfos.Message("title", "message")
+                AppVersionInfos.Message("title", "message"),
             )
         }
         val mandatoryUpdate by lazy {
@@ -90,7 +90,7 @@ class Data {
                 AppVersionInfos.Status.MANDATORY_UPDATE,
                 "1.0.0",
                 "url",
-                AppVersionInfos.Message("title", "message")
+                AppVersionInfos.Message("title", "message"),
             )
         }
         val blocked by lazy {
@@ -98,7 +98,7 @@ class Data {
                 AppVersionInfos.Status.BLOCKED,
                 "1.0.0",
                 "url",
-                AppVersionInfos.Message("title", "message")
+                AppVersionInfos.Message("title", "message"),
             )
         }
     }

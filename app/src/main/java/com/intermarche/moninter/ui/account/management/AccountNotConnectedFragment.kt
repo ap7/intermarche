@@ -62,7 +62,7 @@ class AccountNotConnectedFragment :
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         return inflater.inflate(R.layout.account_not_connected_fragment, container, false)
     }
@@ -101,9 +101,9 @@ class AccountNotConnectedFragment :
         inflater.inflate(R.menu.account_not_connected_menu, menu)
         menu.findItem(AccountActivity.MoreMenuItems.SAV.itemId)?.isVisible =
             (
-            FeatureFlippingConfig.isSocialLoginWithGoogleEnabled() ||
-                FeatureFlippingConfig.isSocialLoginWithAppleEnabled()
-            ) &&
+                FeatureFlippingConfig.isSocialLoginWithGoogleEnabled() ||
+                    FeatureFlippingConfig.isSocialLoginWithAppleEnabled()
+                ) &&
             FeatureFlippingConfig.isGlobalHelpCenterEnabled()
         return super.onCreateOptionsMenu(menu, inflater)
     }
@@ -112,13 +112,13 @@ class AccountNotConnectedFragment :
         when (item.itemId) {
             AccountActivity.MoreMenuItems.SAV.itemId -> {
                 tagManager.tagAccountMoreMenuInteraction(
-                    AccountActivity.MoreMenuItems.SAV.interactionLabel
+                    AccountActivity.MoreMenuItems.SAV.interactionLabel,
                 )
                 goTo(
                     AccountHelpActivity.createIntent(
                         requireActivity(),
-                        true
-                    )
+                        true,
+                    ),
                 )
             }
         }
@@ -140,11 +140,11 @@ class AccountNotConnectedFragment :
                     providers = listOf(
                         LoginProvider.Google(),
                         LoginProvider.Apple(),
-                        LoginProvider.ITM()
+                        LoginProvider.ITM(),
                     ).filter { it.isActivated },
                     onUserAction = {
                         handleActions(requireActivity(), it, tagManager = tagManager)
-                    }
+                    },
                 )
             }
         } else {
@@ -162,8 +162,8 @@ class AccountNotConnectedFragment :
                 context?.run {
                     goTo(
                         SignUpCredentialsActivity.createIntent(
-                            this
-                        )
+                            this,
+                        ),
                     )
                 }
             }
@@ -172,8 +172,8 @@ class AccountNotConnectedFragment :
                     goTo(
                         AccountHelpActivity.createIntent(
                             this,
-                            true
-                        )
+                            true,
+                        ),
                     )
                 }
             }

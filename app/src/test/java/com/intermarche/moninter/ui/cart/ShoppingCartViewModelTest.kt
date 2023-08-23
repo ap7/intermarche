@@ -111,7 +111,7 @@ class ShoppingCartViewModelTest {
             latLon = LatLon(0.0, 0.0),
             postCode = null,
             region = null,
-            townLabel = ""
+            townLabel = "",
         ),
         contact = null,
         distance = 1234,
@@ -120,7 +120,7 @@ class ShoppingCartViewModelTest {
         openingDays = emptyList(),
         services = emptyList(),
         tradeNameLabel = "",
-        exceptionalDates = null
+        exceptionalDates = null,
     )
 
     @Before
@@ -129,7 +129,7 @@ class ShoppingCartViewModelTest {
         FeatureFlippingLocal.init(sharedPreferences)
         userProfile = IntermarcheUserProfile(
             IntermarcheLocalPreferences(sharedPreferencesStorage),
-            IntermarcheOnlinePreferences(sharedPreferencesStorage, Gson(), mock())
+            IntermarcheOnlinePreferences(sharedPreferencesStorage, Gson(), mock()),
         )
         resources = AndroidResources(RuntimeEnvironment.application)
         //  given(shoppingCart.syncForCheckout()).willReturn(Single.just(PreOrderStatus(any(),any(),any())))
@@ -148,7 +148,7 @@ class ShoppingCartViewModelTest {
             tagContext = mock(),
             backgroundDispatcher = UnconfinedTestDispatcher(),
             consentManager = mock(),
-            checkoutAuthenticationUseCase = mock()
+            checkoutAuthenticationUseCase = mock(),
         )
         given(shoppingCartsUseCase.getTotalCommand(any())).willReturn(TotalCommand())
     }
@@ -159,7 +159,7 @@ class ShoppingCartViewModelTest {
         val product = Data.item.product.copy(
             idProduit = "newProductId",
             initialPrice = 5.0,
-            type = Product.ProductType.PU
+            type = Product.ProductType.PU,
         )
         given(shoppingCartsUseCase.syncCarts()).willReturn(Result.success(Data.filledSynchronizedItems to emptyList()))
         // when
@@ -168,7 +168,7 @@ class ShoppingCartViewModelTest {
         // then
         verify(quantityUpdateUseCase).addToCartNoSync(
             eq(product),
-            eq(2)
+            eq(2),
         )
     }
 
@@ -190,7 +190,7 @@ class ShoppingCartViewModelTest {
             tagContext = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase,
             consentManager = mock(),
-            checkoutAuthenticationUseCase = mock()
+            checkoutAuthenticationUseCase = mock(),
         )
         // then
         then(appLifecycleSyncer).should(never())
@@ -238,7 +238,7 @@ class ShoppingCartViewModelTest {
         verify(shoppingCartsUseCase, never()).syncCarts()
         assertEquals(
             R.string.shopping_cart_no_ecommerce_title,
-            viewModel.state.value.emptyState?.titleRes
+            viewModel.state.value.emptyState?.titleRes,
         )
     }
 
@@ -249,15 +249,15 @@ class ShoppingCartViewModelTest {
             given(storesManager.getStoreOrError()).willReturn(
                 Single.just(
                     storeFixture.copy(
-                        eCommerceServices = listOf(Store.ECommerceService(SHIPPING))
-                    )
-                )
+                        eCommerceServices = listOf(Store.ECommerceService(SHIPPING)),
+                    ),
+                ),
             )
 
             given(shoppingCartsUseCase.syncCarts()).willReturn(
                 Result.success(
-                    Data.filledSynchronizedItems.copy(carts = listOf(Data.mkpCart)) to emptyList()
-                )
+                    Data.filledSynchronizedItems.copy(carts = listOf(Data.mkpCart)) to emptyList(),
+                ),
             )
 
             viewModel.singleEvent.test {
@@ -266,7 +266,7 @@ class ShoppingCartViewModelTest {
                 (awaitItem() as ShoppingCartViewModel.SingleEvent.Toast).let {
                     assertEquals(
                         R.string.shopping_cart_payment_online_message,
-                        (it.message as LabelHolder.StringResData).resId
+                        (it.message as LabelHolder.StringResData).resId,
                     )
                 }
             }
@@ -277,15 +277,15 @@ class ShoppingCartViewModelTest {
         given(storesManager.getStoreOrError()).willReturn(
             Single.just(
                 storeFixture.copy(
-                    eCommerceServices = listOf(Store.ECommerceService(SHIPPING))
-                )
-            )
+                    eCommerceServices = listOf(Store.ECommerceService(SHIPPING)),
+                ),
+            ),
         )
 
         given(shoppingCartsUseCase.syncCarts()).willReturn(
             Result.success(
-                Data.filledSynchronizedItems.copy(carts = listOf(Data.itmCart)) to emptyList()
-            )
+                Data.filledSynchronizedItems.copy(carts = listOf(Data.itmCart)) to emptyList(),
+            ),
         )
         given(freeShippingConditionUseCase.getAmountRemainingForFreeShipping())
             .willReturn(null)
@@ -299,7 +299,7 @@ class ShoppingCartViewModelTest {
             (awaitItem() as ShoppingCartViewModel.SingleEvent.Toast).let {
                 assertEquals(
                     R.string.shopping_cart_substion_enable_message,
-                    (it.message as LabelHolder.StringResData).resId
+                    (it.message as LabelHolder.StringResData).resId,
                 )
             }
         }
@@ -310,19 +310,19 @@ class ShoppingCartViewModelTest {
         given(storesManager.getStoreOrError()).willReturn(
             Single.just(
                 storeFixture.copy(
-                    eCommerceServices = listOf(Store.ECommerceService(SHIPPING))
-                )
-            )
+                    eCommerceServices = listOf(Store.ECommerceService(SHIPPING)),
+                ),
+            ),
         )
 
         given(shoppingCartsUseCase.syncCarts()).willReturn(
             Result.success(
                 Data.filledSynchronizedItems.copy(
                     carts = listOf(
-                        Data.itmCart.copy(acceptsSubstitution = false)
-                    )
-                ) to emptyList()
-            )
+                        Data.itmCart.copy(acceptsSubstitution = false),
+                    ),
+                ) to emptyList(),
+            ),
         )
         given(freeShippingConditionUseCase.getAmountRemainingForFreeShipping())
             .willReturn(null)

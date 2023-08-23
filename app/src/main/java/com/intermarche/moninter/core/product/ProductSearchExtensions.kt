@@ -24,12 +24,12 @@ data class ProductListResult(
     val recalculatedTotalItemCount: Int = totalProductCount,
     val containsAlcohol: Boolean,
     val redirectionShopId: String? = null,
-    val redirectionShop: Shop? = null
+    val redirectionShop: Shop? = null,
 )
 
 fun ProductList.addPage(
     newPage: ProductList,
-    exceptionReporter: ExceptionReporter?
+    exceptionReporter: ExceptionReporter?,
 ): ProductList {
     val (_, previousPageIndex, totalPageCount, previousProducts, _) = this
     val (_, newPageIndex, _, newProducts, _) = newPage
@@ -38,13 +38,13 @@ fun ProductList.addPage(
         newPage.lastPageIndex == 1 -> newPage
         (newPage.lastPageIndex == this.lastPageIndex + 1) &&
             (newPage.lastPageIndex <= this.totalPageCount) -> newPage.copy(
-            products = this.products + newPage.products
+            products = this.products + newPage.products,
         )
         else -> {
             exceptionReporter?.reportException(
                 IndexOutOfBoundsException(
-                    "Paging problem, requested $newPageIndex when previous page was $previousPageIndex."
-                )
+                    "Paging problem, requested $newPageIndex when previous page was $previousPageIndex.",
+                ),
             )
             if (this == ProductList.EMPTY_PRODUCT_LIST) newPage else this
         }
@@ -58,6 +58,6 @@ fun Query.toSort() = when {
     sortCriteria == Query.SortCriteria.PRICE_PER_KILO && sortOrder == Query.SortOrder.ASCENDING -> Sort.PRICE_PER_KILO_ASCENDING
     sortCriteria == Query.SortCriteria.PRICE_PER_KILO && sortOrder == Query.SortOrder.DESCENDING -> Sort.PRICE_PER_KILO_DESCENDING
     else -> throw IllegalArgumentException(
-        "Unknown sort sortCriteria=$sortCriteria sortOrder=$sortOrder"
+        "Unknown sort sortCriteria=$sortCriteria sortOrder=$sortOrder",
     )
 }

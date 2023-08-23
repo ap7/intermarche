@@ -9,7 +9,7 @@ import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 class AccountWalletUseCase(
     private val onlinePreferences: OnlinePreferences,
     private val accountService: AccountService,
-    private val userLocalStoreRepository: UserLocalStoreRepository
+    private val userLocalStoreRepository: UserLocalStoreRepository,
 ) {
 
     suspend fun getAccountMeansOfPayments(): Result<String> {

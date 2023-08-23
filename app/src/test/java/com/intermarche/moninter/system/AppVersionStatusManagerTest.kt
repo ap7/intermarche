@@ -21,12 +21,12 @@ class AppVersionStatusManagerTest {
         val versionStatusModel = VersionStatusModel(
             blockedVersions = listOf("6.0.0"),
             deprecatedVersions = listOf("6.0.0"),
-            maintenance = "1"
+            maintenance = "1",
         )
 
         assertEquals(
             versionStatusManger.checkConfig(currentVersion, versionStatusModel),
-            AppVersionStatusManager.ApplicationVersionStatusEnum.IN_MAINTENANCE
+            AppVersionStatusManager.ApplicationVersionStatusEnum.IN_MAINTENANCE,
         )
     }
 
@@ -37,12 +37,12 @@ class AppVersionStatusManagerTest {
         val versionStatusModel = VersionStatusModel(
             blockedVersions = listOf(),
             deprecatedVersions = listOf("6.0.0"),
-            maintenance = "0"
+            maintenance = "0",
         )
 
         assertEquals(
             versionStatusManger.checkConfig(currentVersion, versionStatusModel),
-            AppVersionStatusManager.ApplicationVersionStatusEnum.DEPRECATED
+            AppVersionStatusManager.ApplicationVersionStatusEnum.DEPRECATED,
         )
     }
 
@@ -53,12 +53,12 @@ class AppVersionStatusManagerTest {
         val versionStatusModel = VersionStatusModel(
             blockedVersions = listOf("6.0.0"),
             deprecatedVersions = listOf(),
-            maintenance = "0"
+            maintenance = "0",
         )
 
         assertEquals(
             versionStatusManger.checkConfig(currentVersion, versionStatusModel),
-            AppVersionStatusManager.ApplicationVersionStatusEnum.BLOCKED
+            AppVersionStatusManager.ApplicationVersionStatusEnum.BLOCKED,
         )
     }
 
@@ -69,12 +69,12 @@ class AppVersionStatusManagerTest {
         val versionStatusModel = VersionStatusModel(
             blockedVersions = listOf("5.0.0"),
             deprecatedVersions = listOf("5.0.0"),
-            maintenance = "0"
+            maintenance = "0",
         )
 
         assertEquals(
             versionStatusManger.checkConfig(currentVersion, versionStatusModel),
-            AppVersionStatusManager.ApplicationVersionStatusEnum.NONE
+            AppVersionStatusManager.ApplicationVersionStatusEnum.NONE,
         )
     }
 
@@ -85,12 +85,12 @@ class AppVersionStatusManagerTest {
         val versionStatusModel = VersionStatusModel(
             blockedVersions = listOf(),
             deprecatedVersions = listOf("6.0.0"),
-            maintenance = "0"
+            maintenance = "0",
         )
 
         assertEquals(
             versionStatusManger.checkConfig(currentVersion, versionStatusModel),
-            AppVersionStatusManager.ApplicationVersionStatusEnum.DEPRECATED
+            AppVersionStatusManager.ApplicationVersionStatusEnum.DEPRECATED,
         )
     }
 
@@ -101,12 +101,12 @@ class AppVersionStatusManagerTest {
         val versionStatusModel = VersionStatusModel(
             blockedVersions = listOf("6.0.0"),
             deprecatedVersions = listOf("5.0.0"),
-            maintenance = "0"
+            maintenance = "0",
         )
 
         assertEquals(
             versionStatusManger.checkConfig(currentVersion, versionStatusModel),
-            AppVersionStatusManager.ApplicationVersionStatusEnum.BLOCKED
+            AppVersionStatusManager.ApplicationVersionStatusEnum.BLOCKED,
         )
     }
 }

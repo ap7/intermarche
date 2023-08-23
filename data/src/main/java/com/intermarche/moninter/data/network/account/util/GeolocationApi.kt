@@ -13,7 +13,7 @@ interface GeolocationApi {
         @Query("streetNumber") streetNumber: String?,
         @Query("streetId") streetId: String,
         @Query("country") countryCode: String,
-        @Query("scope") scope: String
+        @Query("scope") scope: String,
     ): AddressSupplementJson
 
     @POST("geolocalisation/v1/addresses/supplements")
@@ -26,13 +26,13 @@ interface GeolocationApi {
     @GET("geolocalisation/v1/addresses/autocomplete")
     suspend fun getAddressesAutocomplete(
         @Query("input") search: String,
-        @Query("country") countryCode: String
+        @Query("country") countryCode: String,
     ): List<AddressJson>
 
     @GET("geolocalisation/v1/addresses/search")
     suspend fun searchAddresses(
         @Query("input") search: String,
-        @Query("country") countryCode: String
+        @Query("country") countryCode: String,
     ): List<AddressJson>
 
     @GET("geolocalisation/v1/communes")

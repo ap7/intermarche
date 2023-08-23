@@ -6,7 +6,7 @@ import com.intermarche.moninter.domain.UserSession
 class ConsumerPromotionProductUseCase(
     private val repository: ConsumerPromotionProductRepository,
     private val userProfile: UserProfile,
-    private val userSession: UserSession
+    private val userSession: UserSession,
 ) {
     suspend fun getConsumerPromotionProducts(): Result<ConsumerPromotionProduct> {
         return if (userSession.isSignedIn()) {

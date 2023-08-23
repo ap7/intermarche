@@ -22,9 +22,9 @@ class ShippingExtraCostViewModel(private val deliveryMethod: DeliveryMethod) {
                 PriceFormatter.format(
                     countryLocale,
                     currency,
-                    deliveryMethod.locationExtraCostAmount
+                    deliveryMethod.locationExtraCostAmount,
                 ),
-                deliveryMethod.floorType.toString()
+                deliveryMethod.floorType.toString(),
             )
         }
 
@@ -34,9 +34,9 @@ class ShippingExtraCostViewModel(private val deliveryMethod: DeliveryMethod) {
                 PriceFormatter.format(
                     countryLocale,
                     currency,
-                    deliveryMethod.volumeExtraCostAmount
+                    deliveryMethod.volumeExtraCostAmount,
                 ),
-                deliveryMethod.volumeExtraCost.toString()
+                deliveryMethod.volumeExtraCost.toString(),
             )
         }
 

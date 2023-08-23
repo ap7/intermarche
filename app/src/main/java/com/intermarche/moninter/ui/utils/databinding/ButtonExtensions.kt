@@ -36,7 +36,7 @@ interface OnToggleChangeListener {
     "drawableLeftRes",
     "buttonToggleDrawableLeftUrl",
     "onToggle",
-    requireAll = false
+    requireAll = false,
 )
 fun addToggleFeature(
     button: TextView,
@@ -44,7 +44,7 @@ fun addToggleFeature(
     drawableLeft: Drawable?,
     drawableLeftRes: Int?,
     leftDrawableUrl: String?,
-    toggleListener: OnToggleChangeListener?
+    toggleListener: OnToggleChangeListener?,
 ) {
     button.apply {
         setDrawableRight(if (targetView.visibility == View.VISIBLE) R.drawable.ic_keyboard_arrow_up else R.drawable.ic_keyboard_arrow_down)

@@ -37,15 +37,15 @@ import org.threeten.bp.LocalDate
 @BindingMethods(
     BindingMethod(type = DateInputView::class, attribute = "minDate", method = "setMinDate"),
     BindingMethod(type = DateInputView::class, attribute = "maxDate", method = "setMaxDate"),
-    BindingMethod(type = DateInputView::class, attribute = "date", method = "setDate")
+    BindingMethod(type = DateInputView::class, attribute = "date", method = "setDate"),
 )
 @InverseBindingMethods(
-    InverseBindingMethod(type = DateInputView::class, attribute = "date", method = "getDate")
+    InverseBindingMethod(type = DateInputView::class, attribute = "date", method = "getDate"),
 )
 class DateInputView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
-    @AttrRes defStyleAttr: Int = 0
+    @AttrRes defStyleAttr: Int = 0,
 ) : TextInputLayout(context, attrs, defStyleAttr),
     FormInputValidator,
     OnClickListener,
@@ -103,7 +103,7 @@ class DateInputView @JvmOverloads constructor(
 
             val calendarView = attributes.getResourceId(
                 R.styleable.DateInputView_calendarDrawable,
-                R.drawable.ic_calendar
+                R.drawable.ic_calendar,
             )
             binding.dateTextField.setDrawableRight(calendarView)
 
@@ -146,7 +146,7 @@ class DateInputView @JvmOverloads constructor(
             this,
             date.year,
             date.monthValue.minus(1),
-            date.dayOfMonth
+            date.dayOfMonth,
         ).apply {
             localHint?.let { setTitle(it) }
             maxDate?.let { datePicker.maxDate = it.toEpochMilli() }

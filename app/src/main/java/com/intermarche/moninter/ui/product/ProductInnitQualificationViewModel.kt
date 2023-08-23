@@ -15,14 +15,14 @@ data class ProductInnitQualificationViewModel(
     val pictoUrl: String,
     val isVisible: ObservableBoolean = ObservableBoolean(false),
     override val layout: Int = R.layout.product_innit_qualification_item,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel
 
 class ProductInnitExpendQualificationViewModel(
     val totalNumberQualification: Int,
     val onClickListener: (Boolean) -> Unit,
     override val layout: Int = R.layout.product_innit_qualification_expand_item,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
     val isExpend = ObservableBoolean(false).apply {
         this.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
@@ -30,7 +30,7 @@ class ProductInnitExpendQualificationViewModel(
                 val arrowAnimation =
                     ValueAnimator.ofFloat(
                         rotationArrow.get(),
-                        if (this@apply.get()) ROTATION_270 else ROTATION_90
+                        if (this@apply.get()) ROTATION_270 else ROTATION_90,
                     )
                 arrowAnimation.addUpdateListener { valueAnimator ->
                     (valueAnimator.animatedValue as? Float)?.let {

@@ -16,14 +16,14 @@ typealias LoadingCancellation = () -> Unit
 fun ImageView.loadUrl(url: String?, vararg options: ImageOption): LoadingCancellation {
     return load(
         { requestManager -> requestManager.load(url) },
-        { requestBuilder -> requestBuilder.configure(context, *options) }
+        { requestBuilder -> requestBuilder.configure(context, *options) },
     )
 }
 
 fun ImageView.loadResource(res: Int?, vararg options: ImageOption): LoadingCancellation {
     return load(
         { requestManager -> requestManager.load(res) },
-        { requestBuilder -> requestBuilder.configure(context, *options) }
+        { requestBuilder -> requestBuilder.configure(context, *options) },
     )
 }
 
@@ -35,7 +35,7 @@ private fun RequestBuilder<Drawable>.configure(context: Context, vararg options:
 
 private fun ImageView.load(
     load: (RequestManager) -> RequestBuilder<Drawable>,
-    configure: ((RequestBuilder<Drawable>) -> Unit)? = null
+    configure: ((RequestBuilder<Drawable>) -> Unit)? = null,
 ): LoadingCancellation {
     Glide.with(this).let {
         load(it).also { configure?.invoke(it) }.into(this)

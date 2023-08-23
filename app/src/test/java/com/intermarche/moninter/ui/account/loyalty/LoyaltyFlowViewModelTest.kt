@@ -105,7 +105,7 @@ class LoyaltyFlowViewModelTest {
         form = FullFormModel(
             "FRA",
             listOf(Account.Country("FRA", "France Métropolitaine et Corse")),
-            listOf(), tagManager = mock()
+            listOf(), tagManager = mock(),
         )
         loyaltyRepository = mock()
         given(userProfile.getAccount()).willReturn(account)
@@ -119,7 +119,7 @@ class LoyaltyFlowViewModelTest {
             form = form,
             storesManager = storesManager,
             loyaltyRepository = loyaltyRepository,
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("accountId"))
     }
@@ -133,7 +133,7 @@ class LoyaltyFlowViewModelTest {
             "FRA",
             listOf(Account.Country("FRA", "France Métropolitaine et Corse")),
             listOf(Account.Gender(0, "gender")),
-            tagManager = mock()
+            tagManager = mock(),
         )
         val loyaltyStore = viewModel.observeLoyaltyStore().test()
 
@@ -141,7 +141,7 @@ class LoyaltyFlowViewModelTest {
         val viewModel = LoyaltyFlowViewModel(
             mockedAccountService, verifyLoyaltyCardUseCase, createLoyaltyCardUseCase,
             userProfile, termsOfServiceApi, UrlEnvConfig.QA, formModel, storesManager,
-            loyaltyRepository
+            loyaltyRepository,
         )
 
         // Then
@@ -187,9 +187,9 @@ class LoyaltyFlowViewModelTest {
             Single.just(
                 LoyaltyState(
                     null,
-                    OK
-                )
-            )
+                    OK,
+                ),
+            ),
         )
         form.configure()
         // Then
@@ -252,7 +252,7 @@ class LoyaltyFlowViewModelTest {
                 argThat {
                     it.first().code == "code" &&
                         it.first().version == "version"
-                }
+                },
             )
             val res = awaitItem()
             Truth.assertThat(res).isInstanceOf(SingleEvent.AttachCardSuccess::class.java)
@@ -278,7 +278,7 @@ class LoyaltyFlowViewModelTest {
                 argThat {
                     it.first().code == "code" &&
                         it.first().version == "version"
-                }
+                },
             )
             val res = awaitItem()
             Truth.assertThat(res).isInstanceOf(SingleEvent.CreateCardSuccess::class.java)
@@ -302,7 +302,7 @@ class LoyaltyFlowViewModelTest {
                 argThat {
                     it.isCreatingLoyaltyCard == true
                 },
-                any()
+                any(),
             )
             val res = awaitItem()
             Truth.assertThat(res).isInstanceOf(SingleEvent.CreateAccountWithCardSuccess::class.java)
@@ -314,7 +314,7 @@ private fun FullFormModel.configure(
     loyaltyCardNumber: String? = "1234567890123456789",
     firstName: String? = "first name",
     lastName: String? = "last name",
-    birthDate: LocalDate? = LocalDate.of(11, 11, 1970)
+    birthDate: LocalDate? = LocalDate.of(11, 11, 1970),
 ) = let {
     this.loyaltyCardNumber = loyaltyCardNumber
     this.firstName = firstName

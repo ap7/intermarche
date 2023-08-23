@@ -7,6 +7,6 @@ interface DeliveriesRepository {
     suspend fun getDeliveries(
         customerId: String,
         storeId: String,
-        cartSnapshot: CartSnapshot
+        cartSnapshot: CartSnapshot,
     ): Result<Deliveries>
 }

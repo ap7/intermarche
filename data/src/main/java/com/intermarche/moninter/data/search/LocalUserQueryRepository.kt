@@ -34,7 +34,7 @@ class LocalUserQueryRepository(private val userQueryDao: UserQueryDao) :
                     accountId = accountId,
                     query = query,
                     id = 0,
-                    timestamp = System.currentTimeMillis()
+                    timestamp = System.currentTimeMillis(),
                 )
                 removeExtrasLastUserQueries(accountId)
                     .subscribeOn(ItmSchedulers.io())

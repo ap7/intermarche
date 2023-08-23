@@ -58,13 +58,13 @@ class NetworkStoreRepositoryTest {
             storeApi = httpApiFactory.createHttpAPi(),
             storeDetailsCache = detailsCache,
             itmInterceptor = mock(),
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
         repository = NetworkStoreRepository(
             storeApi = storeApi,
             storeDetailsCache = detailsCache,
             itmInterceptor = mock(),
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
     }
 
@@ -78,8 +78,8 @@ class NetworkStoreRepositoryTest {
             StoreRepository.Query(
                 LatLon(2.23, 45.54),
                 20,
-                LatLonBounds.create(LatLon(2.23, 45.54), 1000)
-            )
+                LatLonBounds.create(LatLon(2.23, 45.54), 1000),
+            ),
         ).subscribe(observer)
         observer.assertNoErrors()
     }
@@ -94,8 +94,8 @@ class NetworkStoreRepositoryTest {
             StoreRepository.Query(
                 LatLon(2.23, 45.54),
                 20,
-                LatLonBounds.create(LatLon(2.23, 45.54), 1000)
-            )
+                LatLonBounds.create(LatLon(2.23, 45.54), 1000),
+            ),
         ).subscribe(observer)
         observer.assertNoErrors()
     }
@@ -122,8 +122,8 @@ class NetworkStoreRepositoryTest {
         // Given
         given(storeApi.checkPassword(eq("id"), eq("pwd"))).willReturn(
             Completable.error(
-                RuntimeException("Test error")
-            )
+                RuntimeException("Test error"),
+            ),
         )
 
         // When
@@ -152,8 +152,8 @@ class NetworkStoreRepositoryTest {
         // Given
         given(storeApi.checkPassword(eq("id"), eq("pwd"))).willReturn(
             Completable.error(
-                UnauthorizedException("", RuntimeException())
-            )
+                UnauthorizedException("", RuntimeException()),
+            ),
         )
 
         // When
@@ -201,7 +201,7 @@ class NetworkStoreRepositoryTest {
     fun should_read_network_next_timeslot() = runTest(testDispatcher) {
         // Given
         given(storeApi.storeNextTimeSlots(eq("storeId"))).willReturn(
-            listOf(data.json.nextSlotJson)
+            listOf(data.json.nextSlotJson),
         )
 
         // When
@@ -224,8 +224,8 @@ class NetworkStoreRepositoryTest {
         given(
             storeApi.getStoresShippingInCity(
                 eq(city),
-                eq(zipcode)
-            )
+                eq(zipcode),
+            ),
         ).willReturn(Single.just(listOf(sigmaStore)))
 
         // When
@@ -246,8 +246,8 @@ class NetworkStoreRepositoryTest {
         val city = "myCity"
         given(storeApi.getStoresShippingInCity(eq(city), eq(zipcode))).willReturn(
             Single.error(
-                Throwable()
-            )
+                Throwable(),
+            ),
         )
 
         // When

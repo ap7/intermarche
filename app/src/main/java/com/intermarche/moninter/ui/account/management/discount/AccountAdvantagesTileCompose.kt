@@ -31,12 +31,12 @@ fun AdvantagesGridTiles(type: AdvantageTileTypeUI, listenerFidelity: (FidelityAc
     Box(
         modifier = Modifier
             .size(150.dp)
-            .padding(horizontal = 12.dp, vertical = 12.dp)
+            .padding(horizontal = 12.dp, vertical = 12.dp),
     ) {
         ItmCard(
             modifier = Modifier.fillMaxSize(),
             withElevation = true,
-            onClick = { listenerFidelity.invoke(type.action) }
+            onClick = { listenerFidelity.invoke(type.action) },
         ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -44,19 +44,19 @@ fun AdvantagesGridTiles(type: AdvantageTileTypeUI, listenerFidelity: (FidelityAc
                 modifier = Modifier
                     .background(white)
                     .fillMaxSize()
-                    .padding(8.dp)
+                    .padding(8.dp),
             ) {
                 Image(
                     painter = painterResource(id = type.iconId),
                     contentDescription = "",
-                    modifier = Modifier.size(40.dp)
+                    modifier = Modifier.size(40.dp),
                 )
                 Text(
                     text = stringResource(id = type.titleId).uppercase(),
                     fontFamily = intermarcheFont,
                     fontWeight = FontWeight.Bold,
                     fontSize = 13.sp,
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
                 )
                 type.subtitleId?.let { subtitleId ->
                     stringResource(id = subtitleId).takeIf { it.isNotBlank() }?.apply {

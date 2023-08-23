@@ -47,13 +47,13 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import javax.inject.Inject
-import kotlin.properties.Delegates
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import javax.inject.Inject
+import kotlin.properties.Delegates
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @Suppress("TooManyFunctions")
@@ -70,7 +70,7 @@ class ProductFamilyFragment :
             category: SimplifiedProductCategory,
             shelf: SimplifiedProductCategory,
             universe: String,
-            universeId: Int
+            universeId: Int,
         ) = ProductFamilyFragment().apply {
             arguments = Bundle().apply {
                 putParcelable(ARG_FAMILY_CATEGORY, category)
@@ -103,23 +103,23 @@ class ProductFamilyFragment :
 
             override fun onShoppingCartClick(
                 model: CellProductModel,
-                auctionId: String?
+                auctionId: String?,
             ) {
                 (this@ProductFamilyFragment).onShoppingCartClick(model, auctionId)
             }
 
             override fun onShoppingCartQuantityClick(
                 model: CellProductModel,
-                auctionId: String?
+                auctionId: String?,
             ) {
                 this@ProductFamilyFragment.onShoppingCartQuantityClick(
                     model,
-                    auctionId
+                    auctionId,
                 )
             }
 
             override fun onAddToFavouriteListClick(
-                product: Product
+                product: Product,
             ) {
                 this@ProductFamilyFragment.onAddToFavouriteListClick(product)
             }
@@ -129,7 +129,7 @@ class ProductFamilyFragment :
             }
 
             override fun onShowDetails(
-                productItemViewModel: ProductItemViewModel
+                productItemViewModel: ProductItemViewModel,
             ) {
                 showAllEndCapProducts()
             }
@@ -155,8 +155,8 @@ class ProductFamilyFragment :
         viewModel.updateWineProposalConfiguration(
             config = ShelfWineConfig(
                 idFamille = family.id.toString(),
-                idCategory = shelf.id.toString()
-            )
+                idCategory = shelf.id.toString(),
+            ),
         )
         viewLifecycleOwner.lifecycleScope.launch(backgroundDispatcher) {
             viewLifecycleOwner.repeatOnLifecycle(State.RESUMED) {
@@ -178,7 +178,7 @@ class ProductFamilyFragment :
                                 tagManager = tagManager,
                                 redirectHandler = { uri ->
                                     (activity as? BaseActivity)?.redirect(uri)
-                                }
+                                },
                             )
                         }
                         withContext(uiDispatcher) {
@@ -192,7 +192,7 @@ class ProductFamilyFragment :
 
     private suspend fun handleEndCapBloc(
         product: Product,
-        parentViewModel: ProductFamiliesViewModel
+        parentViewModel: ProductFamiliesViewModel,
     ) {
         val endCapHolder = withContext(Dispatchers.IO) {
             val holder = EndCapViewModel(
@@ -202,10 +202,11 @@ class ProductFamilyFragment :
                 tagManager = tagManager,
                 product = product,
                 productListener = endCapsProductListener,
-                showAllEndCapProducts = ::showAllEndCapProducts
+                showAllEndCapProducts = ::showAllEndCapProducts,
             )
             tagManager.tagEcommerceEndCapProductImpression(
-                products = listOf(product), shoppingCart = parentViewModel.shoppingCart
+                products = listOf(product),
+                shoppingCart = parentViewModel.shoppingCart,
             )
             holder
         }
@@ -228,7 +229,9 @@ class ProductFamilyFragment :
             userAgent = userAgent,
             placementID = if (BuildConfig.DEBUG) {
                 BannerConfig.FAMILY_PLACEMENT_ID_DEBUG
-            } else BannerConfig.FAMILY_PLACEMENT_ID_RELEASE
+            } else {
+                BannerConfig.FAMILY_PLACEMENT_ID_RELEASE
+            },
         )
     }
 
@@ -241,13 +244,19 @@ class ProductFamilyFragment :
                 diptyqueRequest.copy(
                     placementID = if (BuildConfig.DEBUG) {
                         BannerConfig.DISPLAY_PLACEMENT_ID_DEBUG
-                    } else BannerConfig.DISPLAY_PLACEMENT_ID_RELEASE
+                    } else {
+                        BannerConfig.DISPLAY_PLACEMENT_ID_RELEASE
+                    },
                 )
             compositeDisposable += safeActivityViewModel.fetchRetailMedia(
-                if (FeatureFlippingConfig.isDisplayHelenaEnabled()) listOf(
-                    diptyqueRequest,
-                    displayRequest
-                ) else listOf(diptyqueRequest)
+                if (FeatureFlippingConfig.isDisplayHelenaEnabled()) {
+                    listOf(
+                        diptyqueRequest,
+                        displayRequest,
+                    )
+                } else {
+                    listOf(diptyqueRequest)
+                },
             )
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -263,23 +272,23 @@ class ProductFamilyFragment :
 
             override fun onShoppingCartClick(
                 model: CellProductModel,
-                auctionId: String?
+                auctionId: String?,
             ) {
                 (this@ProductFamilyFragment).onShoppingCartClick(model, auctionId)
             }
 
             override fun onShoppingCartQuantityClick(
                 model: CellProductModel,
-                auctionId: String?
+                auctionId: String?,
             ) {
                 this@ProductFamilyFragment.onShoppingCartQuantityClick(
                     model,
-                    auctionId
+                    auctionId,
                 )
             }
 
             override fun onAddToFavouriteListClick(
-                product: Product
+                product: Product,
             ) {
                 this@ProductFamilyFragment.onAddToFavouriteListClick(product)
             }
@@ -289,14 +298,14 @@ class ProductFamilyFragment :
             }
 
             override fun onShowDetails(
-                productItemViewModel: ProductItemViewModel
+                productItemViewModel: ProductItemViewModel,
             ) {
                 activity?.goTo(
                     ProductDetailsActivity.createIntent(
                         requireContext(),
                         productItemViewModel.cellModel.product,
-                        null
-                    )
+                        null,
+                    ),
                 )
             }
         }
@@ -304,7 +313,7 @@ class ProductFamilyFragment :
 
     private fun handleRetailMediaResponse(
         retailAdFormat: RetailMediaAdFormat,
-        activityViewModel: ProductFamiliesViewModel
+        activityViewModel: ProductFamiliesViewModel,
     ) {
         when (retailAdFormat) {
             is DiptyqueV1 -> {
@@ -321,13 +330,13 @@ class ProductFamilyFragment :
                     },
                     productListener = retailMediaAdProductListener,
                     tagManager = tagManager,
-                    fromCalled = retailMediaFromCalled
+                    fromCalled = retailMediaFromCalled,
                 ).also {
                     productListViewManager.setDiptyque(it)
                     activity?.let { _ ->
                         tagManager.sendRetailMediaImpression(
                             retailAdFormat.retailMediaAd,
-                            from = retailMediaFromCalled
+                            from = retailMediaFromCalled,
                         )
                     }
                 }
@@ -338,7 +347,7 @@ class ProductFamilyFragment :
                 activity?.let {
                     tagManager.sendRetailMediaImpression(
                         retailAdFormat.retailMediaAd,
-                        from = retailMediaFromCalled
+                        from = retailMediaFromCalled,
 
                     )
                 }
@@ -351,13 +360,13 @@ class ProductFamilyFragment :
                     onlinePreferences = activityViewModel.onlinePreferences,
                     diptyqueV2 = retailAdFormat,
                     productListener = retailMediaAdProductListener,
-                    tagManager = tagManager
+                    tagManager = tagManager,
                 ).also {
                     productListViewManager.setDiptyque(it)
                     activity?.let { _ ->
                         tagManager.sendRetailMediaImpression(
                             retailAdFormat.retailMediaAd,
-                            from = retailMediaFromCalled
+                            from = retailMediaFromCalled,
                         )
                     }
                 }

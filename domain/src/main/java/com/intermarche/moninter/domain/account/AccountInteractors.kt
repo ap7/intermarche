@@ -5,19 +5,19 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import io.reactivex.Completable
-import java.util.concurrent.atomic.AtomicReference
 import kotlinx.coroutines.rx2.rxCompletable
 import org.threeten.bp.Duration
 import org.threeten.bp.LocalDate
 import org.threeten.bp.temporal.ChronoUnit
 import timber.log.Timber
+import java.util.concurrent.atomic.AtomicReference
 
 /**
  * Process an account synchronization : fetch data from network, store it inside local storage.
  */
 class SyncAccountInteractor(
     private val syncAccountService: SyncAccountService,
-    private val cacheDuration: Duration = Duration.of(30, ChronoUnit.SECONDS)
+    private val cacheDuration: Duration = Duration.of(30, ChronoUnit.SECONDS),
 ) {
 
     private val lastTry = AtomicReference<Pair<Long, Completable>>(Pair(0, Completable.complete()))
@@ -50,7 +50,7 @@ class SyncAccountInteractor(
 class UpdateProfileInteractor(
     private val accountService: AccountService,
     private val loyaltyRepository: LoyaltyRepository,
-    private val userProfile: UserProfile
+    private val userProfile: UserProfile,
 ) {
     @Suppress("ReturnCount")
     fun doUpdate(
@@ -63,9 +63,8 @@ class UpdateProfileInteractor(
         companyName: String?,
         companyId: String?,
         removeLoyaltyOnConflict: Boolean = false,
-        nif: String?
+        nif: String?,
     ): Completable {
-
         val account = userProfile.getAccount() ?: return Completable.error(NoAccountFound())
         val accountId =
             userProfile.getAuthProfile()?.accountId ?: return Completable.error(NoAccountFound())
@@ -101,7 +100,7 @@ class UpdateProfileInteractor(
                     accountId,
                     account.firstName,
                     account.lastName,
-                    account.loyaltyCard?.cardNumber
+                    account.loyaltyCard?.cardNumber,
                 ).getOrThrow()
             }
             accountService.updateAccountNew(accountId, accountRequest).getOrThrow()
@@ -111,6 +110,6 @@ class UpdateProfileInteractor(
     class WarningOnLostLoyaltyException :
         Exception(
             "Loyalty will be lost because a loyalty-bound data has changed ! Use force=tru" +
-                "e to bypass (and lose the loyalty card)."
+                "e to bypass (and lose the loyalty card).",
         )
 }

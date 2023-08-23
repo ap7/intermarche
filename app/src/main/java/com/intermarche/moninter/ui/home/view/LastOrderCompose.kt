@@ -39,19 +39,19 @@ import java.util.Currency
 fun LastOrderSection(
     modifier: Modifier = Modifier,
     orderInfo: UiLastOrder,
-    onOrderClick: (OrderPlaced) -> Unit
+    onOrderClick: (OrderPlaced) -> Unit,
 ) {
     MonInterTheme {
         ItmCard(
             withElevation = true,
             modifier = modifier
                 .fillMaxWidth(),
-            onClick = { onOrderClick.invoke(orderInfo.order) }
+            onClick = { onOrderClick.invoke(orderInfo.order) },
         ) {
             ConstraintLayout(
                 Modifier
                     .fillMaxWidth()
-                    .wrapContentHeight()
+                    .wrapContentHeight(),
             ) {
                 val (image) = createRefs()
 
@@ -64,7 +64,7 @@ fun LastOrderSection(
                             bottom.linkTo(parent.bottom)
                             start.linkTo(parent.start, margin = 16.dp)
                         },
-                    contentDescription = null
+                    contentDescription = null,
                 )
 
                 Column(
@@ -75,7 +75,7 @@ fun LastOrderSection(
                         start.linkTo(image.end, margin = 16.dp)
                         end.linkTo(parent.end)
                         width = Dimension.fillToConstraints
-                    }
+                    },
                 ) {
                     Row {
                         TextSubtitle(
@@ -115,20 +115,20 @@ fun PreviewLastOrderCompose() {
                 city = "Gauchy",
                 region = "NORD",
                 tradeName = "Intermarche",
-                model = "Hyper"
+                model = "Hyper",
             ),
             totalPayable = 150.92,
             totalPaid = 150.92,
             isCancelable = true,
             items = emptyList(),
             currency = Currency.getInstance("EUR"),
-            invoiceUrl = ""
+            invoiceUrl = "",
         ),
         title = "Bonjour Malek",
         pickUpDateTime = "À retirer le 07/09 à 10:00",
         accessModeImageRes = 2131231132,
         status = "Confirmée",
-        statusColorRes = -751046
+        statusColorRes = -751046,
     )
     LastOrderSection(orderInfo = orderInfo, onOrderClick = {})
 }

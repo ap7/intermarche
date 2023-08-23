@@ -40,7 +40,7 @@ class AlternativeViewModel(
     val showIncentiveBlock: Boolean,
     private val productListener: ProductRegularListener,
     private val isUserConnected: Boolean,
-    val tagManager: TagManager
+    val tagManager: TagManager,
 ) {
 
     val compositeDisposable = CompositeDisposable()
@@ -54,7 +54,9 @@ class AlternativeViewModel(
     private val productCellLayout: Int =
         if (CellProductRenderChooser.isProductCellRedesignEnabled) {
             R.layout.compose_view_alternative_cell_product_binded
-        } else R.layout.product_list_item_old
+        } else {
+            R.layout.product_list_item_old
+        }
 
     fun getAvailableLayoutManager(context: Context) =
         LinearLayoutManager(context, RecyclerView.HORIZONTAL, false)
@@ -66,13 +68,13 @@ class AlternativeViewModel(
                     outRect: Rect,
                     view: View,
                     parent: RecyclerView,
-                    state: RecyclerView.State
+                    state: RecyclerView.State,
                 ) {
                     if (!isProductCellRedesignEnabled) {
                         with(outRect) {
                             val space =
                                 parent.context.resources.getDimensionPixelSize(
-                                    R.dimen.labels_innit_margin
+                                    R.dimen.labels_innit_margin,
                                 )
                             val position = parent.getChildAdapterPosition(view)
                             val lastPosition = (parent.adapter?.itemCount ?: 0) - 1
@@ -83,7 +85,7 @@ class AlternativeViewModel(
                         }
                     }
                 }
-            }
+            },
         )
     }
 
@@ -122,19 +124,19 @@ class AlternativeViewModel(
                 .subscribe({
                     buildItems()
                 }, {
-                })
+                }),
         )
     }
 
     private fun buildItems() {
         val newItems: MutableList<AutobindedViewModel> = mutableListOf()
         newItems.addAll(
-            generateProductItemViewModels()
+            generateProductItemViewModels(),
         )
         if (showIncentiveBlock) {
             newItems.add(
                 if (alternativeProductsList.isNotEmpty()) incentiveBlockPosition else 0,
-                IncentiveBlockSmartConso(onIncentiveBlockSmartConsoClicked, tagManager = tagManager)
+                IncentiveBlockSmartConso(onIncentiveBlockSmartConsoClicked, tagManager = tagManager),
             )
         }
         if (items.isNotEmpty()) items.clear()
@@ -148,13 +150,13 @@ class AlternativeViewModel(
                 cellModel = it.toCellModel(
                     shoppingCart[it.getIdProduct()],
                     countryLocale,
-                    resources
+                    resources,
                 ),
                 resources = resources,
                 listener = productListener,
                 isUserConnected = isUserConnected,
                 isInSlider = true,
-                layout = productCellLayout
+                layout = productCellLayout,
             )
         } else {
             ProductItemViewModel(
@@ -162,7 +164,7 @@ class AlternativeViewModel(
                 resources = resources,
                 listener = productListener,
                 isUserConnected = isUserConnected,
-                layout = R.layout.alternative_product_item_old
+                layout = R.layout.alternative_product_item_old,
             )
         }
     }
@@ -177,14 +179,14 @@ class IncentiveBlockSmartConso(
     val onIncentiveBlockSmartConsoClicked: (() -> Unit)?,
     override val layout: Int = R.layout.incentive_item_smart_conso_layout,
     override val variable: Int = BR.model,
-    val tagManager: TagManager
+    val tagManager: TagManager,
 ) : AutobindedViewModel {
 
     fun onIncentiveButtonClick(view: View) {
         view?.context?.let {
             tagManager.tagEvent(
                 it.getString(R.string.interaction_more_info_innit),
-                it.getString(R.string.interaction_score_innit_perso_score_product_detail_suggestion)
+                it.getString(R.string.interaction_score_innit_perso_score_product_detail_suggestion),
             )
         }
         onIncentiveBlockSmartConsoClicked?.invoke()

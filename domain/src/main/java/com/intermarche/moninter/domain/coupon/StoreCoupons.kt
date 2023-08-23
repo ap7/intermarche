@@ -13,5 +13,5 @@ data class StoreCoupons(
     val cityName: String,
     val vocation: String,
     val coupons: List<Coupon>,
-    val expiration: ZonedDateTime
+    val expiration: ZonedDateTime,
 )

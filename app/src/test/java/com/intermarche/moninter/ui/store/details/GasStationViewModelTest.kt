@@ -59,8 +59,8 @@ class GasStationViewModelTest {
         given(
             sharedPreferences.getBoolean(
                 eq(FeatureFlippingConfig.getGasStationStoreId()),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(true)
     }
 
@@ -99,9 +99,9 @@ class GasStationViewModelTest {
             Result.success(
                 GasPricesForStation(
                     Instant.now(),
-                    emptyList()
-                )
-            )
+                    emptyList(),
+                ),
+            ),
         )
 
         // When
@@ -120,9 +120,9 @@ class GasStationViewModelTest {
             Result.success(
                 GasPricesForStation(
                     Instant.now(),
-                    emptyList()
-                )
-            )
+                    emptyList(),
+                ),
+            ),
         )
 
         // When
@@ -138,7 +138,7 @@ class GasStationViewModelTest {
         given(gasStationUseCase.isPresent(any())).willReturn(true)
         given(gasStationUseCase.getHours(any())).willReturn(false)
         given(gasStationUseCase.getPrices(any())).willReturn(
-            Result.success(Data().gasPrices)
+            Result.success(Data().gasPrices),
         )
 
         // When
@@ -155,7 +155,7 @@ class GasStationViewModelTest {
         given(gasStationUseCase.isPresent(any())).willReturn(true)
         given(gasStationUseCase.getHours(any())).willReturn(false)
         given(gasStationUseCase.getPrices(any())).willReturn(
-            Result.failure(NoDataAvailableException())
+            Result.failure(NoDataAvailableException()),
         )
 
         // When

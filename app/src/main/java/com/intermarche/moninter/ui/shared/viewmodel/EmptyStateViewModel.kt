@@ -21,7 +21,7 @@ class EmptyStateViewModel(
     override val layout: Int = R.layout.commons_empty_state,
     override val variable: Int = BR.model,
     val infoArgs: Array<Any?>? = null,
-    val titleString: String? = null
+    val titleString: String? = null,
 ) : AutobindedViewModel
 
 /**
@@ -36,7 +36,7 @@ class ActionViewModel(
     val onClick: () -> Unit,
     isPrimary: Boolean = true,
     val actionDescriptionRes: Int? = null,
-    val overrideLayout: Int? = null
+    val overrideLayout: Int? = null,
 ) : AutobindedViewModel {
 
     override val layout: Int = overrideLayout

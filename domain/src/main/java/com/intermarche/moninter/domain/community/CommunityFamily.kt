@@ -26,7 +26,7 @@ data class CommunityFamilyChild(
 data class CommunityBaby(
     val firstName: String,
     val dueDate: String,
-    val birthDate: String
+    val birthDate: String,
 ) : Parcelable
 
 @Keep
@@ -35,5 +35,5 @@ data class CommunityResponse(
     val loyaltyCardId: String,
     val status: String,
     val communityType: String,
-    val type: String
+    val type: String,
 )

@@ -54,7 +54,7 @@ fun FiltersScreen(viewModel: FiltersViewModel) {
     val state = viewModel.state.observeAsState()
     FiltersView(
         state = state.value ?: FiltersViewModel.State.Init,
-        actions = viewModel::submitAction
+        actions = viewModel::submitAction,
     )
 }
 
@@ -62,39 +62,39 @@ fun FiltersScreen(viewModel: FiltersViewModel) {
 @Composable
 fun FiltersView(
     state: FiltersViewModel.State,
-    actions: (FiltersViewModel.Action) -> Unit
+    actions: (FiltersViewModel.Action) -> Unit,
 ) {
     MonInterTheme {
         Scaffold(
             topBar = {
                 TopAppBarBack(
                     titleRes = R.string.productsfilters_title,
-                    onBack = { actions(FiltersViewModel.Action.Back) }
+                    onBack = { actions(FiltersViewModel.Action.Back) },
                 )
             },
             bottomBar = {
                 BottomAppBar(
                     tonalElevation = 4.dp,
                     containerColor = ItmColors.white,
-                    modifier = Modifier.height(72.dp)
+                    modifier = Modifier.height(72.dp),
                 ) {
                     Row(
                         modifier = Modifier
                             .height(72.dp)
                             .fillMaxWidth()
-                            .padding(16.dp)
+                            .padding(16.dp),
                     ) {
                         ItmTextButton(
                             labelRes = R.string.productsfilters_footer_clear,
                             onClick = { actions(FiltersViewModel.Action.ClearFilters) },
-                            enabled = state.hasSelectedFilter
+                            enabled = state.hasSelectedFilter,
                         )
                         ItmFilledButton(
                             labelString = quantityStringResourceWithZero(
                                 id = R.plurals.productsfilters_footer_ok,
                                 quantity = if (state is FiltersViewModel.State.Ready) state.productCount else 2,
                                 zeroId = R.string.productsfilters_footer_ok_zero,
-                                if (state is FiltersViewModel.State.Ready) state.productCount.toString() else ""
+                                if (state is FiltersViewModel.State.Ready) state.productCount.toString() else "",
                             ),
                             onClick = { actions(FiltersViewModel.Action.ShowProducts) },
                             modifier = Modifier
@@ -103,17 +103,17 @@ fun FiltersView(
                                 .clip(RoundedCornerShape(8.dp)),
                             enabled = state is FiltersViewModel.State.Ready,
                             contentDesc = stringResource(
-                                id = R.string.product_Filter_show_results_button_content_desc
-                            )
+                                id = R.string.product_Filter_show_results_button_content_desc,
+                            ),
                         )
                     }
                 }
-            }
+            },
         ) { paddingValues ->
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(paddingValues)
+                    .padding(paddingValues),
             ) {
                 LazyColumn {
                     items(state.filters) { item ->
@@ -125,7 +125,7 @@ fun FiltersView(
                                 color = item.filter.state.toChipsState().toTextColor(true),
                                 actions = {
                                     actions(
-                                        FiltersViewModel.Action.ToggleFilter(item = item)
+                                        FiltersViewModel.Action.ToggleFilter(item = item),
                                     )
                                 },
                                 enabled = item.filter.state != Query.FilterState.DISABLED &&
@@ -133,13 +133,13 @@ fun FiltersView(
                                 filterInfoViewModel = item.filterInfo,
                                 filterInfoAction = {
                                     actions(FiltersViewModel.Action.FilterInfoAction(it))
-                                }
+                                },
                             )
                             is OptinFilterViewModel -> SwitchFilter(
                                 checked = item.checked,
                                 enabled = state !is FiltersViewModel.State.Loading,
                                 actions = item.onCheckAction,
-                                label = item.label
+                                label = item.label,
                             )
                         }
                         ItmDivider()
@@ -151,7 +151,7 @@ fun FiltersView(
                         imageRef = R.drawable.img_warning_connect,
                         titleRes = R.string.error_no_network_title,
                         primaryActionLabelRes = R.string.retry,
-                        primaryAction = { actions(FiltersViewModel.Action.Retry) }
+                        primaryAction = { actions(FiltersViewModel.Action.Retry) },
                     )
                     else -> {
                     }
@@ -169,7 +169,7 @@ fun SwitchFilter(
     enabled: Boolean = true,
     filterInfoViewModel: FilterInfoViewModel? = null,
     actions: (Boolean) -> Unit,
-    filterInfoAction: (FilterInfoViewModel) -> Unit = {}
+    filterInfoAction: (FilterInfoViewModel) -> Unit = {},
 ) {
     Timber.e("filter $label enabled $enabled")
     Row(
@@ -179,13 +179,13 @@ fun SwitchFilter(
                 onClick = {
                     actions(!checked)
                 },
-                enabled = enabled
+                enabled = enabled,
             )
             .padding(
-                all = 24.dp
+                all = 24.dp,
             ),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         if (filterInfoViewModel != null) {
             Column(Modifier.weight(1.0F)) {
@@ -193,7 +193,7 @@ fun SwitchFilter(
                     label,
                     modifier = Modifier
                         .fillMaxWidth(),
-                    color
+                    color,
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 TextButtonS(
@@ -202,7 +202,7 @@ fun SwitchFilter(
                     contentPadding = PaddingValues(4.dp),
                     onClick = {
                         filterInfoAction(filterInfoViewModel)
-                    }
+                    },
                 )
             }
         } else {
@@ -210,7 +210,7 @@ fun SwitchFilter(
                 label,
                 modifier = Modifier
                     .weight(1.0F),
-                color
+                color,
             )
         }
         ItmSwitch(
@@ -218,7 +218,7 @@ fun SwitchFilter(
             enabled = enabled,
             onCheckedChange = {
                 actions(it)
-            }
+            },
         )
     }
 }
@@ -228,14 +228,14 @@ fun FilterSwitchLabelText(label: String, modifier: Modifier, color: Color) {
     SubtitleB(
         labelString = label,
         color = color,
-        modifier = modifier
+        modifier = modifier,
     )
 }
 
 @Composable
 fun FilterGroup(
     filterGroup: ChipsGroupModel,
-    actions: (FiltersViewModel.Action) -> Unit
+    actions: (FiltersViewModel.Action) -> Unit,
 ) {
     ToggleSection(
         label = filterGroup.label,
@@ -246,7 +246,7 @@ fun FilterGroup(
                 FlowLayout(
                     horizontalSpacing = DP_8,
                     verticalSpacing = DP_8,
-                    modifier = Modifier.padding(horizontal = DP_16)
+                    modifier = Modifier.padding(horizontal = DP_16),
                 ) {
                     filterGroup.filters.forEach { filterViewModel ->
                         ItmSuggestionChip(
@@ -254,10 +254,10 @@ fun FilterGroup(
                             contentDesc = "${filterGroup.label} ${filterViewModel.label}",
                             onClick = {
                                 actions(
-                                    FiltersViewModel.Action.ToggleFilter(filterViewModel)
+                                    FiltersViewModel.Action.ToggleFilter(filterViewModel),
                                 )
                             },
-                            state = filterViewModel.state.toChipsState()
+                            state = filterViewModel.state.toChipsState(),
                         )
                     }
                 }
@@ -265,7 +265,7 @@ fun FilterGroup(
                 LazyRow(
                     horizontalArrangement = Arrangement.spacedBy(DP_8),
                     contentPadding = PaddingValues(horizontal = 16.dp),
-                    modifier = Modifier.padding(bottom = DP_8)
+                    modifier = Modifier.padding(bottom = DP_8),
                 ) {
                     items(filterGroup.filters) { filterViewModel ->
                         ItmSuggestionChip(
@@ -273,15 +273,15 @@ fun FilterGroup(
                             contentDesc = "${filterGroup.label} ${filterViewModel.label}",
                             onClick = {
                                 actions(
-                                    FiltersViewModel.Action.ToggleFilter(item = filterViewModel)
+                                    FiltersViewModel.Action.ToggleFilter(item = filterViewModel),
                                 )
                             },
-                            state = filterViewModel.state.toChipsState()
+                            state = filterViewModel.state.toChipsState(),
                         )
                     }
                 }
             }
-        }
+        },
     )
 }
 

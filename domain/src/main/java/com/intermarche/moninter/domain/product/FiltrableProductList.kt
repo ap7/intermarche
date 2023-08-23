@@ -12,7 +12,7 @@ import kotlinx.parcelize.Parcelize
 @Keep
 data class ProductsFilters(
     val filters: List<Query.Filter>,
-    val totalProductCount: Int
+    val totalProductCount: Int,
 ) : Parcelable
 
 @Keep
@@ -21,7 +21,7 @@ enum class Sort(val value: Int, val criteria: Query.SortCriteria, val order: Que
     PRICE_ASCENDING(1, Query.SortCriteria.PRICE, Query.SortOrder.ASCENDING),
     PRICE_DESCENDING(2, Query.SortCriteria.PRICE, Query.SortOrder.DESCENDING),
     PRICE_PER_KILO_ASCENDING(3, Query.SortCriteria.PRICE_PER_KILO, Query.SortOrder.ASCENDING),
-    PRICE_PER_KILO_DESCENDING(4, Query.SortCriteria.PRICE_PER_KILO, Query.SortOrder.DESCENDING)
+    PRICE_PER_KILO_DESCENDING(4, Query.SortCriteria.PRICE_PER_KILO, Query.SortOrder.DESCENDING),
 }
 
 interface FiltrableProductListUseCase {
@@ -53,12 +53,16 @@ interface FiltrableProductListUseCase {
         return filters.map { filter ->
             val newFilter = availableFilters.find { filter == it }
             filter.copy(
-                state = if (newFilter == null) Query.FilterState.DISABLED else {
+                state = if (newFilter == null) {
+                    Query.FilterState.DISABLED
+                } else {
                     if (filter in userSelectedFilters) {
                         Query.FilterState.SELECTED
-                    } else Query.FilterState.ENABLED
+                    } else {
+                        Query.FilterState.ENABLED
+                    }
                 },
-                productCount = newFilter?.productCount
+                productCount = newFilter?.productCount,
             )
         }
     }

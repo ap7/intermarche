@@ -52,9 +52,6 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.addTo
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.schedulers.Schedulers
-import java.util.Locale
-import kotlin.math.max
-import kotlin.properties.Delegates
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -63,6 +60,9 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import timber.log.Timber
+import java.util.Locale
+import kotlin.math.max
+import kotlin.properties.Delegates
 
 @Suppress("LongParameterList")
 class SearchViewModelFactory(
@@ -84,7 +84,7 @@ class SearchViewModelFactory(
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val cartsStateUseCase: CartsStateUseCase,
     private val getShopUseCase: GetShopUseCase,
-    private val consentManager: ConsentManager
+    private val consentManager: ConsentManager,
 ) {
     fun supply(): SearchViewModel {
         return SearchViewModel(
@@ -107,7 +107,7 @@ class SearchViewModelFactory(
             quantityUpdateUseCase = quantityUpdateUseCase,
             cartsStateUseCase = cartsStateUseCase,
             getShopUseCase = getShopUseCase,
-            consentManager = consentManager
+            consentManager = consentManager,
         )
     }
 }
@@ -133,7 +133,7 @@ class SearchViewModel(
     quantityUpdateUseCase: QuantityUpdateUseCase,
     cartsStateUseCase: CartsStateUseCase,
     getShopUseCase: GetShopUseCase,
-    consentManager: ConsentManager
+    consentManager: ConsentManager,
 ) : BaseViewModelProductList(
     productListRepository = productSearchRepository,
     shoppingCart = shoppingCart,
@@ -149,7 +149,7 @@ class SearchViewModel(
     tagManager = tagManager,
     quantityUpdateUseCase = quantityUpdateUseCase,
     getShopUseCase = getShopUseCase,
-    consentManager = consentManager
+    consentManager = consentManager,
 ) {
 
     private val luckyCartDisposable: CompositeDisposable = CompositeDisposable()
@@ -229,7 +229,7 @@ class SearchViewModel(
 
     fun setSearchQuery(
         query: String,
-        filters: List<Query.Filter>
+        filters: List<Query.Filter>,
     ) {
         if (query != currentSearchKeyWord) {
             this.filters = emptyList()
@@ -241,15 +241,15 @@ class SearchViewModel(
                 page = 1,
                 searchText = query,
                 filters = filters,
-                totalPages = max(lastProductList.totalPageCount, 1)
-            )
+                totalPages = max(lastProductList.totalPageCount, 1),
+            ),
         )
         currentSearchKeyWord = query
     }
 
     fun fetchRetailMediaFormat(
         selectedFilters: List<Query.Filter>,
-        userAgent: String?
+        userAgent: String?,
     ): Observable<RetailMediaAdFormat> {
         val shouldCheckForUpdate = if (lastRetailMediaSearchKeyWordSent.isEmpty()) {
             true
@@ -265,8 +265,11 @@ class SearchViewModel(
             searchKeyword = lastRetailMediaSearchKeyWordSent,
             filterId = lastRetailMediaFilterSent,
             userAgent = userAgent,
-            placementID = if (BuildConfig.DEBUG) BannerConfig.SEARCH_PLACEMENT_ID_DEBUG
-            else BannerConfig.SEARCH_PLACEMENT_ID_RELEASE
+            placementID = if (BuildConfig.DEBUG) {
+                BannerConfig.SEARCH_PLACEMENT_ID_DEBUG
+            } else {
+                BannerConfig.SEARCH_PLACEMENT_ID_RELEASE
+            },
         )
         val displayRequest =
             diptyqueRequest.copy(
@@ -274,16 +277,24 @@ class SearchViewModel(
                     BannerConfig.DISPLAY_PLACEMENT_ID_DEBUG
                 } else {
                     BannerConfig.DISPLAY_PLACEMENT_ID_RELEASE
-                }
+                },
             )
-        return if (shouldCheckForUpdate) retailMediaUseCase.fetchAds(
-            if (FeatureFlippingConfig.isDisplayHelenaEnabled()) listOf(
-                diptyqueRequest,
-                displayRequest
-            ) else listOf(diptyqueRequest)
-        )
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread()) else Observable.error(DiptyqueNoNeedForUpdate())
+        return if (shouldCheckForUpdate) {
+            retailMediaUseCase.fetchAds(
+                if (FeatureFlippingConfig.isDisplayHelenaEnabled()) {
+                    listOf(
+                        diptyqueRequest,
+                        displayRequest,
+                    )
+                } else {
+                    listOf(diptyqueRequest)
+                },
+            )
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+        } else {
+            Observable.error(DiptyqueNoNeedForUpdate())
+        }
     }
 
     fun observeFiltersForQuery(query: String, filters: List<Int>): Single<List<Query.Filter>> {

@@ -33,7 +33,7 @@ class SellerOrderRecapViewHolder(
     val pickedServiceProvider: ServiceProviderMetaData?,
     val tagManager: TagManager,
     override val layout: Int = R.layout.seller_order_recap_item_layout,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
     val transactionId: String = order.id ?: ""
 
@@ -43,7 +43,7 @@ class SellerOrderRecapViewHolder(
             SENT_BO -> R.string.order_recap_status_success
             SENT_BO_TIMEOUT -> R.string.order_recap_status_time_out
             else -> R.string.order_recap_status_fail
-        }
+        },
     )
 
     val isOrderSuccessful = order.status in listOf(SENT_BO, SENT_BO_TIMEOUT)
@@ -74,8 +74,11 @@ class SellerOrderRecapViewHolder(
         order.deliveryCost?.toTextColor(context, isEnabled)
 
     fun getPreparationFeeAmount(context: Context) = order.deliveryCost?.let {
-        if (it == 0.0) context.getString(R.string.given_fee)
-        else PriceFormatter.format(price = it)
+        if (it == 0.0) {
+            context.getString(R.string.given_fee)
+        } else {
+            PriceFormatter.format(price = it)
+        }
     }
 
     val hasDeliveryFees = (
@@ -120,8 +123,8 @@ class SellerOrderRecapViewHolder(
                         this,
                         isEnabled = isOrderSuccessful,
                         isOrderRecap = true,
-                        tagManager = tagManager
-                    )
+                        tagManager = tagManager,
+                    ),
                 )
             }
         } else {
@@ -133,8 +136,8 @@ class SellerOrderRecapViewHolder(
                         shippingType = it,
                         isEnabled = isOrderSuccessful,
                         isOrderRecapView = true,
-                        days = resources.getString(R.string.days)
-                    )
+                        days = resources.getString(R.string.days),
+                    ),
                 )
             }
         }
@@ -148,7 +151,11 @@ private fun Double.toPriceWithFreeMention(context: Context): String = when (this
 
 private fun Double?.toTextColor(context: Context, isEnabled: Boolean): Int = ContextCompat.getColor(
     context,
-    if (!isEnabled || this == null) R.color.grey400
-    else if (this == 0.0) R.color.positive_color
-    else R.color.default_text_color
+    if (!isEnabled || this == null) {
+        R.color.grey400
+    } else if (this == 0.0) {
+        R.color.positive_color
+    } else {
+        R.color.default_text_color
+    },
 )

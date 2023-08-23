@@ -63,12 +63,13 @@ class DeliveriesRepositoryImplTest {
 
     private suspend fun givenGetDeliveriesErrorResponse(
         isNewTimeSlot: Boolean,
-        mockResponsePath: String
+        mockResponsePath: String,
     ) {
         given(
             sharedPreferences.getBoolean(
-                eq(FeatureFlippingConfig.getNewTimeslotsId()), anyBoolean()
-            )
+                eq(FeatureFlippingConfig.getNewTimeslotsId()),
+                anyBoolean(),
+            ),
         ).willReturn(isNewTimeSlot)
 
         if (isNewTimeSlot) {
@@ -77,9 +78,9 @@ class DeliveriesRepositoryImplTest {
                     Response.error<MessageResponse>(
                         409,
                         readStringContentFile(mockResponsePath)
-                            .toResponseBody()
-                    )
-                )
+                            .toResponseBody(),
+                    ),
+                ),
             )
         } else {
             given(checkoutTunnelApi.getDeliveriesLegacy(any(), any())).willThrow(
@@ -87,9 +88,9 @@ class DeliveriesRepositoryImplTest {
                     Response.error<MessageResponse>(
                         409,
                         readStringContentFile(mockResponsePath)
-                            .toResponseBody()
-                    )
-                )
+                            .toResponseBody(),
+                    ),
+                ),
             )
         }
     }
@@ -168,7 +169,7 @@ class DeliveriesRepositoryImplTest {
     fun should_parse_409_no_stocks_v2()
     -->    it.synchronizedItems.conflict?.noStockProducts == listOf("12345")
     }
-    */
+     */
 
     @Test
     fun should_parse_409_partial_stock_v2() = runTest {
@@ -205,15 +206,16 @@ class DeliveriesRepositoryImplTest {
         // given
         given(
             sharedPreferences.getBoolean(
-                eq(FeatureFlippingConfig.getNewTimeslotsId()), anyBoolean()
-            )
+                eq(FeatureFlippingConfig.getNewTimeslotsId()),
+                anyBoolean(),
+            ),
         ).willReturn(true)
 
         given(checkoutTunnelApi.getDeliveries(any(), any())).willReturn(
             buildGson().fromJson(
                 readStringContentFile("tunnelachat_deliveries_200.json"),
-                CartDeliveryResponseJson::class.java
-            )
+                CartDeliveryResponseJson::class.java,
+            ),
         )
 
         // When
@@ -238,15 +240,16 @@ class DeliveriesRepositoryImplTest {
         // given
         given(
             sharedPreferences.getBoolean(
-                eq(FeatureFlippingConfig.getNewTimeslotsId()), anyBoolean()
-            )
+                eq(FeatureFlippingConfig.getNewTimeslotsId()),
+                anyBoolean(),
+            ),
         ).willReturn(true)
 
         given(checkoutTunnelApi.getDeliveries(any(), any())).willReturn(
             buildGson().fromJson(
                 readStringContentFile("tunnelachat_deliveries_200.json"),
-                CartDeliveryResponseJson::class.java
-            )
+                CartDeliveryResponseJson::class.java,
+            ),
         )
 
         // When
@@ -263,10 +266,12 @@ class DeliveriesRepositoryImplTest {
                 assertTrue(timeSlot.deliveryCosts.isEmpty())
                 assertNull(timeSlot.minCosts)
                 assertEquals(
-                    ZonedDateTime.parse("2023-02-22T10:00:00+01:00[Europe/Paris]"), timeSlot.start
+                    ZonedDateTime.parse("2023-02-22T10:00:00+01:00[Europe/Paris]"),
+                    timeSlot.start,
                 )
                 assertEquals(
-                    ZonedDateTime.parse("2023-02-22T11:00:00+01:00[Europe/Paris]"), timeSlot.end
+                    ZonedDateTime.parse("2023-02-22T11:00:00+01:00[Europe/Paris]"),
+                    timeSlot.end,
                 )
             }
     }
@@ -276,15 +281,16 @@ class DeliveriesRepositoryImplTest {
         // given
         given(
             sharedPreferences.getBoolean(
-                eq(FeatureFlippingConfig.getNewTimeslotsId()), anyBoolean()
-            )
+                eq(FeatureFlippingConfig.getNewTimeslotsId()),
+                anyBoolean(),
+            ),
         ).willReturn(true)
 
         given(checkoutTunnelApi.getDeliveries(any(), any())).willReturn(
             buildGson().fromJson(
                 readStringContentFile("tunnelachat_deliveries_200.json"),
-                CartDeliveryResponseJson::class.java
-            )
+                CartDeliveryResponseJson::class.java,
+            ),
         )
 
         // When
@@ -304,15 +310,17 @@ class DeliveriesRepositoryImplTest {
                         cost = 0.0,
                         volumeCost = 0.0,
                         housingCost = null,
-                        totalCost = 0.0
-                    )
+                        totalCost = 0.0,
+                    ),
                 )
                 assertNull(timeSlot.minCosts)
                 assertEquals(
-                    ZonedDateTime.parse("2023-02-25T19:30:00+01:00[Europe/Paris]"), timeSlot.start
+                    ZonedDateTime.parse("2023-02-25T19:30:00+01:00[Europe/Paris]"),
+                    timeSlot.start,
                 )
                 assertEquals(
-                    ZonedDateTime.parse("2023-02-25T23:00:00+01:00[Europe/Paris]"), timeSlot.end
+                    ZonedDateTime.parse("2023-02-25T23:00:00+01:00[Europe/Paris]"),
+                    timeSlot.end,
                 )
             }
     }
@@ -322,15 +330,16 @@ class DeliveriesRepositoryImplTest {
         // given
         given(
             sharedPreferences.getBoolean(
-                eq(FeatureFlippingConfig.getNewTimeslotsId()), anyBoolean()
-            )
+                eq(FeatureFlippingConfig.getNewTimeslotsId()),
+                anyBoolean(),
+            ),
         ).willReturn(true)
 
         given(checkoutTunnelApi.getDeliveries(any(), any())).willReturn(
             buildGson().fromJson(
                 readStringContentFile("tunnelachat_deliveries_200.json"),
-                CartDeliveryResponseJson::class.java
-            )
+                CartDeliveryResponseJson::class.java,
+            ),
         )
 
         // When
@@ -346,10 +355,12 @@ class DeliveriesRepositoryImplTest {
                 assertTrue(timeSlot.deliveryCosts.isEmpty()) // First delivery
                 assertNull(timeSlot.minCosts)
                 assertEquals(
-                    ZonedDateTime.parse("2023-02-22T08:00:00+01:00[Europe/Paris]"), timeSlot.start
+                    ZonedDateTime.parse("2023-02-22T08:00:00+01:00[Europe/Paris]"),
+                    timeSlot.start,
                 )
                 assertEquals(
-                    ZonedDateTime.parse("2023-02-22T10:00:00+01:00[Europe/Paris]"), timeSlot.end
+                    ZonedDateTime.parse("2023-02-22T10:00:00+01:00[Europe/Paris]"),
+                    timeSlot.end,
                 )
             }
     }
@@ -359,15 +370,16 @@ class DeliveriesRepositoryImplTest {
         // given
         given(
             sharedPreferences.getBoolean(
-                eq(FeatureFlippingConfig.getNewTimeslotsId()), anyBoolean()
-            )
+                eq(FeatureFlippingConfig.getNewTimeslotsId()),
+                anyBoolean(),
+            ),
         ).willReturn(true)
 
         given(checkoutTunnelApi.getDeliveries(any(), any())).willReturn(
             buildGson().fromJson(
                 readStringContentFile("tunnelachat_deliveries_200_shipping.json"),
-                CartDeliveryResponseJson::class.java
-            )
+                CartDeliveryResponseJson::class.java,
+            ),
         )
 
         // When
@@ -387,17 +399,19 @@ class DeliveriesRepositoryImplTest {
                             cost = 9.9,
                             housingCost = 1.0,
                             volumeCost = 9.0,
-                            totalCost = 19.9
-                        )
+                            totalCost = 19.9,
+                        ),
                     ),
-                    timeSlot.deliveryCosts
+                    timeSlot.deliveryCosts,
                 )
                 assertNull(timeSlot.minCosts)
                 assertEquals(
-                    ZonedDateTime.parse("2023-02-22T09:00:00+01:00[Europe/Paris]"), timeSlot.start
+                    ZonedDateTime.parse("2023-02-22T09:00:00+01:00[Europe/Paris]"),
+                    timeSlot.start,
                 )
                 assertEquals(
-                    ZonedDateTime.parse("2023-02-22T11:00:00+01:00[Europe/Paris]"), timeSlot.end
+                    ZonedDateTime.parse("2023-02-22T11:00:00+01:00[Europe/Paris]"),
+                    timeSlot.end,
                 )
             }
     }
@@ -407,15 +421,16 @@ class DeliveriesRepositoryImplTest {
         // given
         given(
             sharedPreferences.getBoolean(
-                eq(FeatureFlippingConfig.getNewTimeslotsId()), anyBoolean()
-            )
+                eq(FeatureFlippingConfig.getNewTimeslotsId()),
+                anyBoolean(),
+            ),
         ).willReturn(true)
 
         given(checkoutTunnelApi.getDeliveries(any(), any())).willReturn(
             buildGson().fromJson(
                 readStringContentFile("tunnelachat_deliveries_200.json"),
-                CartDeliveryResponseJson::class.java
-            )
+                CartDeliveryResponseJson::class.java,
+            ),
         )
 
         // When
@@ -439,15 +454,16 @@ class DeliveriesRepositoryImplTest {
         // given
         given(
             sharedPreferences.getBoolean(
-                eq(FeatureFlippingConfig.getNewTimeslotsId()), anyBoolean()
-            )
+                eq(FeatureFlippingConfig.getNewTimeslotsId()),
+                anyBoolean(),
+            ),
         ).willReturn(true)
 
         given(checkoutTunnelApi.getDeliveries(any(), any())).willReturn(
             buildGson().fromJson(
                 readStringContentFile("tunnelachat_deliveries_mkp_200.json"),
-                CartDeliveryResponseJson::class.java
-            )
+                CartDeliveryResponseJson::class.java,
+            ),
         )
 
         // When

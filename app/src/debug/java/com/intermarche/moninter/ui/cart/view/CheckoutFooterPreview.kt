@@ -19,7 +19,7 @@ private fun CarFooterHeadPreview() {
             enabled = true,
             onClick = {},
             isExpanded = false,
-            onToggleExpand = {}
+            onToggleExpand = {},
         )
     }
 }
@@ -46,11 +46,11 @@ private fun CheckoutFooterPreview() {
                     actionLabelRes = R.string.validate,
                     isLoading = false,
                     enabled = true,
-                    onClick = {}
+                    onClick = {},
                 ),
                 isExpanded = true,
                 onToggleExpand = {},
-                columnScope = this
+                columnScope = this,
             )
         }
     }

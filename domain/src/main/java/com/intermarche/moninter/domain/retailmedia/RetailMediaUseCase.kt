@@ -27,7 +27,7 @@ class RetailMediaUseCase(
     private val storesManager: UserStoresManager,
     private val shopRepository: ShopRepository,
     private val uniqueIdGenerator: UniqueIdGenerator,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) {
     companion object {
         const val MIN_PRODUCT_AVAILABLE_IN_SHOP = 3
@@ -36,7 +36,7 @@ class RetailMediaUseCase(
 
     suspend fun fetchAdsQuadriptiqueHome(
         retailMediaRequest: RetailMediaRequest,
-        storeId: String
+        storeId: String,
     ): Quadriptique? {
         return withContext(backgroundDispatcher) {
             kotlin.runCatching {
@@ -50,14 +50,14 @@ class RetailMediaUseCase(
                         val shouldShowRedirectionJob = async {
                             shouldShowShopRedirection(
                                 storeId,
-                                shopId = retailMediaAd.callToAction?.shopId
+                                shopId = retailMediaAd.callToAction?.shopId,
                             ).await()
                         }
 
                         val listProduct = withContext(backgroundDispatcher) {
                             fetchProductListFromAds(
                                 retailMediaAd,
-                                storeId
+                                storeId,
                             ).onErrorReturnItem(emptyList()).await()
                         }
 
@@ -67,7 +67,7 @@ class RetailMediaUseCase(
                                 retailMediaAd,
                                 it,
                                 retailMediaAd.callToAction?.shopId,
-                                shouldShowRedirection
+                                shouldShowRedirection,
                             )
                         }
                     }
@@ -77,7 +77,7 @@ class RetailMediaUseCase(
 
     private fun fetchProductListFromAds(
         retailMediaAd: RetailMediaAd,
-        storeId: String
+        storeId: String,
     ): Single<List<Product>> {
         return Single.fromCallable {
             retailMediaAd.productsRetailMedia.map { it.productIds }
@@ -85,7 +85,7 @@ class RetailMediaUseCase(
         }.flatMap {
             productSearchRepository.getProductsByEans(
                 storeId,
-                it
+                it,
             )
         }.map { list ->
             list.filter {
@@ -130,8 +130,8 @@ class RetailMediaUseCase(
                                     Optional(
                                         DiptyqueV2(
                                             retailMediaAd,
-                                            it.take(MAX_NUMBER_OF_PRODUCTS_IN_DIPTYQUE_V_2)
-                                        )
+                                            it.take(MAX_NUMBER_OF_PRODUCTS_IN_DIPTYQUE_V_2),
+                                        ),
                                     )
                                 }
                             }.onErrorReturn { empty() }.toObservable()
@@ -142,22 +142,22 @@ class RetailMediaUseCase(
                         productSearchRepository.getProductsByEans(
                             store.id,
                             retailMediaAd.productsRetailMedia.map { it.productIds }
-                                .flatten().distinct()
+                                .flatten().distinct(),
                         )
                             .map { list ->
                                 list.first { it.isAvailable }
                             }.zipWith(
                                 shouldShowShopRedirection(
                                     store.id,
-                                    shopId = retailMediaAd.callToAction?.shopId
-                                )
+                                    shopId = retailMediaAd.callToAction?.shopId,
+                                ),
                             ) { product: Product, shouldShowShopRedirection ->
                                 Optional(
                                     DiptyqueV1(
                                         retailMediaAd,
                                         product,
-                                        shouldShowShopRedirection
-                                    )
+                                        shouldShowShopRedirection,
+                                    ),
                                 )
                             }
                     }.onErrorReturn { empty() }.toObservable()
@@ -167,11 +167,13 @@ class RetailMediaUseCase(
                             retailMediaAd.callToAction == null
                         ) {
                             empty()
-                        } else Optional(
-                            DisplayFormat(
-                                retailMediaAd = retailMediaAd
+                        } else {
+                            Optional(
+                                DisplayFormat(
+                                    retailMediaAd = retailMediaAd,
+                                ),
                             )
-                        )
+                        },
                     )
                 }
                 QUADRIPTIQUE -> Observable.just(empty())
@@ -189,8 +191,8 @@ class RetailMediaUseCase(
                                 Optional(
                                     Marronniers(
                                         retailMediaAd,
-                                        it
-                                    )
+                                        it,
+                                    ),
                                 )
                             } ?: empty()
                         }.onErrorReturn { empty() }.toObservable()
@@ -209,7 +211,7 @@ class RetailMediaUseCase(
                 storeId = storeId,
                 shopId = idShop,
                 imageUrl = null,
-                forceLoad = false
+                forceLoad = false,
             )
                 .map { shop ->
                     shop.defaultCategoryProducts.count { it.isAvailable } >= MIN_PRODUCT_AVAILABLE_IN_SHOP
@@ -224,7 +226,7 @@ class RetailMediaUseCase(
         isDebug: Boolean,
         orderId: String,
         orderAmount: Double,
-        items: List<ShoppingCart.Item>
+        items: List<ShoppingCart.Item>,
     ): Completable {
         return uniqueIdGenerator.getAdvertisingId()
             .flatMapCompletable {
@@ -247,5 +249,5 @@ data class RetailMediaRequest(
     val filterId: String? = null,
     val searchKeyword: String? = null,
     val userAgent: String? = null,
-    val placementID: Int
+    val placementID: Int,
 )

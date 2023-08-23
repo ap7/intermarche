@@ -10,14 +10,13 @@ import com.intermarche.moninter.utils.convertDpToPixel
 @BindingAdapter(
     "radioButtonValues",
     "radioGroupListener",
-    requireAll = false
+    requireAll = false,
 )
 fun setRadioAnswers(
     radioGroup: RadioGroup,
     radioButtonValues: List<RadioButtonContainer>?,
-    radioGroupListener: ((Any) -> Unit)?
+    radioGroupListener: ((Any) -> Unit)?,
 ) {
-
     var rprms: RadioGroup.LayoutParams
     radioGroup.removeAllViews()
     radioButtonValues?.forEach { radioButtonValue ->
@@ -34,7 +33,7 @@ fun setRadioAnswers(
 
         rprms = RadioGroup.LayoutParams(
             RadioGroup.LayoutParams.MATCH_PARENT,
-            RadioGroup.LayoutParams.WRAP_CONTENT
+            RadioGroup.LayoutParams.WRAP_CONTENT,
         )
         rprms.topMargin = radioGroup.context.convertDpToPixel(8)
         radioGroup.addView(radioButton, rprms)

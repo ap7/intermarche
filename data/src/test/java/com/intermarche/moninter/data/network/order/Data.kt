@@ -8,9 +8,9 @@ import com.intermarche.moninter.domain.order.OrderPlaced.Status
 import com.intermarche.moninter.domain.order.OrderPlaced.TimeSlot
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryType
-import java.util.Currency
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
+import java.util.Currency
 
 class Data {
 
@@ -26,7 +26,7 @@ class Data {
             city = "Bastille",
             region = "region",
             tradeName = "Intermarché",
-            model = "Express"
+            model = "Express",
         )
 
         private val order1 = OrderPlaced(
@@ -37,22 +37,22 @@ class Data {
             status = Status.CONFIRMED,
             creationDateTime = ZonedDateTime.parse(
                 "2017-03-04T10:30:00+01:00",
-                DateTimeFormatter.ISO_OFFSET_DATE_TIME
+                DateTimeFormatter.ISO_OFFSET_DATE_TIME,
             ),
             itemCount = 10,
             pickupTimeSlot = TimeSlot(
                 ZonedDateTime.parse(
                     "2017-03-06T10:00:00+01:00",
-                    DateTimeFormatter.ISO_OFFSET_DATE_TIME
+                    DateTimeFormatter.ISO_OFFSET_DATE_TIME,
                 ),
                 ZonedDateTime.parse(
                     "2017-03-06T12:00:00+01:00",
-                    DateTimeFormatter.ISO_OFFSET_DATE_TIME
-                )
+                    DateTimeFormatter.ISO_OFFSET_DATE_TIME,
+                ),
             ),
             deliveryDateTime = ZonedDateTime.parse(
                 "2017-03-06T10:30:00+01:00",
-                DateTimeFormatter.ISO_OFFSET_DATE_TIME
+                DateTimeFormatter.ISO_OFFSET_DATE_TIME,
             ),
             paymentOption = PaymentOption(Method.CARD, Type.TERMINAL),
             totalPayable = 35.95,
@@ -60,7 +60,7 @@ class Data {
             items = listOf(),
             currency = Currency.getInstance("EUR"),
             invoiceUrl = null,
-            totalPaid = 35.95
+            totalPaid = 35.95,
         )
 
         private val order2 = OrderPlaced(
@@ -71,22 +71,22 @@ class Data {
             status = Status.CONFIRMED,
             creationDateTime = ZonedDateTime.parse(
                 "2017-03-05T10:30:00+01:00",
-                DateTimeFormatter.ISO_OFFSET_DATE_TIME
+                DateTimeFormatter.ISO_OFFSET_DATE_TIME,
             ),
             itemCount = 15,
             pickupTimeSlot = TimeSlot(
                 ZonedDateTime.parse(
                     "2017-03-09T10:00:00+01:00",
-                    DateTimeFormatter.ISO_OFFSET_DATE_TIME
+                    DateTimeFormatter.ISO_OFFSET_DATE_TIME,
                 ),
                 ZonedDateTime.parse(
                     "2017-03-09T12:00:00+01:00",
-                    DateTimeFormatter.ISO_OFFSET_DATE_TIME
-                )
+                    DateTimeFormatter.ISO_OFFSET_DATE_TIME,
+                ),
             ),
             deliveryDateTime = ZonedDateTime.parse(
                 "2017-03-09T10:30:00+01:00",
-                DateTimeFormatter.ISO_OFFSET_DATE_TIME
+                DateTimeFormatter.ISO_OFFSET_DATE_TIME,
             ),
             paymentOption = PaymentOption(Method.CARD, Type.TERMINAL),
             totalPayable = 86.24,
@@ -94,7 +94,7 @@ class Data {
             items = listOf(),
             currency = Currency.getInstance("EUR"),
             invoiceUrl = null,
-            totalPaid = 86.24
+            totalPaid = 86.24,
         )
 
         private val order3 = OrderPlaced(
@@ -105,22 +105,22 @@ class Data {
             status = Status.CONFIRMED,
             creationDateTime = ZonedDateTime.parse(
                 "2017-03-06T10:30:00+01:00",
-                DateTimeFormatter.ISO_OFFSET_DATE_TIME
+                DateTimeFormatter.ISO_OFFSET_DATE_TIME,
             ),
             itemCount = 12,
             pickupTimeSlot = TimeSlot(
                 ZonedDateTime.parse(
                     "2017-03-11T10:00:00+01:00",
-                    DateTimeFormatter.ISO_OFFSET_DATE_TIME
+                    DateTimeFormatter.ISO_OFFSET_DATE_TIME,
                 ),
                 ZonedDateTime.parse(
                     "2017-03-11T12:00:00+01:00",
-                    DateTimeFormatter.ISO_OFFSET_DATE_TIME
-                )
+                    DateTimeFormatter.ISO_OFFSET_DATE_TIME,
+                ),
             ),
             deliveryDateTime = ZonedDateTime.parse(
                 "2017-03-11T10:30:00+01:00",
-                DateTimeFormatter.ISO_OFFSET_DATE_TIME
+                DateTimeFormatter.ISO_OFFSET_DATE_TIME,
             ),
             paymentOption = PaymentOption(Method.CARD, Type.TERMINAL),
             totalPayable = 65.67,
@@ -128,7 +128,7 @@ class Data {
             items = listOf(),
             currency = Currency.getInstance("EUR"),
             invoiceUrl = null,
-            totalPaid = 65.67
+            totalPaid = 65.67,
         )
 
         val orders = listOf(order1, order2, order3)
@@ -143,7 +143,7 @@ class Data {
             city = "Bastille",
             region = "region",
             tradeName = "Intermarché",
-            model = "Express"
+            model = "Express",
         )
 
         private val orderJson1 = OrdersPlacedResponse.OrderPlacedJson(
@@ -154,17 +154,17 @@ class Data {
             orderStatus = "VALIDEE",
             creationDateTime = ZonedDateTime.parse(
                 "2017-03-04T10:30:00+01:00",
-                DateTimeFormatter.ISO_OFFSET_DATE_TIME
+                DateTimeFormatter.ISO_OFFSET_DATE_TIME,
             ),
             itemCount = 10,
             pickupTimeSlot = OrdersPlacedResponse.OrderPlacedJson.TimeSlotJson(
                 "2017-03-06",
                 "10:00",
-                "12:00"
+                "12:00",
             ),
             deliveryDateTime = ZonedDateTime.parse(
                 "2017-03-06T10:30:00+01:00",
-                DateTimeFormatter.ISO_OFFSET_DATE_TIME
+                DateTimeFormatter.ISO_OFFSET_DATE_TIME,
             ),
             paymentMethod = "CB",
             paymentType = "BORNE",
@@ -176,7 +176,7 @@ class Data {
             totalBonsAchat = 0.0,
             totalBri = 0.0,
             totalCodeReduction = 0.0,
-            totalPaid = 35.95
+            totalPaid = 35.95,
         )
 
         private val orderJson2 = OrdersPlacedResponse.OrderPlacedJson(
@@ -187,17 +187,17 @@ class Data {
             orderStatus = "VALIDEE",
             creationDateTime = ZonedDateTime.parse(
                 "2017-03-05T10:30:00+01:00",
-                DateTimeFormatter.ISO_OFFSET_DATE_TIME
+                DateTimeFormatter.ISO_OFFSET_DATE_TIME,
             ),
             itemCount = 15,
             pickupTimeSlot = OrdersPlacedResponse.OrderPlacedJson.TimeSlotJson(
                 "2017-03-09",
                 "10:00",
-                "12:00"
+                "12:00",
             ),
             deliveryDateTime = ZonedDateTime.parse(
                 "2017-03-09T10:30:00+01:00",
-                DateTimeFormatter.ISO_OFFSET_DATE_TIME
+                DateTimeFormatter.ISO_OFFSET_DATE_TIME,
             ),
             paymentMethod = "CB",
             paymentType = "BORNE",
@@ -209,7 +209,7 @@ class Data {
             totalBri = 0.0,
             totalCodeReduction = 0.0,
             totalBonsAchat = 0.0,
-            totalPaid = 86.24
+            totalPaid = 86.24,
         )
 
         private val orderJson3 = OrdersPlacedResponse.OrderPlacedJson(
@@ -220,17 +220,17 @@ class Data {
             orderStatus = "VALIDEE",
             creationDateTime = ZonedDateTime.parse(
                 "2017-03-06T10:30:00+01:00",
-                DateTimeFormatter.ISO_OFFSET_DATE_TIME
+                DateTimeFormatter.ISO_OFFSET_DATE_TIME,
             ),
             itemCount = 12,
             pickupTimeSlot = OrdersPlacedResponse.OrderPlacedJson.TimeSlotJson(
                 "2017-03-11",
                 "10:00",
-                "12:00"
+                "12:00",
             ),
             deliveryDateTime = ZonedDateTime.parse(
                 "2017-03-11T10:30:00+01:00",
-                DateTimeFormatter.ISO_OFFSET_DATE_TIME
+                DateTimeFormatter.ISO_OFFSET_DATE_TIME,
             ),
             paymentMethod = "CB",
             paymentType = "BORNE",
@@ -242,7 +242,7 @@ class Data {
             totalCodeReduction = 0.0,
             totalBonsAchat = 0.0,
             totalBri = 0.0,
-            totalPaid = 65.67
+            totalPaid = 65.67,
         )
 
         val response = OrdersPlacedResponse(orders = listOf(orderJson1, orderJson2, orderJson3))

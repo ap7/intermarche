@@ -9,14 +9,14 @@ interface AdvantagesRepository {
         userId: String,
         cardId: String,
         page: Long,
-        favorite: Boolean
+        favorite: Boolean,
     ): Result<CustomOfferResponse>
 
     suspend fun getCustomOfferProducts(
         userId: String,
         offerId: String,
         storeId: String,
-        scoreLevels: List<ScoreLevel>
+        scoreLevels: List<ScoreLevel>,
     ): Result<List<Product>>
 
     suspend fun favOffer(userId: String, body: CustomOffer): Result<Unit>

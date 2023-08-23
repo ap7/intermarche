@@ -9,13 +9,13 @@ import timber.log.Timber
 
 class LuckyCartUseCase(
     private val luckyCartRepository: LuckyCartRepository,
-    private val storesManager: UserStoresManager
+    private val storesManager: UserStoresManager,
 ) {
 
     fun getLuckyCartAd(
-        pageType: LUCKY_CART_PAGE_TYPE,
+        pageType: LuckyCartPageType,
         categoryId: String?,
-        consent: Boolean
+        consent: Boolean,
     ): Single<LuckyCartAd> {
         return if (consent) {
             storesManager.getStoreOrError()
@@ -23,7 +23,7 @@ class LuckyCartUseCase(
                     luckyCartRepository.getAd(
                         pdvId = it.id,
                         pageType = pageType,
-                        categoryId = categoryId
+                        categoryId = categoryId,
                     )
                 }
         } else {
@@ -66,7 +66,7 @@ class LuckyCartUseCase(
 }
 
 @Keep
-enum class LUCKY_CART_PAGE_TYPE(val pageName: String) {
+enum class LuckyCartPageType(val pageName: String) {
     PAGE_HOME("homepage"),
     PAGE_CATEGORIES("categories"),
     PAGE_SHOP("boutiques"),

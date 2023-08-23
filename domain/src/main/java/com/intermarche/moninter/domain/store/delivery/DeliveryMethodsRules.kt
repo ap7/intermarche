@@ -8,12 +8,12 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot.St
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot.Status.HOLIDAY
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot.Status.UNAVAILABLE
 import com.intermarche.moninter.utils.countryLocale
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Locale
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 
 private var fullDateFormatter = DateTimeFormatter.ofPattern("EEEE dd MMMM yyyy")
 private var simpleDateFormatter = DateTimeFormatter.ofPattern("dd MMMM yyyy")
@@ -82,7 +82,7 @@ fun formatDeliveryDatePackages(
     leadTimeToShip: Int?,
     fullDate: Boolean,
     date: Calendar? = null,
-    days: String
+    days: String,
 ): String? {
     return leadTimeToShip?.let {
         val baseDate: Calendar = date ?: Calendar.getInstance()

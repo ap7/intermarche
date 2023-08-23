@@ -5,5 +5,5 @@ import androidx.annotation.Keep
 @Keep
 data class LuckyCartGameAd(
     val url: String,
-    val target: String
+    val target: String,
 )

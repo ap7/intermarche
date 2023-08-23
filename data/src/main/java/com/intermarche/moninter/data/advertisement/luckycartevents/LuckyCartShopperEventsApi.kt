@@ -8,6 +8,6 @@ interface LuckyCartShopperEventsApi {
 
     @POST("/v1/event")
     suspend fun sendCart(
-        @Body body: LuckyCartEventJson
+        @Body body: LuckyCartEventJson,
     ): Response<Unit>
 }

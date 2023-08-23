@@ -22,7 +22,7 @@ class ViewPort : FrameLayout {
     constructor(context: Context, attrs: AttributeSet?, defStyle: Int) : super(
         context,
         attrs,
-        defStyle
+        defStyle,
     ) {
         setup(context, attrs)
     }
@@ -59,7 +59,7 @@ class ViewPort : FrameLayout {
                 portContainer.left.toFloat(),
                 portContainer.top.toFloat(),
                 portContainer.right.toFloat(),
-                portContainer.bottom.toFloat()
+                portContainer.bottom.toFloat(),
             )
             isMeasured = true
         }

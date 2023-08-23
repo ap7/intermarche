@@ -81,7 +81,7 @@ class BaseContextWrappingDelegate(private val superDelegate: AppCompatDelegate) 
         parent: View?,
         name: String?,
         context: Context,
-        attrs: AttributeSet
+        attrs: AttributeSet,
     ): View? = superDelegate.createView(parent, name, context, attrs)
 
     override fun setHandleNativeActionModesEnabled(enabled: Boolean) {

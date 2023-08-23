@@ -23,7 +23,7 @@ import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.SCREEN_EVENT_CHECKOUT_DRIVE_STEP
 import com.intermarche.moninter.analytics.SCREEN_EVENT_CHECKOUT_LIVRAISON_DOMICILE_STEP
 import com.intermarche.moninter.analytics.SCREEN_EVENT_CHECKOUT_LIVRAISON_STEP
-import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.TUNNEL_STEP_1
+import com.intermarche.moninter.analytics.trackers.google.CheckoutStep.TUNNEL_STEP_1
 import com.intermarche.moninter.databinding.DeliveryMethodsActivityBinding
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.ui.cart.view.CheckoutFooter
@@ -39,9 +39,9 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
-import javax.inject.Inject
 import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class DeliveryMethodsActivity :
     CheckoutFlowActivity(R.layout.delivery_methods_activity) {
@@ -49,7 +49,7 @@ class DeliveryMethodsActivity :
     override var screenNamesList: List<String>? = listOf(
         SCREEN_EVENT_CHECKOUT_DRIVE_STEP,
         SCREEN_EVENT_CHECKOUT_LIVRAISON_STEP,
-        SCREEN_EVENT_CHECKOUT_LIVRAISON_DOMICILE_STEP
+        SCREEN_EVENT_CHECKOUT_LIVRAISON_DOMICILE_STEP,
     )
 
     companion object {
@@ -106,7 +106,7 @@ class DeliveryMethodsActivity :
             this,
             Observer {
                 leaveFlow(CUMBERSOME_DELETION_RESULT_CODE)
-            }
+            },
         )
         mainViewModel.actionNavigate.observe(this, ::navigate)
         mainViewModel.finishWithResult.observe(
@@ -118,7 +118,7 @@ class DeliveryMethodsActivity :
                     setResult(resultCode, intent)
                 } ?: setResult(resultCode)
                 finish()
-            }
+            },
         )
 
         val bottomSheetBehaviour = BottomSheetBehavior.from(binding.cartFooter)
@@ -127,8 +127,11 @@ class DeliveryMethodsActivity :
             lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 mainViewModel.state.distinctUntilChangedBy { it.isCartFooterVisible }.collect {
                     bottomSheetBehaviour.isHideable = !it.isCartFooterVisible
-                    bottomSheetBehaviour.state = if (it.isCartFooterVisible) STATE_COLLAPSED
-                    else STATE_HIDDEN
+                    bottomSheetBehaviour.state = if (it.isCartFooterVisible) {
+                        STATE_COLLAPSED
+                    } else {
+                        STATE_HIDDEN
+                    }
                 }
             }
         }
@@ -143,7 +146,7 @@ class DeliveryMethodsActivity :
 
                 CheckoutFooter(
                     state = state.value.footerUiState,
-                    bottomSheetBehaviour = bottomSheetBehaviour
+                    bottomSheetBehaviour = bottomSheetBehaviour,
                 )
             }
         }
@@ -154,14 +157,14 @@ class DeliveryMethodsActivity :
 
         val adapter = DeliveryMethodsFragmentPagerAdapter(
             this,
-            deliveryMethodsViewModel
+            deliveryMethodsViewModel,
         )
 
         binding.deliveryMethodsViewpager.adapter = adapter
 
         TabLayoutMediator(
             binding.deliveryMethodsTablayout,
-            binding.deliveryMethodsViewpager
+            binding.deliveryMethodsViewpager,
         ) { tab, position ->
             tab.text = deliveryMethodsViewModel.getTabName(position, this)
         }.attach()
@@ -174,7 +177,8 @@ class DeliveryMethodsActivity :
                 override fun onPageSelected(position: Int) {
                     deliveryMethodsViewModel.onPageSelected(position)
                 }
-            })
+            },
+        )
     }
 
     override fun onSupportNavigateUp(): Boolean {
@@ -210,7 +214,7 @@ class DeliveryMethodsActivity :
             is DeliveryServiceProviders -> {
                 goTo(
                     DeliveryServicesProvidersActivity.createIntent(this),
-                    INSTRUCTIONS_REQUEST_CODE
+                    INSTRUCTIONS_REQUEST_CODE,
                 )
             }
 
@@ -218,13 +222,15 @@ class DeliveryMethodsActivity :
                 if (redirection.doFinish) {
                     finish()
                     goTo(PackagesSellerActivity.createIntent(this))
-                } else goTo(PackagesSellerActivity.createIntent(this), INSTRUCTIONS_REQUEST_CODE)
+                } else {
+                    goTo(PackagesSellerActivity.createIntent(this), INSTRUCTIONS_REQUEST_CODE)
+                }
             }
 
             is RecapAddress -> {
                 goTo(
                     RecapAddressActivity.createIntent(this),
-                    INSTRUCTIONS_REQUEST_CODE
+                    INSTRUCTIONS_REQUEST_CODE,
                 )
             }
 
@@ -234,7 +240,7 @@ class DeliveryMethodsActivity :
             is DeliveryMethodsRedirections.ClosedShelf -> {
                 tagManager.tagEvent(
                     getString(R.string.interaction_shelfs_closed),
-                    getString(string.interaction_shelfs_closed_event_label)
+                    getString(string.interaction_shelfs_closed_event_label),
                 )
                 ClosedRayonDialogAlert.newInstance().show(supportFragmentManager, "alert")
             }
@@ -246,7 +252,7 @@ class DeliveryMethodsActivity :
 
 private class DeliveryMethodsFragmentPagerAdapter(
     activity: FragmentActivity,
-    private val viewModel: DeliveryMethodsViewModel
+    private val viewModel: DeliveryMethodsViewModel,
 ) : FragmentStateAdapter(activity) {
     override fun getItemCount(): Int = viewModel.tabsCount
 
@@ -257,17 +263,17 @@ private class DeliveryMethodsFragmentPagerAdapter(
             AccessMode.DRIVE24 -> DeliverySlotsDrive24Fragment.newInstance(
                 deliveryMethod = deliveryMethod,
                 isInSingleMode = !viewModel.isManyTabs,
-                cumbersome = viewModel.cumbersome
+                cumbersome = viewModel.cumbersome,
             )
 
             AccessMode.SHIPPING -> DeliverySlotsShippingFragment.newInstance(
                 deliveryMethod = deliveryMethod,
-                isInSingleMode = !viewModel.isManyTabs
+                isInSingleMode = !viewModel.isManyTabs,
             )
 
             else -> DeliverySlotsFragment.newInstance(
                 deliveryMethod = deliveryMethod,
-                isInSingleMode = !viewModel.isManyTabs
+                isInSingleMode = !viewModel.isManyTabs,
             )
         }
     }

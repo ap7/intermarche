@@ -10,14 +10,14 @@ import com.intermarche.moninter.utils.goTo
 fun Activity.onGallerieSelected(
     homeShop: HomeShop,
     from: GalleriesFromCalled,
-    tagManager: TagManager
+    tagManager: TagManager,
 ) {
     tagManager.sendGallerieClickECom(homeShop, from)
     goTo(
         ShopActivity.createIntent(
             this,
             homeShop.shopId,
-            homeShop.images.headerImageUrl
-        )
+            homeShop.images.headerImageUrl,
+        ),
     )
 }

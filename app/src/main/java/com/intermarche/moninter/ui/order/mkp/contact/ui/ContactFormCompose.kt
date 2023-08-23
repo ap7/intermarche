@@ -39,7 +39,7 @@ import kotlinx.coroutines.flow.StateFlow
 @Composable
 fun ContactFormScreen(
     viewModel: MkpSellerContactFormViewModel,
-    action: (ContactFormAction) -> Unit
+    action: (ContactFormAction) -> Unit,
 ) {
     MonInterTheme {
         ContactFormComposable(viewModel.state) {
@@ -52,7 +52,7 @@ fun ContactFormScreen(
 @Composable
 fun ContactFormComposable(
     state: StateFlow<MkpSellerContactFormViewModel.ContactFormState>,
-    action: (ContactFormAction) -> Unit
+    action: (ContactFormAction) -> Unit,
 ) {
     val focusManager = LocalFocusManager.current
     val uiState = state.collectAsStateWithLifecycle()
@@ -63,7 +63,7 @@ fun ContactFormComposable(
             maxLength = SUBJECT_MAX_LENGTH,
             onSubjectChange = {
                 action(ContactFormAction.ChangeSubject(it))
-            }
+            },
         )
         TextField(
             value = uiState.value.message,
@@ -79,8 +79,8 @@ fun ContactFormComposable(
                 containerColor = Color.Transparent,
                 unfocusedIndicatorColor = Color.Transparent,
                 focusedIndicatorColor = Color.Transparent,
-                disabledIndicatorColor = Color.Transparent
-            )
+                disabledIndicatorColor = Color.Transparent,
+            ),
         )
         val message = uiState.value.message
         val subject = uiState.value.subject
@@ -90,7 +90,7 @@ fun ContactFormComposable(
         ContactFormSubmitComposable(
             isEnabled = isSendMessageEnabled,
             currentLength = message.length,
-            maxLength = MESSAGE_MAX_LENGTH
+            maxLength = MESSAGE_MAX_LENGTH,
         ) {
             focusManager.clearFocus(true)
             action(ContactFormAction.SendMessage(uiState.value))
@@ -112,17 +112,17 @@ fun SubjectCompose(
     subject: String,
     maxLength: Int,
     isReadOnly: Boolean = false,
-    onSubjectChange: (String) -> Unit
+    onSubjectChange: (String) -> Unit,
 ) {
     ItmDivider()
     Row(
         Modifier
             .padding(horizontal = 16.dp)
-            .fillMaxWidth()
+            .fillMaxWidth(),
     ) {
         TextContentMB(
             labelString = stringResource(id = R.string.order_mkp_contact_seller_subject_prefix),
-            modifier = Modifier.align(Alignment.CenterVertically)
+            modifier = Modifier.align(Alignment.CenterVertically),
         )
         TextField(
             value = subject,
@@ -137,9 +137,9 @@ fun SubjectCompose(
                 containerColor = Color.Transparent,
                 unfocusedIndicatorColor = Color.Transparent,
                 focusedIndicatorColor = Color.Transparent,
-                disabledIndicatorColor = Color.Transparent
+                disabledIndicatorColor = Color.Transparent,
             ),
-            readOnly = isReadOnly
+            readOnly = isReadOnly,
         )
     }
     ItmDivider()
@@ -150,7 +150,7 @@ fun ContactFormSubmitComposable(
     isEnabled: Boolean,
     currentLength: Int,
     maxLength: Int,
-    onSubmit: () -> Unit
+    onSubmit: () -> Unit,
 ) {
     ItmDivider()
     Row(
@@ -158,22 +158,22 @@ fun ContactFormSubmitComposable(
         modifier = Modifier
             .padding(16.dp)
             .fillMaxWidth()
-            .wrapContentHeight()
+            .wrapContentHeight(),
     ) {
         TextContentSR(
             labelString = stringResource(
                 id = R.string.order_mkp_contact_seller_mail_length,
                 currentLength,
-                maxLength
+                maxLength,
             ),
-            modifier = Modifier.align(Alignment.CenterVertically)
+            modifier = Modifier.align(Alignment.CenterVertically),
         )
         Spacer(modifier = Modifier.width(16.dp))
         ItmFilledButton(
             labelRes = R.string.send,
             onClick = { onSubmit() },
             modifier = Modifier.align(Alignment.CenterVertically),
-            enabled = isEnabled
+            enabled = isEnabled,
         )
     }
     ItmDivider()
@@ -188,13 +188,13 @@ fun PreviewContactFormSubmitComposable() {
                 isEnabled = true,
                 currentLength = 12,
                 maxLength = 1000,
-                onSubmit = {}
+                onSubmit = {},
             )
             ContactFormSubmitComposable(
                 isEnabled = false,
                 currentLength = 0,
                 maxLength = 1000,
-                onSubmit = {}
+                onSubmit = {},
             )
         }
     }

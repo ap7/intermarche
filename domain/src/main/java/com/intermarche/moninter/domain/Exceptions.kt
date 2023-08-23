@@ -33,7 +33,7 @@ abstract class ApiException(
     val errorBody: String?,
     throwable: Throwable,
     message: String = "",
-    val traceId: String? = ""
+    val traceId: String? = "",
 ) :
     NetworkBaseException(message, throwable)
 
@@ -41,7 +41,7 @@ open class ServiceNotFoundException(
     val errorCode: String?,
     errorBody: String?,
     throwable: Throwable,
-    message: String = ""
+    message: String = "",
 ) :
     ApiException(errorBody, throwable, message)
 
@@ -58,7 +58,7 @@ class BadRequestException(
     throwable: Throwable,
     message: String = "",
     val code: String? = "",
-    traceId: String? = ""
+    traceId: String? = "",
 ) : ApiException(errorBody, throwable, message, traceId)
 
 class UnauthorizedException(errorBody: String?, throwable: Throwable, message: String = "") :
@@ -68,13 +68,13 @@ class ShoppingCartConflictFoundException(
     val synchronizedItems: FilledSynchronizedItems,
     errorBody: String?,
     throwable: Throwable,
-    message: String = ""
+    message: String = "",
 ) : CommonConflictFoundException(errorBody, throwable, message)
 
 open class CommonConflictFoundException(
     errorBody: String?,
     throwable: Throwable,
-    message: String = ""
+    message: String = "",
 ) : ApiException(errorBody, throwable, message)
 
 class ConflictNameSoppingListException(val name: String?) : Exception() {
@@ -94,7 +94,7 @@ class ShoppingCartNotSynced : BusinessException("Shopping cart never synced")
 class PaylineNotConfiguredException(
     errorBody: String?,
     throwable: Throwable,
-    message: String = ""
+    message: String = "",
 ) : ApiException(errorBody, throwable, message)
 
 class NoDataAvailableException : Exception()

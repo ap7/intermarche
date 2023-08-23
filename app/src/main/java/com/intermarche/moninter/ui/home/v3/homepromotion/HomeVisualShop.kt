@@ -31,19 +31,23 @@ fun HomeVisualShop(
     shopId: String,
     shopTitle: String,
     imageUrl: String?,
-    onVisualShopClick: (String) -> Unit
+    onVisualShopClick: (String) -> Unit,
 ) {
     ItmCard(
         modifier = Modifier
             .width(SHOP_CARD_WIDTH)
             .then(
-                if (!CellProductRenderChooser.isProductCellRedesignEnabled) Modifier.height(
-                    SHOP_CARD_HEIGHT
-                ) else Modifier.defaultMinSize(
-                    minHeight = SHOP_CARD_HEIGHT
-                )
+                if (!CellProductRenderChooser.isProductCellRedesignEnabled) {
+                    Modifier.height(
+                        SHOP_CARD_HEIGHT,
+                    )
+                } else {
+                    Modifier.defaultMinSize(
+                        minHeight = SHOP_CARD_HEIGHT,
+                    )
+                },
             ),
-        withElevation = true
+        withElevation = true,
 
     ) {
         Column(
@@ -52,7 +56,7 @@ fun HomeVisualShop(
                     onVisualShopClick(shopId)
                 }
                 .fillMaxSize(),
-            verticalArrangement = Arrangement.Center
+            verticalArrangement = Arrangement.Center,
         ) {
             LoadImage(
                 modifier = Modifier
@@ -63,7 +67,7 @@ fun HomeVisualShop(
                 imagePlaceholders = ImageLoadingPlaceholders(
                     previewPlaceHolder = R.drawable.ic_product_error,
                     error = R.drawable.ic_product_error,
-                )
+                ),
             )
 
             TextContentLSB(
@@ -74,7 +78,7 @@ fun HomeVisualShop(
                 labelString = shopTitle,
                 textAlign = TextAlign.Center,
                 overflow = TextOverflow.Ellipsis,
-                maxLines = 3
+                maxLines = 3,
             )
         }
     }
@@ -87,6 +91,6 @@ fun VisualShopPreview() {
     HomeVisualShop(
         shopId = "1332",
         shopTitle = "Toute nos promos",
-        imageUrl = "https://driveimg1.intermarche.com/fr/Ressources/images/publication/29810.jpg"
+        imageUrl = "https://driveimg1.intermarche.com/fr/Ressources/images/publication/29810.jpg",
     ) {}
 }

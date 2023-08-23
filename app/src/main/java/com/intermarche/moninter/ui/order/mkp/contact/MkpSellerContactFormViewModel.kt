@@ -15,7 +15,7 @@ import kotlinx.coroutines.launch
 class MkpSellerContactFormViewModel(
     private val mkpSellerContactUseCases: MkpSellerContactUseCases,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     private val _state: MutableStateFlow<ContactFormState> = MutableStateFlow(ContactFormState())
@@ -25,7 +25,7 @@ class MkpSellerContactFormViewModel(
         _state.update {
             it.copy(
                 subject = subject,
-                isReplyFlow = isReplyFlow
+                isReplyFlow = isReplyFlow,
             )
         }
     }
@@ -33,7 +33,7 @@ class MkpSellerContactFormViewModel(
     fun resetError() {
         _state.update {
             it.copy(
-                isError = false
+                isError = false,
             )
         }
     }
@@ -41,7 +41,7 @@ class MkpSellerContactFormViewModel(
     fun updateSubject(subject: String) {
         _state.update {
             it.copy(
-                subject = subject
+                subject = subject,
             )
         }
     }
@@ -49,7 +49,7 @@ class MkpSellerContactFormViewModel(
     fun updateMessage(message: String) {
         _state.update {
             it.copy(
-                message = message
+                message = message,
             )
         }
     }
@@ -59,13 +59,13 @@ class MkpSellerContactFormViewModel(
         sellerId: String,
         subject: String,
         message: String,
-        threadId: String?
+        threadId: String?,
     ) {
         _state.update {
             it.copy(
                 subject = subject,
                 message = message,
-                isLoading = true
+                isLoading = true,
             )
         }
         viewModelScope.launch(backgroundDispatcher) {
@@ -75,27 +75,27 @@ class MkpSellerContactFormViewModel(
                     sellerId,
                     threadId,
                     message,
-                    subject
+                    subject,
                 )
             } ?: mkpSellerContactUseCases.sendNewMessage(
                 orderId,
                 sellerId,
                 subject,
-                message
+                message,
             )
             result.onSuccess { resultThreadId ->
                 _state.update {
                     it.copy(
                         isLoading = false,
                         isError = false,
-                        createdThreadId = resultThreadId
+                        createdThreadId = resultThreadId,
                     )
                 }
             }.onFailure {
                 _state.update {
                     it.copy(
                         isLoading = false,
-                        isError = true
+                        isError = true,
                     )
                 }
             }
@@ -108,7 +108,7 @@ class MkpSellerContactFormViewModel(
         var message: String = "",
         var isError: Boolean = false,
         var isLoading: Boolean = false,
-        var createdThreadId: String? = null
+        var createdThreadId: String? = null,
     )
 
     sealed class ContactFormAction {

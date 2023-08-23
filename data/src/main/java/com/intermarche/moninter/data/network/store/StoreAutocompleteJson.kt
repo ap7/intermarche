@@ -5,7 +5,7 @@ import com.google.gson.annotations.SerializedName
 
 @Keep
 data class StoreAutocompleteResponseJson(
-    @SerializedName("storeInfoList") val storeInfoList: List<StoreAutocompleteJson>
+    @SerializedName("storeInfoList") val storeInfoList: List<StoreAutocompleteJson>,
 )
 
 @Keep
@@ -13,7 +13,7 @@ data class StoreAutocompleteJson(
     @SerializedName("storeId") val storeId: String,
     @SerializedName("modelLabel") val modelLabel: String?,
     @SerializedName("tradeNameLabel") val tradeNameLabel: String,
-    @SerializedName("address") val address: AddressAutocompleteJson
+    @SerializedName("address") val address: AddressAutocompleteJson,
 ) {
 
     @Keep
@@ -28,6 +28,6 @@ data class StoreAutocompleteJson(
         @SerializedName("typeAddress") val typeAddress: Int,
         @SerializedName("source") val source: String,
         @SerializedName("score") val score: Double,
-        @SerializedName("sourceGPS") val sourceGPS: String
+        @SerializedName("sourceGPS") val sourceGPS: String,
     )
 }

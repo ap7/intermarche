@@ -40,7 +40,7 @@ class NewPasswordActivity : BaseActivity(R.layout.activity_new_password) {
     val viewModel by viewModels<NewPasswordViewModel> {
         passwordRestRequestViewModelFactoryBuilder.buildNewPasswordView(
             intent.getStringExtra(TOKEN_EXTRA_KEY)
-                ?: ""
+                ?: "",
         )
     }
     val binding by bind<ActivityNewPasswordBinding>(R.id.new_password)

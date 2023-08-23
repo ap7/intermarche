@@ -8,12 +8,12 @@ class EndCapUseCase(private val repository: EndCapRepository) {
     fun getEndCapProducts(
         storeId: String,
         familyId: Int,
-        eans: List<String>
+        eans: List<String>,
     ): Single<List<Product>> =
         repository.getEndCapProducts(
             storeId = storeId,
             familyId = familyId,
-            eans = eans
+            eans = eans,
         ).onErrorReturn {
             Timber.e("Error fetching gondola products: ${it.message}")
             emptyList()

@@ -18,12 +18,12 @@ import com.intermarche.moninter.ui.account.ordersList.ItmOrdersFiltersHeaderView
 import com.intermarche.moninter.ui.account.ordersList.ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters.values
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.databinding.setSpinnerListener
-import java.util.Calendar
 import timber.log.Timber
+import java.util.Calendar
 
 class ItmOrdersFiltersHeaderViewHolder(
     override val layout: Int = R.layout.account_orders_filter,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     companion object {
@@ -39,7 +39,7 @@ class ItmOrdersFiltersHeaderViewHolder(
     enum class AccountOrdersFilters(
         val value: Int,
         val textRes: Int,
-        val isMonth: Boolean = false
+        val isMonth: Boolean = false,
     ) {
         LAST_THREE_MONTHS(THREE, R.string.orders_list_filter_three_months, true),
         LAST_SIX_MONTHS(SIX, R.string.orders_list_filter_six_months, true),
@@ -53,30 +53,30 @@ class ItmOrdersFiltersHeaderViewHolder(
         ),
         YEAR_N_MINUS_2(
             Calendar.getInstance().get(Calendar.YEAR) - 2,
-            R.string.orders_list_filter_year
+            R.string.orders_list_filter_year,
         ),
         YEAR_N_MINUS_3(
             Calendar.getInstance().get(Calendar.YEAR) - THREE,
-            R.string.orders_list_filter_year
-        )
+            R.string.orders_list_filter_year,
+        ),
     }
 }
 
 @BindingAdapter(
     value = ["orderHistoryDates", "selectedHistoryDate", "selectedHistoryDateAttrChanged"],
-    requireAll = false
+    requireAll = false,
 )
 fun setOrdersFilterDates(
     spinner: Spinner,
     orderHistoryDates: List<ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters>,
     selectedHistoryDate: ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters,
-    selectedHistoryDateAttrChanged: InverseBindingListener
+    selectedHistoryDateAttrChanged: InverseBindingListener,
 ) {
     val possibleDates = getFilterValues(spinner.context, orderHistoryDates)
     val adapter = ArrayAdapter(
         spinner.context,
         android.R.layout.simple_spinner_item,
-        possibleDates
+        possibleDates,
     )
     spinner.adapter = adapter
     spinner.setSelection(selectedHistoryDate.ordinal)
@@ -96,7 +96,7 @@ fun getSelectedDate(spinner: Spinner): ItmOrdersFiltersHeaderViewHolder.AccountO
 
 private fun getFilterValues(
     context: Context,
-    orderHistoryDates: List<ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters>
+    orderHistoryDates: List<ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters>,
 ) = orderHistoryDates.map {
     when (it) {
         LAST_THREE_MONTHS, LAST_SIX_MONTHS, CURRENT_YEAR -> context.getString(it.textRes)

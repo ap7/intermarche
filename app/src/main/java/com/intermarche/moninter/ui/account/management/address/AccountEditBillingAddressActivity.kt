@@ -27,8 +27,8 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.monInterApplication
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import javax.inject.Inject
 import timber.log.Timber
+import javax.inject.Inject
 
 /**
  * Edit user's billing address.
@@ -53,7 +53,7 @@ class AccountEditBillingAddressActivity :
     lateinit var vmAssets: EditBillingAddressViewModelAssets
     lateinit var viewModel: AccountEditBillingAddressViewModel
     private val bindings by bind<AccountAddressBillingEditActivityBinding>(
-        R.id.account_address_edit
+        R.id.account_address_edit,
     )
 
     private val placesQueryList = mutableMapOf<String, PlaceQuery>()
@@ -69,14 +69,14 @@ class AccountEditBillingAddressActivity :
 
         val placeSearch = GooglePlaceSearch(
             geocoder = Geocoder(this, countryLocale),
-            client = monInterApplication.placesClient
+            client = monInterApplication.placesClient,
         )
         val locationSource = AndroidLocationSource(
             context = this,
             locationProvider = AndroidLocationProvider(
                 client = LocationServices.getFusedLocationProviderClient(this),
-                context = this
-            )
+                context = this,
+            ),
         )
 
         intent.getParcelableExtra<BillingAddress>(INITIAL_BILLING_ADDRESS_EXTRA)?.let {
@@ -84,7 +84,7 @@ class AccountEditBillingAddressActivity :
                 editBillingAddressViewModelAssets = vmAssets,
                 placeSearch = placeSearch,
                 locationSource = locationSource,
-                application = application
+                application = application,
             ).supply(initialAddress = it)
         } ?: run {
             finish()
@@ -103,7 +103,7 @@ class AccountEditBillingAddressActivity :
         }
 
         compositeDisposable += viewModel.observePlaceQuerysResutlDistinct(
-            PlaceSearch.TypeFilter.ADDRESS
+            PlaceSearch.TypeFilter.ADDRESS,
         )
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
@@ -116,7 +116,7 @@ class AccountEditBillingAddressActivity :
                 }
                 bindings.addressBillingAutoComplete.setSimpleItems(
                     queryResult.map { it.fullText }
-                        .toTypedArray()
+                        .toTypedArray(),
                 )
             }, {
                 Timber.e(it.toString())
@@ -151,9 +151,9 @@ class AccountEditBillingAddressActivity :
             displaySnackbar(
                 messageString = throwable.toCommonErrorString(
                     resources = resources,
-                    isWriteOperation = true
+                    isWriteOperation = true,
                 ),
-                duration = Snackbar.LENGTH_LONG
+                duration = Snackbar.LENGTH_LONG,
             )
         }
     }

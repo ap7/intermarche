@@ -24,7 +24,7 @@ import io.reactivex.Single
 class NetworkProductDetailsRepository(
     private val productSearchApi: ProductSearchApi,
     private val itmInterceptor: ItmInterceptor,
-    private val trackingContextCollector: PartnerTrackingContextCollector
+    private val trackingContextCollector: PartnerTrackingContextCollector,
 ) : ProductDetailsRepository {
 
     override fun getProductDetails(
@@ -35,11 +35,12 @@ class NetworkProductDetailsRepository(
         considerStock: Boolean,
         tracking: Tracking?,
         itemId: String?,
-        sponsorShipTag: String?
+        sponsorShipTag: String?,
     ): Single<Optional<ProductDetails>> {
         return if (considerStock) {
             productSearchApi.scan(
-                productId, storeId,
+                productId,
+                storeId,
                 listOf(
                     CATEGORISATION.toString(),
                     INFORMATIONS.toString(),
@@ -47,14 +48,14 @@ class NetworkProductDetailsRepository(
                     NUTRITION.toString(),
                     PRIX.toString(),
                     ORIGINE.toString(),
-                    FEATURES.toString()
-                ).joinToString()
+                    FEATURES.toString(),
+                ).joinToString(),
             )
         } else {
             itmInterceptor.trackingHeader = tracking
             trackingContextCollector.generateTrackingData(
                 originType = OriginType.Product,
-                sponsorShipTag = sponsorShipTag
+                sponsorShipTag = sponsorShipTag,
             )
 
             productSearchApi.productDetails(
@@ -67,10 +68,10 @@ class NetworkProductDetailsRepository(
                     NUTRITION.toString(),
                     PRIX.toString(),
                     ORIGINE.toString(),
-                    FEATURES.toString()
+                    FEATURES.toString(),
                 ),
                 if (isMarketPlace) CatalogType.MKP.name else null,
-                itemId
+                itemId,
             )
         }
             .map {
@@ -94,6 +95,6 @@ class NetworkProductDetailsRepository(
         NUTRITION,
         PRIX,
         ORIGINE,
-        FEATURES
+        FEATURES,
     }
 }

@@ -15,19 +15,19 @@ fun MkpSellerInfoScreen(
     sellerInfoContentState: State<SellerInfoContent>,
     onRetry: () -> Unit,
     seeAllReviews: (Double?) -> Unit,
-    seeSellerShop: () -> Unit = {}
+    seeSellerShop: () -> Unit = {},
 ) {
     when (sellerInfoContentState) {
         is Error -> EmptyState(
             titleRes = sellerInfoContentState.throwable.toCommonErrorStringRes(),
             primaryActionLabelRes = R.string.retry,
-            primaryAction = { onRetry() }
+            primaryAction = { onRetry() },
         )
         is Loading -> ItmLoaderLarge()
         is Success -> MkpSellerInfoContentScreen(
             mkpSellerInfoState = sellerInfoContentState.data,
             seeAllReview = seeAllReviews,
-            seeSellerShop = seeSellerShop
+            seeSellerShop = seeSellerShop,
         )
     }
 }

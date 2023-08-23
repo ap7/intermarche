@@ -13,7 +13,7 @@ data class AddToCartRulesJson(
     @SerializedName("isApplicable") val isApplicable: Boolean?,
     @SerializedName("hasSamePrice") val hasSamePrice: Boolean?,
     @SerializedName("isInStock") val isInStock: Boolean?,
-    @SerializedName("isAvailableInStore") val isAvailableInStore: Boolean?
+    @SerializedName("isAvailableInStore") val isAvailableInStore: Boolean?,
 ) : Parcelable
 
 fun AddToCartRulesJson?.toDomain(): AddToCartRules? {
@@ -24,9 +24,11 @@ fun AddToCartRulesJson?.toDomain(): AddToCartRules? {
                 isApplicable = isApplicable,
                 hasSamePrice = hasSamePrice,
                 isInStock = isInStock,
-                isAvailableInStore = isAvailableInStore
+                isAvailableInStore = isAvailableInStore,
             )
-        } else null
+        } else {
+            null
+        }
     }
 }
 
@@ -37,7 +39,7 @@ fun AddToCartRules?.toJson(): AddToCartRulesJson? {
             isApplicable = isApplicable,
             hasSamePrice = hasSamePrice,
             isInStock = isInStock,
-            isAvailableInStore = isAvailableInStore
+            isAvailableInStore = isAvailableInStore,
         )
     }
 }

@@ -30,13 +30,13 @@ import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import io.reactivex.Single
-import java.util.Locale
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -76,7 +76,7 @@ class ShopProductListViewModelTest {
             tagManager = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase,
             getShopUseCase = mock(),
-            consentManager = mock()
+            consentManager = mock(),
         )
     }
 
@@ -87,8 +87,8 @@ class ShopProductListViewModelTest {
             shopRepository.getProductByQuery(
                 any(),
                 any(),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(Single.fromObservable(Observable.just(monoProductList)))
         val observer = viewModel.productList.test()
 
@@ -108,8 +108,8 @@ class ShopProductListViewModelTest {
         // Given
         given(shopRepository.getProductByQuery(any(), any(), any())).willReturn(
             Single.error(
-                Exception()
-            )
+                Exception(),
+            ),
         )
         val observer = viewModel.productList.test()
         // When
@@ -139,8 +139,8 @@ class ShopProductListViewModelTest {
                                 monoProductList
                             }
                         }
-                    }
-                )
+                    },
+                ),
             )
         val observer = viewModel.productList.test()
         viewModel.setCategory(shop.shopId, "12")
@@ -163,8 +163,8 @@ class ShopProductListViewModelTest {
             shopRepository.getProductByQuery(
                 any(),
                 any(),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(Single.fromObservable(Observable.just(monoProductList)))
         val observer = viewModel.productList.test()
         viewModel.setCategory(shop.shopId, "12")
@@ -187,8 +187,8 @@ class ShopProductListViewModelTest {
             shopRepository.getProductByQuery(
                 any(),
                 any(),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(Single.fromObservable(Observable.just(monoProductList)))
         val observer = viewModel.productList.test()
         viewModel.setCategory(shop.shopId, "12")
@@ -216,8 +216,8 @@ class ShopProductListViewModelTest {
             shopRepository.getProductByQuery(
                 any<String>(),
                 argThat { it.pageIndex == 1 },
-                any()
-            )
+                any(),
+            ),
         ).willReturn(
             Single.just(
                 ProductList(
@@ -226,16 +226,16 @@ class ShopProductListViewModelTest {
                     3,
                     listOf(product1),
                     emptyList(),
-                    containsAlcohol = false
-                )
-            )
+                    containsAlcohol = false,
+                ),
+            ),
         )
         given(
             shopRepository.getProductByQuery(
                 any(),
                 argThat { it.pageIndex == 2 },
-                any()
-            )
+                any(),
+            ),
         ).willReturn(
             Single.just(
                 ProductList(
@@ -244,16 +244,16 @@ class ShopProductListViewModelTest {
                     3,
                     listOf(product2),
                     emptyList(),
-                    containsAlcohol = false
-                )
-            )
+                    containsAlcohol = false,
+                ),
+            ),
         )
         given(
             shopRepository.getProductByQuery(
                 any(),
                 argThat { it.pageIndex == 3 },
-                any()
-            )
+                any(),
+            ),
         ).willReturn(
             Single.just(
                 ProductList(
@@ -262,9 +262,9 @@ class ShopProductListViewModelTest {
                     3,
                     listOf(product3),
                     emptyList(),
-                    containsAlcohol = false
-                )
-            )
+                    containsAlcohol = false,
+                ),
+            ),
         )
         val observer = viewModel.productList.test()
         viewModel.setCategory(shop.shopId, "12")
@@ -281,7 +281,7 @@ class ShopProductListViewModelTest {
             .assertValueAt(3) {
                 it.asSuccess().data.products.map { it.product } == listOf(
                     product1,
-                    product2
+                    product2,
                 )
             }
             .assertValueAt(4) { it.loading }
@@ -289,7 +289,7 @@ class ShopProductListViewModelTest {
                 it.asSuccess().data.products.map { it.product } == listOf(
                     product1,
                     product2,
-                    product3
+                    product3,
                 )
             }
     }
@@ -302,9 +302,9 @@ class ShopProductListViewModelTest {
         given(shoppingCart.observeItems(CartType.ALL)).willReturn(
             Observable.create {
                 it.onNext(
-                    items
+                    items,
                 )
-            }
+            },
         )
     }
 }
@@ -316,7 +316,7 @@ private val category = ProductCategory(
     name = "name",
     imageUrl = "url",
     productCount = 23,
-    hasSubCategories = true
+    hasSubCategories = true,
 )
 
 private val product = com.intermarche.moninter.ui.product.Data().domain.product
@@ -334,11 +334,11 @@ val store = Store(
         address = "address",
         latLon = LatLon(0.0, 0.0),
         townLabel = "townLabel",
-        postCode = "12345"
+        postCode = "12345",
     ),
     services = emptyList(),
     eCommerceServices = emptyList(),
     openingDays = emptyList(),
     distance = null,
-    exceptionalDates = emptyList()
+    exceptionalDates = emptyList(),
 )

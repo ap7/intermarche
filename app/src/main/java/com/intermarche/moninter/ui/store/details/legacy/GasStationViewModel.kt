@@ -57,7 +57,7 @@ class GasStationViewModel(
                     hasGasPrices.set(true)
                     gasPrices.addAll(
                         it.gasPrices?.map { GasPriceViewModel(it) }
-                            ?: emptyList()
+                            ?: emptyList(),
                     )
                 }
                 .onFailure {
@@ -70,10 +70,10 @@ class GasStationViewModel(
                                 ActionViewModel(
                                     actionRes = R.string.retry,
                                     isPrimary = true,
-                                    onClick = ::refreshGasPrices
-                                )
-                            )
-                        )
+                                    onClick = ::refreshGasPrices,
+                                ),
+                            ),
+                        ),
                     )
                 }
         }

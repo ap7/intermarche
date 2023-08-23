@@ -6,5 +6,5 @@ import com.intermarche.moninter.data.network.product.ProductJson
 
 @Keep
 data class ProductsResponseJson(
-    @SerializedName("products") val products: List<ProductJson>
+    @SerializedName("products") val products: List<ProductJson>,
 )

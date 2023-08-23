@@ -6,7 +6,6 @@ import android.text.SpannableStringBuilder
 import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
 import com.intermarche.moninter.R
-import com.intermarche.moninter.core.currency as defaultCurrency
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.computeInitialPrice
@@ -23,6 +22,7 @@ import com.intermarche.moninter.utils.countryLocale
 import java.text.DecimalFormatSymbols
 import java.util.Currency
 import java.util.Locale
+import com.intermarche.moninter.core.currency as defaultCurrency
 
 val Product.measureUnit: String?
     get() = type?.toMeasureUnit()
@@ -45,7 +45,7 @@ internal fun decorateLabel(label: String, brand: String?): CharSequence {
                 StyleSpan(Typeface.BOLD),
                 0,
                 label.length + 2,
-                Spannable.SPAN_INCLUSIVE_EXCLUSIVE
+                Spannable.SPAN_INCLUSIVE_EXCLUSIVE,
             )
         }
     }
@@ -54,7 +54,7 @@ internal fun decorateLabel(label: String, brand: String?): CharSequence {
 fun Product.decoratePrice(
     resources: AndroidResources,
     locale: Locale,
-    currency: Currency = defaultCurrency
+    currency: Currency = defaultCurrency,
 ): Spannable {
     return decoratePrice(price, locale, currency, resources, this)
 }
@@ -65,7 +65,7 @@ fun decoratePrice(
     currency: Currency = defaultCurrency,
     resources: AndroidResources,
     product: Product?,
-    isInCart: Boolean = false
+    isInCart: Boolean = false,
 ): Spannable {
     return PriceFormatter.format(locale, currency, price).let {
         val floatIndex = it.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
@@ -74,7 +74,7 @@ fun decoratePrice(
                 RelativeSizeSpan(resources.getFloat(R.dimen.price_proportion)),
                 0,
                 if (floatIndex != -1) floatIndex else 0,
-                Spannable.SPAN_INCLUSIVE_EXCLUSIVE
+                Spannable.SPAN_INCLUSIVE_EXCLUSIVE,
             )
             val witColorCondition: Boolean =
                 if (isInCart) {
@@ -94,7 +94,7 @@ fun decoratePriceMkp(
     locale: Locale,
     currency: Currency = defaultCurrency,
     resources: AndroidResources,
-    hasDiscount: Boolean
+    hasDiscount: Boolean,
 ): Spannable {
     return PriceFormatter.format(locale, currency, price).let {
         val floatIndex = it.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
@@ -103,7 +103,7 @@ fun decoratePriceMkp(
                 RelativeSizeSpan(resources.getFloat(R.dimen.price_proportion)),
                 0,
                 if (floatIndex != -1) floatIndex else 0,
-                Spannable.SPAN_INCLUSIVE_EXCLUSIVE
+                Spannable.SPAN_INCLUSIVE_EXCLUSIVE,
             )
             if (hasDiscount) {
                 withColor(resources.getColor(R.color.primary))
@@ -127,7 +127,7 @@ fun Product.toVolumeLabel(locale: Locale = countryLocale): String? {
             volume,
             1000,
             if (type == Product.ProductType.PUV) "ml" else "g",
-            if (type == Product.ProductType.PUV) "l" else "kg"
+            if (type == Product.ProductType.PUV) "l" else "kg",
         )
     } else {
         null
@@ -136,15 +136,19 @@ fun Product.toVolumeLabel(locale: Locale = countryLocale): String? {
 
 fun Product.calculatePriceBeforeDiscount(
     quantity: Int,
-    inCart: Boolean = false
+    inCart: Boolean = false,
 ): Double? {
     val initialPrice = computeInitialPrice(quantity, inCart)
     val price = discount?.let {
         if (initialPrice == 0.0) {
             null
-        } else initialPrice
+        } else {
+            initialPrice
+        }
     }
-    return if (inCart) price else {
+    return if (inCart) {
+        price
+    } else {
         strikethroughPrice ?: price
     }
 }
@@ -152,7 +156,7 @@ fun Product.calculatePriceBeforeDiscount(
 fun decoratePriceBeforeDiscountForShopping(
     locale: Locale,
     currency: Currency,
-    strikethroughPrice: Double
+    strikethroughPrice: Double,
 ): Spannable {
     return PriceFormatter.format(locale, currency, strikethroughPrice).toSpannable().withStrikethrough()
 }
@@ -161,7 +165,7 @@ fun Product.decoratePriceBeforeDiscount(
     locale: Locale,
     currency: Currency,
     quantity: Int,
-    inCart: Boolean = false
+    inCart: Boolean = false,
 ): Spannable? {
     return calculatePriceBeforeDiscount(quantity, inCart)?.let { price ->
         PriceFormatter.format(locale, currency, price).toSpannable()

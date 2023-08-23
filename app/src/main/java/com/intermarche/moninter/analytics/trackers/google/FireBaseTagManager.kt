@@ -24,19 +24,19 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.consent.Vendors
 import io.didomi.sdk.Didomi
-import java.util.Collections
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import java.util.Collections
 
 class FireBaseTagManager(
     private val fireBaseAnalytics: FirebaseAnalytics,
     private val dmpTagUseCase: DmpTagUseCase,
     private val consentManager: ConsentManager,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    context: Context
+    context: Context,
 ) {
     companion object {
         const val UNDEFINED_VALUE = "undefined"
@@ -55,7 +55,6 @@ class FireBaseTagManager(
     private val screenDebug = object : TagDebug<Pair<String, Bundle>>() {
         override val debugger: String = "screen"
         override fun Pair<String, Bundle>.format(): Pair<String, List<String>> {
-
             return first to second.keySet().map {
                 "$it\n${second.getString(it)} \n"
             }
@@ -71,7 +70,6 @@ class FireBaseTagManager(
     private val interactionDebug = object : TagDebug<Pair<String, Bundle>>() {
         override val debugger: String = "interaction"
         override fun Pair<String, Bundle>.format(): Pair<String, List<String>> {
-
             return first to second.keySet().map {
                 "$it\n${second.getString(it)} \n"
             }
@@ -81,7 +79,6 @@ class FireBaseTagManager(
     private val purchaseDebug = object : TagDebug<Pair<String, Bundle>>() {
         override val debugger: String = "purchase"
         override fun Pair<String, Bundle>.format(): Pair<String, List<String>> {
-
             return first to second.keySet().map {
                 "$it\n${second.getString(it)} \n"
             }
@@ -91,7 +88,6 @@ class FireBaseTagManager(
     private val ecomDebug = object : TagDebug<Pair<String, Bundle>>() {
         override val debugger: String = "ecom"
         override fun Pair<String, Bundle>.format(): Pair<String, List<String>> {
-
             return first to second.keySet().map {
                 "$it\n${second.getString(it)} \n"
             }
@@ -102,7 +98,7 @@ class FireBaseTagManager(
         fireBaseAnalytics.setAnalyticsCollectionEnabled(false)
         ProcessLifecycleOwner.get().lifecycleScope.launch(backgroundDispatcher) {
             ProcessLifecycleOwner.get().repeatOnLifecycle(Lifecycle.State.CREATED) {
-                consentManager.observeVendor(Vendors.GoogleAnalytics).collectLatest {
+                consentManager.observeVendor(Vendors.GOOGLE_ANALYTICS).collectLatest {
                     Timber.e("FireBaseTagManager change $it")
                     fireBaseAnalytics.setAnalyticsCollectionEnabled(it)
                     if (it) {
@@ -148,7 +144,7 @@ class FireBaseTagManager(
             is OrderPurchaseTag -> purchaseDebug.addTag(tag.debugName to tag.bundle)
             is ScreenTag -> screenDebug.addTag(tag.debugName to tag.bundle)
         }
-        if (consentManager.checkVendor(Vendors.GoogleAnalytics)) {
+        if (consentManager.checkVendor(Vendors.GOOGLE_ANALYTICS)) {
             fireBaseAnalytics.logEvent(tag.type, tag.bundle)
         } else {
             queueTag.add(tag)
@@ -166,7 +162,7 @@ class FireBaseTagManager(
                         tag.bundle,
                         userIdRcuSha256 = userProperties[USER_ID_RCU_SHA256] as? String,
                         userIdSha256 = userProperties[USER_ID_SHA256_KEY] as? String,
-                        eventType = tag.type
+                        eventType = tag.type,
                     )
                         .subscribe({
                         }, {
@@ -180,7 +176,7 @@ class FireBaseTagManager(
     }
 
     fun sendUserPropriety(newUserProperties: MutableMap<String, Any?>) {
-        val isGoogleAnalyticsEnabled = consentManager.checkVendor(Vendors.GoogleAnalytics)
+        val isGoogleAnalyticsEnabled = consentManager.checkVendor(Vendors.GOOGLE_ANALYTICS)
         synchronized(newUserProperties) {
             userProperties = newUserProperties
             newUserProperties.forEach {
@@ -194,7 +190,7 @@ class FireBaseTagManager(
                         fireBaseAnalytics.setUserProperty(
                             it.key,
                             value?.toString()
-                                ?: UNDEFINED_VALUE
+                                ?: UNDEFINED_VALUE,
                         )
                         userDebug.addTag(it.key to (value?.toString() ?: UNDEFINED_VALUE))
                     }
@@ -209,7 +205,7 @@ class FireBaseTagManager(
 
     fun sendEventName(eventName: String) {
         interactionDebug.addTag(eventName to Bundle())
-        if (consentManager.checkVendor(Vendors.GoogleAnalytics)) {
+        if (consentManager.checkVendor(Vendors.GOOGLE_ANALYTICS)) {
             fireBaseAnalytics.logEvent(eventName, null)
         }
     }

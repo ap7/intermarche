@@ -22,7 +22,7 @@ import timber.log.Timber
 class BilanConsoSavingsViewModelFactory(
     private val savingsUseCase: SavingsUseCase,
     private val userProfile: UserProfile,
-    private val storesManager: UserStoresManager
+    private val storesManager: UserStoresManager,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return BilanConsoSavingsViewModel(savingsUseCase, userProfile, storesManager) as T
@@ -32,7 +32,7 @@ class BilanConsoSavingsViewModelFactory(
 class BilanConsoSavingsViewModel(
     private val savingsUseCase: SavingsUseCase,
     private val userProfile: UserProfile,
-    storesManager: UserStoresManager
+    storesManager: UserStoresManager,
 ) : BilanConsoBaseViewModel(savingsUseCase, storesManager = storesManager) {
 
     init {
@@ -75,7 +75,7 @@ class BilanConsoSavingsViewModel(
                         }
                         immediateDiscountSaved.set(
                             PriceFormatter
-                                .format(price = savings.immediateDiscountAmount)
+                                .format(price = savings.immediateDiscountAmount),
                         )
                         totalSaved.set(PriceFormatter.format(price = savings.totalSavedAmount))
                         checkTrackingsInfos()
@@ -95,10 +95,10 @@ class BilanConsoSavingsViewModel(
                                         },
                                         isPrimary = true,
                                         overrideLayout =
-                                        R.layout.bilan_conso_empty_state_primary_action
-                                    )
-                                )
-                            )
+                                        R.layout.bilan_conso_empty_state_primary_action,
+                                    ),
+                                ),
+                            ),
                         )
                     })
             }
@@ -140,7 +140,7 @@ class BilanConsoSavingsViewModel(
         trackingInteraction.value = Pair(
             R.string.interaction_savings_loyalty,
             userProfile.getAuthProfile()?.accountId
-                ?: ""
+                ?: "",
         )
     }
 }
@@ -148,5 +148,5 @@ class BilanConsoSavingsViewModel(
 enum class SavingsRedirection {
     SHOPPING,
     FID,
-    QUESTIONNAIRE
+    QUESTIONNAIRE,
 }

@@ -48,7 +48,7 @@ fun UniversesScreen(
     productUniversesViewModel: ProductUniversesViewModel,
     onUniversesItemClicked: (ProductCategory?) -> Unit,
     onReload: () -> Unit,
-    onChangeStore: () -> Unit
+    onChangeStore: () -> Unit,
 ) {
     val state = productUniversesViewModel.state.collectAsStateWithLifecycle()
     val pullRefreshState = rememberPullRefreshState(state.value.isLoading, { onReload() })
@@ -58,13 +58,13 @@ fun UniversesScreen(
             Box(
                 modifier = Modifier
                     .pullRefresh(state = pullRefreshState)
-                    .fillMaxSize()
+                    .fillMaxSize(),
             ) {
                 UniversesSplitListViewComposable(universesItemMap, onUniversesItemClicked)
                 PullRefreshIndicator(
                     state.value.isLoading,
                     pullRefreshState,
-                    Modifier.align(Alignment.TopCenter)
+                    Modifier.align(Alignment.TopCenter),
                 )
             }
         }
@@ -74,26 +74,26 @@ fun UniversesScreen(
                 descRes = R.string.not_an_ecommerce_explain,
                 imageRef = R.drawable.img_cart,
                 primaryActionLabelRes = R.string.not_an_ecommerce_action,
-                primaryAction = onChangeStore
+                primaryAction = onChangeStore,
             )
         }
         is UniversesListViewState.ListState -> {
             Box(
                 modifier = Modifier
                     .pullRefresh(pullRefreshState)
-                    .fillMaxSize()
+                    .fillMaxSize(),
             ) {
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxSize(),
-                    contentPadding = PaddingValues(vertical = 16.dp)
+                    contentPadding = PaddingValues(vertical = 16.dp),
                 ) {
                     stateValue.list.forEachIndexed { index, universeItemViewHolder ->
                         item {
                             ItmDivider(Modifier.padding(horizontal = 16.dp))
                             UniversesItemCompose(
                                 universeItemViewHolder = universeItemViewHolder,
-                                onUniversesItemClicked = onUniversesItemClicked
+                                onUniversesItemClicked = onUniversesItemClicked,
                             )
                             if (index == stateValue.list.lastIndex) {
                                 ItmDivider(Modifier.padding(horizontal = 16.dp))
@@ -104,7 +104,7 @@ fun UniversesScreen(
                 PullRefreshIndicator(
                     state.value.isLoading,
                     pullRefreshState,
-                    Modifier.align(Alignment.TopCenter)
+                    Modifier.align(Alignment.TopCenter),
                 )
             }
         }
@@ -112,18 +112,18 @@ fun UniversesScreen(
             Box(
                 Modifier
                     .pullRefresh(pullRefreshState)
-                    .fillMaxSize()
+                    .fillMaxSize(),
             ) {
                 TextTitle1(
                     labelRes = R.string.universes_empty,
                     modifier = Modifier.align(
-                        Alignment.Center
-                    )
+                        Alignment.Center,
+                    ),
                 )
                 PullRefreshIndicator(
                     state.value.isLoading,
                     pullRefreshState,
-                    Modifier.align(Alignment.TopCenter)
+                    Modifier.align(Alignment.TopCenter),
                 )
             }
         }
@@ -136,11 +136,11 @@ fun UniversesScreen(
 @Composable
 fun UniversesSplitListViewComposable(
     models: Map<UniversesItemType, List<UniverseItemViewHolder>>,
-    onUniversesItemClicked: (ProductCategory?) -> Unit
+    onUniversesItemClicked: (ProductCategory?) -> Unit,
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(vertical = 24.dp)
+        contentPadding = PaddingValues(vertical = 24.dp),
     ) {
         models.entries.forEachIndexed { itemIndex, entry ->
             item(key = entry.key) {
@@ -151,7 +151,7 @@ fun UniversesSplitListViewComposable(
                         bottom = 12.dp,
                         start = 16.dp,
                         end = 16.dp,
-                    )
+                    ),
                 )
             }
             itemsIndexed(items = entry.value, key = { _: Int, item: UniverseItemViewHolder ->
@@ -160,7 +160,7 @@ fun UniversesSplitListViewComposable(
                 ItmDivider(Modifier.padding(horizontal = 16.dp))
                 UniversesItemCompose(
                     universeItemViewHolder = item,
-                    onUniversesItemClicked = onUniversesItemClicked
+                    onUniversesItemClicked = onUniversesItemClicked,
                 )
                 if (index == entry.value.lastIndex) {
                     ItmDivider(Modifier.padding(horizontal = 16.dp))
@@ -174,7 +174,7 @@ fun UniversesSplitListViewComposable(
 fun UniversesItemCompose(
     modifier: Modifier = Modifier,
     universeItemViewHolder: UniverseItemViewHolder,
-    onUniversesItemClicked: (ProductCategory?) -> Unit
+    onUniversesItemClicked: (ProductCategory?) -> Unit,
 ) {
     Row(
         modifier = modifier
@@ -182,13 +182,13 @@ fun UniversesItemCompose(
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = rememberRipple(bounded = true),
-                role = Role.Button
+                role = Role.Button,
             ) {
                 onUniversesItemClicked(universeItemViewHolder.productCategory)
             }
             .padding(horizontal = 16.dp)
             .padding(vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
 
     ) {
         universeItemViewHolder.imageUrl?.let {
@@ -196,16 +196,16 @@ fun UniversesItemCompose(
                 imageUrl = universeItemViewHolder.imageUrl,
                 modifier = Modifier.size(32.dp),
                 imagePlaceholders = ImageLoadingPlaceholders(
-                    error = R.drawable.bg_product_placeholder
-                )
+                    error = R.drawable.bg_product_placeholder,
+                ),
             )
         } ?: kotlin.run {
             Image(
                 painter = painterResource(
-                    id = universeItemViewHolder.imageRes ?: R.drawable.bg_product_placeholder
+                    id = universeItemViewHolder.imageRes ?: R.drawable.bg_product_placeholder,
                 ),
                 modifier = Modifier.size(32.dp),
-                contentDescription = universeItemViewHolder.name
+                contentDescription = universeItemViewHolder.name,
             )
         }
         Spacer(modifier = Modifier.width(16.dp))
@@ -218,13 +218,13 @@ fun UniversesItemCompose(
             TextContentLB(
                 modifier = titleModifier,
                 labelString = universeItemViewHolder.name,
-                color = universeItemViewHolder.resolveTextColor()
+                color = universeItemViewHolder.resolveTextColor(),
             )
         } else {
             TextContentLSB(
                 modifier = titleModifier,
                 labelString = universeItemViewHolder.name,
-                color = universeItemViewHolder.resolveTextColor()
+                color = universeItemViewHolder.resolveTextColor(),
             )
         }
     }

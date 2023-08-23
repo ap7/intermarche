@@ -15,7 +15,7 @@ data class SearchAutocompleteAddressUiState(
     val currentSearchInput: String = "",
     val searchSuggestions: List<StoreAutoCompleteAddress> = emptyList(),
     val isAutoCompleteInProgress: Boolean = false,
-    val isInEditMode: Boolean = false
+    val isInEditMode: Boolean = false,
 ) {
 
     fun hasNoSuggestionResult(): Boolean =
@@ -59,7 +59,7 @@ sealed class StoreLocatorSearch : Parcelable {
         val position: LatLon,
         val zipCode: String,
         val city: String,
-        val searchingCity: Boolean
+        val searchingCity: Boolean,
     ) : StoreLocatorSearch()
 
     @Keep
@@ -68,7 +68,7 @@ sealed class StoreLocatorSearch : Parcelable {
     data class AroundMeSearch(
         val position: LatLon,
         val zipCode: String?,
-        val city: String?
+        val city: String?,
     ) : StoreLocatorSearch()
 
     @Keep
@@ -77,7 +77,7 @@ sealed class StoreLocatorSearch : Parcelable {
     data class SearchByZone(
         val zone: StoreLocatorQuery.ZonedSearch,
         val zipCode: String,
-        val city: String
+        val city: String,
     ) : StoreLocatorSearch()
 }
 

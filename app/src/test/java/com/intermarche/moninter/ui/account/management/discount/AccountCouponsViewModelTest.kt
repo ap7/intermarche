@@ -71,17 +71,17 @@ class AccountCouponsViewModelTest {
                         currentStore = store.copy(id = "store1"),
                         coupons = listOf(
                             coupon(id = 1),
-                            coupon(id = 2)
-                        )
+                            coupon(id = 2),
+                        ),
                     ),
                     storeCoupons(
                         currentStore = store.copy("store2"),
                         coupons = listOf(
-                            coupon(id = 3)
-                        )
-                    )
-                )
-            )
+                            coupon(id = 3),
+                        ),
+                    ),
+                ),
+            ),
         )
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
 
@@ -112,8 +112,8 @@ class AccountCouponsViewModelTest {
         val storeCoupons = storeCoupons(
             currentStore = store,
             coupons = listOf(
-                coupon(id = 1)
-            )
+                coupon(id = 1),
+            ),
         )
         given(couponsInteractor.getAllCoupons()).willReturn(Single.just(listOf(storeCoupons)))
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
@@ -134,8 +134,8 @@ class AccountCouponsViewModelTest {
         val storeCoupons = storeCoupons(
             currentStore = store,
             coupons = listOf(
-                coupon(id = 1)
-            )
+                coupon(id = 1),
+            ),
         )
         given(couponsInteractor.getAllCoupons()).willReturn(Single.just(listOf(storeCoupons)))
         val storeSubject = BehaviorSubject.create<StoreStatus>()

@@ -38,7 +38,7 @@ class ProductListViewModelShopFactory(
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val getShopUseCase: GetShopUseCase,
     private val consentManager: ConsentManager,
-    private val winePartnerProvider: WinePartnerProvider
+    private val winePartnerProvider: WinePartnerProvider,
 ) : ProductListViewModelFactory {
     override fun supply(): BaseViewModelProductList {
         return BaseViewModelProductList(
@@ -57,7 +57,7 @@ class ProductListViewModelShopFactory(
             quantityUpdateUseCase = quantityUpdateUseCase,
             getShopUseCase = getShopUseCase,
             consentManager = consentManager,
-            winePartnerProvider = winePartnerProvider
+            winePartnerProvider = winePartnerProvider,
         )
     }
 }

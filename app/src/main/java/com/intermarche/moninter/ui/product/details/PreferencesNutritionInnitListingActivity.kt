@@ -18,8 +18,8 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.schedulers.Schedulers
-import javax.inject.Inject
 import timber.log.Timber
+import javax.inject.Inject
 
 class PreferencesNutritionInnitListingActivity() :
     BaseActivity(layoutId = R.layout.preferences_nutrition_lisiting_actvity) {
@@ -36,7 +36,7 @@ class PreferencesNutritionInnitListingActivity() :
 }
 
 class PreferencesNutritionInnitListingViewModelFactory(
-    private val scoreLevelsRepository: ScoreLevelsRepository
+    private val scoreLevelsRepository: ScoreLevelsRepository,
 ) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -45,7 +45,7 @@ class PreferencesNutritionInnitListingViewModelFactory(
 }
 
 class PreferencesNutritionInnitListingViewModel(
-    private val scoreLevelsRepository: ScoreLevelsRepository
+    private val scoreLevelsRepository: ScoreLevelsRepository,
 ) :
     ViewModel() {
     private val disposable = CompositeDisposable()
@@ -61,7 +61,7 @@ class PreferencesNutritionInnitListingViewModel(
                 ProductInnitQualificationViewModel(
                     first = false,
                     pictoUrl = "${BuildConfig.CDN_URL}${it.picto}.png",
-                    label = it.display
+                    label = it.display,
                 ).apply {
                     isVisible.set(true)
                 }

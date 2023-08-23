@@ -5,7 +5,7 @@ import java.lang.Double.max
 
 class DeliveryPricingDelegate(
     private val deliveryMethod: DeliveryMethod,
-    private val firstDeliveryOfferedThreshold: Double?
+    private val firstDeliveryOfferedThreshold: Double?,
 ) {
     data class PriceByCartSize(
         val price: Double,
@@ -33,13 +33,13 @@ class DeliveryPricingDelegate(
                     price = deliveryMethod.normalCartNormalPricing + extraCosts,
                     hasDeliveryCostsConditions = true,
                     lowThreshold = deliveryMethod.smallCartThreshold.toDouble(),
-                    highThreshold = deliveryMethod.bigCartThreshold.toDouble()
+                    highThreshold = deliveryMethod.bigCartThreshold.toDouble(),
                 ),
                 PriceByCartSize(
                     price = deliveryMethod.bigCartNormalPricing + extraCosts,
                     hasDeliveryCostsConditions = true,
                     lowThreshold = deliveryMethod.bigCartThreshold.toDouble(),
-                    highThreshold = Double.MAX_VALUE
+                    highThreshold = Double.MAX_VALUE,
                 ),
             ).fold(mutableListOf<PriceByCartSize>()) { acc, pricing ->
                 acc.lastOrNull()?.takeIf { it.price == pricing.price }?.let { lowerPricing ->
@@ -50,8 +50,8 @@ class DeliveryPricingDelegate(
                                 lowerPricing.hasDeliveryCostsConditions ||
                                     pricing.hasDeliveryCostsConditions
                                 ),
-                            highThreshold = pricing.highThreshold
-                        )
+                            highThreshold = pricing.highThreshold,
+                        ),
                     )
                 } ?: run {
                     acc.add(pricing)
@@ -74,7 +74,7 @@ class DeliveryPricingDelegate(
                 hasDeliveryCostsConditions = false,
                 isFirstDeliveryOffered = true,
                 lowThreshold = freeThreshold,
-                highThreshold = Double.MAX_VALUE
+                highThreshold = Double.MAX_VALUE,
             )
 
             val p1 = pricings.indexOfFirst { pricing -> pricing.highThreshold > freeThreshold }
@@ -84,8 +84,8 @@ class DeliveryPricingDelegate(
                 pricings.set(
                     p1,
                     pricings[p1].copy(
-                        highThreshold = freePricing.lowThreshold
-                    )
+                        highThreshold = freePricing.lowThreshold,
+                    ),
                 )
                 for (i in (pricings.size - 1) downTo (p1 + 1)) {
                     pricings.removeAt(i)

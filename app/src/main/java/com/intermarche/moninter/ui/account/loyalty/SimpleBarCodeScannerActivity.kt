@@ -42,14 +42,14 @@ class SimpleBarCodeScannerActivity : BaseBarCodeScannerActivity() {
                 notifyDetection()
                 setResult(
                     Activity.RESULT_OK,
-                    Intent().apply { putExtra(EXTRA_BARCODE, barcodeNotification) }
+                    Intent().apply { putExtra(EXTRA_BARCODE, barcodeNotification) },
                 )
                 finish()
             }, {
                 Timber.e(it)
                 CrashlyticsExceptionReporter.reportNotFatalException(
                     it,
-                    "${this::class.java.simpleName}.observeBarcode()"
+                    "${this::class.java.simpleName}.observeBarcode()",
                 )
             })
     }

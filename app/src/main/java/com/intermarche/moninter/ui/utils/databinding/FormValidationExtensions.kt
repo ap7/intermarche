@@ -20,7 +20,7 @@ fun validateWith(view: ViewGroup, validator: FormValidator?) {
 fun <T : Field<String>> setValidator(
     view: FormTextInputLayout,
     validator: T,
-    validateOnTextChanged: Boolean?
+    validateOnTextChanged: Boolean?,
 ) {
     view.validator = { value: String?, required: Boolean -> validator.validate(value, required) }
     if (validateOnTextChanged == true) {

@@ -11,5 +11,5 @@ data class BilanConsoSavingsJson(
     @SerializedName("loyaltyCardTotalAmount") val loyaltyCardTotalAmount: Double,
     @SerializedName("loyaltyCardLimitedAmount") val loyaltyCardLimitedAmount: Double?,
     @SerializedName("loyaltyCardLimitedAmountEndDate") val loyaltyCardLimitedAmountEndDate: Long?,
-    @SerializedName("loyaltyCardAmountCalculatedDate") val loyaltyCardAmountCalculDate: Long
+    @SerializedName("loyaltyCardAmountCalculatedDate") val loyaltyCardAmountCalculDate: Long,
 )

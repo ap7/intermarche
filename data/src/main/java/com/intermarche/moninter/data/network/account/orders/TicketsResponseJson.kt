@@ -11,7 +11,7 @@ import com.intermarche.moninter.utils.toLocalDateTime
 
 @Keep
 data class TicketsResponseJson(
-    @SerializedName("transactions") val tickets: List<StoreTicketJson>?
+    @SerializedName("transactions") val tickets: List<StoreTicketJson>?,
 )
 
 @Keep
@@ -41,6 +41,6 @@ fun StoreTicketJson.toDomain() = kotlin.runCatching {
         storeAddress ?: "",
         storePostCode ?: "",
         endDate?.toLocalDateTime(ticketsFullDateFormatter)!!,
-        priceTicket!!
+        priceTicket!!,
     )
 }.getOrNull()

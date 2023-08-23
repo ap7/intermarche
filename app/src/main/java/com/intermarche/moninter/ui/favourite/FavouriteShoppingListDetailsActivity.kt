@@ -6,7 +6,7 @@ import android.os.Bundle
 import android.view.MenuItem
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.ADD_TO_CART_FROM
+import com.intermarche.moninter.analytics.AddToCartFrom
 import com.intermarche.moninter.databinding.FavouriteListDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -44,7 +44,7 @@ import javax.inject.Inject
 
 class FavouriteShoppingListDetailsActivity :
     BaseShoppingCartToolbarActivity(
-        R.layout.favourite_list_details_activity
+        R.layout.favourite_list_details_activity,
     ),
     QuantityPickerDialog.OnDialogInteractionListener,
     FavouriteProductsListener,
@@ -66,7 +66,7 @@ class FavouriteShoppingListDetailsActivity :
             source: Context,
             selectedListId: Int,
             selectedListName: String,
-            listSize: Int
+            listSize: Int,
         ) = source.intentFor<FavouriteShoppingListDetailsActivity>().apply {
             this.putExtra(SELECTED_LIST_ID_KEY, selectedListId)
             this.putExtra(SELECTED_LIST_NAME_KEY, selectedListName)
@@ -117,7 +117,7 @@ class FavouriteShoppingListDetailsActivity :
             this,
             product,
             viewModel.getShoppingCartItemQuantity(product),
-            offerId = null
+            offerId = null,
         )
     }
 
@@ -126,7 +126,7 @@ class FavouriteShoppingListDetailsActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?
+        auctionId: String?,
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
     }
@@ -138,10 +138,10 @@ class FavouriteShoppingListDetailsActivity :
             action = { quantity ->
                 viewModel.updateItemQuantity(model.product, quantity)
             },
-            from = ADD_TO_CART_FROM.SHOPPING_LIST,
+            from = AddToCartFrom.SHOPPING_LIST,
             isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
-                model.product
-            )
+                model.product,
+            ),
         )
     }
 
@@ -150,7 +150,7 @@ class FavouriteShoppingListDetailsActivity :
     }
 
     override fun onShowDetails(
-        productItemViewModel: ProductItemViewModel
+        productItemViewModel: ProductItemViewModel,
     ) {
         startActivity(
             ProductDetailsActivity.createIntent(
@@ -159,8 +159,10 @@ class FavouriteShoppingListDetailsActivity :
                 FROM_FAVOURITE,
                 quantityTextInitial = if (productItemViewModel.isProductInCart.get()) {
                     productItemViewModel.quantityLabel.get() ?: ""
-                } else ""
-            )
+                } else {
+                    ""
+                },
+            ),
         )
     }
 
@@ -186,21 +188,23 @@ class FavouriteShoppingListDetailsActivity :
                 setMessage(
                     if (filteredProducts.all { !it.isAvailable }) {
                         getString(R.string.add_all_items_popup_value_only_unavailable_products)
-                    } else getString(
-                        if (filteredProducts.none { !it.isAvailable }) {
-                            if (filteredProductsPair.second) R.string.add_all_items_popup_value_only_available_products_clean else R.string.add_all_items_popup_value_only_available_products
-                        } else {
-                            R.string.add_all_items_popup_value
-                        },
-                        PriceFormatter.format(
-                            locale = countryLocale,
-                            currency = Currency.getInstance("EUR"),
-                            price = totalAmount
+                    } else {
+                        getString(
+                            if (filteredProducts.none { !it.isAvailable }) {
+                                if (filteredProductsPair.second) R.string.add_all_items_popup_value_only_available_products_clean else R.string.add_all_items_popup_value_only_available_products
+                            } else {
+                                R.string.add_all_items_popup_value
+                            },
+                            PriceFormatter.format(
+                                locale = countryLocale,
+                                currency = Currency.getInstance("EUR"),
+                                price = totalAmount,
+                            ),
                         )
-                    )
+                    },
                 )
                 setPositiveButton(
-                    if (filteredProductsPair.second) R.string.add_all_items_popup_button_add else R.string.ok
+                    if (filteredProductsPair.second) R.string.add_all_items_popup_button_add else R.string.ok,
                 ) { dialog, _ ->
                     dialog.dismiss()
                     viewModel.addAllProductsToCart(filteredProducts)
@@ -243,7 +247,7 @@ class FavouriteShoppingListDetailsActivity :
             messageRes = R.string.ws_error_delete_usual_product,
             actionLabelRes = R.string.retry,
             duration = Snackbar.LENGTH_LONG,
-            snackbarType = SnackbarType.ERROR
+            snackbarType = SnackbarType.ERROR,
         ) { viewModel.headerListViewModel.get()?.onRemoveClicked() }
     }
 
@@ -264,8 +268,8 @@ class FavouriteShoppingListDetailsActivity :
             RecommendationActivity.createIntent(
                 this,
                 product,
-                screenName = RecommendationScreenTag.SHOPPING_LIST
-            )
+                screenName = RecommendationScreenTag.SHOPPING_LIST,
+            ),
         )
     }
 

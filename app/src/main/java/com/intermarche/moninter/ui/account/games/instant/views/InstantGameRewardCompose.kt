@@ -47,14 +47,14 @@ fun InstantGameRewardResultContainer(
     loyaltyCardState: UiLoyaltyState,
     listener: (InstantGameAction) -> Unit,
     event: (LoyaltySingleEvent) -> Unit,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
         Column(
             verticalArrangement = Arrangement.SpaceEvenly,
             modifier = Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(rememberScrollState()),
         ) {
             if (!gameState.hideRewardCard) content()
             if (gameState.hasCard) {
@@ -63,7 +63,7 @@ fun InstantGameRewardResultContainer(
                     gameState,
                     cardSessionsState,
                     listener,
-                    Modifier.padding(horizontal = 24.dp)
+                    Modifier.padding(horizontal = 24.dp),
                 )
             } else {
                 InstantGameCardCreation(campaignState, gameState, loyaltyCardState, event, listener)
@@ -78,26 +78,26 @@ fun InstantGameRewardBase(
     subtitle: Int,
     anim: Int,
     sizeAnim: Dp,
-    topSpace: Dp = 0.dp
+    topSpace: Dp = 0.dp,
 ) {
     Box(modifier = Modifier.fillMaxWidth()) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             Spacer(modifier = Modifier.height(80.dp))
             ItmCard(
                 modifier = Modifier
                     .padding(horizontal = 24.dp)
                     .fillMaxWidth(),
-                withElevation = true
+                withElevation = true,
             ) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                     modifier = Modifier
                         .padding(16.dp)
-                        .fillMaxWidth()
+                        .fillMaxWidth(),
                 ) {
                     Spacer(modifier = Modifier.height(40.dp))
                     Text(
@@ -105,7 +105,7 @@ fun InstantGameRewardBase(
                         fontFamily = intermarcheFont,
                         fontSize = 32.sp,
                         fontStyle = FontStyle.Italic,
-                        fontWeight = FontWeight.ExtraBold
+                        fontWeight = FontWeight.ExtraBold,
                     )
                     TextContentLR(labelRes = subtitle, textAlign = TextAlign.Center)
                 }
@@ -117,7 +117,7 @@ fun InstantGameRewardBase(
             LottieAnimation(
                 composition,
                 iterations = LottieConstants.IterateForever,
-                modifier = Modifier.height(sizeAnim)
+                modifier = Modifier.height(sizeAnim),
             )
         }
     }
@@ -129,7 +129,7 @@ fun InstantGameRewardWin() {
         R.string.games_instant_reward_win_title,
         R.string.games_instant_reward_win_desc,
         R.raw.anim_games_win,
-        200.dp
+        200.dp,
     )
 }
 
@@ -140,7 +140,7 @@ fun InstantGameRewardLose() {
         R.string.games_instant_reward_lose_desc,
         R.raw.anim_games_lose,
         112.dp,
-        32.dp
+        32.dp,
     )
 }
 

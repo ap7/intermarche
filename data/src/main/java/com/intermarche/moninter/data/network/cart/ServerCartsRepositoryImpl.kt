@@ -23,14 +23,14 @@ class ServerCartsRepositoryImpl(
     private val cartApi: CartApi,
     private val gson: Gson,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    private val trackingContextCollector: PartnerTrackingContextCollector
+    private val trackingContextCollector: PartnerTrackingContextCollector,
 ) : ServerCartsRepository {
 
     override suspend fun getCarts(
         storeId: String,
         rcId: String?,
         anonymousCartId: String?,
-        cartSnapshot: CartSnapshot?
+        cartSnapshot: CartSnapshot?,
     ): Result<SynchronizedItems.FilledSynchronizedItems> = withContext(backgroundDispatcher) {
         executeSafeApiCall {
             cartApi.synchronizeCarts(
@@ -38,11 +38,11 @@ class ServerCartsRepositoryImpl(
                 actions = emptyList(),
                 synchronizeCartRequestJson = SynchronizeCartRequestJson(
                     events = emptyList(),
-                    lastSynchronizedCart = cartSnapshot?.toJson(storeId, gson)
+                    lastSynchronizedCart = cartSnapshot?.toJson(storeId, gson),
                 ),
                 rcId = rcId,
                 anonymousCartId = anonymousCartId,
-                isActiveAnonymousPersistence = if (rcId == null) true else null
+                isActiveAnonymousPersistence = if (rcId == null) true else null,
             )
         }.mapCatching {
             it.toSynchronizedItems()
@@ -63,7 +63,7 @@ class ServerCartsRepositoryImpl(
         anonymousCartId: String?,
         valuationNeeded: Boolean,
         events: List<CartEvent>,
-        cartSnapshot: CartSnapshot?
+        cartSnapshot: CartSnapshot?,
     ): Result<SynchronizedItems.FilledSynchronizedItems> = withContext(backgroundDispatcher) {
         if (events.isNotEmpty()) {
             trackingContextCollector.generateTrackingData(originType = OriginType.AddToBasket)
@@ -75,11 +75,11 @@ class ServerCartsRepositoryImpl(
                 actions = if (valuationNeeded) listOf("VALUATION", "ANIMATIONS") else emptyList(),
                 synchronizeCartRequestJson = SynchronizeCartRequestJson(
                     events = events.map { it.toJson(minimumEventDate) },
-                    lastSynchronizedCart = cartSnapshot?.toJson(storeId, gson)
+                    lastSynchronizedCart = cartSnapshot?.toJson(storeId, gson),
                 ),
                 rcId = rcId,
                 anonymousCartId = anonymousCartId,
-                isActiveAnonymousPersistence = if (rcId == null) true else null
+                isActiveAnonymousPersistence = if (rcId == null) true else null,
             )
         }.mapCatching {
             if (events.isNotEmpty()) {
@@ -103,21 +103,21 @@ class ServerCartsRepositoryImpl(
         storeId: String,
         rcId: String,
         anonymousCartId: String,
-        keepAuthenticatedCarts: Boolean
+        keepAuthenticatedCarts: Boolean,
     ): Result<SynchronizedItems.FilledSynchronizedItems> = withContext(backgroundDispatcher) {
         executeSafeApiCall {
             cartApi.merge(
                 storeId = storeId,
                 rcId = rcId,
                 anonymousCartId = anonymousCartId,
-                keepAuthenticatedCarts = keepAuthenticatedCarts
+                keepAuthenticatedCarts = keepAuthenticatedCarts,
             )
         }.mapCatching { it.toSynchronizedItems() }
     }
 
     override suspend fun deleteCarts(
         rcId: String,
-        sellerId: String?
+        sellerId: String?,
     ): Result<Unit> = withContext(backgroundDispatcher) {
         executeNoBodyApiResponse {
             cartApi.deleteCarts(accountId = rcId, sellerId = sellerId)
@@ -126,12 +126,12 @@ class ServerCartsRepositoryImpl(
 
     override suspend fun deleteAnonymousCarts(
         anonymousCartId: String,
-        sellerId: String?
+        sellerId: String?,
     ): Result<Unit> = withContext(backgroundDispatcher) {
         executeNoBodyApiResponse {
             cartApi.deleteAnonymousCarts(
                 anonymousCartId = anonymousCartId,
-                sellerId = sellerId
+                sellerId = sellerId,
             )
         }
     }

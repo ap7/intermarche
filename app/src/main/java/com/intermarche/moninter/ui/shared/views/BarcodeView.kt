@@ -17,7 +17,7 @@ import com.google.zxing.oned.EAN8Writer
 class BarcodeView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
-    defStyleAttr: Int = 0
+    defStyleAttr: Int = 0,
 ) : ImageView(context, attrs, defStyleAttr) {
 
     var code: String? = null
@@ -36,9 +36,13 @@ class BarcodeView @JvmOverloads constructor(
             field = value
             value?.let {
                 if (it.isNotEmpty()) {
-                    if (it.length == 13) booleanArrayRepresentation =
-                        it.loadEan13() else if (it.length == 8) booleanArrayRepresentation =
-                        it.loadEan8()
+                    if (it.length == 13) {
+                        booleanArrayRepresentation =
+                            it.loadEan13()
+                    } else if (it.length == 8) {
+                        booleanArrayRepresentation =
+                            it.loadEan8()
+                    }
                     invalidate()
                 }
             }

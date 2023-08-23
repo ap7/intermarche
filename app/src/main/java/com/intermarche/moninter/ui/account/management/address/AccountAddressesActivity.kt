@@ -71,7 +71,7 @@ class AccountAddressesActivity :
                 viewModel.fetchData()
                 displaySnackbar(
                     messageRes = R.string.full_form_submit_success_message,
-                    duration = Snackbar.LENGTH_LONG
+                    duration = Snackbar.LENGTH_LONG,
                 )
             }
         }
@@ -84,7 +84,7 @@ class AccountAddressesActivity :
         override fun oncompleteProfile() {
             goTo(
                 AccountCompletionActivity.createIntent(this@AccountAddressesActivity),
-                COMPLETE_FORM_REQUEST_CODE
+                COMPLETE_FORM_REQUEST_CODE,
             )
         }
 
@@ -92,9 +92,9 @@ class AccountAddressesActivity :
             goTo(
                 AccountEditBillingAddressActivity.createIntent(
                     this@AccountAddressesActivity,
-                    billingAddress
+                    billingAddress,
                 ),
-                EDIT_ADDRESS_REQUEST_CODE
+                EDIT_ADDRESS_REQUEST_CODE,
             )
         }
 
@@ -102,9 +102,9 @@ class AccountAddressesActivity :
             goTo(
                 EditShippingAddressActivity.createIntent(
                     this@AccountAddressesActivity,
-                    userAddress
+                    userAddress,
                 ),
-                EDIT_ADDRESS_REQUEST_CODE
+                EDIT_ADDRESS_REQUEST_CODE,
             )
         }
 
@@ -112,9 +112,9 @@ class AccountAddressesActivity :
             goTo(
                 EditShippingAddressActivity.createIntent(
                     this@AccountAddressesActivity,
-                    isMainAddress = viewModel.hasNoDeliveryAddress
+                    isMainAddress = viewModel.hasNoDeliveryAddress,
                 ),
-                EDIT_ADDRESS_REQUEST_CODE
+                EDIT_ADDRESS_REQUEST_CODE,
             )
         }
     }

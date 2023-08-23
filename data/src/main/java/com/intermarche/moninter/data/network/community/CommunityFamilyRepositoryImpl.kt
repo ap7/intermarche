@@ -5,23 +5,23 @@ import com.intermarche.moninter.domain.community.CommunitiesStatusResponse
 import com.intermarche.moninter.domain.community.CommunityRepository
 import com.intermarche.moninter.domain.community.CommunityRequest
 import com.intermarche.moninter.domain.community.CommunityResponse
-import java.io.InputStream
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.toRequestBody
+import java.io.InputStream
 
 class CommunityFamilyRepositoryImpl(private val api: CommunityApi) : CommunityRepository {
 
     override suspend fun sendFamilyAdhesion(
         userId: String,
         body: CommunityRequest,
-        files: List<Pair<InputStream, String>>
+        files: List<Pair<InputStream, String>>,
     ): Result<CommunityResponse> {
         return executeSafeApiResponse {
             api.sendFamilyAdhesion(
                 userId,
                 body.toData(),
-                convertInputStreamToPart(files)
+                convertInputStreamToPart(files),
             )
         }.mapCatching {
             it.toDomain()
@@ -31,13 +31,13 @@ class CommunityFamilyRepositoryImpl(private val api: CommunityApi) : CommunityRe
     override suspend fun patchCommunityAdhesion(
         userId: String,
         body: CommunityRequest,
-        files: List<Pair<InputStream, String>>
+        files: List<Pair<InputStream, String>>,
     ): Result<CommunityResponse> {
         return executeSafeApiResponse {
             api.patchCommunityAdhesion(
                 userId,
                 body.toData(),
-                convertInputStreamToPart(files)
+                convertInputStreamToPart(files),
             )
         }.mapCatching {
             it.toDomain()
@@ -47,13 +47,13 @@ class CommunityFamilyRepositoryImpl(private val api: CommunityApi) : CommunityRe
     override suspend fun sendBudgetAdhesion(
         userId: String,
         body: CommunityRequest,
-        files: List<Pair<InputStream, String>>
+        files: List<Pair<InputStream, String>>,
     ): Result<CommunityResponse> {
         return executeSafeApiResponse {
             api.sendFamilyAdhesion(
                 userId,
                 body.toData(),
-                convertInputStreamToPart(files)
+                convertInputStreamToPart(files),
             )
         }.mapCatching {
             it.toDomain()
@@ -63,13 +63,13 @@ class CommunityFamilyRepositoryImpl(private val api: CommunityApi) : CommunityRe
     override suspend fun patchBudgetAdhesion(
         userId: String,
         body: CommunityRequest,
-        files: List<Pair<InputStream, String>>
+        files: List<Pair<InputStream, String>>,
     ): Result<CommunityResponse> {
         return executeSafeApiResponse {
             api.patchCommunityAdhesion(
                 userId,
                 body.toData(),
-                convertInputStreamToPart(files)
+                convertInputStreamToPart(files),
             )
         }.mapCatching {
             it.toDomain()
@@ -78,12 +78,12 @@ class CommunityFamilyRepositoryImpl(private val api: CommunityApi) : CommunityRe
 
     override suspend fun deleteCommunityAdhesion(
         userId: String,
-        communityType: String
+        communityType: String,
     ): Result<CommunityResponse> {
         return executeSafeApiResponse {
             api.deleteCommunityStatus(
                 userId,
-                communityType
+                communityType,
             )
         }.mapCatching {
             it.toDomain()
@@ -98,13 +98,13 @@ class CommunityFamilyRepositoryImpl(private val api: CommunityApi) : CommunityRe
 
     override suspend fun sendBabyAdhesion(
         userId: String,
-        body: CommunityRequest
+        body: CommunityRequest,
     ): Result<CommunityResponse> {
         return executeSafeApiResponse {
             api.sendFamilyAdhesion(
                 userId,
                 body.toData(),
-                null
+                null,
             )
         }.mapCatching {
             it.toDomain()
@@ -113,13 +113,13 @@ class CommunityFamilyRepositoryImpl(private val api: CommunityApi) : CommunityRe
 
     override suspend fun patchBabyAdhesion(
         userId: String,
-        body: CommunityRequest
+        body: CommunityRequest,
     ): Result<CommunityResponse> {
         return executeSafeApiResponse {
             api.patchCommunityAdhesion(
                 userId,
                 body.toData(),
-                null
+                null,
             )
         }.mapCatching {
             it.toDomain()
@@ -127,7 +127,7 @@ class CommunityFamilyRepositoryImpl(private val api: CommunityApi) : CommunityRe
     }
 
     private fun convertInputStreamToPart(
-        listFiles: List<Pair<InputStream, String>>
+        listFiles: List<Pair<InputStream, String>>,
     ): List<MultipartBody.Part> {
         return listFiles.map {
             val requestFile =

@@ -18,7 +18,7 @@ interface OrdersPlacedRepository {
         resultCount: Int,
         storeId: String,
         numberOfMonths: Int? = null,
-        year: Int? = null
+        year: Int? = null,
     ): Single<List<OrderPlaced>>
 
     fun cancelOrder(accountId: String, orderNumber: String): Completable
@@ -28,7 +28,7 @@ interface OrdersPlacedRepository {
     suspend fun getItmOrderDetail(
         orderId: String,
         accountId: String,
-        storeId: String
+        storeId: String,
     ): Result<OrderPlaced>
 }
 
@@ -38,30 +38,30 @@ interface PagedOrderPlacedRepository {
         nextPage: Int,
         size: Int = 100,
         catalogTypes: List<CatalogType>,
-        orderStatus: List<String>?
+        orderStatus: List<String>?,
     ): Single<OrderPlacedPageResult>
 
     suspend fun getOrderInfos(
         customerID: String,
         subOrderId: String,
-        days: String
+        days: String,
     ): Result<OrderPlacedV2Created>
 
     suspend fun cancelMkpOrder(
         customerId: String,
         subOrderId: String,
-        items: List<Item>
+        items: List<Item>,
     ): Result<Unit>
 
     suspend fun downloadMkpInvoice(
         customerId: String,
         subOrderId: String,
-        invoiceId: String
+        invoiceId: String,
     ): Result<InputStream>
 
     suspend fun confirmOrderReception(
         customerId: String,
-        subOrderId: String
+        subOrderId: String,
     ): Result<Unit>
 }
 

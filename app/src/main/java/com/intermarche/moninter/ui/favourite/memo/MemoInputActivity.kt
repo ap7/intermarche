@@ -73,17 +73,17 @@ class MemoInputActivity :
             onQueryTextChange = {
                 viewModel.dispatchUserIntent(MemoInputViewModel.UserIntent.AutoComlepteRequest(it))
             },
-            onQuerySubmit = ::handleUserSubmitNewQuery
+            onQuerySubmit = ::handleUserSubmitNewQuery,
         )
         viewModel.event.observe(
             this,
             Observer {
                 when (it) {
                     is MemoInputViewModel.UserEvent.ClickAutoComlepteItem -> handleUserSubmitNewQuery(
-                        it.text
+                        it.text,
                     )
                 }
-            }
+            },
         )
     }
 
@@ -97,7 +97,7 @@ class MemoInputActivity :
     private fun initToolbarContent(
         initialQuery: String,
         onQueryTextChange: (String) -> Unit = {},
-        onQuerySubmit: (String) -> Unit = {}
+        onQuerySubmit: (String) -> Unit = {},
     ) {
         binding.toolbarComposeContent.setContent {
             MonInterTheme {
@@ -112,7 +112,7 @@ class MemoInputActivity :
                     Row(
                         modifier = Modifier.fillMaxSize(),
                         horizontalArrangement = Arrangement.End,
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
                         // here interactive Search
                         val onQuerySubmitAction: (String) -> Unit = {
@@ -128,7 +128,7 @@ class MemoInputActivity :
                             searchText = currentInputValue,
                             placeholderText = stringResource(id = R.string.memo_query_hint),
                             keyboardOptions = KeyboardOptions.Default.copy(
-                                imeAction = ImeAction.Search
+                                imeAction = ImeAction.Search,
                             ),
                             keyboardActions = KeyboardActions(onSearch = {
                                 onQuerySubmitAction(currentInputValue)
@@ -137,7 +137,7 @@ class MemoInputActivity :
                                 onQueryTextChange.invoke(it)
                                 currentInputValue = it
                             },
-                            onQuerySubmit = onQuerySubmitAction
+                            onQuerySubmit = onQuerySubmitAction,
                         )
                     }
                 }
@@ -155,7 +155,7 @@ class MemoInputActivity :
                     } ?: kotlin.run {
                         putExtra(MEMO_QUERY_KEY, safeQuery)
                     }
-                }
+                },
             )
             finish()
         }

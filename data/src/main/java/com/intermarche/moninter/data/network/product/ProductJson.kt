@@ -68,7 +68,7 @@ data class ProductJson(
     @SerializedName("sponsored") val sponsored: Boolean? = null,
     @SerializedName("everydayProductAtBestPrice") val isEverydayProductAtBestPrice: Boolean? = null,
     // PEPS/CARS sw tracking.
-    @SerializedName("sponsorShipTag") val sponsorShipTag: String? = null
+    @SerializedName("sponsorShipTag") val sponsorShipTag: String? = null,
 ) {
 
     @Keep
@@ -87,14 +87,14 @@ data class ProductJson(
         @SerializedName("quantiteLot", alternate = ["bundleQuantity"]) val bundleSize: Int?,
         @SerializedName(
             "maxDeclenchement",
-            alternate = ["triggerMaximum"]
+            alternate = ["triggerMaximum"],
         ) val maxAllowedCount: Int?,
         @SerializedName(
             "venteFlash",
-            alternate = ["flashSale"]
+            alternate = ["flashSale"],
         ) val flashSaleJson: FlashSaleJson? = null,
         @SerializedName("dateDebut", alternate = ["startDate"]) val startDate: String? = null,
-        @SerializedName("notOutOfDate") val notOutOfDate: Boolean? = null
+        @SerializedName("notOutOfDate") val notOutOfDate: Boolean? = null,
     )
 
     @Keep
@@ -104,7 +104,7 @@ data class ProductJson(
         @SerializedName("libelleCategorie") val labelCategory: String?,
         @SerializedName("image") val imageUrl: String?,
         @SerializedName("idZone") val idZone: Int,
-        @SerializedName("infoBulle") val tooltip: String?
+        @SerializedName("infoBulle") val tooltip: String?,
     )
 }
 
@@ -114,13 +114,13 @@ data class CustomBannerJson(
     @SerializedName("textColor") val textColor: String?,
     @SerializedName("title") val title: String?,
     @SerializedName("redirectionId") val redirectionId: String?,
-    @SerializedName("type") val type: String
+    @SerializedName("type") val type: String,
 ) {
     @Keep
     enum class Type(val key: String) {
         SHOP("BOUTIQUE"),
         SHELVE("RAYON"),
-        LIST("LISTE")
+        LIST("LISTE"),
     }
 }
 
@@ -131,7 +131,7 @@ data class ProductMarketPlaceJson(
     val offers: List<SimilarOfferJson>?,
     val state: String?,
     @SerializedName("avantages") val benefits: List<BenefitJson>?,
-    val seller: Seller?
+    val seller: Seller?,
 )
 
 @Keep
@@ -150,17 +150,17 @@ data class SimilarOfferJson(
     val stock: Int?,
     @SerializedName("ecoparticipationDeee") val ecoparticipationDeee: Double? = null,
     @SerializedName("taxeCopiePrivee") val privateCopyTax: Double? = null,
-    @SerializedName("avantages") val benefits: List<BenefitJson>?
+    @SerializedName("avantages") val benefits: List<BenefitJson>?,
 )
 
 @Keep
 enum class CatalogProduct(value: String) {
     MKP(value = "MKP"),
-    PDV(value = "PDV")
+    PDV(value = "PDV"),
 }
 
 @Keep
 data class TrackingJson(
     @SerializedName("code") val code: String?,
-    @SerializedName("type") val type: String?
+    @SerializedName("type") val type: String?,
 )

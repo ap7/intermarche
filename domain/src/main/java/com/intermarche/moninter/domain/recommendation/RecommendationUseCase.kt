@@ -12,7 +12,7 @@ class RecommendationUseCase(
     private val userStoresManager: UserStoresManager,
     private val recommendationRepository: RecommendationRepository,
     private val recommendationParamsRepository: RecommendationParamsRepository,
-    private val shoppingCartRepository: ShoppingCartRepository
+    private val shoppingCartRepository: ShoppingCartRepository,
 ) {
     private val mapProductsToCartQuantityDelegate =
         MapProductsToCartQuantityDelegate(shoppingCartRepository)
@@ -22,7 +22,7 @@ class RecommendationUseCase(
             getRecommendationByProduct(
                 productIds = getItmCartItemIds(),
                 scope = RecommendationScope.CART,
-                consent = consent
+                consent = consent,
             ).await()
         }.getOrElse { emptyList() }
     }
@@ -30,13 +30,15 @@ class RecommendationUseCase(
     fun getRecommendationByProduct(
         productIds: List<String>,
         scope: RecommendationScope,
-        consent: Boolean
+        consent: Boolean,
     ): Single<List<Product>> {
         if (scope == RecommendationScope.CART &&
             !recommendationParamsRepository.isShouldShowCartRecommendation()
-        ) return Single.just(
-            emptyList()
-        )
+        ) {
+            return Single.just(
+                emptyList(),
+            )
+        }
         return userStoresManager.getStoreOrError()
             .flatMap { store ->
                 recommendationRepository.getRecommendationByProduct(
@@ -44,7 +46,7 @@ class RecommendationUseCase(
                     scope,
                     storeId = store.id,
                     excludeFromResponse = getItmCartItemIds(),
-                    userConsent = consent
+                    userConsent = consent,
                 )
             }
     }

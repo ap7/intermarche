@@ -12,5 +12,5 @@ data class NotificationModel(
     val date: Date,
     val deepLink: String?,
     val notificationId: String,
-    val landingMessage: Any? = null
+    val landingMessage: Any? = null,
 )

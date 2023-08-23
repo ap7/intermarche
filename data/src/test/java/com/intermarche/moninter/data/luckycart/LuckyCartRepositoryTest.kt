@@ -7,8 +7,8 @@ import com.intermarche.moninter.data.advertisement.luckycartevents.LuckyCartShop
 import com.intermarche.moninter.data.advertisement.luckycartshopperexperience.LuckyCartShopperExperienceApi
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.advertisement.AdsEmplacements
-import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
+import com.intermarche.moninter.domain.advertisement.LuckyCartPageType
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
@@ -30,6 +30,7 @@ class LuckyCartRepositoryTest {
     lateinit var gameApi: LuckyCartGameApi
 
     @Mock lateinit var shopperEventsApi: LuckyCartShopperEventsApi
+
     @Mock lateinit var shopperExperienceApi: LuckyCartShopperExperienceApi
 
     @Mock
@@ -40,49 +41,54 @@ class LuckyCartRepositoryTest {
     @Test
     fun should_update_emplacement_after_change_store() {
         val repository = LuckyCartRepositoryImpl(
-            adsApi, gameApi, preferences, shopperEventsApi, shopperExperienceApi, siteKey
+            adsApi,
+            gameApi,
+            preferences,
+            shopperEventsApi,
+            shopperExperienceApi,
+            siteKey,
         )
         given(preferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
         val adsEmplacementsStore1 = AdsEmplacements(
             homepage = emptyList(),
             boutiques = emptyList(),
             categories = emptyList(),
-            promotions = emptyList()
+            promotions = emptyList(),
         )
         val adsEmplacementsStore2 = AdsEmplacements(
             homepage = listOf("home"),
             boutiques = emptyList(),
             categories = emptyList(),
-            promotions = emptyList()
+            promotions = emptyList(),
         )
         val luckyCartAdExpected = LuckyCartAd(null, "test", imageUrl = "test", null, null)
         given(
             repository.luckyCartApi.getEmplacements(
                 "accountId",
                 "01309",
-                true
-            )
+                true,
+            ),
         ).willReturn(Single.just(adsEmplacementsStore1))
         given(
             repository.luckyCartApi.getEmplacements(
                 "accountId",
                 "01308",
-                true
-            )
+                true,
+            ),
         ).willReturn(Single.just(adsEmplacementsStore2))
         given(
             repository.luckyCartApi.getAd(
                 "accountId",
-                LUCKY_CART_PAGE_TYPE.PAGE_HOME.pageName,
-                "home"
-            )
+                LuckyCartPageType.PAGE_HOME.pageName,
+                "home",
+            ),
         ).willReturn(Single.just(luckyCartAdExpected))
 
-        repository.getAd(pdvId = "01309", LUCKY_CART_PAGE_TYPE.PAGE_HOME, categoryId = null).test()
+        repository.getAd(pdvId = "01309", LuckyCartPageType.PAGE_HOME, categoryId = null).test()
             .assertError {
-                repository.getAd("01308", LUCKY_CART_PAGE_TYPE.PAGE_HOME, categoryId = null)
+                repository.getAd("01308", LuckyCartPageType.PAGE_HOME, categoryId = null)
                     .flatMap {
-                        repository.getAd("01308", LUCKY_CART_PAGE_TYPE.PAGE_HOME, categoryId = null)
+                        repository.getAd("01308", LuckyCartPageType.PAGE_HOME, categoryId = null)
                     }.test()
                     .assertOf {
                         Mockito.verify(adsApi, twice()).getEmplacements(any(), any(), eq(true))
@@ -97,32 +103,37 @@ class LuckyCartRepositoryTest {
     @Test
     fun should_get_emplacement_for_category() {
         val repository = LuckyCartRepositoryImpl(
-            adsApi, gameApi, preferences, shopperEventsApi, shopperExperienceApi, siteKey
+            adsApi,
+            gameApi,
+            preferences,
+            shopperEventsApi,
+            shopperExperienceApi,
+            siteKey,
         )
         given(preferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
         val adsEmplacementsStore = AdsEmplacements(
             homepage = listOf("home"),
             boutiques = emptyList(),
             categories = listOf("banner_1234"),
-            promotions = emptyList()
+            promotions = emptyList(),
         )
         val luckyCartAdExpected = LuckyCartAd(null, "test", imageUrl = "test", null, null)
         given(
             repository.luckyCartApi.getEmplacements(
                 "accountId",
                 "01308",
-                true
-            )
+                true,
+            ),
         ).willReturn(Single.just(adsEmplacementsStore))
         given(
             repository.luckyCartApi.getAd(
                 "accountId",
-                LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES.pageName,
-                "banner_1234"
-            )
+                LuckyCartPageType.PAGE_CATEGORIES.pageName,
+                "banner_1234",
+            ),
         ).willReturn(Single.just(luckyCartAdExpected))
 
-        repository.getAd(pdvId = "01308", LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES, categoryId = "1234")
+        repository.getAd(pdvId = "01308", LuckyCartPageType.PAGE_CATEGORIES, categoryId = "1234")
             .test()
             .assertOf {
                 it.assertValue {
@@ -134,32 +145,37 @@ class LuckyCartRepositoryTest {
     @Test
     fun should_get_emplacement_for_shop() {
         val repository = LuckyCartRepositoryImpl(
-            adsApi, gameApi, preferences, shopperEventsApi, shopperExperienceApi, siteKey
+            adsApi,
+            gameApi,
+            preferences,
+            shopperEventsApi,
+            shopperExperienceApi,
+            siteKey,
         )
         given(preferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
         val adsEmplacementsStore = AdsEmplacements(
             homepage = listOf("home"),
             categories = listOf("banner_1235"),
             boutiques = listOf("banner_1234"),
-            promotions = listOf("promotion")
+            promotions = listOf("promotion"),
         )
         val luckyCartAdExpected = LuckyCartAd(null, "test", imageUrl = "test", null, null)
         given(
             repository.luckyCartApi.getEmplacements(
                 "accountId",
                 "01308",
-                true
-            )
+                true,
+            ),
         ).willReturn(Single.just(adsEmplacementsStore))
         given(
             repository.luckyCartApi.getAd(
                 "accountId",
-                LUCKY_CART_PAGE_TYPE.PAGE_SHOP.pageName,
-                "banner_1234"
-            )
+                LuckyCartPageType.PAGE_SHOP.pageName,
+                "banner_1234",
+            ),
         ).willReturn(Single.just(luckyCartAdExpected))
 
-        repository.getAd(pdvId = "01308", LUCKY_CART_PAGE_TYPE.PAGE_SHOP, categoryId = "1234")
+        repository.getAd(pdvId = "01308", LuckyCartPageType.PAGE_SHOP, categoryId = "1234")
             .test()
             .assertOf {
                 it.assertValue {
@@ -171,32 +187,37 @@ class LuckyCartRepositoryTest {
     @Test
     fun should_get_emplacement_for_discount() {
         val repository = LuckyCartRepositoryImpl(
-            adsApi, gameApi, preferences, shopperEventsApi, shopperExperienceApi, siteKey
+            adsApi,
+            gameApi,
+            preferences,
+            shopperEventsApi,
+            shopperExperienceApi,
+            siteKey,
         )
         given(preferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
         val adsEmplacementsStore = AdsEmplacements(
             homepage = listOf("home"),
             boutiques = emptyList(),
             categories = listOf("banner_1234"),
-            promotions = listOf("promotion")
+            promotions = listOf("promotion"),
         )
         val luckyCartAdExpected = LuckyCartAd(null, "test", imageUrl = "test", null, null)
         given(
             repository.luckyCartApi.getEmplacements(
                 "accountId",
                 "01308",
-                true
-            )
+                true,
+            ),
         ).willReturn(Single.just(adsEmplacementsStore))
         given(
             repository.luckyCartApi.getAd(
                 "accountId",
-                LUCKY_CART_PAGE_TYPE.PAGE_DISCOUNT.pageName,
-                "promotion"
-            )
+                LuckyCartPageType.PAGE_DISCOUNT.pageName,
+                "promotion",
+            ),
         ).willReturn(Single.just(luckyCartAdExpected))
 
-        repository.getAd(pdvId = "01308", LUCKY_CART_PAGE_TYPE.PAGE_DISCOUNT, categoryId = null)
+        repository.getAd(pdvId = "01308", LuckyCartPageType.PAGE_DISCOUNT, categoryId = null)
             .test()
             .assertOf {
                 it.assertValue {

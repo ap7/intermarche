@@ -10,14 +10,14 @@ import io.reactivex.Single
 
 class RecommendationRepositoryImp(
     val api: ProductSearchApi,
-    private val scoreLevelsRepository: ScoreLevelsRepository
+    private val scoreLevelsRepository: ScoreLevelsRepository,
 ) : RecommendationRepository {
     override fun getRecommendationByProduct(
         productIds: List<String>,
         scope: RecommendationScope,
         storeId: String,
         userConsent: Boolean,
-        excludeFromResponse: List<String>?
+        excludeFromResponse: List<String>?,
     ): Single<List<Product>> {
         return scoreLevelsRepository.getScoreLevels()
             .onErrorReturn { emptyList() }
@@ -29,8 +29,8 @@ class RecommendationRepositoryImp(
                         scope = scope.name,
                         scopePrediggo = scope.name,
                         excludeFromResponse = excludeFromResponse,
-                        userConsent = userConsent
-                    )
+                        userConsent = userConsent,
+                    ),
                 )
                     .map {
                         it.toProducts(scoreLevels = scoreLevels)

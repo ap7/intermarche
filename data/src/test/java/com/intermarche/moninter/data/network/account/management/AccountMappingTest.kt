@@ -87,7 +87,7 @@ class AccountMappingTest {
             smsPartners = false,
             emailPartners = false,
             prefSES = false,
-            mail = true
+            mail = true,
         )
         val expected = Account.Optins(
             email = null,
@@ -99,7 +99,7 @@ class AccountMappingTest {
             emailPartner = false,
             smsItm = false,
             smsPartner = false,
-            smartConso = false
+            smartConso = false,
         )
         // When
         val optins = optinsJson.toOptIns()

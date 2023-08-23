@@ -10,7 +10,7 @@ import kotlinx.coroutines.rx2.rxSingle
 class GetShopUseCase(
     private val shopRepository: ShopRepository,
     private val storesManager: UserStoresManager,
-    private val localPreferences: LocalPreferences
+    private val localPreferences: LocalPreferences,
 ) {
 
     fun execute(shopId: String, imageUrl: String?): Single<Shop> {
@@ -25,7 +25,9 @@ class GetShopUseCase(
                         imageUrl,
                         catalogType = if (onlyItmProductsOptin) {
                             listOf(CatalogType.PDV)
-                        } else defaultCatalogType
+                        } else {
+                            defaultCatalogType
+                        },
                     )
                 }
         }

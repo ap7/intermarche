@@ -29,7 +29,7 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.launch
 
 class CashbackViewModel(
-    private val reductionsUseCase: UseItmReductionsUseCase
+    private val reductionsUseCase: UseItmReductionsUseCase,
 ) :
     AutobindedViewModel {
     val scope = CoroutineScope(Dispatchers.Main)
@@ -51,15 +51,15 @@ class CashbackViewModel(
                                 strRes,
                                 PriceFormatter.format(
                                     price = maxCashbackAmount,
-                                    round = true
-                                )
+                                    round = true,
+                                ),
                             )
                             SpannableString(balanceStr).apply {
                                 setSpan(StyleSpan(Typeface.BOLD))
                             }
                         }
                         else -> context.getString(R.string.cashback_activate)
-                    }
+                    },
                 )
     }
 
@@ -147,7 +147,7 @@ class CashbackViewModel(
                 it == null -> Either(null, R.string.cashback_error_not_a_valid_amount)
                 it > cashbackBalance.get() -> Either(
                     null,
-                    R.string.cashback_error_not_enough_balance
+                    R.string.cashback_error_not_enough_balance,
                 )
                 else -> Either(it, 0)
             }
@@ -197,8 +197,8 @@ class CashbackViewModel(
                             String.format(
                                 countryLocale,
                                 TWO_DECIMALS_FORMAT,
-                                maxCashbackAmount
-                            )
+                                maxCashbackAmount,
+                            ),
                         )
                     }
                     onActiveChanged(isCashbackActive.get())

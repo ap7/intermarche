@@ -1,4 +1,5 @@
 @file:Suppress("MaximumLineLength")
+
 package com.intermarche.moninter.data.network.remoteconfig
 
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
@@ -78,8 +79,8 @@ class RemoteOnboardingTemplatesImplTest {
               "pages": []
               }
             }
-                    """.trimIndent()
-                )
+                    """.trimIndent(),
+                ),
             )
 
         // When
@@ -93,18 +94,19 @@ class RemoteOnboardingTemplatesImplTest {
                     templates = listOf(
                         basePage,
                         basePage.copy(
-                            id = "page 2", rank = 2,
+                            id = "page 2",
+                            rank = 2,
                             firstCta = OnboardingTemplates.PageButton(
                                 label = "Lire la suite",
-                                deeplink = "monintermarche://intermarche.com/scan"
-                            )
-                        )
-                    )
+                                deeplink = "monintermarche://intermarche.com/scan",
+                            ),
+                        ),
+                    ),
                 ),
                 updateTemplates = OnboardingTemplates.OnboardingPages(
-                    templates = emptyList()
-                )
-            )
+                    templates = emptyList(),
+                ),
+            ),
         )
     }
 
@@ -164,8 +166,8 @@ class RemoteOnboardingTemplatesImplTest {
                  ]
               }
             }
-                    """.trimIndent()
-                )
+                    """.trimIndent(),
+                ),
             )
 
         // When
@@ -176,26 +178,28 @@ class RemoteOnboardingTemplatesImplTest {
         res.assertValue(
             OnboardingTemplates(
                 installTemplates = OnboardingTemplates.OnboardingPages(
-                    templates = emptyList()
+                    templates = emptyList(),
                 ),
                 updateTemplates = OnboardingTemplates.OnboardingPages(
                     targetVersion = "7.1.0",
                     templates = listOf(
                         basePage.copy(
-                            id = "page 3", rank = 3,
+                            id = "page 3",
+                            rank = 3,
                             isDelayedDisplay = true,
                             displayRules = OnboardingTemplates.DisplayRuleDate(
-                                LocalDateTime.parse("2021-08-11T10:00:00")
-                            )
+                                LocalDateTime.parse("2021-08-11T10:00:00"),
+                            ),
                         ),
                         basePage.copy(
-                            id = "page 4", rank = 4,
+                            id = "page 4",
+                            rank = 4,
                             isDelayedDisplay = true,
-                            displayRules = OnboardingTemplates.DisplayRuleFeatureFlipping(ffKey = "test_ff_op-vignette")
-                        )
-                    )
-                )
-            )
+                            displayRules = OnboardingTemplates.DisplayRuleFeatureFlipping(ffKey = "test_ff_op-vignette"),
+                        ),
+                    ),
+                ),
+            ),
         )
     }
 
@@ -209,6 +213,6 @@ class RemoteOnboardingTemplatesImplTest {
         isDelayedDisplay = false,
         rank = 1,
         firstCta = OnboardingTemplates.PageButton(label = "Lire la suite", deeplink = null),
-        secondCta = OnboardingTemplates.PageButton(label = "Passer", deeplink = null)
+        secondCta = OnboardingTemplates.PageButton(label = "Passer", deeplink = null),
     )
 }

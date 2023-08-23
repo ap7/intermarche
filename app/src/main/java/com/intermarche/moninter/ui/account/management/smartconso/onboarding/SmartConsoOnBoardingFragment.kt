@@ -40,7 +40,7 @@ class SmartConsoOnBoardingFragment : BaseFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         val binding = DataBindingUtil.inflate<ViewDataBinding>(inflater, layout, container, false)
         val viewModel by activityViewModels<SmartConsoOnBoardingViewModel> { factory }

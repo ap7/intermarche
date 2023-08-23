@@ -13,13 +13,13 @@ class SmartConsoPreferencesUseCase(
     val userProfile: UserProfile,
     val accountService: AccountService,
     val repository: SmartConsoPreferencesRepository,
-    private val questionnaireRepository: SmartConsoPreferencesQuestionnaireRepository
+    private val questionnaireRepository: SmartConsoPreferencesQuestionnaireRepository,
 ) {
 
     fun getAccountId() = userProfile.getAuthProfile()?.accountId ?: ""
 
     fun storeSmartConsoPreferencesResponse(
-        questionnaireAnsweredValue: List<SmartConsoPreferencesAnsweredValue>
+        questionnaireAnsweredValue: List<SmartConsoPreferencesAnsweredValue>,
     ): Completable {
         return repository.insertNewAnswersInDb(false, questionnaireAnsweredValue, getAccountId())
     }
@@ -38,7 +38,7 @@ class SmartConsoPreferencesUseCase(
         return runSuspendCatching {
             repository.getSmartConsoPreferencesResponse(
                 getAccountId(),
-                questionnaireId
+                questionnaireId,
             ).await().first
         }
     }

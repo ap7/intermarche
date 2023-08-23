@@ -17,12 +17,12 @@ object Data {
             mainAddress = "Adress",
             country = Country("FRA", "France"),
             cityName = "Paris",
-            zipCode = "75001"
+            zipCode = "75001",
         ),
         userInfo = UserInfo(
             firstName = "Marcel",
-            lastName = "Michu"
-        )
+            lastName = "Michu",
+        ),
     )
 
     val fullAddress: UserAddress = UserAddress(
@@ -41,14 +41,14 @@ object Data {
             zipCode = "75001",
             postBox = "BP447",
             digiCode = "12345",
-            adviceForDeliveryMan = "Beware, wet floor !"
+            adviceForDeliveryMan = "Beware, wet floor !",
         ),
         userInfo = UserInfo(
             firstName = "Marcel",
             lastName = "Michu",
             mobilePhoneNumber = "0600000000",
-            homePhoneNumber = "01000000000"
-        )
+            homePhoneNumber = "01000000000",
+        ),
     )
 
     val billingAddress = BillingAddress(
@@ -59,6 +59,6 @@ object Data {
         Country(Country.FRANCE_CODE, "France"),
         null,
         null,
-        FLOOR_2
+        FLOOR_2,
     )
 }

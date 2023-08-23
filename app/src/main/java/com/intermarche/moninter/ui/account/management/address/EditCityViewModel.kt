@@ -19,12 +19,12 @@ import com.intermarche.moninter.utils.Either
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.util.regex.Pattern
 import timber.log.Timber
+import java.util.regex.Pattern
 
 class EditCityViewModel(
     private val userAddressesRepository: UserAddressesRepository,
-    restrictToStore: Boolean
+    restrictToStore: Boolean,
 ) : ViewModel() {
     /* *********************************************
      * Listener
@@ -64,7 +64,7 @@ class EditCityViewModel(
                 Timber.e(it)
                 CrashlyticsExceptionReporter.reportNotFatalException(
                     it,
-                    "${this::class.java.simpleName}.zipCode.get()"
+                    "${this::class.java.simpleName}.zipCode.get()",
                 )
             })
         }
@@ -114,7 +114,7 @@ class EditCityViewModel(
                 Timber.e(it)
                 CrashlyticsExceptionReporter.reportNotFatalException(
                     it,
-                    "${this::class.java.simpleName}.zipCode.observe()"
+                    "${this::class.java.simpleName}.zipCode.observe()",
                 )
             })
 
@@ -140,7 +140,7 @@ class EditCityViewModel(
                     Timber.e(it)
                     CrashlyticsExceptionReporter.reportNotFatalException(
                         it,
-                        "${this::class.java.simpleName}.city.observe()"
+                        "${this::class.java.simpleName}.city.observe()",
                     )
                 })
         }
@@ -159,5 +159,5 @@ class EditCityViewModel(
 
 private fun String.isValidDefaultCountryZipcode(): Boolean = Pattern.matches(
     AppVariantConfig.defaultPostalCode,
-    this
+    this,
 )

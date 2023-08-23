@@ -13,7 +13,7 @@ import com.intermarche.moninter.ui.store.toLatLonBounds
 class StoreClusterManager(
     context: Context,
     private val map: GoogleMap,
-    private val onMapBoundChanged: () -> Unit
+    private val onMapBoundChanged: () -> Unit,
 ) :
     ClusterManager<StoreMapPin>(context, map),
     GoogleMap.OnCameraMoveStartedListener,
@@ -39,7 +39,7 @@ class StoreClusterManager(
         val bounds = map.projection.visibleRegion.latLngBounds
         return StoreLocatorQuery.ZonedSearch(
             bounds = bounds.toLatLonBounds(),
-            centerPosition = bounds.center.toLatLon()
+            centerPosition = bounds.center.toLatLon(),
         )
     }
 

@@ -23,5 +23,5 @@ fun BenefitsResponseJson.toDomain() =
         voucher ?: false,
         discountCodes ?: false,
         operationSticker ?: false,
-        personalizedOffers ?: false
+        personalizedOffers ?: false,
     )

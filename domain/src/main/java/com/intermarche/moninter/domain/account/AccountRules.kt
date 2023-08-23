@@ -11,10 +11,13 @@ val Account.fullName: String
 
 // Phone
 fun String.isMobilePhone(country: Account.Country?): Boolean {
-    return if (country?.code == Account.Country.FRANCE_CODE) franceMobilePhonePattern.matcher(
-        replace(" ", "")
-    ).matches()
-    else generalMobilePhonePatter.matcher(replace(" ", "")).matches()
+    return if (country?.code == Account.Country.FRANCE_CODE) {
+        franceMobilePhonePattern.matcher(
+            replace(" ", ""),
+        ).matches()
+    } else {
+        generalMobilePhonePatter.matcher(replace(" ", "")).matches()
+    }
 }
 
 private val franceMobilePhonePattern = Pattern.compile("^0[67][0-9]{8}\$")

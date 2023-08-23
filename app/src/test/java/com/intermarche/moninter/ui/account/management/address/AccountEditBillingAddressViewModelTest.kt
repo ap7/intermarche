@@ -76,7 +76,7 @@ class AccountEditBillingAddressViewModelTest {
             placeSearch = placeSearch,
             locationSource = locationSource,
             mock(),
-            testDispatcher
+            testDispatcher,
         )
 
         // Then
@@ -106,7 +106,7 @@ class AccountEditBillingAddressViewModelTest {
             placeSearch = placeSearch,
             locationSource = locationSource,
             application = mock(),
-            testDispatcher
+            testDispatcher,
         )
         given(validator.validateForm()).willReturn(false)
 
@@ -122,7 +122,7 @@ class AccountEditBillingAddressViewModelTest {
             any(),
             any(),
             any(),
-            any()
+            any(),
         )
     }
 
@@ -138,7 +138,7 @@ class AccountEditBillingAddressViewModelTest {
             placeSearch = placeSearch,
             locationSource = locationSource,
             application = mock(),
-            testDispatcher
+            testDispatcher,
         )
         val listener = mock<Listener>()
         viewModel.listener = listener
@@ -168,7 +168,7 @@ class AccountEditBillingAddressViewModelTest {
             placeSearch = placeSearch,
             locationSource = locationSource,
             application = mock(),
-            testDispatcher
+            testDispatcher,
         )
         val listener = mock<Listener>()
         viewModel.listener = listener

@@ -15,8 +15,8 @@ import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import javax.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class AccountDeletionActivity : BaseActivity(R.layout.account_deletion_activity) {
 
@@ -46,7 +46,7 @@ class AccountDeletionActivity : BaseActivity(R.layout.account_deletion_activity)
                         is AccountDeletionUiState.FinishWithSuccess -> {
                             tagManager.tagEvent(
                                 appellant = getString(R.string.interaction_delete_account),
-                                eventLabel = getString(R.string.event_label_succes)
+                                eventLabel = getString(R.string.event_label_succes),
                             )
                             button.revertAnimation()
                             setResult(RESULT_OK)
@@ -57,7 +57,7 @@ class AccountDeletionActivity : BaseActivity(R.layout.account_deletion_activity)
                         is AccountDeletionUiState.ShowError -> {
                             tagManager.tagEvent(
                                 appellant = getString(R.string.interaction_delete_account),
-                                eventLabel = getString(R.string.event_label_fail)
+                                eventLabel = getString(R.string.event_label_fail),
                             )
                             button.revertAnimation()
                             displaySnackbar(

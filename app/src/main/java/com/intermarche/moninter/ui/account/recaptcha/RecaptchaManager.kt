@@ -9,7 +9,7 @@ interface RecaptchaManager {
         captchaKey: String,
         captchaLog: CaptchaLog,
         actionAfterRecaptcha: (String?) -> Unit,
-        onErrorAction: () -> Unit
+        onErrorAction: () -> Unit,
     )
 
     @Keep

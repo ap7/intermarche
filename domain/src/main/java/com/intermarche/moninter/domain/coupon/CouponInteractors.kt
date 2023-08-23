@@ -22,7 +22,7 @@ class ComputeAvailableCouponsAmountInteractor(private val userProfile: UserProfi
             .flatMap { it.coupons }
             .filter {
                 it.status == ACTIVE && it.deliveryModes.contains(deliveryMode) && it.endDate.isAfter(
-                    now()
+                    now(),
                 )
             }
             .sumOf { it.amount }
@@ -34,7 +34,7 @@ class ComputeAvailableCouponsAmountInteractor(private val userProfile: UserProfi
  */
 class GetUserCouponsInteractor(
     private val couponRepository: CouponRepository,
-    private val userProfile: UserProfile
+    private val userProfile: UserProfile,
 ) {
 
     fun getAllCoupons(): Single<List<StoreCoupons>> {

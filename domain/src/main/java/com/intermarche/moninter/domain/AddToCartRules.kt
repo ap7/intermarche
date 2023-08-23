@@ -11,5 +11,5 @@ data class AddToCartRules(
     val isApplicable: Boolean,
     val hasSamePrice: Boolean,
     val isInStock: Boolean,
-    val isAvailableInStore: Boolean
+    val isAvailableInStore: Boolean,
 ) : Parcelable

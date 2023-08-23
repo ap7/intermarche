@@ -56,7 +56,7 @@ class QuantityUpdateUseCaseTest {
         val product = Data().puProduct.copy(
             typeLot = null,
             productsLotList = null,
-            isMarketPlace = false
+            isMarketPlace = false,
         )
 
         val quantity = 3
@@ -83,7 +83,7 @@ class QuantityUpdateUseCaseTest {
         val product = Data().puProduct.copy(
             typeLot = null,
             productsLotList = null,
-            isMarketPlace = false
+            isMarketPlace = false,
         )
 
         val quantity = 3
@@ -105,7 +105,7 @@ class QuantityUpdateUseCaseTest {
             typeLot = null,
             productsLotList = null,
             isMarketPlace = true,
-            itemId = offerId
+            itemId = offerId,
         )
 
         val quantity = 3
@@ -114,8 +114,12 @@ class QuantityUpdateUseCaseTest {
 
         `when`(
             shoppingCartRepository.addMkpProductToCart(
-                any(), anyString(), anyInt(), any(), anyBoolean()
-            )
+                any(),
+                anyString(),
+                anyInt(),
+                any(),
+                anyBoolean(),
+            ),
         ).thenAnswer {
             assertEquals(product, it.getArgument<Product>(0))
             assertEquals(offerId, it.getArgument<Product>(1))
@@ -140,7 +144,7 @@ class QuantityUpdateUseCaseTest {
         val product = Data().puProduct.copy(
             typeLot = null,
             productsLotList = null,
-            isMarketPlace = false
+            isMarketPlace = false,
         )
 
         val quantity = -2
@@ -171,21 +175,21 @@ class QuantityUpdateUseCaseTest {
                 itemId = "2060",
                 itemParentId = "109662",
                 idProduit = "3250390207467",
-                lotItemQuantity = 2
+                lotItemQuantity = 2,
             ),
             copy(
                 itemId = "27207",
                 itemParentId = "109662",
                 idProduit = "3229820019307",
-                lotItemQuantity = 1
+                lotItemQuantity = 1,
             ),
             copy(
                 itemId = "75527",
                 itemParentId = "109662",
                 idProduit = "3254691586085",
-                lotItemQuantity = 1
-            )
-        )
+                lotItemQuantity = 1,
+            ),
+        ),
     )
 
     // Cas produits lot
@@ -259,7 +263,7 @@ class QuantityUpdateUseCaseTest {
         val baseProduct = Data().puProduct.copy(
             typeLot = null,
             productsLotList = null,
-            isMarketPlace = false
+            isMarketPlace = false,
         )
 
         val allProducts = listOf(
@@ -298,7 +302,7 @@ class QuantityUpdateUseCaseTest {
             product,
             quantityIncrementCount = quantity,
             acceptsSubstitution = true,
-            isSynced = true
+            isSynced = true,
         )
 
         given(shoppingCartRepository.get(itemId)).willReturn(item)
@@ -345,7 +349,7 @@ class QuantityUpdateUseCaseTest {
                 product.copy(idProduit = "456"),
                 quantityIncrementCount = 2,
                 acceptsSubstitution = true,
-                isSynced = true
+                isSynced = true,
             )
         }
         given(shoppingCartRepository.getAll(CartType.ITM)).willReturn(items)
@@ -367,7 +371,7 @@ class QuantityUpdateUseCaseTest {
                 product,
                 quantityIncrementCount = 2,
                 acceptsSubstitution = true,
-                isSynced = true
+                isSynced = true,
             )
         }
         given(shoppingCartRepository.getAll(CartType.ITM)).willReturn(items)
@@ -386,7 +390,7 @@ class QuantityUpdateUseCaseTest {
             typeLot = null,
             productsLotList = null,
             isMarketPlace = true,
-            itemId = "1234"
+            itemId = "1234",
         )
 
         // When
@@ -406,7 +410,7 @@ class QuantityUpdateUseCaseTest {
             product,
             quantityIncrementCount = quantity,
             acceptsSubstitution = true,
-            isSynced = true
+            isSynced = true,
         )
         val lotListProducts = mutableListOf<SynchronizedItems.LotProductItem>()
 
@@ -428,7 +432,7 @@ class QuantityUpdateUseCaseTest {
         val item = SynchronizedItems.LotProductItem(
             quantity = quantity,
             productId = product.idProduit,
-            lotType = Product.LotType.PICNIC
+            lotType = Product.LotType.PICNIC,
         )
 
         val lotListProducts = mutableListOf<SynchronizedItems.LotProductItem>(item)

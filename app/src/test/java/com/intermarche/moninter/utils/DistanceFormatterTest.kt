@@ -1,8 +1,8 @@
 package com.intermarche.moninter.utils
 
 import com.google.common.truth.Truth
-import java.util.Locale
 import org.junit.Test
+import java.util.Locale
 
 class DistanceFormatterTest {
 

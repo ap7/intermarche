@@ -99,7 +99,6 @@ class CartItemCommentActivity : BaseEditTextActivity(R.layout.activity_cart_item
 
     override fun onOptionsItemSelected(item: MenuItem) = when (item.itemId) {
         R.id.empty_comment -> {
-
             showAlertDialog {
                 setTitle(getString(R.string.dialog_delete_comment_title))
                 setIcon(R.drawable.bg_dialog_delete_comment)

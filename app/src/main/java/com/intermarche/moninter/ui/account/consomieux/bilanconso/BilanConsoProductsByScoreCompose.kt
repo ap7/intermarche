@@ -31,7 +31,7 @@ fun ProductsByScoreActivityList(
     viewmodel: BilanConsoProductByScoreViewModel,
     listenerMessage: () -> Unit,
     listenerRetry: () -> Unit,
-    listener: (CellProductActions, CellProductModel) -> Unit
+    listener: (CellProductActions, CellProductModel) -> Unit,
 ) {
     val loadingState = viewmodel.loading.observeAsState()
     val displayHeaderState = viewmodel.displayHeader.observeAsState()
@@ -46,7 +46,7 @@ fun ProductsByScoreActivityList(
         listenerMessage,
         listenerRetry,
         listener,
-        error.value
+        error.value,
     )
 }
 
@@ -60,7 +60,7 @@ fun ProductsByScoreList(
     listenerMessage: () -> Unit,
     listenerRetry: () -> Unit,
     listener: (CellProductActions, CellProductModel) -> Unit,
-    throwable: Throwable? = null
+    throwable: Throwable? = null,
 ) {
     MonInterTheme {
         if (loading) {
@@ -80,7 +80,7 @@ fun ProductsByScoreList(
                             cellModel = product,
                             shoppingListAllowed = isUserConnected,
                             listener = listener,
-                            cartRendering = CellProductCartRendering.ALTERNATIVES_HISTORY
+                            cartRendering = CellProductCartRendering.ALTERNATIVES_HISTORY,
                         )
                         Divider(color = ItmColors.grey50)
                     }
@@ -98,13 +98,13 @@ fun ProductsByScoreList(
 
 @Composable
 fun CreateProductsByScoreHeader(
-    listenerMessage: () -> Unit
+    listenerMessage: () -> Unit,
 ) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .background(ItmColors.grey100)
-            .padding(DP_12)
+            .padding(DP_12),
     ) {
         Text(
             text = stringResource(id = R.string.products_by_score_header_explanation),
@@ -116,7 +116,7 @@ fun CreateProductsByScoreHeader(
                 .fillMaxWidth(),
             onClick = {
                 listenerMessage.invoke()
-            }
+            },
         )
     }
 }

@@ -43,7 +43,7 @@ class BilanConsoSavingsActivity : BaseActivity(R.layout.bilan_savings_activity) 
                     when (redirection) {
                         SavingsRedirection.SHOPPING -> {
                             goTo(
-                                PromoShopActivity.createIntent(this)
+                                PromoShopActivity.createIntent(this),
                             )
                         }
                         SavingsRedirection.FID -> {
@@ -52,20 +52,20 @@ class BilanConsoSavingsActivity : BaseActivity(R.layout.bilan_savings_activity) 
                         SavingsRedirection.QUESTIONNAIRE -> Unit
                     }
                 }
-            }
+            },
         )
         lifecycle.addObserver(viewModel)
         viewModel.trackingScreen.observe(
             this,
             Observer {
                 tagManager.tagScreenView(it)
-            }
+            },
         )
         viewModel.trackingInteraction.observe(
             this,
             Observer {
                 tagManager.tagEvent(getString(it.first), it.second)
-            }
+            },
         )
         viewModel.shouldAlertUserAboutSavings.observe(
             this,
@@ -80,17 +80,17 @@ class BilanConsoSavingsActivity : BaseActivity(R.layout.bilan_savings_activity) 
                         }
                     }
                 }
-            }
+            },
         )
         viewModel.dateSelected.observe(
             this,
             Observer {
                 tagManager.tagEvent(
                     getString(R.string.interaction_details_conso_date),
-                    getString(it.wording).toSlugify()
+                    getString(it.wording).toSlugify(),
                 )
                 viewModel.loadInfos()
-            }
+            },
         )
     }
 

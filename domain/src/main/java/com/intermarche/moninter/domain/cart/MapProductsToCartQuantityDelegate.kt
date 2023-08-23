@@ -14,7 +14,7 @@ class MapProductsToCartQuantityDelegate(
     private val localShoppingCartRepository: UserShoppingCartRepository,
 ) {
     fun toItems(
-        products: List<Product>
+        products: List<Product>,
     ): Flow<List<ShoppingCart.Item>> {
         return localShoppingCartRepository.changes.asFlow()
             .onStart { emit(empty()) }
@@ -23,7 +23,7 @@ class MapProductsToCartQuantityDelegate(
     }
 
     private fun mapToItems(
-        products: List<Product>
+        products: List<Product>,
     ): List<ShoppingCart.Item> {
         return products.map { product ->
             localShoppingCartRepository[product.getIdProduct()].let { item ->
@@ -32,7 +32,7 @@ class MapProductsToCartQuantityDelegate(
                     quantityIncrementCount = item?.quantityIncrementCount ?: 0,
                     acceptsSubstitution = item?.acceptsSubstitution ?: true,
                     isSynced = item?.acceptsSubstitution ?: false,
-                    price = item?.price ?: product.price
+                    price = item?.price ?: product.price,
                 )
             }
         }

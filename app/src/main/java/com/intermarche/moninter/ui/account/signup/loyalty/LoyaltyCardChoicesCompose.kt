@@ -39,34 +39,37 @@ import kotlinx.coroutines.flow.StateFlow
 @Composable
 fun LoyaltyCardChoicesCompose(
     state: StateFlow<UiLoyaltyState>,
-    event: (LoyaltySingleEvent) -> Unit
+    event: (LoyaltySingleEvent) -> Unit,
 ) {
     val uiLoyaltyState = state.collectAsStateWithLifecycle().value
     Column(Modifier.fillMaxWidth()) {
         SubtitleB(
-            labelRes = R.string.signup_loyalty_card_section_title
+            labelRes = R.string.signup_loyalty_card_section_title,
         )
         Spacer(modifier = Modifier.height(16.dp))
         LoyaltyAttachCardOptionCompose(
-            uiLoyaltyState.attachCardOption, {
+            uiLoyaltyState.attachCardOption,
+            {
                 event.invoke(it)
-            }
+            },
         )
         LoyaltyCardCreationOptionCompose(
-            uiLoyaltyState.createCardOption, {
+            uiLoyaltyState.createCardOption,
+            {
                 event.invoke(it)
-            }
+            },
         )
         LoyaltyNoCardOptionCompose(
-            uiLoyaltyState.noCardOption, {
+            uiLoyaltyState.noCardOption,
+            {
                 event.invoke(it)
-            }
+            },
         )
         if (uiLoyaltyState.isError) {
             Spacer(modifier = Modifier.height(8.dp))
             TextContentMR(
                 labelRes = R.string.signup_loyalty_global_warning,
-                color = ItmColors.errorColor
+                color = ItmColors.errorColor,
             )
         }
     }
@@ -76,7 +79,7 @@ fun LoyaltyCardChoicesCompose(
 fun LoyaltyCardCreationOptionCompose(
     cardOption: UiLoyaltyChoiceState.CardCreationOption,
     event: (LoyaltySingleEvent) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier) {
         ItmRadioButton(
@@ -87,12 +90,12 @@ fun LoyaltyCardCreationOptionCompose(
                     LoyaltySingleEvent.OnLoyaltyChoice(
                         cardOption.copy(
                             isChecked = true,
-                            isError = cardOption.isCGUAccepted != true
-                        )
-                    )
+                            isError = cardOption.isCGUAccepted != true,
+                        ),
+                    ),
                 )
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         )
         if (cardOption.isChecked) {
             Spacer(modifier = Modifier.height(8.dp))
@@ -100,16 +103,17 @@ fun LoyaltyCardCreationOptionCompose(
                 modifier = Modifier
                     .border(
                         border = BorderStroke(width = 1.dp, color = ItmColors.outline),
-                        shape = RoundedCornerShape(8.dp)
+                        shape = RoundedCornerShape(8.dp),
                     )
                     .background(
-                        color = ItmColors.blueGrey, shape = RoundedCornerShape(8.dp)
+                        color = ItmColors.blueGrey,
+                        shape = RoundedCornerShape(8.dp),
                     )
-                    .padding(16.dp)
+                    .padding(16.dp),
             ) {
                 Column {
                     TextContentMR(
-                        labelRes = R.string.signup_loyalty_user_card_creation_title
+                        labelRes = R.string.signup_loyalty_user_card_creation_title,
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     ItmCheckBoxWithClickableText(
@@ -117,41 +121,41 @@ fun LoyaltyCardCreationOptionCompose(
                         onCheckedChange = {
                             event(
                                 LoyaltySingleEvent.OnCheckCGU(
-                                    cardOption.isCGUAccepted?.not() ?: true
-                                )
+                                    cardOption.isCGUAccepted?.not() ?: true,
+                                ),
                             )
                         },
                         labelAnnotatedString = buildAnnotatedString {
                             val text = stringResource(
                                 id =
-                                R.string.signup_loyalty_user_card_creation_description
+                                R.string.signup_loyalty_user_card_creation_description,
                             )
                             val styledText =
                                 stringResource(
-                                    id = R.string.signup_loyalty_user_card_creation_link
+                                    id = R.string.signup_loyalty_user_card_creation_link,
                                 )
                             append(text)
                             addStyle(
                                 SpanStyle(
                                     fontFamily = opensansFont,
                                     fontWeight = FontWeight.Bold,
-                                    textDecoration = TextDecoration.Underline
+                                    textDecoration = TextDecoration.Underline,
                                 ),
                                 start = text.indexOf(styledText),
-                                end = text.indexOf(styledText) + styledText.length
+                                end = text.indexOf(styledText) + styledText.length,
                             )
                         },
                         onTextClick = {
                             event(
-                                LoyaltySingleEvent.ShowCGU
+                                LoyaltySingleEvent.ShowCGU,
                             )
-                        }
+                        },
                     )
                     if (cardOption.isError == true) {
                         Spacer(modifier = Modifier.height(8.dp))
                         TextContentMR(
                             labelRes = R.string.signup_loyalty_user_card_creation_warning,
-                            color = ItmColors.errorColor
+                            color = ItmColors.errorColor,
                         )
                     }
                 }
@@ -165,7 +169,7 @@ fun LoyaltyCardCreationOptionCompose(
 fun LoyaltyNoCardOptionCompose(
     noCardOption: UiLoyaltyChoiceState.NoCardOption,
     event: (LoyaltySingleEvent) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier) {
         ItmRadioButton(
@@ -175,12 +179,12 @@ fun LoyaltyNoCardOptionCompose(
                 event(
                     LoyaltySingleEvent.OnLoyaltyChoice(
                         noCardOption.copy(
-                            isChecked = true
-                        )
-                    )
+                            isChecked = true,
+                        ),
+                    ),
                 )
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         )
         if (noCardOption.isChecked) {
             Spacer(modifier = Modifier.height(8.dp))
@@ -189,12 +193,13 @@ fun LoyaltyNoCardOptionCompose(
                 modifier = Modifier
                     .border(
                         border = BorderStroke(width = 1.dp, color = ItmColors.outline),
-                        shape = RoundedCornerShape(8.dp)
+                        shape = RoundedCornerShape(8.dp),
                     )
                     .background(
-                        color = ItmColors.blueGrey, shape = RoundedCornerShape(8.dp)
+                        color = ItmColors.blueGrey,
+                        shape = RoundedCornerShape(8.dp),
                     )
-                    .padding(16.dp)
+                    .padding(16.dp),
             )
             Spacer(modifier = Modifier.height(16.dp))
         }
@@ -205,7 +210,7 @@ fun LoyaltyNoCardOptionCompose(
 fun LoyaltyAttachCardOptionCompose(
     attachCardOption: UiLoyaltyChoiceState.AttachCardOption,
     event: (LoyaltySingleEvent) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier) {
         ItmRadioButton(
@@ -217,12 +222,12 @@ fun LoyaltyAttachCardOptionCompose(
                         attachCardOption.copy(
                             isChecked = true,
                             error = AttachCardOptionErrors.EmptyCardNumber,
-                            isError = true
-                        )
-                    )
+                            isError = true,
+                        ),
+                    ),
                 )
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         )
         if (attachCardOption.isChecked) {
             Spacer(modifier = Modifier.height(8.dp))
@@ -230,12 +235,13 @@ fun LoyaltyAttachCardOptionCompose(
                 modifier = Modifier
                     .border(
                         border = BorderStroke(width = 1.dp, color = ItmColors.outline),
-                        shape = RoundedCornerShape(8.dp)
+                        shape = RoundedCornerShape(8.dp),
                     )
                     .background(
-                        color = ItmColors.blueGrey, shape = RoundedCornerShape(8.dp)
+                        color = ItmColors.blueGrey,
+                        shape = RoundedCornerShape(8.dp),
                     )
-                    .padding(16.dp)
+                    .padding(16.dp),
             ) {
                 ItmOutlinedTextField(
                     value = attachCardOption.cardNumber ?: "",
@@ -250,16 +256,16 @@ fun LoyaltyAttachCardOptionCompose(
                             content = {
                                 Icon(
                                     painter = painterResource(
-                                        id = R.drawable.ic_search_barcode_scan
+                                        id = R.drawable.ic_search_barcode_scan,
                                     ),
-                                    contentDescription = null
+                                    contentDescription = null,
                                 )
-                            }
+                            },
                         )
                     },
                     keyboardType = KeyboardType.Number,
                     modifier = Modifier.fillMaxWidth(),
-                    singleLine = true
+                    singleLine = true,
                 )
                 attachCardOption.error?.let {
                     val warningText = when (it) {
@@ -271,7 +277,7 @@ fun LoyaltyAttachCardOptionCompose(
                     Spacer(modifier = Modifier.height(8.dp))
                     TextContentMR(
                         labelRes = warningText,
-                        color = ItmColors.errorColor
+                        color = ItmColors.errorColor,
                     )
                 }
             }
@@ -285,12 +291,12 @@ fun LoyaltyAttachCardOptionCompose(
 fun LoyaltyNoCardOptionComposePreview() {
     MonInterTheme {
         Box(
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             LoyaltyNoCardOptionCompose(
                 UiLoyaltyChoiceState.NoCardOption(true),
                 {},
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(16.dp),
             )
         }
     }
@@ -301,20 +307,21 @@ fun LoyaltyNoCardOptionComposePreview() {
 fun LoyaltyCardCreationOptionComposePreview() {
     MonInterTheme {
         Column(
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             LoyaltyCardCreationOptionCompose(
                 UiLoyaltyChoiceState.CardCreationOption(true, false),
                 {},
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(16.dp),
             )
             LoyaltyCardCreationOptionCompose(
                 UiLoyaltyChoiceState.CardCreationOption(
-                    true, false,
-                    true
+                    true,
+                    false,
+                    true,
                 ),
                 {},
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(16.dp),
             )
         }
     }
@@ -325,30 +332,32 @@ fun LoyaltyCardCreationOptionComposePreview() {
 fun LoyaltyAttachCardOptionComposePreview() {
     MonInterTheme {
         Column(
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             LoyaltyAttachCardOptionCompose(
                 UiLoyaltyChoiceState.AttachCardOption(true, "73762864"),
                 {},
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(16.dp),
             )
 
             LoyaltyAttachCardOptionCompose(
                 UiLoyaltyChoiceState.AttachCardOption(
-                    true, "34",
-                    AttachCardOptionErrors.InvalidCardNumber
+                    true,
+                    "34",
+                    AttachCardOptionErrors.InvalidCardNumber,
                 ),
                 {},
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(16.dp),
             )
 
             LoyaltyAttachCardOptionCompose(
                 UiLoyaltyChoiceState.AttachCardOption(
-                    true, "",
-                    AttachCardOptionErrors.EmptyCardNumber
+                    true,
+                    "",
+                    AttachCardOptionErrors.EmptyCardNumber,
                 ),
                 {},
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(16.dp),
             )
         }
     }

@@ -12,9 +12,8 @@ object QuantityFormatter {
         locale: Locale,
         quantity: Int,
         ratio: Int,
-        unitLabel: String?
+        unitLabel: String?,
     ): String {
-
         return synchronized(this) {
             if (locale != currentLocale) numberFormat = DecimalFormat.getInstance(locale)
             numberFormat.maximumFractionDigits = 2

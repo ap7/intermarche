@@ -46,8 +46,7 @@ internal fun List<Store.ExceptionalDate>?.getExceptionalClosings(date: LocalDate
         it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_CLOSING
     }
 
-internal fun List<Store.ExceptionalDate>?.nextExceptionalDates(date: LocalDateTime):
-    List<Store.ExceptionalDate>? = this?.filter { exceptionalDate ->
+internal fun List<Store.ExceptionalDate>?.nextExceptionalDates(date: LocalDateTime): List<Store.ExceptionalDate>? = this?.filter { exceptionalDate ->
     exceptionalDate.date?.to?.isAfter(date.toLocalDate()) ?: false
 }
 //endregion

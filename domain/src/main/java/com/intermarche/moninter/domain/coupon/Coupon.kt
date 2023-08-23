@@ -17,7 +17,7 @@ data class Coupon(
     val motive: String?,
     val status: CouponStatus,
     val type: CouponType,
-    val deliveryModes: List<AccessMode>
+    val deliveryModes: List<AccessMode>,
 )
 
 @Keep
@@ -27,7 +27,7 @@ enum class CouponStatus {
     EXPIRED,
     IN_CREATION,
     TECHNICAL_ERROR,
-    UNKNOWN_STATUS
+    UNKNOWN_STATUS,
 }
 
 @Keep
@@ -42,5 +42,5 @@ enum class CouponType {
     SPONSORSHIP_GODSON,
     ONLINE_PAYMENT_REFUND,
     DISCOUNT_CODE,
-    UNKNOWN_TYPE
+    UNKNOWN_TYPE,
 }

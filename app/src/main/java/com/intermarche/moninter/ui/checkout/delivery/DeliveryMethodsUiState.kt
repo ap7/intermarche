@@ -6,7 +6,7 @@ import com.intermarche.moninter.domain.checkout.TotalCommand
 data class DeliveryMethodsUiState(
     val footerUiState: CheckoutFooterUiState = CheckoutFooterUiState(),
     val isCartFooterVisible: Boolean = false,
-    val shouldShowLegalNoticeDialog: Boolean = false
+    val shouldShowLegalNoticeDialog: Boolean = false,
 )
 
 data class CheckoutFooterUiState(
@@ -29,7 +29,7 @@ data class CheckoutFooterUiState(
     val volumeCost: Double? = null,
     val vouchers: Double? = null,
     val discount: Double? = null,
-    val cashback: Double? = null
+    val cashback: Double? = null,
 ) {
 
     fun copyTotalCommand(totalCommand: TotalCommand): CheckoutFooterUiState {
@@ -44,7 +44,7 @@ data class CheckoutFooterUiState(
             volumeCost = totalCommand.volumeCost,
             vouchers = totalCommand.vouchers,
             discount = totalCommand.discount,
-            cashback = totalCommand.cashback
+            cashback = totalCommand.cashback,
         )
     }
 }

@@ -16,28 +16,29 @@ import com.intermarche.moninter.ui.utils.highLightPromotionBackground
 @Composable
 fun CellPrice(
     priceModel: ProductPriceModel,
-    cellRenderingMode: CellProductCartRendering
+    cellRenderingMode: CellProductCartRendering,
 ) {
     val isCartRendering = cellRenderingMode == CellProductCartRendering.CART
     Column(
         modifier = Modifier,
-        horizontalAlignment = Alignment.End
+        horizontalAlignment = Alignment.End,
     ) {
         MainPriceText(
-            isHighlighted = priceModel.isPriceHighlighted, priceText = priceModel.price,
-            cellRenderingMode = cellRenderingMode
+            isHighlighted = priceModel.isPriceHighlighted,
+            priceText = priceModel.price,
+            cellRenderingMode = cellRenderingMode,
         )
         priceModel.strikeThroughPrice?.let {
             Text(
                 text = stringResource(R.string.old_price_prefix, it),
-                style = if (isCartRendering) oldPriceCart else oldPrice
+                style = if (isCartRendering) oldPriceCart else oldPrice,
             )
         }
 
         priceModel.pricePerUnit?.let {
             Text(
                 text = it,
-                style = priceByUnit
+                style = priceByUnit,
             )
         }
     }
@@ -47,17 +48,18 @@ fun CellPrice(
 private fun MainPriceText(
     isHighlighted: Boolean,
     priceText: String,
-    cellRenderingMode: CellProductCartRendering
+    cellRenderingMode: CellProductCartRendering,
 ) {
-
     val isCartRendering = cellRenderingMode == CellProductCartRendering.CART
     val modifier = if (isHighlighted) {
         Modifier.highLightPromotionBackground(ItmColors.benefitColor)
-    } else Modifier
+    } else {
+        Modifier
+    }
 
     Text(
         priceText,
         modifier = modifier,
-        style = if (isCartRendering) priceCart else price
+        style = if (isCartRendering) priceCart else price,
     )
 }

@@ -17,12 +17,12 @@ data class ScreenTag(
     override val debugName: String,
     val technicalName: String,
     override val type: String,
-    override val bundle: Bundle
+    override val bundle: Bundle,
 ) : TAG(type, bundle, debugName)
 
 class ScreenTagMapper(
     private val tagContext: TagContext,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) {
     suspend fun map(screenTAGJson: ScreenTAGJson, overrideTagName: String? = null): ScreenTag {
         return withContext(backgroundDispatcher) {
@@ -36,7 +36,7 @@ class ScreenTagMapper(
 
     suspend fun mapScreenBloc(
         screenTAGJson: ScreenTAGJson,
-        overrideTagName: String? = null
+        overrideTagName: String? = null,
     ): ScreenTag {
         return withContext(backgroundDispatcher) {
             val pageName = overrideTagName.takeIf { !it.isNullOrBlank() }
@@ -47,6 +47,7 @@ class ScreenTagMapper(
             mapJob(screenTAGJson, pageName)
         }
     }
+
     @Suppress("NestedBlockDepth")
     private fun mapJob(screenTAGJson: ScreenTAGJson, pageName: String): ScreenTag {
         tagContext.updatePageName(pageName)
@@ -74,7 +75,7 @@ class ScreenTagMapper(
             bundle = variables,
             type = screenTAGJson.value.name,
             debugName = pageName,
-            technicalName = screenTAGJson.technicalName
+            technicalName = screenTAGJson.technicalName,
         )
     }
 

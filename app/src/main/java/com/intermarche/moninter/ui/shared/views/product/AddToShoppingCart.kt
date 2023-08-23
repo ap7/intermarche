@@ -4,9 +4,9 @@ import android.content.Context
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.ADD_TO_CART_FROM
-import com.intermarche.moninter.analytics.ADD_TO_CART_FROM.CLASSIC
-import com.intermarche.moninter.analytics.ADD_TO_CART_FROM.POP_DISCOUNT
+import com.intermarche.moninter.analytics.AddToCartFrom
+import com.intermarche.moninter.analytics.AddToCartFrom.CLASSIC
+import com.intermarche.moninter.analytics.AddToCartFrom.POP_DISCOUNT
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.TagManager.SearchProductData
 import com.intermarche.moninter.core.currency
@@ -28,8 +28,8 @@ fun Fragment.addToShoppingCart(
     isLimitationExceeded: Boolean = false,
     isInDetails: Boolean = false,
     productNutrition: ProductNutrition? = null,
-    from: ADD_TO_CART_FROM = CLASSIC,
-    auctionId: String? = null
+    from: AddToCartFrom = CLASSIC,
+    auctionId: String? = null,
 ): AlertDialog? {
     return activity?.addToShoppingCart(
         product,
@@ -39,7 +39,7 @@ fun Fragment.addToShoppingCart(
         isInDetails,
         productNutrition,
         from,
-        auctionId = auctionId
+        auctionId = auctionId,
     )
 }
 
@@ -50,9 +50,9 @@ fun Context.addToShoppingCart(
     isLimitationExceeded: Boolean = false,
     isInDetails: Boolean = false,
     productNutrition: ProductNutrition? = null,
-    from: ADD_TO_CART_FROM = CLASSIC,
+    from: AddToCartFrom = CLASSIC,
     searchProductData: SearchProductData? = null,
-    auctionId: String? = null
+    auctionId: String? = null,
 ): AlertDialog? {
     return if (isLimitationExceeded) {
         showAddProductLimitationDialog(this)
@@ -65,7 +65,7 @@ fun Context.addToShoppingCart(
                     tagManager = tagManager,
                     product = product,
                     isInDetails = isInDetails,
-                    productNutrition = productNutrition
+                    productNutrition = productNutrition,
                 )
             } else {
                 action(1)
@@ -77,7 +77,7 @@ fun Context.addToShoppingCart(
                     isInDetails = isInDetails,
                     productNutrition = productNutrition,
                     searchProductData = searchProductData,
-                    auctionId = auctionId
+                    auctionId = auctionId,
                 )
                 null
             }
@@ -92,15 +92,15 @@ private fun Context.showBundleDiscountDialog(
     tagManager: TagManager,
     product: Product,
     isInDetails: Boolean = false,
-    productNutrition: ProductNutrition? = null
+    productNutrition: ProductNutrition? = null,
 ) = showAlertDialog {
     setTitle(discount.toText(resources, countryLocale, currency))
     setMessage(
         getString(
             R.string.shopping_cart_add_bundle_dialog_message,
             PriceFormatter.format(countryLocale, currency, discount.amount, round = true),
-            discount.bundleSize
-        )
+            discount.bundleSize,
+        ),
     )
     setPositiveButton(R.string.shopping_cart_add_bundle_dialog_button_yes) { dialog, _ ->
         addToShoppingCart(discount.bundleSize)
@@ -110,7 +110,7 @@ private fun Context.showBundleDiscountDialog(
             0,
             from = POP_DISCOUNT,
             isInDetails = isInDetails,
-            productNutrition = productNutrition
+            productNutrition = productNutrition,
         )
         dialog.dismiss()
     }
@@ -122,7 +122,7 @@ private fun Context.showBundleDiscountDialog(
             0,
             from = POP_DISCOUNT,
             isInDetails = isInDetails,
-            productNutrition = productNutrition
+            productNutrition = productNutrition,
         )
         dialog.dismiss()
     }

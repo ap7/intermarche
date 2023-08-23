@@ -12,7 +12,7 @@ import org.threeten.bp.ZonedDateTime
 @Keep
 data class OnlineOrderResponseJson(
     @SerializedName("paymentType") val paymentType: String,
-    @SerializedName("url") val url: String?
+    @SerializedName("url") val url: String?,
 )
 
 @Keep
@@ -24,7 +24,7 @@ data class OfflineOrderResponseJson(
     @SerializedName("valuations") val valuations: ValorizationJson?,
     @SerializedName("shippingAddress") val shippingAddress: UserAddressJson?,
     @SerializedName("billingAddress") val billingAddress: UserAddressJson?,
-    @SerializedName("orders") val orders: List<OrderJson>?
+    @SerializedName("orders") val orders: List<OrderJson>?,
 ) {
 
     @Keep
@@ -57,7 +57,7 @@ data class OfflineOrderResponseJson(
         @SerializedName("deliveryCost") val deliveryCost: Double?,
         @SerializedName("volumeExtraCost") val volumeExtraCost: Double?,
         @SerializedName("housingExtraCost") val housingExtraCost: Double?,
-        @SerializedName("shippingAddress") val shippingAddress: UserAddressJson?
+        @SerializedName("shippingAddress") val shippingAddress: UserAddressJson?,
     )
 
     @Keep
@@ -99,7 +99,7 @@ data class OfflineOrderResponseJson(
         CANCELED,
 
         @SerializedName("CONTACT_STORE")
-        CONTACT_STORE
+        CONTACT_STORE,
     }
 }
 
@@ -112,5 +112,5 @@ data class OrderValidationJson(
     @SerializedName("valuations") val valuations: ValorizationJson?,
     @SerializedName("shippingAddress") val shippingAddress: UserAddressJson?,
     @SerializedName("billingAddress") val billingAddress: UserAddressJson?,
-    @SerializedName("orders") val orders: List<OfflineOrderResponseJson.OrderJson>?
+    @SerializedName("orders") val orders: List<OfflineOrderResponseJson.OrderJson>?,
 )

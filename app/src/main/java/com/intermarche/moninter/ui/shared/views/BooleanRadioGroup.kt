@@ -30,19 +30,19 @@ import javax.inject.Inject
 
 @BindingMethods(
     BindingMethod(type = BooleanRadioGroup::class, attribute = "value", method = "setValue"),
-    BindingMethod(type = BooleanRadioGroup::class, attribute = "label", method = "setLabel")
+    BindingMethod(type = BooleanRadioGroup::class, attribute = "label", method = "setLabel"),
 )
 @InverseBindingMethods(
     InverseBindingMethod(
         type = BooleanRadioGroup::class,
         attribute = "value",
-        method = "getValue"
-    )
+        method = "getValue",
+    ),
 )
 class BooleanRadioGroup @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
-    defStyleAttr: Int = 0
+    defStyleAttr: Int = 0,
 ) : LinearLayout(context, attrs, defStyleAttr), FormInputValidator {
 
     companion object {
@@ -54,7 +54,7 @@ class BooleanRadioGroup @JvmOverloads constructor(
             R.id.full_form_optin_email_partner_yes,
             R.id.full_form_optin_sms_partner_yes,
             R.id.full_form_optin_groupement_yes,
-            R.id.full_form_optin_share_details_yes
+            R.id.full_form_optin_share_details_yes,
         )
         val noIds = listOf(
             R.id.no,
@@ -64,7 +64,7 @@ class BooleanRadioGroup @JvmOverloads constructor(
             R.id.full_form_optin_email_partner_no,
             R.id.full_form_optin_sms_partner_no,
             R.id.full_form_optin_groupement_no,
-            R.id.full_form_optin_share_details_no
+            R.id.full_form_optin_share_details_no,
         )
     }
 

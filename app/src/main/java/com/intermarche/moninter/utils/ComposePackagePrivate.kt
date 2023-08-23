@@ -9,7 +9,7 @@ import kotlin.annotation.AnnotationTarget.PROPERTY_SETTER
 
 @RequiresOptIn(
     level = RequiresOptIn.Level.ERROR,
-    message = "This is \"internal\" API for Compose. Do not use outside of package"
+    message = "This is \"internal\" API for Compose. Do not use outside of package",
 )
 @Retention(AnnotationRetention.BINARY)
 @Target(ANNOTATION_CLASS, CLASS, FUNCTION, PROPERTY_GETTER, PROPERTY_SETTER, CONSTRUCTOR)

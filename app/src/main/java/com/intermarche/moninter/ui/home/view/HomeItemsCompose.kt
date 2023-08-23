@@ -43,7 +43,7 @@ fun StoreAndLastOrderCompose(
     onPortugalLoyaltyClicked: (hasValidLoyaltyCard: Boolean) -> Unit,
     onLoyaltyBlockClicked: (HomeLoyaltyUiData) -> Unit,
     onReceiptClick: () -> Unit = {},
-    onItemClicked: (HomePromotionItemAction) -> Unit = { _ -> }
+    onItemClicked: (HomePromotionItemAction) -> Unit = { _ -> },
 ) {
     val currentState = state.collectAsStateWithLifecycle()
 
@@ -57,20 +57,20 @@ fun StoreAndLastOrderCompose(
                         val gradientHeight = HOME_GRADIENT_BG_OVERLAY_SIZE.toPx()
                         val gradient = Brush.verticalGradient(
                             colors = listOf(ItmColors.white, Color.Transparent),
-                            endY = gradientHeight
+                            endY = gradientHeight,
                         )
                         onDrawBehind {
                             drawRect(
                                 brush = gradient,
                                 size = Size(
                                     width = size.width,
-                                    height = gradientHeight
-                                )
+                                    height = gradientHeight,
+                                ),
                             )
                         }
                     }
                     .padding(vertical = DP_16),
-                verticalArrangement = Arrangement.spacedBy(HOME_HORIZONTAL_PADDING)
+                verticalArrangement = Arrangement.spacedBy(HOME_HORIZONTAL_PADDING),
             ) {
                 // Welcome message
                 val welcomeMessage =
@@ -81,14 +81,14 @@ fun StoreAndLastOrderCompose(
                         .fillMaxWidth()
                         .padding(horizontal = HOME_HORIZONTAL_PADDING),
                     text = welcomeMessage,
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
                 )
                 // Last Order
                 orderInfo?.let {
                     LastOrderSection(
                         modifier = Modifier.padding(horizontal = HOME_HORIZONTAL_PADDING),
                         orderInfo = it,
-                        onOrderClick = onOrderClick
+                        onOrderClick = onOrderClick,
                     )
                 }
                 // Store Information
@@ -98,26 +98,27 @@ fun StoreAndLastOrderCompose(
                     ladTimeSlot = ladTimeSlot,
                     onClick = onClickStoreDetails,
                     onClickChangeStore = onClickChangeStore,
-                    onClickTimeSlots = onClickTimeSlots
+                    onClickTimeSlots = onClickTimeSlots,
                 )
                 // LoyalTy Fr bloc.
                 HomeLoyaltyAndReceiptBlocCompose(
                     modifier = Modifier.padding(horizontal = HOME_HORIZONTAL_PADDING),
                     loyaltyUiData = loyaltyUiData,
                     onLoyaltyClick = onLoyaltyBlockClicked,
-                    onReceiptClick = onReceiptClick
+                    onReceiptClick = onReceiptClick,
                 )
                 // PORTUGAL Loyalty.
                 HomeLoyaltyPortugalBlocCompose(
                     modifier = Modifier.padding(horizontal = HOME_HORIZONTAL_PADDING),
                     portugalLoyaltyUiData = portugalLoyaltyUiData,
-                    onPortugalLoyaltyClicked = onPortugalLoyaltyClicked
+                    onPortugalLoyaltyClicked = onPortugalLoyaltyClicked,
                 )
                 // PROMOTIONS SLIDER
                 consumerPromotionProductUiData?.let {
                     HomePromotionProspectusSliderBlocCompose(
-                        modifier = Modifier.fillMaxWidth(), it,
-                        onItemClicked = onItemClicked
+                        modifier = Modifier.fillMaxWidth(),
+                        it,
+                        onItemClicked = onItemClicked,
                     )
                 }
             }

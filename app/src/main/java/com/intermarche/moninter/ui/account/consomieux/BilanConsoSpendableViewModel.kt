@@ -19,13 +19,13 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.rxkotlin.plusAssign
-import java.util.Calendar
 import timber.log.Timber
+import java.util.Calendar
 
 class BilanConsoSpendableViewModelFactory(
     private val savingsUseCase: SavingsUseCase,
     private val storesManager: UserStoresManager,
-    private val userProfile: UserProfile
+    private val userProfile: UserProfile,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return BilanConsoSpendableViewModel(savingsUseCase, storesManager, userProfile) as T
@@ -35,7 +35,7 @@ class BilanConsoSpendableViewModelFactory(
 class BilanConsoSpendableViewModel(
     savingsUseCase: SavingsUseCase,
     storesManager: UserStoresManager,
-    private val userProfile: UserProfile
+    private val userProfile: UserProfile,
 ) : BilanConsoBaseViewModel(savingsUseCase, storesManager = storesManager) {
 
     val totalSpendable = ObservableString("")
@@ -82,10 +82,10 @@ class BilanConsoSpendableViewModel(
                                     actionRes = R.string.retry,
                                     onClick = { loadInfos() },
                                     isPrimary = true,
-                                    overrideLayout = R.layout.bilan_conso_empty_state_primary_action
-                                )
-                            )
-                        )
+                                    overrideLayout = R.layout.bilan_conso_empty_state_primary_action,
+                                ),
+                            ),
+                        ),
                     )
                 })
             getEcommerceStatus()

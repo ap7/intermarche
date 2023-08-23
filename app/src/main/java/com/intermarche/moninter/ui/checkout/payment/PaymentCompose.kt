@@ -40,11 +40,11 @@ import com.intermarche.moninter.ui.designsystem.utils.toNullableAnnotatedString
 fun PaymentScreen(
     state: PaymentViewModel.PaymentUIState,
     bottomSheetBehaviour: BottomSheetBehavior<View>,
-    dismissErrorStockChanged: () -> Unit
+    dismissErrorStockChanged: () -> Unit,
 ) {
     CheckoutFooter(
         state = state.footerUiState,
-        bottomSheetBehaviour = bottomSheetBehaviour
+        bottomSheetBehaviour = bottomSheetBehaviour,
     )
     state.apply {
         errorPaymentFallback?.let {
@@ -60,7 +60,7 @@ fun PaymentScreen(
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun PaymentFallbackDialog(
-    error: DialogUIState
+    error: DialogUIState,
 ) {
     error.apply {
         ItmDialogCustomContent(
@@ -73,12 +73,12 @@ fun PaymentFallbackDialog(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 24.dp)
+                        .padding(horizontal = 24.dp),
                 ) {
                     TextTitle2(
                         labelRes = R.string.payment_online_error_fallback_title,
                         textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(top = 16.dp)
+                        modifier = Modifier.padding(top = 16.dp),
                     )
                     TextContentMR(
                         labelString = error.messageString,
@@ -86,7 +86,7 @@ fun PaymentFallbackDialog(
                         labelAnnotatedString = error.messageAnnotatedString,
                         labelResData = error.messageResData,
                         textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(top = 16.dp)
+                        modifier = Modifier.padding(top = 16.dp),
                     )
                     ItmFilledButton(
                         labelString = primaryActionLabelString,
@@ -96,13 +96,13 @@ fun PaymentFallbackDialog(
                         onClick = primaryAction,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = 24.dp)
+                            .padding(top = 24.dp),
                     )
                     val secondaryLabel = toNullableAnnotatedString(
                         secondaryActionLabelString,
                         secondaryActionLabelRes,
                         secondaryActionLabelAnnotatedString,
-                        secondaryActionLabelResData
+                        secondaryActionLabelResData,
                     )
                     if (secondaryLabel != null && secondaryAction != null) {
                         ItmTextButton(
@@ -110,7 +110,7 @@ fun PaymentFallbackDialog(
                             onClick = secondaryAction!!,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(top = 8.dp)
+                                .padding(top = 8.dp),
                         )
                     }
                     formatSupportErrorCode()?.let {
@@ -121,11 +121,11 @@ fun PaymentFallbackDialog(
                             fontSize = 10.sp,
                             color = ItmColors.grey400,
                             textAlign = TextAlign.Center,
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
                         )
                     }
                 }
-            }
+            },
         )
     }
 }
@@ -135,7 +135,7 @@ fun PaymentMeansIllustration(modifier: Modifier = Modifier, @DrawableRes icons: 
     LazyRow(
         modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = spacedBy(4.dp)
+        horizontalArrangement = spacedBy(4.dp),
     ) {
         items(icons) {
             Image(painter = painterResource(id = it), contentDescription = "Payment Icon")

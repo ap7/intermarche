@@ -33,7 +33,7 @@ class BilanConsoProductByScoreActivity :
             source: Activity,
             score: ScoreLevel,
             dateSelected: BilanConsoDateSelected,
-            reportEntry: BilanConsoReportEntry?
+            reportEntry: BilanConsoReportEntry?,
         ) = source.intentFor<BilanConsoProductByScoreActivity>().apply {
             putExtra(SCORE_KEY_PARAM, score)
             putExtra(DATE_KEY_PARAM, dateSelected)
@@ -59,7 +59,7 @@ class BilanConsoProductByScoreActivity :
                 viewModel,
                 listenerDeleteAll,
                 listenerRetry,
-                listenerCellActions
+                listenerCellActions,
             )
         }
         viewModel.trackingScreen.observe(this) {
@@ -82,7 +82,7 @@ class BilanConsoProductByScoreActivity :
             viewModel.getProductsByScore(
                 it,
                 (intent.getSerializableExtra(DATE_KEY_PARAM) as BilanConsoDateSelected),
-                reportEntry
+                reportEntry,
             )
         }
     }
@@ -98,7 +98,7 @@ class BilanConsoProductByScoreActivity :
 
     private val listenerCellActions: (
         actions: CellProductActions,
-        cellProductModel: CellProductModel
+        cellProductModel: CellProductModel,
     ) -> Unit =
         { action, cellProductModel ->
             when (action) {
@@ -107,10 +107,12 @@ class BilanConsoProductByScoreActivity :
                         ProductDetailsActivity.createIntent(
                             this,
                             cellProductModel.product,
-                            null, null,
-                            null, null,
-                            ""
-                        )
+                            null,
+                            null,
+                            null,
+                            null,
+                            "",
+                        ),
                     )
                 }
                 CellProductActions.SHOPPING_LIST -> {
@@ -122,8 +124,8 @@ class BilanConsoProductByScoreActivity :
                             this,
                             AlternativesProductSource.INNIT,
                             cellProductModel.product,
-                            scoreTitle
-                        )
+                            scoreTitle,
+                        ),
                     )
                 }
                 else -> {

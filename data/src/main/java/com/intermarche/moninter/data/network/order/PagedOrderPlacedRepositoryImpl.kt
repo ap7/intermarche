@@ -19,7 +19,7 @@ import java.io.InputStream
 class PagedOrderPlacedRepositoryImpl(
     private val ordersPlacedApi: OrdersPlacedApi,
     private val gson: Gson,
-    val days: String
+    val days: String,
 ) : PagedOrderPlacedRepository {
 
     companion object {
@@ -31,13 +31,16 @@ class PagedOrderPlacedRepositoryImpl(
         nextPage: Int,
         size: Int,
         catalogTypes: List<CatalogType>,
-        orderStatus: List<String>?
+        orderStatus: List<String>?,
     ): Single<OrderPlacedPageResult> {
         return ordersPlacedApi.fetchPlacedOrderPage(
             accountId,
             OrderPlacedPageRequest(
-                page = nextPage, size = size, catalogTypes = catalogTypes, orderStatus = orderStatus
-            )
+                page = nextPage,
+                size = size,
+                catalogTypes = catalogTypes,
+                orderStatus = orderStatus,
+            ),
         ).map {
             it.toDomain(days)
         }
@@ -46,7 +49,7 @@ class PagedOrderPlacedRepositoryImpl(
     override suspend fun getOrderInfos(
         customerID: String,
         subOrderId: String,
-        days: String
+        days: String,
     ): Result<OrderPlacedV2Created> {
         return executeSafeApiCall {
             ordersPlacedApi.fetchMkpOrderDetailsOrderPage(customerID, subOrderId)
@@ -58,16 +61,18 @@ class PagedOrderPlacedRepositoryImpl(
     override suspend fun cancelMkpOrder(
         customerId: String,
         subOrderId: String,
-        items: List<Item>
+        items: List<Item>,
     ): Result<Unit> {
         val request = CancelMkpOrderRequest(
             items = items.map {
                 CancelMkpItemRequest(id = it.id, price = it.price, quantity = it.quantity)
-            }
+            },
         )
         return executeSafeApiResponse {
             ordersPlacedApi.cancelMkpOrder(
-                accountId = customerId, subOrderId = subOrderId, request = request
+                accountId = customerId,
+                subOrderId = subOrderId,
+                request = request,
             )
         }
     }
@@ -75,10 +80,12 @@ class PagedOrderPlacedRepositoryImpl(
     override suspend fun downloadMkpInvoice(
         customerId: String,
         subOrderId: String,
-        invoiceId: String
+        invoiceId: String,
     ): Result<InputStream> = executeSafeApiResponse {
         ordersPlacedApi.downloadMkpInvoice(
-            accountId = customerId, subOrderId = subOrderId, invoiceId = invoiceId
+            accountId = customerId,
+            subOrderId = subOrderId,
+            invoiceId = invoiceId,
         )
     }.mapCatching {
         it.byteStream()
@@ -86,7 +93,7 @@ class PagedOrderPlacedRepositoryImpl(
 
     override suspend fun confirmOrderReception(
         customerId: String,
-        subOrderId: String
+        subOrderId: String,
     ): Result<Unit> {
         return executeSafeApiCall {
             ordersPlacedApi.confirmOrderReception(customerId, subOrderId)
@@ -98,7 +105,9 @@ class PagedOrderPlacedRepositoryImpl(
                 } else {
                     it
                 }
-            } else it
+            } else {
+                it
+            }
         }
     }
 }

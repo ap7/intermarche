@@ -6,5 +6,5 @@ import com.google.gson.annotations.SerializedName
 @Keep
 data class LoyaltyActivationResponse(
     @SerializedName("code") val code: String,
-    @SerializedName("message") val message: String
+    @SerializedName("message") val message: String,
 )

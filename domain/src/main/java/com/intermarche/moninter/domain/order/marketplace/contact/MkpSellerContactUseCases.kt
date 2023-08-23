@@ -5,7 +5,7 @@ import com.intermarche.moninter.domain.UserProfile
 
 class MkpSellerContactUseCases(
     private val repository: MkpSellerContactRepository,
-    private val userProfile: UserProfile
+    private val userProfile: UserProfile,
 ) {
 
     suspend fun fetchUserDiscussionForOrder(orderId: String): Result<List<Discussion>> =
@@ -17,7 +17,7 @@ class MkpSellerContactUseCases(
         orderId: String,
         sellerId: String,
         subject: String,
-        message: String
+        message: String,
     ): Result<String> {
         return userProfile.getAuthProfile()?.accountId?.let {
             repository.sendMessage(
@@ -25,7 +25,7 @@ class MkpSellerContactUseCases(
                 orderId = orderId,
                 sellerId = sellerId,
                 subject = subject,
-                message = message
+                message = message,
             )
         } ?: Result.failure(NoAccountFound())
     }
@@ -35,7 +35,7 @@ class MkpSellerContactUseCases(
         sellerId: String,
         threadId: String,
         message: String,
-        subject: String
+        subject: String,
     ): Result<String> {
         return userProfile.getAuthProfile()?.accountId?.let {
             repository.sendMessage(
@@ -45,7 +45,7 @@ class MkpSellerContactUseCases(
                 threadId = threadId,
                 message = message,
                 subject = subject,
-                isReply = true
+                isReply = true,
             )
         } ?: Result.failure(NoAccountFound())
     }

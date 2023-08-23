@@ -31,16 +31,16 @@ import com.intermarche.moninter.ui.designsystem.molecules.ItmRatingGlobal
 @Composable
 fun MkpSellerOfferHeader(
     sellerInfo: SellerOfferUiData?,
-    onSellerOfferReviewClick: () -> Unit
+    onSellerOfferReviewClick: () -> Unit,
 ) {
     if (sellerInfo != null) {
         Column(
             modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             MkpSellerOfferBaseHeaderCompose(
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
-                sellerInfo = sellerInfo
+                sellerInfo = sellerInfo,
             )
             SecondaryOutlinedButtonBlack(
                 label = stringResource(id = R.string.mkp_seller_offer_know_more),
@@ -48,7 +48,7 @@ fun MkpSellerOfferHeader(
                 isLarge = true,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp)
+                    .padding(horizontal = 16.dp),
             )
             Spacer(modifier = Modifier.height(16.dp))
             ItmDivider()
@@ -60,7 +60,7 @@ fun MkpSellerOfferHeader(
 fun MkpSellerOfferBaseHeaderCompose(modifier: Modifier = Modifier, sellerInfo: SellerOfferUiData) {
     Column(
         modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         LoadImage(
             imageUrl = sellerInfo.image,
@@ -72,7 +72,7 @@ fun MkpSellerOfferBaseHeaderCompose(modifier: Modifier = Modifier, sellerInfo: S
             modifier = Modifier
                 .width(200.dp)
                 .aspectRatio(ratio = 1.33F)
-                .border(1.dp, ItmColors.outline, RoundedCornerShape(8.dp))
+                .border(1.dp, ItmColors.outline, RoundedCornerShape(8.dp)),
         )
         sellerInfo.rate?.let {
             ItmRatingGlobal(
@@ -80,23 +80,23 @@ fun MkpSellerOfferBaseHeaderCompose(modifier: Modifier = Modifier, sellerInfo: S
                 globalLabel = stringResource(
                     R.string.mkp_seller_offer_see_all_review,
                     sellerInfo.evaluationsCount,
-                    sellerInfo.formattedRate
+                    sellerInfo.formattedRate,
                 ),
                 modifier = Modifier
-                    .padding(top = 16.dp)
+                    .padding(top = 16.dp),
             )
         }
         sellerInfo.shippingCountry?.let {
             Row(
                 modifier = Modifier
                     .fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center
+                horizontalArrangement = Arrangement.Center,
             ) {
                 TextContentLR(labelRes = R.string.mkp_seller_country_shipping)
                 TextContentLB(
                     it,
                     modifier = Modifier
-                        .padding(horizontal = 2.dp)
+                        .padding(horizontal = 2.dp),
                 )
             }
         }

@@ -1,6 +1,6 @@
 package com.intermarche.moninter.featureflipping
 
-import com.intermarche.moninter.i_annotation.Feature
+import com.intermarche.moninter.iannotation.Feature
 import io.reactivex.Observable
 
 interface FeatureFlippingRepository {

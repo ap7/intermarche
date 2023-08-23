@@ -52,7 +52,7 @@ class StickersManualViewModelTest {
         val viewModel1 = StickersManualViewModel(
             parentViewModel,
             stickersUseCase,
-            false
+            false,
         )
         val viewModel2 =
             StickersManualViewModel(parentViewModel, stickersUseCase, true)
@@ -65,7 +65,7 @@ class StickersManualViewModelTest {
         assertEquals(R.string.stickers_manual_title, viewModel2.title)
         assertEquals(
             R.drawable.ic_arrow_back,
-            viewModel2.actionIcon
+            viewModel2.actionIcon,
         )
     }
 
@@ -103,16 +103,16 @@ class StickersManualViewModelTest {
                 listOf(
                     Data.mobileLandingItem.copy(type = HEADER_TITLE, value = "titre"),
                     Data.mobileLandingItem.copy(type = PARAGRAPH, value = "paragraph1"),
-                    Data.mobileLandingItem.copy(type = HEADER, value = "header1")
-                )
-            )
+                    Data.mobileLandingItem.copy(type = HEADER, value = "header1"),
+                ),
+            ),
         )
 
         // When
         viewModel = StickersManualViewModel(
             parentViewModel,
             stickersUseCase,
-            false
+            false,
         )
 
         // Then
@@ -120,7 +120,7 @@ class StickersManualViewModelTest {
         assertTrue(viewModel.sections.get(0) is StickersManualParagraphViewModel)
         assertEquals(
             "paragraph1",
-            (viewModel.sections.get(0) as StickersManualParagraphViewModel).text.get()
+            (viewModel.sections.get(0) as StickersManualParagraphViewModel).text.get(),
         )
 
         assertTrue(viewModel.sections.get(1) is StickersManualHeaderViewModel)

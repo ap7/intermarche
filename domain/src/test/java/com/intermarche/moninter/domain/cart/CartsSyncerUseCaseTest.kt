@@ -39,8 +39,11 @@ class CartsSyncerUseCaseTest {
 
     @Mock
     private lateinit var userStoreManager: UserStoresManager
+
     @Mock private lateinit var onlinePreferences: OnlinePreferences
+
     @Mock private lateinit var cartRepository: SyncingCartRepository
+
     @Mock lateinit var sharedPreferences: SharedPreferences
 
     lateinit var expectedStoreId: String
@@ -62,7 +65,7 @@ class CartsSyncerUseCaseTest {
             storeId: String,
             rcId: String?,
             anonymousCartId: String?,
-            cartSnapshot: CartSnapshot?
+            cartSnapshot: CartSnapshot?,
         ): Result<SynchronizedItems.FilledSynchronizedItems> = Result.failure(NotImplementedError())
 
         override suspend fun synchronizeCarts(
@@ -71,7 +74,7 @@ class CartsSyncerUseCaseTest {
             anonymousCartId: String?,
             valuationNeeded: Boolean,
             events: List<CartEvent>,
-            cartSnapshot: CartSnapshot?
+            cartSnapshot: CartSnapshot?,
         ): Result<SynchronizedItems.FilledSynchronizedItems> {
             if (synchronizeCatsCheckArgs) {
                 assertEquals(expectedStoreId, storeId)
@@ -90,19 +93,20 @@ class CartsSyncerUseCaseTest {
             storeId: String,
             rcId: String,
             anonymousCartId: String,
-            keepAuthenticatedCarts: Boolean
+            keepAuthenticatedCarts: Boolean,
         ): Result<SynchronizedItems.FilledSynchronizedItems> = Result.failure(NotImplementedError())
 
         override suspend fun deleteCarts(
             rcId: String,
-            sellerId: String?
+            sellerId: String?,
         ): Result<Unit> = Result.failure(NotImplementedError())
 
         override suspend fun deleteAnonymousCarts(
             anonymousCartId: String,
-            sellerId: String?
+            sellerId: String?,
         ): Result<Unit> = Result.failure(NotImplementedError())
     }
+
     @Mock private lateinit var cartsSyncerJobsRepository: CartsSyncerJobsRepository
 
     private val appScope: TestScope = TestScope()
@@ -135,7 +139,7 @@ class CartsSyncerUseCaseTest {
             appScope = appScope,
             syncer = syncer,
             backgroundDispatcher = testDispatcher,
-            exceptionReporter = mock()
+            exceptionReporter = mock(),
         )
     }
 
@@ -365,9 +369,9 @@ class CartsSyncerUseCaseTest {
         synchronizeCartsResponses[0].complete(
             Result.failure(
                 UnknownCartIdException(
-                    ServiceNotFoundException(null, null, Throwable())
-                )
-            )
+                    ServiceNotFoundException(null, null, Throwable()),
+                ),
+            ),
         )
         runCurrent()
 

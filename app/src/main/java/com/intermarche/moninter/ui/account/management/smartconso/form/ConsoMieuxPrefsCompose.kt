@@ -63,7 +63,7 @@ import com.intermarche.moninter.ui.smartconsoDesignSystem.SmartConsoTheme
 @Composable
 fun SmartConsoQuestionnaireActivity(
     viewModel: ConsoMieuxPrefsViewModel,
-    listener: (action: QuestionnaireActions) -> Unit
+    listener: (action: QuestionnaireActions) -> Unit,
 ) {
     val uiState = viewModel.formUiState.collectAsStateWithLifecycle()
 
@@ -73,7 +73,7 @@ fun SmartConsoQuestionnaireActivity(
         } else {
             uiState.value.bottomsheetData?.let { wording ->
                 val bottomSheetScaffoldState = rememberBottomSheetScaffoldState(
-                    bottomSheetState = BottomSheetState(BottomSheetValue.Expanded)
+                    bottomSheetState = BottomSheetState(BottomSheetValue.Expanded),
                 )
                 BottomSheetScaffold(
                     scaffoldState = bottomSheetScaffoldState,
@@ -82,28 +82,28 @@ fun SmartConsoQuestionnaireActivity(
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Absolute.spacedBy(16.dp),
-                            modifier = Modifier.padding(24.dp)
+                            modifier = Modifier.padding(24.dp),
                         ) {
                             Divider(
                                 color = outline,
                                 thickness = 4.dp,
-                                modifier = Modifier.width(80.dp)
+                                modifier = Modifier.width(80.dp),
                             )
                             Text(
                                 wording.first,
                                 style = ItmTextStyles.title2,
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Modifier.fillMaxWidth(),
                             )
                             TextContentLR(wording.second, modifier = Modifier.fillMaxWidth())
                         }
                     },
-                    sheetPeekHeight = 0.dp
+                    sheetPeekHeight = 0.dp,
                 ) {
                     SmartConsoQuestionnaireStep(
                         uiState.value,
                         form.steps[uiState.value.currentPosition],
                         uiState.value.answers,
-                        listener
+                        listener,
                     )
                 }
             }
@@ -112,7 +112,7 @@ fun SmartConsoQuestionnaireActivity(
                 uiState.value,
                 form.steps[uiState.value.currentPosition],
                 uiState.value.answers,
-                listener
+                listener,
             )
         }
     }
@@ -120,34 +120,34 @@ fun SmartConsoQuestionnaireActivity(
 
 @Composable
 fun SmartConsoQuestionnaireEnd(
-    listener: (action: QuestionnaireActions) -> Unit
+    listener: (action: QuestionnaireActions) -> Unit,
 ) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(ItmColors.blueGrey)
+            .background(ItmColors.blueGrey),
     ) {
         ItmCard(
             modifier = Modifier
                 .padding(16.dp)
                 .fillMaxWidth(),
-            withElevation = false
+            withElevation = false,
         ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Absolute.spacedBy(16.dp),
                 modifier = Modifier
                     .padding(24.dp)
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(rememberScrollState()),
             ) {
                 Text(
                     stringResource(R.string.score_finish_title),
-                    style = ItmTextStyles.title1
+                    style = ItmTextStyles.title1,
                 )
                 TextContentLR(labelRes = R.string.score_finish_desc_1)
                 Image(
                     painter = painterResource(id = R.drawable.img_innit_score_explanations),
-                    contentDescription = null
+                    contentDescription = null,
                 )
                 TextContentLR(labelRes = R.string.score_finish_desc_2)
             }
@@ -157,14 +157,14 @@ fun SmartConsoQuestionnaireEnd(
                 .fillMaxWidth()
                 .background(Color.White)
                 .padding(vertical = 16.dp, horizontal = 24.dp)
-                .align(Alignment.BottomCenter)
+                .align(Alignment.BottomCenter),
         ) {
             ItmFilledButton(
                 labelRes = R.string.score_finish_cta,
                 modifier = Modifier.fillMaxWidth(),
                 onClick = {
                     listener.invoke(QuestionnaireActions.ClickEnd)
-                }
+                },
             )
         }
     }
@@ -175,7 +175,7 @@ fun SmartConsoQuestionnaireStep(
     uiState: SmartConsoQuestionnaireUiState,
     step: ConsoMieuxFormStep,
     answers: List<Pair<Int, Any>>,
-    listener: (action: QuestionnaireActions) -> Unit
+    listener: (action: QuestionnaireActions) -> Unit,
 ) {
     val scrollState = rememberLazyListState()
     LaunchedEffect(
@@ -187,44 +187,44 @@ fun SmartConsoQuestionnaireStep(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(ItmColors.blueGrey)
+            .background(ItmColors.blueGrey),
     ) {
         LazyColumn(
             state = scrollState,
             modifier = Modifier
-                .align(Alignment.TopCenter)
+                .align(Alignment.TopCenter),
         ) {
             item {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(Color.White)
-                        .padding(horizontal = 24.dp, vertical = 16.dp)
+                        .padding(horizontal = 24.dp, vertical = 16.dp),
                 ) {
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(16.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
                     ) {
                         Text(
                             stringResource(
                                 id = R.string.score_form_step_title,
                                 uiState.currentPosition + 1,
-                                uiState.totalSteps
+                                uiState.totalSteps,
                             ),
-                            style = ItmTextStyles.title1
+                            style = ItmTextStyles.title1,
                         )
                         ItmCard(Modifier, false) {
                             LinearProgressIndicator(
                                 progress = uiState.stepProgression,
                                 color = InnitColors.extInnit,
-                                modifier = Modifier.height(8.dp)
+                                modifier = Modifier.height(8.dp),
                             )
                         }
                     }
                     TextContentLR(
                         step.category,
-                        color = InnitColors.extInnit
+                        color = InnitColors.extInnit,
                     )
                 }
                 step.tooltip?.let {
@@ -235,12 +235,12 @@ fun SmartConsoQuestionnaireStep(
                 Text(
                     step.title,
                     style = ItmTextStyles.title2,
-                    modifier = Modifier.padding(16.dp)
+                    modifier = Modifier.padding(16.dp),
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Column(
                     verticalArrangement = Arrangement.spacedBy(16.dp),
-                    modifier = Modifier.padding(horizontal = 16.dp)
+                    modifier = Modifier.padding(horizontal = 16.dp),
                 ) {
                     step.questions.forEach {
                         SmartConsoQuestionnaireQuestionBuilder(it, answers, listener)
@@ -254,12 +254,12 @@ fun SmartConsoQuestionnaireStep(
                 .fillMaxWidth()
                 .background(Color.White)
                 .padding(vertical = 16.dp, horizontal = 24.dp)
-                .align(Alignment.BottomCenter)
+                .align(Alignment.BottomCenter),
         ) {
             ItmCard(
                 modifier = Modifier.padding(4.dp),
                 withElevation = false,
-                containerColor = white
+                containerColor = white,
             ) {
                 ItmFilledButton(
                     labelRes = R.string.common_continue,
@@ -267,7 +267,7 @@ fun SmartConsoQuestionnaireStep(
                     enabled = uiState.nextAllowed,
                     onClick = {
                         listener.invoke(QuestionnaireActions.ClickNext)
-                    }
+                    },
                 )
             }
         }
@@ -278,11 +278,11 @@ fun SmartConsoQuestionnaireStep(
 fun SmartConsoQuestionnaireQuestionBuilder(
     question: SmartConsoPreferencesQuestion,
     answers: List<Pair<Int, Any>>,
-    listener: (action: QuestionnaireActions) -> Unit
+    listener: (action: QuestionnaireActions) -> Unit,
 ) {
     Column(
         verticalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = Modifier.padding(vertical = 8.dp)
+        modifier = Modifier.padding(vertical = 8.dp),
     ) {
         when (question.style) {
             SmartConsoPreferencesQuestionStyleType.DATEPICKER -> {
@@ -301,11 +301,12 @@ fun SmartConsoQuestionnaireQuestionBuilder(
                     onClick = {
                         listener.invoke(QuestionnaireActions.DateChanged(question))
                     },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 )
             }
             SmartConsoPreferencesQuestionStyleType.CHECKBOX,
-            SmartConsoPreferencesQuestionStyleType.RADIO -> {
+            SmartConsoPreferencesQuestionStyleType.RADIO,
+            -> {
                 Text(question.label, style = ItmTextStyles.contentLR)
                 question.answers?.forEach { answer ->
                     val selected = answers.contains(Pair(question.questionId, answer.answerId))
@@ -316,8 +317,8 @@ fun SmartConsoQuestionnaireQuestionBuilder(
                                 listener.invoke(
                                     QuestionnaireActions.AnswerClicked(
                                         question,
-                                        answer.answerId
-                                    )
+                                        answer.answerId,
+                                    ),
                                 )
                             })
                             TextContentLR(answer.label)
@@ -328,17 +329,17 @@ fun SmartConsoQuestionnaireQuestionBuilder(
                                     listener.invoke(
                                         QuestionnaireActions.AnswerClicked(
                                             question,
-                                            answer.answerId
-                                        )
+                                            answer.answerId,
+                                        ),
                                     )
                                 },
-                                modifier = Modifier.padding(vertical = 16.dp)
+                                modifier = Modifier.padding(vertical = 16.dp),
                             )
                             TextContentLR(answer.label, modifier = Modifier.padding(4.dp))
                         }
                     }, {
                         listener.invoke(
-                            QuestionnaireActions.AnswerClicked(question, answer.answerId)
+                            QuestionnaireActions.AnswerClicked(question, answer.answerId),
                         )
                     }, {
                         listener.invoke(QuestionnaireActions.InfosClicked(answer))
@@ -357,7 +358,7 @@ fun SmartConsoQuestionAnswerCard(
     content: @Composable () -> Unit,
     listener: () -> Unit,
     listenerInfos: () -> Unit,
-    selected: Boolean
+    selected: Boolean,
 ) {
     ItmOutlineCard(
         modifier = Modifier
@@ -369,12 +370,12 @@ fun SmartConsoQuestionAnswerCard(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(end = 16.dp)
+                .padding(end = 16.dp),
         ) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(end = 16.dp)
+                modifier = Modifier.padding(end = 16.dp),
             ) {
                 content.invoke()
             }
@@ -385,7 +386,7 @@ fun SmartConsoQuestionAnswerCard(
                     modifier = Modifier
                         .size(18.dp)
                         .align(Alignment.CenterEnd)
-                        .clickable { listenerInfos.invoke() }
+                        .clickable { listenerInfos.invoke() },
                 )
             }
         }
@@ -408,16 +409,16 @@ private val step = ConsoMieuxFormStep(
                 SmartConsoPreferencesQuestionAnswer(
                     1,
                     "Un homme",
-                    null
+                    null,
                 ),
                 SmartConsoPreferencesQuestionAnswer(
                     2,
                     "Une femme",
-                    null
-                )
+                    null,
+                ),
             ),
             SmartConsoPreferencesQuestionStyleType.RADIO,
-            false
+            false,
         ),
         SmartConsoPreferencesQuestion(
             2,
@@ -427,7 +428,7 @@ private val step = ConsoMieuxFormStep(
             2,
             emptyList(),
             SmartConsoPreferencesQuestionStyleType.DATEPICKER,
-            false
+            false,
         ),
         SmartConsoPreferencesQuestion(
             3,
@@ -439,18 +440,18 @@ private val step = ConsoMieuxFormStep(
                 SmartConsoPreferencesQuestionAnswer(
                     4,
                     "Les produits français",
-                    null
+                    null,
                 ),
                 SmartConsoPreferencesQuestionAnswer(
                     5,
                     "Les produits limitant l’impact sur l’environnement et la société",
-                    null
-                )
+                    null,
+                ),
             ),
             SmartConsoPreferencesQuestionStyleType.CHECKBOX,
-            false
+            false,
         ),
-    )
+    ),
 )
 
 @Preview
@@ -461,10 +462,10 @@ fun PreviewStepUnfilled() {
             SmartConsoQuestionnaireUiState(
                 currentPosition = 0,
                 totalSteps = 5,
-                stepProgression = 0.0f
+                stepProgression = 0.0f,
             ),
             step,
-            arrayListOf()
+            arrayListOf(),
         ) {
         }
     }
@@ -478,7 +479,7 @@ fun PreviewStepFilled() {
             SmartConsoQuestionnaireUiState(
                 currentPosition = 0,
                 totalSteps = 5,
-                stepProgression = 0.0f
+                stepProgression = 0.0f,
             ),
             step,
             arrayListOf(
@@ -486,7 +487,7 @@ fun PreviewStepFilled() {
                 Pair(2, "1989"),
                 Pair(3, 4),
                 Pair(3, 5),
-            )
+            ),
         ) {
         }
     }

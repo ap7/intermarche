@@ -20,7 +20,7 @@ class TimeSlotsFragment : BaseFragment() {
         private const val IS_IN_SINGLE_MODE_ARG = "IS_IN_SINGLE_MODE_ARG"
         fun newInstance(
             deliveryMethod: DeliveryMethod?,
-            isInSingleMode: Boolean
+            isInSingleMode: Boolean,
         ): TimeSlotsFragment {
             val bundle = Bundle()
             bundle.putParcelable(DELIVERY_METHOD_ARG, deliveryMethod)
@@ -42,7 +42,7 @@ class TimeSlotsFragment : BaseFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         return inflater.inflate(R.layout.time_slots_fragment, container, false)
     }
@@ -59,7 +59,7 @@ class TimeSlotsFragment : BaseFragment() {
             isInSingleMode = isInSingleMode,
             days = deliveryMethod.daysList,
             shippingExtraCostViewModel = ShippingExtraCostViewModel(deliveryMethod),
-            tagManager = tagManager
+            tagManager = tagManager,
         )
     }
 }

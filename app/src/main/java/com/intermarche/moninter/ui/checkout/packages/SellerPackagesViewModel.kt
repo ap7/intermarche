@@ -23,7 +23,7 @@ class SellerPackagesViewModel(
     private val seller: SynchronizedItems.CartSeller,
     mainViewModel: PackagesSellerMainViewModel,
     totalCommandUseCase: TotalCommandUseCase,
-    private val chooseDeliveryUseCase: ChooseDeliveryUseCase
+    private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
 ) : ViewModel(), LifecycleObserver {
     private val packages = chooseDeliveryUseCase.getSellerPackages(seller.id)
 
@@ -45,8 +45,8 @@ class SellerPackagesViewModel(
                 cartsCount = totalCommandUseCase.sellerCount,
                 price = seller.amount ?: 0.0,
                 productCount = totalCommandUseCase.getProductCount(seller.id),
-                clearCart = null
-            )
+                clearCart = null,
+            ),
         )
 
         packages.filter { !it.allowedShippingTypes.isNullOrEmpty() }.forEachIndexed { index, pack ->
@@ -58,8 +58,8 @@ class SellerPackagesViewModel(
                         SellerPackageProductItem(
                             label = cartItem.product.decorateLabel,
                             image = cartItem.product.imageUrl,
-                            quantity = packageItem.quantity
-                        )
+                            quantity = packageItem.quantity,
+                        ),
                     )
 
                     autoBindedViewModels.add(DividerViewHolder(colorBackground = R.color.outline))
@@ -86,15 +86,16 @@ class SellerPackagesViewModel(
                                 packageChosenMap.values.toList().let { chosenPacks ->
                                     chooseDeliveryUseCase.selectPackageShippingType(
                                         seller.id,
-                                        chosenPacks
+                                        chosenPacks,
                                     )
                                     onAllPackedPicked.postValue(chosenPacks.size == allItemsPackagesCount)
                                 }
                             }
 
                             mainViewModel.updateRecapItems()
-                        }, days = resources.getString(R.string.days)
-                    )
+                        },
+                        days = resources.getString(R.string.days),
+                    ),
                 )
                 autoBindedViewModels.add(DividerViewHolder(colorBackground = R.color.white))
             }

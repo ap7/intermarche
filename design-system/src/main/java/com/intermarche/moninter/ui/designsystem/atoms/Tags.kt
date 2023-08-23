@@ -247,7 +247,7 @@ fun TagGasPrice(
         textColor = ItmColors.white,
         modifier = modifier,
         hasMoreInfos = hasMoreInfos,
-        textAlign = TextAlign.Center
+        textAlign = TextAlign.Center,
     )
 }
 
@@ -272,14 +272,13 @@ private fun Tag(
         Box(
             modifier = tagModifier.padding(start = 8.dp, end = 4.dp),
         ) {
-
             Text(
                 modifier = Modifier
                     .align(Alignment.CenterStart)
                     .padding(end = 24.dp),
                 text = text,
                 color = textColor,
-                style = ItmTextStyles.buttonM
+                style = ItmTextStyles.buttonM,
             )
             Icon(
                 painterResource(id = R.drawable.ic_information_filled),
@@ -287,7 +286,7 @@ private fun Tag(
                 tint = textColor,
                 modifier = Modifier
                     .align(Alignment.CenterEnd)
-                    .size(16.dp)
+                    .size(16.dp),
             )
         }
     } else {
@@ -296,7 +295,7 @@ private fun Tag(
             color = textColor,
             style = ItmTextStyles.buttonM,
             textAlign = textAlign,
-            modifier = tagModifier.padding(horizontal = 12.dp)
+            modifier = tagModifier.padding(horizontal = 12.dp),
         )
     }
 }
@@ -307,7 +306,7 @@ private fun PreviewTagFilleds() {
     MonInterTheme {
         Column(
             verticalArrangement = Arrangement.spacedBy(16.dp),
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(16.dp),
         ) {
             TagPositive("Positive", hasMoreInfos = true)
             TagWarning("Warning", hasMoreInfos = true)
@@ -326,7 +325,7 @@ private fun PreviewTagLightens() {
     MonInterTheme {
         Column(
             verticalArrangement = Arrangement.spacedBy(16.dp),
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(16.dp),
         ) {
             TagLightenPositive("Positive")
             TagLightenWarning("Warning")

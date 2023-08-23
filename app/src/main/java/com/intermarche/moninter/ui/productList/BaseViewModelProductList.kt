@@ -11,10 +11,10 @@ import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.addPage
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE
-import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES
-import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_SHOP
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
+import com.intermarche.moninter.domain.advertisement.LuckyCartPageType
+import com.intermarche.moninter.domain.advertisement.LuckyCartPageType.PAGE_CATEGORIES
+import com.intermarche.moninter.domain.advertisement.LuckyCartPageType.PAGE_SHOP
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -61,7 +61,6 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.rxkotlin.subscribeBy
 import io.reactivex.subjects.BehaviorSubject
-import java.util.Locale
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -70,6 +69,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import java.util.Locale
 
 @Suppress("LongParameterList", "TooManyFunctions")
 open class BaseViewModelProductList(
@@ -90,7 +90,7 @@ open class BaseViewModelProductList(
     private val getShopUseCase: GetShopUseCase,
     private val consentManager: ConsentManager,
     private val endCapUseCase: EndCapUseCase? = null,
-    private val winePartnerProvider: WinePartnerProvider? = null
+    private val winePartnerProvider: WinePartnerProvider? = null,
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext),
     FiltrableProductListUseCase {
     /**
@@ -142,8 +142,8 @@ open class BaseViewModelProductList(
             is State.Success -> RequestState.Success(
                 ProductsFilters(
                     filters = it.data.filters,
-                    totalProductCount = it.data.totalProductCount
-                )
+                    totalProductCount = it.data.totalProductCount,
+                ),
             )
             is State.Loading -> RequestState.Loading()
             is State.Error -> RequestState.Error(it.throwable)
@@ -175,7 +175,7 @@ open class BaseViewModelProductList(
                         productListRepository.getProductByQuery(
                             store.id,
                             query = query,
-                            withCache = withSearchCache.get()
+                            withCache = withSearchCache.get(),
                         ).flatMap { productList ->
                             val isValid = query.canFetchEndCapProducts()
                             if (isValid && endCapUseCase != null) {
@@ -183,7 +183,7 @@ open class BaseViewModelProductList(
                                     storeId = store.id,
                                     familyId = query.categoryId as Int,
                                     eans = productList.products.take(FIRST_TWO_EAN)
-                                        .mapNotNull { it.ean13 }
+                                        .mapNotNull { it.ean13 },
                                 ).onErrorReturn { emptyList() }
                                     .map { products ->
                                         _endCapProductsFlow.update { products }
@@ -203,7 +203,7 @@ open class BaseViewModelProductList(
                             tagManager.tagProductList(
                                 productList.products,
                                 lastProductList.totalPageCount,
-                                shoppingCart
+                                shoppingCart,
                             )
                             onProductListUpdated(productList = productList)
                         }
@@ -223,7 +223,9 @@ open class BaseViewModelProductList(
                                     val selectedFiltersCount =
                                         filters.count { it.state == Query.FilterState.SELECTED } +
                                             if (itmOnly) 1 else 0
-                                    val showFilter = if (selectedFiltersCount > 0) true else {
+                                    val showFilter = if (selectedFiltersCount > 0) {
+                                        true
+                                    } else {
                                         productList.size > MIN_PRODUCTS_TO_SHOW_FILTER
                                     }
                                     val refineState = if (!showFilter) {
@@ -235,7 +237,7 @@ open class BaseViewModelProductList(
                                                 filtersFabState.value as?
                                                     RefineFABState.RefineAvailable
                                                 )?.expanded
-                                                ?: true
+                                                ?: true,
                                         )
                                     }
                                     filtersFabState.postValue(refineState)
@@ -247,7 +249,7 @@ open class BaseViewModelProductList(
                                         lastPageIndex = productList.lastPageIndex,
                                         containsAlcohol = productList.containsAlcohol,
                                         totPageCount = productList.totalPageCount,
-                                        redirectionShopId = productList.redirectionShopId
+                                        redirectionShopId = productList.redirectionShopId,
                                     )
                                 }
                         }
@@ -260,7 +262,7 @@ open class BaseViewModelProductList(
                 .subscribeBy(
                     onError = productListSubject::onError,
                     onNext = productListSubject::onNext,
-                    onComplete = productListSubject::onComplete
+                    onComplete = productListSubject::onComplete,
                 )
         }
 
@@ -274,7 +276,7 @@ open class BaseViewModelProductList(
                         imageUrl = contributionMedia.imageUrl,
                         uri = uri,
                         trackingLabel = tile.label,
-                        type = tile.type
+                        type = tile.type,
                     )
                 }
             }
@@ -286,27 +288,26 @@ open class BaseViewModelProductList(
         modeFilter = initialFilterMode
     }
 
-    private fun handleShopRedirection(productListResult: ProductListResult):
-        Observable<ProductListResult> {
+    private fun handleShopRedirection(productListResult: ProductListResult): Observable<ProductListResult> {
         return productListResult.redirectionShopId?.let {
             getShopUseCase.execute(it, null)
                 .map { shop ->
                     if (shop.defaultCategoryProducts.isNotEmpty()) {
                         productListResult.copy(
-                            redirectionShop = shop
+                            redirectionShop = shop,
                         )
                     } else {
                         productListResult.copy(
                             products = emptyList(),
                             redirectionShop = null,
-                            redirectionShopId = null
+                            redirectionShopId = null,
                         )
                     }
                 }.onErrorReturn {
                     productListResult.copy(
                         products = emptyList(),
                         redirectionShop = null,
-                        redirectionShopId = null
+                        redirectionShopId = null,
                     )
                 }.toObservable()
         } ?: Observable.just(productListResult)
@@ -314,7 +315,7 @@ open class BaseViewModelProductList(
 
     fun setCategory(
         shopId: String,
-        categoryId: String
+        categoryId: String,
     ) {
         isShop = true
         val filterMode = modeFilter
@@ -325,13 +326,15 @@ open class BaseViewModelProductList(
         if (currentQueryParams is InValidQueryParams) {
             currentQueryParams = QueryParamsShop(
                 shopId = shopId,
-                categoryId = categoryId
+                categoryId = categoryId,
             )
         } else {
             if (currentQueryParams is QueryParamsShop) {
                 if (shopId == currentQueryParams.shopId &&
                     categoryId == currentQueryParams.categoryId
-                ) return
+                ) {
+                    return
+                }
                 currentQueryParams.shopId = shopId
                 currentQueryParams.categoryId = categoryId
             }
@@ -348,7 +351,7 @@ open class BaseViewModelProductList(
         var currentQueryParams = queryParams.value
         if (currentQueryParams is InValidQueryParams) {
             currentQueryParams = QueryParamsProducts(
-                categoryId = categoryId
+                categoryId = categoryId,
             )
             queryParams.accept(currentQueryParams)
         }
@@ -360,7 +363,7 @@ open class BaseViewModelProductList(
         if (currentQueryParams is InValidQueryParams) {
             currentQueryParams =
                 QueryParamsSearch(
-                    searchText = query
+                    searchText = query,
                 )
             queryParams.accept(currentQueryParams)
         } else {
@@ -455,15 +458,21 @@ open class BaseViewModelProductList(
 
     open fun loadLuckyCartBanner(categoryId: String): Single<LuckyCartAd> {
         val pair = if (isShop) {
-            if (isPromotionsById(categoryId)) Pair(
-                LUCKY_CART_PAGE_TYPE.PAGE_DISCOUNT,
-                null
-            ) else Pair(PAGE_SHOP, categoryId)
-        } else Pair(PAGE_CATEGORIES, categoryId)
+            if (isPromotionsById(categoryId)) {
+                Pair(
+                    LuckyCartPageType.PAGE_DISCOUNT,
+                    null,
+                )
+            } else {
+                Pair(PAGE_SHOP, categoryId)
+            }
+        } else {
+            Pair(PAGE_CATEGORIES, categoryId)
+        }
         return luckyCartUseCase.getLuckyCartAd(
             pair.first,
             pair.second,
-            consent = consentManager.checkVendor(Vendors.Lucky_cart)
+            consent = consentManager.checkVendor(Vendors.LUCKY_CART),
         )
     }
 
@@ -479,13 +488,13 @@ open class BaseViewModelProductList(
         viewModelScope.launch(backgroundDispatcher) {
             if (winePartnerProvider == null) {
                 exceptionReporter.reportException(
-                    WineProposalFatalException("WineProposal update requested but not injected!")
+                    WineProposalFatalException("WineProposal update requested but not injected!"),
                 )
             } else {
                 val currentWineProposal: WineProposalUiData? = when (config) {
                     is ShelfWineConfig -> winePartnerProvider.fetchWineProposal(
                         idCategory = config.idCategory,
-                        idFamille = config.idFamille
+                        idFamille = config.idFamille,
                     )
 
                     is ShopWineConfig -> winePartnerProvider.fetchWineProposal(idShop = config.shopId)

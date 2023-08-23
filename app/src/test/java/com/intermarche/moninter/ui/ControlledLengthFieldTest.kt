@@ -14,7 +14,7 @@ class ControlledLengthFieldTest {
         // Given
         val field = ControlledLengthField(
             minLength = 5,
-            minLengthMessage = tooShortError
+            minLengthMessage = tooShortError,
         )
         val required = true
         val text = "1234"
@@ -32,7 +32,7 @@ class ControlledLengthFieldTest {
         // Given
         val field = ControlledLengthField(
             minLength = 5,
-            minLengthMessage = tooShortError
+            minLengthMessage = tooShortError,
         )
         val required = false
         val text = "1234"
@@ -50,7 +50,7 @@ class ControlledLengthFieldTest {
         // Given
         val field = ControlledLengthField(
             minLength = 5,
-            minLengthMessage = tooShortError
+            minLengthMessage = tooShortError,
         )
         val required = true
         val text = "12345"
@@ -67,7 +67,7 @@ class ControlledLengthFieldTest {
         // Given
         val field = ControlledLengthField(
             maxLength = 5,
-            maxLengthMessage = tooLongError
+            maxLengthMessage = tooLongError,
         )
         val required = true
         val text = "123456"
@@ -85,7 +85,7 @@ class ControlledLengthFieldTest {
         // Given
         val field = ControlledLengthField(
             maxLength = 5,
-            maxLengthMessage = tooLongError
+            maxLengthMessage = tooLongError,
         )
         val required = false
         val text = "123456"
@@ -103,7 +103,7 @@ class ControlledLengthFieldTest {
         // Given
         val field = ControlledLengthField(
             maxLength = 5,
-            maxLengthMessage = tooLongError
+            maxLengthMessage = tooLongError,
         )
         val required = true
         val text = "12345"
@@ -122,7 +122,7 @@ class ControlledLengthFieldTest {
             minLength = 5,
             minLengthMessage = tooShortError,
             maxLength = 10,
-            maxLengthMessage = tooLongError
+            maxLengthMessage = tooLongError,
         )
         val required = true
         val text = "1234"
@@ -142,7 +142,7 @@ class ControlledLengthFieldTest {
             minLength = 5,
             minLengthMessage = tooShortError,
             maxLength = 10,
-            maxLengthMessage = tooLongError
+            maxLengthMessage = tooLongError,
         )
         val required = true
         val text = "12345678"

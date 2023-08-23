@@ -29,7 +29,7 @@ class NetworkProductSearchRepositoryTest {
             cacheSearch = mock(),
             cacheUsualProducts = mock(),
             scoreLevelsRepository = scoreLevelsRepository,
-            trackingContextCollector = mock()
+            trackingContextCollector = mock(),
         )
         data = Data()
         FeatureFlippingLocal.init(mock())
@@ -42,8 +42,8 @@ class NetworkProductSearchRepositoryTest {
         given(
             api.search(
                 any(),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(Single.create<ProductsSearchResponseJson> { emitter -> emitter.onSuccess(data.json.response) })
         given(scoreLevelsRepository.getScoreLevels()).willReturn(Single.just(emptyList()))
         // Then
@@ -60,9 +60,9 @@ class NetworkProductSearchRepositoryTest {
         given(api.usualProducts(any())).willReturn(
             Single.create<List<ProductJson>> { emitter ->
                 emitter.onSuccess(
-                    data.json.usualProductsResponse
+                    data.json.usualProductsResponse,
                 )
-            }
+            },
         )
         // Then
         repository.usualProducts("accountId", store = Optional())

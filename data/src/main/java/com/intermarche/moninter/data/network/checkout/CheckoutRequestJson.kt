@@ -43,7 +43,7 @@ data class CheckoutRequestJson(
     @SerializedName("storeId") val storeId: String?,
     @SerializedName("carts") val carts: List<CartJson>?,
     @SerializedName("paymentType") val paymentType: String? = null,
-    @SerializedName("customerInfos") val customerInfosJson: CustomerInfoJson? = null
+    @SerializedName("customerInfos") val customerInfosJson: CustomerInfoJson? = null,
 ) {
 
     companion object {
@@ -53,7 +53,7 @@ data class CheckoutRequestJson(
                 amount = shoppingCartJson.amount,
                 numberItems = shoppingCartJson.numberItems,
                 storeId = storeId,
-                carts = shoppingCartJson.carts?.map { it.toCheckoutCartJson() }
+                carts = shoppingCartJson.carts?.map { it.toCheckoutCartJson() },
             )
     }
 
@@ -65,8 +65,8 @@ data class CheckoutRequestJson(
         @SerializedName("itemsNumber") val numberItems: Int,
         @SerializedName("seller") val seller: CartSellerJson,
         @SerializedName("delivery") val delivery:
-            RequestDeliveryJson? = null, // TODO 20211123 : deprecated ?
-        @SerializedName("acceptSubstitution") val acceptSubstitution: Boolean? = null
+        RequestDeliveryJson? = null, // TODO 20211123 : deprecated ?
+        @SerializedName("acceptSubstitution") val acceptSubstitution: Boolean? = null,
     ) {
 
         @Keep
@@ -78,11 +78,11 @@ data class CheckoutRequestJson(
             @SerializedName("amount") val amount: Double,
             @SerializedName("acceptSubstitution") val acceptSubstitution: Boolean?,
             @SerializedName("comment") val comment: String?,
-            @SerializedName("modificationDate") val modificationDate: ZonedDateTime?
+            @SerializedName("modificationDate") val modificationDate: ZonedDateTime?,
         ) {
             @Keep
             data class ItemInfoJson(
-                @SerializedName("avantages") val benefits: List<BenefitJson>?
+                @SerializedName("avantages") val benefits: List<BenefitJson>?,
             )
         }
 
@@ -96,9 +96,9 @@ data class CheckoutRequestJson(
             @SerializedName("deliveryProviderId") val deliveryProviderId: String? = null,
             // Créneaux
             @SerializedName("deliveryTimeSlotEndDateTime") val deliveryTimeSlotEndDateTime:
-                ZonedDateTime? = null,
+            ZonedDateTime? = null,
             @SerializedName("deliveryTimeSlotStartDateTime") val deliveryTimeSlotStartDateTime:
-                ZonedDateTime? = null,
+            ZonedDateTime? = null,
             // type
             @SerializedName("deliveryType") val deliveryType: DeliveryType?,
             // delivery instructions
@@ -121,15 +121,15 @@ data class CheckoutRequestJson(
             @SerializedName("timeSlotId") val timeSlotId: Int?,
             // delivery provider id
             @SerializedName("homeDeliveryDetails") val homeDeliveryDetails:
-                HomeDeliveryDetails? = null,
+            HomeDeliveryDetails? = null,
             // Bond d'achat
-            @SerializedName("userCreditNote") val userCreditNote: Boolean? = null
+            @SerializedName("userCreditNote") val userCreditNote: Boolean? = null,
         ) : RequestDeliveryJson()
 
         @Keep
         data class MkpDeliveryJson(
             @SerializedName("catalog") val catalog: CatalogType?,
-            @SerializedName("packages") val packages: List<PackageJson>?
+            @SerializedName("packages") val packages: List<PackageJson>?,
         ) : RequestDeliveryJson() {
             // package for each item
             @Keep
@@ -142,7 +142,7 @@ data class CheckoutRequestJson(
                 @SerializedName("leadTimeToShip") val leadTimeToShip: Int?,
                 // item quantity
                 @SerializedName("quantity") val quantity: Int,
-                @SerializedName("selectedShippingType") val selectedShippingType: ShippingTypeEnum?
+                @SerializedName("selectedShippingType") val selectedShippingType: ShippingTypeEnum?,
             )
         }
 
@@ -150,7 +150,7 @@ data class CheckoutRequestJson(
         @Keep
         data class HomeDeliveryDetails(
             @SerializedName("deliveryProviderId") val deliveryProviderId: String?,
-            @SerializedName("deliveryProviderSlots") val deliveryProviderSlots: String?
+            @SerializedName("deliveryProviderSlots") val deliveryProviderSlots: String?,
         )
 
         @Keep
@@ -164,7 +164,7 @@ data class CheckoutRequestJson(
         @SerializedName("email") val email: String?,
         @SerializedName("civility") val civility: String?,
         @SerializedName("id") val id: String?,
-        @SerializedName("rcuId") val rcuId: String?
+        @SerializedName("rcuId") val rcuId: String?,
     )
 }
 
@@ -173,7 +173,7 @@ private fun ShoppingCartJson.CartJson.toCheckoutCartJson(): CartJson = CartJson(
     cartType = cartType,
     amount = amount,
     numberItems = numberItems,
-    seller = seller
+    seller = seller,
 )
 
 fun CheckoutData.toCheckoutRequest(
@@ -185,16 +185,16 @@ fun CheckoutData.toCheckoutRequest(
     deliveries.itmDeliveryMethods?.let {
         carts.add(
             it.cart.toCartJson(
-                delivery = createItmDeliveryModel(this)
-            )
+                delivery = createItmDeliveryModel(this),
+            ),
         )
     }
 
     deliveries.mkpDeliveries?.forEach {
         carts.add(
             it.cart.toCartJson(
-                delivery = createMkpDeliveryModel(it.cart.seller.id, this)
-            )
+                delivery = createMkpDeliveryModel(it.cart.seller.id, this),
+            ),
         )
     }
 
@@ -205,7 +205,7 @@ fun CheckoutData.toCheckoutRequest(
         storeId = storeId,
         carts = carts,
         customerInfosJson = customerInfo?.toJson(),
-        paymentType = paymentType?.toJson()
+        paymentType = paymentType?.toJson(),
     )
 }
 
@@ -217,7 +217,7 @@ private fun SynchronizedItems.Cart.toCartJson(delivery: CartJson.RequestDelivery
         seller = CartSellerJson(seller.id, seller.name ?: ""),
         products = items.map { it.toInfoProductRequestJson() },
         delivery = delivery,
-        acceptSubstitution = acceptsSubstitution
+        acceptSubstitution = acceptsSubstitution,
     )
 }
 
@@ -229,7 +229,7 @@ private fun ShoppingCart.Item.toInfoProductRequestJson() = CartJson.ItemJson(
     amount = price,
     acceptSubstitution = acceptsSubstitution,
     comment = comment,
-    modificationDate = modificationDate ?: now()
+    modificationDate = modificationDate ?: now(),
 )
 
 private fun ItemJson.toCheckoutItem() = CartJson.ItemJson(
@@ -240,14 +240,14 @@ private fun ItemJson.toCheckoutItem() = CartJson.ItemJson(
     amount = amount ?: 0.0,
     acceptSubstitution = acceptsSubstitution,
     comment = comment,
-    modificationDate = modificationDate
+    modificationDate = modificationDate,
 )
 
 fun CartSnapshot?.toJson(
     storeId: String,
     gson: Gson,
     customerInfo: CustomerInfo? = null,
-    checkoutData: CheckoutData? = null
+    checkoutData: CheckoutData? = null,
 ) = CheckoutRequestJson(
     lastSynchronizedDate = this?.lastSyncDate,
     amount = this?.price,
@@ -256,16 +256,16 @@ fun CartSnapshot?.toJson(
     carts = this?.syncedItems?.toCartsJson(
         gson,
         checkoutData,
-        acceptSubstitution = acceptSubstitution
+        acceptSubstitution = acceptSubstitution,
     ),
     customerInfosJson = customerInfo?.toJson(),
-    paymentType = checkoutData?.paymentType?.toJson()
+    paymentType = checkoutData?.paymentType?.toJson(),
 )
 
 private fun List<SnapshotItem>.toCartsJson(
     gson: Gson,
     checkoutData: CheckoutData? = null,
-    acceptSubstitution: Boolean? = null
+    acceptSubstitution: Boolean? = null,
 ): List<CartJson> {
     val listOfCarts = mutableListOf<CartJson>()
     val sellersList = this.mapNotNull { it.sellerId }.toSet()
@@ -279,7 +279,7 @@ private fun List<SnapshotItem>.toCartsJson(
                 seller = CartSellerJson(
                     sellerId,
                     sellerItemsList.firstOrNull()?.sellerName
-                        ?: ""
+                        ?: "",
                 ),
                 products = sellerItemsList.map { it.toJson(gson) },
                 delivery = when {
@@ -293,8 +293,8 @@ private fun List<SnapshotItem>.toCartsJson(
                         createMkpDeliveryModel(sellerId, checkoutData)
                     }
                 },
-                acceptSubstitution = acceptSubstitution
-            )
+                acceptSubstitution = acceptSubstitution,
+            ),
         )
     }
     return listOfCarts
@@ -308,7 +308,7 @@ fun SnapshotItem.toJson(gson: Gson) = CartJson.ItemJson(
     amount = price,
     acceptSubstitution = acceptSubstitution,
     comment = comment,
-    modificationDate = modificationDate
+    modificationDate = modificationDate,
 )
 
 private fun toItemInfoJson(benefitsJson: String?): ItemInfoJson {
@@ -326,7 +326,7 @@ private fun createMkpDeliveryModel(sellerId: String, checkoutData: CheckoutData)
         catalog = CatalogType.MKP,
         packages = checkoutData.getPickedPackages(sellerId)?.flatMap {
             it.toMkpPackageJson()
-        }
+        },
     )
 }
 
@@ -337,7 +337,7 @@ private fun SynchronizedItems.Delivery.Package.toMkpPackageJson(): List<PackageJ
             CatalogType.MKP,
             leadTimeToShip,
             packageItem.quantity,
-            pickedShippingType?.type
+            pickedShippingType?.type,
         )
     }
 }
@@ -353,7 +353,9 @@ private fun createItmDeliveryModel(checkoutData: CheckoutData): ItmDeliveryJson?
         deliveryType = checkoutData.getMethod()?.deliveryType,
         depositDelivery = if (checkoutData.isDeliveryInstructionsOn) {
             checkoutData.deliveryInstructions
-        } else null,
+        } else {
+            null
+        },
         discountCode = checkoutData.usedDiscount?.code,
         loyaltyAmountToApply = checkoutData.usedLoyalty,
         needBag = checkoutData.needBag ?: true,
@@ -362,14 +364,14 @@ private fun createItmDeliveryModel(checkoutData: CheckoutData): ItmDeliveryJson?
         smsInfos = SmsInfosJson(
             checkoutData.isDeliveryConfirmationOn
                 ?: false,
-            checkoutData.phoneNumber
+            checkoutData.phoneNumber,
         ),
         timeSlotId = checkoutData.getSlot()?.id,
         homeDeliveryDetails = HomeDeliveryDetails(
             checkoutData.chosenDeliveryProviderId,
-            checkoutData.getChosenProvider()?.privateData
+            checkoutData.getChosenProvider()?.privateData,
         ),
-        userCreditNote = checkoutData.useVouchers
+        userCreditNote = checkoutData.useVouchers,
     )
 }
 
@@ -378,8 +380,8 @@ data class SmsInfosJson(
     @SerializedName("optinSMS") val optin: Boolean,
     @SerializedName(
         "numeroTelephoneSms",
-        alternate = ["mobilePhoneNumber"]
-    ) val phoneNumber: String?
+        alternate = ["mobilePhoneNumber"],
+    ) val phoneNumber: String?,
 )
 
 private fun CustomerInfo.toJson() = CustomerInfoJson(
@@ -388,7 +390,7 @@ private fun CustomerInfo.toJson() = CustomerInfoJson(
     email = email,
     civility = civility,
     id = id,
-    rcuId = rcuId
+    rcuId = rcuId,
 )
 
 internal fun DeliveryMethod.PaymentOption.Type.toJson(): String = when (this) {

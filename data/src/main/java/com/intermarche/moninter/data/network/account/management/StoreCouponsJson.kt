@@ -9,7 +9,7 @@ data class StoreCouponsJson(
     @SerializedName("pdv") val store: CouponStoreJson,
     @SerializedName("dateLimite") val expirationDate: ZonedDateTime,
     @SerializedName("montantTotalActifs") val totalActiveAmount: Double,
-    @SerializedName("bonsAchat") val coupons: List<CouponJson>
+    @SerializedName("bonsAchat") val coupons: List<CouponJson>,
 )
 
 @Keep
@@ -25,7 +25,7 @@ data class CouponJson(
     @SerializedName("motif") val motive: String?,
     @SerializedName("statut") val status: String,
     @SerializedName("type") val type: String,
-    @SerializedName("typeLivraison") val deliveryMode: String?
+    @SerializedName("typeLivraison") val deliveryMode: String?,
 )
 
 @Keep
@@ -33,5 +33,5 @@ data class CouponStoreJson(
     @SerializedName("enseigne") val name: String,
     @SerializedName("idPdv") val id: String,
     @SerializedName("ville") val cityName: String,
-    @SerializedName("vocation") val vocation: String
+    @SerializedName("vocation") val vocation: String,
 )

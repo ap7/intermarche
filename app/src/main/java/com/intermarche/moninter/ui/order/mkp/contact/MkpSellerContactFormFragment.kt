@@ -54,22 +54,22 @@ class MkpSellerContactFormFragment : BaseFragment() {
                     sellerId = args.sellerId,
                     subject = it.contactState.subject,
                     message = it.contactState.message,
-                    threadId = args.threadId
+                    threadId = args.threadId,
                 )
             }
             is ContactFormAction.ShowErrorDialog -> showSendMessageErrorDialog()
             is ContactFormAction.ChangeSubject -> mkpSellerContactFormViewModel.updateSubject(
-                it.subject
+                it.subject,
             )
             is ContactFormAction.ChangeMessage -> mkpSellerContactFormViewModel.updateMessage(
-                it.message
+                it.message,
             )
             is ContactFormAction.ShowCreatedDiscussionDetail -> {
                 val directions =
                     MkpSellerContactFormFragmentDirections.fromSendMessageToDiscussionDetail(
                         orderId = args.orderId,
                         threadId = it.threadId,
-                        sellerId = args.sellerId
+                        sellerId = args.sellerId,
                     )
                 activityViewModel.load()
                 findNavController().navigate(directions)
@@ -85,8 +85,8 @@ class MkpSellerContactFormFragment : BaseFragment() {
                 setTitle(getString(R.string.order_mkp_contact_seller_network_error_dialog_title))
                 setMessage(
                     getString(
-                        R.string.order_mkp_contact_seller_network_error_dialog_message
-                    )
+                        R.string.order_mkp_contact_seller_network_error_dialog_message,
+                    ),
                 )
                 setPositiveButton(getString(R.string.ok)) { dialog, _ ->
                     dialog.dismiss()
@@ -101,14 +101,14 @@ class MkpSellerContactFormFragment : BaseFragment() {
             setTitle(getString(R.string.order_mkp_contact_seller_back_pressed_error_dialog_title))
             setMessage(
                 getString(
-                    R.string.order_mkp_contact_seller_back_pressed_error_dialog_message
-                )
+                    R.string.order_mkp_contact_seller_back_pressed_error_dialog_message,
+                ),
             )
             setPositiveButton(
                 getString(
                     R.string
-                        .order_mkp_contact_seller_back_pressed_error_dialog_message_positive_button
-                )
+                        .order_mkp_contact_seller_back_pressed_error_dialog_message_positive_button,
+                ),
             ) { dialog, _ ->
                 dialog.dismiss()
                 navigateBackWithNavControllerOrCloseHostActivity()
@@ -116,8 +116,8 @@ class MkpSellerContactFormFragment : BaseFragment() {
             setNegativeButton(
                 getString(
                     R.string
-                        .order_mkp_contact_seller_back_pressed_error_dialog_message_negative_button
-                )
+                        .order_mkp_contact_seller_back_pressed_error_dialog_message_negative_button,
+                ),
             ) { dialog, _ ->
                 dialog.dismiss()
             }
@@ -127,7 +127,7 @@ class MkpSellerContactFormFragment : BaseFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         injector.appComponent().inject(this)
         return ComposeView(requireContext()).apply {
@@ -136,12 +136,12 @@ class MkpSellerContactFormFragment : BaseFragment() {
                     isReplyFlow = args.threadId != null,
                     subject = args.subject ?: resources.getString(
                         R.string.order_mkp_contact_seller_default_subject,
-                        args.orderId
-                    )
+                        args.orderId,
+                    ),
                 )
                 ContactFormScreen(
                     viewModel = mkpSellerContactFormViewModel,
-                    action = actionListener
+                    action = actionListener,
                 )
             }
         }

@@ -67,10 +67,10 @@ import com.intermarche.moninter.utils.intentFor
 import io.flutter.embedding.android.FlutterFragment
 import io.flutter.embedding.engine.FlutterEngineCache
 import io.flutter.plugin.common.MethodChannel
-import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import javax.inject.Inject
 
 class FlutterProspectusActivity :
     BaseShoppingCartToolbarActivity(R.layout.flutter_prospectus_activity),
@@ -111,7 +111,7 @@ class FlutterProspectusActivity :
             getViewModel {
                 viewModelFactory.supply(
                     prospectusTitle = prospectusName,
-                    prospectusId = prospectusId
+                    prospectusId = prospectusId,
                 )
             }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
@@ -127,7 +127,7 @@ class FlutterProspectusActivity :
                             .replace(
                                 R.id.flutter_fragment_container_view,
                                 this,
-                                TAG_FLUTTER_FRAGMENT
+                                TAG_FLUTTER_FRAGMENT,
                             )
                             .commit()
                     }
@@ -148,21 +148,25 @@ class FlutterProspectusActivity :
                                         advantage?.toFlutterLegacy(
                                             AndroidResources(this@FlutterProspectusActivity),
                                             countryLocale,
-                                            currency
+                                            currency,
                                         )
-                                    } else null,
+                                    } else {
+                                        null
+                                    },
                                     benefitUi = if (CellProductRenderChooser.isProductCellRedesignEnabled) {
                                         advantage?.toFlutter()
-                                    } else null
-                                )
+                                    } else {
+                                        null
+                                    },
+                                ),
                             )
                         }
                         val prospectusJsonElement = gson.toJsonTree(
                             it.copy(
                                 prospectusProducts = it.prospectusProducts?.copy(
-                                    products = products
-                                )
-                            )
+                                    products = products,
+                                ),
+                            ),
                         )
                         prospectusJsonElement.asJsonObject.addProperty("title", prospectusName)
 
@@ -170,7 +174,7 @@ class FlutterProspectusActivity :
                     }
                     prospectusChannel.invokeMethod(
                         SET_DATA_METHOD,
-                        jsonProspectus
+                        jsonProspectus,
                     )
                 }
             }
@@ -179,7 +183,7 @@ class FlutterProspectusActivity :
             this,
             Observer { listJson ->
                 cartChannel.invokeMethod(CART_CHANGED_METHOD, listJson)
-            }
+            },
         )
 
         viewModel.prospectusProductsListUpdate.observe(this) {
@@ -196,13 +200,17 @@ class FlutterProspectusActivity :
                                     advantage?.toFlutterLegacy(
                                         AndroidResources(this@FlutterProspectusActivity),
                                         countryLocale,
-                                        currency
+                                        currency,
                                     )
-                                } else null,
+                                } else {
+                                    null
+                                },
                                 benefitUi = if (CellProductRenderChooser.isProductCellRedesignEnabled) {
                                     advantage?.toFlutter()
-                                } else null
-                            )
+                                } else {
+                                    null
+                                },
+                            ),
                         )
                     }
                     gson.toJson(it.copy(products.toList()))
@@ -254,8 +262,8 @@ class FlutterProspectusActivity :
                                     ProductDetailsActivity.createIntent(
                                         this,
                                         product = it,
-                                        from = FROM_PROSPECTUS
-                                    )
+                                        from = FROM_PROSPECTUS,
+                                    ),
                                 )
                             }
                         }
@@ -280,7 +288,7 @@ class FlutterProspectusActivity :
                         showFilterFragment(
                             filterUseCase = viewModel.prospectusProductsUseCase,
                             fragmentManager = supportFragmentManager,
-                            mode = Mode.Prospectus
+                            mode = Mode.Prospectus,
                         )
                     }
                 }
@@ -301,14 +309,14 @@ class FlutterProspectusActivity :
                                     tagManager = tagManager,
                                     action = { quantity ->
                                         viewModel.updateItemQuantity(product, quantity)
-                                    }
+                                    },
                                 )
                             } else {
                                 QuantityPickerDialog.show(
                                     this,
                                     product,
                                     lastQuantity,
-                                    offerId = null
+                                    offerId = null,
                                 )
                             }
                         }
@@ -323,9 +331,9 @@ class FlutterProspectusActivity :
                             "prospectus_products" to getString(R.string.prospectus_products),
                             "prospectus_filter" to getString(R.string.prospectus_filter),
                             "mention_prospectus_product" to getString(
-                                R.string.mention_prospectus_product
-                            )
-                        )
+                                R.string.mention_prospectus_product,
+                            ),
+                        ),
                     )
                 }
             }
@@ -344,7 +352,7 @@ class FlutterProspectusActivity :
         fun createIntent(
             source: Activity,
             title: String,
-            id: Long
+            id: Long,
         ): Intent {
             return source.intentFor<FlutterProspectusActivity>().apply {
                 putExtra(PROSPECTUS_NAME_EXTRA, title)
@@ -368,7 +376,7 @@ class FlutterProspectusActivity :
         if (!isFinishing) {
             bottomSheetDialogFragment.show(
                 supportFragmentManager,
-                SearchBarCodeScannerActivity.BOTTOM_SHEET_TAG
+                SearchBarCodeScannerActivity.BOTTOM_SHEET_TAG,
             )
         }
     }
@@ -387,7 +395,7 @@ class FlutterProspectusActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?
+        auctionId: String?,
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
     }

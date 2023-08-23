@@ -55,7 +55,7 @@ class ScanEmptyFragment : BottomSheetDialogFragment() {
             this,
             Observer {
                 (activity as? SearchBarCodeScannerActivity)?.dismissBottomsheetAndRetry()
-            }
+            },
         )
         super.onCreate(savedInstanceState)
     }
@@ -63,7 +63,7 @@ class ScanEmptyFragment : BottomSheetDialogFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         binding = DataBindingUtil.inflate(inflater, R.layout.scan_no_result_view, container, false)
         binding.model = viewModel

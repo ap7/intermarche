@@ -77,15 +77,15 @@ class AccountAdvantagesViewModelTest {
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getCardVignettesId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
             given(useCase.getBenefits()).willReturn(
                 Result.success(
                     baseBenefitsJson.copy(
-                        operationSticker = true
-                    )
-                )
+                        operationSticker = true,
+                    ),
+                ),
             )
             given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
 
@@ -94,7 +94,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.STICKERS)
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.STICKERS),
             ).isTrue()
         }
     }
@@ -107,23 +107,23 @@ class AccountAdvantagesViewModelTest {
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getCardVignettesId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
             given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
             given(useCase.getBenefits()).willReturn(
                 Result.success(
                     baseBenefitsJson.copy(
-                        operationSticker = false
-                    )
-                )
+                        operationSticker = false,
+                    ),
+                ),
             )
             // When
             viewModel.prepareAccountAdvantagesInfos()
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.STICKERS)
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.STICKERS),
             ).isFalse()
         }
     }
@@ -136,8 +136,8 @@ class AccountAdvantagesViewModelTest {
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getCardVignettesId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
             given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
             // When
@@ -145,7 +145,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.STICKERS)
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.STICKERS),
             ).isFalse()
         }
     }
@@ -158,15 +158,15 @@ class AccountAdvantagesViewModelTest {
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getCardVignettesId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { false }
             given(useCase.getBenefits()).willReturn(
                 Result.success(
                     baseBenefitsJson.copy(
-                        operationSticker = true
-                    )
-                )
+                        operationSticker = true,
+                    ),
+                ),
             )
             given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
 
@@ -175,7 +175,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.STICKERS)
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.STICKERS),
             ).isFalse()
         }
     }
@@ -188,8 +188,8 @@ class AccountAdvantagesViewModelTest {
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getEvouchersId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
             given(useCase.getLoyaltyStatus(any())).willReturn(Single.just(loyaltyCard))
             given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
@@ -199,7 +199,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.EVOUCHERS)
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.EVOUCHERS),
             ).isTrue()
         }
     }
@@ -212,8 +212,8 @@ class AccountAdvantagesViewModelTest {
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getWinningChallengesId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
             given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
             given(useCase.getLoyaltyStatus(any())).willReturn(Single.just(loyaltyPro))
@@ -222,7 +222,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.EVOUCHERS)
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.EVOUCHERS),
             ).isFalse()
         }
     }
@@ -235,8 +235,8 @@ class AccountAdvantagesViewModelTest {
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getGameHubId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
             given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
 
@@ -245,7 +245,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.EVOUCHERS)
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.EVOUCHERS),
             ).isFalse()
         }
     }
@@ -258,8 +258,8 @@ class AccountAdvantagesViewModelTest {
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getCardCommunautesId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
             given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
 
@@ -268,7 +268,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.COMMUNITIES)
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.COMMUNITIES),
             ).isFalse()
         }
     }
@@ -281,8 +281,8 @@ class AccountAdvantagesViewModelTest {
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getCardCommunautesId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
             given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
             given(useCase.getLoyaltyStatus(any())).willReturn(Single.just(loyaltyCard))
@@ -292,7 +292,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.COMMUNITIES)
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.COMMUNITIES),
             ).isTrue()
         }
     }
@@ -305,8 +305,8 @@ class AccountAdvantagesViewModelTest {
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getCommunautePetitsBudgetsId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
             given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
 
@@ -315,7 +315,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.COMMUNITY_BUDGET)
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.COMMUNITY_BUDGET),
             ).isFalse()
         }
     }
@@ -328,8 +328,8 @@ class AccountAdvantagesViewModelTest {
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getCommunautePetitsBudgetsId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
             given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
             given(useCase.getLoyaltyStatus(any())).willReturn(Single.just(loyaltyCard))
@@ -339,7 +339,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.COMMUNITY_BUDGET)
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.COMMUNITY_BUDGET),
             ).isTrue()
         }
     }
@@ -352,8 +352,8 @@ class AccountAdvantagesViewModelTest {
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getCardCommunautesId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { false }
             given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
 
@@ -362,7 +362,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.COMMUNITIES)
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.COMMUNITIES),
             ).isFalse()
         }
     }
@@ -375,9 +375,9 @@ class AccountAdvantagesViewModelTest {
             given(useCase.getBenefits()).willReturn(
                 Result.success(
                     baseBenefitsJson.copy(
-                        voucher = true
-                    )
-                )
+                        voucher = true,
+                    ),
+                ),
             )
             given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
 
@@ -386,7 +386,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.VOUCHERS)
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.VOUCHERS),
             ).isTrue()
         }
     }
@@ -400,16 +400,16 @@ class AccountAdvantagesViewModelTest {
             given(useCase.getBenefits()).willReturn(
                 Result.success(
                     baseBenefitsJson.copy(
-                        discountCodes = false
-                    )
-                )
+                        discountCodes = false,
+                    ),
+                ),
             )
             // When
             viewModel.prepareAccountAdvantagesInfos()
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.VOUCHERS)
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.VOUCHERS),
             ).isFalse()
         }
     }
@@ -422,9 +422,9 @@ class AccountAdvantagesViewModelTest {
             given(useCase.getBenefits()).willReturn(
                 Result.success(
                     baseBenefitsJson.copy(
-                        discountCodes = true
-                    )
-                )
+                        discountCodes = true,
+                    ),
+                ),
             )
             given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
 
@@ -433,7 +433,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.DISCOUNT_CODES)
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.DISCOUNT_CODES),
             ).isTrue()
         }
     }
@@ -450,7 +450,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.DISCOUNT_CODES)
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.DISCOUNT_CODES),
             ).isTrue()
         }
     }
@@ -464,16 +464,16 @@ class AccountAdvantagesViewModelTest {
             given(useCase.getBenefits()).willReturn(
                 Result.success(
                     baseBenefitsJson.copy(
-                        discountCodes = false
-                    )
-                )
+                        discountCodes = false,
+                    ),
+                ),
             )
             // When
             viewModel.prepareAccountAdvantagesInfos()
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.DISCOUNT_CODES)
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.DISCOUNT_CODES),
             ).isFalse()
         }
     }
@@ -490,7 +490,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.DISCOUNT_CODES)
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.DISCOUNT_CODES),
             ).isTrue()
         }
     }
@@ -503,15 +503,15 @@ class AccountAdvantagesViewModelTest {
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getCardMesOffresPersonnaliseesId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
             given(useCase.getBenefits()).willReturn(
                 Result.success(
                     baseBenefitsJson.copy(
-                        personalizedOffers = true
-                    )
-                )
+                        personalizedOffers = true,
+                    ),
+                ),
             )
             given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
 
@@ -520,7 +520,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.CUSTOM_OFFERS)
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.CUSTOM_OFFERS),
             ).isTrue()
         }
     }
@@ -533,16 +533,16 @@ class AccountAdvantagesViewModelTest {
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getCardMesOffresPersonnaliseesId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
             given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
             given(useCase.getBenefits()).willReturn(
                 Result.success(
                     baseBenefitsJson.copy(
-                        personalizedOffers = false
-                    )
-                )
+                        personalizedOffers = false,
+                    ),
+                ),
             )
 
             // When
@@ -550,7 +550,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.CUSTOM_OFFERS)
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.CUSTOM_OFFERS),
             ).isFalse()
         }
     }
@@ -563,8 +563,8 @@ class AccountAdvantagesViewModelTest {
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getCardMesOffresPersonnaliseesId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
             given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
 
@@ -573,7 +573,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.CUSTOM_OFFERS)
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.CUSTOM_OFFERS),
             ).isFalse()
         }
     }
@@ -586,15 +586,15 @@ class AccountAdvantagesViewModelTest {
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getCardMesOffresPersonnaliseesId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { false }
             given(useCase.getBenefits()).willReturn(
                 Result.success(
                     baseBenefitsJson.copy(
-                        personalizedOffers = true
-                    )
-                )
+                        personalizedOffers = true,
+                    ),
+                ),
             )
             given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
 
@@ -603,7 +603,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.CUSTOM_OFFERS)
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.CUSTOM_OFFERS),
             ).isFalse()
         }
     }

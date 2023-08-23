@@ -17,7 +17,7 @@ val previewData = CommunitiesUIState(
     "18/07/1990",
     "18/07/2022",
     null,
-    42
+    42,
 )
 
 @Preview
@@ -26,8 +26,8 @@ fun PreviewCommuBaby() {
     CommunityCard(
         CommunitiesUIState(
             CommunitiesUIStateInfos.BUDGET,
-            CommunityType.LIMITED_BUDGET
-        )
+            CommunityType.LIMITED_BUDGET,
+        ),
     ) {
     }
 }
@@ -41,8 +41,8 @@ fun PreviewCommuBabyOnGoing() {
             type = CommunityType.BABY,
             status = CommunityStatus.EN_COURS_DE_TRAITEMENT,
             expirationDate = null,
-            validationDate = null
-        )
+            validationDate = null,
+        ),
     ) {}
 }
 
@@ -53,8 +53,8 @@ fun PreviewCommuBabyOnGoingProlong() {
         previewData.copy(
             uiState = CommunitiesUIStateInfos.BABY,
             type = CommunityType.BABY,
-            status = CommunityStatus.EN_COURS_DE_TRAITEMENT
-        )
+            status = CommunityStatus.EN_COURS_DE_TRAITEMENT,
+        ),
     ) {}
 }
 
@@ -65,8 +65,8 @@ fun PreviewCommuBudgetOnGoing() {
         previewData.copy(
             status = CommunityStatus.EN_COURS_DE_TRAITEMENT,
             expirationDate = null,
-            validationDate = null
-        )
+            validationDate = null,
+        ),
     ) {}
 }
 
@@ -75,8 +75,8 @@ fun PreviewCommuBudgetOnGoing() {
 fun PreviewCommuBudgetOnGoingProlong() {
     CommunityCard(
         previewData.copy(
-            status = CommunityStatus.EN_COURS_DE_TRAITEMENT
-        )
+            status = CommunityStatus.EN_COURS_DE_TRAITEMENT,
+        ),
     ) {}
 }
 
@@ -85,8 +85,8 @@ fun PreviewCommuBudgetOnGoingProlong() {
 fun PreviewCommuBabyValid() {
     CommunityCard(
         previewData.copy(
-            status = CommunityStatus.VALIDE
-        )
+            status = CommunityStatus.VALIDE,
+        ),
     ) {}
 }
 
@@ -95,8 +95,8 @@ fun PreviewCommuBabyValid() {
 fun PreviewCommuBabyExpireSoon() {
     CommunityCard(
         previewData.copy(
-            status = CommunityStatus.ARRIVE_A_EXPIRATION
-        )
+            status = CommunityStatus.ARRIVE_A_EXPIRATION,
+        ),
     ) {}
 }
 
@@ -105,8 +105,8 @@ fun PreviewCommuBabyExpireSoon() {
 fun PreviewCommuBabyExpired() {
     CommunityCard(
         previewData.copy(
-            status = CommunityStatus.EXPIRE
-        )
+            status = CommunityStatus.EXPIRE,
+        ),
     ) {}
 }
 
@@ -115,8 +115,8 @@ fun PreviewCommuBabyExpired() {
 fun PreviewCommuBabyTerminated() {
     CommunityCard(
         previewData.copy(
-            status = CommunityStatus.DESINSCRIT
-        )
+            status = CommunityStatus.DESINSCRIT,
+        ),
     ) {}
 }
 
@@ -127,8 +127,8 @@ fun PreviewCommuBabyRefused() {
         previewData.copy(
             status = CommunityStatus.REFUSE,
             expirationDate = null,
-            refusalExplanation = "pièce jointe illisible"
-        )
+            refusalExplanation = "pièce jointe illisible",
+        ),
     ) {}
 }
 
@@ -138,8 +138,8 @@ fun PreviewCommuBabyRefusedProlong() {
     CommunityCard(
         previewData.copy(
             status = CommunityStatus.REFUSE,
-            refusalExplanation = "pièce jointe illisible"
-        )
+            refusalExplanation = "pièce jointe illisible",
+        ),
     ) {}
 }
 
@@ -151,8 +151,8 @@ fun PreviewCommuBabyClosedRefusalNoExpiration() {
             previewData.copy(
                 status = CommunityStatus.CLOTURE,
                 refusalExplanation = "pièce jointe illisible",
-                expirationDate = null
-            )
+                expirationDate = null,
+            ),
         ) {}
     }
 }
@@ -164,8 +164,8 @@ fun PreviewCommuBabyClosedRefusalValid() {
         previewData.copy(
             status = CommunityStatus.CLOTURE,
             refusalExplanation = "pièce jointe illisible",
-            validSubscription = true
-        )
+            validSubscription = true,
+        ),
     ) {}
 }
 
@@ -176,7 +176,7 @@ fun PreviewCommuBabyClosedRefusalInvalid() {
         previewData.copy(
             status = CommunityStatus.CLOTURE,
             refusalExplanation = "pièce jointe illisible",
-            validSubscription = false
-        )
+            validSubscription = false,
+        ),
     ) {}
 }

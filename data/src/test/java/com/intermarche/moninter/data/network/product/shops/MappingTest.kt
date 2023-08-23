@@ -47,8 +47,8 @@ class MappingTest {
         val shopResponse = data.json.shopResponse.copy(
             defaultCategoryProducts = listOf(
                 product,
-                unavailableProductWithPromo
-            )
+                unavailableProductWithPromo,
+            ),
         )
         val shopImageUrl = data.json.benefits.imageUrls!!.shopMain
         val expected = data.domain.shop.copy(defaultCategoryProducts = expectedProducts)
@@ -68,7 +68,7 @@ class MappingTest {
                 stock = 0,
                 benefits = emptyList(),
                 price = 3.0,
-                strikethroughPrice = null
+                strikethroughPrice = null,
             )
 
         val expectedProduct = data.domain.product.copy(strikethroughPrice = null)
@@ -77,15 +77,15 @@ class MappingTest {
             stock = 0,
             benefits = emptyList(),
             initialPrice = 3.0,
-            benefitsJson = "{\"avantages\":[]}"
+            benefitsJson = "{\"avantages\":[]}",
         )
         val expectedProducts = listOf(expectedProduct, expectedUnavailableProductWithoutPromo)
 
         val shopResponse = data.json.shopResponse.copy(
             defaultCategoryProducts = listOf(
                 productResponse,
-                unavailableProductWithoutPromoResponse
-            )
+                unavailableProductWithoutPromoResponse,
+            ),
         )
         val shopImageUrl = data.json.benefits.imageUrls!!.shopMain
         val expected = data.domain.shop.copy(defaultCategoryProducts = expectedProducts)
@@ -108,8 +108,8 @@ class MappingTest {
                 totalProductCount = 21,
                 resultsPerPage = 20,
                 currentPage = 2,
-                totalPages = 2
-            )
+                totalPages = 2,
+            ),
         )
         val expected =
             data.domain.productList.copy(totalCount = 21, lastPageIndex = 2, totalPageCount = 2)
@@ -125,7 +125,7 @@ class MappingTest {
         val expected = data.domain.productList.copy(
             totalCount = newTotalCountPage,
             lastPageIndex = currentPage,
-            totalPageCount = 1
+            totalPageCount = 1,
         )
         // When
         val test = shopProductsByCategoryResponse.toProductList(newTotalCountPage, currentPage)
@@ -138,14 +138,14 @@ class MappingTest {
     fun should_map_prospectus_id_in_shop_as_long() {
         Truth.assertThat(
             data.json.shopResponse.copy(prospectusIdAssociated = "test2")
-                .toShop(null, emptyList()).prospectusIdAssociated
+                .toShop(null, emptyList()).prospectusIdAssociated,
         ).isNull()
         Truth.assertThat(
             data.json.shopResponse.copy(prospectusIdAssociated = "13232")
-                .toShop(null, emptyList()).prospectusIdAssociated
+                .toShop(null, emptyList()).prospectusIdAssociated,
         ).isEqualTo(13232L)
         Truth.assertThat(
-            data.json.shopResponse.copy(prospectusIdAssociated = null).prospectusIdAssociated
+            data.json.shopResponse.copy(prospectusIdAssociated = null).prospectusIdAssociated,
         )
             .isNull()
     }

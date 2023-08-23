@@ -4,7 +4,7 @@ interface MkpSellerRatingRepository {
     suspend fun rateSeller(
         orderId: String,
         accountId: String,
-        ratingToSend: RatingToSend
+        ratingToSend: RatingToSend,
     ): Result<Unit>
 
     suspend fun fetchRatingForm(): Result<List<RatingSubject>>

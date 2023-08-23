@@ -29,7 +29,7 @@ class AccountSavThemesViewModelFactory(private val savRepository: SavRepository)
 class AccountSavThemesViewModel(
     private val savRepository: SavRepository,
     private val onSavThemeClick: (SavTheme) -> Unit,
-    val openAppSavTheme: Boolean
+    val openAppSavTheme: Boolean,
 ) : ViewModel(), DefaultLifecycleObserver {
 
     val savThemesList = ObservableArrayList<AutobindedViewModel>()
@@ -81,7 +81,7 @@ class AccountSavThemesViewModel(
         savThemesList.addAll(
             themesList.map {
                 AccountSavThemeViewModel(it, ::onThemeClick)
-            }
+            },
         )
     }
 
@@ -96,9 +96,9 @@ class AccountSavThemesViewModel(
                 titleRes = throwable.toCommonErrorStringRes(),
                 imageRes = drawable.img_warning_connect,
                 actions = listOf(
-                    ActionViewModel(actionRes = string.retry, onClick = ::refreshData)
-                )
-            )
+                    ActionViewModel(actionRes = string.retry, onClick = ::refreshData),
+                ),
+            ),
         )
     }
 }

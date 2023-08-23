@@ -37,14 +37,14 @@ fun <E> ItmDropdownOutlinedField(
     errorMessageAnnotatedString: AnnotatedString? = null,
     errorMessageResData: LabelHolder? = null,
     isExpanded: Boolean = false,
-    onExpandedChange: () -> Unit
+    onExpandedChange: () -> Unit,
 ) {
     ExposedDropdownMenuBox(
         expanded = isExpanded,
         onExpandedChange = {
             onExpandedChange()
         },
-        modifier = modifier
+        modifier = modifier,
     ) {
         ItmOutlinedTextField(
             labelString = labelString,
@@ -52,13 +52,13 @@ fun <E> ItmDropdownOutlinedField(
             labelAnnotatedString = labelAnnotatedString,
             labelResData = labelResData,
             value = toNullableString(
-                labelResData = options.find { it.first == selectedOption }?.second
+                labelResData = options.find { it.first == selectedOption }?.second,
             ) ?: "",
             readOnly = true,
             onValueChange = {},
             trailingIcon = {
                 ExposedDropdownMenuDefaults.TrailingIcon(
-                    expanded = isExpanded
+                    expanded = isExpanded,
                 )
             },
 
@@ -68,7 +68,7 @@ fun <E> ItmDropdownOutlinedField(
             errorMessageAnnotatedString = errorMessageAnnotatedString,
             errorMessageResData = errorMessageResData,
             modifier = Modifier.fillMaxWidth()
-                .menuAnchor()
+                .menuAnchor(),
         )
         ExposedDropdownMenu(expanded = isExpanded, onDismissRequest = { onExpandedChange() }) {
             options.forEach { (key, label) ->
@@ -97,13 +97,16 @@ fun <E> ItmDropdownOutlinedField(
     errorMessageString: String? = null,
     @StringRes errorMessageRes: Int? = null,
     errorMessageAnnotatedString: AnnotatedString? = null,
-    errorMessageResData: LabelHolder? = null
+    errorMessageResData: LabelHolder? = null,
 ) {
     var expanded by remember { mutableStateOf(false) }
     ItmDropdownOutlinedField(
         options = options,
         selectedOption = selectedOption,
-        onSelectOption = { expanded = false; onSelectOption(it) },
+        onSelectOption = {
+            expanded = false
+            onSelectOption(it)
+        },
         labelString = labelString,
         labelRes = labelRes,
         labelAnnotatedString = labelAnnotatedString,
@@ -115,7 +118,7 @@ fun <E> ItmDropdownOutlinedField(
         errorMessageAnnotatedString = errorMessageAnnotatedString,
         errorMessageResData = errorMessageResData,
         isExpanded = expanded,
-        onExpandedChange = { expanded = !expanded }
+        onExpandedChange = { expanded = !expanded },
     )
 }
 
@@ -134,14 +137,14 @@ fun <E> ItmDropdownFilledField(
     errorMessageString: String? = null,
     @StringRes errorMessageRes: Int? = null,
     errorMessageAnnotatedString: AnnotatedString? = null,
-    errorMessageResData: LabelHolder? = null
+    errorMessageResData: LabelHolder? = null,
 ) {
     var expanded by remember { mutableStateOf(false) }
 
     ExposedDropdownMenuBox(
         expanded = expanded,
         onExpandedChange = { expanded = !expanded },
-        modifier = modifier
+        modifier = modifier,
     ) {
         ItmFilledTextField(
             labelString = labelString,
@@ -149,7 +152,7 @@ fun <E> ItmDropdownFilledField(
             labelAnnotatedString = labelAnnotatedString,
             labelResData = labelResData,
             value = toNullableAnnotatedString(
-                labelResData = options.find { it.first == selectedOption }?.second
+                labelResData = options.find { it.first == selectedOption }?.second,
             ).toString(),
             readOnly = true,
             onValueChange = {},
@@ -161,7 +164,7 @@ fun <E> ItmDropdownFilledField(
             errorMessageRes = errorMessageRes,
             errorMessageAnnotatedString = errorMessageAnnotatedString,
             errorMessageResData = errorMessageResData,
-            modifier = Modifier.menuAnchor()
+            modifier = Modifier.menuAnchor(),
         )
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             options.forEach { (key, label) ->

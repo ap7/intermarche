@@ -31,7 +31,7 @@ abstract class GasItemViewModel(val type: GasPrice.Type) : AutobindedViewModel {
 
 class GasPriceViewModel(
     gasPrice: GasPrice,
-    override val layout: Int = R.layout.store_detail_gas_price_item
+    override val layout: Int = R.layout.store_detail_gas_price_item,
 ) : GasItemViewModel(gasPrice.type) {
     override val name = gasPrice.name
     override val price: String =
@@ -49,7 +49,7 @@ class GasTypeViewModel(type: GasPrice.Type, context: Context) : GasItemViewModel
             GAZOLE -> R.string.home_gas_price_name_GAZOLE
             GPL -> R.string.home_gas_price_name_GPL
             UNKNOWN -> R.string.empty
-        }
+        },
     )
     override val price = "-"
 }

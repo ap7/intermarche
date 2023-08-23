@@ -68,7 +68,7 @@ class NetworkUserAddressesRepositoryTest {
             geolocationApi,
             countries,
             userProfile,
-            testDispatcher
+            testDispatcher,
         )
     }
 
@@ -78,8 +78,8 @@ class NetworkUserAddressesRepositoryTest {
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(accountApi.getUserAddresses(eq(authProfile.accountId), any())).willReturn(
             Single.just(
-                listOf(address1JsonNew, address2JsonNew)
-            )
+                listOf(address1JsonNew, address2JsonNew),
+            ),
         )
 
         // When
@@ -99,8 +99,8 @@ class NetworkUserAddressesRepositoryTest {
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(accountApi.getUserAddresses(eq(authProfile.accountId), eq(true))).willReturn(
             Single.just(
-                listOf(address1JsonNew, address2JsonNew)
-            )
+                listOf(address1JsonNew, address2JsonNew),
+            ),
         )
 
         // When
@@ -143,7 +143,7 @@ class NetworkUserAddressesRepositoryTest {
         // When
         val isAvailable = userAddressesRepository.isAvailableForCurrentStore(
             address1.addressInfo.cityName,
-            address1.addressInfo.zipCode
+            address1.addressInfo.zipCode,
         ).test()
 
         // Then
@@ -167,7 +167,7 @@ class NetworkUserAddressesRepositoryTest {
         // When
         val isAvailable = userAddressesRepository.isAvailableForCurrentStore(
             address1.addressInfo.cityName,
-            address1.addressInfo.zipCode
+            address1.addressInfo.zipCode,
         ).test()
 
         // Then
@@ -211,9 +211,9 @@ class NetworkUserAddressesRepositoryTest {
             Single.just(
                 listOf(
                     CityJson("Mos Eisley"),
-                    CityJson("Mos Espa")
-                )
-            )
+                    CityJson("Mos Espa"),
+                ),
+            ),
         )
 
         // When
@@ -229,7 +229,7 @@ class NetworkUserAddressesRepositoryTest {
     fun should_simply_transfer_error_when_unexpected_error_happened_on_geolocations() {
         // Given
         given(geolocationApi.getCities(any())).willReturn(
-            Single.error(RuntimeException("Test error"))
+            Single.error(RuntimeException("Test error")),
         )
 
         // When

@@ -12,7 +12,7 @@ class PaymentUseCase(
     private val checkoutInfosRepository: CheckoutInfosRepository,
     private val orderRepository: OrderRepository,
     private val shoppingCartRepository: ShoppingCartRepository,
-    private val onlinePreferences: OnlinePreferences
+    private val onlinePreferences: OnlinePreferences,
 ) {
     suspend fun placeOrderOffline(isExceptionalFallback: Boolean? = null): Result<Unit> {
         return getElementToInfoRequest()?.let { (customerInfo, storeId) ->
@@ -20,7 +20,7 @@ class PaymentUseCase(
                 customerInfo,
                 checkoutInfosRepository.checkoutData,
                 storeId,
-                isExceptionalFallback
+                isExceptionalFallback,
             ).mapCatching { response ->
                 setOrderRecap(response)
                 deleteLocalSellerCarts()
@@ -34,7 +34,7 @@ class PaymentUseCase(
                 customerInfo,
                 checkoutInfosRepository.checkoutData,
                 storeId,
-                isRetry
+                isRetry,
             )
         } ?: Result.failure(Throwable("no account found"))
     }
@@ -58,11 +58,11 @@ class PaymentUseCase(
         val orderData: OrderData
         orderResponse.apply {
             val paymentOption = checkoutInfosRepository.checkoutData.getMethod()?.let {
-                deliveryMethod ->
+                    deliveryMethod ->
                 deliveryMethod.paymentsList.find { it.type == paymentType }
                     ?: deliveryMethod.exceptionalPayments?.find { it.type == paymentType }
             } ?: DeliveryMethod.PaymentOption(
-                type = DeliveryMethod.PaymentOption.Type.ONLINE, methods = emptyList()
+                type = DeliveryMethod.PaymentOption.Type.ONLINE, methods = emptyList(),
             )
 
             orderData = OrderData(
@@ -73,7 +73,7 @@ class PaymentUseCase(
                 shippingAddress = shippingAddress,
                 smsInfos = smsInfos,
                 valuations = valuations,
-                paymentOption = paymentOption
+                paymentOption = paymentOption,
             )
         }
         checkoutInfosRepository.setOrderRecap(orderData)
@@ -89,7 +89,7 @@ class PaymentUseCase(
                     lastName = it.lastName!!,
                     email = it.email!!,
                     civility = it.gender!!.value.toString(),
-                    rcuId = it.rcuId
+                    rcuId = it.rcuId,
                 )
             } catch (e: Exception) {
                 null
@@ -104,7 +104,9 @@ class PaymentUseCase(
 
             if (customerInfo != null) {
                 Pair(customerInfo, storeId)
-            } else null
+            } else {
+                null
+            }
         }.getOrNull()
     }
 

@@ -9,12 +9,12 @@ val addressAutoCompleteFixture = AddressAutoComplete(
     streetId = "1234",
     longitude = null,
     latitude = null,
-    checksum = "AZERTY="
+    checksum = "AZERTY=",
 )
 
 fun AddressAutoComplete.noStreetNumberFixture() = copy(
     streetNumber = "",
-    streetNumberList = listOf("1", "2", "3")
+    streetNumberList = listOf("1", "2", "3"),
 )
 
 fun AddressAutoComplete.streetNumberFixture(streetNumber: String) =
@@ -24,5 +24,5 @@ val addressSupplementFixture = AddressSupplement(
     longitude = 2.297966,
     latitude = 48.805903,
     supplements = listOf("Bat A", "Bat B"),
-    checksum = "AZERTY="
+    checksum = "AZERTY=",
 )

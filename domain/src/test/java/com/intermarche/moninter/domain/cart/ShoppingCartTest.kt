@@ -52,7 +52,7 @@ class ShoppingCartTest {
             syncer = syncer,
             userSession = userSession,
             cartsSyncerJobsRepository = cartsSyncerJobsRepository,
-            cartsSyncerUseCase = cartsSyncerUseCase
+            cartsSyncerUseCase = cartsSyncerUseCase,
         )
     }
     val syncCartAction = {
@@ -77,7 +77,7 @@ class ShoppingCartTest {
         // Given
         val itemsFromRepository = listOf(
             defaultProduct.copy(idProduit = "ean1", pricePerUnit = 10.0).toItem(quantity = 1),
-            defaultProduct.copy(idProduit = "ean2", pricePerUnit = 5.0).toItem(quantity = 2)
+            defaultProduct.copy(idProduit = "ean2", pricePerUnit = 5.0).toItem(quantity = 2),
         )
         given(cartRepository.getAll(ITM)).willReturn(itemsFromRepository)
 
@@ -93,7 +93,7 @@ class ShoppingCartTest {
         // Given
         val itemsFromRepository = listOf(
             defaultProduct.copy(idProduit = "ean1", pricePerUnit = 10.0).toItem(quantity = 1),
-            defaultProduct.copy(idProduit = "ean2", pricePerUnit = 5.0).toItem(quantity = 2)
+            defaultProduct.copy(idProduit = "ean2", pricePerUnit = 5.0).toItem(quantity = 2),
         )
         given(cartRepository.getAll(ITM)).willReturn(itemsFromRepository)
 
@@ -136,7 +136,7 @@ class ShoppingCartTest {
         // Given
         val itemsFromRepository = listOf(
             defaultProduct.copy(idProduit = "ean1").toItem(),
-            defaultProduct.copy(idProduit = "ean2").toItem()
+            defaultProduct.copy(idProduit = "ean2").toItem(),
         )
         given(cartRepository.getAll(ITM)).willReturn(itemsFromRepository)
 
@@ -171,12 +171,12 @@ class ShoppingCartTest {
             defaultProduct.copy(idProduit = "ean1", initialPrice = 10.0, benefits = emptyList())
                 .toItem(quantity = 1),
             defaultProduct.copy(idProduit = "ean2", initialPrice = 5.0, benefits = emptyList())
-                .toItem(quantity = 2)
+                .toItem(quantity = 2),
         )
         val laterAddedProduct = defaultProduct.copy(idProduit = "ean3").toItem(1)
         given(cartRepository.getAll(ITM)).willReturn(
             itemsFromRepository, // First call : items from repo
-            itemsFromRepository + laterAddedProduct // Second call : items + added product
+            itemsFromRepository + laterAddedProduct, // Second call : items + added product
         )
         val changes = PublishSubject.create<Optional<SynchronizedItems>>()
         given(cartRepository.changes).willReturn(changes)
@@ -198,11 +198,11 @@ class ShoppingCartTest {
             defaultProduct.copy(idProduit = "ean1", initialPrice = 10.0, benefits = emptyList())
                 .toItem(quantity = 1),
             defaultProduct.copy(idProduit = "ean2", initialPrice = 5.0, benefits = emptyList())
-                .toItem(quantity = 2)
+                .toItem(quantity = 2),
         )
         given(cartRepository.getAll(ITM)).willReturn(
             itemsFromRepository, // First call : items from repo
-            itemsFromRepository // Second call : same items
+            itemsFromRepository, // Second call : same items
         )
         val changes = PublishSubject.create<Optional<SynchronizedItems>>()
         given(cartRepository.changes).willReturn(changes)
@@ -224,11 +224,12 @@ class ShoppingCartTest {
                 lastSyncDate = now(),
                 syncedItems = listOf(
                     SnapshotItem("ean1", "privateData", true, 2, 100.0, comment = ""),
-                    SnapshotItem("ean2", "privateData", true, 1, 75.0, comment = "")
+                    SnapshotItem("ean2", "privateData", true, 1, 75.0, comment = ""),
                 ),
-                price = 175.0, detailsPaniers = null,
-                acceptSubstitution = true
-            )
+                price = 175.0,
+                detailsPaniers = null,
+                acceptSubstitution = true,
+            ),
         )
 
         // When
@@ -263,36 +264,36 @@ class ShoppingCartTest {
         val verifiedPrice = localShoppingCart.verifiedPriceWithSnapshot(
             listOf(
                 SnapshotItem("ean1", "privateData", true, 2, 3.0, comment = "", itemId = "12345"),
-                SnapshotItem("ean2", "privateData", true, 1, 2.0, comment = "", itemId = "678")
+                SnapshotItem("ean2", "privateData", true, 1, 2.0, comment = "", itemId = "678"),
             ),
             listOf(
                 Item(
                     product = defaultProduct.copy(
                         idProduit = "ean1",
                         itemId = "12345",
-                        initialPrice = 5.0
+                        initialPrice = 5.0,
                     ),
                     offerId = null,
                     comment = "",
                     isSynced = true,
                     acceptsSubstitution = true,
                     price = 3.0,
-                    quantityIncrementCount = 3
+                    quantityIncrementCount = 3,
                 ),
                 Item(
                     product = defaultProduct.copy(
                         idProduit = "ean2",
                         itemId = "678",
-                        initialPrice = 2.0
+                        initialPrice = 2.0,
                     ),
                     offerId = null,
                     comment = "",
                     isSynced = true,
                     acceptsSubstitution = true,
                     price = 2.0,
-                    quantityIncrementCount = 2
-                )
-            )
+                    quantityIncrementCount = 2,
+                ),
+            ),
         )
 
         assertThat(verifiedPrice).isEqualTo(5.0)
@@ -303,36 +304,36 @@ class ShoppingCartTest {
         val verifiedPrice = localShoppingCart.verifiedPriceWithSnapshot(
             listOf(
                 SnapshotItem("ean1", "privateData", true, 2, 3.0, comment = "", itemId = "12345"),
-                SnapshotItem("ean2", "privateData", true, 1, 2.0, comment = "", itemId = "5678")
+                SnapshotItem("ean2", "privateData", true, 1, 2.0, comment = "", itemId = "5678"),
             ),
             listOf(
                 Item(
                     product = defaultProduct.copy(
                         idProduit = "ean1",
                         itemId = "12345",
-                        initialPrice = 5.0
+                        initialPrice = 5.0,
                     ),
                     offerId = null,
                     comment = "",
                     isSynced = true,
                     acceptsSubstitution = true,
                     price = 5.0,
-                    quantityIncrementCount = 5
+                    quantityIncrementCount = 5,
                 ),
                 Item(
                     product = defaultProduct.copy(
                         idProduit = "ean2",
                         itemId = "5678",
-                        initialPrice = 2.0
+                        initialPrice = 2.0,
                     ),
                     offerId = null,
                     comment = "",
                     isSynced = true,
                     acceptsSubstitution = true,
                     price = 2.0,
-                    quantityIncrementCount = 2
-                )
-            )
+                    quantityIncrementCount = 2,
+                ),
+            ),
         )
 
         assertThat(verifiedPrice).isEqualTo(7.0)
@@ -344,36 +345,36 @@ class ShoppingCartTest {
             localShoppingCart.verifiedPriceWithSnapshot(
                 listOf(
                     SnapshotItem("ean1", "privateData", true, 2, 3.0, comment = "", itemId = "12345"),
-                    SnapshotItem("ean2", "privateData", true, 1, 2.0, comment = "", itemId = "5678")
+                    SnapshotItem("ean2", "privateData", true, 1, 2.0, comment = "", itemId = "5678"),
                 ),
                 listOf(
                     Item(
                         product = defaultProduct.copy(
                             idProduit = "ean1",
                             itemId = "12345",
-                            initialPrice = 5.0
+                            initialPrice = 5.0,
                         ),
                         offerId = null,
                         comment = "",
                         isSynced = true,
                         acceptsSubstitution = true,
                         price = 5.0,
-                        quantityIncrementCount = 1
+                        quantityIncrementCount = 1,
                     ),
                     Item(
                         product = defaultProduct.copy(
                             idProduit = "ean2",
                             itemId = "5678",
-                            initialPrice = 2.0
+                            initialPrice = 2.0,
                         ),
                         offerId = null,
                         comment = "",
                         isSynced = true,
                         acceptsSubstitution = true,
                         price = 2.0,
-                        quantityIncrementCount = 2
-                    )
-                )
+                        quantityIncrementCount = 2,
+                    ),
+                ),
             )
         } catch (e: Exception) {
             -1.0
@@ -386,5 +387,5 @@ fun Product.toItem(
     quantity: Int = 1,
     acceptsSubstitution: Boolean = true,
     isSynced: Boolean = false,
-    price: Double = this.computePrice(quantity)
+    price: Double = this.computePrice(quantity),
 ) = Item(this, quantity, acceptsSubstitution, isSynced, price)

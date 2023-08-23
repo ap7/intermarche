@@ -19,13 +19,13 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.bindable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.util.concurrent.atomic.AtomicReference
 import timber.log.Timber
+import java.util.concurrent.atomic.AtomicReference
 
 class AccountCouponsViewModel(
     private val couponsInteractor: GetUserCouponsInteractor,
     private val userStoresManager: UserStoresManager,
-    private val saveStoreInteractor: SaveUserDriveStoreInteractor
+    private val saveStoreInteractor: SaveUserDriveStoreInteractor,
 ) : BaseObservable() {
 
     val isLoading = ObservableBoolean(false)
@@ -69,7 +69,7 @@ class AccountCouponsViewModel(
                 Timber.e(it)
                 CrashlyticsExceptionReporter.reportNotFatalException(
                     it,
-                    "${this::class.java.simpleName}.observeStoreStatus()"
+                    "${this::class.java.simpleName}.observeStoreStatus()",
                 )
             })
 
@@ -79,7 +79,7 @@ class AccountCouponsViewModel(
             .doFinally { isLoading.set(false) }
             .subscribe(
                 ::onSuccess,
-                ::onError
+                ::onError,
             )
     }
 
@@ -89,7 +89,7 @@ class AccountCouponsViewModel(
             AccountStoreCouponsViewModel(
                 storeCoupons,
                 storeId,
-                ::onStoreChosen
+                ::onStoreChosen,
             )
         }
 
@@ -97,7 +97,7 @@ class AccountCouponsViewModel(
             EmptyStateViewModel(
                 titleRes = R.string.account_coupons_no_coupon_title,
                 infoRes = R.string.account_coupons_no_coupon_subtitle,
-                imageRes = R.drawable.img_coupons
+                imageRes = R.drawable.img_coupons,
             )
         } else {
             null
@@ -120,9 +120,9 @@ class AccountCouponsViewModel(
                 ActionViewModel(
                     actionRes = R.string.retry,
                     isPrimary = false,
-                    onClick = { loadData() }
-                )
-            )
+                    onClick = { loadData() },
+                ),
+            ),
         )
     }
 

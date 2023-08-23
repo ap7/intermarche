@@ -16,12 +16,13 @@ internal fun Query.toJson(isList: Boolean = false) = ProductSearchRequestJson(
     page = pageIndex,
     pageSize = pageSize,
     category = if (isList) null else categoryId,
-    catalog = mapCatalog(isList, catalogType)
+    catalog = mapCatalog(isList, catalogType),
 )
 
 private fun mapCatalog(isList: Boolean = false, catalogTypes: List<CatalogType>): List<String>? {
-    return if (isList) null
-    else {
+    return if (isList) {
+        null
+    } else {
         catalogTypes.map { it.name }
     }
 }
@@ -60,13 +61,14 @@ internal fun Int.toFilterType(): FilterType? = when (this) {
 internal fun Query.Filter.toJson() = ProductSearchFilterJson(
     id.toIntOrNull()
         ?: 0,
-    type.toJson(), name,
+    type.toJson(),
+    name,
     productCount
-        ?: 0
+        ?: 0,
 )
 
 internal fun ProductsSearchResponseJson.toProductList(
-    scoreLevelList: List<ScoreLevel> = emptyList()
+    scoreLevelList: List<ScoreLevel> = emptyList(),
 ) =
     ProductList(
         totalCount = metadata.totalProductCount,
@@ -80,7 +82,7 @@ internal fun ProductsSearchResponseJson.toProductList(
         luckyCartSearchCategoryId = metadata.categories?.filter {
             it.categoryId != null && it.productCount != null
         }?.maxByOrNull { it.productCount!! }?.categoryId,
-        contributionTiles = contributionTiles.toDomain()
+        contributionTiles = contributionTiles.toDomain(),
     )
 
 fun ProductSearchFilterJson.resolveFilterType(parentLabel: String): FilterType? {
@@ -104,7 +106,7 @@ fun List<String>.itmIdsToRetrieveByIdsRequestJson(): RetrieveByIdsRequestJson =
             RetrieveByIdsRequestJson.ProductItemJson(
                 id = it,
                 parentId = null,
-                catalog = CatalogType.PDV.name
+                catalog = CatalogType.PDV.name,
             )
-        }
+        },
     )

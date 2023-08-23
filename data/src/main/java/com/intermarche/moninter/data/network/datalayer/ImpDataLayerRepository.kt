@@ -11,13 +11,13 @@ import kotlinx.coroutines.withContext
 
 class ImpDataLayerRepository(
     private val dataLayerApi: DataLayerApi,
-    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : DataLayerRepository {
 
     override suspend fun getDataLayer(
         store: Store,
         account: Account?,
-        accountId: String?
+        accountId: String?,
     ): Result<DataLayer> {
         return withContext(backgroundDispatcher) {
             executeSafeApiCall {

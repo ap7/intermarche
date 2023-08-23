@@ -34,9 +34,9 @@ class ErrorMapperTest {
         assertEquals(
             mapOf(
                 "maxVolume" to "60",
-                "orderVolume" to "62,000"
+                "orderVolume" to "62,000",
             ),
-            res
+            res,
         )
     }
 

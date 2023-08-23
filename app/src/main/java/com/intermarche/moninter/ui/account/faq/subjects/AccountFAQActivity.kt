@@ -23,7 +23,7 @@ class AccountFAQActivity : BaseActivity(R.layout.account_faq_activity) {
         fun createIntent(
             source: Context,
             goToInnitFaq: Boolean = false,
-            fromRecap: Boolean = false
+            fromRecap: Boolean = false,
         ) = source.intentFor<AccountFAQActivity>().apply {
             putExtra(GO_TO_INNIT_FAQ_KEY, goToInnitFaq)
             putExtra(FROM_RECAP_KEY, fromRecap)
@@ -57,11 +57,11 @@ class AccountFAQActivity : BaseActivity(R.layout.account_faq_activity) {
                     AccountFAQDetailActivity.createIntent(
                         this@AccountFAQActivity,
                         faqEntry,
-                        fromRecap
-                    )
+                        fromRecap,
+                    ),
                 )
                 if (goToInnitFaq) finish()
-            }
+            },
         )
     }
 }

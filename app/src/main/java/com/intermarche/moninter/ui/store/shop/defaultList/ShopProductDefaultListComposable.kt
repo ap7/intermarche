@@ -27,7 +27,7 @@ fun DefaultProductListScreen(
     shoppingListAllowed: Boolean,
     listener: (CellProductActions, CellProductModel) -> Unit,
     listState: LazyListState? = null,
-    cellRenderingMode: CellProductCartRendering = CellProductCartRendering.SHELF
+    cellRenderingMode: CellProductCartRendering = CellProductCartRendering.SHELF,
 ) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -43,7 +43,7 @@ fun DefaultProductListScreen(
                 cellModel = productCell,
                 shoppingListAllowed = shoppingListAllowed,
                 listener = listener,
-                cartRendering = cellRenderingMode
+                cartRendering = cellRenderingMode,
             )
             ItmDivider()
         }
@@ -58,12 +58,12 @@ fun ConsumerPromotionProductListScreen(
     listener: (CellProductActions, CellProductModel) -> Unit,
     listState: LazyListState? = null,
     cellRenderingMode: CellProductCartRendering = CellProductCartRendering.SHELF,
-    onClickUsualProduct: () -> Unit = {}
+    onClickUsualProduct: () -> Unit = {},
 ) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         state = listState ?: rememberLazyListState(),
-        contentPadding = PaddingValues(bottom = 16.dp)
+        contentPadding = PaddingValues(bottom = 16.dp),
     ) {
         items(items = list, key = { productCell: CellProductModel ->
             with(productCell.product) {
@@ -74,7 +74,7 @@ fun ConsumerPromotionProductListScreen(
                 cellModel = productCell,
                 shoppingListAllowed = shoppingListAllowed,
                 listener = listener,
-                cartRendering = cellRenderingMode
+                cartRendering = cellRenderingMode,
             )
             ItmDivider()
         }
@@ -84,7 +84,7 @@ fun ConsumerPromotionProductListScreen(
                 label = stringResource(id = R.string.home_bottom_sheet_title_button),
                 isLarge = true,
                 onClick = { onClickUsualProduct() },
-                modifier = Modifier.padding(16.dp).fillMaxWidth()
+                modifier = Modifier.padding(16.dp).fillMaxWidth(),
             )
         }
     }

@@ -6,9 +6,9 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.utils.mock
-import java.util.Locale
 import org.junit.Before
 import org.junit.Test
+import java.util.Locale
 
 class ShoppingCartExtensionsTest {
 
@@ -60,7 +60,7 @@ class ShoppingCartExtensionsTest {
         val product = product.copy(
             type = Product.ProductType.PVI,
             firstQuantityIncrement = 500,
-            quantityIncrement = 250
+            quantityIncrement = 250,
         )
         val quantity = 1500
         // then
@@ -73,7 +73,7 @@ class ShoppingCartExtensionsTest {
         val product = product.copy(
             type = Product.ProductType.PVI,
             firstQuantityIncrement = 500,
-            quantityIncrement = 250
+            quantityIncrement = 250,
         )
         val quantity = 500
         // then
@@ -86,7 +86,7 @@ class ShoppingCartExtensionsTest {
         val product = product.copy(
             type = Product.ProductType.PVI,
             firstQuantityIncrement = 500,
-            quantityIncrement = 250
+            quantityIncrement = 250,
         )
         val quantity = 1000
         // then
@@ -100,7 +100,7 @@ class ShoppingCartExtensionsTest {
             product = product.copy(type = Product.ProductType.PU),
             quantityIncrementCount = 5,
             acceptsSubstitution = product.isSubstitutable,
-            isSynced = true
+            isSynced = true,
         )
         // then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
@@ -113,7 +113,7 @@ class ShoppingCartExtensionsTest {
             product.copy(type = Product.ProductType.PUV),
             quantityIncrementCount = 5,
             acceptsSubstitution = product.isSubstitutable,
-            isSynced = true
+            isSynced = true,
         )
         // then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
@@ -126,7 +126,7 @@ class ShoppingCartExtensionsTest {
             product.copy(type = Product.ProductType.PUP),
             quantityIncrementCount = 5,
             acceptsSubstitution = product.isSubstitutable,
-            isSynced = true
+            isSynced = true,
         )
         // then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
@@ -139,7 +139,7 @@ class ShoppingCartExtensionsTest {
             product.copy(type = Product.ProductType.PPV),
             quantityIncrementCount = 5,
             acceptsSubstitution = product.isSubstitutable,
-            isSynced = true
+            isSynced = true,
         )
         // then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
@@ -153,11 +153,11 @@ class ShoppingCartExtensionsTest {
                 type = Product.ProductType.PVI,
                 firstQuantityIncrement = 500,
                 quantityIncrement = 250,
-                isSubstitutable = false
+                isSubstitutable = false,
             ),
             quantityIncrementCount = 5,
             acceptsSubstitution = false,
-            isSynced = true
+            isSynced = true,
         )
         // then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1,5 kg")
@@ -171,11 +171,11 @@ class ShoppingCartExtensionsTest {
                 type = Product.ProductType.PVI,
                 firstQuantityIncrement = 500,
                 quantityIncrement = 250,
-                isSubstitutable = false
+                isSubstitutable = false,
             ),
             quantityIncrementCount = 1,
             acceptsSubstitution = false,
-            isSynced = true
+            isSynced = true,
         )
         // then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("500 g")
@@ -189,44 +189,48 @@ class ShoppingCartExtensionsTest {
                 type = Product.ProductType.PVI,
                 firstQuantityIncrement = 500,
                 quantityIncrement = 250,
-                isSubstitutable = false
+                isSubstitutable = false,
             ),
             quantityIncrementCount = 3,
             acceptsSubstitution = false,
-            isSynced = true
+            isSynced = true,
         )
         // then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1 kg")
     }
+
     @Test
     fun should_get_weight_equivalent_only_for_pvi() {
         val productPUP = Data.Domain().product.copy(
-            weightUnit = 150, libelleGrammage = "figues",
-            type = Product.ProductType.PUP
+            weightUnit = 150,
+            libelleGrammage = "figues",
+            type = Product.ProductType.PUP,
         )
         Truth.assertThat(productPUP.getUnitsPerWeight(1)).isNull()
         val productPPV = Data.Domain().product.copy(
-            weightUnit = 150, libelleGrammage = "figues",
-            type = Product.ProductType.PPV
+            weightUnit = 150,
+            libelleGrammage = "figues",
+            type = Product.ProductType.PPV,
         )
         Truth.assertThat(productPPV.getUnitsPerWeight(1)).isNull()
         val productPU = Data.Domain().product.copy(
-            weightUnit = 150, libelleGrammage = "figues",
-            type = Product.ProductType.PU
+            weightUnit = 150,
+            libelleGrammage = "figues",
+            type = Product.ProductType.PU,
         )
         Truth.assertThat(productPU.getUnitsPerWeight(1)).isNull()
 
         val productPUV = Data.Domain().product.copy(
             weightUnit = 150,
             libelleGrammage = "figues",
-            type = Product.ProductType.PUV
+            type = Product.ProductType.PUV,
         )
         Truth.assertThat(productPUV.getUnitsPerWeight(1)).isNull()
 
         val productPVI = Data.Domain().product.copy(
             weightUnit = 150,
             libelleGrammage = "figues",
-            type = Product.ProductType.PVI
+            type = Product.ProductType.PVI,
         )
         Truth.assertThat(productPVI.getUnitsPerWeight(300)).isEqualTo("2 figues")
     }

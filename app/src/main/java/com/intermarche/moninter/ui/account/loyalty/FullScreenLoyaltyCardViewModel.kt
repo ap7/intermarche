@@ -14,7 +14,7 @@ import timber.log.Timber
 
 class FullScreenLoyaltyCardViewModelFactory(
     val useCase: AccountAdvantagesUseCase,
-    val userProfile: UserProfile
+    val userProfile: UserProfile,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return FullScreenLoyaltyCardViewModel(useCase, userProfile) as T
@@ -25,7 +25,7 @@ class FullScreenLoyaltyCardViewModel(
     private val useCase: AccountAdvantagesUseCase,
     private val userProfile: UserProfile,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     val walletActivationUrl = MutableLiveData<String?>()
@@ -42,8 +42,8 @@ class FullScreenLoyaltyCardViewModel(
                         FullScreenCardLoyaltyInfos(
                             account.firstName ?: "",
                             account.lastName ?: "",
-                            cardNumber
-                        )
+                            cardNumber,
+                        ),
                     )
                 } else {
                     finishScreen.postValue(true)
@@ -71,5 +71,5 @@ class FullScreenLoyaltyCardViewModel(
 data class FullScreenCardLoyaltyInfos(
     val firstName: String,
     val lastName: String,
-    val cardNumber: String
+    val cardNumber: String,
 )

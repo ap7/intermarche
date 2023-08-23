@@ -21,7 +21,7 @@ fun Activity.openCustomTab(
     enterAnimation: Int? = null,
     exitAnimation: Int? = null,
     popEnterAnimation: Int? = null,
-    popExitAnimation: Int? = null
+    popExitAnimation: Int? = null,
 ): Unit =
     openCustomTab(
         uri = Uri.parse(url),
@@ -29,7 +29,7 @@ fun Activity.openCustomTab(
         enterAnimation = enterAnimation,
         exitAnimation = exitAnimation,
         popEnterAnimation = popEnterAnimation,
-        popExitAnimation = popExitAnimation
+        popExitAnimation = popExitAnimation,
     )
 
 fun Activity.openCustomTab(
@@ -38,7 +38,7 @@ fun Activity.openCustomTab(
     enterAnimation: Int? = null,
     exitAnimation: Int? = null,
     popEnterAnimation: Int? = null,
-    popExitAnimation: Int? = null
+    popExitAnimation: Int? = null,
 ) {
     try {
         customTabsIntent(
@@ -46,7 +46,7 @@ fun Activity.openCustomTab(
             enterAnimation = enterAnimation,
             exitAnimation = exitAnimation,
             popEnterAnimation = popEnterAnimation,
-            popExitAnimation = popExitAnimation
+            popExitAnimation = popExitAnimation,
         ).launchUrl(this, uri)
     } catch (e: ActivityNotFoundException) {
         Timber.e(e)
@@ -58,7 +58,7 @@ private fun Activity.customTabsIntent(
     enterAnimation: Int? = null,
     exitAnimation: Int? = null,
     popEnterAnimation: Int? = null,
-    popExitAnimation: Int? = null
+    popExitAnimation: Int? = null,
 ): CustomTabsIntent {
     val builder = CustomTabsIntent.Builder()
     builder.setShowTitle(true)
@@ -78,8 +78,8 @@ private fun Activity.customTabsIntent(
                 ResourcesCompat.getColor(
                     resources,
                     accentAttribute.resourceId,
-                    theme
-                )
+                    theme,
+                ),
             )
         }
     }
@@ -88,7 +88,7 @@ private fun Activity.customTabsIntent(
         builder.setExitAnimations(
             this,
             popEnterAnimation,
-            popExitAnimation ?: 0
+            popExitAnimation ?: 0,
         )
     }
 

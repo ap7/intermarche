@@ -32,7 +32,7 @@ object Data {
         firstName = "Micheline",
         cityName = "Paris",
         countryCode = "FRA",
-        isMainAddress = true
+        isMainAddress = true,
     )
 
     val address1JsonNew = NewAccountJson.NewAddressJson(
@@ -55,7 +55,7 @@ object Data {
         lastName = "Michu",
         firstName = "Micheline",
         doorCode = "d161c0de",
-        floorNumber = 1
+        floorNumber = 1,
     )
 
     val address2JsonNew = NewAccountJson.NewAddressJson(
@@ -79,9 +79,9 @@ object Data {
             serviceProvider = "Dqe",
             verificationDate = "2021-10-14T15:22:48.31591",
             ignore = false,
-            coordinates = null
+            coordinates = null,
         ),
-        floorNumber = 0
+        floorNumber = 0,
     )
 
     val address = UserAddress(
@@ -99,13 +99,13 @@ object Data {
             building = "Bat G1",
             country = Country("FRA", "France"),
             mainAddress = "33 rue du chemin vert",
-            postBox = "BP 467"
+            postBox = "BP 467",
         ),
         userInfo = UserInfo(
             firstName = "Marcèle",
             lastName = "Michu",
             mobilePhoneNumber = "0600000000",
-            homePhoneNumber = "0100000000"
-        )
+            homePhoneNumber = "0100000000",
+        ),
     )
 }

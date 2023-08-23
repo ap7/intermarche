@@ -9,5 +9,7 @@ fun countNumberOfPages(numberOfObjects: Int, pageMaximumSize: Int): Int {
 fun formatCDNImageUrl(cdnRepo: String, path: String?): String? {
     return if (!path.isNullOrBlank()) {
         "${BuildConfig.CDN_URL}${cdnRepo}$path.png"
-    } else null
+    } else {
+        null
+    }
 }

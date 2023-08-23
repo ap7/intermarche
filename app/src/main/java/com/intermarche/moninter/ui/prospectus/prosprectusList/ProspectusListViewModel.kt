@@ -24,7 +24,7 @@ import kotlinx.coroutines.launch
 
 class ProspectusListViewModel(
     private val useCase: ProspectusProviderUseCase,
-    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel(), DefaultLifecycleObserver {
 
     private var reload = MutableSharedFlow<Boolean>()
@@ -32,9 +32,9 @@ class ProspectusListViewModel(
         ProspectusGridUiState(
             useCase.getProspectusSummaryList(
                 isIpaperEnabled = FeatureFlippingConfig.isProspectusIpaperEnabled(),
-                forceLoad = forceLoad
+                forceLoad = forceLoad,
             ).getOrThrow()
-                .map { it.toUiProspectusSummary() }
+                .map { it.toUiProspectusSummary() },
         ).toState()
     }.catch {
         emit(it.toState())
@@ -56,7 +56,7 @@ class ProspectusListViewModel(
 }
 
 class ProspectusListViewModelFactory(
-    private val getProspectusUseCase: ProspectusProviderUseCase
+    private val getProspectusUseCase: ProspectusProviderUseCase,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return ProspectusListViewModel(getProspectusUseCase) as T
@@ -64,5 +64,5 @@ class ProspectusListViewModelFactory(
 }
 
 data class ProspectusGridUiState(
-    val uiHomeProspectusList: List<UiHomeProspectus>
+    val uiHomeProspectusList: List<UiHomeProspectus>,
 )

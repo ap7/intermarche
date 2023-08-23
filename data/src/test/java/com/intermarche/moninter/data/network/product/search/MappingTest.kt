@@ -136,17 +136,17 @@ class MappingTest {
             data.json.filter.copy(
                 category = ProductSearchFilterJson.FilterCategoryJson(
                     categoryId = 324,
-                    categoryName = "test"
-                )
-            ).toFilter()
+                    categoryName = "test",
+                ),
+            ).toFilter(),
         ).isEqualTo(
             data.domain.filter.copy(
                 type = FilterType.CustomType(
                     name = "test",
                     id = 324,
-                    parentType = 1
-                )
-            )
+                    parentType = 1,
+                ),
+            ),
         )
     }
 
@@ -165,8 +165,8 @@ class MappingTest {
         // Then
         Truth.assertThat(
             data.json.response.copy(
-                filters = listOf(data.json.filter, data.json.filter.copy(id = 12342, type = 76))
-            ).toProductList()
+                filters = listOf(data.json.filter, data.json.filter.copy(id = 12342, type = 76)),
+            ).toProductList(),
         ).isEqualTo(data.domain.productList)
     }
 
@@ -184,10 +184,10 @@ class MappingTest {
                         MetadataSearchCategory(categoryId = "3", 100),
                         MetadataSearchCategory("5", null),
                         MetadataSearchCategory(null, null),
-                        MetadataSearchCategory(null, 111)
-                    )
-                )
-            ).toProductList()
+                        MetadataSearchCategory(null, 111),
+                    ),
+                ),
+            ).toProductList(),
         ).isEqualTo(data.domain.productList.copy(luckyCartSearchCategoryId = "3"))
     }
 
@@ -201,9 +201,9 @@ class MappingTest {
             data.domain.query.copy(
                 catalogType = listOf(
                     CatalogType.PDV,
-                    CatalogType.MKP
-                )
-            ).toJson()
+                    CatalogType.MKP,
+                ),
+            ).toJson(),
         ).isEqualTo(data.json.queryMkpON)
     }
 }

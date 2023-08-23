@@ -31,7 +31,7 @@ import kotlinx.coroutines.flow.StateFlow
 
 class PaymentMethodViewModel(
     private val parentViewModel: PaymentViewModel,
-    private val paymentMethodUseCase: PaymentMethodUseCase
+    private val paymentMethodUseCase: PaymentMethodUseCase,
 ) : AutobindedViewModel {
 
     // *********************************************
@@ -53,7 +53,7 @@ class PaymentMethodViewModel(
     }
 
     private val _paymentMeansIllustrations: MutableStateFlow<List<Int>> = MutableStateFlow(
-        getPaymentMeansIllustrationList()
+        getPaymentMeansIllustrationList(),
     )
     val paymentMeansIllustrations: StateFlow<List<Int>> = _paymentMeansIllustrations
 
@@ -106,7 +106,7 @@ class PaymentMethodViewModel(
                 PICKUP -> R.string.payment_type_desc_pickup
                 DELIVERY -> R.string.payment_type_desc_delivery
                 null -> R.string.empty
-            }
+            },
         )
 
         paymentMethodDescVisible.set(selectedPaymentType != null && selectedPaymentType != ONLINE)
@@ -120,7 +120,7 @@ class PaymentMethodViewModel(
                 CARD in selectedPaymentMethods -> R.string.payment_method_desc_payment_card
                 CHECK in selectedPaymentMethods -> R.string.payment_method_desc_check
                 else -> R.string.empty
-            }
+            },
         )
     }
 
@@ -152,7 +152,7 @@ class PaymentMethodViewModel(
 @BindingAdapter("bindPaymentMeans", requireAll = false)
 fun bindPaymentMeans(
     view: View?,
-    viewModel: PaymentMethodViewModel?
+    viewModel: PaymentMethodViewModel?,
 ) {
     if (view is ComposeView && viewModel != null) {
         view.setContent {
@@ -161,7 +161,7 @@ fun bindPaymentMeans(
                     .collectAsStateWithLifecycle()
                 PaymentMeansIllustration(
                     modifier = Modifier.fillMaxWidth(),
-                    icons = paymentMeansIcons.value
+                    icons = paymentMeansIcons.value,
                 )
             }
         }

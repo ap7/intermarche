@@ -49,7 +49,7 @@ class SmartConsoPreferencesQuestionEntryViewModel(
     private val onQuestionIgnored: ((SmartConsoPreferencesQuestion) -> Unit)? = null,
     private val onQuestionValidated: ((SmartConsoPreferencesQuestion) -> Unit)? = null,
     override val layout: Int = R.layout.smartconso_preferences_question_page,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     val skipEnabled = ObservableBoolean(isSkipQuestionEnabled())
@@ -74,7 +74,7 @@ class SmartConsoPreferencesQuestionEntryViewModel(
                     SmartConsoAnswerCheckboxEntryViewHolder(
                         it,
                         onAnswerSelectedListener = ::onAnswerSelectedListener,
-                        tintColor = getThemeColor()
+                        tintColor = getThemeColor(),
                     )
                 }
                 checkboxEntries?.let {
@@ -87,7 +87,7 @@ class SmartConsoPreferencesQuestionEntryViewModel(
                         it,
                         onAnswerSelectedListener = ::onAnswerSelectedListener,
                         tintColor = getThemeColor(),
-                        layout = R.layout.smartconso_preferences_answer_list
+                        layout = R.layout.smartconso_preferences_answer_list,
                     )
                 }
                 listEntries?.let {
@@ -100,7 +100,7 @@ class SmartConsoPreferencesQuestionEntryViewModel(
                         it,
                         onAnswerSelectedListener = ::onAnswerSelectedListener,
                         tintColor = getThemeColor(),
-                        layout = R.layout.smartconso_preferences_answer_collection
+                        layout = R.layout.smartconso_preferences_answer_collection,
                     )
                 }
                 listEntries?.let {
@@ -113,8 +113,8 @@ class SmartConsoPreferencesQuestionEntryViewModel(
                         SmartConsoAnswerRadiogroupEntryViewHolder(
                             it,
                             onRadioAnswerSelectedListener = ::onRadioAnswerSelectedListener,
-                            tintColor = getThemeColor()
-                        )
+                            tintColor = getThemeColor(),
+                        ),
                     )
                 }
             }
@@ -122,8 +122,8 @@ class SmartConsoPreferencesQuestionEntryViewModel(
                 list.add(
                     SmartConsoAnswerDateEntryViewModel(
                         question = smartConsoPreferencesQuestionEntry,
-                        onAnswerValueReceived = ::onAnswerValueReceived
-                    )
+                        onAnswerValueReceived = ::onAnswerValueReceived,
+                    ),
                 )
             }
             else -> { // Style Type unknown
@@ -135,7 +135,7 @@ class SmartConsoPreferencesQuestionEntryViewModel(
     fun getAnswersLayoutManager(view: View): LinearLayoutManager {
         storeRecyclerViewRef(view)
         return when (smartConsoPreferencesQuestionEntry.style) {
-            SmartConsoPreferencesQuestionStyleType.COLLECTION
+            SmartConsoPreferencesQuestionStyleType.COLLECTION,
             -> {
                 val nbAnswers = (smartConsoPreferencesQuestionEntry.answers?.size) ?: 0
                 val columnCount = if (nbAnswers > 4 || nbAnswers == 3) 3 else 2
@@ -165,7 +165,7 @@ class SmartConsoPreferencesQuestionEntryViewModel(
 
     private fun getResponseTypeFromQuestion(): SmartConsoPreferencesAnswerResponseType? {
         return smartConsoPreferencesQuestionnaire.getResponseTypeFromQuestion(
-            smartConsoPreferencesQuestionEntry.responseTypeId
+            smartConsoPreferencesQuestionEntry.responseTypeId,
         )?.typeSmartConsoPreferencesAnswer
     }
     //endregion
@@ -242,8 +242,9 @@ class SmartConsoPreferencesQuestionEntryViewModel(
 
     //region UI Databinding Related
     fun leftMargin(context: Context): Float {
-        val dimId = if (!horizontalScroll) QUESTIONNAIRE_CARD_REGULAR_MARGIN
-        else if (indexQuestionDisplayed == 0) {
+        val dimId = if (!horizontalScroll) {
+            QUESTIONNAIRE_CARD_REGULAR_MARGIN
+        } else if (indexQuestionDisplayed == 0) {
             QUESTIONNAIRE_CARD_BIG_MARGIN
         } else {
             QUESTIONNAIRE_CARD_SMALL_MARGIN
@@ -252,8 +253,9 @@ class SmartConsoPreferencesQuestionEntryViewModel(
     }
 
     fun rightMargin(context: Context): Float {
-        val dimId = if (!horizontalScroll) QUESTIONNAIRE_CARD_REGULAR_MARGIN
-        else if (questionsSize == indexQuestionDisplayed + 1) {
+        val dimId = if (!horizontalScroll) {
+            QUESTIONNAIRE_CARD_REGULAR_MARGIN
+        } else if (questionsSize == indexQuestionDisplayed + 1) {
             QUESTIONNAIRE_CARD_BIG_MARGIN
         } else {
             QUESTIONNAIRE_CARD_SMALL_MARGIN
@@ -289,14 +291,14 @@ class SmartConsoPreferencesQuestionEntryViewModel(
 
     fun getThemeLabel(): String {
         return smartConsoPreferencesQuestionnaire.getThemeFromQuestion(
-            smartConsoPreferencesQuestionEntry.themeId
+            smartConsoPreferencesQuestionEntry.themeId,
         )?.name
             ?: ""
     }
 
     fun getThemeColor(): Int {
         return smartConsoPreferencesQuestionnaire.getThemeFromQuestion(
-            smartConsoPreferencesQuestionEntry.themeId
+            smartConsoPreferencesQuestionEntry.themeId,
         )?.getColorFromTheme()
             ?: 0
     }

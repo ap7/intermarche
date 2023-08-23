@@ -55,7 +55,7 @@ abstract class NavigableActivity(
     private val layoutId: Int,
     protected var type: Type,
     var isRootActivity: Boolean = false,
-    private val useNavigableCoordinatorLayout: Boolean = true
+    private val useNavigableCoordinatorLayout: Boolean = true,
 ) : BaseActivity(R.layout.navigable_activity),
     OnTabSelectedListener {
 
@@ -79,7 +79,7 @@ abstract class NavigableActivity(
                 inflate(
                     R.layout.navigable_coordinator_layout,
                     findViewById(R.id.nav_bar_view_container),
-                    true
+                    true,
                 )
                 inflate(layoutId, findViewById(R.id.navigable_coordinator_layout), true)
             } else {
@@ -230,7 +230,7 @@ abstract class NavigableActivity(
         @DrawableRes val drawable: Int,
         val actionSelection: (Activity) -> Unit,
         val enabled: Boolean = true,
-        val tagName: String
+        val tagName: String,
     ) {
         HOME(
             title = R.string.nav_bar_home_page,
@@ -238,7 +238,7 @@ abstract class NavigableActivity(
             actionSelection = {
                 it.goTo(HomeActivity.createIntent(it))
             },
-            tagName = "accueil"
+            tagName = "accueil",
         ),
         SHELVES(
             title = R.string.nav_bar_shelves,
@@ -246,11 +246,11 @@ abstract class NavigableActivity(
             {
                 it.goTo(
                     com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity.createIntent(
-                        it
-                    )
+                        it,
+                    ),
                 )
             },
-            tagName = "rayons"
+            tagName = "rayons",
         ),
         PROMO(
             title = R.string.nav_bar_promo,
@@ -258,11 +258,11 @@ abstract class NavigableActivity(
             actionSelection = {
                 it.goTo(
                     PromoShopActivity.createIntent(
-                        it
-                    )
+                        it,
+                    ),
                 )
             },
-            tagName = "promotions"
+            tagName = "promotions",
         ),
         QUICK_SHOPPING(
             title = R.string.nav_bar_quick_shopping,
@@ -270,11 +270,11 @@ abstract class NavigableActivity(
             { source ->
                 source.goTo(
                     com.intermarche.moninter.ui.favourite.FavouriteActivity.createIntent(
-                        source
-                    )
+                        source,
+                    ),
                 )
             },
-            tagName = "courses minute"
+            tagName = "courses minute",
         ),
         ACCOUNT(
             title = R.string.nav_bar_account,
@@ -282,12 +282,13 @@ abstract class NavigableActivity(
             actionSelection = { source ->
                 source.goTo(
                     com.intermarche.moninter.ui.account.management.AccountActivity.createIntent(
-                        source
-                    )
+                        source,
+                    ),
                 )
             },
-            tagName = "compte"
-        );
+            tagName = "compte",
+        ),
+        ;
 
         companion object {
             fun parse(name: String, fallbackValue: Type = SHELVES): Type =
@@ -309,28 +310,30 @@ fun BottomBarTab(isSelected: Boolean, type: Type) {
     MonInterTheme {
         Column(
             Modifier
-                .fillMaxSize()
+                .fillMaxSize(),
         ) {
             if (isSelected) {
                 Divider(
                     thickness = 2.dp,
                     color = ItmColors.primary,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 )
             }
             Column(
                 Modifier
                     .fillMaxSize(),
                 verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally
+                horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Icon(
                     painter = painterResource(type.drawable),
                     contentDescription = "",
                     modifier = Modifier.size(24.dp),
-                    tint = if (isSelected) ItmColors.primary else {
+                    tint = if (isSelected) {
+                        ItmColors.primary
+                    } else {
                         ItmColors.grey400
-                    }
+                    },
                 )
                 Text(
                     text = stringResource(id = type.title),
@@ -338,7 +341,7 @@ fun BottomBarTab(isSelected: Boolean, type: Type) {
                     fontFamily = intermarcheFont,
                     color = if (isSelected) ItmColors.primary else ItmColors.grey400,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 )
             }
         }

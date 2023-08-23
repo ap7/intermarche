@@ -22,7 +22,6 @@ import com.intermarche.moninter.utils.then
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
-import java.util.concurrent.atomic.AtomicInteger
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -31,8 +30,9 @@ import org.mockito.Mockito.times
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.util.concurrent.atomic.AtomicInteger
 
-@RunWith(RobolectricTestRunner::class,)
+@RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class ProductCategoryRefreshStrategyTest {
 
@@ -53,14 +53,17 @@ class ProductCategoryRefreshStrategyTest {
         // Given
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
-                StorePresent(store), StorePresent(store), StorePresent(store), StorePresent(store)
-            )
+                StorePresent(store),
+                StorePresent(store),
+                StorePresent(store),
+                StorePresent(store),
+            ),
         )
         given(repository.refresh(any(), any()))
             .willReturn(
                 Completable.complete(),
                 Completable.error(Exception()),
-                Completable.complete()
+                Completable.complete(),
             )
 
         // When
@@ -81,7 +84,7 @@ class ProductCategoryRefreshStrategyTest {
                 Completable.create { emitter ->
                     calls.incrementAndGet()
                     emitter.onError(NotModifiedException())
-                }
+                },
             )
 
         // When
@@ -103,7 +106,7 @@ class ProductCategoryRefreshStrategyTest {
                 Completable.create { emitter ->
                     calls.incrementAndGet()
                     emitter.onError(RuntimeException("Test error"))
-                }
+                },
             )
 
         // When
@@ -127,7 +130,7 @@ class ProductCategoryRefreshStrategyTest {
                     } else {
                         emitter.onError(RuntimeException("Test error"))
                     }
-                }
+                },
             )
 
         // When
@@ -151,5 +154,5 @@ private val store = Store(
     emptyList(),
     null,
     distance = 1,
-    geoIdentity = mock()
+    geoIdentity = mock(),
 )

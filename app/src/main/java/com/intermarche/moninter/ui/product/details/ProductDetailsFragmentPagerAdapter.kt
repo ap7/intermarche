@@ -8,7 +8,7 @@ class ProductDetailsFragmentPagerAdapter(
     imageUrls: List<String>?,
     fragmentManager: FragmentManager,
     isClickable: Boolean = true,
-    gray: Boolean = false
+    gray: Boolean = false,
 ) : BaseFragmentPagerAdapter(fragmentManager) {
 
     val images = imageUrls?.let {
@@ -17,7 +17,7 @@ class ProductDetailsFragmentPagerAdapter(
                 imageUrls,
                 it.indexOf(imageUrl),
                 isClickable,
-                gray
+                gray,
             )
         }
     } ?: listOf(ProductDetailsImageFragmentViewHolder(listOf(), 0, false, gray))

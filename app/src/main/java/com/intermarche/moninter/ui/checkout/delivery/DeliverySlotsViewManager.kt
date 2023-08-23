@@ -11,7 +11,7 @@ import com.intermarche.moninter.utils.unsafeLazy
 open class DeliverySlotsViewManager(
     private val view: View,
     private val timeSlotView: TimeSlotsView,
-    protected val emptyView: View
+    protected val emptyView: View,
 ) {
 
     private val slotPickerList: RecyclerView by unsafeLazy { view.findViewById<RecyclerView>(R.id.time_slot_picker_list) }

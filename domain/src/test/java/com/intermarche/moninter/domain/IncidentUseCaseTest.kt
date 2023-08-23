@@ -32,7 +32,6 @@ import org.mockito.Mockito
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner.Silent::class)
-
 class IncidentUseCaseTest {
     @Mock
     lateinit var repository: IncidentsRepository
@@ -57,14 +56,14 @@ class IncidentUseCaseTest {
                     specificStores = listOf("store1"),
                     message = "fake",
                     title = "",
-                    severity = GlobalIncidentSeverity.WARNING
-                )
+                    severity = GlobalIncidentSeverity.WARNING,
+                ),
             )
 
             // mock the UserStoresManager
             val mockUserStoresManager = mock<UserStoresManager>()
             given(mockUserStoresManager.getStoreOrError()).willReturn(
-                Single.just(Data.store.copy(id = "store1"))
+                Single.just(Data.store.copy(id = "store1")),
             )
 
             val useCase = IncidentsUseCase(mockRepository, mockUserStoresManager)
@@ -79,8 +78,8 @@ class IncidentUseCaseTest {
                             specificStores = listOf("store1"),
                             message = "fake",
                             title = "",
-                            severity = GlobalIncidentSeverity.WARNING
-                        )
+                            severity = GlobalIncidentSeverity.WARNING,
+                        ),
                     )
                 }
             }
@@ -98,14 +97,14 @@ class IncidentUseCaseTest {
                     specificStores = emptyList(),
                     message = "fake",
                     title = "",
-                    severity = GlobalIncidentSeverity.WARNING
-                )
+                    severity = GlobalIncidentSeverity.WARNING,
+                ),
             )
 
             // mock the UserStoresManager
             val mockUserStoresManager = mock<UserStoresManager>()
             given(mockUserStoresManager.getStoreOrError()).willReturn(
-                Single.just(Data.store.copy(id = "store1"))
+                Single.just(Data.store.copy(id = "store1")),
             )
 
             val useCase = IncidentsUseCase(mockRepository, mockUserStoresManager)
@@ -120,8 +119,8 @@ class IncidentUseCaseTest {
                             specificStores = listOf("store1"),
                             message = "fake",
                             title = "",
-                            severity = GlobalIncidentSeverity.WARNING
-                        )
+                            severity = GlobalIncidentSeverity.WARNING,
+                        ),
                     )
                 }
             }
@@ -139,14 +138,14 @@ class IncidentUseCaseTest {
                     specificStores = null,
                     message = "fake",
                     title = "",
-                    severity = GlobalIncidentSeverity.WARNING
-                )
+                    severity = GlobalIncidentSeverity.WARNING,
+                ),
             )
 
             // mock the UserStoresManager
             val mockUserStoresManager = mock<UserStoresManager>()
             given(mockUserStoresManager.getStoreOrError()).willReturn(
-                Single.just(Data.store.copy(id = "store1"))
+                Single.just(Data.store.copy(id = "store1")),
             )
 
             val useCase = IncidentsUseCase(mockRepository, mockUserStoresManager)
@@ -161,8 +160,8 @@ class IncidentUseCaseTest {
                             specificStores = listOf("store1"),
                             message = "fake",
                             title = "",
-                            severity = GlobalIncidentSeverity.WARNING
-                        )
+                            severity = GlobalIncidentSeverity.WARNING,
+                        ),
                     )
                 }
             }
@@ -180,14 +179,14 @@ class IncidentUseCaseTest {
                     specificStores = listOf("store1"),
                     message = "fake",
                     title = "",
-                    severity = GlobalIncidentSeverity.WARNING
-                )
+                    severity = GlobalIncidentSeverity.WARNING,
+                ),
             )
 
             // mock the UserStoresManager
             val mockUserStoresManager = mock<UserStoresManager>()
             given(mockUserStoresManager.getStoreOrError()).willReturn(
-                Single.just(Data.store.copy(id = "store2"))
+                Single.just(Data.store.copy(id = "store2")),
             )
 
             val useCase = IncidentsUseCase(mockRepository, mockUserStoresManager)
@@ -215,8 +214,8 @@ class IncidentUseCaseTest {
                 specificStores = listOf("store1"),
                 message = "fake",
                 title = "",
-                severity = GlobalIncidentSeverity.WARNING
-            )
+                severity = GlobalIncidentSeverity.WARNING,
+            ),
         )
 
         // Verify that the setGlobalIncidentHandled method of the mock repository was called with the correct argument
@@ -231,9 +230,9 @@ class IncidentUseCaseTest {
                 Incident(
                     frequency = ALWAYS,
                     statusIncidents = LIVE,
-                    incidentsType = PEL
-                )
-            )
+                    incidentsType = PEL,
+                ),
+            ),
         )
         val useCase = IncidentsUseCase(repository, userStoresManager = userStoresManager)
         useCase.fetchIncidentByType(PEL).test()
@@ -254,9 +253,9 @@ class IncidentUseCaseTest {
                 Incident(
                     frequency = ONCE,
                     statusIncidents = LIVE,
-                    incidentsType = PEL
-                )
-            )
+                    incidentsType = PEL,
+                ),
+            ),
         )
         given(repository.isIncidentHandledByType(PEL)).willReturn(false)
         val useCase = IncidentsUseCase(repository, userStoresManager)
@@ -278,9 +277,9 @@ class IncidentUseCaseTest {
                 Incident(
                     frequency = ONCE,
                     statusIncidents = LIVE,
-                    incidentsType = PEL
-                )
-            )
+                    incidentsType = PEL,
+                ),
+            ),
         )
         given(repository.isIncidentHandledByType(PEL)).willReturn(true)
         val useCase = IncidentsUseCase(repository, userStoresManager)
@@ -300,9 +299,9 @@ class IncidentUseCaseTest {
                 Incident(
                     frequency = ALWAYS,
                     statusIncidents = CLOSED,
-                    incidentsType = PEL
-                )
-            )
+                    incidentsType = PEL,
+                ),
+            ),
         )
         given(repository.isIncidentHandledByType(PEL)).willReturn(true)
         val useCase = IncidentsUseCase(repository, userStoresManager)
@@ -323,9 +322,9 @@ class IncidentUseCaseTest {
                 Incident(
                     frequency = ALWAYS,
                     statusIncidents = CLOSED,
-                    incidentsType = PEL
-                )
-            )
+                    incidentsType = PEL,
+                ),
+            ),
         )
         given(repository.isIncidentHandledByType(PEL)).willReturn(false)
         val useCase = IncidentsUseCase(repository, userStoresManager)

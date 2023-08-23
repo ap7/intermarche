@@ -62,9 +62,6 @@ import com.intermarche.moninter.utils.formatPrice
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
 import io.reactivex.rxkotlin.plusAssign
-import java.util.Currency
-import java.util.Locale
-import javax.annotation.concurrent.Immutable
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -74,6 +71,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import proguard.annotation.Keep
 import timber.log.Timber
+import java.util.Currency
+import java.util.Locale
+import javax.annotation.concurrent.Immutable
 
 class SubstitutionViewModel(
     private val resources: AndroidResources,
@@ -82,7 +82,7 @@ class SubstitutionViewModel(
     private val substitutionUseCase: SubstitutionUseCase,
     private val locale: Locale = countryLocale,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel(), LifecycleObserver {
 
     private val compositeDisposable = CompositeDisposable()
@@ -105,7 +105,7 @@ class SubstitutionViewModel(
         compositeDisposable.clear()
         compositeDisposable += Observables.combineLatest(
             shoppingCart.observeItems(ITM),
-            productCategoryRepository.observeUniverses()
+            productCategoryRepository.observeUniverses(),
         )
             .map { (products, universes) ->
                 products to universes
@@ -120,7 +120,7 @@ class SubstitutionViewModel(
 
     private fun updateContent(
         pair: Pair<Collection<Item>, List<ProductCategory>>,
-        isCartSubstitutionEnabled: Boolean
+        isCartSubstitutionEnabled: Boolean,
     ) {
         clearContent()
         isSubstituteAll.set(pair.first.isSubstituteAll)
@@ -128,15 +128,15 @@ class SubstitutionViewModel(
             computeItemList(
                 shoppingCart.getItems().filter { it.product.isAvailable },
                 pair.second,
-                isCartSubstitutionEnabled
-            )
+                isCartSubstitutionEnabled,
+            ),
         )
     }
 
     private fun computeItemList(
         shoppingCart: Collection<Item>,
         universes: List<ProductCategory>,
-        isCartSubstitutionEnabled: Boolean
+        isCartSubstitutionEnabled: Boolean,
     ): MutableList<AutobindedViewModel> {
         val resultList = mutableListOf<AutobindedViewModel>()
         val cartItems = shoppingCart.filter { it.product.isAvailable }
@@ -150,7 +150,7 @@ class SubstitutionViewModel(
                 hasSubstitutableProduct = substitutableProduct.isNotEmpty(),
                 resources = resources,
                 isCartSubstitutionEnabled = isCartSubstitutionEnabled,
-                onSubstituteAllClicked = ::updateSubstitutionAll
+                onSubstituteAllClicked = ::updateSubstitutionAll,
             )
             resultList.add(headerViewModel)
             universes.fold(resultList) { acc, universe ->
@@ -162,9 +162,9 @@ class SubstitutionViewModel(
                                 resources.getString(
                                     R.string.universe_products_list_header,
                                     universe.name,
-                                    it.size
-                                )
-                            )
+                                    it.size,
+                                ),
+                            ),
                         )
                         addAll(it.toProductViewModel())
                     }
@@ -176,9 +176,9 @@ class SubstitutionViewModel(
                             ProductHeaderViewModel(
                                 resources.getString(
                                     R.string.universe_products_list_header_other_categories,
-                                    this
-                                )
-                            )
+                                    this,
+                                ),
+                            ),
                         )
                         addAll(productsWithoutUniverses.toProductViewModel())
                     }
@@ -200,13 +200,13 @@ class SubstitutionViewModel(
 
             substitutionUseCase.updateSubstitutionStatuses(
                 headerViewModel.isAuthorisedToReplacedOn.get(),
-                substitutionStates
+                substitutionStates,
             )
 
             withContext(Dispatchers.Main) {
                 tagProductsSubstitution.invoke(
                     substitutionStates.count { (_, substitutable) -> substitutable }
-                        to substitutionStates.size
+                        to substitutionStates.size,
                 )
                 _onSustitutionSyncEnd.value = true
             }
@@ -222,8 +222,12 @@ class SubstitutionViewModel(
                 it.isChecked.set(acceptsSubstitution)
             }
         headerViewModel.updateProductNumber(
-            if (!acceptsSubstitution) 0 else viewModels.filterIsInstance<SubstitutableProductViewModel>()
-                .count { it.isSubstitutable }
+            if (!acceptsSubstitution) {
+                0
+            } else {
+                viewModels.filterIsInstance<SubstitutableProductViewModel>()
+                    .count { it.isSubstitutable }
+            },
         )
     }
 
@@ -238,7 +242,7 @@ class SubstitutionViewModel(
                     val countChecked = viewModels.filterIsInstance<SubstitutableProductViewModel>()
                         .count { it.isSubstitutable && it.isChecked.get() }
                     headerViewModel.updateProductNumber(countChecked)
-                }
+                },
             )
         }
     }
@@ -253,10 +257,10 @@ class SubstitutionViewModel(
                 actions = listOf(
                     ActionViewModel(
                         actionRes = R.string.retry,
-                        onClick = { observeShoppingCart() }
-                    )
-                )
-            )
+                        onClick = { observeShoppingCart() },
+                    ),
+                ),
+            ),
         )
     }
 
@@ -269,8 +273,8 @@ class SubstitutionViewModel(
         return listOf(
             MaterialDividerItemDecoration(
                 context,
-                MaterialDividerItemDecoration.VERTICAL
-            )
+                MaterialDividerItemDecoration.VERTICAL,
+            ),
         )
     }
 
@@ -296,7 +300,7 @@ class SubstitutionHeaderViewModel(
     val hasSubstitutableProduct: Boolean,
     private val resources: AndroidResources,
     private val onSubstituteAllClicked: (Boolean) -> Unit,
-    isCartSubstitutionEnabled: Boolean
+    isCartSubstitutionEnabled: Boolean,
 ) : AutobindedViewModel {
     override val layout: Int = R.layout.substitution_header_item
     override val variable: Int = BR.model
@@ -305,13 +309,13 @@ class SubstitutionHeaderViewModel(
 
     init {
         isAuthorisedToReplacedOn.addOnPropertyChangedCallback(object :
-                Observable.OnPropertyChangedCallback() {
-                override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
-                    Timber.e("isAuthorisedToReplacedOn ${isAuthorisedToReplacedOn.get()}")
-                    isSubstituteAll.set(isAuthorisedToReplacedOn.get())
-                    onCheckAllClicked()
-                }
-            })
+            Observable.OnPropertyChangedCallback() {
+            override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
+                Timber.e("isAuthorisedToReplacedOn ${isAuthorisedToReplacedOn.get()}")
+                isSubstituteAll.set(isAuthorisedToReplacedOn.get())
+                onCheckAllClicked()
+            }
+        })
     }
 
     fun onCheckAllClicked() {
@@ -329,14 +333,14 @@ class SubstitutionHeaderViewModel(
             count > 1 -> productNumber.set(
                 resources.getString(
                     R.string.substitution_product_number_title,
-                    count
-                )
+                    count,
+                ),
             )
             else -> productNumber.set(
                 resources.getString(
                     R.string.substitution_product_number_title_singular,
-                    count
-                )
+                    count,
+                ),
             )
         }
     }
@@ -345,8 +349,9 @@ class SubstitutionHeaderViewModel(
 @Deprecated(
     message = "This should be replaced by the usage of Compose after CartCell Unification",
     replaceWith = ReplaceWith(
-        "CellProduct", imports = ["com.intermarche.moninter.ui.product.productcell"]
-    )
+        "CellProduct",
+        imports = ["com.intermarche.moninter.ui.product.productcell"],
+    ),
 )
 @SuppressLint("CheckResult")
 class SubstitutableProductViewModel(
@@ -356,7 +361,7 @@ class SubstitutableProductViewModel(
     currency: Currency,
     resources: AndroidResources,
     override val layout: Int = R.layout.substitution_list_item,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     private val product = cartItem.product
@@ -378,21 +383,23 @@ class SubstitutableProductViewModel(
             BenefitUiState(
                 benefit = product.benefit,
                 productQuantity = cartItem.quantityIncrementCount,
-                isCart = true
+                isCart = true,
             )
         }
 
         // Provide Price Binding
         val strikeThroughPrice = if (cartItem.product.hasUnitDiscount) {
             cartItem.product.calculatePriceBeforeDiscount(quantity = 1)?.formatPrice()
-        } else null
+        } else {
+            null
+        }
         _priceStateFlow.update {
             ProductPriceModel(
                 hasBenefit = cartItem.product.hasBenefit,
                 price = cartItem.product.decoratePrice(resources, locale).toString(),
                 strikeThroughPrice = strikeThroughPrice,
                 pricePerUnit = cartItem.product.toPricePerUnitLabel(locale),
-                isPriceHighlighted = strikeThroughPrice != null
+                isPriceHighlighted = strikeThroughPrice != null,
             )
         }
     }
@@ -430,13 +437,13 @@ class SubstitutableProductViewModel(
 data class BenefitUiState(
     val benefit: Benefit?,
     val productQuantity: Int,
-    val isCart: Boolean
+    val isCart: Boolean,
 )
 
 @BindingAdapter("bindBenefit", requireAll = false)
 fun bindBenefit(
     view: View?,
-    viewModel: SubstitutableProductViewModel?
+    viewModel: SubstitutableProductViewModel?,
 ) {
     if (view is ComposeView && viewModel != null) {
         view.setContent {
@@ -446,8 +453,9 @@ fun bindBenefit(
                     uiState.benefit?.let { benefit ->
                         BenefitCard(
                             modifier = Modifier.wrapContentSize(),
-                            benefit = benefit, productQuantity = uiState.productQuantity,
-                            isCartRendering = uiState.isCart
+                            benefit = benefit,
+                            productQuantity = uiState.productQuantity,
+                            isCartRendering = uiState.isCart,
                         )
                     }
                 }
@@ -459,7 +467,7 @@ fun bindBenefit(
 @BindingAdapter("bindPrice", requireAll = false)
 fun bindPrice(
     view: View?,
-    viewModel: SubstitutableProductViewModel?
+    viewModel: SubstitutableProductViewModel?,
 ) {
     if (view is ComposeView && viewModel != null) {
         view.setContent {
@@ -468,7 +476,7 @@ fun bindPrice(
                 priceUiState.value?.let { uiState ->
                     CellPrice(
                         priceModel = uiState,
-                        cellRenderingMode = CellProductCartRendering.CART
+                        cellRenderingMode = CellProductCartRendering.CART,
                     )
                 }
             }
@@ -480,12 +488,12 @@ class SubstitutionViewModelFactory(
     private val resources: AndroidResources,
     private val shoppingCart: ShoppingCart,
     private val productCategoryRepository: ProductCategoryRepository,
-    private val substitutionUseCase: SubstitutionUseCase
+    private val substitutionUseCase: SubstitutionUseCase,
 ) {
     fun supply() = SubstitutionViewModel(
         resources = resources,
         shoppingCart = shoppingCart,
         productCategoryRepository = productCategoryRepository,
-        substitutionUseCase = substitutionUseCase
+        substitutionUseCase = substitutionUseCase,
     )
 }

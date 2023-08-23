@@ -20,7 +20,7 @@ import kotlin.contracts.contract
 
 @Keep
 data class ProductCategoryResponseJson(
-    @SerializedName("categories") val categories: List<ProductCategoryJson>
+    @SerializedName("categories") val categories: List<ProductCategoryJson>,
 )
 
 @Keep
@@ -33,7 +33,7 @@ data class ProductCategoryJson(
     @SerializedName("images") val images: List<ProductCategoryImageJson>? = null,
     @SerializedName("isPresentAlcoholProduct") val isPresentAlcoholProduct: Boolean? = null,
     @SerializedName("shopId") val shopId: String? = null,
-    @SerializedName("editorialTiles") val contributionTiles: List<ContributionTileJson>? = null
+    @SerializedName("editorialTiles") val contributionTiles: List<ContributionTileJson>? = null,
 )
 
 @Keep
@@ -45,7 +45,7 @@ data class ContributionTileJson(
     @SerializedName("type")
     val type: TypeJson?,
     @SerializedName("medias")
-    val medias: List<ContributionMediaJson>?
+    val medias: List<ContributionMediaJson>?,
 ) {
 
     @Keep
@@ -57,7 +57,7 @@ data class ContributionTileJson(
         LIST,
 
         @SerializedName("NAVIGATION")
-        NAVIGATION
+        NAVIGATION,
     }
 
     @Keep
@@ -69,15 +69,16 @@ data class ContributionTileJson(
         @SerializedName("imageUrl")
         val imageUrl: String?,
         @SerializedName("link")
-        val link: String?
+        val link: String?,
     ) {
 
         @Keep
         enum class MediaTypeJson {
             @SerializedName("DESKTOP")
             DESKTOP,
+
             @SerializedName("MOBILE")
-            MOBILE
+            MOBILE,
         }
 
         @Keep
@@ -89,7 +90,7 @@ data class ContributionTileJson(
             SHOP,
 
             @SerializedName("URL")
-            URL
+            URL,
         }
     }
 }
@@ -109,7 +110,7 @@ enum class ProductCategoryImageFormat {
     PORTRAIT,
 
     @SerializedName("Carré")
-    SQUARE
+    SQUARE,
 }
 
 fun ProductCategoryJson.getImageSquareUrl(): String? {
@@ -125,7 +126,7 @@ fun ContributionTileJson.toDomain(): ContributionTile? {
         ContributionTile(
             type = type,
             medias = media,
-            label = label
+            label = label,
         )
     }
 }
@@ -143,7 +144,7 @@ private fun ContributionMediaJson.toDomain(): ContributionMedia? =
             ContributionMedia(
                 linkType = mediaType,
                 imageUrl = media.imageUrl,
-                link = media.link
+                link = media.link,
             )
         } else {
             null
@@ -154,7 +155,7 @@ private fun ContributionMediaJson.toDomain(): ContributionMedia? =
 private fun isContributionMediaValid(
     imageUrl: String?,
     link: String?,
-    type: MediaLinkType?
+    type: MediaLinkType?,
 ): Boolean {
     contract {
         returns(true) implies (imageUrl != null && link != null && type != null)

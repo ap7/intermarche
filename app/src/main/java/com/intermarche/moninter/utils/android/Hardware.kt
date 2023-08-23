@@ -13,8 +13,8 @@ fun Context.vibratePhone() {
         vibrator?.vibrate(
             VibrationEffect.createOneShot(
                 vibrationDuration,
-                VibrationEffect.DEFAULT_AMPLITUDE
-            )
+                VibrationEffect.DEFAULT_AMPLITUDE,
+            ),
         )
     } else { // deprecated in API 26
         vibrator?.vibrate(vibrationDuration)

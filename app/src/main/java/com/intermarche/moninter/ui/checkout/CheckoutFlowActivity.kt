@@ -13,14 +13,14 @@ import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import javax.inject.Inject
 import timber.log.Timber
+import javax.inject.Inject
 
 abstract class CheckoutFlowActivity(
     layoutId: Int,
     val checkUserInActivity: Boolean = true,
     val sendEcomCheckoutProgress: Boolean = true,
-    needReWording: Boolean = true
+    needReWording: Boolean = true,
 ) : PagerViewBaseActivity(layoutId, needReWording) {
 
     @Inject
@@ -108,7 +108,7 @@ abstract class CheckoutFlowActivity(
             setOnDismissListener(
                 DialogInterface.OnDismissListener {
                     leaveFlow(LEAVE_FLOW_RESULT_CODE)
-                }
+                },
             )
         }
     }
@@ -116,7 +116,7 @@ abstract class CheckoutFlowActivity(
     fun displayCashbackAlertDialog() {
         showBusinessExceptionDialog(
             getString(R.string.payment_cashback_alert_title),
-            getString(R.string.payment_cashback_alert_message)
+            getString(R.string.payment_cashback_alert_message),
         )
     }
 }

@@ -31,7 +31,8 @@ fun bindProductDetailFooter(view: View, productDetailsViewModel: ProductDetailsV
                     CellProductActions.DELETE,
                     CellProductActions.PRODUCT,
                     CellProductActions.SHOPPING_LIST,
-                    CellProductActions.COMMENT -> Unit
+                    CellProductActions.COMMENT,
+                    -> Unit
                 }
             }
 
@@ -76,7 +77,7 @@ fun bindProductDetailFooter(view: View, productDetailsViewModel: ProductDetailsV
                     showCustomOffer = showCustomOffer.value,
                     showProspectusMention = showProspectus,
                     listener = listener,
-                    taxListener = productDetailsViewModel::onTaxClicked
+                    taxListener = productDetailsViewModel::onTaxClicked,
                 )
             }
         }

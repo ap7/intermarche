@@ -21,7 +21,7 @@ class AddressFreeEntryViewModel(
     private val scope: AddressFreeEntryScope,
     private val viewModelScope: CoroutineScope,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) {
     private val _state: MutableStateFlow<AddressFreeEntryUiState?> = MutableStateFlow(null)
     val state: StateFlow<AddressFreeEntryUiState?> = _state
@@ -38,7 +38,7 @@ class AddressFreeEntryViewModel(
         _state.update {
             it?.copy(
                 addressLine = mainAddress,
-                errorAddressLine = false
+                errorAddressLine = false,
             )
         }
     }
@@ -49,7 +49,7 @@ class AddressFreeEntryViewModel(
                 postalCode = zipcode,
                 cityOptions = emptyList(),
                 city = null,
-                errorPostalCode = false
+                errorPostalCode = false,
             )
         }
     }
@@ -57,16 +57,18 @@ class AddressFreeEntryViewModel(
     fun onToggleCityOptions() {
         if (_state.value?.cityOptionsExpanded ?: false) {
             _state.update { it?.copy(cityOptionsExpanded = false) }
-        } else viewModelScope.launch(backgroundDispatcher) {
-            state.value?.postalCode?.let { zipcode ->
-                editShippingAddressUseCase.citiesForZipCode(zipcode).let { cities ->
-                    _state.update {
-                        it?.copy(
-                            cityOptionsExpanded = true,
-                            cityOptions = cities.map { city -> city to LabelHolder.StringData(city) },
-                            city = null,
-                            errorCity = false
-                        )
+        } else {
+            viewModelScope.launch(backgroundDispatcher) {
+                state.value?.postalCode?.let { zipcode ->
+                    editShippingAddressUseCase.citiesForZipCode(zipcode).let { cities ->
+                        _state.update {
+                            it?.copy(
+                                cityOptionsExpanded = true,
+                                cityOptions = cities.map { city -> city to LabelHolder.StringData(city) },
+                                city = null,
+                                errorCity = false,
+                            )
+                        }
                     }
                 }
             }
@@ -78,7 +80,7 @@ class AddressFreeEntryViewModel(
             it?.copy(
                 city = city,
                 cityOptionsExpanded = false,
-                errorCity = false
+                errorCity = false,
             )
         }
     }
@@ -112,8 +114,8 @@ class AddressFreeEntryViewModel(
                         streetName = it.addressLine,
                         postalCode = it.postalCode,
                         city = it.city.orEmpty(),
-                        isFreeEntry = true
-                    )
+                        isFreeEntry = true,
+                    ),
                 )
                 close()
             } else {
@@ -122,8 +124,8 @@ class AddressFreeEntryViewModel(
                     AddressAutoComplete(
                         streetName = it.addressLine,
                         postalCode = it.postalCode,
-                        city = it.city.orEmpty()
-                    )
+                        city = it.city.orEmpty(),
+                    ),
                 )
             }
         }
@@ -139,8 +141,8 @@ class AddressFreeEntryViewModel(
                     city = it.city.orEmpty(),
                     isFreeEntry = true,
                     latitude = latitude.toDoubleOrNull(),
-                    longitude = longitude.toDoubleOrNull()
-                )
+                    longitude = longitude.toDoubleOrNull(),
+                ),
             )
         }
         close()
@@ -154,5 +156,5 @@ class AddressFreeEntryViewModel(
 @Keep
 enum class AddressFreeEntryScope {
     CHECKOUT,
-    ACCOUNT
+    ACCOUNT,
 }

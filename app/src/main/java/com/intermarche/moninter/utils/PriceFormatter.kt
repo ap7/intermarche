@@ -26,19 +26,19 @@ object PriceFormatter {
         locale: Locale = countryLocale,
         currency: Currency? = com.intermarche.moninter.core.currency,
         price: Double,
-        round: Boolean = false
+        round: Boolean = false,
     ) = itmPriceFormat(
         locale,
         currency,
         price,
-        if (round && price.isInt()) 0 else 2
+        if (round && price.isInt()) 0 else 2,
     )
 
     fun itmPriceFormat(
         locale: Locale = countryLocale,
         currency: Currency? = com.intermarche.moninter.core.currency,
         price: Double,
-        fractionDigits: Int = 2
+        fractionDigits: Int = 2,
     ): String {
         // Avoid negative 0, and -0.00 € displays
         val priceValue = if (price == 0.0) 0.0 else price

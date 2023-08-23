@@ -11,9 +11,9 @@ import com.intermarche.moninter.ui.account.signup.FullFormFragment
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
-import javax.inject.Inject
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class AccountCompletionFragment : FullFormFragment(isAccountCompletionFlow = true) {
 
@@ -41,8 +41,9 @@ class AccountCompletionFragment : FullFormFragment(isAccountCompletionFlow = tru
                         is AccountCompletionViewModel.SingleEvent.AccountCreationFailure -> {
                             requireActivity().displaySnackbar(
                                 messageString = it.throwable.toCommonErrorString(
-                                    resources, true
-                                )
+                                    resources,
+                                    true,
+                                ),
                             )
                         }
                         AccountCompletionViewModel.SingleEvent.AccountCreationSuccess -> {

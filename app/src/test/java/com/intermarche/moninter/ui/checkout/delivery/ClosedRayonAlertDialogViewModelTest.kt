@@ -46,22 +46,22 @@ class ClosedRayonAlertDialogViewModelTest {
                 product = product.copy(idProduit = "1", isCumbersome = false),
                 quantityIncrementCount = 3,
                 acceptsSubstitution = product.isSubstitutable,
-                isSynced = true
-            )
+                isSynced = true,
+            ),
         )
         twoItemList = listOf(
             Item(
                 product = product.copy(idProduit = "1", isCumbersome = false),
                 quantityIncrementCount = 3,
                 acceptsSubstitution = product.isSubstitutable,
-                isSynced = true
+                isSynced = true,
             ),
             Item(
                 product = product.copy(idProduit = "2", isCumbersome = true),
                 quantityIncrementCount = 2,
                 acceptsSubstitution = product.isSubstitutable,
-                isSynced = true
-            )
+                isSynced = true,
+            ),
         )
     }
 
@@ -84,9 +84,9 @@ class ClosedRayonAlertDialogViewModelTest {
                     id = 1,
                     labelRayon = it,
                     productsIds = null,
-                    open = null
+                    open = null,
                 )
-            }
+            },
         )
     }
 

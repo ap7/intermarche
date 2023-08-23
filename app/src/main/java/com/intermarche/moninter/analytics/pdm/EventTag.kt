@@ -15,12 +15,12 @@ import kotlinx.coroutines.withContext
 data class EventTag(
     override val type: String,
     override val bundle: Bundle,
-    override val debugName: String
+    override val debugName: String,
 ) :
     TAG(type, bundle, debugName)
 
 abstract class BaseTagMapper(
-    private val tagContext: TagContext
+    private val tagContext: TagContext,
 ) {
     protected fun defineValue(value: String, bundle: Bundle? = null): String {
         return if (value.startsWith(PREFIX_GA) && value.endsWith(PREFIX_GA)) {
@@ -40,13 +40,13 @@ abstract class BaseTagMapper(
 
 class EventTagMapper(
     private val tagContext: TagContext,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : BaseTagMapper(tagContext) {
     suspend fun map(
         eventTag: TagAnalyticsResponseJson.EventTagJson,
         eventLabel: String?,
         eventPageName: String?,
-        debugName: String
+        debugName: String,
     ): EventTag = withContext(backgroundDispatcher) {
         val bundle = Bundle()
 
@@ -76,7 +76,7 @@ class EventTagMapper(
                     else -> {
                         defineValue(value)
                     }
-                }
+                },
             )
         }
 

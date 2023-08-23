@@ -57,8 +57,8 @@ import com.intermarche.moninter.utils.launchSignInFragment
 import com.intermarche.moninter.utils.setImeOption
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import javax.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 abstract class SignUpCredentialsBaseActivity :
     PagerViewBaseActivity(R.layout.signup_email_activity),
@@ -86,10 +86,10 @@ abstract class SignUpCredentialsBaseActivity :
 
     abstract val onValidationCallback: () -> Unit
     private val emailInputLayout by bindView<FormTextInputLayout>(
-        R.id.signup_email_textinput_email
+        R.id.signup_email_textinput_email,
     )
     private val passwordInputParentLayout by bindView<FormPasswordLayout>(
-        R.id.signup_email_textinput_password_parent
+        R.id.signup_email_textinput_password_parent,
 
     )
     private val passwordInputLayout by bindView<TextInputLayout>(R.id.password_input_layout)
@@ -99,7 +99,7 @@ abstract class SignUpCredentialsBaseActivity :
     private val progressButton by bindView<LoadingButton>(R.id.signup_email_next_button)
     private val scrollView by bindView<ScrollView>(R.id.scrollview)
     private val newPasswordConditionSpecialChar by bindView<TextView>(
-        R.id.password_condition_special_char
+        R.id.password_condition_special_char,
     )
     private lateinit var disposable: CompositeDisposable
 
@@ -146,14 +146,15 @@ abstract class SignUpCredentialsBaseActivity :
                     SignUpCredentialsScreenCompose(
                         providers = listOf(
                             LoginProvider.Google(),
-                            LoginProvider.Apple()
-                        ).filter { it.isActivated }
+                            LoginProvider.Apple(),
+                        ).filter { it.isActivated },
                     ) {
                         when (it) {
                             is LoginProvider.Apple,
-                            is LoginProvider.Google -> {
+                            is LoginProvider.Google,
+                            -> {
                                 tagManager.tagInteractionSignUpWithProvider(
-                                    it.trackingLabel
+                                    it.trackingLabel,
                                 )
                                 launchSignInFragment(it)
                             }
@@ -199,14 +200,14 @@ abstract class SignUpCredentialsBaseActivity :
                     hideKeyboard(view)
                     attemptSubmit()
                     return@OnEditorActionListener true
-                }
+                },
             )
             setOnFocusChangeListener { _, hasFocus ->
                 if (hasFocus) {
                     Handler(Looper.getMainLooper()).postDelayed({
                         scrollView.smoothScrollTo(
                             0,
-                            newPasswordConditionSpecialChar.bottom
+                            newPasswordConditionSpecialChar.bottom,
                         )
                     }, 200)
                 }
@@ -293,7 +294,7 @@ abstract class SignUpCredentialsBaseActivity :
                             dialog.dismiss()
                         }
                     }
-                }
+                },
             )
         }
     }
@@ -338,14 +339,14 @@ abstract class SignUpCredentialsBaseActivity :
             is EmailAlreadyUsedWithSocialAccountException -> {
                 alertDialog = showAlertDialog {
                     setTitle(
-                        R.string.signup_email_error_dialog_already_linked_with_social_account_title
+                        R.string.signup_email_error_dialog_already_linked_with_social_account_title,
                     )
                     setMessage(
                         R.string
-                            .signup_email_error_dialog_already_linked_with_social_account_message
+                            .signup_email_error_dialog_already_linked_with_social_account_message,
                     )
                     setPositiveButton(
-                        R.string.understood
+                        R.string.understood,
                     ) { dialog, _ ->
                         dialog.dismiss()
                     }
@@ -357,7 +358,7 @@ abstract class SignUpCredentialsBaseActivity :
                     setTitle(R.string.signup_email_error_dialog_inactive_account_title)
                     setMessage(R.string.signup_email_error_dialog_inactive_account_message)
                     setPositiveButton(
-                        R.string.signup_email_error_dialog_inactive_account_action
+                        R.string.signup_email_error_dialog_inactive_account_action,
                     ) { dialog, _ ->
                         dialog.dismiss()
                         viewModel.requestNewActivationLink()
@@ -406,7 +407,8 @@ abstract class SignUpCredentialsBaseActivity :
                 }
 
                 is SignUpViewModel.SingleEvent.ShowResendActivationMailError,
-                SignUpViewModel.SingleEvent.ShowResendActivationMailSuccess -> {
+                SignUpViewModel.SingleEvent.ShowResendActivationMailSuccess,
+                -> {
                     handleNewActivationMailResponseEvent(this, it) {
                         viewModel.requestNewActivationLink()
                     }
@@ -444,7 +446,7 @@ abstract class SignUpCredentialsBaseActivity :
     override fun onSignInFailure() {
         displaySnackbar(
             messageRes = R.string.signin_email_error_dialog_unknown_msg,
-            duration = Snackbar.LENGTH_LONG
+            duration = Snackbar.LENGTH_LONG,
         )
     }
 }

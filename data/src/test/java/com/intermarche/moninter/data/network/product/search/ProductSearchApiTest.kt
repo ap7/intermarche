@@ -42,7 +42,7 @@ class ProductSearchApiTest {
             createDefaultMockResponse(
                 request = request,
                 fileName = "product_search.json",
-                pathMatcher = "/produits/v4/pdvs/pdvId/products/byKeywordAndCategory"
+                pathMatcher = "/produits/v4/pdvs/pdvId/products/byKeywordAndCategory",
             )
         }
         api.search("pdvId", anyRequestBody).test()
@@ -67,9 +67,10 @@ class ProductSearchApiTest {
                     stock = 999999,
                     isSubstitutable = true,
                     privateData = "{\"nfProductId\":39512}",
-                    imageUrls = listOf(
-                        "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/E40EB69A4A04D12619C366068D966ACD.jpg", // ktlint-disable max-line-length
-                        "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/8E527070109DEF4C54388C4DE1192AB9.jpg" // ktlint-disable max-line-length
+                    imageUrls = @Suppress("ktlint:standard:max-line-length")
+                    listOf(
+                        "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/E40EB69A4A04D12619C366068D966ACD.jpg",
+                        "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/8E527070109DEF4C54388C4DE1192AB9.jpg",
                     ),
                     benefits = emptyList(),
                     isDrive24Compatible = true,
@@ -83,8 +84,8 @@ class ProductSearchApiTest {
                             "Qualite",
                             "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11835.jpg",
                             1,
-                            "produit Bio"
-                        )
+                            "produit Bio",
+                        ),
                     ),
                     isAvailableInStore = true,
                     isCollectorPartners = false,
@@ -92,7 +93,7 @@ class ProductSearchApiTest {
                     collectorPoint = 0,
                     marketPlace = null,
                     catalog = PDV,
-                    lotListProductsJson = null
+                    lotListProductsJson = null,
                 )
             }.assertComplete()
     }
@@ -103,7 +104,7 @@ class ProductSearchApiTest {
             createDefaultMockResponse(
                 request = request,
                 fileName = "usual_products_response.json",
-                pathMatcher = "/produits/v2/consommateurs/idAccount/produits-favoris"
+                pathMatcher = "/produits/v2/consommateurs/idAccount/produits-favoris",
             )
         }
         api.usualProducts("idAccount").test()
@@ -128,7 +129,7 @@ class ProductSearchApiTest {
                     isSubstitutable = true,
                     privateData = "{\"nfProductId\":19431}",
                     imageUrls = listOf(
-                        "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/23AB506D93A0137E7A12B129C0FB7FC6.jpg"
+                        "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/23AB506D93A0137E7A12B129C0FB7FC6.jpg",
                     ),
                     benefits = listOf(
                         ProductJson.BenefitJson(
@@ -139,8 +140,8 @@ class ProductSearchApiTest {
                             "1577919599",
                             null,
                             3,
-                            startDate = "1451602800"
-                        )
+                            startDate = "1451602800",
+                        ),
                     ),
                     isDrive24Compatible = true,
                     universeId = 262,
@@ -153,8 +154,8 @@ class ProductSearchApiTest {
                             "Type de stockage",
                             "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/9617.png",
                             1,
-                            "A conserver au congélateur"
-                        )
+                            "A conserver au congélateur",
+                        ),
                     ),
                     isAvailableInStore = true,
                     isCollectorPartners = false,
@@ -162,7 +163,7 @@ class ProductSearchApiTest {
                     collectorPoint = 0,
                     marketPlace = null,
                     catalog = PDV,
-                    lotListProductsJson = null
+                    lotListProductsJson = null,
                 )
             }
             .assertComplete()
@@ -195,7 +196,7 @@ class ProductSearchApiTest {
             createDefaultMockResponse(
                 request = request,
                 fileName = "shop_response.json",
-                pathMatcher = "/produits/v2/pdvs/storeId/boutiques/PROMOTIONS"
+                pathMatcher = "/produits/v2/pdvs/storeId/boutiques/PROMOTIONS",
             )
         }
 

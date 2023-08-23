@@ -9,7 +9,7 @@ data class AddressSupplementJson(
     @SerializedName("longitude") val longitude: Double?,
     @SerializedName("latitude") val latitude: Double?,
     @SerializedName("supplements") val supplements: List<String>?,
-    @SerializedName("checksum") val checksum: String?
+    @SerializedName("checksum") val checksum: String?,
 )
 
 fun AddressSupplementJson.toDomainUnsafe(): AddressSupplement =
@@ -17,5 +17,5 @@ fun AddressSupplementJson.toDomainUnsafe(): AddressSupplement =
         longitude = longitude,
         latitude = latitude,
         supplements = supplements ?: emptyList(),
-        checksum = checksum!!
+        checksum = checksum!!,
     )

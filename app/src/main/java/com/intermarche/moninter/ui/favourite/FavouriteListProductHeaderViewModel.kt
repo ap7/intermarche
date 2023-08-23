@@ -11,7 +11,7 @@ class FavouriteListProductHeaderViewModel(
     val universe: ProductCategory? = null,
     val onSeeUniverseClick: ((ProductCategory) -> Unit)? = null,
     override val layout: Int = R.layout.universe_list_header_with_availability,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
     fun onSeeUniverseClick() {
         universe?.let {

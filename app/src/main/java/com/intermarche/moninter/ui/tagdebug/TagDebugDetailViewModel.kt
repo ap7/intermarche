@@ -27,9 +27,9 @@ class TagDebugDetailViewModel : ViewModel() {
                     actions = listOf(
                         ActionViewModel(string.close_dialog, {
                             closeLive.value = true
-                        })
-                    )
-                )
+                        }),
+                    ),
+                ),
             )
         }
     }

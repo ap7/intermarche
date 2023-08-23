@@ -36,12 +36,12 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class StickersActivity : BaseActivity(
-    R.layout.stickers_activity
+    R.layout.stickers_activity,
 ) {
     companion object {
         fun createIntent(
             source: Activity,
-            filterOperationCode: String? = null
+            filterOperationCode: String? = null,
         ) = source.intentFor<StickersActivity>()
             .apply {
                 putExtra(PARAM_FILTER_OPERATION_CODE, filterOperationCode)
@@ -84,7 +84,7 @@ class StickersActivity : BaseActivity(
             this,
             EventObserver {
                 displaySnackbar(it)
-            }
+            },
         )
         viewModel.actionFinish.observe(this, Observer { if (it) onBackPressed() })
         viewModel.actionOpenUrl.observe(this, EventObserver { openCustomTab(it) })
@@ -92,19 +92,19 @@ class StickersActivity : BaseActivity(
             this,
             EventObserver {
                 goTo(ShopActivity.createIntent(this, it))
-            }
+            },
         )
         viewModel.actionGoToShare.observe(
             this,
             EventObserver {
                 goTo(ShareStickersActivity.createIntent(this, it), REQUEST_CODE_SHARE_STICKERS)
-            }
+            },
         )
 
         if (viewModel.isShowManualOnStart) {
             showManual()
             tagManager.tagEvent(
-                getString(R.string.interaction_stickers_open_manual_at_first_launch)
+                getString(R.string.interaction_stickers_open_manual_at_first_launch),
             )
         }
 
@@ -139,10 +139,10 @@ class StickersActivity : BaseActivity(
                 if (it.firstOrNull() is StickersItemViewModel) {
                     viewModel.actionShowOnboarding.observe(
                         this,
-                        EmptyEventObserver { showOnboarding() }
+                        EmptyEventObserver { showOnboarding() },
                     )
                 }
-            }
+            },
         )
     }
 
@@ -153,7 +153,8 @@ class StickersActivity : BaseActivity(
                 data?.getStringExtra(ARG_RESULT_MESSAGE)?.let { message ->
                     when (resultCode) {
                         RESULT_OK,
-                        RESULT_CANCELED -> {
+                        RESULT_CANCELED,
+                        -> {
                             viewModel.refreshBalances()
                             displaySnackbar(messageString = message)
                         }
@@ -187,7 +188,7 @@ class StickersActivity : BaseActivity(
             R.id.manual -> {
                 tagManager.tagEvent(
                     getString(R.string.interaction_stickers_open_manual),
-                    getString(R.string.event_label_access)
+                    getString(R.string.event_label_access),
                 )
                 showManual()
             }
@@ -202,14 +203,14 @@ class StickersActivity : BaseActivity(
 
     private fun showManual() {
         tagManager.tagEvent(
-            getString(R.string.interaction_stickers_show_manual)
+            getString(R.string.interaction_stickers_show_manual),
         )
         StickersManualFragment().show(supportFragmentManager, TAG_FRAGMENT_MANUAL)
     }
 
     private fun showOnboarding() {
         tagManager.tagEvent(
-            getString(R.string.interaction_stickers_show_onboarding)
+            getString(R.string.interaction_stickers_show_onboarding),
         )
         showOnboardingCountDown()
     }
@@ -222,7 +223,9 @@ class StickersActivity : BaseActivity(
                 drawable.setBounds(0, 0, convertDpToPixel(16), convertDpToPixel(16))
                 builder.setSpan(
                     ImageSpan(drawable),
-                    startLine, startLine + 1, Spannable.SPAN_INCLUSIVE_EXCLUSIVE
+                    startLine,
+                    startLine + 1,
+                    Spannable.SPAN_INCLUSIVE_EXCLUSIVE,
                 )
             }
         }
@@ -243,12 +246,13 @@ class StickersActivity : BaseActivity(
             ?.findViewById<TextView>(R.id.remaining_value)
             ?.let { viewbounds ->
                 highlightUtils.showHighlightView(
-                    this, viewbounds,
+                    this,
+                    viewbounds,
                     getString(R.string.stickers_highlight_countdown_title),
                     builder,
                     { view: TapTargetView?, userInitiated: Boolean ->
                         showOnboardingCounter()
-                    }
+                    },
                 )
             }
     }

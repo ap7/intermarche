@@ -57,7 +57,6 @@ import com.intermarche.moninter.ui.wine.WinePartnerProvider
 import com.intermarche.moninter.utils.toJavaArrayList
 import com.usabilla.sdk.ubform.Usabilla
 import io.reactivex.rxkotlin.plusAssign
-import java.util.Collections
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.DelicateCoroutinesApi
@@ -68,6 +67,7 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import java.util.Collections
 
 @OptIn(DelicateCoroutinesApi::class)
 @Suppress("LargeClass", "TooManyFunctions", "LongParameterList")
@@ -85,7 +85,7 @@ class TagManager(
     private val winePartnerProvider: WinePartnerProvider,
     private val coroutineScope: CoroutineScope = ProcessLifecycleOwner.get().lifecycleScope,
     private val pdmParser: PDMParser,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : UpdateUserPropertiesListener, RxStartAppWorker() {
 
     private val screenTagMapper = ScreenTagMapper(tagContext)
@@ -193,12 +193,12 @@ class TagManager(
         timeSlot: TimeSlot,
         totalPrice: Double,
         orderId: String,
-        productIds: List<String>
+        productIds: List<String>,
     ) {
         withBatch {
             orderRecap(
                 timeSlot.start.toLocalDate(),
-                timeSlot.start.toLocalTime()
+                timeSlot.start.toLocalTime(),
             )
         }
 
@@ -220,7 +220,7 @@ class TagManager(
         orderType: String,
         itmOrderValue: Double,
         itmOrderId: String,
-        items: List<Item>
+        items: List<Item>,
     ) {
         withContentSquare {
             orderRecap(
@@ -228,7 +228,7 @@ class TagManager(
                 orderId,
                 orderType,
                 itmOrderValue.toString(),
-                itmOrderId
+                itmOrderId,
             )
         }
         if (items.isNotEmpty()) {
@@ -244,7 +244,7 @@ class TagManager(
                 BuildConfig.DEBUG,
                 orderId = orderId,
                 orderAmount = totalPrice,
-                items = items
+                items = items,
             )
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -258,18 +258,18 @@ class TagManager(
 
     fun sendRetailMediaImpression(
         retailMediaAd: RetailMediaAd,
-        from: RetailMediaFromCalled
+        from: RetailMediaFromCalled,
     ) {
         sendRetailMediaUrlTags(retailMediaAd.impressionTrackers)
         sendRetailMediaPrintEcom(
             retailMediaPlacement = retailMediaAd,
-            from = from
+            from = from,
         )
     }
 
     fun sendRetailMediaInteraction(
         auctionId: String,
-        direction: Direction
+        direction: Direction,
     ) {
         pixieTagManager.sendUserAdsInteraction(auctionId, direction)
     }
@@ -277,18 +277,18 @@ class TagManager(
     fun sendRetailMediaClick(
         retailMediaAd: RetailMediaAd,
         from: RetailMediaFromCalled,
-        enableRetailMediaTags: Boolean = true
+        enableRetailMediaTags: Boolean = true,
     ) {
         if (enableRetailMediaTags) {
             sendRetailMediaUrlTags(retailMediaAd.clickTrackers)
         }
         sendRetailMediaClickEcom(
             retailMediaPlacement = retailMediaAd,
-            from = from
+            from = from,
         )
         sendRetailMediaClickInteraction(
             retailMediaPlacement = retailMediaAd,
-            from = from
+            from = from,
         )
     }
 
@@ -352,7 +352,7 @@ class TagManager(
         oldQuantity: Int = 0,
         newQuantity: Int = 1,
         isMarketPlace: Boolean,
-        productId: String
+        productId: String,
     ) {
         if (newQuantity >= oldQuantity) {
             repeat(newQuantity - oldQuantity) {
@@ -405,7 +405,7 @@ class TagManager(
 
     fun tagScreenBlocView(
         technicalLabel: String,
-        overrideTagName: String? = null
+        overrideTagName: String? = null,
     ) {
         coroutineScope.launch(backgroundDispatcher) {
             if (tagContext.isFetchingDataLayer()) {
@@ -433,7 +433,7 @@ class TagManager(
     fun tagScreenView(
         appellant: String,
         contentSquareScreenName: String? = null,
-        overrideTagName: String? = null
+        overrideTagName: String? = null,
     ) {
         coroutineScope.launch(backgroundDispatcher) {
             Timber.e("appellant $appellant")
@@ -446,7 +446,7 @@ class TagManager(
                     withContentSquare {
                         contentSquareTagManager.sendScreenView(
                             screenName = contentSquareScreenName ?: screenTagMapped.debugName,
-                            technicalName = appellant
+                            technicalName = appellant,
                         )
                     }
                     withFireBaseAnalytics {
@@ -460,7 +460,7 @@ class TagManager(
     fun tagEvent(
         appellant: String,
         eventLabel: String? = null,
-        eventPageName: String? = null
+        eventPageName: String? = null,
     ) {
         coroutineScope.launch(backgroundDispatcher) {
             val eventTagJson = pdmParser.getEventTagJson(appellant)
@@ -469,11 +469,11 @@ class TagManager(
                     eventTagJson,
                     eventLabel = eventLabel,
                     eventPageName = eventPageName,
-                    debugName = appellant
+                    debugName = appellant,
                 )
                 withFireBaseAnalytics {
                     fireBaseTagManager.sendTag(
-                        eventTag
+                        eventTag,
                     )
                 }
             }
@@ -484,7 +484,7 @@ class TagManager(
         appellant: String,
         extraBundle: ArrayList<Bundle>?,
         eventLabel: String? = null,
-        singleElement: Boolean = false
+        singleElement: Boolean = false,
     ) {
         coroutineScope.launch(backgroundDispatcher) {
             val eComTagJson = pdmParser.getEComTagJson(appellant)
@@ -503,17 +503,17 @@ class TagManager(
         product: Product,
         newQuantity: Int,
         oldQuantity: Int,
-        from: ADD_TO_CART_FROM = ADD_TO_CART_FROM.CLASSIC,
+        from: AddToCartFrom = AddToCartFrom.CLASSIC,
         isInDetails: Boolean = false,
         productNutrition: ProductNutrition? = null,
         searchProductData: SearchProductData? = null,
-        auctionId: String? = null
+        auctionId: String? = null,
     ) {
         sendAdjustAddToCartEvent(
             oldQuantity = oldQuantity,
             newQuantity = newQuantity,
             isMarketPlace = product.isMarketPlace,
-            productId = product.ean13.orEmpty()
+            productId = product.ean13.orEmpty(),
         )
         coroutineScope.launch(backgroundDispatcher) {
             if (auctionId != null && newQuantity > 0) {
@@ -527,23 +527,23 @@ class TagManager(
                         index = searchProductData?.position,
                         productNutrition = productNutrition,
                         isInDetails = isInDetails,
-                        keyword = searchProductData?.searchKeyword
-                    )
+                        keyword = searchProductData?.searchKeyword,
+                    ),
                 )
                 tagEComEvent(
                     appellant = from.tagEcomEvent,
                     extraBundle = bundleArray,
-                    singleElement = true
+                    singleElement = true,
                 )
             } else {
                 sendRemoveFromCartECom(
                     product,
                     quantityToRemove = oldQuantity - newQuantity,
-                    appellant = if (from == ADD_TO_CART_FROM.AUTO_COMPLETE) {
+                    appellant = if (from == AddToCartFrom.AUTO_COMPLETE) {
                         ECOM_REMOVE_FROM_CART_COMPLETION
                     } else {
                         "ecom_remove_from_cart"
-                    }
+                    },
                 )
             }
         }
@@ -554,7 +554,7 @@ class TagManager(
     private suspend fun sendRemoveFromCartECom(
         product: Product,
         quantityToRemove: Int,
-        appellant: String = "ecom_remove_from_cart"
+        appellant: String = "ecom_remove_from_cart",
     ) {
         withContext(backgroundDispatcher) {
             val bundleArray = ArrayList<Bundle>()
@@ -562,13 +562,13 @@ class TagManager(
                 product.toBundle(
                     quantityToRemove,
                     productNutrition = null,
-                    isInDetails = false
-                )
+                    isInDetails = false,
+                ),
             )
             tagEComEvent(
                 appellant = appellant,
                 extraBundle = bundleArray,
-                singleElement = true
+                singleElement = true,
             )
         }
     }
@@ -579,7 +579,7 @@ class TagManager(
                 sendRemoveFromCartECom(
                     product = it.product,
                     quantityToRemove = it.quantityIncrementCount,
-                    appellant = "ecom_clear_cart"
+                    appellant = "ecom_clear_cart",
                 )
             }
         }
@@ -588,14 +588,14 @@ class TagManager(
     fun sendEditorialTilesImpression(editorialTile: ContributionTileUi) {
         tagScreenBlocView(
             technicalLabel = IMPRESSION_EDITORIAL_TILES,
-            overrideTagName = "tuile_edito_${editorialTile.computeTrackingEventLabel()}"
+            overrideTagName = "tuile_edito_${editorialTile.computeTrackingEventLabel()}",
         )
     }
 
     fun sendEditorialTileClick(editorialTile: ContributionTileUi) {
         tagEvent(
             appellant = INTERACTION_EDITORIAL_TILES,
-            eventLabel = editorialTile.computeTrackingEventLabel()
+            eventLabel = editorialTile.computeTrackingEventLabel(),
         )
     }
 
@@ -604,7 +604,7 @@ class TagManager(
             tagEComEvent(
                 appellant = "ecom_autopromo_print",
                 extraBundle = arrayListOf(it.toBundle(from)),
-                eventLabel = it.title.toSlugify()
+                eventLabel = it.title.toSlugify(),
             )
         }
     }
@@ -613,13 +613,13 @@ class TagManager(
         tagEComEvent(
             appellant = "ecom_autopromo_selected",
             extraBundle = arrayListOf(homeShop.toBundle(from)),
-            eventLabel = homeShop.title
+            eventLabel = homeShop.title,
         )
     }
 
     private fun sendRetailMediaClickInteraction(
         retailMediaPlacement: RetailMediaAd,
-        from: RetailMediaFromCalled
+        from: RetailMediaFromCalled,
     ) {
         retailMediaPlacement.callToAction?.shopId?.let {
             tagEvent("interaction_helena_shop", it, from.value)
@@ -628,28 +628,28 @@ class TagManager(
 
     private fun sendRetailMediaPrintEcom(
         retailMediaPlacement: RetailMediaAd,
-        from: RetailMediaFromCalled
+        from: RetailMediaFromCalled,
     ) {
         val bundle = retailMediaPlacement.toBundle(from)
         bundle?.let {
             tagEComEvent(
                 appellant = "ecom_autopromo_print",
                 extraBundle = arrayListOf(bundle),
-                eventLabel = retailMediaPlacement.toItemName(from)
+                eventLabel = retailMediaPlacement.toItemName(from),
             )
         }
     }
 
     private fun sendRetailMediaClickEcom(
         retailMediaPlacement: RetailMediaAd,
-        from: RetailMediaFromCalled
+        from: RetailMediaFromCalled,
     ) {
         val bundle = retailMediaPlacement.toBundle(from)
         bundle?.let {
             tagEComEvent(
                 appellant = "ecom_autopromo_selected",
                 extraBundle = arrayListOf(bundle),
-                eventLabel = retailMediaPlacement.toItemName(from)
+                eventLabel = retailMediaPlacement.toItemName(from),
             )
         }
     }
@@ -661,10 +661,10 @@ class TagManager(
                 product.toBundle(
                     quantity,
                     productNutrition = null,
-                    isInDetails = false
-                )
+                    isInDetails = false,
+                ),
             ),
-            singleElement = true
+            singleElement = true,
         )
     }
 
@@ -672,7 +672,7 @@ class TagManager(
         product: Product,
         quantity: Int,
         productNutrition: ProductNutrition?,
-        technicalName: String = "ecom_product_detail"
+        technicalName: String = "ecom_product_detail",
     ) {
         tagEComEvent(
             appellant = technicalName,
@@ -680,16 +680,16 @@ class TagManager(
                 product.toBundle(
                     quantity,
                     productNutrition = productNutrition,
-                    isInDetails = true
-                )
+                    isInDetails = true,
+                ),
             ),
-            singleElement = true
+            singleElement = true,
         )
     }
 
     fun sendProductScanECom(
         product: Product,
-        productNutrition: ProductNutrition?
+        productNutrition: ProductNutrition?,
     ) {
         tagEComEvent(
             appellant = "ecom_scan_product",
@@ -697,16 +697,16 @@ class TagManager(
                 product.toBundle(
                     0,
                     productNutrition = productNutrition,
-                    isInDetails = true
-                )
+                    isInDetails = true,
+                ),
             ),
-            singleElement = true
+            singleElement = true,
         )
     }
 
     fun sendSelectedProductSearchAutoCompleteECom(
         product: Product,
-        searchProductData: SearchProductData? = null
+        searchProductData: SearchProductData? = null,
     ) {
         product.familyId?.toString()?.let {
             tagContext.screensVariables[PRODUCT_CATEGORY_ID_KEY] = it
@@ -722,18 +722,18 @@ class TagManager(
             isInDetails = false,
             acceptSubstitution = product.isSubstitutable,
             quantity = product.quantityIncrement,
-            keyword = searchProductData?.searchKeyword
+            keyword = searchProductData?.searchKeyword,
         )
         tagEComEvent(
             appellant = "interaction_search_sponsored_cell",
-            extraBundle = arrayListOf(bundle)
+            extraBundle = arrayListOf(bundle),
         )
     }
 
     fun sendAddToSHoppingListInteractionEvent(productId: String) {
         tagEvent(
             appellant = INTERACTION_PRODUT_ADD_TO_LIST,
-            eventLabel = productId
+            eventLabel = productId,
         )
     }
 
@@ -748,9 +748,9 @@ class TagManager(
                 it.product.toBundle(
                     quantity = it.quantityIncrementCount,
                     productNutrition = null,
-                    isInDetails = false
+                    isInDetails = false,
                 )
-            }.toJavaArrayList()
+            }.toJavaArrayList(),
         )
     }
 
@@ -760,7 +760,7 @@ class TagManager(
             tagEvent(
                 INTERACTION_CHECKOUT_NEXT,
                 pageName,
-                pageName
+                pageName,
             )
         }
     }
@@ -772,7 +772,7 @@ class TagManager(
 
     fun sendOrderPurchaseTag(
         orderPurchaseTagInfos: OrderPurchaseTagInfos,
-        isMkpOrder: Boolean = false
+        isMkpOrder: Boolean = false,
     ) {
         coroutineScope.launch(backgroundDispatcher) {
             if (!isMkpOrder) {
@@ -799,7 +799,7 @@ class TagManager(
                     eventTagJson,
                     eventLabel = alertName,
                     eventPageName = null,
-                    debugName = alertName
+                    debugName = alertName,
                 )
                 withFireBaseAnalytics {
                     fireBaseTagManager.sendTag(eventTag)
@@ -820,8 +820,8 @@ class TagManager(
                         EComTag(
                             type = type,
                             bundle = orderBundle,
-                            debugName = "ecom_checkout_complete"
-                        )
+                            debugName = "ecom_checkout_complete",
+                        ),
                     )
                 }
             }
@@ -892,7 +892,7 @@ class TagManager(
     fun sendOptinItmProductOnly(optin: Boolean) {
         tagEvent(
             if (optin) "optin_filtre_produit_itm" else "optout_filtre_produit_itm",
-            null
+            null,
         )
     }
 
@@ -937,7 +937,7 @@ class TagManager(
         val sourcePageType = tagContext.screensVariables[PAGE_TYPE_KEY]
         tagScreenView(
             appellant = SCREEN_OVERLAY_SEARCH_TECHNICAL_NAME,
-            overrideTagName = SCREEN_OVERLAY_SEARCH_PREFIX + sourcePageType
+            overrideTagName = SCREEN_OVERLAY_SEARCH_PREFIX + sourcePageType,
         )
     }
 
@@ -974,7 +974,7 @@ class TagManager(
         tagEvent(
             INTERACTION_LOCAL_PRODUCER,
             eventLabel = productId,
-            eventPageName = ITM_PRODUCT_DETAILS_SCREEN_NAME
+            eventPageName = ITM_PRODUCT_DETAILS_SCREEN_NAME,
         )
     }
 
@@ -985,39 +985,39 @@ class TagManager(
     fun tagclickLocalProducerLandingPage() {
         tagEvent(
             INTERACTION_LOCAL_PRODUCER_LANDING_PAGE,
-            eventPageName = ITM_PRODUCT_DETAILS_SCREEN_NAME
+            eventPageName = ITM_PRODUCT_DETAILS_SCREEN_NAME,
         )
     }
 
     fun tagProductList(
         products: List<Product>,
         firstIndex: Int = 1,
-        shoppingCart: ShoppingCart
+        shoppingCart: ShoppingCart,
     ) {
         tagEcommerceProductListImpression(
             products,
             firstIndex,
             shoppingCart,
-            ECOMMERCE_PRODUCT_IMPRESSION
+            ECOMMERCE_PRODUCT_IMPRESSION,
         )
     }
 
     fun tagEcommerceMarronniersProductImpression(
         products: List<Product>,
         firstIndex: Int = 1,
-        shoppingCart: ShoppingCart
+        shoppingCart: ShoppingCart,
     ) {
         tagEcommerceProductListImpression(
             products = products,
             firstIndex = firstIndex,
             shoppingCart = shoppingCart,
-            eventAction = ECOMMERCE_PRODUCT_IMPRESSION_MARRONNIERS
+            eventAction = ECOMMERCE_PRODUCT_IMPRESSION_MARRONNIERS,
         )
     }
 
     fun tagEcommerceMarronniersProductSelection(
         product: Product,
-        position: Int
+        position: Int,
     ) {
         tagEcommerceProductSelection(product, position, "ecom_select_item_from_marronniers")
     }
@@ -1025,39 +1025,39 @@ class TagManager(
     fun tagEcommerceEndCapProductImpression(
         products: List<Product>,
         firstIndex: Int = 1,
-        shoppingCart: ShoppingCart
+        shoppingCart: ShoppingCart,
     ) {
         tagEcommerceProductListImpression(
             products = products,
             firstIndex = firstIndex,
             shoppingCart = shoppingCart,
-            eventAction = ECOMMERCE_PRODUCT_IMPRESSION_END_CAP
+            eventAction = ECOMMERCE_PRODUCT_IMPRESSION_END_CAP,
         )
     }
 
     fun tagEcommerceConsumerPromotionProductImpression(
         products: List<Product>,
         firstIndex: Int = 1,
-        shoppingCart: ShoppingCart
+        shoppingCart: ShoppingCart,
     ) {
         tagEcommerceProductListImpression(
             products = products,
             firstIndex = firstIndex,
             shoppingCart = shoppingCart,
-            eventAction = ECOMMERCE_PRODUCT_IMPRESSION_CONSUMER_PRODUCT
+            eventAction = ECOMMERCE_PRODUCT_IMPRESSION_CONSUMER_PRODUCT,
         )
     }
 
     fun tagEcommerceConsumerPromotionProductSelection(
         product: Product,
-        position: Int
+        position: Int,
     ) {
         tagEcommerceProductSelection(product, position, "ecom_select_item_from_bottomsheet")
     }
 
     fun tagEcommerceEndCapProductSelection(
         product: Product,
-        position: Int
+        position: Int,
     ) {
         tagEcommerceProductSelection(product, position, "ecom_select_item_from_endcap")
     }
@@ -1065,7 +1065,7 @@ class TagManager(
     private fun tagEcommerceProductSelection(
         product: Product,
         position: Int,
-        tagTechnicalName: String
+        tagTechnicalName: String,
     ) {
         product.familyId?.toString()?.let {
             tagContext.screensVariables[PRODUCT_CATEGORY_ID_KEY] = it
@@ -1075,31 +1075,31 @@ class TagManager(
             productNutrition = null,
             isInDetails = false,
             acceptSubstitution = product.isSubstitutable,
-            quantity = product.quantityIncrement
+            quantity = product.quantityIncrement,
         )
         tagEComEvent(
             appellant = tagTechnicalName,
-            extraBundle = arrayListOf(bundle)
+            extraBundle = arrayListOf(bundle),
         )
     }
 
     fun tagEcommerceAutoCompleteProductImpression(
         products: List<Product>,
         firstIndex: Int = 1,
-        shoppingCart: ShoppingCart
+        shoppingCart: ShoppingCart,
     ) {
         tagEcommerceProductListImpression(
             products = products,
             firstIndex = firstIndex,
             shoppingCart = shoppingCart,
-            eventAction = ECOMMERCE_PRODUCT_IMPRESSION_AUTOCOMPLETE
+            eventAction = ECOMMERCE_PRODUCT_IMPRESSION_AUTOCOMPLETE,
         )
     }
 
     fun tagEcommerceLuckyCartProductImpression(items: List<Item>) {
         tagEcommerceProductListImpression(
             items = items,
-            eventAction = ECOMMERCE_PRODUCT_IMPRESSION_LUCKYCART
+            eventAction = ECOMMERCE_PRODUCT_IMPRESSION_LUCKYCART,
         )
     }
 
@@ -1108,7 +1108,7 @@ class TagManager(
             product = item.product,
             quantity = item.quantityIncrementCount,
             productNutrition = null,
-            technicalName = "interaction_product_details_from_luckycart"
+            technicalName = "interaction_product_details_from_luckycart",
         )
     }
 
@@ -1116,7 +1116,7 @@ class TagManager(
         products: List<Product>,
         firstIndex: Int = 1,
         shoppingCart: ShoppingCart,
-        eventAction: String
+        eventAction: String,
     ) {
         coroutineScope.launch {
             withContext(backgroundDispatcher) {
@@ -1127,11 +1127,11 @@ class TagManager(
                             quantityIncrementCount = 0,
                             acceptsSubstitution = true,
                             isSynced = false,
-                            price = product.price
+                            price = product.price,
                         )
                     },
                     firstIndex = firstIndex,
-                    eventAction = eventAction
+                    eventAction = eventAction,
                 )
             }
         }
@@ -1140,26 +1140,26 @@ class TagManager(
     private fun tagEcommerceProductListImpression(
         items: List<Item>,
         firstIndex: Int = 1,
-        eventAction: String
+        eventAction: String,
     ) {
         coroutineScope.launch {
             withContext(backgroundDispatcher) {
                 val eComBundle = Bundle()
                 eComBundle.putString(
                     EVENT_LABEL_KEY,
-                    tagContext.getScreenVariable(PAGE_TYPE_KEY).toString()
+                    tagContext.getScreenVariable(PAGE_TYPE_KEY).toString(),
                 )
                 eComBundle.putString(
                     EVENT_ACTION_KEY,
-                    eventAction
+                    eventAction,
                 )
                 eComBundle.putString(
                     EVENT_CATEGORY_KEY,
-                    "ecommerce"
+                    "ecommerce",
                 )
                 eComBundle.putString(
                     EVENT_SCREEN_KEY,
-                    tagContext.getScreenVariable(PAGE_NAME_KEY).toString()
+                    tagContext.getScreenVariable(PAGE_NAME_KEY).toString(),
                 )
                 eComBundle.putParcelableArrayList(
                     FirebaseAnalytics.Param.ITEMS,
@@ -1169,16 +1169,16 @@ class TagManager(
                             index = firstIndex + index + 1,
                             keyword = tagContext.getSearchQuery(),
                             isInDetails = false,
-                            productNutrition = null
+                            productNutrition = null,
                         )
-                    }.toJavaArrayList()
+                    }.toJavaArrayList(),
                 )
                 fireBaseTagManager.sendTag(
                     EComTag(
                         bundle = eComBundle,
                         type = "view_item",
-                        "tagEcommerceProductListImpression"
-                    )
+                        "tagEcommerceProductListImpression",
+                    ),
                 )
             }
         }
@@ -1195,14 +1195,14 @@ class TagManager(
     fun tagInteractionAccountCompletionFlowLauncherPopup(actionClose: Boolean) {
         tagEvent(
             INTERACTION_ACCOUNT_COMPLETION_POPUP_LAUNCHER,
-            if (actionClose) "fermer" else "verifier"
+            if (actionClose) "fermer" else "verifier",
         )
     }
 
     fun tagInteractionAccountCompletionFlowQuitPopup(actionQuit: Boolean) {
         tagEvent(
             INTERACTION_ACCOUNT_COMPLETION_POPUP_FORM_QUIT,
-            if (actionQuit) "quitter" else "continuer"
+            if (actionQuit) "quitter" else "continuer",
         )
     }
 
@@ -1219,7 +1219,7 @@ class TagManager(
                 tagEvent(
                     INTERACTION_SELLER_OFFER,
                     eventLabel = sellerName,
-                    eventPageName = eventSourcePage
+                    eventPageName = eventSourcePage,
                 )
             }
         }
@@ -1238,7 +1238,7 @@ class TagManager(
 
     fun tagUseOwnBags(userOwnBags: Boolean) {
         tagEvent(
-            if (userOwnBags) INTERACTION_USE_OWN_BAGS_OPTIN else INTERACTION_USE_OWN_BAGS_OPTOUT
+            if (userOwnBags) INTERACTION_USE_OWN_BAGS_OPTIN else INTERACTION_USE_OWN_BAGS_OPTOUT,
         )
     }
 
@@ -1247,17 +1247,17 @@ class TagManager(
         isDriveMode: Boolean,
         idDeliveryPartner: String?,
         mkpSellerNames: List<String>,
-        mkpDeliveryOptions: List<String>
+        mkpDeliveryOptions: List<String>,
     ) {
         if (isDriveMode) {
             tagEvent(
                 INTERACTION_CHECKOUT_PREPARE_SMS,
-                eventLabel = isPrepareConfirmationOn.toString()
+                eventLabel = isPrepareConfirmationOn.toString(),
             )
         } else if (isPrepareConfirmationOn) {
             tagEvent(
                 INTERACTION_CHECKOUT_INFORM_LAD,
-                eventLabel = idDeliveryPartner
+                eventLabel = idDeliveryPartner,
             )
         }
 
@@ -1287,7 +1287,7 @@ class TagManager(
     fun tagMDDProduct(brand: String, shopId: String) {
         tagEvent(
             INTERACTION_OPEN_SHOP_MDD,
-            eventLabel = "$shopId$GA_SEPARTOR${brand.toSlugify(true)}"
+            eventLabel = "$shopId$GA_SEPARTOR${brand.toSlugify(true)}",
         )
     }
 
@@ -1297,7 +1297,7 @@ class TagManager(
                 SCREEN_SEARCH_STORE_SCREEN_WITH_LOCAL_PDV
             } else {
                 SCREEN_SEARCH_STORE_SCREEN_WITHOUT_LOCAL_PDV
-            }
+            },
         )
     }
 
@@ -1328,35 +1328,35 @@ class TagManager(
                 StoreLocSearchTypes.GEOLOC.value
             } else {
                 StoreLocSearchTypes.MANUAL.value
-            }
+            },
         )
     }
 
     fun tagInteractionStoreLocatorPdvFilter(filter: String) {
         tagEvent(
             INTERACTION_STORE_LOCATOR_PDV_FILTER,
-            filter
+            filter,
         )
     }
 
     fun tagInteractionStoreLocatorPdvSelection() {
         tagEvent(
             INTERACTION_STORE_LOCATOR_PDV_SELECTION,
-            tagContext.userProperties[USER_FID_STORE_ID_ITM_KEY].toString()
+            tagContext.userProperties[USER_FID_STORE_ID_ITM_KEY].toString(),
         )
     }
 
     fun tagInteractionRetrySearchCall() {
         tagEvent(
             INTERACTION_STORE_LOCATOR_ERROR_RETRY,
-            ""
+            "",
         )
     }
 
     fun tagInteractionStoreInfo(storeId: String, position: Int) {
         tagEvent(
             INTERACTION_STORE_LOCATOR_STORE_INFO,
-            "$position::$storeId"
+            "$position::$storeId",
         )
     }
 
@@ -1367,14 +1367,14 @@ class TagManager(
                 StoreLocDisplayModes.LIST.value
             } else {
                 StoreLocDisplayModes.MAP.value
-            }
+            },
         )
     }
 
     fun tagInteractionMapPin(storeId: String) {
         tagEvent(
             INTERACTION_STORE_LOCATOR_MAP_PIN,
-            storeId
+            storeId,
         )
     }
 
@@ -1389,14 +1389,14 @@ class TagManager(
                 WelcomePagePossibleInteractions.LOGIN.value
             } else {
                 WelcomePagePossibleInteractions.CHOOSE_STORE.value
-            }
+            },
         )
     }
 
     fun tagInteractionOnStoreCellPosition(position: Int) {
         tagEvent(
             INTERACTION_STORE_LOCATOR_ITEM_POSITION,
-            position.toString()
+            position.toString(),
         )
     }
 
@@ -1418,7 +1418,7 @@ class TagManager(
     fun tagAccountMoreMenuInteraction(label: String) {
         tagEvent(
             INTERACTION_MORE_MENU_MON_COMPTE,
-            label
+            label,
         )
     }
 
@@ -1445,7 +1445,7 @@ class TagManager(
                 MergeCartsOnAuthUseCase.MergeOptions.FUSION -> "fusion_paniers"
                 MergeCartsOnAuthUseCase.MergeOptions.KEEP_LOCAL -> "panier_en_cours"
                 MergeCartsOnAuthUseCase.MergeOptions.KEEP_REMOTE -> "panier_compte"
-            }
+            },
         )
     }
 
@@ -1483,7 +1483,7 @@ class TagManager(
             val provider = onlinePreferences.getAuthProvider() ?: "itm"
             tagEvent(
                 appellant = INTERACTION_CREATE_ACCOUNT,
-                eventLabel = "$status::$provider"
+                eventLabel = "$status::$provider",
             )
         }
     }
@@ -1495,7 +1495,7 @@ class TagManager(
     fun tagInteractionConsumerPromotionBloc(type: ConsumerPromotionType) {
         tagEvent(
             INTERACTION_PROMOTION_PRODUCT_BLOC,
-            type.value
+            type.value,
         )
     }
 
@@ -1506,7 +1506,7 @@ class TagManager(
     fun tagInteractionLoyaltyBloc(type: ConsumerLoyaltyCardType) {
         tagEvent(
             INTERACTION_LOYALTY_BLOC,
-            type.value
+            type.value,
         )
     }
 

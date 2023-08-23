@@ -17,8 +17,8 @@ import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import javax.inject.Inject
 import timber.log.Timber
+import javax.inject.Inject
 
 class MobileLandingActivity : BaseActivity(R.layout.account_mobile_landing_activity) {
 
@@ -48,16 +48,16 @@ class MobileLandingActivity : BaseActivity(R.layout.account_mobile_landing_activ
             (
                 intent.getStringExtra(LANDING_KEY)
                     ?: ""
-                )
+                ),
         )
         viewModel.redirectLivedata.observe(
-            this
+            this,
         ) {
             trackCtaIfEligible(it)
             redirectTo(it)
         }
         viewModel.landingFullyLoaded.observe(
-            this
+            this,
         ) { loaded ->
             if (loaded) {
                 invalidateOptionsMenu()
@@ -71,7 +71,7 @@ class MobileLandingActivity : BaseActivity(R.layout.account_mobile_landing_activ
         if (it?.contains(SMART_CONSO_RECAP_PATH) == true) {
             tagManager.tagEvent(
                 appellant = getString(R.string.interaction_score_innit_perso_score),
-                eventLabel = getString(R.string.interaction_score_innit_perso_score_mobile)
+                eventLabel = getString(R.string.interaction_score_innit_perso_score_mobile),
             )
         }
     }

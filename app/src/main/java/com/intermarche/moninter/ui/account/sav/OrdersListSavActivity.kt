@@ -68,15 +68,15 @@ class OrdersListSavActivity : BaseActivity(R.layout.orders_list_activity) {
                         SendMessageSavActivity.createIntent(
                             this@OrdersListSavActivity,
                             savTheme = theme,
-                            command = order.orderNumber
+                            command = order.orderNumber,
                         ),
-                        SendMessageSavActivity.REQUEST_SEND_MESSAGE_SAV_WITH_ORDER
+                        SendMessageSavActivity.REQUEST_SEND_MESSAGE_SAV_WITH_ORDER,
                     )
                 } else {
                     // V2
                     setResult(
                         Activity.RESULT_OK,
-                        Intent().apply { putExtra(ORDER_NUMBER_EXTRA_KEY, order.orderNumber) }
+                        Intent().apply { putExtra(ORDER_NUMBER_EXTRA_KEY, order.orderNumber) },
                     )
                     finish()
                 }

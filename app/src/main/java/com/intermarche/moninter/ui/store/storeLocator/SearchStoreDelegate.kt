@@ -54,8 +54,7 @@ interface SearchStoreDelegate {
     fun currentUserSearch(): StateFlow<StoreLocatorSearch>
     fun lastSearchResult(): StateFlow<StoresResultListState>
     fun enqueueUserSearchQuery(query: StoreLocatorQuery)
-    suspend fun saveStore(store: Store, storeType: StoreType, force: Boolean = false):
-        Flow<SaveStoreState>
+    suspend fun saveStore(store: Store, storeType: StoreType, force: Boolean = false): Flow<SaveStoreState>
 
     fun searchStores(position: LatLon, zipCode: String, city: String)
     fun enhanceQueryAddress(query: StoreLocatorQuery)
@@ -73,7 +72,7 @@ class SearchStoreDelegateImpl(
     private val changeStoreManager: ChangeStoreManager,
     private val savedStateHandle: SavedStateHandle,
     private val flowType: StoreLocFlowType,
-    @BackgroundDispatcher val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    @BackgroundDispatcher val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel(), SearchStoreDelegate {
 
     companion object {
@@ -103,19 +102,19 @@ class SearchStoreDelegateImpl(
                 is StoreLocatorSearch.AddressSearch -> searchStores(
                     position = search.position,
                     city = search.city,
-                    zipCode = search.zipCode
+                    zipCode = search.zipCode,
                 )
 
                 is StoreLocatorSearch.SearchByZone -> searchStoresByZone(
                     zone = search.zone,
                     zipCode = search.zipCode,
-                    city = search.city
+                    city = search.city,
                 )
 
                 is StoreLocatorSearch.AroundMeSearch -> searchStores(
                     position = search.position,
                     city = search.city.orEmpty(),
-                    zipCode = search.zipCode.orEmpty()
+                    zipCode = search.zipCode.orEmpty(),
                 )
             }
         }.flowOn(backgroundDispatcher).launchIn(viewModelScope)
@@ -143,7 +142,7 @@ class SearchStoreDelegateImpl(
                 searchStoresUseCase.fetchStoresFromLocation(
                     latLon = position,
                     city = city,
-                    zipCode = zipCode
+                    zipCode = zipCode,
                 )
             },
             errorAction = { throwable ->
@@ -152,18 +151,18 @@ class SearchStoreDelegateImpl(
                         throwable = throwable,
                         position = position,
                         city = city,
-                        zipCode = zipCode
-                    )
+                        zipCode = zipCode,
+                    ),
                 )
             },
-            centerPosition = position
+            centerPosition = position,
         )
     }
 
     private fun executeStoreSearch(
         storeSource: suspend () -> Result<StoreRepository.StoresSearchResult>,
         errorAction: suspend (exception: Throwable) -> StoresResultListState.Error,
-        centerPosition: LatLon
+        centerPosition: LatLon,
     ) {
         viewModelScope.launch(backgroundDispatcher) {
             storeSource.invoke()
@@ -171,7 +170,7 @@ class SearchStoreDelegateImpl(
                     // emit filters
                     _currentFilters.update {
                         StoreLocatorLocalQuickFilterProvider.generateFilter(
-                            result.filtersList
+                            result.filtersList,
                         )
                     }
                     // emit stores list
@@ -195,7 +194,7 @@ class SearchStoreDelegateImpl(
     private fun searchStoresByZone(
         zone: StoreLocatorQuery.ZonedSearch,
         zipCode: String,
-        city: String
+        city: String,
     ) {
         executeStoreSearch(
             storeSource = {
@@ -203,7 +202,7 @@ class SearchStoreDelegateImpl(
                     latLonBounds = zone.bounds,
                     latLon = zone.centerPosition,
                     city = city,
-                    zipCode = zipCode
+                    zipCode = zipCode,
                 )
             },
             errorAction = { throwable ->
@@ -212,11 +211,11 @@ class SearchStoreDelegateImpl(
                         throwable = throwable,
                         zonedSearch = zone,
                         zipCode = zipCode,
-                        city = city
-                    )
+                        city = city,
+                    ),
                 )
             },
-            centerPosition = zone.centerPosition
+            centerPosition = zone.centerPosition,
         )
     }
 
@@ -228,8 +227,8 @@ class SearchStoreDelegateImpl(
                     StoresResultListState.Error(
                         errorType = ErrorType.ReverseAddressApiError(
                             NoLocationForAddressException(),
-                            query
-                        )
+                            query,
+                        ),
                     )
                 }
                 null
@@ -257,14 +256,14 @@ class SearchStoreDelegateImpl(
     }
 
     private suspend fun computeNextUserQuery(
-        query: StoreLocatorQuery
+        query: StoreLocatorQuery,
     ) = when (query) {
         StoreLocatorQuery.AroundMe -> geoLocationUsesCase.getCurrentUserAddress()
             .getOrNull()?.takeIf { it.latLon != null }?.let {
                 StoreLocatorSearch.AroundMeSearch(
                     position = it.latLon!!,
                     zipCode = it.zipCode.orEmpty(),
-                    city = it.city.orEmpty()
+                    city = it.city.orEmpty(),
                 )
             }
 
@@ -277,7 +276,7 @@ class SearchStoreDelegateImpl(
                 zipCode = it.zipCode.orEmpty(),
                 city = it.city.orEmpty(),
                 searchingCity = it.type == StoreAutoCompleteAddressType.MUNICIPALITY &&
-                    FeatureFlippingConfig.isCourbeIsoStorelocatorEnabled()
+                    FeatureFlippingConfig.isCourbeIsoStorelocatorEnabled(),
             )
         }
 
@@ -285,7 +284,7 @@ class SearchStoreDelegateImpl(
             StoreLocatorSearch.SearchByZone(
                 zone = query,
                 zipCode = "",
-                city = ""
+                city = "",
             )
         }
     }
@@ -303,7 +302,7 @@ class SearchStoreDelegateImpl(
         }.onFailure { error ->
             _lastSearchResult.update {
                 StoresResultListState.Error(
-                    errorType = ErrorType.ReverseAddressApiError(error, query)
+                    errorType = ErrorType.ReverseAddressApiError(error, query),
                 )
             }
         }.getOrNull()
@@ -344,14 +343,15 @@ class SearchStoreDelegateImpl(
     private val localCurrentUserSearch = _currentUserSearch.stateIn(
         scope = viewModelScope,
         started = Eagerly,
-        initialValue = StoreLocatorSearch.None
+        initialValue = StoreLocatorSearch.None,
     )
 
     override fun currentUserSearch(): StateFlow<StoreLocatorSearch> = localCurrentUserSearch
 
     override fun lastSearchResult(): StateFlow<StoresResultListState> = _currentFilters
         .combine(_lastSearchResult) { filtersList: List<UiStoreQuickFilter>,
-            searchResult: StoresResultListState ->
+                                      searchResult: StoresResultListState,
+            ->
             if (filtersList.isNotEmpty() &&
                 searchResult is StoresResultListState.Success
             ) {
@@ -368,7 +368,9 @@ class SearchStoreDelegateImpl(
                     }
                     searchResult.copy(storesList = result)
                 }
-            } else searchResult
+            } else {
+                searchResult
+            }
         }.stateIn(viewModelScope, Lazily, StoresResultListState.Init)
 
     override fun enqueueUserSearchQuery(query: StoreLocatorQuery) {
@@ -377,8 +379,7 @@ class SearchStoreDelegateImpl(
         }
     }
 
-    override suspend fun saveStore(store: Store, storeType: StoreType, force: Boolean):
-        Flow<SaveStoreState> = flow {
+    override suspend fun saveStore(store: Store, storeType: StoreType, force: Boolean): Flow<SaveStoreState> = flow {
         emit(SaveStoreState.Loading)
         withContext(backgroundDispatcher) {
             kotlin.runCatching {
@@ -405,19 +406,19 @@ class StoreSearchDelegateFactory @AssistedInject constructor(
     private val geoLocationUsesCase: GeoLocationUsesCase,
     private val searchStoresUseCase: SearchStoresUseCase,
     private val changeStoreManager: ChangeStoreManager,
-    @Assisted private val flowType: StoreLocFlowType
+    @Assisted private val flowType: StoreLocFlowType,
 ) : AbstractSavedStateViewModelFactory() {
     override fun <T : ViewModel> create(
         key: String,
         modelClass: Class<T>,
-        handle: SavedStateHandle
+        handle: SavedStateHandle,
     ): T {
         return SearchStoreDelegateImpl(
             geoLocationUsesCase,
             searchStoresUseCase,
             changeStoreManager,
             handle,
-            flowType
+            flowType,
         ) as T
     }
 }

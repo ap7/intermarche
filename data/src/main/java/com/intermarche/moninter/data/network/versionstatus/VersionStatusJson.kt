@@ -7,7 +7,7 @@ import com.intermarche.moninter.domain.versionstatus.VersionStatusModel
 @Keep
 data class VersionStatusJson(
     @SerializedName("android")
-    val androidVersion: AndroidVersion?
+    val androidVersion: AndroidVersion?,
 )
 
 @Keep
@@ -17,13 +17,13 @@ data class AndroidVersion(
     @SerializedName("deprecatedVersions")
     val deprecatedVersions: List<String?>?,
     @SerializedName("maintenance")
-    val maintenance: String?
+    val maintenance: String?,
 )
 
 fun VersionStatusJson.toVersionStatusModel(): VersionStatusModel {
     return VersionStatusModel(
         androidVersion?.blockedVersions,
         androidVersion?.deprecatedVersions,
-        androidVersion?.maintenance
+        androidVersion?.maintenance,
     )
 }

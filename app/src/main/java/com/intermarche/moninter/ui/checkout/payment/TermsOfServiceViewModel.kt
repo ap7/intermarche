@@ -17,7 +17,7 @@ class TermsOfServiceViewModel(
     private val userProfile: UserProfile,
     val hasItmCart: Boolean,
     val hasMkpCart: Boolean,
-    private val urlOpener: (url: String) -> Unit
+    private val urlOpener: (url: String) -> Unit,
 ) {
     val hasTosError = ObservableBoolean(false)
     val isTosChecked = MutableLiveData(false)
@@ -71,17 +71,18 @@ class TermsOfServiceViewModel(
 
     fun onMoreMenuClicked(view: View) {
         view.showMoreMenu(
-            if (AppVariantConfig.isMkpEnabled)
-                R.menu.cgv_more_menu else R.menu.cgv_itm_only_more_menu
+            if (AppVariantConfig.isMkpEnabled) {
+                R.menu.cgv_more_menu
+            } else {
+                R.menu.cgv_itm_only_more_menu
+            },
         ) { itemId ->
             when (itemId) {
                 id.cgv_itm -> {
-
                     openItmCgv()
                     true
                 }
                 id.cgv_mkp -> {
-
                     openMkpCgv()
                     true
                 }

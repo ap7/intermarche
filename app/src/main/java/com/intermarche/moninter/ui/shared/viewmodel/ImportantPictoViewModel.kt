@@ -25,7 +25,7 @@ class FiftyYearsViewModel(fiftyYears: Pictogram) : ImportantPictoViewModel {
 class CollectorViewModel(
     val collector: Collector,
     override val layout: Int = R.layout.product_important_picto_view,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : ImportantPictoViewModel, AutobindedViewModel {
     override val label = collector.collectorLabel
     override val imageUrl = collector.collectorIcon

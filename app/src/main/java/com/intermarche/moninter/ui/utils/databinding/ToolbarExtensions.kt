@@ -19,12 +19,12 @@ fun setNavigationIconAndListener(
     toolbar: Toolbar,
     @DrawableRes navigationIconId: Int?,
     navigationIcon: Drawable?,
-    navigationListener: OnClickListener?
+    navigationListener: OnClickListener?,
 ) {
     toolbar.apply {
         navigationIconId?.let { setNavigationIcon(it) } ?: navigationIcon?.let {
             setNavigationIcon(
-                it
+                it,
             )
         }
         setNavigationOnClickListener(navigationListener)
@@ -48,5 +48,5 @@ data class NavigationMenuBinding(
     val titleRes: Int,
     val isEnabled: Boolean,
     val listener: OnMenuItemClickListener,
-    val isActionMenu: Int = MenuItem.SHOW_AS_ACTION_ALWAYS
+    val isActionMenu: Int = MenuItem.SHOW_AS_ACTION_ALWAYS,
 )

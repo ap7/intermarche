@@ -13,5 +13,5 @@ data class PackageRequest(
     val leadTimeToShip: Int?,
     val quantity: String?,
     val selectedShippingType: String,
-    val price: Double?
+    val price: Double?,
 ) : Parcelable

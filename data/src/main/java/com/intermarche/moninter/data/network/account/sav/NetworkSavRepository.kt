@@ -11,15 +11,15 @@ import com.intermarche.moninter.domain.sav.SendMessageRequest
 import com.intermarche.moninter.domain.store.StoreAutocomplete
 import io.reactivex.Completable
 import io.reactivex.Single
-import java.io.InputStream
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.toRequestBody
+import java.io.InputStream
 
 class NetworkSavRepository(
     val savApi: SavApi,
     val cache: Cache<Array<SavTheme>>,
-    val contactFormCache: Cache<Array<ContactFormTheme>>
+    val contactFormCache: Cache<Array<ContactFormTheme>>,
 ) : SavRepository {
 
     companion object {
@@ -30,21 +30,23 @@ class NetworkSavRepository(
     override fun sendMessageToSav(clientId: String, sendMessageRequest: SendMessageRequest) =
         savApi.sendMessageToSav(
             clientId = clientId,
-            sendMessageRequestJson = sendMessageRequest.toSendMessageRequestJson()
+            sendMessageRequestJson = sendMessageRequest.toSendMessageRequestJson(),
         )
 
     override fun getThemesForSav(): Single<List<SavTheme>> {
         val savThemes = cache.get(SAV_THEMES_CACHE_KEY)
         return if (savThemes != null) {
             Single.just(savThemes.toList())
-        } else savApi.getThemesForSav()
-            .map {
-                it.listSavThemeJson.map { savTheme ->
-                    savTheme.toSavTheme()
-                }
-            }.doOnSubscribe {
-                cache.drop(SAV_THEMES_CACHE_KEY)
-            }.doOnSuccess { cache.put(SAV_THEMES_CACHE_KEY, it.toTypedArray()) }
+        } else {
+            savApi.getThemesForSav()
+                .map {
+                    it.listSavThemeJson.map { savTheme ->
+                        savTheme.toSavTheme()
+                    }
+                }.doOnSubscribe {
+                    cache.drop(SAV_THEMES_CACHE_KEY)
+                }.doOnSuccess { cache.put(SAV_THEMES_CACHE_KEY, it.toTypedArray()) }
+        }
     }
 
     override fun getContactFormThemes(): Single<List<ContactFormTheme>> {
@@ -64,7 +66,7 @@ class NetworkSavRepository(
     override fun uploadContactForm(
         contactFormRequest: SavContactFormRequest,
         inputStream: InputStream?,
-        filename: String?
+        filename: String?,
     ): Completable {
         var fileToSend: MultipartBody.Part? = null
         inputStream?.let {
@@ -75,16 +77,16 @@ class NetworkSavRepository(
         return savApi.uploadContactForm(
             demand = Gson().toJson(contactFormRequest.toJson())
                 .toRequestBody("application/json".toMediaTypeOrNull()),
-            file = fileToSend
+            file = fileToSend,
         )
     }
 
     override fun getPdvForSav(
-        request: String
+        request: String,
     ): Single<List<StoreAutocomplete>> {
         return savApi.getPdvsAutocomplete(
             "AUTOCOMPLETE",
-            request
+            request,
         ).map {
             it.storeInfoList.map {
                 it.toStoreAutocomplete()

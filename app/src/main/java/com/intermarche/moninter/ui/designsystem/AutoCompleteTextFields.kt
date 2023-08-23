@@ -38,14 +38,14 @@ fun AutoCompleteOutlinedTextField(
     errorMessageAnnotatedString: AnnotatedString? = null,
     errorMessageResData: LabelHolder? = null,
     imeAction: ImeAction = ImeAction.Done,
-    keyboardActions: KeyboardActions? = null
+    keyboardActions: KeyboardActions? = null,
 ) {
     var expanded by remember { mutableStateOf(false) }
 
     ExposedDropdownMenuBox(
         expanded = expanded,
         onExpandedChange = { expanded = !expanded },
-        modifier = modifier.focusable(false)
+        modifier = modifier.focusable(false),
     ) {
         ItmOutlinedTextField(
             labelString = labelString,
@@ -74,11 +74,11 @@ fun AutoCompleteOutlinedTextField(
                 },
             imeAction = imeAction,
             singleLine = true,
-            keyboardActions = keyboardActions
+            keyboardActions = keyboardActions,
         )
         ExposedDropdownMenu(
             expanded = expanded && suggestions.isNotEmpty(),
-            onDismissRequest = { expanded = false }
+            onDismissRequest = { expanded = false },
         ) {
             suggestions.forEach {
                 DropdownMenuItem(onClick = {

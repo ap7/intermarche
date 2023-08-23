@@ -13,7 +13,7 @@ class CheckoutSignUpTypeFragmentPagerAdapter(private val context: Context, fm: F
 
     private val forms = intArrayOf(
         R.string.signup_identity_form_part_title,
-        R.string.signup_identity_form_pro_title
+        R.string.signup_identity_form_pro_title,
     )
 
     override fun getItem(position: Int): Fragment {

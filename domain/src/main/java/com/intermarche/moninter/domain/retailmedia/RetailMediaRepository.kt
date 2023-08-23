@@ -11,7 +11,7 @@ interface RetailMediaRepository {
         orderId: String,
         orderAmount: Double,
         items: List<ShoppingCart.Item>,
-        userAdId: String
+        userAdId: String,
     ): Completable
 
     fun sendUrlTag(url: String): Completable

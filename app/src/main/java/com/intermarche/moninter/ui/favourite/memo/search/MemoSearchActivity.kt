@@ -21,7 +21,7 @@ import javax.inject.Inject
 
 class MemoSearchActivity :
     BaseProductFamiliesActivity(
-        layoutId = R.layout.activity_memo_search
+        layoutId = R.layout.activity_memo_search,
     ),
     FiltersFragmentListener {
     companion object {
@@ -58,22 +58,22 @@ class MemoSearchActivity :
     }
 
     fun onShowDetails(
-        cellProductModel: CellProductModel
+        cellProductModel: CellProductModel,
     ) {
         tagManager.sendProductClickECom(cellProductModel.product, cellProductModel.quantity)
         startActivity(
             ProductDetailsActivity.createIntent(
                 this,
                 cellProductModel.product,
-                null
-            )
+                null,
+            ),
         )
     }
 
     override fun getCurrentFragment(): BaseListProductFragment<*>? {
         return if (::viewPager.isInitialized && ::adapter.isInitialized) {
             supportFragmentManager.findFragmentByTag(
-                "android:switcher:" + R.id.pager + ":" + viewPager.currentItem
+                "android:switcher:" + R.id.pager + ":" + viewPager.currentItem,
             ) as? MemoSearchFragment
         } else {
             null
@@ -84,7 +84,9 @@ class MemoSearchActivity :
         return if (item.itemId == android.R.id.home) {
             onBackPressed()
             true
-        } else super.onOptionsItemSelected(item)
+        } else {
+            super.onOptionsItemSelected(item)
+        }
     }
 
     override fun handelBack() {

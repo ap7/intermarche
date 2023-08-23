@@ -29,20 +29,20 @@ class CommunityFamilyActivity : CommunityBaseActivity() {
             source: Context,
             status: CommunityStatus,
             type: CommunityStatusType,
-            listChildren: List<CommunityFamilyChild> = emptyList()
+            listChildren: List<CommunityFamilyChild> = emptyList(),
         ) =
             source.intentFor<CommunityFamilyActivity>().apply {
                 putExtra(KEY_TYPE_SUBSCRIPTION, type)
                 putExtra(KEY_STATUS_SUBSCRIPTION, status)
                 putParcelableArrayListExtra(
                     INTENT_KEY_CHILDREN,
-                    ArrayList(listChildren)
+                    ArrayList(listChildren),
                 )
             }
     }
 
     private val startForResult = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
+        ActivityResultContracts.StartActivityForResult(),
     ) { result: ActivityResult ->
         if (result.resultCode == COMMUNITIES_SUBSCRIPTION_SUCCESS_CODE) {
             setResult(COMMUNITIES_SUBSCRIPTION_SUCCESS_CODE)
@@ -69,7 +69,7 @@ class CommunityFamilyActivity : CommunityBaseActivity() {
             (intent.getSerializableExtra(KEY_TYPE_SUBSCRIPTION) as? CommunityStatusType)
                 ?: CommunityStatusType.REGISTRATION,
             intent.getParcelableArrayListExtra(CommunityBaseActivity.INTENT_KEY_CHILDREN)
-                ?: arrayListOf()
+                ?: arrayListOf(),
         )
     }
 
@@ -77,7 +77,9 @@ class CommunityFamilyActivity : CommunityBaseActivity() {
         return if (item.itemId == android.R.id.home) {
             onBackPressed()
             true
-        } else super.onOptionsItemSelected(item)
+        } else {
+            super.onOptionsItemSelected(item)
+        }
     }
 
     override fun onBackPressed() {
@@ -97,7 +99,7 @@ class CommunityFamilyActivity : CommunityBaseActivity() {
                 datePickerDialog = showDatePicker(
                     listener,
                     hintDate = viewModel.getHintDateForDialog(),
-                    maxDate = viewModel.maxDatePicker.toEpochMilli()
+                    maxDate = viewModel.maxDatePicker.toEpochMilli(),
                 )
             }
             CommunityFamilyAction.ValidEditChild -> {
@@ -120,8 +122,8 @@ class CommunityFamilyActivity : CommunityBaseActivity() {
                                 this,
                                 viewModel.getDataForAttachment(),
                                 (intent.getSerializableExtra(KEY_TYPE_SUBSCRIPTION) as? CommunityStatusType)
-                                    ?: CommunityStatusType.REGISTRATION
-                            )
+                                    ?: CommunityStatusType.REGISTRATION,
+                            ),
                     )
                 }
             }

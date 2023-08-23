@@ -9,7 +9,7 @@ class CheckBoxWithFoldViewModel(
     val optOutDescriptionText: Int,
     var onCheckedChanged: (() -> Unit),
     val tagManager: TagManager,
-    val eventName: String
+    val eventName: String,
 ) {
     var isChecked = ObservableBoolean(false)
 

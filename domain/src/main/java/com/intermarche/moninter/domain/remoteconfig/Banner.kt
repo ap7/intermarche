@@ -14,11 +14,11 @@ data class Banner(
     val url: String,
     val target: String?,
     val startDate: LocalDate?,
-    val endDate: LocalDate?
+    val endDate: LocalDate?,
 ) : Parcelable {
     @Keep
     enum class Type {
         @SerializedName("fid_stickers")
-        FID_STICKERS
+        FID_STICKERS,
     }
 }

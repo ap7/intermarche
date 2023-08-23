@@ -42,7 +42,7 @@ class LoyaltyCardChoicesDelegateImpl : LoyaltyCardChoicesDelegate {
     override fun updateLoyaltyStateWithCGUResult(value: Boolean) {
         val option = _loyaltyCreationState.value.createCardOption.copy(
             isCGUAccepted = value,
-            isError = value.not()
+            isError = value.not(),
         )
         _loyaltyCreationState.update { state ->
             state.copy(createCardOption = option, isError = false)
@@ -55,7 +55,7 @@ class LoyaltyCardChoicesDelegateImpl : LoyaltyCardChoicesDelegate {
             val option = _loyaltyCreationState.value.attachCardOption.copy(
                 cardNumber = number,
                 error = error,
-                isError = error != null
+                isError = error != null,
             )
             it.copy(attachCardOption = option, isError = false)
         }
@@ -68,7 +68,9 @@ class LoyaltyCardChoicesDelegateImpl : LoyaltyCardChoicesDelegate {
             val isValid = Field.LoyaltyCardField.validate(code, true)
             if (isValid.value) {
                 null
-            } else AttachCardOptionErrors.InvalidCardNumber
+            } else {
+                AttachCardOptionErrors.InvalidCardNumber
+            }
         }
     } ?: AttachCardOptionErrors.EmptyCardNumber
 
@@ -82,17 +84,21 @@ class LoyaltyCardChoicesDelegateImpl : LoyaltyCardChoicesDelegate {
                     it.copy(isError = true)
                 }
                 false
-            } else checkOptionValid(_loyaltyCreationState.value.attachCardOption) ||
-                checkOptionValid(_loyaltyCreationState.value.createCardOption) ||
-                checkOptionValid(_loyaltyCreationState.value.noCardOption)
+            } else {
+                checkOptionValid(_loyaltyCreationState.value.attachCardOption) ||
+                    checkOptionValid(_loyaltyCreationState.value.createCardOption) ||
+                    checkOptionValid(_loyaltyCreationState.value.noCardOption)
+            }
         }
     }
 
     override fun getSelectedChoice(): UiLoyaltyChoiceState? {
         val state = _loyaltyCreationState.value
-        return if (state.createCardOption.isChecked) state.createCardOption
-        else if (state.attachCardOption.isChecked) state.attachCardOption
-        else if (state.noCardOption.isChecked) state.noCardOption else null
+        return if (state.createCardOption.isChecked) {
+            state.createCardOption
+        } else if (state.attachCardOption.isChecked) {
+            state.attachCardOption
+        } else if (state.noCardOption.isChecked) state.noCardOption else null
     }
 
     override fun resetSelectedChoice() {

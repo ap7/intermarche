@@ -23,15 +23,15 @@ fun OrderRecapBenefitsView(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(color = ItmColors.grey50)
+                .background(color = ItmColors.grey50),
         ) {
             TextSubtitle(
                 labelRes = R.string.recap_benefits_titles,
-                modifier = Modifier.padding(horizontal = 16.dp).padding(top = 16.dp)
+                modifier = Modifier.padding(horizontal = 16.dp).padding(top = 16.dp),
             )
             BenefitsRecap(
                 benefits = it,
-                modifier = Modifier.fillMaxWidth().padding(16.dp)
+                modifier = Modifier.fillMaxWidth().padding(16.dp),
             )
             ItmDivider()
         }

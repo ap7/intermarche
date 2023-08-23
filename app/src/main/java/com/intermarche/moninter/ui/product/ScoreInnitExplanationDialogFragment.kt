@@ -37,7 +37,7 @@ class ScoreInnitExplanationDialogFragment : DialogFragment() {
         fun newInstance(
             nutritionMode: Boolean = false,
             customScore: Boolean = false,
-            bilanConso: Boolean = false
+            bilanConso: Boolean = false,
         ): ScoreInnitExplanationDialogFragment {
             return ScoreInnitExplanationDialogFragment().apply {
                 arguments = Bundle().apply {
@@ -73,7 +73,7 @@ class ScoreInnitExplanationDialogFragment : DialogFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         val contextThemeWrapper =
             ContextThemeWrapper(activity, R.style.AppTheme)
@@ -82,7 +82,7 @@ class ScoreInnitExplanationDialogFragment : DialogFragment() {
                 inflater.cloneInContext(contextThemeWrapper),
                 R.layout.innit_explanations_nutrition_dialog,
                 container,
-                false
+                false,
             )
             nutritionBinding.model = viewModel as NutritionInnitExplanationViewModel
             nutritionBinding.root
@@ -91,7 +91,7 @@ class ScoreInnitExplanationDialogFragment : DialogFragment() {
                 inflater.cloneInContext(contextThemeWrapper),
                 R.layout.innit_explanations_dialog,
                 container,
-                false
+                false,
             )
             scoreBinding.model = viewModel as ScoreInnitExplanationViewModel
             scoreBinding.root
@@ -104,7 +104,7 @@ class ScoreInnitExplanationDialogFragment : DialogFragment() {
             this,
             Observer {
                 if (it == true) dismiss()
-            }
+            },
         )
     }
 
@@ -121,7 +121,7 @@ class ScoreInnitExplanationDialogFragment : DialogFragment() {
                     screenNameNutritionContentSquare
                 } else {
                     if (customScore) screenNameCustomScoreContentSquare else screenNameContentSquare
-                }
+                },
             )
         }
     }

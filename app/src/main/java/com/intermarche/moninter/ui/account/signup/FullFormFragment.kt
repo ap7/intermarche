@@ -36,7 +36,7 @@ abstract class FullFormFragment(val isAccountCompletionFlow: Boolean = false) :
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         binding = FullFormLayoutBinding.inflate(inflater, container, false)
         binding.model = viewModel

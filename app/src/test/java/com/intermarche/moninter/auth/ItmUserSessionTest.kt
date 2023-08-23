@@ -53,7 +53,7 @@ class ItmUserSessionTest {
             authStateManager = authStateManager,
             userCacheService = userCacheService,
             newsletterOptionsStorage = newsletterOptionsStorage,
-            shoppingCartSyncer = cartSyncer
+            shoppingCartSyncer = cartSyncer,
         )
 
         given(cartSyncer.clearData()).willReturn(Completable.complete())
@@ -68,7 +68,6 @@ class ItmUserSessionTest {
 
     @Test
     fun should_remove_auth_state_when_sign_out() {
-
         itmUserSession.signOut()
 
         Mockito.verify(authStateManager, once()).removeAuthState()
@@ -76,7 +75,6 @@ class ItmUserSessionTest {
 
     @Test
     fun should_remove_account_when_sign_out() {
-
         itmUserSession.signOut()
 
         Mockito.verify(onlinePreferences, once()).removeAccount()
@@ -84,7 +82,6 @@ class ItmUserSessionTest {
 
     @Test
     fun should_remove_loyalty_store_when_sign_out() {
-
         itmUserSession.signOut()
 
         Mockito.verify(onlinePreferences, once()).removeLoyaltyStore()
@@ -92,7 +89,6 @@ class ItmUserSessionTest {
 
     @Test
     fun should_remove_stock_changed_when_sign_out() {
-
         itmUserSession.signOut()
 
         Mockito.verify(onlinePreferences, once()).removeStockChanged()
@@ -100,7 +96,6 @@ class ItmUserSessionTest {
 
     @Test
     fun should_remove_user_cache_when_sign_out() {
-
         itmUserSession.signOut()
 
         Mockito.verify(userCacheService, once()).dropUserCache()
@@ -108,14 +103,12 @@ class ItmUserSessionTest {
 
     @Test
     fun should_remove_user_news_letter_optin_when_sign_out() {
-
         itmUserSession.signOut()
         Truth.assertThat(newsletterOptionsStorage.localOptions).isNull()
     }
 
     @Test
     fun should_clear_cart_when_sign_out() {
-
         itmUserSession.signOut()
         Mockito.verify(cartSyncer, once()).clearData()
     }

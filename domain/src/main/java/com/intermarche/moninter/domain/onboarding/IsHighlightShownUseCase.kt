@@ -6,13 +6,14 @@ import com.intermarche.moninter.domain.onboarding.Highlights.STICKERS_MANUAL
 
 class IsHighlightShownUseCase(
     private val onboardingRepository: OnboardingRepository,
-    private val userSession: UserSession
+    private val userSession: UserSession,
 ) {
 
     fun canShowHighlight(key: Highlights, needUserConnected: Boolean = false): Boolean {
         val ff = when (key) {
             STICKERS_MANUAL,
-            STICKERS_HIGHLIGHT_ONBOARDING -> true
+            STICKERS_HIGHLIGHT_ONBOARDING,
+            -> true
         }
 
         val userConnectedCondition = !needUserConnected || userSession.isSignedIn()
@@ -41,5 +42,5 @@ class IsHighlightShownUseCase(
 
 enum class Highlights(val maxNumberDisplay: Int = 1) {
     STICKERS_MANUAL,
-    STICKERS_HIGHLIGHT_ONBOARDING;
+    STICKERS_HIGHLIGHT_ONBOARDING,
 }

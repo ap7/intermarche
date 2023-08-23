@@ -32,12 +32,12 @@ class CourbeIsoHelperTest {
             path = path,
             address = address,
             zipCode = zipCode,
-            city = city
+            city = city,
         )
         // Then
         Truth.assertThat(builtUrl).isNotEmpty()
         Truth.assertThat(builtUrl).isEqualTo(
-            "http://intermarche.com?source=app&os=android&streetName=Address&zipCode=0456&city=Paris"
+            "http://intermarche.com?source=app&os=android&streetName=Address&zipCode=0456&city=Paris",
         )
     }
 
@@ -52,12 +52,12 @@ class CourbeIsoHelperTest {
             path = path,
             address = address,
             zipCode = zipCode,
-            city = city
+            city = city,
         )
         // Then
         Truth.assertThat(builtUrl).isNotEmpty()
         Truth.assertThat(builtUrl).isEqualTo(
-            "http://intermarche.com?source=app&os=android&streetName=Address&zipCode=0456&city="
+            "http://intermarche.com?source=app&os=android&streetName=Address&zipCode=0456&city=",
         )
     }
 }

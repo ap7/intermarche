@@ -62,10 +62,10 @@ class OrderPlacedPageUseCaseTest {
                 nextPage = any(),
                 size = any(),
                 catalogTypes = any(),
-                orderStatus = any()
-            )
+                orderStatus = any(),
+            ),
         ).willReturn(
-            Single.just(orderPlacedPageResultFixture)
+            Single.just(orderPlacedPageResultFixture),
         )
     }
 
@@ -85,7 +85,7 @@ class OrderPlacedPageUseCaseTest {
             nextPage = any(),
             size = any(),
             catalogTypes = any(),
-            orderStatus = any()
+            orderStatus = any(),
         )
 
         verify(userProfile).getAuthProfile()
@@ -95,7 +95,7 @@ class OrderPlacedPageUseCaseTest {
     @Test
     fun testGetNextPageWhenRepositoryErrorShouldReturnError() {
         given(pagedOrderPlacedRepository.getNextPage(any(), any(), any(), any(), any())).willReturn(
-            Single.error(IllegalStateException())
+            Single.error(IllegalStateException()),
         )
 
         val testObserver = useCase.getNextPage(1, 10, listOf(MKP)).test()
@@ -104,7 +104,7 @@ class OrderPlacedPageUseCaseTest {
             nextPage = 1,
             size = 10,
             catalogTypes = listOf(MKP),
-            orderStatus = null
+            orderStatus = null,
         )
 
         verify(userProfile).getAuthProfile()
@@ -113,14 +113,13 @@ class OrderPlacedPageUseCaseTest {
 
     @Test
     fun testGetNextPageWhenRepositorySuccessShouldReturnData() {
-
         val testObserver = useCase.getNextPage(1, 10, listOf(MKP)).test()
         verify(pagedOrderPlacedRepository).getNextPage(
             accountId = ACCOUNT_ID,
             nextPage = 1,
             size = 10,
             catalogTypes = listOf(MKP),
-            orderStatus = null
+            orderStatus = null,
         )
 
         verify(userProfile).getAuthProfile()
@@ -135,8 +134,8 @@ class OrderPlacedPageUseCaseTest {
                 pagedOrderPlacedRepository.getOrderInfos(
                     customerID = ACCOUNT_ID,
                     subOrderId = SUBORDER_ID,
-                    days = DAYS
-                )
+                    days = DAYS,
+                ),
             ).willReturn(Result.success(orderPlacedV2CreatedFixture))
             given(userProfile.getAuthProfile()?.accountId).willReturn(null)
 
@@ -156,18 +155,18 @@ class OrderPlacedPageUseCaseTest {
                 pagedOrderPlacedRepository.getOrderInfos(
                     customerID = ACCOUNT_ID,
                     subOrderId = SUBORDER_ID,
-                    days = DAYS
-                )
+                    days = DAYS,
+                ),
             ).willReturn(Result.success(orderPlacedV2CreatedFixture))
             given(pagedOrderPlacedRepository.getOrderInfos(any(), any(), any())).willReturn(
-                Result.failure(IllegalStateException())
+                Result.failure(IllegalStateException()),
             )
 
             val result = useCase.getOrderMkpDetails(SUBORDER_ID, DAYS)
             verify(pagedOrderPlacedRepository).getOrderInfos(
                 customerID = ACCOUNT_ID,
                 subOrderId = SUBORDER_ID,
-                days = DAYS
+                days = DAYS,
             )
 
             verify(userProfile).getAuthProfile()
@@ -184,14 +183,14 @@ class OrderPlacedPageUseCaseTest {
                 pagedOrderPlacedRepository.getOrderInfos(
                     customerID = ACCOUNT_ID,
                     subOrderId = SUBORDER_ID,
-                    days = DAYS
-                )
+                    days = DAYS,
+                ),
             ).willReturn(Result.success(orderPlacedV2CreatedFixture))
             val result = useCase.getOrderMkpDetails(SUBORDER_ID, DAYS)
             verify(pagedOrderPlacedRepository).getOrderInfos(
                 customerID = ACCOUNT_ID,
                 subOrderId = SUBORDER_ID,
-                days = DAYS
+                days = DAYS,
             )
 
             verify(userProfile).getAuthProfile()
@@ -206,14 +205,14 @@ class OrderPlacedPageUseCaseTest {
             pagedOrderPlacedRepository.cancelMkpOrder(
                 any(),
                 any(),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(Result.success(Unit))
         Truth.assertThat(useCase.cancelMkpOrder(orderPlacedV2CreatedFixture).isSuccess).isTrue()
         verify(pagedOrderPlacedRepository).cancelMkpOrder(
             customerId = ACCOUNT_ID,
             subOrderId = orderPlacedV2CreatedFixture.id,
-            items = orderPlacedV2CreatedFixture.items
+            items = orderPlacedV2CreatedFixture.items,
         )
         verify(userProfile).getAuthProfile()
     }
@@ -224,8 +223,8 @@ class OrderPlacedPageUseCaseTest {
             pagedOrderPlacedRepository.cancelMkpOrder(
                 any(),
                 any(),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(Result.failure(NetworkUnavailableException("Message")))
         val result = useCase.cancelMkpOrder(orderPlacedV2CreatedFixture)
         Truth.assertThat(result.isFailure).isTrue()
@@ -234,7 +233,7 @@ class OrderPlacedPageUseCaseTest {
         verify(pagedOrderPlacedRepository).cancelMkpOrder(
             customerId = ACCOUNT_ID,
             subOrderId = orderPlacedV2CreatedFixture.id,
-            items = orderPlacedV2CreatedFixture.items
+            items = orderPlacedV2CreatedFixture.items,
         )
         verify(userProfile).getAuthProfile()
     }

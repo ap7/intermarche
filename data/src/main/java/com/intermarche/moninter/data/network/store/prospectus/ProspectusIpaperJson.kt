@@ -10,10 +10,10 @@ data class ProspectusIpaperItemJson(
     @SerializedName("prospectusLink") val url: String?,
     @SerializedName("frontCover") val cover: String?,
     @SerializedName("startDate") val startDate: String?,
-    @SerializedName("endDate") val endDate: String?
+    @SerializedName("endDate") val endDate: String?,
 )
 
 @Keep
 data class ProspectusIpaperListJson(
-    @SerializedName("prospectus") val items: List<ProspectusIpaperItemJson>? = emptyList()
+    @SerializedName("prospectus") val items: List<ProspectusIpaperItemJson>? = emptyList(),
 )

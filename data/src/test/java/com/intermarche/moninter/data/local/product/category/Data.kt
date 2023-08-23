@@ -33,7 +33,7 @@ class Data {
                 5,
                 false,
                 isPresentAlcoholProduct = false,
-                shopId = "1234"
+                shopId = "1234",
             )
     }
 
@@ -48,7 +48,7 @@ class Data {
             0,
             imageHomeUrl = null,
             isPresentAlcoholProduct = false,
-            imageSquareUrl = null
+            imageSquareUrl = null,
         )
         val category2 = ProductCategoryEntity(
             2,
@@ -60,7 +60,7 @@ class Data {
             1,
             imageHomeUrl = null,
             isPresentAlcoholProduct = false,
-            imageSquareUrl = null
+            imageSquareUrl = null,
         )
         val category3 = ProductCategoryEntity(
             3,
@@ -72,7 +72,7 @@ class Data {
             0,
             imageHomeUrl = null,
             isPresentAlcoholProduct = false,
-            imageSquareUrl = null
+            imageSquareUrl = null,
         )
         val category5 = ProductCategoryEntity(
             5,
@@ -85,7 +85,7 @@ class Data {
             imageHomeUrl = null,
             isPresentAlcoholProduct = false,
             imageSquareUrl = null,
-            shopId = "1234"
+            shopId = "1234",
         )
     }
 }

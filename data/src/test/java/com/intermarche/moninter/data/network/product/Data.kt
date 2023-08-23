@@ -56,7 +56,7 @@ class Data {
             "Qualité",
             "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",
             1,
-            "100% Lait Français"
+            "100% Lait Français",
         )
         val pictogram = ProductJson.PictogramJson(
             11377,
@@ -64,7 +64,7 @@ class Data {
             "Capacité",
             "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",
             1,
-            ""
+            "",
         )
 
         val product = ProductJson(
@@ -98,7 +98,7 @@ class Data {
             marketPlace = null,
             collectorPoint = 0,
             catalog = PDV,
-            productIdNtf = ""
+            productIdNtf = "",
         )
     }
 
@@ -127,7 +127,7 @@ class Data {
             "Qualité",
             "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",
             1,
-            "100% Lait Français"
+            "100% Lait Français",
         )
         val pictogram = Product.Pictogram(
             11377,
@@ -135,7 +135,7 @@ class Data {
             "Capacité",
             "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",
             1,
-            ""
+            "",
         )
 
         val mkpProduct = Product(
@@ -165,7 +165,7 @@ class Data {
                 "https://catalogue-assets-inte.oneplace.neo9-solutions.fr/media/image/5d10fff2ea9388bb9134142e/a3931c4bcfdf4dfd8e9e81082b4131fc",
                 "https://catalogue-assets-inte.oneplace.neo9-solutions.fr/media/image/5d10fff2ea9388aa9c34142f/cd060bff1fa4438c8e5ce635056684d2",
                 "https://catalogue-assets-inte.oneplace.neo9-solutions.fr/media/image/5d10fff3b13dbc1934ea0123/4ad032fcc3d64034937c37fd02df2dee",
-                "https://catalogue-assets-inte.oneplace.neo9-solutions.fr/media/image/5d10fff4a2b251170eb9227a/04c582f1c64b4a89bcc90e52da7cd41f"
+                "https://catalogue-assets-inte.oneplace.neo9-solutions.fr/media/image/5d10fff4a2b251170eb9227a/04c582f1c64b4a89bcc90e52da7cd41f",
             ),
             privateData = "",
             benefits = emptyList(),
@@ -188,21 +188,21 @@ class Data {
                             label = "Express",
                             code = "2",
                             freeDeliveryThresholdAmount = null,
-                            price = null
+                            price = null,
                         ),
                         Mode(
                             isPriceFixed = null,
                             label = "Livraison au pied du domicile",
                             code = "3",
                             freeDeliveryThresholdAmount = null,
-                            price = null
+                            price = null,
                         ),
                         Mode(
                             isPriceFixed = null,
                             label = "Livraison dans la pièce de votre choix",
                             code = "4",
                             freeDeliveryThresholdAmount = null,
-                            price = null
+                            price = null,
                         ),
                         Mode(
                             isPriceFixed = null,
@@ -210,17 +210,17 @@ class Data {
                             code = "5",
                             freeDeliveryThresholdAmount = null,
                             totalDeliveryMinDays = 4,
-                            price = null
+                            price = null,
                         ),
                         Mode(
                             isPriceFixed = null,
                             label = "En magasin",
                             code = "RETPDV",
                             freeDeliveryThresholdAmount = null,
-                            price = null
-                        )
+                            price = null,
+                        ),
                     ),
-                    type = null
+                    type = null,
                 ),
                 offerId = "91156",
                 offers = listOf(
@@ -238,38 +238,38 @@ class Data {
                                     label = "Express",
                                     code = "2",
                                     freeDeliveryThresholdAmount = null,
-                                    price = null
+                                    price = null,
                                 ),
                                 Mode(
                                     isPriceFixed = null,
                                     label = "Livraison au pied du domicile",
                                     code = "3",
                                     freeDeliveryThresholdAmount = null,
-                                    price = null
+                                    price = null,
                                 ),
                                 Mode(
                                     isPriceFixed = null,
                                     label = "Livraison dans la pièce de votre choix",
                                     code = "4",
                                     freeDeliveryThresholdAmount = null,
-                                    price = null
+                                    price = null,
                                 ),
                                 Mode(
                                     isPriceFixed = null,
                                     label = "Standard",
                                     code = "5",
                                     freeDeliveryThresholdAmount = null,
-                                    price = null
+                                    price = null,
                                 ),
                                 Mode(
                                     isPriceFixed = null,
                                     label = "En magasin",
                                     code = "RETPDV",
                                     freeDeliveryThresholdAmount = null,
-                                    price = null
-                                )
+                                    price = null,
+                                ),
                             ),
-                            type = null
+                            type = null,
                         ),
                         offerId = "91155",
                         unitPrice = 0.0,
@@ -279,13 +279,13 @@ class Data {
                             id = "2000",
                             name = "Boutique de test",
                             ratings = Ratings(rate = 0.toFloat(), reviewsCount = 0),
-                            detailSeller = "https://int-mkt.mousquetaires.com/op/shops/Boutique de test-2000"
+                            detailSeller = "https://int-mkt.mousquetaires.com/op/shops/Boutique de test-2000",
                         ),
                         prixBarre = null,
                         quantity = 0,
                         stock = 5555,
                         benefits = emptyList(),
-                        ecoparticipationDeee = null
+                        ecoparticipationDeee = null,
                     ),
                     SimilarOffer(
                         bestOffer = true,
@@ -301,38 +301,38 @@ class Data {
                                     label = "Express",
                                     code = "2",
                                     freeDeliveryThresholdAmount = null,
-                                    price = null
+                                    price = null,
                                 ),
                                 Mode(
                                     isPriceFixed = null,
                                     label = "Livraison au pied du domicile",
                                     code = "3",
                                     freeDeliveryThresholdAmount = null,
-                                    price = null
+                                    price = null,
                                 ),
                                 Mode(
                                     isPriceFixed = null,
                                     label = "Livraison dans la pièce de votre choix",
                                     code = "4",
                                     freeDeliveryThresholdAmount = null,
-                                    price = null
+                                    price = null,
                                 ),
                                 Mode(
                                     isPriceFixed = null,
                                     label = "Standard",
                                     code = "5",
                                     freeDeliveryThresholdAmount = null,
-                                    price = null
+                                    price = null,
                                 ),
                                 Mode(
                                     isPriceFixed = null,
                                     label = "En magasin",
                                     code = "RETPDV",
                                     freeDeliveryThresholdAmount = null,
-                                    price = null
-                                )
+                                    price = null,
+                                ),
                             ),
-                            type = null
+                            type = null,
                         ),
                         offerId = "91156",
                         unitPrice = 0.0,
@@ -342,14 +342,14 @@ class Data {
                             id = "2000",
                             name = "Boutique de test",
                             ratings = Ratings(rate = 0.toFloat(), reviewsCount = 0),
-                            detailSeller = "https://int-mkt.mousquetaires.com/op/shops/Boutique de test-2000"
+                            detailSeller = "https://int-mkt.mousquetaires.com/op/shops/Boutique de test-2000",
                         ),
                         prixBarre = null,
                         quantity = 0,
                         stock = 5555,
                         benefits = emptyList(),
-                        ecoparticipationDeee = null
-                    )
+                        ecoparticipationDeee = null,
+                    ),
                 ),
                 state = "Neuf",
                 benefits = emptyList(),
@@ -357,8 +357,8 @@ class Data {
                     id = "2000",
                     name = "Boutique de test",
                     ratings = Ratings(rate = 0.toFloat(), reviewsCount = 0),
-                    detailSeller = "https://int-mkt.mousquetaires.com/op/shops/Boutique de test-2000"
-                )
+                    detailSeller = "https://int-mkt.mousquetaires.com/op/shops/Boutique de test-2000",
+                ),
             ),
             isMarketPlace = true,
             offers = emptyList(),
@@ -371,7 +371,7 @@ class Data {
             libelleGrammage = null,
             weightUnit = null,
             provider = null,
-            isRecommended = false
+            isRecommended = false,
         )
 
         val puProduct = Product(
@@ -406,7 +406,7 @@ class Data {
             isMarketPlace = false,
             collector = null,
             imageUrls = listOf("http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg"),
-            idProduitNtf = ""
+            idProduitNtf = "",
         )
 
         val pviProduct = Product(
@@ -435,7 +435,7 @@ class Data {
             isAvailableInStore = true,
             collector = null,
             imageUrls = emptyList(),
-            idProduitNtf = ""
+            idProduitNtf = "",
         )
 
         val customBannerJson = CustomBannerJson(
@@ -443,7 +443,7 @@ class Data {
             textColor = "#FFFFFF",
             title = null,
             redirectionId = "1332",
-            type = "BOUTIQUE"
+            type = "BOUTIQUE",
         )
     }
 }

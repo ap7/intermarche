@@ -30,7 +30,7 @@ class NetworkUserAddressesRepository(
     private val geolocationApi: GeolocationApi,
     private val countries: List<Country>,
     private val onlinePreferences: OnlinePreferences,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : UserAddressesRepository {
 
     override fun getUserAddresses(fromCheckout: Boolean): Single<UserAddresses> =
@@ -40,7 +40,7 @@ class NetworkUserAddressesRepository(
                     .map { addresses -> addresses.toUserAddresses(countries) }
             }
             ?: Single.error(
-                IllegalStateException("An auth profile should be defined to fetch user addresses.")
+                IllegalStateException("An auth profile should be defined to fetch user addresses."),
             )
 
     override suspend fun upsertAddress(userAddress: UserAddress): Result<Unit> =
@@ -52,11 +52,11 @@ class NetworkUserAddressesRepository(
                     accountApi.updateUserAddress(
                         authProfile.accountId,
                         userAddress.id,
-                        userAddress.toAddressJson(isUpdate = true)
+                        userAddress.toAddressJson(isUpdate = true),
                     )
                 }
             } ?: throw IllegalStateException(
-                "An auth profile should be defined to fetch user addresses."
+                "An auth profile should be defined to fetch user addresses.",
             )
         }
 
@@ -66,10 +66,10 @@ class NetworkUserAddressesRepository(
                 accountApi.updateUserAddress(
                     authProfile.accountId,
                     billingAddress.id,
-                    billingAddress.toAddressJson()
+                    billingAddress.toAddressJson(),
                 )
             } ?: throw IllegalStateException(
-                "An auth profile should be defined to fetch user addresses."
+                "An auth profile should be defined to fetch user addresses.",
             )
         }
     }
@@ -92,13 +92,13 @@ class NetworkUserAddressesRepository(
                             Single.just(true)
                         } else {
                             Single.just(
-                                false
+                                false,
                             )
                         }
                     }
             }
             ?: Single.error<Boolean>(
-                IllegalStateException("A Store ID should be set at this point")
+                IllegalStateException("A Store ID should be set at this point"),
             )
     }
 
@@ -111,7 +111,7 @@ class NetworkUserAddressesRepository(
 
     override suspend fun getShippedCities(
         storeId: String,
-        addresses: List<UserAddress>
+        addresses: List<UserAddress>,
     ): Result<List<City>> =
         withContext(backgroundDispatcher) {
             executeSafeApiCall {
@@ -120,8 +120,8 @@ class NetworkUserAddressesRepository(
                     GetCitiesShippedByStoreRequestJson(
                         addresses.map {
                             ShippedCityJson(it.addressInfo.zipCode, it.addressInfo.cityName)
-                        }
-                    )
+                        },
+                    ),
                 )
             }.mapCatching { it.map { it.toDomain() } }
         }

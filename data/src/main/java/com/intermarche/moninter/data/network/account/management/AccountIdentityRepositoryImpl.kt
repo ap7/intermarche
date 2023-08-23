@@ -14,7 +14,7 @@ class AccountIdentityRepositoryImpl(private val accountIdentityApi: AccountIdent
         executeNoBodyApiResponse {
             accountIdentityApi.updateAccountEmail(
                 userId = userId,
-                updateEmailRequest = UpdateEmailRequest(newEmail)
+                updateEmailRequest = UpdateEmailRequest(newEmail),
             )
         }.recoverCatching {
             val throwable = wrapUpdateError(it)
@@ -24,12 +24,12 @@ class AccountIdentityRepositoryImpl(private val accountIdentityApi: AccountIdent
     override suspend fun updateAccountPassword(
         userId: String,
         oldPassword: String,
-        newPassword: String
+        newPassword: String,
     ): Result<Unit> =
         executeSafeApiResponse {
             accountIdentityApi.updateAccountPassword(
                 userId = userId,
-                updatePasswordRequest = UpdatePasswordRequest(oldPassword, newPassword)
+                updatePasswordRequest = UpdatePasswordRequest(oldPassword, newPassword),
             )
         }
 

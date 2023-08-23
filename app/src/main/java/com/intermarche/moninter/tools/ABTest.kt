@@ -13,11 +13,10 @@ import kotlinx.coroutines.launch
 
 class ABTest(
     private val remoteConfig: RemoteConfigContract,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : StartAppWorker() {
 
     private suspend fun updateData() {
-
         val remoteConfigAbTestHomeBlocShowProductNumberBoolean =
             remoteConfig.getRemoteConfigBoolean(homeBlocProductNumberKey)
         isAbTestShowHomeBlocProductNumberEnabled.value = remoteConfigAbTestHomeBlocShowProductNumberBoolean
@@ -30,7 +29,6 @@ class ABTest(
     }
 
     override fun startupWork() {
-
         ProcessLifecycleOwner.get().lifecycleScope.launch(backgroundDispatcher) {
             remoteConfig.onFetchFinished.filter { it.isSuccess }.collectLatest {
                 updateData()

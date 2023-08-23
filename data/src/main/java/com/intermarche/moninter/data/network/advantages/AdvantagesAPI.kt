@@ -20,7 +20,7 @@ interface AdvantagesAPI {
     suspend fun getCustomOfferProducts(
         @Path("userId") userId: String,
         @Path("offerId") offerId: String,
-        @Path("storeId") storeId: String
+        @Path("storeId") storeId: String,
     ): Response<ProductsResponseJson>
 
     @POST("/avantages/v1/customers/{userId}/favorite_offer")
@@ -32,11 +32,11 @@ interface AdvantagesAPI {
     @DELETE("/avantages/v1/customers/{userId}/offers/{offerId}/favorite_offer")
     suspend fun unfavOffer(
         @Path("userId") userId: String,
-        @Path("offerId") offerId: String
+        @Path("offerId") offerId: String,
     ): Response<Unit>
 
     @GET("/avantages/v1/customers/{userId}/benefits")
     suspend fun getBenefits(
-        @Path("userId") userId: String
+        @Path("userId") userId: String,
     ): Response<BenefitsResponseJson>
 }

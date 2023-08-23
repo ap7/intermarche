@@ -33,7 +33,7 @@ import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 @Composable
 fun SellerRatingFormScreen(
     uiState: State<UiRatingFormState>,
-    actions: (SellerRatingFormActions) -> Unit
+    actions: (SellerRatingFormActions) -> Unit,
 ) {
     val state = uiState.value
     when {
@@ -43,7 +43,7 @@ fun SellerRatingFormScreen(
                 throwable = state.error,
                 onClickPrimaryAction = {
                     actions.invoke(SellerRatingFormActions.RetryFetchForm)
-                }
+                },
             )
         }
         state.ratingFormList != null -> {
@@ -53,12 +53,13 @@ fun SellerRatingFormScreen(
                 state.isValidationLoading,
                 onGlobalRatingChange = {
                     actions.invoke(SellerRatingFormActions.GlobalRatingChange(it))
-                }, onFormSubjectValueChange = {
-                actions.invoke(SellerRatingFormActions.FormSubjectValueChange(it))
-            },
+                },
+                onFormSubjectValueChange = {
+                    actions.invoke(SellerRatingFormActions.FormSubjectValueChange(it))
+                },
                 onValidationClick = {
                     actions.invoke(SellerRatingFormActions.SendRatings)
-                }
+                },
             )
         }
     }
@@ -71,25 +72,25 @@ fun SellerRatingFormCompose(
     isValidationLoading: Boolean = false,
     onGlobalRatingChange: (Float) -> Unit,
     onFormSubjectValueChange: (UiRatingSubject) -> Unit,
-    onValidationClick: () -> Unit
+    onValidationClick: () -> Unit,
 ) {
-    if (ratingFormList.isEmpty())
+    if (ratingFormList.isEmpty()) {
         EmptyState(titleRes = R.string.error_unexpected)
-    else {
+    } else {
         Column(
-            Modifier.fillMaxSize().padding(16.dp)
+            Modifier.fillMaxSize().padding(16.dp),
         ) {
             Spacer(modifier = Modifier.height(48.dp))
             LazyColumn(
                 verticalArrangement = Arrangement.Top,
-                modifier = Modifier.weight(1F)
+                modifier = Modifier.weight(1F),
             ) {
                 item {
                     GlobalSellerRatingCompose(
                         globalRating,
                         onGlobalRatingChange = {
                             onGlobalRatingChange.invoke(it)
-                        }
+                        },
                     )
                     Spacer(modifier = Modifier.height(40.dp))
                 }
@@ -107,7 +108,7 @@ fun SellerRatingFormCompose(
                             })
                         }
                         Spacer(modifier = Modifier.height(40.dp))
-                    }
+                    },
                 )
             }
             val isValidationEnabled = globalRating != null && !ratingFormList.any {
@@ -123,7 +124,7 @@ fun SellerRatingFormCompose(
                     .align(Alignment.CenterHorizontally),
                 onClick = {
                     onValidationClick.invoke()
-                }
+                },
             )
             Spacer(modifier = Modifier.height(32.dp))
         }
@@ -133,12 +134,12 @@ fun SellerRatingFormCompose(
 @Composable
 fun GlobalSellerRatingCompose(
     globalRating: Int?,
-    onGlobalRatingChange: (Float) -> Unit
+    onGlobalRatingChange: (Float) -> Unit,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         TextContentMB(stringResource(id = R.string.global_rate))
         ModifiableRatingCompose(
@@ -149,7 +150,7 @@ fun GlobalSellerRatingCompose(
                 .getOrDefault(0F),
             onRatingChangeListener = {
                 onGlobalRatingChange.invoke(it)
-            }
+            },
         )
     }
 }
@@ -157,7 +158,7 @@ fun GlobalSellerRatingCompose(
 @Composable
 fun RadioButtonRatingCaseCompose(
     ratingSubject: UiRatingSubject,
-    onChange: (UiRatingSubject) -> Unit
+    onChange: (UiRatingSubject) -> Unit,
 ) {
     Column {
         TextContentMB(labelString = ratingSubject.label)
@@ -169,10 +170,10 @@ fun RadioButtonRatingCaseCompose(
                 onSelected = {
                     onChange.invoke(
                         ratingSubject.copy(
-                            chosenValue = true.toString()
-                        )
+                            chosenValue = true.toString(),
+                        ),
                     )
-                }
+                },
             )
             Spacer(modifier = Modifier.width(64.dp))
             ItmRadioButton(
@@ -181,10 +182,10 @@ fun RadioButtonRatingCaseCompose(
                 onSelected = {
                     onChange.invoke(
                         ratingSubject.copy(
-                            chosenValue = false.toString()
-                        )
+                            chosenValue = false.toString(),
+                        ),
                     )
-                }
+                },
             )
         }
     }
@@ -193,12 +194,12 @@ fun RadioButtonRatingCaseCompose(
 @Composable
 fun GradeRatingCaseCompose(
     ratingSubject: UiRatingSubject,
-    onChange: (UiRatingSubject) -> Unit
+    onChange: (UiRatingSubject) -> Unit,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         TextContentMB(ratingSubject.label)
         ModifiableRatingCompose(
@@ -208,10 +209,10 @@ fun GradeRatingCaseCompose(
             onRatingChangeListener = {
                 onChange.invoke(
                     ratingSubject.copy(
-                        chosenValue = it.toInt().toString()
-                    )
+                        chosenValue = it.toInt().toString(),
+                    ),
                 )
-            }
+            },
         )
     }
 }
@@ -220,7 +221,7 @@ fun GradeRatingCaseCompose(
 fun PrimaryFieldsIndicationCompose() {
     TextContentSR(
         stringResource(id = R.string.mkp_seller_rating_primary_field),
-        color = ItmColors.grey500
+        color = ItmColors.grey500,
     )
 }
 

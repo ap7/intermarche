@@ -15,7 +15,7 @@ import proguard.annotation.Keep
 
 class AccountInfoViewModel(
     private val accountWalletUseCase: AccountWalletUseCase,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
     private val _singleEvent = MutableSharedFlow<SingleEvent>()
     val singleEvent: SharedFlow<SingleEvent> = _singleEvent

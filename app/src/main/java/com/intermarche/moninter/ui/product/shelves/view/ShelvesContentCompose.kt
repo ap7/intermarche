@@ -41,14 +41,14 @@ private const val CONTRIBUTION_TILE = "CONTRIBUTION_TILE"
 data class ShelvesUiData(
     val categories: List<ProductCategory>,
     val navigationTiles: List<ContributionTileUi>,
-    val showShelfAlcohol: Boolean = false
+    val showShelfAlcohol: Boolean = false,
 )
 
 data class ContributionTileUi(
     val imageUrl: String,
     val uri: Uri,
     val trackingLabel: String,
-    val type: ContributionTile.Type
+    val type: ContributionTile.Type,
 )
 
 @Composable
@@ -56,17 +56,17 @@ fun ShelvesContentCompose(
     modifier: Modifier = Modifier,
     uiData: ShelvesUiData,
     onClick: (ProductCategory) -> Unit = {},
-    onNavigationTileClick: (Uri) -> Unit = {}
+    onNavigationTileClick: (Uri) -> Unit = {},
 ) {
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(ItmColors.white)
+            .background(ItmColors.white),
     ) {
         LazyColumn(
             modifier = Modifier
                 .weight(1F),
-            contentPadding = PaddingValues(bottom = 16.dp)
+            contentPadding = PaddingValues(bottom = 16.dp),
         ) {
             val lastCategoryIndex = uiData.categories.lastIndex
             itemsIndexed(
@@ -85,11 +85,11 @@ fun ShelvesContentCompose(
             itemsIndexed(
                 items = uiData.navigationTiles,
                 contentType = { _, _ -> CONTRIBUTION_TILE },
-                key = { index, navigationTile -> Pair(index, navigationTile) }
+                key = { index, navigationTile -> Pair(index, navigationTile) },
             ) { _, navigationTile ->
                 ContributionTileBlocComposable(
                     onNavigationTileClick = onNavigationTileClick,
-                    navigationTile = navigationTile
+                    navigationTile = navigationTile,
                 )
             }
         }
@@ -102,7 +102,7 @@ fun ShelvesContentCompose(
                     .padding(vertical = 16.dp),
                 painter = painterResource(id = R.drawable.illu_alcohol_shelf),
                 contentScale = ContentScale.Fit,
-                contentDescription = null
+                contentDescription = null,
             )
         }
     }
@@ -112,7 +112,7 @@ fun ShelvesContentCompose(
 fun ContributionTileBlocComposable(
     modifier: Modifier = Modifier,
     onNavigationTileClick: (Uri) -> Unit,
-    navigationTile: ContributionTileUi
+    navigationTile: ContributionTileUi,
 ) {
     val tagManager = LocalTagManager.current
     // This box is need to insure send analytics only one time,
@@ -123,7 +123,7 @@ fun ContributionTileBlocComposable(
             .fillMaxWidth()
             .impression(navigationTile) {
                 tagManager?.sendEditorialTilesImpression(navigationTile)
-            }
+            },
     ) {
         LoadImage(
             modifier = Modifier
@@ -134,8 +134,8 @@ fun ContributionTileBlocComposable(
                 },
             imageUrl = navigationTile.imageUrl,
             imageOptions = ImageLoadingOptions(
-                contentScale = ContentScale.Fit
-            )
+                contentScale = ContentScale.Fit,
+            ),
         )
     }
 }
@@ -144,7 +144,7 @@ fun ContributionTileBlocComposable(
 fun ShelvesItemBlocCompose(
     modifier: Modifier = Modifier,
     category: ProductCategory,
-    onClick: (ProductCategory) -> Unit = {}
+    onClick: (ProductCategory) -> Unit = {},
 ) {
     with(LocalDensity.current) {
         Row(
@@ -153,21 +153,21 @@ fun ShelvesItemBlocCompose(
                 .clickable(onClick = { onClick.invoke(category) })
                 .defaultMinSize(minHeight = 56.dp)
                 .padding(horizontal = 16.dp, vertical = 8.dp),
-            verticalAlignment = CenterVertically
+            verticalAlignment = CenterVertically,
         ) {
             val imageSize = PRODUCT_CATEGORY_IMAGE_SIZE.roundToPx()
             LoadImage(
                 modifier = Modifier.size(PRODUCT_CATEGORY_IMAGE_SIZE),
                 imageUrl = category.imageUrl,
                 imageOptions = ImageLoadingOptions(
-                    resizeData = Pair(imageSize, imageSize)
-                )
+                    resizeData = Pair(imageSize, imageSize),
+                ),
             )
             Spacer(modifier = Modifier.size(16.dp))
             TextContentLSB(
                 modifier = Modifier.weight(1F),
                 labelString = category.name,
-                maxLines = 2
+                maxLines = 2,
             )
         }
     }

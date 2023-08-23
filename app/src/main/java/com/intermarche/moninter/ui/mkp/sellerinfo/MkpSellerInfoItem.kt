@@ -59,19 +59,19 @@ import timber.log.Timber
 fun MkpSellerInfoContentScreen(
     mkpSellerInfoState: SellerInfoContent,
     seeAllReview: (Double?) -> Unit,
-    seeSellerShop: () -> Unit = {}
+    seeSellerShop: () -> Unit = {},
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
         MkpSellerInfoContent(
             modifier = Modifier.fillMaxWidth().weight(1F, true),
             mkpSellerInfoState = mkpSellerInfoState,
-            seeAllReview = seeAllReview
+            seeAllReview = seeAllReview,
         )
         if (mkpSellerInfoState.showFooter) {
             SellerInfoFooter(
                 modifier = Modifier,
                 offersCount = mkpSellerInfoState.mkpSellerInfo.offersCount,
-                seeSellerShop = seeSellerShop
+                seeSellerShop = seeSellerShop,
             )
         }
     }
@@ -81,7 +81,7 @@ fun MkpSellerInfoContentScreen(
 fun MkpSellerInfoContent(
     modifier: Modifier,
     mkpSellerInfoState: SellerInfoContent,
-    seeAllReview: (Double?) -> Unit
+    seeAllReview: (Double?) -> Unit,
 ) {
     val listState = rememberLazyListState()
     var tabIndex by remember { mutableStateOf(0) }
@@ -127,20 +127,20 @@ fun MkpSellerInfoContent(
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             state = listState,
-            contentPadding = PaddingValues(bottom = 24.dp)
+            contentPadding = PaddingValues(bottom = 24.dp),
         ) {
             val mkpSellerInfo = mkpSellerInfoState.mkpSellerInfo
             val mkpSellerEvaluationList = mkpSellerInfoState.evaluationList
             item {
                 MkpSellerOfferBaseHeaderCompose(
                     modifier = Modifier.fillMaxWidth().padding(16.dp),
-                    sellerInfo = mkpSellerInfoState.headerUiData
+                    sellerInfo = mkpSellerInfoState.headerUiData,
                 )
             }
             if (mkpSellerInfo.shippingMkpSellerInfoList.isNotEmpty()) {
                 item {
                     DropDownInfo(
-                        title = stringResource(R.string.mkp_seller_shipping_title)
+                        title = stringResource(R.string.mkp_seller_shipping_title),
                     ) {
                         ShippingMethod(mkpSellerInfo.shippingMkpSellerInfoList)
                     }
@@ -155,9 +155,9 @@ fun MkpSellerInfoContent(
                                 it,
                                 fontFamily = opensansFont,
                                 fontSize = 14.sp,
-                                modifier = Modifier.padding(16.dp)
+                                modifier = Modifier.padding(16.dp),
                             )
-                        }
+                        },
 
                     )
                 }
@@ -165,13 +165,13 @@ fun MkpSellerInfoContent(
             mkpSellerInfo.returnPolicy?.let {
                 item {
                     DropDownInfo(
-                        title = stringResource(R.string.mkp_seller_return_policy)
+                        title = stringResource(R.string.mkp_seller_return_policy),
                     ) {
                         Text(
                             it,
                             fontFamily = opensansFont,
                             fontSize = 14.sp,
-                            modifier = Modifier.padding(16.dp)
+                            modifier = Modifier.padding(16.dp),
                         )
                     }
                 }
@@ -180,40 +180,43 @@ fun MkpSellerInfoContent(
                 item {
                     DropDownInfo(
                         title = stringResource(R.string.mkp_seller_evaluation),
-                        showBottomDivider = true
+                        showBottomDivider = true,
                     ) {
                         Column(
-                            Modifier.fillMaxSize()
+                            Modifier.fillMaxSize(),
                         ) {
                             mkpSellerEvaluationList.forEachIndexed { index, item ->
                                 MkpSellerReviewComposable(
                                     item,
-                                    if (index == 0) Modifier.padding(
-                                        top = 16.dp,
-                                        start = 16.dp,
-                                        end = 16.dp
-                                    )
-                                    else Modifier.padding(horizontal = 16.dp)
+                                    if (index == 0) {
+                                        Modifier.padding(
+                                            top = 16.dp,
+                                            start = 16.dp,
+                                            end = 16.dp,
+                                        )
+                                    } else {
+                                        Modifier.padding(horizontal = 16.dp)
+                                    },
                                 )
                             }
                             if ((
-                                mkpSellerInfo.evaluationsCount
-                                    ?: 0
-                                ) > MkpSellerInfoItemConst.NUMBER_OF_REVIEW_MAX
+                                    mkpSellerInfo.evaluationsCount
+                                        ?: 0
+                                    ) > MkpSellerInfoItemConst.NUMBER_OF_REVIEW_MAX
                             ) {
                                 Box(
-                                    modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)
+                                    modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
                                 ) {
                                     SecondaryOutlinedButtonBlack(
                                         onClick = {
                                             seeAllReview.invoke(
-                                                mkpSellerInfo.rate
+                                                mkpSellerInfo.rate,
                                             )
                                         },
                                         label = stringResource(
-                                            R.string.see_more_reviews_button_text
+                                            R.string.see_more_reviews_button_text,
                                         ),
-                                        modifier = Modifier.align(Alignment.Center)
+                                        modifier = Modifier.align(Alignment.Center),
                                     )
                                 }
                             }
@@ -228,7 +231,7 @@ fun MkpSellerInfoContent(
                 containerColor = ItmColors.white,
                 contentColor = ItmColors.primary,
                 edgePadding = 0.dp,
-                modifier = Modifier.align(Alignment.TopStart)
+                modifier = Modifier.align(Alignment.TopStart),
             ) {
                 listOfTabs.forEachIndexed { index, tab ->
                     ItmTab(selected = index == tabIndex, onClick = {
@@ -248,7 +251,7 @@ fun DropDownInfo(
     title: String,
     showBottomDivider: Boolean = false,
     onExpended: (() -> Unit)? = null,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     var expanded by remember { mutableStateOf(true) }
     Column(Modifier.fillMaxWidth()) {
@@ -259,21 +262,24 @@ fun DropDownInfo(
                 if (expanded) onExpended?.invoke()
             }.padding(16.dp),
             verticalAlignment = CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.SpaceBetween,
 
         ) {
             Text(
                 text = title,
                 modifier = Modifier.weight(1.0f),
                 fontSize = 16.sp,
-                fontFamily = opensansFont
+                fontFamily = opensansFont,
             )
             Icon(
                 painter = painterResource(
-                    id = if (expanded) R.drawable.ic_keyboard_arrow_up
-                    else R.drawable.ic_keyboard_arrow_down
+                    id = if (expanded) {
+                        R.drawable.ic_keyboard_arrow_up
+                    } else {
+                        R.drawable.ic_keyboard_arrow_down
+                    },
                 ),
-                contentDescription = ""
+                contentDescription = "",
             )
         }
         AnimatedVisibility(expanded || showBottomDivider) {
@@ -288,26 +294,29 @@ fun DropDownInfo(
 @Composable
 fun ShippingMethod(shippingMkpSellerInfoList: List<ShippingMkpSellerInfo>) {
     Column(
-        Modifier.fillMaxWidth().padding(16.dp)
+        Modifier.fillMaxWidth().padding(16.dp),
     ) {
         shippingMkpSellerInfoList.forEach {
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-                verticalAlignment = CenterVertically
+                verticalAlignment = CenterVertically,
             ) {
                 Image(
                     painter = painterResource(
-                        id = if (it.code != SHIPPING_STORE_CODE) R.drawable.ic_mode_de_livraison
-                        else R.drawable.ic_magasin
+                        id = if (it.code != SHIPPING_STORE_CODE) {
+                            R.drawable.ic_mode_de_livraison
+                        } else {
+                            R.drawable.ic_magasin
+                        },
                     ),
                     contentDescription = "",
-                    modifier = Modifier.width(24.dp).height(24.dp)
+                    modifier = Modifier.width(24.dp).height(24.dp),
                 )
                 Text(
                     text = it.label,
                     fontSize = 14.sp,
                     fontFamily = opensansFont,
-                    modifier = Modifier.fillMaxWidth().padding(8.dp)
+                    modifier = Modifier.fillMaxWidth().padding(8.dp),
                 )
             }
         }
@@ -319,7 +328,7 @@ fun DividingLine(thickness: Dp = 1.dp) {
     Divider(
         color = ItmColors.grey300,
         modifier = Modifier.fillMaxWidth(),
-        thickness = thickness
+        thickness = thickness,
     )
 }
 
@@ -327,29 +336,29 @@ fun DividingLine(thickness: Dp = 1.dp) {
 fun SellerInfoFooter(
     modifier: Modifier = Modifier,
     offersCount: Int?,
-    seeSellerShop: () -> Unit = {}
+    seeSellerShop: () -> Unit = {},
 ) {
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shadowElevation = 4.dp
+        shadowElevation = 4.dp,
     ) {
         ItmDivider(modifier = Modifier.fillMaxWidth())
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = CenterVertically
+            verticalAlignment = CenterVertically,
         ) {
             offersCount?.let {
                 Text(
                     modifier = modifier.weight(1F, fill = true),
                     text = stringResource(
                         id = R.string.mkp_seller_infos_offer_count,
-                        offersCount
-                    )
+                        offersCount,
+                    ),
                 )
                 ItmFilledButton(
                     labelRes = R.string.mkp_seller_infos_see_all_products,
-                    onClick = seeSellerShop
+                    onClick = seeSellerShop,
                 )
             }
         }
@@ -365,5 +374,5 @@ enum class TabMkpInfo(@StringRes val title: Int) {
     SHIPPING_MODES(R.string.mkp_seller_shipping_title),
     DESCRIPTION(R.string.mkp_seller_description),
     RETURN_POLICY(R.string.mkp_seller_return_policy),
-    REVIEWS(R.string.mkp_seller_evaluation)
+    REVIEWS(R.string.mkp_seller_evaluation),
 }

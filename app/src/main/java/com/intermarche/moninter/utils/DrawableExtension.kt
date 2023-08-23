@@ -8,7 +8,7 @@ fun Drawable.tint(color: Int): Drawable {
     return mutate().apply {
         colorFilter = BlendModeColorFilterCompat.createBlendModeColorFilterCompat(
             color,
-            BlendModeCompat.SRC_ATOP
+            BlendModeCompat.SRC_ATOP,
         )
     }
 }

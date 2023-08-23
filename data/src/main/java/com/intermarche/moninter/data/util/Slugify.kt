@@ -12,8 +12,12 @@ import java.util.Locale
 fun String.toSlugify(checkForGa: Boolean = true): String = if (checkForGa) {
     if (this.contains("::")) {
         this
-    } else this.slugify()
-} else this.slugify()
+    } else {
+        this.slugify()
+    }
+} else {
+    this.slugify()
+}
 
 private fun String.slugify(replacement: String = "_", locale: Locale = Locale.getDefault()) =
     Normalizer

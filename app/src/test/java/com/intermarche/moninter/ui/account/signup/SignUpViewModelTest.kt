@@ -74,7 +74,7 @@ class SignUpViewModelTest {
                 "FRA",
                 listOf(Account.Country("FRA", "France")),
                 listOf(),
-                tagManager = mock()
+                tagManager = mock(),
             ),
             mock(),
             updateSocialAccountUseCase = updateSocialAccountUseCase,
@@ -83,14 +83,14 @@ class SignUpViewModelTest {
             backgroundDispatcher = testDispatcher,
             createLoyaltyCardUseCase = createLoyaltyCardUseCase,
             tagManager = mock(),
-            captchaKey = ""
+            captchaKey = "",
         )
         viewModel.form.email = email
         BDDMockito.given(
             sharedPreferences.getBoolean(
                 eq(FeatureFlippingConfig.getLoyaltyInAccountCreationId()),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(true)
     }
 
@@ -102,10 +102,10 @@ class SignUpViewModelTest {
             mockedAccountService.validateCredentials(
                 eq(email),
                 ArgumentMatchers.isNull(),
-                eq(tokenRecapatcha)
-            )
+                eq(tokenRecapatcha),
+            ),
         ).willReturn(
-            Result.success(Unit)
+            Result.success(Unit),
         )
         viewModel.validateCredentials(tokenRecapatcha)
         viewModel.singleEvent.test {
@@ -120,10 +120,10 @@ class SignUpViewModelTest {
             mockedAccountService.validateCredentials(
                 eq(email),
                 ArgumentMatchers.isNull(),
-                eq(tokenRecapatcha)
-            )
+                eq(tokenRecapatcha),
+            ),
         ).willReturn(
-            Result.failure(FieldValidationException(code = "EMAIL_ALREADY_USED"))
+            Result.failure(FieldValidationException(code = "EMAIL_ALREADY_USED")),
         )
         viewModel.validateCredentials(tokenRecapatcha)
         viewModel.singleEvent.test {
@@ -131,7 +131,7 @@ class SignUpViewModelTest {
             Assert.assertTrue(item is SignUpViewModel.SingleEvent.EmailValidationError)
             Assert.assertTrue(
                 (item as? SignUpViewModel.SingleEvent.EmailValidationError)?.throwable
-                is EmailAlreadyExistException
+                is EmailAlreadyExistException,
             )
         }
     }
@@ -143,10 +143,10 @@ class SignUpViewModelTest {
             mockedAccountService.validateCredentials(
                 eq(email),
                 ArgumentMatchers.isNull(),
-                eq(tokenRecapatcha)
-            )
+                eq(tokenRecapatcha),
+            ),
         ).willReturn(
-            Result.failure(FieldValidationException(code = "erreur.compte.inactif"))
+            Result.failure(FieldValidationException(code = "erreur.compte.inactif")),
         )
         viewModel.validateCredentials(tokenRecapatcha)
         viewModel.singleEvent.test {
@@ -154,7 +154,7 @@ class SignUpViewModelTest {
             Assert.assertTrue(item is SignUpViewModel.SingleEvent.EmailValidationError)
             Assert.assertTrue(
                 (item as? SignUpViewModel.SingleEvent.EmailValidationError)?.throwable
-                is InactiveAccountException
+                is InactiveAccountException,
             )
         }
     }
@@ -165,10 +165,10 @@ class SignUpViewModelTest {
             mockedAccountService.validateCredentials(
                 eq(email),
                 ArgumentMatchers.isNull(),
-                eq(tokenRecapatcha)
-            )
+                eq(tokenRecapatcha),
+            ),
         ).willReturn(
-            Result.failure(Exception())
+            Result.failure(Exception()),
         )
 
         viewModel.validateCredentials(tokenRecapatcha)
@@ -177,7 +177,7 @@ class SignUpViewModelTest {
             Assert.assertTrue(item is SignUpViewModel.SingleEvent.EmailValidationError)
             Assert.assertTrue(
                 (item as? SignUpViewModel.SingleEvent.EmailValidationError)?.throwable
-                is UnexpectedAccountException
+                is UnexpectedAccountException,
             )
         }
     }
@@ -188,9 +188,9 @@ class SignUpViewModelTest {
         given(storesManager.getStoreOrError()).willReturn(
             Single.error(
                 StoreStatusException(
-                    UserShouldChoose
-                )
-            )
+                    UserShouldChoose,
+                ),
+            ),
         )
 
         // When
@@ -226,8 +226,8 @@ class SignUpViewModelTest {
             UiLoyaltyChoiceState.CardCreationOption(
                 isError = false,
                 isCGUAccepted = true,
-                isChecked = true
-            )
+                isChecked = true,
+            ),
         )
         given(mockedAccountService.createAccount(any(), any())).willReturn(Result.success(Unit))
 
@@ -245,7 +245,7 @@ class SignUpViewModelTest {
                 },
                 argThat {
                     it == tokenRecapatcha
-                }
+                },
             )
         }
     }
@@ -259,8 +259,8 @@ class SignUpViewModelTest {
             UiLoyaltyChoiceState.AttachCardOption(
                 isError = false,
                 cardNumber = "cardNumber",
-                isChecked = true
-            )
+                isChecked = true,
+            ),
         )
         given(mockedAccountService.createAccount(any(), any())).willReturn(Result.success(Unit))
 
@@ -278,7 +278,7 @@ class SignUpViewModelTest {
                 },
                 argThat {
                     it == tokenRecapatcha
-                }
+                },
             )
         }
     }
@@ -347,8 +347,8 @@ class SignUpViewModelTest {
             UiLoyaltyChoiceState.CardCreationOption(
                 isError = false,
                 isCGUAccepted = true,
-                isChecked = true
-            )
+                isChecked = true,
+            ),
         )
         given(updateSocialAccountUseCase.execute(any())).willReturn(Result.success(Unit))
         given(createLoyaltyCardUseCase.createLoyaltyCard(any())).willReturn(Result.success(Unit))
@@ -375,14 +375,14 @@ class SignUpViewModelTest {
                 UiLoyaltyChoiceState.CardCreationOption(
                     isError = false,
                     isCGUAccepted = true,
-                    isChecked = true
-                )
+                    isChecked = true,
+                ),
             )
             given(updateSocialAccountUseCase.execute(any())).willReturn(Result.success(Unit))
             given(createLoyaltyCardUseCase.createLoyaltyCard(any())).willReturn(
                 Result.failure(
-                    Throwable()
-                )
+                    Throwable(),
+                ),
             )
 
             // When
@@ -393,7 +393,7 @@ class SignUpViewModelTest {
                 advanceUntilIdle()
                 val item = awaitItem()
                 Assert.assertTrue(
-                    item is SignUpViewModel.SingleEvent.SocialLoginCardCreationFailure
+                    item is SignUpViewModel.SingleEvent.SocialLoginCardCreationFailure,
                 )
                 verify(createLoyaltyCardUseCase, once()).createLoyaltyCard(any())
             }
@@ -408,8 +408,8 @@ class SignUpViewModelTest {
             UiLoyaltyChoiceState.AttachCardOption(
                 isError = false,
                 isChecked = true,
-                cardNumber = "cardNumber"
-            )
+                cardNumber = "cardNumber",
+            ),
         )
         given(updateSocialAccountUseCase.execute(any())).willReturn(Result.success(Unit))
         given(createLoyaltyCardUseCase.attachLoyaltyCard(any(), any()))
@@ -425,7 +425,7 @@ class SignUpViewModelTest {
             Assert.assertTrue(item is SignUpViewModel.SingleEvent.SocialLoginFinalisationSuccess)
             verify(createLoyaltyCardUseCase, once()).attachLoyaltyCard(
                 eq("cardNumber"),
-                any()
+                any(),
             )
         }
     }
@@ -439,8 +439,8 @@ class SignUpViewModelTest {
             UiLoyaltyChoiceState.AttachCardOption(
                 isError = false,
                 isChecked = true,
-                cardNumber = "cardNumber"
-            )
+                cardNumber = "cardNumber",
+            ),
         )
         given(updateSocialAccountUseCase.execute(any())).willReturn(Result.success(Unit))
         given(createLoyaltyCardUseCase.attachLoyaltyCard(any(), any()))
@@ -456,7 +456,7 @@ class SignUpViewModelTest {
             Assert.assertTrue(item is SignUpViewModel.SingleEvent.SocialLoginCardLinkingFailure)
             verify(createLoyaltyCardUseCase, once()).attachLoyaltyCard(
                 eq("cardNumber"),
-                any()
+                any(),
             )
         }
     }
@@ -469,8 +469,8 @@ class SignUpViewModelTest {
             UiLoyaltyChoiceState.AttachCardOption(
                 isError = false,
                 isChecked = true,
-                cardNumber = "cardNumber"
-            )
+                cardNumber = "cardNumber",
+            ),
         )
 
         // When
@@ -488,8 +488,8 @@ class SignUpViewModelTest {
             UiLoyaltyChoiceState.AttachCardOption(
                 isError = true,
                 isChecked = true,
-                cardNumber = "cardNumber"
-            )
+                cardNumber = "cardNumber",
+            ),
         )
 
         // When
@@ -505,8 +505,8 @@ class SignUpViewModelTest {
         BDDMockito.given(
             sharedPreferences.getBoolean(
                 eq(FeatureFlippingConfig.getLoyaltyInAccountCreationId()),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(false)
 
         // When

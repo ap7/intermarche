@@ -34,7 +34,7 @@ class MkpSellerContactDiscussionsListFragment : BaseFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         injector.appComponent().inject(this)
         return ComposeView(requireContext()).apply {
@@ -42,7 +42,7 @@ class MkpSellerContactDiscussionsListFragment : BaseFragment() {
                 MonInterTheme {
                     MkpSellerContactCompose(
                         uiStateFlow = viewModel.uiState,
-                        retry = { viewModel.load() }
+                        retry = { viewModel.load() },
                     ) {
                         SellerContactContent(data = it, actionEventListener = ::handleActionEvent) {
                             viewModel.refresh()
@@ -56,11 +56,15 @@ class MkpSellerContactDiscussionsListFragment : BaseFragment() {
     private fun handleActionEvent(event: MkpSellerContactActionEvent) {
         val direction = when (event) {
             is GoToMessageList -> fromListDiscussionsToDetail(
-                orderId = args.orderId, sellerId = args.sellerId, threadId = event.threadId
+                orderId = args.orderId,
+                sellerId = args.sellerId,
+                threadId = event.threadId,
             )
             is GoToSendMessage -> {
                 fromListDiscussionsToSendMessage(
-                    orderId = args.orderId, sellerId = args.sellerId, threadId = event.threadId
+                    orderId = args.orderId,
+                    sellerId = args.sellerId,
+                    threadId = event.threadId,
                 )
             }
         }
@@ -74,7 +78,8 @@ class MkpSellerContactDiscussionsListFragment : BaseFragment() {
         }
 
         findNavController().navigate(
-            direction, navOption
+            direction,
+            navOption,
         )
     }
 }

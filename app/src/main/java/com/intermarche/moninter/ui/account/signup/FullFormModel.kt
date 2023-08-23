@@ -34,7 +34,7 @@ class FullFormModel(
     val countries: List<Country>,
     val genders: List<Gender>,
     val validator: FormValidator = FormValidator(),
-    val tagManager: TagManager
+    val tagManager: TagManager,
 ) : BaseObservable() {
 
     fun getGendersLabels(): Array<String> {

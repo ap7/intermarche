@@ -20,13 +20,13 @@ import timber.log.Timber
 class ChooseBetweenStoresDialogViewModelFactory(
     private val saveDriveStoreInteractor: SaveUserDriveStoreInteractor,
     private val userProfile: UserProfile,
-    private val usualProductsRepository: ProductSearchRepository
+    private val usualProductsRepository: ProductSearchRepository,
 ) {
     fun supply(stores: Array<Store>) = ChooseBetweenStoresDialogViewModel(
         saveDriveStoreInteractor,
         stores,
         userProfile,
-        usualProductsRepository
+        usualProductsRepository,
     )
 }
 
@@ -34,7 +34,7 @@ class ChooseBetweenStoresDialogViewModel(
     private val saveDriveStoreInteractor: SaveUserDriveStoreInteractor,
     val stores: Array<Store>,
     private val userProfile: UserProfile,
-    private val usualProductsRepository: ProductSearchRepository
+    private val usualProductsRepository: ProductSearchRepository,
 ) : ViewModel() {
     val candidates = stores.map { CandidateStoreViewModel(it) }
 
@@ -74,7 +74,7 @@ class ChooseBetweenStoresDialogViewModel(
                 {
                     isCancelProcessVisible.set(true)
                     error.set(it.toCommonErrorStringRes(true))
-                }
+                },
             )
     }
 
@@ -110,7 +110,7 @@ class ChooseBetweenStoresDialogViewModel(
                     {
                         isCancelProcessVisible.set(true)
                         error.set(it.toCommonErrorStringRes(true))
-                    }
+                    },
                 )
         }
     }
@@ -121,7 +121,7 @@ class ChooseBetweenStoresDialogViewModel(
                 .flatMap {
                     usualProductsRepository.invalidateCacheUsualProducts(
                         accountId = accountId,
-                        store = Optional(it)
+                        store = Optional(it),
                     )
                 }
                 .subscribe(
@@ -131,10 +131,10 @@ class ChooseBetweenStoresDialogViewModel(
                     {
                         CrashlyticsExceptionReporter.reportNotFatalException(
                             it,
-                            "${ChooseBetweenStoresDialogViewModelFactory::class.java.simpleName}inValidateCacheAfterChangeStore"
+                            "${ChooseBetweenStoresDialogViewModelFactory::class.java.simpleName}inValidateCacheAfterChangeStore",
                         )
                         Timber.e(it.toString())
-                    }
+                    },
                 )
         }
     }

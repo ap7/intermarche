@@ -12,5 +12,5 @@ data class ProductSearchRequestJson(
     @SerializedName("tri") val sortCriteria: String,
     @SerializedName("ordreTri") val sortOrder: String,
     @SerializedName("filtres") val filters: Collection<ProductSearchFilterJson>,
-    @SerializedName("catalog") val catalog: List<String>?
+    @SerializedName("catalog") val catalog: List<String>?,
 )

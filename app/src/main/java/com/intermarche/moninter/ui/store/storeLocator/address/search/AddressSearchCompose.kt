@@ -24,12 +24,12 @@ fun AddressSearchCompose(
     onClearClick: () -> Unit = {},
     onNavigateBack: () -> Unit = {},
     onSearchAction: () -> Boolean = { false },
-    content: @Composable () -> Unit = {}
+    content: @Composable () -> Unit = {},
 ) {
     Column(
         modifier = Modifier
             .background(ItmColors.blueGrey)
-            .fillMaxSize()
+            .fillMaxSize(),
     ) {
         SearchAppBar(
             searchText = searchText,
@@ -37,7 +37,7 @@ fun AddressSearchCompose(
             onSearchTextChanged = onSearchTextChanged,
             onClearClick = onClearClick,
             onNavigateBack = onNavigateBack,
-            onSearchAction = onSearchAction
+            onSearchAction = onSearchAction,
         )
         content()
     }
@@ -49,7 +49,7 @@ fun StoreLocatorSearchAddressScreenCompose(
     uiState: SearchAutocompleteAddressUiState,
     onSearchTextChanged: (String) -> Unit = {},
     onNavigateBack: () -> Unit = {},
-    onQuerySelected: (StoreLocatorQuery) -> Unit = {}
+    onQuerySelected: (StoreLocatorQuery) -> Unit = {},
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
     AddressSearchCompose(
@@ -65,7 +65,7 @@ fun StoreLocatorSearchAddressScreenCompose(
                 onQuerySelected(StoreLocatorQuery.TextAddress(uiState.searchSuggestions.first()))
                 true
             }
-        }
+        },
     ) {
         LazyColumn(modifier = Modifier.background(ItmColors.white)) {
             item {

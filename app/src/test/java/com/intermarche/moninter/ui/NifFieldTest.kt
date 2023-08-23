@@ -12,7 +12,7 @@ class NifFieldTest {
         Truth.assertThat(
             Field.NifField {
                 true
-            }.validate("12321qSAD", true)
+            }.validate("12321qSAD", true),
         )
             .isEqualTo(Either(false, R.string.signup_error_company_id))
     }
@@ -22,7 +22,7 @@ class NifFieldTest {
         Truth.assertThat(
             Field.NifField {
                 false
-            }.validate("287024008", false)
+            }.validate("287024008", false),
         )
             .isEqualTo(Either.OK)
     }
@@ -32,7 +32,7 @@ class NifFieldTest {
         Truth.assertThat(
             Field.NifField {
                 false
-            }.validate("147258369", false)
+            }.validate("147258369", false),
         )
             .isEqualTo(Either(false, R.string.sigunp_error_nif_not_valide))
     }
@@ -42,7 +42,7 @@ class NifFieldTest {
         Truth.assertThat(
             Field.NifField {
                 true
-            }.validate("501442600", false)
+            }.validate("501442600", false),
         )
             .isEqualTo(Either.OK)
     }
@@ -52,7 +52,7 @@ class NifFieldTest {
         Truth.assertThat(
             Field.NifField {
                 true
-            }.validate("012345678", false)
+            }.validate("012345678", false),
         )
             .isEqualTo(Either(false, R.string.sigunp_error_nif_not_valide))
     }

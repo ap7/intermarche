@@ -8,7 +8,7 @@ import com.intermarche.moninter.domain.checkout.RemoveItemsForDeliveryUseCase
 
 class CheckoutFlowViewModel(
     private val removeItemsForDeliveryUseCase: RemoveItemsForDeliveryUseCase,
-    private val userProfile: UserProfile
+    private val userProfile: UserProfile,
 ) : ViewModel() {
     fun didUserSpendAnHourInTunnel(): Boolean {
         val now = System.currentTimeMillis()
@@ -24,7 +24,7 @@ class CheckoutFlowViewModel(
 
 class CheckoutFlowViewModelFactory(
     private val removeItemsForDeliveryUseCase: RemoveItemsForDeliveryUseCase,
-    private val userProfile: UserProfile
+    private val userProfile: UserProfile,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return CheckoutFlowViewModel(removeItemsForDeliveryUseCase, userProfile) as T

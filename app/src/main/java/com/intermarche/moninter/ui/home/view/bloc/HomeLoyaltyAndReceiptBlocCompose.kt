@@ -81,7 +81,7 @@ fun HomeLoyaltyAndReceiptBlocCompose(
                 .fillMaxWidth()
                 .height(intrinsicSize = IntrinsicSize.Max),
             horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             HomeLoyaltyItemCompose(
                 modifier = Modifier
@@ -94,14 +94,14 @@ fun HomeLoyaltyAndReceiptBlocCompose(
                         type?.let {
                             tagManager?.tagScreenBlocView(
                                 technicalLabel = BLOC_LOYALTY,
-                                overrideTagName = it.value
+                                overrideTagName = it.value,
                             )
                         }
                     }
                     .weight(LOYALTY_BLOC_WIDTH_WEIGHT)
                     .fillMaxHeight(),
                 loyaltyUiData = loyaltyUiData,
-                onClickLoyaltyBenefitsBloc = onLoyaltyClick
+                onClickLoyaltyBenefitsBloc = onLoyaltyClick,
             )
             ReceiptHomePageBlocCompose(
                 modifier = Modifier
@@ -110,7 +110,7 @@ fun HomeLoyaltyAndReceiptBlocCompose(
                     }
                     .weight(RECEIPT_BLOC_WIDTH_WEIGHT)
                     .fillMaxHeight(),
-                onClick = onReceiptClick
+                onClick = onReceiptClick,
             )
         }
     }
@@ -120,19 +120,19 @@ fun HomeLoyaltyAndReceiptBlocCompose(
 private fun HomeLoyaltyItemCompose(
     modifier: Modifier = Modifier,
     loyaltyUiData: HomeLoyaltyUiData,
-    onClickLoyaltyBenefitsBloc: (HomeLoyaltyUiData) -> Unit
+    onClickLoyaltyBenefitsBloc: (HomeLoyaltyUiData) -> Unit,
 ) {
     when (loyaltyUiData) {
         EmptyLoyaltyUiData -> BaseHomeHomeLoyaltyItemCompose(
             modifier = modifier,
-            onClick = { onClickLoyaltyBenefitsBloc(loyaltyUiData) }
+            onClick = { onClickLoyaltyBenefitsBloc(loyaltyUiData) },
         ) {
             EmptyHomeLoyaltyBlocCompose()
         }
 
         is LoyaltyCardUiData -> BaseHomeHomeLoyaltyItemCompose(
             modifier = modifier,
-            onClick = { onClickLoyaltyBenefitsBloc(loyaltyUiData) }
+            onClick = { onClickLoyaltyBenefitsBloc(loyaltyUiData) },
         ) {
             HomeUserLoyaltyCardBlocCompose(uiData = loyaltyUiData)
         }
@@ -145,25 +145,25 @@ private fun HomeLoyaltyItemCompose(
 private fun BaseHomeHomeLoyaltyItemCompose(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
-    content: @Composable ColumnScope.() -> Unit
+    content: @Composable ColumnScope.() -> Unit,
 ) {
     ItmCard(
         modifier = modifier.defaultMinSize(minHeight = 80.dp),
         withElevation = true,
         containerColor = ItmColors.loyaltyColor,
-        onClick = onClick
+        onClick = onClick,
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .paint(
                     painter = painterResource(id = R.drawable.img_home_kiwi_loyalty),
-                    contentScale = ContentScale.Crop
+                    contentScale = ContentScale.Crop,
                 )
                 .padding(DP_16),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
-            content = content
+            content = content,
         )
     }
 }
@@ -174,21 +174,22 @@ private fun ColumnScope.HomeUserLoyaltyCardBlocCompose(uiData: LoyaltyCardUiData
         modifier = Modifier.align(alignment = Alignment.CenterHorizontally),
         labelRes = R.string.home_high_light_message_connected_user_fid,
         textAlign = TextAlign.Center,
-        color = ItmColors.white
+        color = ItmColors.white,
     )
     TextContentSR(
         modifier = Modifier.align(alignment = Alignment.CenterHorizontally),
         labelString = LocalContext.current.getString(
             R.string.home_secondary_message_connected_user_fid,
-            uiData.lastUpdateDate
+            uiData.lastUpdateDate,
         ),
-        textAlign = TextAlign.Center, color = ItmColors.white
+        textAlign = TextAlign.Center,
+        color = ItmColors.white,
     )
     SubtitleB(
         modifier = Modifier.align(alignment = Alignment.CenterHorizontally),
         labelString = uiData.balance,
         textAlign = TextAlign.Center,
-        color = ItmColors.white
+        color = ItmColors.white,
     )
 }
 
@@ -198,13 +199,13 @@ private fun ColumnScope.EmptyHomeLoyaltyBlocCompose() {
         modifier = Modifier.align(alignment = Alignment.CenterHorizontally),
         labelRes = R.string.home_no_loyalty_desc_bold_new_bloc,
         textAlign = TextAlign.Center,
-        color = ItmColors.white
+        color = ItmColors.white,
     )
     TextContentSR(
         modifier = Modifier.align(alignment = Alignment.CenterHorizontally),
         labelRes = R.string.home_no_loyalty_desc_regular_new_bloc,
         textAlign = TextAlign.Center,
-        color = ItmColors.white
+        color = ItmColors.white,
     )
 }
 
@@ -222,7 +223,7 @@ private fun PreviewHomeLoyaltyItemCompose() {
                     .fillMaxWidth(widthWeight)
                     .padding(DP_16),
                 loyaltyUiData = EmptyLoyaltyUiData,
-                onClickLoyaltyBenefitsBloc = {}
+                onClickLoyaltyBenefitsBloc = {},
             )
             Spacer(modifier = Modifier.size(DP_24))
             HomeLoyaltyItemCompose(
@@ -230,7 +231,7 @@ private fun PreviewHomeLoyaltyItemCompose() {
                     .fillMaxWidth(widthWeight)
                     .padding(horizontal = DP_16),
                 loyaltyUiData = loyaltyCardUiFakeData,
-                onClickLoyaltyBenefitsBloc = {}
+                onClickLoyaltyBenefitsBloc = {},
             )
         }
     }
@@ -243,12 +244,12 @@ private fun PreviewHomeLoyaltyItemCompose() {
 fun HomeLoyaltyPortugalBlocCompose(
     modifier: Modifier = Modifier,
     portugalLoyaltyUiData: HomePortugalLoyaltyUiData,
-    onPortugalLoyaltyClicked: (hasValidLoyaltyCard: Boolean) -> Unit
+    onPortugalLoyaltyClicked: (hasValidLoyaltyCard: Boolean) -> Unit,
 ) {
     when (portugalLoyaltyUiData) {
         EmptyLoyaltyPortugalUiData -> {
             HomeLoyaltyNoCard(
-                modifier = modifier
+                modifier = modifier,
             ) {
                 onPortugalLoyaltyClicked(false)
             }
@@ -257,7 +258,7 @@ fun HomeLoyaltyPortugalBlocCompose(
         is LoyaltyPortugalUiState -> {
             HomeLoyaltyCardPortugalBlocCompose(
                 modifier = modifier,
-                loyaltyPortugalUiState = portugalLoyaltyUiData
+                loyaltyPortugalUiState = portugalLoyaltyUiData,
             ) {
                 onPortugalLoyaltyClicked(true)
             }
@@ -271,34 +272,36 @@ fun HomeLoyaltyPortugalBlocCompose(
 private fun HomeLoyaltyCardPortugalBlocCompose(
     modifier: Modifier = Modifier,
     loyaltyPortugalUiState: LoyaltyPortugalUiState,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     ItmLoyaltyTheme {
         ItmCard(
             modifier = modifier.fillMaxWidth(),
             withElevation = false,
             containerColor = ItmColors.loyaltyColor,
-            onClick = onClick
+            onClick = onClick,
         ) {
             Column(
                 Modifier
                     .fillMaxWidth()
-                    .padding(HOME_HORIZONTAL_PADDING)
+                    .padding(HOME_HORIZONTAL_PADDING),
             ) {
                 Row(
-                    Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Image(
                         painter = painterResource(id = R.drawable.img_fid_card),
                         contentDescription = "",
-                        Modifier.width(width = 40.dp)
+                        Modifier.width(width = 40.dp),
                     )
                     Column(
-                        Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)
+                        Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Text(
                             text = stringResource(id = R.string.loyalty_balance_title),
-                            style = ItmTextStyles.subtitleB
+                            style = ItmTextStyles.subtitleB,
                         )
                         LoyaltyBalanceItem(loyaltyPortugalUiState.mainBalanceUiState)
                     }
@@ -325,15 +328,15 @@ fun LoyaltyBalanceItem(loyaltyBalanceUiState: LoyaltyBalanceUiState) {
     Row(
         Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(
             text = loyaltyBalanceUiState.description,
-            style = ItmTextStyles.contentSR
+            style = ItmTextStyles.contentSR,
         )
         Text(
             text = loyaltyBalanceUiState.balance,
-            style = ItmTextStyles.contentSB
+            style = ItmTextStyles.contentSB,
         )
     }
 }
@@ -357,7 +360,7 @@ private fun PreviewPortugalLoyaty() {
                 LoyaltyBalanceUiState("Disponível loja de 18/03/2023 a 19/03/2023", "12,0 $"),
                 LoyaltyBalanceUiState("Disponível loja de 17/03/2023 a 11/03/2023", "13,0 $"),
             ),
-        )
+        ),
     ) {
     }
 }

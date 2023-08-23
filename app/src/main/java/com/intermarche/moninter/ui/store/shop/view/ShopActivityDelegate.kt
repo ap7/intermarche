@@ -15,13 +15,13 @@ class ShopActivityDelegate {
         bindings: ProductShopActivityBinding,
         supportFragmentManager: FragmentManager,
         showBackAsUp: Boolean,
-        expandToolbar: Boolean
+        expandToolbar: Boolean,
     ) {
         bindings.model = viewModel
         supportFragmentManager.beginTransaction()
             .replace(
                 R.id.shop_frame_layout,
-                ShopFragment.newInstance(shopId, shopImageUrl, auctionId, showBackAsUp, expandToolbar)
+                ShopFragment.newInstance(shopId, shopImageUrl, auctionId, showBackAsUp, expandToolbar),
             )
             .commit()
     }

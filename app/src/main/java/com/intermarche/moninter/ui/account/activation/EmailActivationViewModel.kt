@@ -23,7 +23,7 @@ class EmailActivationViewModel(
     val email: String?,
     val errorCase: LoyaltyErrorCase? = null,
     private val emailActivationService: EmailActivationService,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ConfirmationScreenUi())
@@ -36,7 +36,7 @@ class EmailActivationViewModel(
         _uiState.update {
             it.copy(
                 isLoading = true,
-                template = null
+                template = null,
             )
         }
         viewModelScope.launch(backgroundDispatcher) {
@@ -54,7 +54,7 @@ class EmailActivationViewModel(
         _uiState.update {
             it.copy(
                 template = uiTemplate,
-                isLoading = false
+                isLoading = false,
             )
         }
     }
@@ -74,12 +74,12 @@ class EmailActivationViewModelFactory(private val emailActivationService: EmailA
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
         val email = extras[DEFAULT_ARGS_KEY]?.getString(EMAIL_EXTRA)
         val errorCase = extras[DEFAULT_ARGS_KEY]?.parcelable<LoyaltyErrorCase>(
-            LOYALTY_ERROR_CASE_KEY
+            LOYALTY_ERROR_CASE_KEY,
         )
         return EmailActivationViewModel(
             email = email,
             errorCase = errorCase,
-            emailActivationService = emailActivationService
+            emailActivationService = emailActivationService,
         ) as T
     }
 }

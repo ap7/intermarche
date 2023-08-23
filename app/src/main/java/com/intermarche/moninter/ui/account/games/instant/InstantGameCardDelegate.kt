@@ -39,7 +39,7 @@ class InstantGameCardDelegateImpl : InstantGameCardDelegate {
                     secondCardDisplayed = sessions.size >= 2,
                     thirdCardDisplayed = sessions.size >= 3,
                     chancesNumber = session.listChances.size,
-                    loading = false
+                    loading = false,
                 )
             }
         } ?: kotlin.run {

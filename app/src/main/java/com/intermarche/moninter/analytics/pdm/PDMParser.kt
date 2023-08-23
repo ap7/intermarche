@@ -15,7 +15,7 @@ import kotlinx.coroutines.withContext
 class PDMParser(
     val gson: Gson,
     val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    val context: Context
+    val context: Context,
 ) {
     private var purchaseTagList: List<TagAnalyticsResponseJson.EventTagJson> = emptyList()
     private var eComTagList: List<TagAnalyticsResponseJson.EventTagJson> = emptyList()
@@ -36,7 +36,8 @@ class PDMParser(
                 isPdmParsed = true
             }.onFailure {
                 CrashlyticsExceptionReporter.reportNotFatalException(
-                    PDMParseException(it), "${this::class.java.simpleName}.initPDMData()"
+                    PDMParseException(it),
+                    "${this::class.java.simpleName}.initPDMData()",
                 )
             }
         }
@@ -50,7 +51,7 @@ class PDMParser(
     }
 
     suspend fun getEComTagJson(
-        appellant: String
+        appellant: String,
     ): TagAnalyticsResponseJson.EventTagJson? {
         return withContext(backgroundDispatcher) {
             if (!isPdmParsed) {

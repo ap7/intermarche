@@ -13,20 +13,20 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 
 class AdvantagesRepositoryImpl(
     private val api: AdvantagesAPI,
-    val exceptionReporter: ExceptionReporter
+    val exceptionReporter: ExceptionReporter,
 ) : AdvantagesRepository {
 
     override suspend fun getCustomOffers(
         userId: String,
         cardId: String,
         page: Long,
-        favorite: Boolean
+        favorite: Boolean,
     ): Result<CustomOfferResponse> =
         executeSafeApiResponse {
             api.getCustomOffers(
                 userId = userId,
                 cardId = cardId,
-                body = CustomOfferRequestJson(page, favorite)
+                body = CustomOfferRequestJson(page, favorite),
             )
         }.mapCatching {
             it.toDomain()
@@ -36,13 +36,13 @@ class AdvantagesRepositoryImpl(
         userId: String,
         offerId: String,
         storeId: String,
-        scoreLevels: List<ScoreLevel>
+        scoreLevels: List<ScoreLevel>,
     ): Result<List<Product>> =
         executeSafeApiResponse {
             api.getCustomOfferProducts(
                 userId,
                 offerId,
-                storeId
+                storeId,
             )
         }.mapCatching { response ->
             response.products.map { product ->
@@ -54,7 +54,7 @@ class AdvantagesRepositoryImpl(
         executeNoBodyApiResponse {
             api.favOffer(
                 userId,
-                body.toData()
+                body.toData(),
             )
         }
 
@@ -62,7 +62,7 @@ class AdvantagesRepositoryImpl(
         executeNoBodyApiResponse {
             api.unfavOffer(
                 userId,
-                offerId
+                offerId,
             )
         }
 

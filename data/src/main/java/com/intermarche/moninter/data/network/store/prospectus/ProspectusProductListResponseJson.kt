@@ -11,7 +11,7 @@ import com.intermarche.moninter.data.network.product.ProductJson.UnitSalesPriceT
 data class ProspectusProductListResponseJson(
     @SerializedName("products") val products: List<ProspectusProductJson>,
     @SerializedName("marks", alternate = ["brands"]) val marks: List<String>,
-    @SerializedName("universes") val universes: List<ProspectusUniverseJson>
+    @SerializedName("universes") val universes: List<ProspectusUniverseJson>,
 )
 
 @Keep
@@ -56,20 +56,20 @@ data class ProspectusProductJson(
     @SerializedName("legalNotice") val legalNotice: String? = null,
     @SerializedName("addToCartRules") val addToCartRules: AddToCartRulesJson? = null,
     @SerializedName("metadata") val metadata: MetaDataProductJson? = null,
-    @SerializedName("unitPrice") val unitPrice: Double? = null
+    @SerializedName("unitPrice") val unitPrice: Double? = null,
 )
 
 @Keep
 data class ProspectusUniverseJson(
     @SerializedName("id") val id: Int?,
-    @SerializedName("name") val name: String?
+    @SerializedName("name") val name: String?,
 )
 
 @Keep
 data class ProspectusImageJson(
     @SerializedName("zoom") val zoom: String?,
     @SerializedName("middle") val middle: String?,
-    @SerializedName("thumb") val thumb: String?
+    @SerializedName("thumb") val thumb: String?,
 )
 
 @Keep

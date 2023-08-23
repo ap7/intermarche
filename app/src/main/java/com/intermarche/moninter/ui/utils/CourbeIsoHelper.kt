@@ -16,7 +16,7 @@ object CourbeIsoHelper {
         path: String,
         address: String,
         zipCode: String,
-        city: String?
+        city: String?,
     ) =
         Uri.Builder()
             .encodedPath(path)

@@ -37,9 +37,9 @@ import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.show
-import javax.inject.Inject
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class SignUpTypePartFragment :
     FullFormFragment(),
@@ -70,7 +70,7 @@ class SignUpTypePartFragment :
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         return super.onCreateView(inflater, container, savedInstanceState)
     }
@@ -122,8 +122,8 @@ class SignUpTypePartFragment :
                             requireActivity().goTo(
                                 SocialAccountCompletionActivity.finishSocialAccountCompletion(
                                     requireActivity(),
-                                    true
-                                )
+                                    true,
+                                ),
                             )
                             requireActivity().injector.releaseSignUpComponent()
                             requireActivity().finish()
@@ -159,7 +159,7 @@ class SignUpTypePartFragment :
                                             dialog.dismiss()
                                         }
                                     }
-                                }
+                                },
                             )
                         }
 
@@ -187,8 +187,8 @@ class SignUpTypePartFragment :
                                         cardScannerLauncher.launch(
                                             SimpleBarCodeScannerActivity.createIntent(
                                                 requireActivity(),
-                                                null
-                                            )
+                                                null,
+                                            ),
                                         )
                                     }
 
@@ -196,8 +196,8 @@ class SignUpTypePartFragment :
                                         tosLauncher.launch(
                                             LoyaltyTosActivity.createIntent(
                                                 source = requireActivity(),
-                                                withResult = true
-                                            )
+                                                withResult = true,
+                                            ),
                                         )
                                     }
 
@@ -209,7 +209,7 @@ class SignUpTypePartFragment :
                                         viewModel.checkAndUpdateCardNumber(it.number)
                                     }
                                 }
-                            }
+                            },
                         )
                     }
                 }
@@ -222,7 +222,7 @@ class SignUpTypePartFragment :
 
     private fun onAccountCreated(
         type: LoyaltyException.Type? = null,
-        isSocialAccountFlow: Boolean = false
+        isSocialAccountFlow: Boolean = false,
     ) {
         if (isAdded) {
             tagManager.tagAccountCreationStatus(true)
@@ -245,8 +245,8 @@ class SignUpTypePartFragment :
             EmailActivationActivity.createFirstStepIntent(
                 requireActivity(),
                 viewModel.form.email!!,
-                loyaltyErrorCase = loyaltyErrorCase
-            )
+                loyaltyErrorCase = loyaltyErrorCase,
+            ),
         )
         requireActivity().injector.releaseSignUpComponent()
         requireActivity().finish()
@@ -268,8 +268,8 @@ class SignUpTypePartFragment :
             else -> requireActivity().displaySnackbar(
                 messageString = throwable.toCommonErrorString(
                     resources,
-                    true
-                )
+                    true,
+                ),
             )
         }
     }

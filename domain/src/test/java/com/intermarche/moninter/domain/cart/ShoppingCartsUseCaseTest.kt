@@ -27,17 +27,22 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class ShoppingCartsUseCaseTest {
     private val testDispatcher: TestDispatcher = UnconfinedTestDispatcher()
+
     @get:Rule
     val coroutinesTestRule = CoroutinesTestRule(testDispatcher)
 
     @Mock
     private lateinit var shoppingCartRepository: ShoppingCartRepository
+
     @Mock
     private lateinit var onlinePreferences: OnlinePreferences
+
     @Mock
     private lateinit var serverCartsRepository: ServerCartsRepository
+
     @Mock
     private lateinit var cartsSyncerJobsRepository: CartsSyncerJobsRepository
+
     @Mock
     private lateinit var productCategoryRepository: ProductCategoryRepository
 
@@ -52,14 +57,14 @@ class ShoppingCartsUseCaseTest {
 
         useCase = ShoppingCartsUseCase(
             shoppingCartRepository, cartsSyncerJobsRepository, onlinePreferences,
-            serverCartsRepository, productCategoryRepository, testDispatcher
+            serverCartsRepository, productCategoryRepository, testDispatcher,
         )
 
         given(shoppingCartRepository.getAllCartItems()).willReturn(
             mutableMapOf(
                 SynchronizedItems.CartSeller(ITM_SELLER_ID, null, null) to listOf(Data.cartItem, Data.cartItem),
-                SynchronizedItems.CartSeller("SellerID", null, null) to listOf(Data.cartItem)
-            )
+                SynchronizedItems.CartSeller("SellerID", null, null) to listOf(Data.cartItem),
+            ),
         )
     }
 

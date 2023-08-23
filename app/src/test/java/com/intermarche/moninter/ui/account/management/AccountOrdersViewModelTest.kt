@@ -58,15 +58,15 @@ class AccountOrdersViewModelTest {
     fun should_have_only_one_order_history() {
         given(
             itmOrdersUseCase.getItmOrdersForSelectedMonths(
-                any()
-            )
+                any(),
+            ),
         )
             .willAnswer { Single.just(listOf(order.copy(status = Status.DELIVERED))) }
         viewModel = AccountOrdersViewModel(
             resources,
             context,
             itmOrdersUseCase,
-            mock()
+            mock(),
         )
         viewModel.refreshData()
         assertThat(viewModel.ordersViewModel).hasSize(2)
@@ -80,15 +80,15 @@ class AccountOrdersViewModelTest {
     fun should_have_only_one_ongoing_order() {
         given(
             itmOrdersUseCase.getItmOrdersForSelectedMonths(
-                any()
-            )
+                any(),
+            ),
         )
             .willAnswer { Single.just(listOf(order.copy(status = Status.READY))) }
         viewModel = AccountOrdersViewModel(
             resources,
             context,
             itmOrdersUseCase,
-            mock()
+            mock(),
         )
         viewModel.refreshData()
         assertThat(viewModel.ordersViewModel).hasSize(2)
@@ -106,15 +106,15 @@ class AccountOrdersViewModelTest {
 
         given(
             itmOrdersUseCase.getItmOrdersForSelectedMonths(
-                any()
-            )
+                any(),
+            ),
         )
             .willAnswer { Single.just(orders) }
         viewModel = AccountOrdersViewModel(
             resources,
             context,
             itmOrdersUseCase,
-            mock()
+            mock(),
         )
         viewModel.refreshData()
         assertThat(viewModel.ordersViewModel).hasSize(5)
@@ -137,18 +137,17 @@ class AccountOrdersViewModelTest {
 
     @Test
     fun should_have_no_order_history() {
-
         given(
             itmOrdersUseCase.getItmOrdersForSelectedMonths(
-                any()
-            )
+                any(),
+            ),
         )
             .willAnswer { Single.just<List<OrderPlaced>>(emptyList()) }
         viewModel = AccountOrdersViewModel(
             resources,
             context,
             itmOrdersUseCase,
-            mock()
+            mock(),
         )
         viewModel.refreshData()
         assertThat(viewModel.ordersViewModel).hasSize(0)

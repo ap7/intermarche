@@ -21,7 +21,7 @@ fun CartEvent.toJson(minimumEventDate: ZonedDateTime?): EventJson {
             quantityDiff = quantityDiff,
             lastQuantity = lastQuantity,
             trackingCode = comment.takeIf { it.isNotBlank() },
-            sponsorshipTag = sponsorshipTag
+            sponsorshipTag = sponsorshipTag,
         )
 
         CartEventType.SUBSTITUTION -> EventJson.ProductSubstitutionEventJson(
@@ -29,7 +29,7 @@ fun CartEvent.toJson(minimumEventDate: ZonedDateTime?): EventJson {
             itemId = itemId,
             itemParentId = itemParentId,
             acceptsSubstitution = acceptsSubstitution,
-            modificationDate = eventDate
+            modificationDate = eventDate,
         )
 
         CartEventType.COMMENT -> EventJson.ProductCommentEventJson(
@@ -37,18 +37,18 @@ fun CartEvent.toJson(minimumEventDate: ZonedDateTime?): EventJson {
             itemId = itemId,
             itemParentId = itemParentId,
             modificationDate = eventDate,
-            comment = this.comment
+            comment = this.comment,
         )
 
         // Should not happen we do not have this events with V2
         CartEventType.QUANTITY_MKP -> throw IllegalStateException(
-            "QUANTITY_MKP events should not exist with cart V2 !"
+            "QUANTITY_MKP events should not exist with cart V2 !",
         )
 
         CartEventType.CART_SUBSTITUTION -> EventJson.CartSubstitutionEventJson(
             catalog = catalog,
             modificationDate = eventDate,
-            acceptsSubstitution = acceptsSubstitution
+            acceptsSubstitution = acceptsSubstitution,
         )
     }
 }

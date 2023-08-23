@@ -17,14 +17,14 @@ class BilanConsoProductsScoreViewHolder(
     val selected: Boolean,
     private val onClick: ((ScoreLevel) -> Unit)? = null,
     override val layout: Int = R.layout.bilan_conso_score_recap_item,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     val productScoreInnit = ProductScoreInnit(
         scoreLevel.min?.toFloat() ?: 0f,
         scoreLevel.key
             ?: "",
-        scoreLevel
+        scoreLevel,
     ).apply {
         scoreLevel?.let {
             if (it.key == AVOIDABLE_KEY) {
@@ -34,7 +34,9 @@ class BilanConsoProductsScoreViewHolder(
     }
 
     fun getQuantityProducts() = getQuantityStringI18N(
-        R.plurals.product_list_header_results_nbr, quantity, quantity
+        R.plurals.product_list_header_results_nbr,
+        quantity,
+        quantity,
     )
 
     val avoidablePictoVisibility = ObservableBoolean(scoreLevel.key == AVOIDABLE_KEY)

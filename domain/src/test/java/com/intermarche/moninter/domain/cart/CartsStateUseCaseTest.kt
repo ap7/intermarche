@@ -1,6 +1,5 @@
 package com.intermarche.moninter.domain.cart
 
-import com.intermarche.moninter.domain.cart.Data as CartData
 import com.intermarche.moninter.domain.store.Data
 import com.intermarche.moninter.domain.store.storeFixture
 import com.intermarche.moninter.domain.store.user.StorePresent
@@ -26,6 +25,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.junit.MockitoJUnitRunner
+import com.intermarche.moninter.domain.cart.Data as CartData
 
 @RunWith(MockitoJUnitRunner::class)
 class CartsStateUseCaseTest {
@@ -54,7 +54,7 @@ class CartsStateUseCaseTest {
         useCase = CartsStateUseCase(
             shoppingCartRepository = shoppingCartRepository,
             storesManager = storesManager,
-            appScope = TestScope(testDispatcher)
+            appScope = TestScope(testDispatcher),
         )
     }
 
@@ -123,7 +123,7 @@ class CartsStateUseCaseTest {
                 acceptSubstitution = item.acceptsSubstitution,
                 quantity = item.quantityIncrementCount,
                 price = item.price,
-                comment = ""
+                comment = "",
             )
         }
 
@@ -181,7 +181,7 @@ class CartsStateUseCaseTest {
                 acceptSubstitution = item.acceptsSubstitution,
                 quantity = 1,
                 price = price,
-                comment = ""
+                comment = "",
             )
         }
 

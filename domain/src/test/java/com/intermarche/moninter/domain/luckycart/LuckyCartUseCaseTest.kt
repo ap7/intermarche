@@ -1,7 +1,7 @@
 package com.intermarche.moninter.domain.luckycart
 
 import android.content.SharedPreferences
-import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE
+import com.intermarche.moninter.domain.advertisement.LuckyCartPageType
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.store.Data
@@ -41,7 +41,7 @@ class LuckyCartUseCaseTest {
     @Test
     fun should_have_no_ads_when_optin_off() {
         val useCase = LuckyCartUseCase(luckyCartRepository, storesManager)
-        useCase.getLuckyCartAd(LUCKY_CART_PAGE_TYPE.PAGE_HOME, null, false).test().assertOf {
+        useCase.getLuckyCartAd(LuckyCartPageType.PAGE_HOME, null, false).test().assertOf {
             Mockito.verify(luckyCartRepository, never()).getAd(any(), any(), any())
         }
     }
@@ -50,9 +50,9 @@ class LuckyCartUseCaseTest {
     fun should_interact_with_repository_when_optin_on() {
         val useCase = LuckyCartUseCase(luckyCartRepository, storesManager)
         given(storesManager.getStoreOrError()).willReturn(Single.just(Data.store.copy(id = "01039")))
-        useCase.getLuckyCartAd(LUCKY_CART_PAGE_TYPE.PAGE_HOME, null, true).test().assertOf {
+        useCase.getLuckyCartAd(LuckyCartPageType.PAGE_HOME, null, true).test().assertOf {
             Mockito.verify(luckyCartRepository, once())
-                .getAd(eq("01039"), eq(LUCKY_CART_PAGE_TYPE.PAGE_HOME), any())
+                .getAd(eq("01039"), eq(LuckyCartPageType.PAGE_HOME), any())
         }
     }
 }

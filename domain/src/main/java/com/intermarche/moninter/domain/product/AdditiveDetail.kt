@@ -10,7 +10,7 @@ data class AdditiveDetail(
     val name: AdditiveDetailName?,
     val type: AdditiveDetailType?,
     val level: AdditiveDetailLevel?,
-    val sources: List<AdditiveDetailSource>?
+    val sources: List<AdditiveDetailSource>?,
 ) : Parcelable
 
 @Parcelize
@@ -19,7 +19,7 @@ data class AdditiveDetailName(
     val key: String,
     val display: String,
     val code: String,
-    val description: String
+    val description: String,
 ) : Parcelable
 
 @Parcelize
@@ -29,7 +29,7 @@ data class AdditiveDetailType(
     val displayGroup: String,
     val display: String,
     val description: String,
-    val image: String
+    val image: String,
 ) : Parcelable
 
 @Parcelize
@@ -67,5 +67,5 @@ data class AdditiveDetailSource(
     val title: String,
     val author: String,
     val publisher: String,
-    val year: String
+    val year: String,
 ) : Parcelable

@@ -5,5 +5,5 @@ import com.google.gson.annotations.SerializedName
 
 @Keep
 data class AuthTokenJson(
-    @SerializedName("rcId") val accountId: String
+    @SerializedName("rcId") val accountId: String,
 )

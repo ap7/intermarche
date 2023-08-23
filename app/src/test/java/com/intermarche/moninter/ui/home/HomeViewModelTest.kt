@@ -49,11 +49,8 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.ui.account.Data
 import com.intermarche.moninter.ui.account.Data.store
-import com.intermarche.moninter.ui.order.Data as orderData
-import com.intermarche.moninter.ui.product.Data as productData
 import com.intermarche.moninter.ui.shared.logic.SearchType.SCAN_ONLY
 import com.intermarche.moninter.ui.shared.logic.SearchType.TEXT_AND_SCAN
-import com.intermarche.moninter.ui.store.Data as storeData
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
@@ -64,7 +61,6 @@ import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
-import java.util.Calendar
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -75,6 +71,10 @@ import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.util.Calendar
+import com.intermarche.moninter.ui.order.Data as orderData
+import com.intermarche.moninter.ui.product.Data as productData
+import com.intermarche.moninter.ui.store.Data as storeData
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -168,8 +168,8 @@ class HomeViewModelTest {
 
         given(getDynamicUiUseCase.getCategoryDynamicUi(any(), any())).willReturn(
             Single.just(
-                Optional(null)
-            )
+                Optional(null),
+            ),
         )
         given(remoteParamsUseCase.getRemoteNumberVisitToBonus()).willReturn(Single.just(3))
         viewModel = HomeViewModel(
@@ -204,7 +204,7 @@ class HomeViewModelTest {
             consumerPromotionProductUseCase = consumerPromotionProductUseCase,
             abTest = mock(),
             consentManager = mock(),
-            calendar = currentTime
+            calendar = currentTime,
         )
     }
 
@@ -221,10 +221,10 @@ class HomeViewModelTest {
             Observable.just(
                 StorePresent(
                     store.copy(
-                        eCommerceServices = listOf(mock())
-                    )
-                )
-            )
+                        eCommerceServices = listOf(mock()),
+                    ),
+                ),
+            ),
         )
         // Then
         viewModel.observeSearchType()
@@ -241,10 +241,10 @@ class HomeViewModelTest {
             Observable.just(
                 StorePresent(
                     store.copy(
-                        eCommerceServices = emptyList()
-                    )
-                )
-            )
+                        eCommerceServices = emptyList(),
+                    ),
+                ),
+            ),
         )
         // Then
         viewModel.observeSearchType()
@@ -270,8 +270,8 @@ class HomeViewModelTest {
                 any(),
                 any(),
                 any(),
-                any()
-            )
+                any(),
+            ),
         )
             .willReturn(Single.just(orderData.domain.orders))
         // Then
@@ -297,8 +297,8 @@ class HomeViewModelTest {
                 any(),
                 any(),
                 any(),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(Single.create<List<OrderPlaced>> { it.onSuccess(orderData.domain.orders) })
         // When
         viewModel.observeLastOrder()
@@ -323,8 +323,8 @@ class HomeViewModelTest {
                 any(),
                 any(),
                 any(),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(Single.create<List<OrderPlaced>> { it.onSuccess(listOf()) })
         // When
         viewModel.observeLastOrder()
@@ -350,8 +350,8 @@ class HomeViewModelTest {
                 any(),
                 any(),
                 any(),
-                any()
-            )
+                any(),
+            ),
         )
             .willReturn(Single.just(orderData.domain.orders))
 
@@ -385,14 +385,14 @@ class HomeViewModelTest {
             Observable.just(
                 Optional(
                     Data.baseAccount.copy(
-                        loyaltyCard = LoyaltyCard("123", "012345")
-                    )
-                )
-            )
+                        loyaltyCard = LoyaltyCard("123", "012345"),
+                    ),
+                ),
+            ),
         )
 
         given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any())).willReturn(
-            Single.just(LoyaltyState(null, OK))
+            Single.just(LoyaltyState(null, OK)),
         )
 
         // When
@@ -434,10 +434,10 @@ class HomeViewModelTest {
             Observable.just(
                 Optional(
                     Data.baseAccount.copy(
-                        isPro = true
-                    )
-                )
-            )
+                        isPro = true,
+                    ),
+                ),
+            ),
         )
 
         // When
@@ -452,7 +452,7 @@ class HomeViewModelTest {
         // Given
         given(userProfile.observeAccount()).willReturn(Observable.just(Optional(Data.baseAccount)))
         given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any())).willReturn(
-            Single.just(LoyaltyState(null, OK))
+            Single.just(LoyaltyState(null, OK)),
         )
 
         // When
@@ -475,10 +475,10 @@ class HomeViewModelTest {
             StorePresent(
                 store.copy(
                     eCommerceServices = listOf(
-                        ECommerceService(DRIVE, null)
-                    )
-                )
-            )
+                        ECommerceService(DRIVE, null),
+                    ),
+                ),
+            ),
         )
         given(storesManager.observeStoreStatus()).willReturn(storeStatusSubject)
         val shopAnimation = ShopAnimation(
@@ -488,23 +488,23 @@ class HomeViewModelTest {
             order = 1,
             images = listOf(
                 ShopAnimationImage(url = "urlBackground", type = BACKGROUND),
-                ShopAnimationImage(url = "urlForeground", type = FOREGROUND)
+                ShopAnimationImage(url = "urlForeground", type = FOREGROUND),
             ),
             actions = listOf(
                 ShopAnimationAction(
                     type = URL,
                     text = "text du lien",
-                    value = "URL CTA"
-                )
+                    value = "URL CTA",
+                ),
             ),
-            id = 13
+            id = 13,
         )
         val animations = listOf(shopAnimation)
         given(
             shopAnimationsRepository.getHomeShopAnimations(
                 eq(store.id),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(Single.just(animations))
 
         // When
@@ -525,8 +525,8 @@ class HomeViewModelTest {
         given(
             shopAnimationsRepository.getHomeShopAnimations(
                 eq(store.id),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(Single.error(Throwable()))
 
         // When
@@ -551,23 +551,23 @@ class HomeViewModelTest {
             order = 1,
             images = listOf(
                 ShopAnimationImage(url = "urlBackground", type = BACKGROUND),
-                ShopAnimationImage(url = "urlForeground", type = FOREGROUND)
+                ShopAnimationImage(url = "urlForeground", type = FOREGROUND),
             ),
             actions = listOf(
                 ShopAnimationAction(
                     type = URL,
                     text = "text du lien",
-                    value = "URL CTA"
-                )
+                    value = "URL CTA",
+                ),
             ),
-            id = 2
+            id = 2,
         )
         val animations = listOf(shopAnimation)
         given(
             shopAnimationsRepository.getHomeShopAnimations(
                 eq(store.id),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(Single.just(animations))
 
         // When

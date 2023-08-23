@@ -4,9 +4,9 @@ import android.graphics.Color
 import android.os.Parcelable
 import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
-import com.intermarche.moninter.domain.order.ORDER_STATUS
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
+import com.intermarche.moninter.domain.order.OrderStatus
 import com.intermarche.moninter.domain.order.toOriginalString
 import kotlinx.parcelize.Parcelize
 
@@ -18,7 +18,7 @@ interface RemoteOrderStatusRepository {
 @Keep
 data class RemoteOrderStatusConfig(
     @SerializedName("mkp") val marketPlaceOrderStatus: List<RemoteOrderStatusItem>,
-    @SerializedName("itm") val itmOrderStatus: List<RemoteOrderStatusItem>
+    @SerializedName("itm") val itmOrderStatus: List<RemoteOrderStatusItem>,
 ) : Parcelable
 
 @Parcelize
@@ -26,14 +26,14 @@ data class RemoteOrderStatusConfig(
 data class RemoteOrderStatusItem(
     @SerializedName("status") val status: String,
     @SerializedName("label") val label: String,
-    @SerializedName("color") val color: String
+    @SerializedName("color") val color: String,
 ) : Parcelable
 
-fun RemoteOrderStatusConfig.getRemoteMkpOrderLabel(status: ORDER_STATUS): String? {
+fun RemoteOrderStatusConfig.getRemoteMkpOrderLabel(status: OrderStatus): String? {
     return this.marketPlaceOrderStatus.firstOrNull { it.status == status.toString() }?.label
 }
 
-fun RemoteOrderStatusConfig.getRemoteMkpOrderColor(status: ORDER_STATUS): Int? {
+fun RemoteOrderStatusConfig.getRemoteMkpOrderColor(status: OrderStatus): Int? {
     return this.marketPlaceOrderStatus.firstOrNull { it.status == status.toString() }?.color?.let {
         Color.parseColor("#$it")
     }

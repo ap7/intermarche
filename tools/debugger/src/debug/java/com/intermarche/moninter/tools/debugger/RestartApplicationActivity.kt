@@ -17,14 +17,14 @@ class RestartApplicationActivity : Activity() {
         fun restartApplication(
             context: Context,
             applicationPackageName: String,
-            killProcessPid: Int
+            killProcessPid: Int,
         ) {
             val intent = Intent(context, RestartApplicationActivity::class.java).apply {
                 putExtra(EXTRA_APPLICATION_PACKAGE_KEY, applicationPackageName)
                 putExtra(EXTRA_KILL_PROCESS_KEY, killProcessPid)
                 addFlags(
                     Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                        or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED
+                        or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED,
                 )
             }
             context.startActivity(intent)
@@ -51,7 +51,7 @@ class RestartApplicationActivity : Activity() {
                     intent.addCategory(Intent.CATEGORY_LAUNCHER)
                     intent.addFlags(
                         Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                            or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED
+                            or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED,
                     )
                     applicationContext.startActivity(intent)
                 }

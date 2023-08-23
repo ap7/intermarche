@@ -15,7 +15,7 @@ import timber.log.Timber
 
 class SmartConsoOnBoardingViewModel(
     onlinePreferences: OnlinePreferences,
-    smartConsoPreferencesQuestionnaireRepository: SmartConsoPreferencesQuestionnaireRepository
+    smartConsoPreferencesQuestionnaireRepository: SmartConsoPreferencesQuestionnaireRepository,
 ) : BaseBetaSmartConsoViewModel() {
     val nextClicked: MutableLiveData<Unit> = MutableLiveData()
     val skipClicked: MutableLiveData<Unit> = MutableLiveData()
@@ -32,7 +32,7 @@ class SmartConsoOnBoardingViewModel(
                     themesTexts.add(SmartConsoThemeItemTextViewModel(theme = it))
                     themesImages.add(SmartConsoThemeImageItemViewModel(theme = it))
                 }, {
-                })
+                }),
         )
     }
 
@@ -57,12 +57,12 @@ class SmartConsoOnBoardingViewModel(
 
 class SmartConsoOnBoardingViewModelFactory(
     val onlinePreferences: OnlinePreferences,
-    val smartConsoPreferencesQuestionnaireRepository: SmartConsoPreferencesQuestionnaireRepository
+    val smartConsoPreferencesQuestionnaireRepository: SmartConsoPreferencesQuestionnaireRepository,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return SmartConsoOnBoardingViewModel(
             onlinePreferences,
-            smartConsoPreferencesQuestionnaireRepository
+            smartConsoPreferencesQuestionnaireRepository,
         ) as T
     }
 }

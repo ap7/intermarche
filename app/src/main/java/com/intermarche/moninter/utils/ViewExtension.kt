@@ -73,7 +73,7 @@ fun View.fadeIn(duration: AnimationDuration = MEDIUM) {
 fun View.fadeOut(
     duration: AnimationDuration = MEDIUM,
     gone: Boolean = false,
-    onEnd: (() -> Unit)? = null
+    onEnd: (() -> Unit)? = null,
 ) {
     if (visibility == View.VISIBLE) {
         animate().alpha(0.0f)
@@ -169,8 +169,9 @@ fun View.expand(then: (() -> Unit)? = null) {
         override fun applyTransformation(interpolatedTime: Float, t: Transformation) {
             layoutParams.height = if (interpolatedTime == 1f) {
                 android.widget.LinearLayout.LayoutParams.WRAP_CONTENT
-            } else
+            } else {
                 (initialLayoutHeight * interpolatedTime).toInt()
+            }
             requestLayout()
         }
 
@@ -300,8 +301,12 @@ fun ViewGroup.getTopCoordinateOfChild(child: View?): Int {
 }
 
 val ViewGroup.children: Sequence<View>
-    get() = if (childCount == 0) emptySequence() else (0..childCount).mapNotNull { getChildAt(it) }
-        .asSequence()
+    get() = if (childCount == 0) {
+        emptySequence()
+    } else {
+        (0..childCount).mapNotNull { getChildAt(it) }
+            .asSequence()
+    }
 
 fun <T : View> T.observeClicks(): Observable<T> {
     return Observable.create<T> { emitter ->
@@ -330,7 +335,7 @@ var TextView.drawableLeft: Drawable?
             value,
             compoundDrawables[1],
             compoundDrawables[2],
-            compoundDrawables[3]
+            compoundDrawables[3],
         )
     }
 
@@ -350,7 +355,7 @@ var TextView.drawableTop: Drawable?
             compoundDrawables[0],
             value,
             compoundDrawables[2],
-            compoundDrawables[3]
+            compoundDrawables[3],
         )
     }
 
@@ -366,7 +371,7 @@ var TextView.drawableRight: Drawable?
             compoundDrawables[0],
             compoundDrawables[1],
             value,
-            compoundDrawables[3]
+            compoundDrawables[3],
         )
     }
 
@@ -382,7 +387,7 @@ var TextView.drawableBottom: Drawable?
             compoundDrawables[0],
             compoundDrawables[1],
             compoundDrawables[2],
-            value
+            value,
         )
     }
 
@@ -397,7 +402,7 @@ fun TextView.setQuantityText(
     @PluralsRes resId: Int,
     @StringRes zeroResId: Int? = null,
     quantity: Int,
-    vararg args: Any
+    vararg args: Any,
 ) {
     wording = if (quantity == 0 && zeroResId != null) {
         resources.getString(zeroResId, *args)

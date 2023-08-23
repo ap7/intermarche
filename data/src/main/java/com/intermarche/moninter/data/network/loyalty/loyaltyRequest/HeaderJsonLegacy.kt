@@ -10,5 +10,5 @@ data class HeaderJsonLegacy(
     @SerializedName("loyaltyCode") val loyaltyCode: String,
     @SerializedName("Channel") val channel: String,
     @SerializedName("Lang") val lang: String,
-    @SerializedName("processType") val processType: String
+    @SerializedName("processType") val processType: String,
 ) : HeaderJsonContract

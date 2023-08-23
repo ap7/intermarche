@@ -16,14 +16,14 @@ class GetRemoteOnboardingTemplatesUseCase(
     private val remoteOnboardingTemplatesRepo: RemoteOnboardingTemplatesRepo,
     private val userProfile: UserProfile,
     private val remotePilotPdvRepo: RemotePilotPdvRepo,
-    private val userLocalStoreRepository: UserLocalStoreRepository
+    private val userLocalStoreRepository: UserLocalStoreRepository,
 ) {
     private fun fetchOnboardingTemplates() =
         remoteOnboardingTemplatesRepo.fetchRemoteOnboardingTemplates()
 
     fun getAppOnboarding(
         currentAppCodeVersion: String,
-        currentAppVersion: String
+        currentAppVersion: String,
     ): Single<OnBoardingResultType> {
         return fetchOnboardingTemplates()
             .flatMap { onBoardingTemplates ->
@@ -41,7 +41,7 @@ class GetRemoteOnboardingTemplatesUseCase(
                 } else { // Check for onboarding updates
                     filterOnboardingTemplatesToShow(
                         onBoardingTemplates.updateTemplates.templates,
-                        currentAppCodeVersion
+                        currentAppCodeVersion,
                     ).map {
                         if (it.isEmpty()) {
                             NoOnBoardingToShow
@@ -59,7 +59,7 @@ class GetRemoteOnboardingTemplatesUseCase(
 
     private fun filterOnboardingTemplatesToShow(
         updateTemplates: List<PageTemplate>,
-        currentAppVersionCode: String
+        currentAppVersionCode: String,
     ): Single<List<PageTemplate>> {
         val lastVersionCode = userProfile.getLastVersionCode()
         val seenOnboardings: Set<String> = userProfile.getShownOnboardings()
@@ -82,14 +82,16 @@ class GetRemoteOnboardingTemplatesUseCase(
                             it.isDelayedDisplay &&
                                 it.id !in seenOnboardings &&
                                 it.displayRules?.isFullFiled() == true
-                        }
+                        },
                     )
                         .map {
                             if (it.isNotEmpty()) {
                                 val pageToShow = it.first()
                                 userProfile.saveShownOnboarding(pageToShow.id)
                                 listOf(pageToShow)
-                            } else it
+                            } else {
+                                it
+                            }
                         }
                 }
             }
@@ -112,7 +114,6 @@ class GetRemoteOnboardingTemplatesUseCase(
     }
 
     private fun checkOnboardingUpdateCustomConditions(updateTemplates: PageTemplate): Single<Boolean> {
-
         return when (updateTemplates.id) {
             STICKERS_TEMPLATE_ID -> checkStickersConditions()
             else -> {
@@ -126,20 +127,22 @@ class GetRemoteOnboardingTemplatesUseCase(
             Single.just(true)
         } else {
             GetRemotePilotPdvUseCase.isPilotPdv(
-                remotePilotPdvRepo, userLocalStoreRepository,
+                remotePilotPdvRepo,
+                userLocalStoreRepository,
                 storeIdCondition,
                 true,
-                pilotEnabledFF = true
+                pilotEnabledFF = true,
             )
         }
     }
 
     private fun checkStickersConditions(): Single<Boolean> {
         return GetRemotePilotPdvUseCase.isPilotPdv(
-            remotePilotPdvRepo, userLocalStoreRepository,
+            remotePilotPdvRepo,
+            userLocalStoreRepository,
             RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key,
             FeatureFlippingConfig.isFullInvestiEnabled(),
-            true
+            true,
         )
     }
 

@@ -19,7 +19,7 @@ object Data {
         rank = null,
         prefix = null,
         height = null,
-        width = null
+        width = null,
     )
 
     val stickersOperation = StickersOperation(
@@ -40,6 +40,6 @@ object Data {
         modalityUrl = "https://pyrex.intermarche.com/#ancre_modalite",
         landingUrl = "https://pyrex.intermarche.com",
         bookingUrl = null,
-        balance = 5
+        balance = 5,
     )
 }

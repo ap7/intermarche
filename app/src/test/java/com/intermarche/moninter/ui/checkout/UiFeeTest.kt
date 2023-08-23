@@ -13,13 +13,13 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.BuildConfig
 import com.intermarche.moninter.utils.mock
-import java.util.Locale
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -69,8 +69,8 @@ class UiFeeTest {
             Amount(0.0, isFree = false).toLabel(
                 androidResources,
                 hasPlusPrefix = false,
-                locale = locale
-            )
+                locale = locale,
+            ),
         ).isEqualTo("0,00 €")
     }
 
@@ -80,8 +80,8 @@ class UiFeeTest {
             Amount(2.2, isFree = false).toLabel(
                 androidResources,
                 hasPlusPrefix = false,
-                locale = locale
-            )
+                locale = locale,
+            ),
         ).isEqualTo("2,20 €")
     }
 
@@ -101,12 +101,12 @@ class UiFeeTest {
         val expected = UiFee(
             "Liquides lourds",
             "+1,00 €",
-            "Parce que plus une commande est lourde, plus on met de temps à la livrer."
+            "Parce que plus une commande est lourde, plus on met de temps à la livrer.",
         )
         val expectedPt = UiFee(
             "Líquidos pesados",
             "+1,00 €",
-            "Porque quanto mais pesada é uma encomenda, mais tempo levamos a entregá-la."
+            "Porque quanto mais pesada é uma encomenda, mais tempo levamos a entregá-la.",
         )
         // Then
         Truth.assertThat(fee.toUiFee(androidResources, locale)).isIn(listOf(expected, expectedPt))
@@ -129,12 +129,12 @@ class UiFeeTest {
         val expected = UiFee(
             "Étages",
             "+1,00 €",
-            "Parce que nos livreurs sont à la hauteur, même sans ascenseur."
+            "Parce que nos livreurs sont à la hauteur, même sans ascenseur.",
         )
         val expectedPt = UiFee(
             "Andares",
             "+1,00 €",
-            "Porque as nossas transportadoras estão à altura, mesmo sem elevador."
+            "Porque as nossas transportadoras estão à altura, mesmo sem elevador.",
         )
         // Then
         Truth.assertThat(fee.toUiFee(androidResources, locale)).isIn(listOf(expected, expectedPt))

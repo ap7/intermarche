@@ -16,7 +16,7 @@ class AccountCompletionViewModel(
     private val updateAccountInformationsUseCase: UpdateAccountInformationsUseCase,
     userProfile: UserProfile,
     form: FullFormModel,
-    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : FullFormViewModel(form, backgroundDispatcher) {
 
     override val isCreation: Boolean = false
@@ -62,7 +62,7 @@ class AccountCompletionViewModel(
         viewModelScope.launch(backgroundDispatcher) {
             val request = prepareAccountRequest()
             updateAccountInformationsUseCase.execute(
-                request
+                request,
             ).onSuccess {
                 isLoading.set(false)
                 _singleEvent.emit(SingleEvent.AccountCreationSuccess)

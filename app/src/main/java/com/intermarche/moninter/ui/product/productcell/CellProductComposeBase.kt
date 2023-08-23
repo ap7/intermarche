@@ -53,7 +53,7 @@ internal fun CartCellProduct(
     modifier: Modifier = Modifier,
     state: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
-    listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf()
+    listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf(),
 ) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -61,14 +61,16 @@ internal fun CartCellProduct(
             .clickable { listener.invoke(PRODUCT, state) }.run {
                 if (state.scoreColor != null && state.renderingMode !in listOf(CART, SLIDER)) {
                     this.leftRectBorder(4.dp, SolidColor(state.scoreColor))
-                } else this
-            }
+                } else {
+                    this
+                }
+            },
     ) {
         ProductCellLeftColumn(state = state, modifier = Modifier.fillMaxHeight())
         ProductCellRightColumn(
             state = state,
             listener = listener,
-            listActionsOverflow = listActionsOverflow
+            listActionsOverflow = listActionsOverflow,
         )
     }
 }
@@ -77,14 +79,14 @@ internal fun CartCellProduct(
 @Composable
 internal fun ProductCellLeftColumn(
     modifier: Modifier = Modifier,
-    state: CellProductUiState
+    state: CellProductUiState,
 ) {
     Column(
         modifier = Modifier
             .width(100.dp)
             .padding(bottom = 8.dp, top = 4.dp, start = 8.dp)
             .then(modifier),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         state.apply {
             if (scoreInnit != null && state.renderingMode != CART) {
@@ -94,7 +96,7 @@ internal fun ProductCellLeftColumn(
             CartProductImage(
                 imageUrl = imageUrl,
                 volumeLabel = volumeLabel,
-                modifier = Modifier.padding(top = 4.dp)
+                modifier = Modifier.padding(top = 4.dp),
 
             )
 
@@ -103,7 +105,7 @@ internal fun ProductCellLeftColumn(
                     text = stringResource(string.product_cell_category, it),
                     modifier = Modifier.fillMaxWidth(),
                     textAlign = TextAlign.Center,
-                    fontSize = 10.sp
+                    fontSize = 10.sp,
                 )
             }
         }
@@ -115,14 +117,14 @@ internal fun ProductCellLeftColumn(
 internal fun ProductCellRightColumn(
     state: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
-    listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf()
+    listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf(),
 ) {
     Column(Modifier.fillMaxSize()) {
         state.apply {
             DescriptionRow(
                 state = state,
                 listener = listener,
-                listActionsOverflow = listActionsOverflow
+                listActionsOverflow = listActionsOverflow,
             )
             if (!isAvailable) {
                 Spacer(modifier = Modifier.height(4.dp))
@@ -131,7 +133,7 @@ internal fun ProductCellRightColumn(
             Origin(
                 productOrigin = productOrigin,
                 modifier = Modifier.padding(end = 8.dp),
-                isAvailable = isAvailable
+                isAvailable = isAvailable,
             )
             marketPlaceSeller?.let {
                 CartMarketPlaceSeller(it, Modifier.padding(top = 12.dp))
@@ -143,14 +145,15 @@ internal fun ProductCellRightColumn(
 
             BenefitCardSection(
                 shouldDisplayPrice = state.shouldDisplayPrice(),
-                benefit = state.benefit, modifier = Modifier.wrapContentWidth().padding(top = 8.dp, end = 32.dp),
-                productQuantity = state.quantity
+                benefit = state.benefit,
+                modifier = Modifier.wrapContentWidth().padding(top = 8.dp, end = 32.dp),
+                productQuantity = state.quantity,
             )
 
             Spacer(
                 modifier = Modifier
                     .padding(8.dp)
-                    .weight(1f)
+                    .weight(1f),
             )
 
             Pictos(state = state, modifier = Modifier.padding(top = 8.dp, end = 8.dp))
@@ -159,7 +162,7 @@ internal fun ProductCellRightColumn(
             CartPrice(
                 state = state,
                 listener = listener,
-                modifier = Modifier.padding(top = 8.dp, end = 8.dp, bottom = 4.dp)
+                modifier = Modifier.padding(top = 8.dp, end = 8.dp, bottom = 4.dp),
             )
 
             if (state.customOffer) {
@@ -168,7 +171,7 @@ internal fun ProductCellRightColumn(
                     color = ItmColors.defaultTextColor,
                     fontFamily = opensansFont,
                     fontWeight = FontWeight.Normal,
-                    fontSize = 10.sp
+                    fontSize = 10.sp,
                 )
                 Spacer(modifier = Modifier.height(12.dp))
             }
@@ -183,13 +186,15 @@ internal fun BenefitCardSection(
     modifier: Modifier = Modifier,
     shouldDisplayPrice: Boolean,
     benefit: Benefit?,
-    productQuantity: Int
+    productQuantity: Int,
 ) {
     if (shouldDisplayPrice && benefit != null) {
         if (CellProductRenderChooser.isProductCellRedesignEnabled) {
             BenefitCard(
-                benefit = benefit, modifier = modifier,
-                isCartRendering = true, productQuantity = productQuantity
+                benefit = benefit,
+                modifier = modifier,
+                isCartRendering = true,
+                productQuantity = productQuantity,
             )
         } else {
             BenefitCardOld(benefit)
@@ -202,7 +207,7 @@ internal fun BenefitCardSection(
 internal fun CartPrice(
     state: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Row(verticalAlignment = Alignment.Bottom, modifier = modifier.fillMaxWidth()) {
         Spacer(modifier = Modifier.weight(1f))
@@ -217,7 +222,7 @@ internal fun CartPrice(
 @Composable
 internal fun Pictos(
     state: CellProductUiState,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = modifier) {
         listOf(state.pictoUrl1, state.pictoUrl2).forEach { url ->
@@ -229,7 +234,7 @@ internal fun Pictos(
                     ),
                     modifier = Modifier
                         .width(32.dp)
-                        .height(CART_PICTO_HEIGHT)
+                        .height(CART_PICTO_HEIGHT),
                 )
             }
         }
@@ -252,13 +257,13 @@ internal fun PictoCollector(collector: Product.Collector, modifier: Modifier = M
                 contentDescription = "${collector.collectorPoint} ${collector.collectorLabel}"
             }
             .border(1.dp, color = ItmColors.defaultTextColor, RoundedCornerShape(4.dp))
-            .padding(vertical = 1.dp, horizontal = 8.dp)
+            .padding(vertical = 1.dp, horizontal = 8.dp),
     ) {
         LoadImage(
             imageUrl = collector.collectorIcon,
             modifier = Modifier
                 .width(32.dp)
-                .height(COLLECTOR_WIDTH)
+                .height(COLLECTOR_WIDTH),
         )
 
         Text(
@@ -266,7 +271,7 @@ internal fun PictoCollector(collector: Product.Collector, modifier: Modifier = M
             fontFamily = intermarcheFont,
             fontWeight = FontWeight.Bold,
             color = ItmColors.defaultTextColor,
-            fontSize = 18.sp
+            fontSize = 18.sp,
         )
 
         Text(
@@ -274,7 +279,7 @@ internal fun PictoCollector(collector: Product.Collector, modifier: Modifier = M
             fontFamily = intermarcheFont,
             fontWeight = FontWeight.Bold,
             color = ItmColors.defaultTextColor,
-            fontSize = 9.sp
+            fontSize = 9.sp,
         )
     }
 }
@@ -282,7 +287,7 @@ internal fun PictoCollector(collector: Product.Collector, modifier: Modifier = M
 @Suppress("UnnecessaryComposedModifier")
 internal fun Modifier.leftRectBorder(
     sizeStroke: Dp,
-    brush: Brush = SolidColor(ItmColors.defaultTextColor)
+    brush: Brush = SolidColor(ItmColors.defaultTextColor),
 ): Modifier = composed(factory = {
     this.then(
         Modifier.drawWithCache {
@@ -290,7 +295,7 @@ internal fun Modifier.leftRectBorder(
                 drawContent()
                 drawLine(brush, Offset.Zero, Offset(0f, size.height), sizeStroke.toPx())
             }
-        }
+        },
     )
 })
 
@@ -299,7 +304,7 @@ internal fun Modifier.leftRectBorder(
 internal fun Origin(
     productOrigin: String,
     modifier: Modifier = Modifier,
-    isAvailable: Boolean = true
+    isAvailable: Boolean = true,
 ) {
     if (productOrigin.isNotBlank()) {
         Text(
@@ -308,7 +313,7 @@ internal fun Origin(
             fontFamily = opensansFont,
             fontWeight = FontWeight.Normal,
             fontSize = 18.sp,
-            modifier = modifier
+            modifier = modifier,
         )
     }
 }

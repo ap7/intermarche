@@ -6,8 +6,6 @@ import com.intermarche.moninter.domain.tools.analytics.partner.OriginType
 import com.intermarche.moninter.domain.tools.analytics.partner.PartnerTrackingContextCollector
 import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.consent.Purposes
-import java.util.UUID
-import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -15,12 +13,14 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import org.jetbrains.annotations.VisibleForTesting
+import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
 
 class PepsPartnerTrackingContextCollector(
     consentManager: ConsentManager,
     backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
     coroutineScope: CoroutineScope = ProcessLifecycleOwner.get().lifecycleScope,
-    private val uuidProvider: () -> UUID = { UUID.randomUUID() }
+    private val uuidProvider: () -> UUID = { UUID.randomUUID() },
 ) : PartnerTrackingContextCollector {
 
     companion object {

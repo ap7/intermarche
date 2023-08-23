@@ -9,21 +9,21 @@ interface GeolocationRepository {
 
     suspend fun addressAutoComplete(
         addressLine: String,
-        country: Account.Country
+        country: Account.Country,
     ): Result<List<AddressAutoComplete>>
 
     suspend fun searchAddress(
         addressLine: String,
-        countryCode: String
+        countryCode: String,
     ): Result<List<StoreAutoCompleteAddress>>
 
     suspend fun addressSupplements(
         address: AddressAutoComplete,
-        scope: SupplementScope
+        scope: SupplementScope,
     ): Result<AddressSupplement>
 
     suspend fun getLocationForAddress(
         address: StoreAutoCompleteAddress,
-        scope: SupplementScope
+        scope: SupplementScope,
     ): Result<StoreAutoCompleteAddress>
 }

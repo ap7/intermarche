@@ -9,14 +9,14 @@ import kotlinx.parcelize.Parcelize
 data class SmartConsoPreferencesQuestionnaireFilters(
     var orientation: SmartConsoPreferencesFilterOrientation = SmartConsoPreferencesFilterOrientation.HORIZONTAL,
     var themesSelected: ArrayList<Int> = arrayListOf(),
-    var filteredQuestionsType: SmartConsoPreferencesFilterQuestionsType = SmartConsoPreferencesFilterQuestionsType.ALL
+    var filteredQuestionsType: SmartConsoPreferencesFilterQuestionsType = SmartConsoPreferencesFilterQuestionsType.ALL,
 ) : Parcelable
 
 @Parcelize
 @Keep
 enum class SmartConsoPreferencesFilterOrientation : Parcelable {
     HORIZONTAL,
-    VERTICAL
+    VERTICAL,
 }
 
 @Parcelize
@@ -24,5 +24,5 @@ enum class SmartConsoPreferencesFilterOrientation : Parcelable {
 enum class SmartConsoPreferencesFilterQuestionsType : Parcelable {
     ALL,
     ANSWERED,
-    UNANSWERED
+    UNANSWERED,
 }

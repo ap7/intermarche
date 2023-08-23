@@ -79,15 +79,15 @@ class ProductAddressSearchAutocompleteViewModelTest {
             mock(),
             shoppingCart,
             mock(),
-            tagManager = mock()
+            tagManager = mock(),
         )
         given(suggestionsConfigRepository.getSuggestionConfig()).willReturn(
-            Observable.just(listOf())
+            Observable.just(listOf()),
         )
         given(localProductCategoryRepository.observeCategoryEntities()).willReturn(
             Observable.just(
-                listOf()
-            )
+                listOf(),
+            ),
         )
         FeatureFlippingLocal.init(mockPrefs)
         given(shoppingCart.observeItems(ALL)).willReturn(Observable.just(emptyList()))
@@ -117,10 +117,10 @@ class ProductAddressSearchAutocompleteViewModelTest {
             Observable.just(
                 StorePresent(
                     store.copy(
-                        id = "storeId"
-                    )
-                )
-            )
+                        id = "storeId",
+                    ),
+                ),
+            ),
         )
         given(productSearchRepository.autocompleteV3(eq("storeId"), eq("sau"))).willReturn(
             Single.just(
@@ -128,11 +128,11 @@ class ProductAddressSearchAutocompleteViewModelTest {
                     families = null,
                     products = listOf(
                         Data().domain.product.copy(idProduit = "1"),
-                        Data().domain.product.copy(idProduit = "2")
+                        Data().domain.product.copy(idProduit = "2"),
                     ),
-                    propositions = null
-                )
-            )
+                    propositions = null,
+                ),
+            ),
         )
 
         viewModel.init()
@@ -153,27 +153,27 @@ class ProductAddressSearchAutocompleteViewModelTest {
             Observable.just(
                 StorePresent(
                     store.copy(
-                        id = "storeId"
-                    )
-                )
-            )
+                        id = "storeId",
+                    ),
+                ),
+            ),
         )
         given(
             productSearchRepository.autocompleteV3(
                 eq("storeId"),
-                eq("poisson frais")
-            )
+                eq("poisson frais"),
+            ),
         ).willReturn(
             Single.just(
                 SearchSuggestions(
                     families = null,
                     products = listOf(
                         Data().domain.product.copy(idProduit = "1"),
-                        Data().domain.product.copy(idProduit = "2")
+                        Data().domain.product.copy(idProduit = "2"),
                     ),
-                    propositions = null
-                )
-            )
+                    propositions = null,
+                ),
+            ),
         )
         viewModel.init()
 
@@ -205,9 +205,9 @@ class ProductAddressSearchAutocompleteViewModelTest {
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
                 StoreStatusUnknown(
-                    RuntimeException("Test error")
-                )
-            )
+                    RuntimeException("Test error"),
+                ),
+            ),
         )
         viewModel.init()
 
@@ -227,7 +227,7 @@ class ProductAddressSearchAutocompleteViewModelTest {
         FeatureFlippingLocal.init(mockPrefs)
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
         given(productSearchRepository.autocompleteV3(any(), eq("Oups"))).willReturn(
-            Single.error(NetworkErrorException("Test error"))
+            Single.error(NetworkErrorException("Test error")),
         )
 
         given(productSearchRepository.autocompleteV3(eq("storeId"), eq("saumon"))).willReturn(
@@ -236,11 +236,11 @@ class ProductAddressSearchAutocompleteViewModelTest {
                     families = null,
                     products = listOf(
                         Data().domain.product.copy(idProduit = "1"),
-                        Data().domain.product.copy(idProduit = "2")
+                        Data().domain.product.copy(idProduit = "2"),
                     ),
-                    propositions = null
-                )
-            )
+                    propositions = null,
+                ),
+            ),
         )
         viewModel.init()
 
@@ -279,7 +279,7 @@ class ProductAddressSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageSquareUrl = null
+                imageSquareUrl = null,
             ),
             ProductCategoryEntity(
                 2,
@@ -291,7 +291,7 @@ class ProductAddressSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageSquareUrl = null
+                imageSquareUrl = null,
             ),
             ProductCategoryEntity(
                 3,
@@ -303,7 +303,7 @@ class ProductAddressSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageSquareUrl = null
+                imageSquareUrl = null,
             ),
             ProductCategoryEntity(
                 5,
@@ -315,8 +315,8 @@ class ProductAddressSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageSquareUrl = null
-            )
+                imageSquareUrl = null,
+            ),
         )
 
         val models = viewModel.getViewModels(
@@ -325,13 +325,13 @@ class ProductAddressSearchAutocompleteViewModelTest {
                 listOf(
                     Data().domain.product.copy(idProduit = "1"),
                     Data().domain.product.copy(idProduit = "2"),
-                    Data().domain.product.copy(idProduit = "3")
+                    Data().domain.product.copy(idProduit = "3"),
                 ),
-                null
+                null,
             ),
             "Search",
             entities,
-            listOf(SuggestionConfig(SHELF, 2), SuggestionConfig(PRODUCT, 2))
+            listOf(SuggestionConfig(SHELF, 2), SuggestionConfig(PRODUCT, 2)),
         )
 
         assertThat(models.size).isEqualTo(4)
@@ -339,13 +339,13 @@ class ProductAddressSearchAutocompleteViewModelTest {
             true,
             true,
             false,
-            false
+            false,
         )
         assertThat(models.map { it is ProductItemViewModel }).containsExactly(
             false,
             false,
             true,
-            true
+            true,
         )
     }
 
@@ -362,7 +362,7 @@ class ProductAddressSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageSquareUrl = null
+                imageSquareUrl = null,
             ),
             ProductCategoryEntity(
                 2,
@@ -374,7 +374,7 @@ class ProductAddressSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageSquareUrl = null
+                imageSquareUrl = null,
             ),
             ProductCategoryEntity(
                 3,
@@ -386,7 +386,7 @@ class ProductAddressSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageSquareUrl = null
+                imageSquareUrl = null,
             ),
             ProductCategoryEntity(
                 5,
@@ -398,8 +398,8 @@ class ProductAddressSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageSquareUrl = null
-            )
+                imageSquareUrl = null,
+            ),
         )
         val path = getPath(3, entities)
         assertThat(path.map { it.id }).containsExactly(1, 2, 3)
@@ -418,7 +418,7 @@ class ProductAddressSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageSquareUrl = null
+                imageSquareUrl = null,
             ),
             ProductCategoryEntity(
                 2,
@@ -430,7 +430,7 @@ class ProductAddressSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageSquareUrl = null
+                imageSquareUrl = null,
             ),
             ProductCategoryEntity(
                 3,
@@ -442,7 +442,7 @@ class ProductAddressSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageSquareUrl = null
+                imageSquareUrl = null,
             ),
             ProductCategoryEntity(
                 5,
@@ -454,8 +454,8 @@ class ProductAddressSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageSquareUrl = null
-            )
+                imageSquareUrl = null,
+            ),
         )
         val path = getPath(2, entities)
         assertThat(path.map { it.id }).containsExactly(1, 2)
@@ -474,7 +474,7 @@ class ProductAddressSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageSquareUrl = null
+                imageSquareUrl = null,
             ),
             ProductCategoryEntity(
                 2,
@@ -486,7 +486,7 @@ class ProductAddressSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageSquareUrl = null
+                imageSquareUrl = null,
             ),
             ProductCategoryEntity(
                 3,
@@ -498,7 +498,7 @@ class ProductAddressSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageSquareUrl = null
+                imageSquareUrl = null,
             ),
             ProductCategoryEntity(
                 5,
@@ -510,8 +510,8 @@ class ProductAddressSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageSquareUrl = null
-            )
+                imageSquareUrl = null,
+            ),
         )
         val path = getPath(1, entities)
         assertThat(path.map { it.id }).containsExactly(1)

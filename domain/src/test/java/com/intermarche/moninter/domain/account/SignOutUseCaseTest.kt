@@ -52,7 +52,7 @@ class SignOutUseCaseTest {
             onlinePreferences,
             userSession,
             syncAccountInteractor,
-            loyaltyRepository
+            loyaltyRepository,
         )
     }
 

@@ -61,7 +61,7 @@ class StoreDetailViewModel(
     private val now: Now,
     private val prospectusProviderUseCase: ProspectusProviderUseCase,
     private val tagManager: TagManager,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel(),
     ChangeStoreManager by ChangeStoreManagerImp(
         userProfile,
@@ -69,7 +69,7 @@ class StoreDetailViewModel(
         shoppingCart,
         saveLoyaltyStore,
         saveDriveStore,
-        usualProductsRepository
+        usualProductsRepository,
     ) {
     private val _state = MutableStateFlow(StoreDetailUiState())
     val state: StateFlow<StoreDetailUiState> = _state
@@ -80,7 +80,7 @@ class StoreDetailViewModel(
     private val _bottomSheetState = MutableSharedFlow<Boolean>(
         replay = 1,
         extraBufferCapacity = 1,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     ).apply {
         tryEmit(false)
     }
@@ -89,7 +89,7 @@ class StoreDetailViewModel(
     private val _bottomSheetContent = MutableSharedFlow<BottomSheetContentType?>(
         replay = 1,
         extraBufferCapacity = 1,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     ).apply {
         tryEmit(null)
     }
@@ -125,8 +125,8 @@ class StoreDetailViewModel(
                     canChangeStore = !isLocalStore,
                     prospectusesUi = StoreProspectusUi(
                         prospectuses?.map { it.toUiProspectusSummary() } ?: emptyList(),
-                        FeatureFlippingConfig.isProspectusIpaperEnabled()
-                    )
+                        FeatureFlippingConfig.isProspectusIpaperEnabled(),
+                    ),
                 )
             }
             prepareStoreNews(store)
@@ -147,9 +147,9 @@ class StoreDetailViewModel(
                     _state.update {
                         it.copy(
                             errorRes = error.toCommonErrorStringRes(
-                                specificMessageRes = R.string.error_tech_message
+                                specificMessageRes = R.string.error_tech_message,
                             ),
-                            isLoading = false
+                            isLoading = false,
                         )
                     }
                 }
@@ -180,8 +180,11 @@ class StoreDetailViewModel(
         _state.value.gasStation?.address?.let {
             getLastKnownLocation(
                 Store.Address(
-                    null, it.address, LatLon(it.latitude ?: 0.0, it.longitude ?: 0.0), it.zipCode
-                )
+                    null,
+                    it.address,
+                    LatLon(it.latitude ?: 0.0, it.longitude ?: 0.0),
+                    it.zipCode,
+                ),
             )
         }
     }
@@ -238,14 +241,14 @@ class StoreDetailViewModelFactory(
     private val gasStationUseCase: GasStationUseCase,
     private val now: Now,
     private val prospectusProviderUseCase: ProspectusProviderUseCase,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
         val storeId = extras[DEFAULT_ARGS_KEY]?.getString(EXTRA_STORE_ID)!!
         val storeType = StoreType.fromInt(
             extras[DEFAULT_ARGS_KEY]?.getInt(EXTRA_STORE_TYPE, StoreType.DRIVE.value)
-                ?: StoreType.DRIVE.value
+                ?: StoreType.DRIVE.value,
         )!!
         return StoreDetailViewModel(
             storeId, storeType, mapper, userStoresManager, localStoreRepository, locationSource,
@@ -259,7 +262,7 @@ class StoreDetailViewModelFactory(
             gasStationUseCase,
             now,
             prospectusProviderUseCase,
-            tagManager
+            tagManager,
         ) as T
     }
 }

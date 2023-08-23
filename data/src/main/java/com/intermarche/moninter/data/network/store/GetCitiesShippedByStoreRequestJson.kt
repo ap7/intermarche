@@ -6,15 +6,16 @@ import com.intermarche.moninter.domain.store.City
 
 @Keep
 data class GetCitiesShippedByStoreRequestJson(
-    @SerializedName("communes") val cities: List<ShippedCityJson>
+    @SerializedName("communes") val cities: List<ShippedCityJson>,
 )
+
 @Keep
 data class ShippedCityJson(
     @SerializedName("codePostal") val zipCode: String,
-    @SerializedName("commune") val city: String
+    @SerializedName("commune") val city: String,
 )
 
 fun ShippedCityJson.toDomain() = City(
     city = city,
-    postalCode = zipCode
+    postalCode = zipCode,
 )

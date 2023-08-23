@@ -12,11 +12,11 @@ import kotlinx.coroutines.withContext
 
 class MkpSellerContactRepositoryImpl(
     private val mkpSellerContactApi: MkpSellerContactApi,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : MkpSellerContactRepository {
     override suspend fun fetchUserDiscussionForCommand(
         customerId: String,
-        orderId: String
+        orderId: String,
     ): Result<List<Discussion>> = withContext(backgroundDispatcher) {
         executeSafeApiCall {
             mkpSellerContactApi.getMkpSellerContactMessages(customerId, orderId)
@@ -30,16 +30,18 @@ class MkpSellerContactRepositoryImpl(
         subject: String,
         message: String,
         threadId: String?,
-        isReply: Boolean
+        isReply: Boolean,
     ): Result<String> = withContext(backgroundDispatcher) {
         val messageRequest = MessageRequestJson(
             sellerId = sellerId,
             topic = TopicJson(value = subject),
             body = message,
-            type = if (isReply)
+            type = if (isReply) {
                 MessageRequestJson.Type.REPLY_THREAD
-            else MessageRequestJson.Type.NEW_THREAD,
-            threadId = threadId
+            } else {
+                MessageRequestJson.Type.NEW_THREAD
+            },
+            threadId = threadId,
         )
         executeSafeApiCall {
             mkpSellerContactApi.sendMkpSellerMessage(customerId, orderId, messageRequest)

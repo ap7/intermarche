@@ -25,7 +25,7 @@ import kotlinx.coroutines.launch
 fun ItmSnackBar(snackbarData: SnackbarData) {
     Snackbar(
         snackbarData,
-        shape = RoundedCornerShape(8.dp)
+        shape = RoundedCornerShape(8.dp),
     )
 }
 
@@ -41,11 +41,11 @@ fun PreviewSnackbar() {
                 SnackbarHost(snackbarHostState) {
                     ItmSnackBar(it)
                 }
-            }
+            },
         ) {
             Box(
                 modifier = Modifier.fillMaxSize().padding(it),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 ItmFilledButton("Snack with Message", onClick = {
                     scope.launch {
@@ -71,13 +71,13 @@ fun PreviewSnackbarDissmis() {
         }) {
             Box(
                 modifier = Modifier.fillMaxSize().padding(it),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 ItmFilledButton("Snack with Message with dissmis", onClick = {
                     scope.launch {
                         snackbarHostState.showSnackbar(
                             "Message avec Dissmis",
-                            withDismissAction = true
+                            withDismissAction = true,
                         )
                     }
                 })
@@ -100,7 +100,7 @@ fun PreviewSnackbarAction() {
         }) {
             Box(
                 modifier = Modifier.fillMaxSize().padding(it),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 ItmFilledButton("Snack with Message with Action", onClick = {
                     scope.launch {

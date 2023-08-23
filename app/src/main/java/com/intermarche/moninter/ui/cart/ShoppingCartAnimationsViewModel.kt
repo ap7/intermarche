@@ -23,7 +23,7 @@ class ShoppingCartAnimationsViewModel(
     animations: List<ShopAnimation>,
     shoppingCartAnimationsListener: ShoppingCartAnimationsListener,
     override val layout: Int = R.layout.shopping_cart_animations,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     val hasAnimations: Boolean = animations.isNotEmpty()
@@ -31,7 +31,7 @@ class ShoppingCartAnimationsViewModel(
     val animations = animations.mapIndexed { index, anim ->
         ShoppingCartAnimationViewModel(
             animation = anim,
-            listener = shoppingCartAnimationsListener
+            listener = shoppingCartAnimationsListener,
         )
     }
 
@@ -43,10 +43,12 @@ class ShoppingCartAnimationViewModel(
     private val animation: ShopAnimation,
     private val listener: ShoppingCartAnimationsListener,
     override val layout: Int = R.layout.shopping_cart_animation,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
-    val backgroundUrl = if (animation.isJackpotGame) null else {
+    val backgroundUrl = if (animation.isJackpotGame) {
+        null
+    } else {
         animation.images.firstOrNull { it.type == BACKGROUND }?.url
     }
     val imageUrl = animation.images.firstOrNull { it.type == FOREGROUND }?.url
@@ -61,7 +63,7 @@ class ShoppingCartAnimationViewModel(
         isChecked.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
             override fun onPropertyChanged(
                 sender: androidx.databinding.Observable?,
-                propertyId: Int
+                propertyId: Int,
             ) {
                 animation.consentChecked = isChecked.get()
                 listener.onJackpotChecked(isChecked.get(), animation)

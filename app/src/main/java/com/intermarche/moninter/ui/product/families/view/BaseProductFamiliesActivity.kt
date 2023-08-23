@@ -28,7 +28,7 @@ abstract class BaseProductFamiliesActivity(val layoutId: Int) :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?
+        auctionId: String?,
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
         tagManager.tagAddToCart(product, newQuantity, oldQuantity, auctionId = auctionId)
@@ -40,7 +40,7 @@ abstract class BaseProductFamiliesActivity(val layoutId: Int) :
             product,
             viewModel.getShoppingCartItemQuantity(product, offerId = offerId),
             offerId = offerId,
-            auctionId = auctionId
+            auctionId = auctionId,
         )
     }
 

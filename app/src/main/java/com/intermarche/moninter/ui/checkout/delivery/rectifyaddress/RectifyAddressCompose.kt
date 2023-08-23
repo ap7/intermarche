@@ -33,7 +33,7 @@ import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 
 @Composable
 fun RectifyAddress(
-    viewModel: RectifyAddressViewModel
+    viewModel: RectifyAddressViewModel,
 ) {
     val state = viewModel.state.collectAsStateWithLifecycle()
 
@@ -45,14 +45,14 @@ fun RectifyAddress(
             onSelectSupplement = viewModel::onSelectSupplement,
             onClickCancelRectifyAddress = viewModel::onClickCancelRectifyAddress,
             onClickValidateAddress = viewModel::onClickValidateAddress,
-            modifier = Modifier.padding(top = 32.dp)
+            modifier = Modifier.padding(top = 32.dp),
         )
     }
 }
 
 @Composable
 fun RectifyAddressDialog(
-    viewModel: RectifyAddressViewModel
+    viewModel: RectifyAddressViewModel,
 ) {
     val state = viewModel.state.collectAsStateWithLifecycle()
 
@@ -64,7 +64,7 @@ fun RectifyAddressDialog(
                 onClickExpandSuggestions = viewModel::onClickExpandSuggestions,
                 onSelectSupplement = viewModel::onSelectSupplement,
                 onClickCancelRectifyAddress = viewModel::onClickCancelRectifyAddress,
-                onClickValidateAddress = viewModel::onClickValidateAddress
+                onClickValidateAddress = viewModel::onClickValidateAddress,
             )
         }
     }
@@ -79,12 +79,12 @@ private fun RectifyAddress(
     onSelectSupplement: (String?) -> Unit,
     onClickCancelRectifyAddress: () -> Unit,
     onClickValidateAddress: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     state.apply {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = modifier.padding(horizontal = 24.dp)
+            modifier = modifier.padding(horizontal = 24.dp),
         ) {
             TextTitle2(
                 labelRes = R.string.delivery_shipping_address_rectification_title,
@@ -108,7 +108,7 @@ private fun RectifyAddress(
                         .fillMaxWidth()
                         .padding(top = 16.dp),
                     isExpanded = isSuggestionsExpanded,
-                    onExpandedChange = onClickExpandSuggestions
+                    onExpandedChange = onClickExpandSuggestions,
 
                 )
             }
@@ -120,19 +120,19 @@ private fun RectifyAddress(
                 onValueChange = onSelectSupplement,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 16.dp)
+                    .padding(top = 16.dp),
             )
 
             ItmFilledButton(
                 labelRes = R.string.delivery_shipping_address_rectification_cta,
                 onClick = onClickValidateAddress,
                 modifier = Modifier.padding(top = 24.dp),
-                isLoading = isLoading
+                isLoading = isLoading,
             )
 
             ItmTextButton(
                 labelRes = R.string.cancel,
-                onClick = onClickCancelRectifyAddress
+                onClick = onClickCancelRectifyAddress,
             )
         }
     }
@@ -144,12 +144,12 @@ fun OneLineInfoCard(
     @StringRes labelRes: Int? = null,
     labelAnnotatedString: AnnotatedString? = null,
     labelResData: LabelHolder? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(8.dp),
-        color = ItmColors.blueGrey
+        color = ItmColors.blueGrey,
     ) {
         TextContentMR(
             labelString = labelString,
@@ -157,7 +157,7 @@ fun OneLineInfoCard(
             labelAnnotatedString = labelAnnotatedString,
             labelResData = labelResData,
             color = ItmColors.defaultTextColor,
-            modifier = Modifier.padding(vertical = 8.dp, horizontal = 16.dp)
+            modifier = Modifier.padding(vertical = 8.dp, horizontal = 16.dp),
         )
     }
 }
@@ -172,7 +172,7 @@ fun RectifyAddressPreview() {
             onClickExpandSuggestions = {},
             onSelectSupplement = {},
             onClickCancelRectifyAddress = {},
-            onClickValidateAddress = {}
+            onClickValidateAddress = {},
         )
     }
 }
@@ -194,14 +194,14 @@ private val stateFixture = RectifyAddressUiState(
             building = "Bat G1",
             country = Account.Country("FRA", "France"),
             mainAddress = "33 rue du chemin vert",
-            postBox = "BP 467"
+            postBox = "BP 467",
         ),
         userInfo = UserInfo(
             firstName = "Marcèle",
             lastName = "Michu",
             mobilePhoneNumber = "0600000000",
-            homePhoneNumber = "0100000000"
-        )
+            homePhoneNumber = "0100000000",
+        ),
     ),
     suggestions = emptyList(),
     address = "123 avenue de la Républiquue\n92320 Châtillon",

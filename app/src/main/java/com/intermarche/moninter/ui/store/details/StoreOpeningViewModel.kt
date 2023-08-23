@@ -25,14 +25,14 @@ import org.threeten.bp.LocalDateTime
  */
 class StoreOpeningViewModel(
     private val store: Store,
-    private val clock: Clock = Clock.system(ZONE_ID_PARIS)
+    private val clock: Clock = Clock.system(ZONE_ID_PARIS),
 ) {
 
     private val lineBreak = if (store.hasExceptionalDates()) "<br>" else ""
     fun getCurrentOpenings(
         context: Context,
         withFont: Boolean = false,
-        now: Long = System.currentTimeMillis()
+        now: Long = System.currentTimeMillis(),
     ) = store.toOpenings(now).computeOpenTillMessage(context, withFont)
 
     fun getCurrentOpeningsWithFont(context: Context): Spanned? {
@@ -46,7 +46,7 @@ class StoreOpeningViewModel(
         StoreOpeningDayViewModel(
             it,
             LocalDateTime.now(clock),
-            store.nextExceptionalDates()
+            store.nextExceptionalDates(),
         )
     }
 
@@ -80,14 +80,14 @@ class StoreOpeningViewModel(
 class StoreOpeningDayViewModel(
     private val day: OpeningDay,
     val now: LocalDateTime,
-    private val exceptionalDates: List<ExceptionalDate>?
+    private val exceptionalDates: List<ExceptionalDate>?,
 ) {
 
     val slots = day.slots
         .sortedBy { it.from }
         .joinToString(
             separator = ", ",
-            transform = { "${it.from.uiFormat()} - ${it.to.uiFormat()}" }
+            transform = { "${it.from.uiFormat()} - ${it.to.uiFormat()}" },
         )
     val textStyleResource: String =
         if (now.dayOfWeek == day.dayOfWeek) "AppTheme.TextAppearance.OpeningDay.Bold" else "AppTheme.TextAppearance.OpeningDay"
@@ -105,8 +105,11 @@ class StoreOpeningDayViewModel(
 
 class StoreExceptionalDateViewModel(exceptionalDate: ExceptionalDate) {
     val dateLabel = exceptionalDate.date?.let {
-        if (it.from == it.to) it.getLabelFrom(true, true)
-        else it.getLabel()
+        if (it.from == it.to) {
+            it.getLabelFrom(true, true)
+        } else {
+            it.getLabel()
+        }
     }
 
     val dateSlot = exceptionalDate.slots
@@ -114,7 +117,7 @@ class StoreExceptionalDateViewModel(exceptionalDate: ExceptionalDate) {
         ?.sortedBy { it.from }
         ?.joinToString(
             separator = ", ",
-            transform = { "${it.from.uiFormat()} - ${it.to.uiFormat()}" }
+            transform = { "${it.from.uiFormat()} - ${it.to.uiFormat()}" },
         )
 
     val showDateSlot: Boolean = exceptionalDate.date?.let { it.from == it.to } ?: false

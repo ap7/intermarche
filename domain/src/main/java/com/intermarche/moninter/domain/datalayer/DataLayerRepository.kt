@@ -7,6 +7,6 @@ interface DataLayerRepository {
     suspend fun getDataLayer(
         store: Store,
         account: Account?,
-        accountId: String?
+        accountId: String?,
     ): Result<DataLayer>
 }

@@ -25,7 +25,7 @@ class TagTasks(private val storesManager: UserStoresManager, private val tagMana
                 Timber.e(it)
                 CrashlyticsExceptionReporter.reportNotFatalException(
                     it,
-                    "${this::class.java.simpleName}.observeStoreStatus()"
+                    "${this::class.java.simpleName}.observeStoreStatus()",
                 )
             })
     }

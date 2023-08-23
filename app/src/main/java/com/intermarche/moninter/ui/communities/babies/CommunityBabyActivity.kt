@@ -24,8 +24,8 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.showDatePicker
-import javax.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class CommunityBabyActivity : CommunityBaseActivity() {
 
@@ -34,7 +34,7 @@ class CommunityBabyActivity : CommunityBaseActivity() {
             source: Context,
             status: CommunityStatus,
             type: CommunityStatusType,
-            infant: CommunityFamilyChild? = null
+            infant: CommunityFamilyChild? = null,
         ) = source.intentFor<CommunityBabyActivity>().apply {
             putExtra(KEY_TYPE_SUBSCRIPTION, type)
             putExtra(KEY_STATUS_SUBSCRIPTION, status)
@@ -72,7 +72,7 @@ class CommunityBabyActivity : CommunityBaseActivity() {
         }
 
         intent.getParcelableExtra<CommunityFamilyChild>(
-            CommunityBaseActivity.INTENT_KEY_CHILDREN
+            CommunityBaseActivity.INTENT_KEY_CHILDREN,
         )?.let {
             viewModel.updateBabyInfos(it)
         }
@@ -87,7 +87,9 @@ class CommunityBabyActivity : CommunityBaseActivity() {
         return if (item.itemId == android.R.id.home) {
             onBackPressed()
             true
-        } else super.onOptionsItemSelected(item)
+        } else {
+            super.onOptionsItemSelected(item)
+        }
     }
 
     private val listenerAction: (action: CommunityBabyAction) -> Unit = {
@@ -97,7 +99,7 @@ class CommunityBabyActivity : CommunityBaseActivity() {
                     listener,
                     hintDate = viewModel.getHintDateForDialog(),
                     maxDate = viewModel.getMaxDateAllowed(),
-                    minDate = viewModel.getMinDateAllowed()
+                    minDate = viewModel.getMinDateAllowed(),
                 )
             }
             is CommunityBabyAction.UpdateBabyName -> {
@@ -110,7 +112,7 @@ class CommunityBabyActivity : CommunityBaseActivity() {
                 if (!viewModel.hasErrors()) {
                     tagManager.tagEvent(
                         getString(R.string.interaction_communities_subscription_final),
-                        getTrackingCommunityType()
+                        getTrackingCommunityType(),
                     )
                     val type = (
                         intent.getSerializableExtra(KEY_TYPE_SUBSCRIPTION)

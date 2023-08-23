@@ -56,7 +56,7 @@ class CommunityBabyViewModelTest {
         // Then
         assertEquals(
             localDate.minusDays(CommunityBabyViewModel.BABY_MIN_AGE_DAYS).toEpochMilli(),
-            viewModel.getMaxDateAllowed()
+            viewModel.getMaxDateAllowed(),
         )
     }
 
@@ -72,7 +72,7 @@ class CommunityBabyViewModelTest {
         // Then
         assertEquals(
             localDate.plusMonths(CommunityBabyViewModel.PREGNANCY_DURATION).toEpochMilli(),
-            viewModel.getMaxDateAllowed()
+            viewModel.getMaxDateAllowed(),
         )
     }
 
@@ -125,7 +125,7 @@ class CommunityBabyViewModelTest {
         // Then
         assertEquals(
             localDate.plusDays(CommunityBabyViewModel.BABY_MIN_AGE_DAYS).toEpochMilli(),
-            viewModel.getMinDateAllowed()
+            viewModel.getMinDateAllowed(),
         )
     }
 
@@ -138,7 +138,7 @@ class CommunityBabyViewModelTest {
         // Then
         assertEquals(
             localDate.minusYears(CommunityBabyViewModel.BABY_MAX_AGE_YEARS).toEpochMilli(),
-            viewModel.getMinDateAllowed()
+            viewModel.getMinDateAllowed(),
         )
     }
 

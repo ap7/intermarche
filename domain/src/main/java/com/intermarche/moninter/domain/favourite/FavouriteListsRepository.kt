@@ -13,7 +13,7 @@ interface FavouriteListsRepository {
     fun updateProductsInList(
         listId: String,
         productList: List<Product>,
-        isAddCall: Boolean
+        isAddCall: Boolean,
     ): Completable
 
     fun dropFavouriteShoppingListsCache()

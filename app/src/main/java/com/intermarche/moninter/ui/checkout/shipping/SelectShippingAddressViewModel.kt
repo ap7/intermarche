@@ -29,12 +29,12 @@ import timber.log.Timber
 
 class SelectShippingAddressViewModelFactory(
     private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
-    private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor
+    private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
 ) : Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return SelectShippingAddressViewModel(
             checkoutAddressesUseCase,
-            upsertShippingAddressInteractor
+            upsertShippingAddressInteractor,
         ) as T
     }
 }
@@ -45,7 +45,7 @@ class SelectShippingAddressViewModelFactory(
 class SelectShippingAddressViewModel(
     private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
     private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 
 ) : ViewModel() {
 
@@ -108,9 +108,9 @@ class SelectShippingAddressViewModel(
                 SelectableShippingAddressViewModel(
                     rawAddress = userAddress,
                     isAvailable = isDelivered || !isRestrictedToCurrentStore,
-                    parentViewModel = this
+                    parentViewModel = this,
                 )
-            }
+            },
         )
         syncSelectedAddress()
     }
@@ -123,7 +123,7 @@ class SelectShippingAddressViewModel(
                 userAddress.id,
                 userAddress.label,
                 true,
-                userAddress.addressInfo
+                userAddress.addressInfo,
             ).onSuccess {
                 withContext(Dispatchers.Main) {
                     isLoading.set(false)
@@ -135,7 +135,7 @@ class SelectShippingAddressViewModel(
                 Timber.e(it)
                 CrashlyticsExceptionReporter.reportNotFatalException(
                     it,
-                    "${this::class.java.simpleName}.upsertShippingAddressInteractor.execute()"
+                    "${this::class.java.simpleName}.upsertShippingAddressInteractor.execute()",
                 )
             }
         }
@@ -175,7 +175,7 @@ class SelectShippingAddressViewModel(
 sealed class SelectShippingAddressRedirection {
     class EditAddress(
         val address: UserAddress,
-        val isRestrictedToCurrentStore: Boolean
+        val isRestrictedToCurrentStore: Boolean,
     ) : SelectShippingAddressRedirection()
 
     class CreateAddress(val isRestrictedToCurrentStore: Boolean) :

@@ -12,12 +12,18 @@ sealed class State(val items: List<MemoItemViewHolder>, val loading: Boolean) {
     val selectAllChecked: ObservableBoolean = ObservableBoolean(false)
     val selectedAllVisible: ObservableBoolean = ObservableBoolean(resolveSelectedAllVisibility())
     val emptyStateViewModel: EmptyStateViewModel? = if (!loading) {
-        if (items.isEmpty()) EmptyStateViewModel(
-            titleRes = R.string.favourite_shopping_empty_lists_title,
-            imageRes = R.drawable.ic_shopping_empty_list_error,
-            infoRes = R.string.favourite_memo_empty_state_description
-        ) else null
-    } else null
+        if (items.isEmpty()) {
+            EmptyStateViewModel(
+                titleRes = R.string.favourite_shopping_empty_lists_title,
+                imageRes = R.drawable.ic_shopping_empty_list_error,
+                infoRes = R.string.favourite_memo_empty_state_description,
+            )
+        } else {
+            null
+        }
+    } else {
+        null
+    }
 
     val searchEnabled = ObservableBoolean(resolveSearchVisibility())
     val deleteButtonEnabled = ObservableBoolean(resolveSearchVisibility())
@@ -59,7 +65,9 @@ sealed class State(val items: List<MemoItemViewHolder>, val loading: Boolean) {
         return if (items.all { it.done.get() }) {
             selectAllChecked.set(false)
             return false
-        } else true
+        } else {
+            true
+        }
     }
 
     private fun getItemsSelectedCount() =

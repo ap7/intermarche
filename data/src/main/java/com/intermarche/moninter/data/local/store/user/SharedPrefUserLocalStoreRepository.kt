@@ -5,8 +5,8 @@ import android.content.Context
 import com.google.gson.Gson
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
-import java.util.concurrent.atomic.AtomicReference
 import timber.log.Timber
+import java.util.concurrent.atomic.AtomicReference
 
 class SharedPrefUserLocalStoreRepository(application: Application, private val gson: Gson) :
     UserLocalStoreRepository {

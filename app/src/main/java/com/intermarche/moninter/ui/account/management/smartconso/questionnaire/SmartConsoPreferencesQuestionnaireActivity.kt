@@ -68,7 +68,7 @@ class SmartConsoPreferencesQuestionnaireActivity :
         viewModel = getViewModel {
             factoryViewModel.supply(
                 displayMetrics,
-                (intent.getParcelableExtra(SMART_CONSO_PREFERENCES_KEY) as? SmartConsoPreferences)
+                (intent.getParcelableExtra(SMART_CONSO_PREFERENCES_KEY) as? SmartConsoPreferences),
             )
         }
 
@@ -85,7 +85,7 @@ class SmartConsoPreferencesQuestionnaireActivity :
                 override fun onSnapPositionChange(position: Int) {
                     viewModel.onNewQuestionDisplayed(position)
                 }
-            }
+            },
         )
     }
 
@@ -128,20 +128,20 @@ class SmartConsoPreferencesQuestionnaireActivity :
                 Handler(mainLooper).postDelayed({
                     bindings.recyclerViewQuestions.smoothScrollToPosition(position)
                 }, delay.toLong())
-            }
+            },
         )
         viewModel.refreshFilters.observe(
             this,
             Observer {
                 viewModel.switchScrollMode()
                 refreshAfterFiltersChange()
-            }
+            },
         )
         viewModel.forceRefreshPosition.observe(
             this,
             Observer {
                 bindings.recyclerViewQuestions.adapter?.notifyItemChanged(it)
-            }
+            },
         )
         viewModel.endCardButtonLiveData.observe(this, Observer { it.action(this) })
 
@@ -158,7 +158,7 @@ class SmartConsoPreferencesQuestionnaireActivity :
                         startActivityForResult(intent, SMART_CONSO_MILESTONE_REQUEST_CODE)
                     }
                 }
-            }
+            },
         )
         viewModel.finishedAllQuestionsLiveData.observe(
             this,
@@ -166,7 +166,7 @@ class SmartConsoPreferencesQuestionnaireActivity :
                 tagManager.sendQuestionnaireFinished()
                 viewModel.sendAnswers()
                 viewModel.openFinishedDialog()
-            }
+            },
         )
     }
 
@@ -177,9 +177,9 @@ class SmartConsoPreferencesQuestionnaireActivity :
                     SmartConsoQuestionsFilterActivity.createIntent(
                         this,
                         viewModel.refreshFilters.value,
-                        viewModel.smartConsoPreferencesQuestionnaire
+                        viewModel.smartConsoPreferencesQuestionnaire,
                     ),
-                    FILTERS_ACTIVITY_RESULT_KEY
+                    FILTERS_ACTIVITY_RESULT_KEY,
                 )
                 true
             }
@@ -226,7 +226,7 @@ class SmartConsoPreferencesQuestionnaireActivity :
 enum class SmartConsoQuestionnaireMilestone(
     val textTitle: Int,
     val textMessage: Int,
-    var seen: Boolean = false
+    var seen: Boolean = false,
 ) {
     FOURTH(R.string.milestone_fourth_title, R.string.milestone_fourth_message),
     FINISHED(R.string.milestone_finished_title, R.string.milestone_finished_message),

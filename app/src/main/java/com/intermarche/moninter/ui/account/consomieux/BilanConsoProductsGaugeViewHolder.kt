@@ -14,11 +14,13 @@ class BilanConsoProductsGaugeViewHolder(
     val entry: BilanConsoReportEntry,
     tabSelected: ReportsNavigationTabs,
     override val layout: Int = R.layout.bilan_conso_gauge_recap_item,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     fun getQuantityProducts() = getQuantityStringI18N(
-        R.plurals.product_list_header_results_nbr, entry.totalQuantity, entry.totalQuantity
+        R.plurals.product_list_header_results_nbr,
+        entry.totalQuantity,
+        entry.totalQuantity,
     )
 
     val wording =

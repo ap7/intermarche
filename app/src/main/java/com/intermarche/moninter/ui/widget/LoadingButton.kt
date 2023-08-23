@@ -20,8 +20,8 @@ import com.intermarche.moninter.utils.use
     BindingMethod(
         type = LoadingButton::class,
         attribute = "enabledWithStyle",
-        method = "setEnabledWithStyle"
-    )
+        method = "setEnabledWithStyle",
+    ),
 )
 class LoadingButton : MaterialButton {
 
@@ -32,7 +32,7 @@ class LoadingButton : MaterialButton {
     constructor(context: Context, attrs: AttributeSet) : super(
         context,
         attrs,
-        R.attr.progressButtonStyle
+        R.attr.progressButtonStyle,
     ) {
         init(context, attrs, R.attr.progressButtonStyle)
     }
@@ -40,7 +40,7 @@ class LoadingButton : MaterialButton {
     constructor(context: Context, attrs: AttributeSet, defStyleAttr: Int) : super(
         context,
         attrs,
-        defStyleAttr
+        defStyleAttr,
     ) {
         init(context, attrs, defStyleAttr)
     }
@@ -63,7 +63,7 @@ class LoadingButton : MaterialButton {
                     getDimension(R.styleable.LoadingButton_itm_spinner_width, 10f)
                 params.spinningBarColor = getColor(
                     R.styleable.LoadingButton_itm_spinner_color,
-                    context.getColorCompat(R.color.white)
+                    context.getColorCompat(R.color.white),
                 )
                 params.paddingProgress =
                     getDimension(R.styleable.LoadingButton_itm_spinner_padding, 0f)
@@ -92,7 +92,7 @@ class LoadingButton : MaterialButton {
             spinnerDrawable = LoadingSpinnerDrawable(
                 this,
                 params.spinningBarWidth,
-                params.spinningBarColor
+                params.spinningBarColor,
             ).apply {
                 val offset = (width - height) / 2
 
@@ -130,7 +130,7 @@ class LoadingButton : MaterialButton {
                 it[0],
                 it[1],
                 it[2],
-                it[3]
+                it[3],
             )
         }
         isClickable = true

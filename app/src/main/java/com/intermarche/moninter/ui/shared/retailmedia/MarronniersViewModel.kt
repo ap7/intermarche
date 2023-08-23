@@ -34,7 +34,7 @@ class MarronniersViewModel(
     tagManager: TagManager,
     productListener: FavouriteProductsViewModel.ProductRegularListener?,
     override val layout: Int = R.layout.marroniers_layout,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel, DiptyqueViewModel, SliderProductsRetailMedia(
     format = marronniers,
     retailFormatInteractionListener = null,
@@ -43,12 +43,12 @@ class MarronniersViewModel(
     productListener = productListener,
     tagManager = tagManager,
     fromCalled = RetailMediaFromCalled.HOME,
-    androidResources = androidResources
+    androidResources = androidResources,
 ) {
     val quadriptiqueRedirectionUiModel = QuadriptiqueRedirectionUiModel(
         foregroundImage = brandImageUrl.orEmpty(),
         isRedirectionEnabled = false,
-        redirectionText = redirectionText.orEmpty()
+        redirectionText = redirectionText.orEmpty(),
     )
     val backgroundColor =
         marronniers.retailMediaAd.borderColor?.toColor().takeUnless { it == INVALID_COLOR_ID }
@@ -79,10 +79,9 @@ class MarronniersViewModel(
 @BindingAdapter("bindMarroniers", requireAll = false)
 fun bindMarroniers(
     view: View?,
-    viewModel: MarronniersViewModel?
+    viewModel: MarronniersViewModel?,
 ) {
     if (view is ComposeView && viewModel != null) {
-
         view.setContent {
             MonInterTheme {
                 val productUiState = viewModel.stateFlow.collectAsStateWithLifecycle()
@@ -93,7 +92,7 @@ fun bindMarroniers(
                     onClick = viewModel::onRedirectionClicked,
                     onScrollChangeListener = { scrollDirection, _ ->
                         viewModel.onScrollChangeListener(scrollDirection)
-                    }
+                    },
                 )
             }
         }

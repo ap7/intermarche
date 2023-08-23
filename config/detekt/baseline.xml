@@ -397,7 +397,7 @@
     <ID>EqualsNullCall:OrderPlacedTest.kt$OrderPlacedTest$equals(null)</ID>
     <ID>EqualsWithHashCodeExist:NotificationItemViewModel.kt$NotificationItemViewModel : AutobindedViewModel</ID>
     <ID>Filename:com.intermarche.moninter.data.util.PDMJsonParser.kt:1</ID>
-    <ID>Filename:com.intermarche.moninter.tools.auth.SyncRefreshTokenWrapper.kt:1</ID>
+    <ID>Filename:com.intermarche.moninter.tools.auth.AuthStateResult.kt:1</ID>
     <ID>Filename:com.intermarche.moninter.tools.wording.wordingService.kt:1</ID>
     <ID>Filename:com.intermarche.moninter.ui.favourite.utils.kt:1</ID>
     <ID>ForbiddenComment:CheckoutData.kt$CheckoutData$// TODO: looks unused ?</ID>
@@ -488,7 +488,7 @@
     <ID>ImportOrdering:com.intermarche.moninter.tools.NetworkStateMonitor.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.tools.auth.AuthStateManager.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.tools.auth.ItmConnectTokenProvider.kt:3</ID>
-    <ID>ImportOrdering:com.intermarche.moninter.tools.auth.SyncRefreshTokenWrapper.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.tools.auth.AuthStateResult.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.BaseActivity.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.BaseBarCodeScannerActivity.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.BaseFlutterActivity.kt:3</ID>
@@ -1716,7 +1716,7 @@
     <ID>MaximumLineLength:com.intermarche.moninter.domain.store.user.UserStoresManagerTest.kt:442</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.domain.store.user.UserStoresManagerTest.kt:464</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.domain.versioning.AppVersionInfosRules.kt:4</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.i_processor.Processor.kt:39</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.iprocessor.Processor.kt:39</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.statup.DaggerStartup.kt:28</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.statup.UsabillaInitializer.kt:24</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.system.UriToIntentMapper.kt:145</ID>
@@ -2298,10 +2298,10 @@
     <ID>NestedBlockDepth:TagManager.kt$TagManager$private fun getEComTag( appellant: String, extra: ArrayList&lt;Bundle&gt;?, eventLabel: String?, singleElement: Boolean = false ): EComTag?</ID>
     <ID>NestedBlockDepth:TagManager.kt$TagManager$private fun getScreenTAG(name: String): ScreenTAG?</ID>
     <ID>NestedBlockDepth:TimeSlotItemView.kt$TimeSlotItemView$override fun bindItem(item: UiTimeSlotItem)</ID>
-    <ID>PackageNaming:ConfigBuilder.kt$package com.intermarche.moninter.i_processor</ID>
-    <ID>PackageNaming:FeatureFlippingSource.kt$package com.intermarche.moninter.i_annotation</ID>
-    <ID>PackageNaming:FeaturesData.kt$package com.intermarche.moninter.i_annotation</ID>
-    <ID>PackageNaming:Processor.kt$package com.intermarche.moninter.i_processor</ID>
+    <ID>PackageNaming:ConfigBuilder.kt$package com.intermarche.moninter.iprocessor</ID>
+    <ID>PackageNaming:FeatureFlippingSource.kt$package com.intermarche.moninter.i-annotation</ID>
+    <ID>PackageNaming:FeaturesData.kt$package com.intermarche.moninter.i-annotation</ID>
+    <ID>PackageNaming:Processor.kt$package com.intermarche.moninter.iprocessor</ID>
     <ID>RethrowCaughtException:NetworkDiscountCodeRepository.kt$NetworkDiscountCodeRepository$throw e</ID>
     <ID>ReturnCount:AccountDiscountCodeViewModel.kt$AccountDiscountCodeViewModel$fun getApplicationPeriod(context: Context): CharSequence?</ID>
     <ID>ReturnCount:AccountDiscountCodeViewModel.kt$AccountDiscountCodeViewModel$fun getTitle(context: Context): String</ID>

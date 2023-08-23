@@ -14,13 +14,13 @@ interface ShopRepository : BaseProductListRepository {
         shopId: String,
         imageUrl: String? = null,
         forceLoad: Boolean = false,
-        catalogType: List<CatalogType> = defaultCatalogType
+        catalogType: List<CatalogType> = defaultCatalogType,
     ): Single<Shop>
 
     fun getShopGallery(
         storeId: String,
         galleryType: String,
-        forceLoad: Boolean = false
+        forceLoad: Boolean = false,
     ): Single<Gallery>
 
     fun getShopGalleries(storeId: String, forceLoad: Boolean = false): Single<HomeGalleries>
@@ -30,6 +30,6 @@ interface BaseProductListRepository {
     fun getProductByQuery(
         storeId: String,
         query: Query,
-        withCache: Boolean = true
+        withCache: Boolean = true,
     ): Single<ProductList>
 }

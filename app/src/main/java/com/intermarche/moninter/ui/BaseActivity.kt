@@ -110,19 +110,19 @@ import io.didomi.sdk.Didomi
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.plusAssign
-import javax.inject.Inject
-import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
 import net.openid.appauth.browser.BrowserSelector
 import timber.log.Timber
+import javax.inject.Inject
+import kotlin.math.abs
 
 @Suppress("LargeClass", "TooManyFunctions")
 abstract class BaseActivity(
     private val layoutId: Int = 0,
-    private val needReWording: Boolean = true
+    private val needReWording: Boolean = true,
 ) : BuildTypeActivity() {
     @Inject
     lateinit var appVersionManager: AppVersionManager
@@ -249,7 +249,7 @@ abstract class BaseActivity(
                     dialog.dismiss()
                     forceLoadUsabilla(
                         USABILLA_FORM_FEEDBACK_ISSUE_SES_SURVEY,
-                        screenShot = screenShot
+                        screenShot = screenShot,
                     )
                 }
                 setNegativeButton(R.string.cancel) { dialog, _ ->
@@ -297,7 +297,7 @@ abstract class BaseActivity(
             when (it.resultCode) {
                 RESULT_OK -> displaySnackbar(
                     messageRes = string.full_form_submit_success_message,
-                    duration = Snackbar.LENGTH_LONG
+                    duration = Snackbar.LENGTH_LONG,
                 )
             }
         }
@@ -319,8 +319,8 @@ abstract class BaseActivity(
                                 CriticalIncidentActivity.createIntent(
                                     this@BaseActivity,
                                     globalIncident.message,
-                                    globalIncident.title
-                                )
+                                    globalIncident.title,
+                                ),
                             )
                         }
 
@@ -403,7 +403,7 @@ abstract class BaseActivity(
     protected open suspend fun handleOnAddToCartAdditionalEvents(event: ActionOnAddToCart) {
         when (event) {
             is ActionOnAddToCart.PushUserToConnect -> displaySnackbar(
-                string.alert_to_connect_add_to_cart
+                string.alert_to_connect_add_to_cart,
             )
 
             is ActionOnAddToCart.PushUserToCompleteAccount -> {
@@ -412,19 +412,19 @@ abstract class BaseActivity(
                     setTitle(string.add_to_cart_account_completion_title)
                     setMessage(string.add_to_cart_account_completion_message)
                     setPositiveButton(
-                        string.add_to_cart_account_completion_positive_CTA
+                        string.add_to_cart_account_completion_positive_CTA,
                     ) { dialog, _ ->
                         tagManager.tagInteractionAccountCompletionFlowLauncherPopup(
-                            false
+                            false,
                         )
                         accountCompletionActivityLauncher.launch(
-                            AccountCompletionActivity.createIntent(this@BaseActivity)
+                            AccountCompletionActivity.createIntent(this@BaseActivity),
                         )
                         dialog.dismiss()
                     }
                     setNegativeButton(string.close_dialog) { dialog, _ ->
                         tagManager.tagInteractionAccountCompletionFlowLauncherPopup(
-                            true
+                            true,
                         )
                         dialog.dismiss()
                     }
@@ -467,7 +467,7 @@ abstract class BaseActivity(
         title: String?,
         message: String? = null,
         @DrawableRes iconId: Int? = null,
-        cta: String = getString(R.string.ok)
+        cta: String = getString(R.string.ok),
     ) {
         dialog?.dismiss()
         dialog = showAlertDialog {
@@ -498,15 +498,15 @@ abstract class BaseActivity(
                     startActivity(
                         Intent(
                             Intent.ACTION_VIEW,
-                            Uri.parse(marketLink)
-                        )
+                            Uri.parse(marketLink),
+                        ),
                     )
                 } catch (e: Exception) {
                     startActivity(
                         Intent(
                             Intent.ACTION_VIEW,
-                            Uri.parse(marketFallbackLink)
-                        )
+                            Uri.parse(marketFallbackLink),
+                        ),
                     )
                 }
             }
@@ -542,7 +542,7 @@ abstract class BaseActivity(
                 dialog.dismiss()
                 goTo(
                     AccountSavThemesActivity.createIntent(this@BaseActivity, true),
-                    REQUEST_SHOW_SAV
+                    REQUEST_SHOW_SAV,
                 )
             }
             setNegativeButton(getString(R.string.rating_sav_dialog_negative_button)) { dialog, _ ->
@@ -574,14 +574,14 @@ abstract class BaseActivity(
             setTitle(getString(R.string.card_loyalty_canceled_title_dialog))
             setMessage(getString(R.string.card_loyalty_canceled_message_dialog))
             setPositiveButton(
-                getString(R.string.ok)
+                getString(R.string.ok),
             ) { d, _ ->
                 d.dismiss()
             }
             setOnDismissListener(
                 DialogInterface.OnDismissListener {
                     dialogLoyaltyCanceled = null
-                }
+                },
             )
         }
     }
@@ -622,14 +622,14 @@ abstract class BaseActivity(
             sensorManager.registerListener(
                 sensorListener,
                 sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER),
-                SensorManager.SENSOR_DELAY_NORMAL
+                SensorManager.SENSOR_DELAY_NORMAL,
             )
         }
         super.onResume()
         sendScreenTag()
         LocalBroadcastManager.getInstance(this).registerReceiver(
             ratingBroadcastReceiver,
-            IntentFilter(MonInterApplication.SHOW_RATING_POPUP)
+            IntentFilter(MonInterApplication.SHOW_RATING_POPUP),
         )
         if (!RxErrorHandlerManager.isHandlerInitialized) {
             RxErrorHandlerManager.setHandler()
@@ -754,7 +754,7 @@ abstract class BaseActivity(
                                         usabillaFragmentManager.beginTransaction().replace(
                                             containerUsabillaID,
                                             formClient.fragment,
-                                            USABILLA_FRAME_TAG
+                                            USABILLA_FRAME_TAG,
                                         ).commit()
                                     }
                                 }
@@ -769,7 +769,7 @@ abstract class BaseActivity(
                     override fun formLoadFail() {
                         Timber.i("Usabilla formLoadFail")
                     }
-                }
+                },
             )
         }
     }
@@ -779,7 +779,7 @@ abstract class BaseActivity(
         onLoadFail: () -> Unit = {},
         screenShot: Bitmap? = null,
         onLoaded: () -> Unit = {},
-        onFragmentDismissed: () -> Unit = {}
+        onFragmentDismissed: () -> Unit = {},
     ) {
         if (FeatureFlippingConfig.isUsabillaIdEnabled() && (application as MonInterApplication).isUsabillaInitialized) {
             tagManager.tagUsabillaAcccount()
@@ -797,7 +797,7 @@ abstract class BaseActivity(
                                 .replace(
                                     containerUsabillaID,
                                     formClient.fragment,
-                                    USABILLA_FRAME_TAG
+                                    USABILLA_FRAME_TAG,
                                 )
                                 .commit()
                         }
@@ -811,7 +811,7 @@ abstract class BaseActivity(
                         Timber.e("Usabilla formLoadFail")
                         onLoadFail.invoke()
                     }
-                }
+                },
             )
         }
     }
@@ -825,7 +825,7 @@ abstract class BaseActivity(
                 goTo(
                     WelcomeActivity.createIntent(this).apply {
                         this.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
-                    }
+                    },
                 )
                 finish()
             }, {
@@ -841,7 +841,7 @@ abstract class BaseActivity(
                 val bitmap = Bitmap.createBitmap(
                     currentView.width,
                     currentView.height,
-                    Bitmap.Config.RGB_565
+                    Bitmap.Config.RGB_565,
                 )
                 bitmap.eraseColor(Color.WHITE)
                 val canvas = Canvas(bitmap)
@@ -851,7 +851,7 @@ abstract class BaseActivity(
                 Timber.e(e)
                 CrashlyticsExceptionReporter.reportNotFatalException(
                     e,
-                    "${this::class.java.simpleName}.getScreenshotBitmapFromView"
+                    "${this::class.java.simpleName}.getScreenshotBitmapFromView",
                 )
                 null
             }
@@ -904,7 +904,7 @@ abstract class BaseActivity(
 
     protected fun displayBlockedDialog(
         configuration: Configuration,
-        nextStepAction: (() -> Unit)? = null
+        nextStepAction: (() -> Unit)? = null,
     ) {
         wasBlockedStatusDialogDisplayed = true
         showAlertDialog {
@@ -926,7 +926,7 @@ abstract class BaseActivity(
                         startActivity(
                             Intent(Intent.ACTION_VIEW).apply {
                                 data = Uri.parse(button.value)
-                            }
+                            },
                         )
                         finishAffinity()
                     }
@@ -991,7 +991,7 @@ abstract class BaseActivity(
     }
 
     private val signOutLauncher = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
+        ActivityResultContracts.StartActivityForResult(),
     ) {
         when (it.resultCode) {
             RESULT_OK -> {
@@ -1001,7 +1001,7 @@ abstract class BaseActivity(
             RESULT_CANCELED -> {
                 displaySnackbar(
                     messageRes = R.string.signin_email_error_dialog_unknown_msg,
-                    duration = Snackbar.LENGTH_LONG
+                    duration = Snackbar.LENGTH_LONG,
                 )
             }
 
@@ -1014,7 +1014,7 @@ abstract class BaseActivity(
             FeatureFlippingConfig.isSocialLoginWithAppleEnabled()
         ) {
             signOutLauncher.launch(
-                OfflineScreenActivity.createIntent(this, intent)
+                OfflineScreenActivity.createIntent(this, intent),
             )
         } else {
             goTo(AuthenticationActivity.createIntent(this, intent))
@@ -1042,11 +1042,11 @@ abstract class BaseActivity(
             },
             browserPackageName = BrowserSelector.select(
                 this,
-                signOutViewModel.authConfig.browserMatcher
+                signOutViewModel.authConfig.browserMatcher,
             )?.packageName,
             onCustomTabReady = {
                 it.startCustomTabsForLogout(this, endSessionUrl = endSessionUrl)
-            }
+            },
         )
     }
 
@@ -1114,7 +1114,9 @@ class MandatoryUpdateDialog : DialogFragment() {
     override fun onCreateDialog(savedInstanceState: Bundle?) = requireActivity().createAlertDialog {
         setTitle(message.title)
         setMessage(message.text)
-        setPositiveButton(R.string.splash_dialog_update_ok) { _, _ -> /* Nothing to do : see workaround in onResume() */ }
+        setPositiveButton(R.string.splash_dialog_update_ok) { _, _ ->
+            /* Nothing to do : see workaround in onResume() */
+        }
         setNegativeButton(R.string.splash_dialog_update_later) { _, _ -> delegate?.onCancel() }
     }
 
@@ -1139,21 +1141,21 @@ fun Activity.goToScanActivity(ecommerce: Boolean = true) {
 
 fun BaseActivity.addToShoppingCartList(product: Product) {
     tagManager.sendAddToSHoppingListInteractionEvent(
-        product.idProduit
+        product.idProduit,
     )
     ChooseBetweenShoppingListsDialogFragment.newInstance(
         product = product,
-        fragmentManager = supportFragmentManager
+        fragmentManager = supportFragmentManager,
     )
 }
 
 fun BaseFragment.addToShoppingCartList(product: Product) {
     tagManager.sendAddToSHoppingListInteractionEvent(
-        product.idProduit
+        product.idProduit,
     )
     ChooseBetweenShoppingListsDialogFragment.newInstance(
         product = product,
-        fragmentManager = parentFragmentManager
+        fragmentManager = parentFragmentManager,
     )
 }
 

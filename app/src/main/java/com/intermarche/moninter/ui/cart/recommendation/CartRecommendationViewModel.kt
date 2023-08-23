@@ -29,13 +29,13 @@ class CartRecommendationViewModel(
     shoppingCartsUseCase: ShoppingCartsUseCase,
     private val recommendedProducts: List<Product>,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
     private val _state = MutableStateFlow(
         CartRecommendationsUiState(
             products = emptyList(),
-            footerUiState = CheckoutFooterUiState(actionLabelRes = R.string.cart_recommendation_cta)
-        )
+            footerUiState = CheckoutFooterUiState(actionLabelRes = R.string.cart_recommendation_cta),
+        ),
     )
     val state: StateFlow<CartRecommendationsUiState> = _state
 
@@ -68,9 +68,9 @@ class CartRecommendationViewModel(
                                 product = item.product,
                                 quantity = item.quantityIncrementCount,
                                 isConnected = true,
-                                cartRendering = CellProductCartRendering.SHELF
+                                cartRendering = CellProductCartRendering.SHELF,
                             )
-                        }
+                        },
                     )
                 }
             }
@@ -83,7 +83,7 @@ class CartRecommendationViewModel(
                 _state.update {
                     it.copy(
                         footerUiState = shoppingCartUiState.footerUiState
-                            .copy(actionLabelRes = R.string.cart_recommendation_cta)
+                            .copy(actionLabelRes = R.string.cart_recommendation_cta),
                     )
                 }
             }
@@ -107,7 +107,7 @@ class CartRecommendationViewModelFactory(
             recommendationUseCase = recommendationUseCase,
             shoppingCartsUseCase = shoppingCartsUseCase,
             recommendedProducts = creationExtras[DEFAULT_ARGS_KEY]
-                ?.getParcelableArrayList(CartRecommendationFragment.PRODUCTS_KEY) ?: emptyList()
+                ?.getParcelableArrayList(CartRecommendationFragment.PRODUCTS_KEY) ?: emptyList(),
         ) as T
     }
 }

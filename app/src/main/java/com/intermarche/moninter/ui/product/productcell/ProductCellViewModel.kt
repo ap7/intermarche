@@ -31,7 +31,7 @@ class ProductCellViewModel(
         quantityIncrementCount = quantity,
         acceptsSubstitution = true,
         isSynced = false,
-        price = product.price
+        price = product.price,
     )
 
     val listener: (CellProductActions, CellProductUiState) -> Unit = { action, _ ->
@@ -48,7 +48,7 @@ class ProductCellViewModel(
             buildQuantityLabel(),
             quantity,
             price = buildPrice(),
-            strikeThroughPrice = buildStrikethroughPrice()
+            strikeThroughPrice = buildStrikethroughPrice(),
         )
         buildOverflowActions()
     }
@@ -56,7 +56,7 @@ class ProductCellViewModel(
     private fun buildQuantityLabel(): String {
         return formatQuantity(
             quantity = product.getQuantity(quantity),
-            type = product.type
+            type = product.type,
         )
     }
 
@@ -78,7 +78,7 @@ class ProductCellViewModel(
                 0,
                 getStringI18N(R.string.scan_history_add_list) to {
                     listenerItem?.invoke(CellProductActions.SHOPPING_LIST, item)
-                }
+                },
             )
         }
     }

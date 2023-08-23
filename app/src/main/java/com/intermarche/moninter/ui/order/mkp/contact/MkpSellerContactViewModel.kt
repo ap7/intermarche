@@ -27,7 +27,7 @@ class MkpSellerContactViewModel(
     private val mapper: MkpSellerContactUiMapper,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<State<UiMkpSellerScreen>>(loading())
@@ -64,8 +64,8 @@ class MkpSellerContactViewModel(
                     State.Success(
                         UiMkpSellerScreen(
                             discussions = discussions.filter { it.messages.isNotEmpty() }
-                                .map { mapper.map(it) }
-                        )
+                                .map { mapper.map(it) },
+                        ),
                     )
                 }
             }
@@ -78,7 +78,7 @@ class MkpSellerContactViewModelFactory @AssistedInject constructor(
     @Assisted private val orderId: String,
     private val mkpSellerContactUseCases: MkpSellerContactUseCases,
     private val mapper: MkpSellerContactUiMapper,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -86,7 +86,7 @@ class MkpSellerContactViewModelFactory @AssistedInject constructor(
             orderId = orderId,
             useCases = mkpSellerContactUseCases,
             mapper = mapper,
-            tagManager = tagManager
+            tagManager = tagManager,
         ) as T
     }
 }

@@ -46,7 +46,7 @@ class UpdateOptInsUseCaseTest {
             emailItm = false,
             emailPartner = false,
             smsItm = false,
-            smsPartner = false
+            smsPartner = false,
         )
         val optOuts = OptOuts()
         val account = accountFixture.copy(optins = optins)
@@ -83,7 +83,7 @@ class UpdateOptInsUseCaseTest {
             emailItm = false,
             emailPartner = false,
             smsItm = false,
-            smsPartner = false
+            smsPartner = false,
         )
         val account = accountFixture.copy(optins = optins)
         val driveInfo = NewsletterOption("driveInfo", true)
@@ -110,7 +110,7 @@ class UpdateOptInsUseCaseTest {
             eq("accountId"),
             argThat {
                 it.optins?.emailItm == false
-            }
+            },
         )
         verifyNoInteractions(newsletterService)
     }
@@ -127,7 +127,7 @@ class UpdateOptInsUseCaseTest {
             emailItm = false,
             emailPartner = false,
             smsItm = false,
-            smsPartner = false
+            smsPartner = false,
         )
         val account = accountFixture.copy(optins = optins)
         val driveInfo = NewsletterOption("driveInfo", true)
@@ -162,7 +162,7 @@ class UpdateOptInsUseCaseTest {
             emailItm = false,
             emailPartner = false,
             smsItm = false,
-            smsPartner = false
+            smsPartner = false,
         )
         val optOuts = OptOuts()
         val account = accountFixture.copy(optins = optins.copy(sms = false))

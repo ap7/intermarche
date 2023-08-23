@@ -35,17 +35,17 @@ import com.intermarche.moninter.ui.home.UiHomeProspectus
 fun ProspectusItem(
     uiHomeProspectus: UiHomeProspectus,
     modifier: Modifier = Modifier,
-    onProspectusClick: (prospectus: UiHomeProspectus) -> Unit
+    onProspectusClick: (prospectus: UiHomeProspectus) -> Unit,
 ) {
     ItmOutlineCard(
         modifier = modifier,
         onClick = {
             onProspectusClick(uiHomeProspectus)
-        }
+        },
     ) {
         Column(
             modifier = Modifier
-                .fillMaxWidth()
+                .fillMaxWidth(),
         ) {
             ProspectusImage(uiHomeProspectus = uiHomeProspectus)
             ProspectusInfo(uiHomeProspectus = uiHomeProspectus)
@@ -58,7 +58,7 @@ fun ProspectusImage(uiHomeProspectus: UiHomeProspectus) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(220.dp)
+            .height(220.dp),
     ) {
         LoadImage(
             imageUrl = uiHomeProspectus.thumbnailUrl,
@@ -68,7 +68,7 @@ fun ProspectusImage(uiHomeProspectus: UiHomeProspectus) {
                 error = R.drawable.ic_product_error,
             ),
             imageAnimation = ImageLoadingAnimation.CircularReveal(),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         )
     }
 }
@@ -81,14 +81,14 @@ fun ProspectusInfo(uiHomeProspectus: UiHomeProspectus) {
             .fillMaxWidth()
             .height(172.dp)
             .background(Color.White)
-            .padding(8.dp)
+            .padding(8.dp),
     ) {
         TextContentSR(
             uiHomeProspectus.validity,
             color = ItmColors.grey600,
             textAlign = TextAlign.Center,
             modifier = Modifier
-                .align(alignment = Alignment.CenterHorizontally)
+                .align(alignment = Alignment.CenterHorizontally),
         )
         TextContentSSB(
             uiHomeProspectus.name,
@@ -99,7 +99,7 @@ fun ProspectusInfo(uiHomeProspectus: UiHomeProspectus) {
             modifier = Modifier
                 .fillMaxSize()
                 .align(alignment = Alignment.CenterHorizontally)
-                .padding(start = 16.dp, end = 16.dp)
+                .padding(start = 16.dp, end = 16.dp),
         )
     }
 }
@@ -108,7 +108,7 @@ fun ProspectusInfo(uiHomeProspectus: UiHomeProspectus) {
 @Preview(showBackground = true)
 @Composable
 fun ProspectusImagePreview(
-    @PreviewParameter(ProspectusDataProviderPreview::class) fakeProspectusSummary: ProspectusSummary
+    @PreviewParameter(ProspectusDataProviderPreview::class) fakeProspectusSummary: ProspectusSummary,
 ) {
     val fakeUiHomeProspectus = UiHomeProspectus(
         prospectusSummary = fakeProspectusSummary,
@@ -117,7 +117,7 @@ fun ProspectusImagePreview(
             "uploads/catalog/3255/images/3/0.jpg",
         validity = "",
         catalogUrl = "",
-        catalogId = 17
+        catalogId = 17,
     )
 
     ProspectusImage(fakeUiHomeProspectus)
@@ -127,7 +127,7 @@ fun ProspectusImagePreview(
 @Preview(showBackground = true)
 @Composable
 fun ProspectusInfoPreview(
-    @PreviewParameter(ProspectusDataProviderPreview::class) fakeProspectusSummary: ProspectusSummary
+    @PreviewParameter(ProspectusDataProviderPreview::class) fakeProspectusSummary: ProspectusSummary,
 ) {
     val fakeUiHomeProspectus = UiHomeProspectus(
         prospectusSummary = fakeProspectusSummary,
@@ -135,7 +135,7 @@ fun ProspectusInfoPreview(
         thumbnailUrl = "",
         validity = "Du 16/01 au 21/01",
         catalogUrl = "",
-        catalogId = 17
+        catalogId = 17,
     )
 
     ProspectusInfo(fakeUiHomeProspectus)
@@ -145,7 +145,7 @@ fun ProspectusInfoPreview(
 @Preview(showBackground = true)
 @Composable
 fun ProspectusItemPreview(
-    @PreviewParameter(ProspectusDataProviderPreview::class) fakeProspectusSummary: ProspectusSummary
+    @PreviewParameter(ProspectusDataProviderPreview::class) fakeProspectusSummary: ProspectusSummary,
 ) {
     val fakeUiHomeProspectus = UiHomeProspectus(
         prospectusSummary = fakeProspectusSummary,
@@ -155,7 +155,7 @@ fun ProspectusItemPreview(
         validity = "Du 16/01 au 21/01",
         catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/" +
             "0118GRJanvier2?v=v01",
-        catalogId = 17
+        catalogId = 17,
     )
     ProspectusItem(fakeUiHomeProspectus) {}
 }

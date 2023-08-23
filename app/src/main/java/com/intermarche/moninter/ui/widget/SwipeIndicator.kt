@@ -72,7 +72,6 @@ class SwipeIndicator(context: Context, attrs: AttributeSet? = null) : FrameLayou
         super.onLayout(changed, left, top, right, bottom)
 
         if (!wasAnimated) {
-
             binding.rightIndicator.animation = rightAnimation
 
             binding.rightIndicator.animate()

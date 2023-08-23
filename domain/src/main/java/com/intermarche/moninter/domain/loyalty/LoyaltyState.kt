@@ -7,7 +7,7 @@ import org.threeten.bp.ZonedDateTime
 @Keep
 data class LoyaltyState(
     val infos: Infos?,
-    val status: Status
+    val status: Status,
 ) {
 
     @Keep
@@ -22,7 +22,7 @@ data class LoyaltyState(
         val balanceReset: BalanceReset? = null,
         val operational: Boolean,
         val stickersBalances: List<StickersBalance>,
-        val balanceList: List<LoyaltyBalance> = emptyList()
+        val balanceList: List<LoyaltyBalance> = emptyList(),
     )
 
     @Keep
@@ -31,7 +31,7 @@ data class LoyaltyState(
         data class Pending(
             @Transient override val value: Long,
             val startDate: ZonedDateTime,
-            @Transient override val loyaltyChannel: LoyaltyChannel
+            @Transient override val loyaltyChannel: LoyaltyChannel,
         ) :
             LoyaltyBalance(value, loyaltyChannel)
 
@@ -40,14 +40,14 @@ data class LoyaltyState(
             @Transient override val value: Long,
             val startDate: ZonedDateTime,
             val endDate: ZonedDateTime,
-            @Transient override val loyaltyChannel: LoyaltyChannel
+            @Transient override val loyaltyChannel: LoyaltyChannel,
         ) :
             LoyaltyBalance(value, loyaltyChannel)
 
         @Keep
         data class Available(
             @Transient override val value: Long,
-            @Transient override val loyaltyChannel: LoyaltyChannel
+            @Transient override val loyaltyChannel: LoyaltyChannel,
         ) :
             LoyaltyBalance(value, loyaltyChannel)
     }
@@ -65,14 +65,14 @@ data class LoyaltyState(
     data class BalanceReset(
         val amount: Int,
         val lastUpdateDate: LocalDate,
-        val endDate: LocalDate
+        val endDate: LocalDate,
     )
 
     @Keep
     data class StickersBalance(
         val code: String,
         val balance: Int,
-        val dateTime: ZonedDateTime?
+        val dateTime: ZonedDateTime?,
     )
 
     @Keep

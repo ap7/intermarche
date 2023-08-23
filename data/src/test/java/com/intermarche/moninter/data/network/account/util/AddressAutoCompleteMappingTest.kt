@@ -85,7 +85,7 @@ class AddressAutoCompleteMappingTest {
         // Given
         val json = Data.addressJsonValid.copy(
             streetNumber = "",
-            streetNumberList = listOf("1")
+            streetNumberList = listOf("1"),
         )
 
         // When

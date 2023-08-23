@@ -34,7 +34,7 @@ fun ItmFilterChips(
     label: String,
     contentDesc: String = label,
     onClick: (Boolean) -> Unit,
-    state: ChipsState
+    state: ChipsState,
 ) {
     FilterChip(
         selected = state.isSelected,
@@ -48,7 +48,7 @@ fun ItmFilterChips(
             labelColor = ItmColors.defaultTextColor,
             selectedContainerColor = ItmColors.white,
             disabledContainerColor = ItmColors.white,
-            disabledLabelColor = ItmColors.grey500
+            disabledLabelColor = ItmColors.grey500,
         ),
         label = {
             Text(
@@ -61,7 +61,7 @@ fun ItmFilterChips(
                 modifier = Modifier
                     .padding(8.dp)
                     .wrapContentHeight()
-                    .semantics { contentDescription = contentDesc }
+                    .semantics { contentDescription = contentDesc },
             )
         },
         border = FilterChipDefaults.filterChipBorder(
@@ -69,8 +69,8 @@ fun ItmFilterChips(
             selectedBorderWidth = 2.dp,
             borderColor = ItmColors.outline,
             borderWidth = 1.dp,
-            disabledBorderColor = ItmColors.grey500
-        )
+            disabledBorderColor = ItmColors.grey500,
+        ),
     )
 }
 
@@ -81,7 +81,7 @@ fun ItmSuggestionChip(
     label: String,
     contentDesc: String = label,
     onClick: (Boolean) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     FilterChip(
         selected = state.isSelected,
@@ -96,7 +96,7 @@ fun ItmSuggestionChip(
             disabledContainerColor = ItmColors.outline,
             disabledLabelColor = ItmColors.grey700,
             disabledSelectedContainerColor = ItmColors.white,
-            selectedLabelColor = ItmColors.defaultTextColor
+            selectedLabelColor = ItmColors.defaultTextColor,
         ),
         label = {
             Text(
@@ -105,15 +105,15 @@ fun ItmSuggestionChip(
                     fontFamily = intermarcheFont,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.W400,
-                    lineHeight = 16.sp
-                )
+                    lineHeight = 16.sp,
+                ),
             )
         },
         border = FilterChipDefaults.filterChipBorder(
             disabledBorderColor = Color.Transparent,
-            borderColor = ItmColors.outline
+            borderColor = ItmColors.outline,
         ),
-        modifier = modifier.semantics { contentDescription = contentDesc }
+        modifier = modifier.semantics { contentDescription = contentDesc },
     )
 }
 

@@ -58,7 +58,7 @@ data class CartDeliveryResponseJson(
         // ITM Only
         @SerializedName("numberBins") val numberBins: Int,
 
-        @SerializedName("delivery") val delivery: DeliveryJson? = null
+        @SerializedName("delivery") val delivery: DeliveryJson? = null,
     )
 
     @Keep
@@ -77,7 +77,7 @@ data class CartDeliveryResponseJson(
     data class DeliveryJson(
         @SerializedName("catalog") val catalog: SynchronizedItems.CartType?,
         @SerializedName("deliveryMethods") val deliveryMethods: DeliveryMethodsJson?,
-        @SerializedName("packages") val packages: List<PackageJson>?
+        @SerializedName("packages") val packages: List<PackageJson>?,
     )
 
     // DeliveryPDV
@@ -131,7 +131,7 @@ data class CartDeliveryResponseJson(
         @Keep
         data class CreneauxByJourV2Json(
             @SerializedName("date") val date: String?,
-            @SerializedName("timeSlots") val timeSlots: List<CreneauV2Json>?
+            @SerializedName("timeSlots") val timeSlots: List<CreneauV2Json>?,
         )
 
         @Keep
@@ -153,7 +153,7 @@ data class CartDeliveryResponseJson(
         data class CreneauByHourCarrierDetailsJson(
             @SerializedName("deliveryProviderId") val deliveryProviderId: String?,
             @SerializedName("privateData") val privateData: String?,
-            @SerializedName("deliveryCost") val deliveryCost: DeliveryCostJson?
+            @SerializedName("deliveryCost") val deliveryCost: DeliveryCostJson?,
         ) {
             @Keep
             data class DeliveryCostJson(
@@ -176,7 +176,7 @@ data class CartDeliveryResponseJson(
             @SerializedName("blockingAmountAlcoholEnabled") val blockingAmountAlcoholEnabled: Boolean?,
             @SerializedName("maxAmountAlcohol") val maxAmountAlcohol: Double?,
             @SerializedName("availableCards") val paymentCardsList: List<String>?,
-            @SerializedName("exceptionalPayment") val exceptionalPayment: Boolean
+            @SerializedName("exceptionalPayment") val exceptionalPayment: Boolean,
         )
 
         @Keep
@@ -187,7 +187,7 @@ data class CartDeliveryResponseJson(
             @SerializedName("mobileLabel") val mobileLabel: String?,
             @SerializedName("desktopDescription") val desktopDescription: String?,
             @SerializedName("mobileDescription") val mobileDescription: String?,
-            @SerializedName("providerType") val providerType: PartnerType? // ENum ?
+            @SerializedName("providerType") val providerType: PartnerType?, // ENum ?
         )
     }
 
@@ -196,7 +196,7 @@ data class CartDeliveryResponseJson(
     data class PackageJson(
         @SerializedName("leadTimeToShip") val leadTimeToShip: Int? = null,
         @SerializedName("allowedShippingTypes") val allowedShippingTypes: List<AllowedShippingTypeJson>?,
-        @SerializedName("items") val items: List<ItemJson>?
+        @SerializedName("items") val items: List<ItemJson>?,
     ) {
         @Keep
         data class AllowedShippingTypeJson(
@@ -213,7 +213,7 @@ data class CartDeliveryResponseJson(
     @Keep
     data class MetaDataJson(
         @SerializedName("invalid") val invalid: InvalidJson?,
-        @SerializedName("unsynchronized") val unsynchronized: UnsynchronizedcartJson?
+        @SerializedName("unsynchronized") val unsynchronized: UnsynchronizedcartJson?,
     ) {
         @Keep
         data class InvalidJson(
@@ -242,14 +242,14 @@ data class CartDeliveryResponseJson(
             @SerializedName("name") val name: String?,
             @SerializedName("catalog") val catalog: String?, // MKP / PDV
             @SerializedName("status") val status: String?, // CLOSED / OPENED
-            @SerializedName("items") val items: List<InvalidItemJson>?
+            @SerializedName("items") val items: List<InvalidItemJson>?,
         )
 
         @Keep
         data class VolumeJson(
             @SerializedName("deliveryTypeAuthorizedVolume")
             val deliveryTypeAuthorizedVolume:
-                List<SynchronizeCartResponseJson.ShoppingCartJson.DeliveryTypeAuthorizedVolume>?,
+            List<SynchronizeCartResponseJson.ShoppingCartJson.DeliveryTypeAuthorizedVolume>?,
             @SerializedName("cartVolume") val cartVolume: Double,
             @SerializedName("catalog") val catalog: String?,
         )
@@ -258,14 +258,14 @@ data class CartDeliveryResponseJson(
         data class ServiceJson(
             @SerializedName("service") val service: String?,
             @SerializedName("catalog") val catalog: String?,
-            @SerializedName("items") val items: List<String>?
+            @SerializedName("items") val items: List<String>?,
         )
 
         @Keep
         data class InvalidDeliveryMethodJson(
             @SerializedName("items") val items: List<InvalidItemJson>?,
             @SerializedName("authorizedPaymentTypes") val authorizedPaymentTypes: List<String>?,
-            @SerializedName("deliveryMethod") val deliveryMethod: String?
+            @SerializedName("deliveryMethod") val deliveryMethod: String?,
         )
 
         @Keep
@@ -281,7 +281,7 @@ data class CartDeliveryResponseJson(
             @SerializedName("description") val description: String?,
             @SerializedName("itemId") val itemId: String?,
             @SerializedName("quantity") val quantity: Int,
-            @SerializedName("catalog") val catalog: String?
+            @SerializedName("catalog") val catalog: String?,
         )
     }
 }

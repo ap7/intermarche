@@ -13,13 +13,13 @@ import kotlin.math.roundToInt
 class SmartConsoMilestoneDialogViewModelFactory {
     fun supply(
         type: SmartConsoQuestionnaireMilestone,
-        questionnaire: SmartConsoPreferencesQuestionnaire
+        questionnaire: SmartConsoPreferencesQuestionnaire,
     ) = SmartConsoMilestoneDialogViewModel(type, questionnaire)
 }
 
 class SmartConsoMilestoneDialogViewModel(
     val type: SmartConsoQuestionnaireMilestone,
-    val questionnaire: SmartConsoPreferencesQuestionnaire
+    val questionnaire: SmartConsoPreferencesQuestionnaire,
 ) : ViewModel(), LifecycleObserver {
 
     val buttonGoShoppingClick = MutableLiveData<Boolean>()

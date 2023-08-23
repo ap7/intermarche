@@ -7,7 +7,7 @@ import com.intermarche.moninter.ui.designsystem.organisms.DialogProductList
 
 @Composable
 fun CumbersomeItems(
-    viewModel: CumbersomeProductsDialogViewModel
+    viewModel: CumbersomeProductsDialogViewModel,
 ) {
     val state = viewModel.state.collectAsStateWithLifecycle()
 
@@ -21,7 +21,7 @@ fun CumbersomeItems(
                 primaryAction = viewModel::onClickDeleteItems,
                 primaryActionLabelResData = ctaLabel,
                 secondaryAction = viewModel::onClickCancel,
-                secondaryActionLabelRes = R.string.cancel
+                secondaryActionLabelRes = R.string.cancel,
             )
         }
     }

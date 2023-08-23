@@ -12,7 +12,6 @@ import org.threeten.bp.LocalDate
 class AccountRequestTest {
     @Test
     fun test_account_request_builder() {
-
         // Given
         val account = AccountRequestBuilder.createAccountRequest {
             lastName = "RED"
@@ -91,7 +90,7 @@ private val expectedAccountRequest = AccountRequest(
         smsItm = true,
         emailPartner = true,
         smsPartner = true,
-        phone = null
+        phone = null,
     ),
     optouts = OptOuts(communications = true, navigation = true, cibling = true),
     storeId = "012345",
@@ -101,5 +100,5 @@ private val expectedAccountRequest = AccountRequest(
     isCreatingLoyaltyCard = false,
     activeCard = null,
     attachCard = null,
-    nif = null
+    nif = null,
 )

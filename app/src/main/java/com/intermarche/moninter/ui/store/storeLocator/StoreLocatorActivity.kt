@@ -27,9 +27,9 @@ import com.intermarche.moninter.ui.store.storeLocator.storesList.SaveStoreState
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import javax.inject.Inject
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import javax.inject.Inject
 
 class StoreLocatorActivity :
     BaseActivity(layoutId = R.layout.store_locator_flow_activity),
@@ -42,8 +42,8 @@ class StoreLocatorActivity :
     private val searchDelegate: SearchStoreDelegate by viewModels<SearchStoreDelegateImpl> {
         searchDelegateFactory.create(
             intent.serializable(
-                StoreLocatorNavConstant.EXTRA_STORE_LOC_FLOW_TYPE
-            )
+                StoreLocatorNavConstant.EXTRA_STORE_LOC_FLOW_TYPE,
+            ),
         )
     }
 
@@ -104,7 +104,7 @@ class StoreLocatorActivity :
                         tagManager.tagInteractionStoreLocatorPdvSelection()
                         saveChosenStore(
                             store,
-                            true
+                            true,
                         )
                     }
                 }
@@ -122,8 +122,8 @@ class StoreLocatorActivity :
                     setMessage(
                         throwable.toCommonErrorString(
                             resources = resources,
-                            isWriteOperation = true
-                        )
+                            isWriteOperation = true,
+                        ),
                     )
                     setPositiveButton(getString(R.string.ok)) { dialogInterface, _ ->
                         dialogInterface.dismiss()
@@ -143,13 +143,13 @@ class StoreLocatorActivity :
                 SignUpTypeActivity.createIntent(
                     this,
                     isAccountIncompleteFlow = true,
-                    isFromStoreLoc = true
-                )
+                    isFromStoreLoc = true,
+                ),
             )
         } else {
             setResult(
                 Activity.RESULT_OK,
-                Intent().apply { putExtra(StoreLocatorNavConstant.EXTRA_STORE, store) }
+                Intent().apply { putExtra(StoreLocatorNavConstant.EXTRA_STORE, store) },
             )
             finish()
         }

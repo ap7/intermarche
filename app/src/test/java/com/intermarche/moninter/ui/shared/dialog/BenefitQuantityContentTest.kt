@@ -8,14 +8,14 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.ui.shared.views.benefit.Data
-import java.util.Currency
-import java.util.Locale
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.util.Currency
+import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -40,7 +40,7 @@ class BenefitQuantityContentTest {
         benefit = benefit,
         locale = locale,
         resources = resources,
-        currency = currency
+        currency = currency,
     )
 
     @Test
@@ -63,7 +63,7 @@ class BenefitQuantityContentTest {
         val benefit = data.domain.bundleDiscount.copy(
             amount = 2.5,
             bundleSize = 3,
-            maxAllowedCount = 5
+            maxAllowedCount = 5,
         )
         // When
         val list = createBenefitLabelList(benefit)

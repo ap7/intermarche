@@ -51,13 +51,13 @@ import com.intermarche.moninter.ui.store.details.legacy.UIStoreType.PHYSICAL
 import io.reactivex.Maybe
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import timber.log.Timber
+import java.util.concurrent.TimeUnit
 
 /**
  * Factory to provide dagger-context aware view models, where injected class only provides context-dependent params
@@ -75,7 +75,7 @@ class StoreDetailViewModelFactoryLegacy(
     private val tagContext: TagContext,
     private val shoppingCart: ShoppingCart,
     private val usualProductsRepository: ProductSearchRepository,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) {
     fun supply(store: Store, storeType: StoreType) = StoreDetailViewModelLegacy(
         locationSource,
@@ -91,7 +91,7 @@ class StoreDetailViewModelFactoryLegacy(
         tagContext,
         shoppingCart = shoppingCart,
         usualProductsRepository = usualProductsRepository,
-        tagManager = tagManager
+        tagManager = tagManager,
     )
 }
 
@@ -115,7 +115,7 @@ class StoreDetailViewModelLegacy(
     private val usualProductsRepository: ProductSearchRepository,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) : ViewModel(),
     LifecycleObserver,
     ChangeStoreManager by ChangeStoreManagerImp(
@@ -124,7 +124,7 @@ class StoreDetailViewModelLegacy(
         shoppingCart,
         saveLoyaltyStore,
         saveDriveStore,
-        usualProductsRepository
+        usualProductsRepository,
     ) {
 
     /* *********************************************
@@ -156,7 +156,7 @@ class StoreDetailViewModelLegacy(
                 R.string.store_detail_store_title
             } else {
                 R.string.store_detail_choose_title
-            }
+            },
         )
     }
 
@@ -186,7 +186,7 @@ class StoreDetailViewModelLegacy(
     private val critizrUserInfo = userProfile.getAccount()?.let {
         Base64.encodeToString(
             "${it.firstName}|${it.lastName}|${it.email}|${it.cellPhone}|".toByteArray(),
-            Base64.NO_WRAP
+            Base64.NO_WRAP,
         )
     }
     val critizrJsonParams = JSONObject().apply {
@@ -224,7 +224,7 @@ class StoreDetailViewModelLegacy(
         view?.context?.let {
             tagManager.tagEvent(
                 it.getString(R.string.interaction_store_locator_detail_choose),
-                eventLabelChooseStore
+                eventLabelChooseStore,
             )
         }
         compositeDisposables += saveStore(store, storeType, force = false)
@@ -238,7 +238,7 @@ class StoreDetailViewModelLegacy(
                 },
                 { error ->
                     listener?.onSaveUserStoreError(error)
-                }
+                },
             )
     }
 
@@ -251,7 +251,7 @@ class StoreDetailViewModelLegacy(
                 { error ->
                     Timber.w(error, "Error on location")
                     listener?.onGoToStore(store.address, null)
-                }
+                },
             )
     }
 
@@ -296,8 +296,8 @@ class StoreDetailViewModelLegacy(
                     StoreECommerceServicesViewModel(
                         store.eCommerceServices,
                         nextTimeSlots,
-                        ::onTimeSlotsRequested
-                    )
+                        ::onTimeSlotsRequested,
+                    ),
                 )
             }
         }
@@ -314,7 +314,7 @@ class StoreDetailViewModelLegacy(
                         Timber.e(it)
                         CrashlyticsExceptionReporter.reportNotFatalException(
                             it,
-                            "${this::class.java.simpleName}.observeStoreStatus()"
+                            "${this::class.java.simpleName}.observeStoreStatus()",
                         )
                     })
             }
@@ -325,7 +325,7 @@ class StoreDetailViewModelLegacy(
                         R.string.store_detail_store_title
                     } else {
                         R.string.store_detail_choose_title
-                    }
+                    },
                 )
             }
         }
@@ -340,5 +340,5 @@ class StoreDetailViewModelLegacy(
 enum class UIStoreType(@StringRes val labelRes: Int, @DrawableRes val drawableRes: Int) {
     PHYSICAL(R.string.store_detail_physical_only, R.drawable.ic_store_physical),
     ECOMMERCE(R.string.store_detail_ecommerce_only, R.drawable.ic_online_store),
-    BOTH(R.string.store_detail_ecommerce_and_physical, R.drawable.ic_store_cadis)
+    BOTH(R.string.store_detail_ecommerce_and_physical, R.drawable.ic_store_cadis),
 }

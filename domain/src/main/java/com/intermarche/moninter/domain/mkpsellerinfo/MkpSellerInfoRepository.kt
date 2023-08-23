@@ -4,6 +4,6 @@ interface MkpSellerInfoRepository {
     suspend fun getMkpSellerInfo(sellerId: String): Result<MkpSellerInfo>
     suspend fun getMkpSellerEvaluation(
         sellerId: String,
-        page: Int
+        page: Int,
     ): Result<MkpSellerEvaluationResult>
 }

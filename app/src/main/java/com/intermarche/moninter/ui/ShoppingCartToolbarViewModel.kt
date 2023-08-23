@@ -32,7 +32,7 @@ import timber.log.Timber
 
 class ShoppingCartToolbarViewModelFactory(
     private val storesManager: UserStoresManager,
-    private val cartsStateUseCase: CartsStateUseCase
+    private val cartsStateUseCase: CartsStateUseCase,
 ) : Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return ShoppingCartToolbarViewModel(storesManager, cartsStateUseCase) as T
@@ -41,7 +41,7 @@ class ShoppingCartToolbarViewModelFactory(
 
 class ShoppingCartToolbarViewModel(
     private val storesManager: UserStoresManager,
-    private val cartsStateUseCase: CartsStateUseCase
+    private val cartsStateUseCase: CartsStateUseCase,
 ) : ViewModel(), DefaultLifecycleObserver {
     private val disposables = CompositeDisposable()
     private var updateCartsStateJob: Job? = null
@@ -115,7 +115,7 @@ fun CartsState.toUiModel(): CartSummaryUiState {
         is CartsState.UnavailableCart -> CartSummaryUiState(cartIcon = drawable.ic_cart_summary_unavailable)
         is CartsState.FilledCart -> CartSummaryUiState(
             amount = PriceFormatter.itmPriceFormat(price = balance),
-            badgeText = "$itemsCount"
+            badgeText = "$itemsCount",
         )
     }
 }

@@ -9,11 +9,11 @@ data class HomePromotionSliderState(
     val productList: List<CellProductModel> = emptyList(),
     val loading: Boolean = false,
     val isAddToShoListAllowed: Boolean = false,
-    val error: Throwable?
+    val error: Throwable?,
 )
 
 fun homePromotionSliderEmptyState() = HomePromotionSliderState(
     homeShops = emptyList(),
     selectedHomeShopId = null,
-    error = null
+    error = null,
 )

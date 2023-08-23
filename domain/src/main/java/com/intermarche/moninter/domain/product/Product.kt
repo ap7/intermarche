@@ -69,16 +69,16 @@ data class Product(
     val sponsoredTrackingMetadata: String? = null,
     val endCapProductLabel: String? = null,
     // PEPS/ CARS analytics.
-    val partnerSponsorShipTag: String? = null
+    val partnerSponsorShipTag: String? = null,
 ) : Parcelable, BaseScoreInnitObject(
     customProductScoreInnit = customProductScoreInnit,
-    standardProductScoreInnit = standardProductScoreInnit
+    standardProductScoreInnit = standardProductScoreInnit,
 ) {
 
     @Keep
     enum class LotType {
         PICNIC,
-        VIRTUEL
+        VIRTUEL,
     }
 
     @Keep
@@ -96,14 +96,14 @@ data class Product(
         PVI,
 
         /**Product sold by piece / variable weight*/
-        PPV
+        PPV,
     }
 
     @Parcelize
     @Keep
     data class CountdownDiscount(
         val countdown: Int,
-        val type: String
+        val type: String,
     ) : Parcelable
 
     @Parcelize
@@ -114,13 +114,13 @@ data class Product(
         val labelCategory: String = "",
         val imageUrl: String = "",
         val idZone: Int,
-        val tooltip: String = ""
+        val tooltip: String = "",
     ) : Parcelable {
 
         enum class CategoryType(val id: Int) {
             QUALITY(6),
             QUALITY_LOCAL_PRODUCER(34),
-            FIFTY_YEARS(29)
+            FIFTY_YEARS(29),
         }
     }
 
@@ -130,7 +130,7 @@ data class Product(
         val backgroundColor: String,
         val textColor: String,
         val title: String,
-        val redirectionId: String?
+        val redirectionId: String?,
     ) : Parcelable
 
     @Parcelize
@@ -138,7 +138,7 @@ data class Product(
     data class Collector(
         val collectorLabel: String,
         val collectorIcon: String,
-        val collectorPoint: Int
+        val collectorPoint: Int,
     ) : Parcelable
 }
 
@@ -150,7 +150,7 @@ data class Mode(
     val code: String?,
     val freeDeliveryThresholdAmount: Double? = null,
     val totalDeliveryMinDays: Int? = null,
-    val price: Double?
+    val price: Double?,
 ) : Parcelable {
     companion object {
         private const val STANDARD_DELIVERY_CODE = "5"
@@ -164,7 +164,7 @@ data class Mode(
 @Keep
 data class Description(
     val subtitle: String,
-    val text: String
+    val text: String,
 ) : Parcelable
 
 @Parcelize
@@ -174,7 +174,7 @@ data class Delivery(
     val shippingPrice: Double?,
     val shippingMode: String?,
     val modes: List<Mode>?,
-    val type: String?
+    val type: String?,
 ) : Parcelable
 
 @Parcelize
@@ -183,14 +183,14 @@ data class Seller(
     val id: String? = null,
     val name: String? = "",
     @SerializedName("rating") val ratings: Ratings? = null,
-    @SerializedName("url") val detailSeller: String? = null
+    @SerializedName("url") val detailSeller: String? = null,
 ) : Parcelable
 
 @Parcelize
 @Keep
 data class Ratings(
     val rate: Float?,
-    val reviewsCount: Int?
+    val reviewsCount: Int?,
 ) : Parcelable
 
 @Parcelize
@@ -201,7 +201,7 @@ data class ProductMarketPlace(
     val offers: List<SimilarOffer>?,
     val state: String?,
     @SerializedName("avantages") val benefits: List<Benefit>?,
-    val seller: Seller?
+    val seller: Seller?,
 ) : Parcelable
 
 @Parcelize
@@ -221,21 +221,21 @@ data class SimilarOffer(
     val stock: Int? = null,
     @SerializedName("avantages") val benefits: List<Benefit>? = null,
     @SerializedName("ecoparticipationDeee") val ecoparticipationDeee: Double? = null,
-    val privateCopyTax: Double? = null
+    val privateCopyTax: Double? = null,
 ) : Parcelable
 
 @Parcelize
 @Keep
 data class State(
     val states: List<States>?,
-    val value: String?
+    val value: String?,
 ) : Parcelable
 
 @Parcelize
 @Keep
 data class States(
     val description: List<Description>?,
-    val title: String?
+    val title: String?,
 ) : Parcelable
 
 fun Product.hasPicnicLotProducts(): Boolean =
@@ -260,12 +260,12 @@ const val ITM_SELLER_NAME = "Intermarché"
 @Keep
 data class Tracking(
     val type: String,
-    val code: String
+    val code: String,
 ) : Parcelable {
 
     fun getPrediggoCode(): String? = code.takeIf { type == TrackingTypes.PREDIGGO.name }
 
     enum class TrackingTypes {
-        PREDIGGO;
+        PREDIGGO,
     }
 }

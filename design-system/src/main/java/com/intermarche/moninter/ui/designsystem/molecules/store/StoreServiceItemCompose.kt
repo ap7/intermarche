@@ -25,29 +25,29 @@ fun StoreServiceItemCompose(
     @StringRes name: Int,
     @DrawableRes imageRes: Int,
     modifier: Modifier = Modifier,
-    imageBackgroundColor: Color = ItmColors.grey50
+    imageBackgroundColor: Color = ItmColors.grey50,
 ) {
     Row(
         modifier = modifier
             .height(56.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
             modifier = Modifier
                 .size(32.dp)
-                .background(color = imageBackgroundColor, shape = CircleShape)
+                .background(color = imageBackgroundColor, shape = CircleShape),
         ) {
             Image(
                 painter = painterResource(id = imageRes),
                 contentDescription = "",
                 modifier = Modifier
                     .align(Alignment.Center)
-                    .fillMaxSize()
+                    .fillMaxSize(),
             )
         }
         TextContentSR(
             labelRes = name,
-            modifier = Modifier.padding(8.dp)
+            modifier = Modifier.padding(8.dp),
         )
     }
 }

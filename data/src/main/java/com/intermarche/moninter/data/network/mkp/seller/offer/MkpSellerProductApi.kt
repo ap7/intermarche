@@ -13,6 +13,6 @@ interface MkpSellerProductApi {
     fun fetchSellerOffers(
         @Path("storeId") storeId: String,
         @Path("shopId") shopId: String,
-        @Body body: SellerOffersRequestJson
+        @Body body: SellerOffersRequestJson,
     ): Single<ProductsSearchResponseJson>
 }

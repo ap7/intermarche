@@ -50,7 +50,7 @@ data class ProductDetailsJson(
     @SerializedName("produitsHeterogenes") val productsHeterogeneous: List<ProductJson>? = emptyList(),
     @SerializedName(
         "alternativeProducts",
-        alternate = ["produitsAnnexes"]
+        alternate = ["produitsAnnexes"],
     ) val alternativeProductsJson: List<AlternativeProductJson>? = emptyList(),
     @SerializedName("produitsLot") val lotListProductsJson: List<ProductJson>? = emptyList(),
     @SerializedName("marketplace") val marketPlace: ProductMarketPlaceJson?,
@@ -77,7 +77,7 @@ data class RepairIndexJson(@SerializedName("value") val value: Double?)
 @Keep
 data class AlternativeProductJson(
     @SerializedName("origin") val provider: String?,
-    @SerializedName("product") val productJson: ProductJson
+    @SerializedName("product") val productJson: ProductJson,
 )
 
 @Keep
@@ -91,7 +91,7 @@ data class ProductNutritionFactsJson(
     @SerializedName("proteines") val protein: String?,
     @SerializedName("fibre") val fibers: String?,
     @SerializedName("glucidesDontPolyols") val polyols: String?,
-    @SerializedName("matiereGrasse") val fat: String?
+    @SerializedName("matiereGrasse") val fat: String?,
 )
 
 @Keep
@@ -101,21 +101,22 @@ data class ProductCategoriesJson(
     @SerializedName("valeursNutritionnelles") val nutritionFacts: ProductNutritionFactsJson?,
     @SerializedName("vitaminesEtSelsMineraux") val vitaminsAndSalts: Map<String, String?>?,
     @SerializedName("ingredients") val ingredients: ProductIngredientsJson?,
-    @SerializedName("origine") val origin: Map<String, String?>? = null
+    @SerializedName("origine") val origin: Map<String, String?>? = null,
 )
 
 @Keep
 data class ProductUsefulInfoJson(
     @SerializedName("emballage") val packaging: String?,
-    @SerializedName("infoAvantages") val advantages: String?
+    @SerializedName("infoAvantages") val advantages: String?,
 )
+
 @Keep
 data class ProductIngredientsJson(
     @SerializedName("fabricant") val producer: String?,
     @SerializedName("infoPratiques") val notice: String?,
     @SerializedName("infoLegales") val legal: String?,
     @SerializedName("allergene") val allergens: String?,
-    @SerializedName("infoIngredients") val ingredients: String?
+    @SerializedName("infoIngredients") val ingredients: String?,
 )
 
 @Keep
@@ -124,7 +125,7 @@ data class ProductGlobalJson(
     @SerializedName("imageMarque") val imageMarque: String?,
     @SerializedName("libelleEquivalentGrammage") val libelleGrammage: String? = null,
     @SerializedName("idTypeStockage") val idTypeStockage: String? = null,
-    @SerializedName("poidsUnite") val weightUnit: Int? = null
+    @SerializedName("poidsUnite") val weightUnit: Int? = null,
 )
 
 @Keep
@@ -132,19 +133,19 @@ data class ProductDetailsExtensionJson(
     @SerializedName("informations") val informations: ProductInformationsJson?,
     @SerializedName("nutrition") val nutrition: ProductNutritionJson?,
     @SerializedName("nutriscore") val nutriscore: ProductNutriscoreJson?,
-    @SerializedName("features") val features: ProductFeaturesJson?
+    @SerializedName("features") val features: ProductFeaturesJson?,
 )
 
 @Keep
 data class ProductInformationsJson(
     @SerializedName("label") val label: String,
     @SerializedName("picto") val pictoUrl: String?,
-    @SerializedName("section") val sections: List<ProductInfoSectionsJson>? = emptyList()
+    @SerializedName("section") val sections: List<ProductInfoSectionsJson>? = emptyList(),
 )
 
 @Keep
 data class ProductFeaturesJson(
-    @SerializedName("section") val sections: List<ProductInfoSectionsJson>?
+    @SerializedName("section") val sections: List<ProductInfoSectionsJson>?,
 )
 
 @Keep
@@ -152,47 +153,47 @@ data class ProductInfoSectionsJson(
     @SerializedName("id") val id: String,
     @SerializedName("type") val type: String,
     @SerializedName("label") val label: String,
-    @SerializedName("value") val value: String
+    @SerializedName("value") val value: String,
 )
 
 @Keep
 data class ProductNutritionJson(
     @SerializedName("label") val label: String,
     @SerializedName("picto") val pictoUrl: String?,
-    @SerializedName("section") val sections: List<ProductNutritionSectionsJson>?
+    @SerializedName("section") val sections: List<ProductNutritionSectionsJson>?,
 )
 
 @Keep
 data class ProductNutriscoreJson(
     @SerializedName("id") val id: String,
     @SerializedName("label") val label: String,
-    @SerializedName("detail") val details: ProductNutriscoreDetailsJson?
+    @SerializedName("detail") val details: ProductNutriscoreDetailsJson?,
 )
 
 @Keep
 data class ProductNutriscoreDetailsJson(
     @SerializedName("referenceUnit") val referenceUnit: String,
     @SerializedName("percentage") val percentage: Int,
-    @SerializedName("label") val label: String
+    @SerializedName("label") val label: String,
 )
 
 @Keep
 data class ProductNutritionSectionsJson(
     @SerializedName("type") val type: String,
     @SerializedName("label") val label: String,
-    @SerializedName("groups") val groups: List<ProductNutritionGroupsJson>?
+    @SerializedName("groups") val groups: List<ProductNutritionGroupsJson>?,
 )
 
 @Keep
 data class ProductNutritionGroupsJson(
-    @SerializedName("value") val groupValues: List<ProductNutritionSectionsValuesJson>
+    @SerializedName("value") val groupValues: List<ProductNutritionSectionsValuesJson>,
 )
 
 @Keep
 data class ProductNutritionSectionsValuesJson(
     @SerializedName("label") val label: String,
     @SerializedName("value") val value: String?,
-    @SerializedName("rating") val rating: String? = null
+    @SerializedName("rating") val rating: String? = null,
 )
 
 @Keep
@@ -203,7 +204,7 @@ data class ProductScoreInnitJson(
     @SerializedName("default", alternate = ["innit"]) val default: Float?,
     @SerializedName("additives") val additiveJson: List<AdditiveJson>? = emptyList(),
     @SerializedName("labels") val labelsJson: ProductInnitLabelsJson? = null,
-    @SerializedName("qualifications") val qualificationJson: List<ProductInnitQualificationJson>? = emptyList()
+    @SerializedName("qualifications") val qualificationJson: List<ProductInnitQualificationJson>? = emptyList(),
 )
 
 @Keep
@@ -214,7 +215,7 @@ data class ProductInnitKeyValueJson(
     @SerializedName("key") val key: String?,
     @SerializedName("display") val label: String?,
     @SerializedName("type") val type: String?,
-    @SerializedName("displayDetails") val displayDetails: String?
+    @SerializedName("displayDetails") val displayDetails: String?,
 )
 
 @Keep
@@ -222,7 +223,7 @@ data class ProductInnitLabelsJson(
     @SerializedName("desirable") val desirables: List<ProductInnitKeyValueJson>?,
     @SerializedName("undesirable") val undesirable: List<ProductInnitKeyValueJson>?,
     @SerializedName("avoidable") val avoidables: List<ProductInnitKeyValueJson>?,
-    @SerializedName("qualification") val qualification: List<ProductInnitKeyValueJson>?
+    @SerializedName("qualification") val qualification: List<ProductInnitKeyValueJson>?,
 )
 
 @Keep
@@ -232,25 +233,25 @@ data class AdditiveLevelJson(@SerializedName("key") val key: String?)
 data class AdditiveNameJson(
     @SerializedName("key") val key: String?,
     @SerializedName("display") val label: String?,
-    @SerializedName("code") val code: String?
+    @SerializedName("code") val code: String?,
 )
 
 @Keep
 data class AdditiveJson(
     @SerializedName("name") val nameJson: AdditiveNameJson?,
-    @SerializedName("level") val levelJson: AdditiveLevelJson?
+    @SerializedName("level") val levelJson: AdditiveLevelJson?,
 )
 
 @Keep
 data class ScoreInnitRatingJson(
     @SerializedName("key") val key: String?,
-    @SerializedName("display") val display: String?
+    @SerializedName("display") val display: String?,
 )
 
 @Keep
 data class SponsoredShopJson(
     @SerializedName("label") val label: String?,
-    @SerializedName("shopId") val shopId: String?
+    @SerializedName("shopId") val shopId: String?,
 )
 
 internal fun ProductDetailsJson.toProductJson(): ProductJson {
@@ -295,6 +296,6 @@ internal fun ProductDetailsJson.toProductJson(): ProductJson {
         standardProductScoreInnitJson = productScoreInnitDefaultJson,
         customProductScoreInnitJson = customProductScoreInnitJson,
         libelleGrammage = categories?.global?.libelleGrammage,
-        isEverydayProductAtBestPrice = isEverydayProductAtBestPrice ?: false
+        isEverydayProductAtBestPrice = isEverydayProductAtBestPrice ?: false,
     )
 }

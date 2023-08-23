@@ -3,26 +3,26 @@ package com.intermarche.moninter.core
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
-import com.intermarche.moninter.domain.order.ORDER_STATUS
-import com.intermarche.moninter.domain.order.ORDER_STATUS.ABORTED
-import com.intermarche.moninter.domain.order.ORDER_STATUS.CANCELED
-import com.intermarche.moninter.domain.order.ORDER_STATUS.CLOSED
-import com.intermarche.moninter.domain.order.ORDER_STATUS.CONTACT_STORE
-import com.intermarche.moninter.domain.order.ORDER_STATUS.CREATION_IN_PROGRESS
-import com.intermarche.moninter.domain.order.ORDER_STATUS.DELIVERED
-import com.intermarche.moninter.domain.order.ORDER_STATUS.DELIVERY_IN_PROGRESS
-import com.intermarche.moninter.domain.order.ORDER_STATUS.INCIDENT_OPEN
-import com.intermarche.moninter.domain.order.ORDER_STATUS.PENDING
-import com.intermarche.moninter.domain.order.ORDER_STATUS.PENDING_DEBIT
-import com.intermarche.moninter.domain.order.ORDER_STATUS.PENDING_DEBIT_PAYMENT
-import com.intermarche.moninter.domain.order.ORDER_STATUS.PREPARATION_IN_PROGRESS
-import com.intermarche.moninter.domain.order.ORDER_STATUS.PREPARED
-import com.intermarche.moninter.domain.order.ORDER_STATUS.REFUNDED
-import com.intermarche.moninter.domain.order.ORDER_STATUS.REFUSED
-import com.intermarche.moninter.domain.order.ORDER_STATUS.UNKNOWN
-import com.intermarche.moninter.domain.order.ORDER_STATUS.VALIDATED
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrderPlaced.Status
+import com.intermarche.moninter.domain.order.OrderStatus
+import com.intermarche.moninter.domain.order.OrderStatus.ABORTED
+import com.intermarche.moninter.domain.order.OrderStatus.CANCELED
+import com.intermarche.moninter.domain.order.OrderStatus.CLOSED
+import com.intermarche.moninter.domain.order.OrderStatus.CONTACT_STORE
+import com.intermarche.moninter.domain.order.OrderStatus.CREATION_IN_PROGRESS
+import com.intermarche.moninter.domain.order.OrderStatus.DELIVERED
+import com.intermarche.moninter.domain.order.OrderStatus.DELIVERY_IN_PROGRESS
+import com.intermarche.moninter.domain.order.OrderStatus.INCIDENT_OPEN
+import com.intermarche.moninter.domain.order.OrderStatus.PENDING
+import com.intermarche.moninter.domain.order.OrderStatus.PENDING_DEBIT
+import com.intermarche.moninter.domain.order.OrderStatus.PENDING_DEBIT_PAYMENT
+import com.intermarche.moninter.domain.order.OrderStatus.PREPARATION_IN_PROGRESS
+import com.intermarche.moninter.domain.order.OrderStatus.PREPARED
+import com.intermarche.moninter.domain.order.OrderStatus.REFUNDED
+import com.intermarche.moninter.domain.order.OrderStatus.REFUSED
+import com.intermarche.moninter.domain.order.OrderStatus.UNKNOWN
+import com.intermarche.moninter.domain.order.OrderStatus.VALIDATED
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.RemoteOrderStatusConfig
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.getRemoteItmOrderColor
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.getRemoteItmOrderLabel
@@ -37,7 +37,7 @@ import org.threeten.bp.ZonedDateTime
 
 fun OrderPlaced.toStatusLabel(remoteOrderStatusConfig: RemoteOrderStatusConfig?) = when (status) {
     Status.PENDING_VALIDATION -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(
-        Status.PENDING_VALIDATION
+        Status.PENDING_VALIDATION,
     )
         ?: getStringI18N(string.order_status_pending_validation)
     Status.CONFIRMED -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(Status.CONFIRMED)
@@ -45,7 +45,7 @@ fun OrderPlaced.toStatusLabel(remoteOrderStatusConfig: RemoteOrderStatusConfig?)
     Status.IN_PREPARATION -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(Status.IN_PREPARATION)
         ?: getStringI18N(string.order_status_in_preparation)
     Status.READY -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(Status.READY) ?: getStringI18N(
-        string.order_status_ready
+        string.order_status_ready,
     )
     Status.IN_DELIVERY -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(Status.IN_DELIVERY)
         ?: getStringI18N(string.order_status_in_delivery)
@@ -61,10 +61,10 @@ fun OrderPlaced.toStatusLabel(remoteOrderStatusConfig: RemoteOrderStatusConfig?)
 
 fun OrderPlaced.toStatusColorRes(
     androidResources: AndroidResources,
-    remoteOrderStatusConfig: RemoteOrderStatusConfig?
+    remoteOrderStatusConfig: RemoteOrderStatusConfig?,
 ) = when (status) {
     Status.PENDING_VALIDATION -> remoteOrderStatusConfig?.getRemoteItmOrderColor(
-        Status.PENDING_VALIDATION
+        Status.PENDING_VALIDATION,
     )
         ?: androidResources.getColor(R.color.warning_color)
     Status.CONFIRMED -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.CONFIRMED)
@@ -85,74 +85,74 @@ fun OrderPlaced.toStatusColorRes(
         ?: androidResources.getColor(R.color.primary)
 }
 
-fun ORDER_STATUS.toStatusLabel(
+fun OrderStatus.toStatusLabel(
     remoteOrderStatusConfig: RemoteOrderStatusConfig?,
-    resources: AndroidResources
+    resources: AndroidResources,
 ): String = when (this) {
     CREATION_IN_PROGRESS -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(CREATION_IN_PROGRESS)
         ?: resources.getString(
-            string.order_status_pending_2
+            string.order_status_pending_2,
         )
     PENDING -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(PENDING) ?: resources.getString(
-        string.order_status_pending_2
+        string.order_status_pending_2,
     )
     PENDING_DEBIT -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(PENDING_DEBIT)
         ?: resources.getString(
-            string.order_status_pending_2
+            string.order_status_pending_2,
         )
     PENDING_DEBIT_PAYMENT -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(PENDING_DEBIT_PAYMENT)
         ?: resources.getString(
-            string.order_status_pending_2
+            string.order_status_pending_2,
         )
     VALIDATED -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(VALIDATED) ?: resources.getString(
-        string.order_status_validated_2
+        string.order_status_validated_2,
     )
     PREPARATION_IN_PROGRESS -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(
-        PREPARATION_IN_PROGRESS
+        PREPARATION_IN_PROGRESS,
     ) ?: resources.getString(
-        string.order_status_preparation_in_progress
+        string.order_status_preparation_in_progress,
     )
     PREPARED -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(PREPARED) ?: resources.getString(
-        string.order_status_prepared
+        string.order_status_prepared,
     )
     DELIVERY_IN_PROGRESS -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(DELIVERY_IN_PROGRESS)
         ?: resources.getString(
-            string.order_status_delivery_in_progress
+            string.order_status_delivery_in_progress,
         )
     DELIVERED -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(DELIVERED) ?: resources.getString(
-        string.order_status_delivered
+        string.order_status_delivered,
     )
     REFUSED -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(REFUSED) ?: resources.getString(
-        string.order_status_refused
+        string.order_status_refused,
     )
     CANCELED -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(CANCELED) ?: resources.getString(
-        string.order_status_canceled
+        string.order_status_canceled,
     )
     CLOSED -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(CLOSED)
         ?: resources.getString(string.order_status_closed)
     REFUNDED -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(REFUNDED) ?: resources.getString(
-        string.order_status_refunded
+        string.order_status_refunded,
     )
     INCIDENT_OPEN -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(INCIDENT_OPEN)
         ?: resources.getString(
-            string.order_status_incident_open
+            string.order_status_incident_open,
         )
     UNKNOWN -> resources.getString(string.empty)
     ABORTED -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(ABORTED) ?: resources.getString(
-        string.order_status_refused
+        string.order_status_refused,
     )
     CONTACT_STORE -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(CONTACT_STORE)
         ?: resources.getString(
-            string.order_mkp_status_contact_store
+            string.order_mkp_status_contact_store,
         )
 }
 
-fun ORDER_STATUS.shouldShowDateIndicative(): Boolean = when (this) {
+fun OrderStatus.shouldShowDateIndicative(): Boolean = when (this) {
     VALIDATED, PREPARATION_IN_PROGRESS, PREPARED, DELIVERY_IN_PROGRESS -> true
     else -> false
 }
 
-fun ORDER_STATUS.extraWording(resources: AndroidResources): String {
+fun OrderStatus.extraWording(resources: AndroidResources): String {
     return when (this) {
         CREATION_IN_PROGRESS -> resources.getString(R.string.order_cretion_in_progress_info)
         ABORTED -> resources.getString(R.string.order_aborted_info)
@@ -160,9 +160,10 @@ fun ORDER_STATUS.extraWording(resources: AndroidResources): String {
     }
 }
 
-fun ORDER_STATUS.toStatusLabel(): Int = when (this) {
+fun OrderStatus.toStatusLabel(): Int = when (this) {
     CREATION_IN_PROGRESS, PENDING,
-    PENDING_DEBIT, PENDING_DEBIT_PAYMENT -> string.order_status_pending_2
+    PENDING_DEBIT, PENDING_DEBIT_PAYMENT,
+    -> string.order_status_pending_2
     PREPARATION_IN_PROGRESS, PREPARED -> string.order_status_prepared
     REFUSED, UNKNOWN, ABORTED -> string.order_status_refused
     VALIDATED -> string.order_status_validated_2
@@ -177,7 +178,8 @@ fun ORDER_STATUS.toStatusLabel(): Int = when (this) {
 
 fun OrderPlaced.toStatusColorRes() = when (status) {
     Status.PENDING_VALIDATION, Status.CONFIRMED,
-    Status.IN_PREPARATION, Status.IN_DELIVERY -> warningColor
+    Status.IN_PREPARATION, Status.IN_DELIVERY,
+    -> warningColor
     Status.READY, Status.DELIVERED -> positiveColor
     Status.DENIED, Status.CANCELED -> outline
     Status.CONTACT_STORE -> primary
@@ -185,34 +187,35 @@ fun OrderPlaced.toStatusColorRes() = when (status) {
 
 fun OrderPlaced.showOnHomePage(
     showDelayOnDays: Int,
-    currentDate: LocalDate = LocalDate.now()
+    currentDate: LocalDate = LocalDate.now(),
 ): Boolean = when (status) {
     Status.PENDING_VALIDATION,
     Status.CONFIRMED,
     Status.IN_PREPARATION,
     Status.READY,
-    Status.IN_DELIVERY -> true
+    Status.IN_DELIVERY,
+    -> true
     Status.DELIVERED -> deliveryDateTime?.let {
         isCurrentDateInRange(
-            numberOfDays = showDelayOnDays, dateOfReference = it, currentDate = currentDate
+            numberOfDays = showDelayOnDays, dateOfReference = it, currentDate = currentDate,
         )
     } ?: true
     Status.DENIED -> cancellationDateTime?.let {
         isCurrentDateInRange(
-            numberOfDays = showDelayOnDays, dateOfReference = it, currentDate = currentDate
+            numberOfDays = showDelayOnDays, dateOfReference = it, currentDate = currentDate,
         )
     } ?: true
     Status.CANCELED, Status.CONTACT_STORE -> isCurrentDateInRange(
         numberOfDays = showDelayOnDays,
         dateOfReference = cancellationDateTime ?: creationDateTime,
-        currentDate = currentDate
+        currentDate = currentDate,
     )
 }
 
 private fun isCurrentDateInRange(
     numberOfDays: Int,
     dateOfReference: ZonedDateTime,
-    currentDate: LocalDate
+    currentDate: LocalDate,
 ): Boolean {
     val referenceDate = dateOfReference.toLocalDate()
     val showingDeadline = referenceDate.plusDays(numberOfDays.toLong())

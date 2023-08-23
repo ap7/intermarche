@@ -33,7 +33,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
 
 class OrdersHistoryViewModelFactory(
-    val itmOrdersUseCase: ItmOrdersUseCase
+    val itmOrdersUseCase: ItmOrdersUseCase,
 ) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -44,7 +44,7 @@ class OrdersHistoryViewModelFactory(
 class OrdersHistoryViewModel(
     val itmOrdersUseCase: ItmOrdersUseCase,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     private val _ordersHistory = MutableStateFlow(OrdersHistoryUIData())
@@ -54,7 +54,7 @@ class OrdersHistoryViewModel(
         _ordersHistory.update {
             it.copy(
                 mkpEnabled = AppVariantConfig.isMkpEnabled,
-                ticketEnabled = !itmOrdersUseCase.isUserProfessional()
+                ticketEnabled = !itmOrdersUseCase.isUserProfessional(),
             )
         }
     }
@@ -65,7 +65,8 @@ class OrdersHistoryViewModel(
                 when (filter) {
                     ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters.LAST_YEAR,
                     ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters.YEAR_N_MINUS_2,
-                    ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters.YEAR_N_MINUS_3 ->
+                    ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters.YEAR_N_MINUS_3,
+                    ->
                         pos to stringRes(filter.textRes, filter.value)
                     else -> pos to stringRes(filter.textRes)
                 }
@@ -79,15 +80,17 @@ class OrdersHistoryViewModel(
                     .values()[_ordersHistory.value.temporalityPosSelected]
             val request = if (currentTimeSelected.isMonth) {
                 itmOrdersUseCase.getItmOrdersForSelectedMonths(currentTimeSelected.value)
-            } else itmOrdersUseCase.getItmOrdersForSelectedYear(currentTimeSelected.value)
+            } else {
+                itmOrdersUseCase.getItmOrdersForSelectedYear(currentTimeSelected.value)
+            }
             runSuspendCatching {
                 val listOrders = request.await()
                 itmOrdersLoaded(listOrders, currentTimeSelected)
             }.onFailure {
                 _ordersHistory.value = _ordersHistory.value.copy(
                     listOrders = State.Error(
-                        it
-                    )
+                        it,
+                    ),
                 )
             }
         }
@@ -96,7 +99,7 @@ class OrdersHistoryViewModel(
     @VisibleForTesting
     fun itmOrdersLoaded(
         orders: List<OrderPlaced>,
-        time: ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters
+        time: ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters,
     ) {
         viewModelScope.launch(backgroundDispatcher) {
             val emptyStateWording = if (time.isMonth) {
@@ -111,19 +114,21 @@ class OrdersHistoryViewModel(
                             createUiState(order)
                         }.partition {
                             it.order.isActive
-                        }
-                    )
+                        },
+                    ),
                 ),
                 temporality = listTemporality,
-                emptyStateWording = emptyStateWording
+                emptyStateWording = emptyStateWording,
             )
         }
     }
 
     @VisibleForTesting
     fun createOrdersSections(
-        pair: Pair<List<OrderItmUIData>,
-            List<OrderItmUIData>>
+        pair: Pair<
+            List<OrderItmUIData>,
+            List<OrderItmUIData>,
+            >,
     ): List<OrderItmSegmentUIData> {
         val list: ArrayList<OrderItmSegmentUIData> = arrayListOf()
         if (pair.first.isNotEmpty()) {
@@ -140,26 +145,26 @@ class OrdersHistoryViewModel(
         CellOrderDataUi(
             Pair(
                 getOrderStatusType(order),
-                LabelHolder.StringData(order.toStatusLabel(null))
+                LabelHolder.StringData(order.toStatusLabel(null)),
             ),
             order.store?.city ?: "",
             order.creationDateTime.format(
                 DateFormatter.ticketsDateFormatter.withLocale(
-                    countryLocale
-                )
+                    countryLocale,
+                ),
             ).capitalize(),
             order.creationDateTime.format(
                 DateFormatter.ticketsTimeFormatter.withLocale(
-                    countryLocale
-                )
+                    countryLocale,
+                ),
             ).capitalize(),
             order.orderNumber,
             order.itemCount,
             PriceFormatter.format(price = order.totalPaid ?: 0.0),
             false,
-            order.store?.model ?: ""
+            order.store?.model ?: "",
         ),
-        order
+        order,
     )
 
     @VisibleForTesting
@@ -169,7 +174,8 @@ class OrdersHistoryViewModel(
                 CellOrderStatusType.ERROR
             }
             OrderPlaced.Status.IN_PREPARATION, OrderPlaced.Status.IN_DELIVERY,
-            OrderPlaced.Status.CONFIRMED -> {
+            OrderPlaced.Status.CONFIRMED,
+            -> {
                 CellOrderStatusType.WARNING
             }
             OrderPlaced.Status.CANCELED -> {
@@ -185,7 +191,7 @@ class OrdersHistoryViewModel(
             if (pos != _ordersHistory.value.temporalityPosSelected) {
                 _ordersHistory.value = _ordersHistory.value.copy(
                     listOrders = loading(),
-                    temporalityPosSelected = pos
+                    temporalityPosSelected = pos,
                 )
                 getItmOrders()
             }
@@ -194,7 +200,7 @@ class OrdersHistoryViewModel(
 
     fun updateStartingPage(
         redirection: OrdersRedirectionType,
-        mkpEnabled: Boolean = AppVariantConfig.isMkpEnabled
+        mkpEnabled: Boolean = AppVariantConfig.isMkpEnabled,
     ) {
         viewModelScope.launch(backgroundDispatcher) {
             val ticketEnabled = !itmOrdersUseCase.isUserProfessional()
@@ -202,11 +208,12 @@ class OrdersHistoryViewModel(
                 OrdersRedirectionType.RECEIPTS -> if (ticketEnabled) 1 else 0
                 OrdersRedirectionType.MKP -> if (mkpEnabled) if (ticketEnabled) 2 else 1 else 0
                 OrdersRedirectionType.ORDERS,
-                OrdersRedirectionType.NONE -> 0
+                OrdersRedirectionType.NONE,
+                -> 0
             }
             if (index > 0) {
                 _ordersHistory.value = _ordersHistory.value.copy(
-                    currentPagerIndex = index
+                    currentPagerIndex = index,
                 )
             }
         }
@@ -215,12 +222,12 @@ class OrdersHistoryViewModel(
 
 data class OrderItmUIData(
     val uiData: CellOrderDataUi,
-    val order: OrderPlaced
+    val order: OrderPlaced,
 )
 
 data class OrderItmSegmentUIData(
     val titleRes: Int,
-    val orderUi: List<OrderItmUIData>
+    val orderUi: List<OrderItmUIData>,
 )
 
 data class OrdersHistoryUIData(
@@ -230,5 +237,5 @@ data class OrdersHistoryUIData(
     val listOrders: State<List<OrderItmSegmentUIData>> = loading(),
     val temporality: List<Pair<Int, LabelHolder>> = emptyList(),
     val temporalityPosSelected: Int = 0,
-    val emptyStateWording: LabelHolder = stringRes(R.string.account_orders_no_history_main_text)
+    val emptyStateWording: LabelHolder = stringRes(R.string.account_orders_no_history_main_text),
 )

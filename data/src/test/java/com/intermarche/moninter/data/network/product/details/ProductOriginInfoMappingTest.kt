@@ -22,8 +22,8 @@ class ProductOriginInfoMappingTest {
                     "test8" to "test",
                     "test9" to "test",
                     "test10" to "test",
-                )
-            )
+                ),
+            ),
         )
         Truth.assertThat(productDetailsJson.toDomain(emptyList()).origin).isEqualTo(
             mapOf(
@@ -36,8 +36,8 @@ class ProductOriginInfoMappingTest {
                 "test7" to "test",
                 "test8" to "test",
                 "test9" to "test",
-                "test10" to "test"
-            )
+                "test10" to "test",
+            ),
         )
     }
 }

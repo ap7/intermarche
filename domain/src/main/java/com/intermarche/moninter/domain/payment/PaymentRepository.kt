@@ -10,6 +10,6 @@ interface PaymentRepository {
 data class OrderValidationResponse(
     @SerializedName(
         "numeroCommande",
-        alternate = ["id"]
-    ) val commandId: String
+        alternate = ["id"],
+    ) val commandId: String,
 )

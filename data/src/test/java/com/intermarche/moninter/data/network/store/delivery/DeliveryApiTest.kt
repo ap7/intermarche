@@ -37,7 +37,7 @@ class DeliveryApiTest {
             TestResourceMockResponseParse.createDefaultMockResponse(
                 request = request,
                 fileName = "delivery_eligibility.json",
-                pathMatcher = "delivery/v1/stores/storeId/addresses/eligibility"
+                pathMatcher = "delivery/v1/stores/storeId/addresses/eligibility",
             )
         }
         // When
@@ -53,5 +53,5 @@ class DeliveryApiTest {
 }
 
 private val anyRequestBody = PdvAddressesEligibilityRequestJson(
-    addresses = listOf(AddressInfoJson(id = 1, longitude = 0.0, latitude = 1.0))
+    addresses = listOf(AddressInfoJson(id = 1, longitude = 0.0, latitude = 1.0)),
 )

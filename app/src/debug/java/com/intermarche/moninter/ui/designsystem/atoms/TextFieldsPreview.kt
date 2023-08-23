@@ -22,18 +22,18 @@ import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 fun PresentFilledTextFields() {
     Column(
         verticalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier.background(color = ItmColors.white)
+        modifier = Modifier.background(color = ItmColors.white),
     ) {
         ItmFilledTextField(
             value = "",
             onValueChange = {},
-            labelString = "Label"
+            labelString = "Label",
         )
 
         ItmFilledTextField(
             value = "Hello",
             onValueChange = {},
-            labelString = "Label"
+            labelString = "Label",
         )
 
         ItmFilledTextField(
@@ -41,7 +41,7 @@ fun PresentFilledTextFields() {
             onValueChange = {},
             labelString = "Label",
             isError = true,
-            errorMessageString = "Error Message"
+            errorMessageString = "Error Message",
         )
 
         ItmFilledTextField(
@@ -49,35 +49,35 @@ fun PresentFilledTextFields() {
             onValueChange = {},
             labelString = "Label",
             isError = true,
-            errorMessageString = "Error Message"
+            errorMessageString = "Error Message",
         )
 
         ItmFilledTextField(
             value = "",
             onValueChange = {},
             labelString = "Label",
-            enabled = false
+            enabled = false,
         )
 
         ItmFilledTextField(
             value = "Hello",
             onValueChange = {},
             labelString = "Label",
-            enabled = false
+            enabled = false,
         )
 
         ItmFilledTextField(
             value = "",
             onValueChange = {},
             labelString = "Label",
-            helpTextString = "Help text"
+            helpTextString = "Help text",
         )
 
         ItmFilledTextField(
             value = "",
             onValueChange = {},
             labelString = "Label",
-            maxChars = 20
+            maxChars = 20,
         )
     }
 }
@@ -86,18 +86,18 @@ fun PresentFilledTextFields() {
 fun PresentOutlinedTextFields() {
     Column(
         verticalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier.background(color = ItmColors.white)
+        modifier = Modifier.background(color = ItmColors.white),
     ) {
         ItmOutlinedTextField(
             value = "",
             onValueChange = {},
-            labelString = "Label"
+            labelString = "Label",
         )
 
         ItmOutlinedTextField(
             value = "Hello",
             onValueChange = {},
-            labelString = "Label"
+            labelString = "Label",
         )
 
         ItmOutlinedTextField(
@@ -105,7 +105,7 @@ fun PresentOutlinedTextFields() {
             onValueChange = {},
             labelString = "Label",
             isError = true,
-            errorMessageString = "Error Message"
+            errorMessageString = "Error Message",
         )
 
         ItmOutlinedTextField(
@@ -113,7 +113,7 @@ fun PresentOutlinedTextFields() {
             onValueChange = {},
             labelString = "Label",
             isError = true,
-            errorMessageString = "Error Message"
+            errorMessageString = "Error Message",
         )
 
         var selectedOption by remember { mutableStateOf(0) }
@@ -121,39 +121,39 @@ fun PresentOutlinedTextFields() {
             options = listOf(
                 0 to LabelHolder.StringData("Choix 1"),
                 1 to LabelHolder.StringData("Choix 2"),
-                2 to LabelHolder.StringData("Choix 3")
+                2 to LabelHolder.StringData("Choix 3"),
             ),
             selectedOption = selectedOption,
             onSelectOption = { selectedOption = it },
-            labelString = "Label"
+            labelString = "Label",
         )
 
         ItmOutlinedTextField(
             value = "",
             onValueChange = {},
             labelString = "Label",
-            enabled = false
+            enabled = false,
         )
 
         ItmOutlinedTextField(
             value = "Hello",
             onValueChange = {},
             labelString = "Label",
-            enabled = false
+            enabled = false,
         )
 
         ItmOutlinedTextField(
             value = "",
             onValueChange = {},
             labelString = "Label",
-            helpTextString = "Help text"
+            helpTextString = "Help text",
         )
 
         ItmOutlinedTextField(
             value = "",
             onValueChange = {},
             labelString = "Label",
-            maxChars = 20
+            maxChars = 20,
         )
     }
 }

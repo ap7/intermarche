@@ -4,7 +4,7 @@ import androidx.annotation.Keep
 
 @Keep
 data class GameSessions(
-    val sessions: List<GameSession>
+    val sessions: List<GameSession>,
 )
 
 @Keep
@@ -16,7 +16,7 @@ data class GameSession(
 
 @Keep
 data class GameSessionChance(
-    val chanceId: Int
+    val chanceId: Int,
 )
 
 @Keep

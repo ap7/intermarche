@@ -8,7 +8,6 @@ import com.intermarche.moninter.data.network.cart.newcart.EventJson.ProductSubst
 import com.intermarche.moninter.data.network.cart.newcart.EventJson.QuantityEventJson
 import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartRequestJson
 import com.intermarche.moninter.data.network.product.Data
-import com.intermarche.moninter.data.network.store.Data as StoreData
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -43,7 +42,6 @@ import com.intermarche.moninter.utils.times
 import com.intermarche.moninter.utils.twice
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
-import java.util.concurrent.TimeUnit.MILLISECONDS
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -56,6 +54,8 @@ import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoInteractions
 import org.mockito.Mockito.verifyNoMoreInteractions
 import org.mockito.junit.MockitoJUnitRunner
+import java.util.concurrent.TimeUnit.MILLISECONDS
+import com.intermarche.moninter.data.network.store.Data as StoreData
 
 @RunWith(MockitoJUnitRunner::class)
 class NetworkShoppingCartSyncerTest {
@@ -92,7 +92,7 @@ class NetworkShoppingCartSyncerTest {
             networkInfoStream,
             onlinePreferences,
             gson = mock(),
-            trackingContextCollector = trackingProvider
+            trackingContextCollector = trackingProvider,
         )
     }
 
@@ -120,7 +120,7 @@ class NetworkShoppingCartSyncerTest {
             listOf(productData.puProduct.toSnapshotItem()),
             true,
             1.0,
-            null
+            null,
         )
         val events = listOf(
             CartEvent(
@@ -135,16 +135,16 @@ class NetworkShoppingCartSyncerTest {
                 comment = "",
                 itemId = "itemId",
                 itemParentId = "",
-                catalog = PDV
-            )
+                catalog = PDV,
+            ),
         )
         given(shoppingCartRepository.getElementsForSync(true)).willReturn(
-            Single.just(ElementsForSync(cartSnapshot, events))
+            Single.just(ElementsForSync(cartSnapshot, events)),
         )
         given(cartApi.synchronizeCart(any(), any(), any(), any(), any(), any())).willReturn(
             Single.just(
-                shoppingCartData.responseCart1
-            )
+                shoppingCartData.responseCart1,
+            ),
         )
         given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("account"))
 
@@ -171,7 +171,7 @@ class NetworkShoppingCartSyncerTest {
             eq(events),
             argThat<FilledSynchronizedItems> { it.carts?.get(0)?.numberItems == shoppingCartData.responseCart1.numberItems },
             eq(true),
-            ArgumentMatchers.isNull()
+            ArgumentMatchers.isNull(),
         )
         verify(trackingProvider).generateTrackingData(originType = OriginType.AddToBasket)
         verify(trackingProvider).recycle()
@@ -188,7 +188,7 @@ class NetworkShoppingCartSyncerTest {
             listOf(productData.puProduct.toSnapshotItem()),
             true,
             1.0,
-            null
+            null,
         )
 
         val events = listOf(
@@ -201,16 +201,16 @@ class NetworkShoppingCartSyncerTest {
                 true,
                 eventDate,
                 QUANTITY,
-                comment = ""
-            )
+                comment = "",
+            ),
         )
         given(shoppingCartRepository.getElementsForSync(false)).willReturn(
-            Single.just(ElementsForSync(cartSnapshot, events))
+            Single.just(ElementsForSync(cartSnapshot, events)),
         )
         given(cartApi.synchronizeCart(any(), any(), any(), any(), any(), any())).willReturn(
             Single.just(
-                shoppingCartData.responseCart1
-            )
+                shoppingCartData.responseCart1,
+            ),
         )
 
         // When
@@ -219,14 +219,15 @@ class NetworkShoppingCartSyncerTest {
 
         // Then
         verify(cartApi).synchronizeCart(
-            eq(store.id), any(),
+            eq(store.id),
+            any(),
             argThat {
                 it.events.size == 1 &&
                     (it.events[0] as QuantityEventJson).modificationDate > lastSyncDate // At all cost, make sure the event date is not inferior to last sync date (or it will be ignored)
             },
             any(),
             any(),
-            any()
+            any(),
         )
         verify(trackingProvider).generateTrackingData(originType = OriginType.AddToBasket)
         verify(trackingProvider).recycle()
@@ -240,7 +241,7 @@ class NetworkShoppingCartSyncerTest {
             listOf(productData.puProduct.toSnapshotItem()),
             true,
             1.0,
-            null
+            null,
         )
         val events = listOf(
             CartEvent(
@@ -252,7 +253,7 @@ class NetworkShoppingCartSyncerTest {
                 true,
                 now(),
                 QUANTITY,
-                comment = ""
+                comment = "",
             ),
             CartEvent(
                 1,
@@ -263,20 +264,20 @@ class NetworkShoppingCartSyncerTest {
                 true,
                 now(),
                 QUANTITY,
-                comment = ""
-            )
+                comment = "",
+            ),
         )
         given(onlinePreferences.getAuthProfile()).willReturn(
-            AuthProfile("accountId")
+            AuthProfile("accountId"),
         )
         given(shoppingCartRepository.getElementsForSync(true)).willReturn(
             Single.timer(
                 500,
-                MILLISECONDS
-            ).map { ElementsForSync(cartSnapshot, events) }
+                MILLISECONDS,
+            ).map { ElementsForSync(cartSnapshot, events) },
         )
         given(cartApi.synchronizeCart(any(), any(), any(), any(), any(), any())).willReturn(
-            Single.just(shoppingCartData.responseCart1)
+            Single.just(shoppingCartData.responseCart1),
         )
 
         // When
@@ -289,13 +290,14 @@ class NetworkShoppingCartSyncerTest {
 
         // Then
         verify(cartApi, once()).synchronizeCart(
-            eq(store.id), any(),
+            eq(store.id),
+            any(),
             argThat {
                 it.events.size == 2
             },
             any(),
             any(),
-            any()
+            any(),
         )
 
         verify(shoppingCartRepository, times(5)).getElementsForSync(true)
@@ -311,7 +313,7 @@ class NetworkShoppingCartSyncerTest {
             listOf(productData.puProduct.toSnapshotItem()),
             true,
             1.0,
-            null
+            null,
         )
         val events1 = listOf(
             CartEvent(
@@ -324,8 +326,8 @@ class NetworkShoppingCartSyncerTest {
                 now(),
                 QUANTITY,
                 comment = "",
-                itemId = "itemId1"
-            )
+                itemId = "itemId1",
+            ),
         )
         val events2 = listOf(
             CartEvent(
@@ -338,21 +340,21 @@ class NetworkShoppingCartSyncerTest {
                 now(),
                 QUANTITY,
                 comment = "",
-                itemId = "itemId2"
-            )
+                itemId = "itemId2",
+            ),
         )
         given(shoppingCartRepository.getElementsForSync(false)).willReturn(
             // First call
             Single.just(ElementsForSync(cartSnapshot, events1)),
 
             // Second call
-            Single.just(ElementsForSync(cartSnapshot, events2))
+            Single.just(ElementsForSync(cartSnapshot, events2)),
         )
 
         given(cartApi.synchronizeCart(any(), any(), any(), any(), any(), any())).willReturn(
             // Each call will take very long time to terminate
             Single.timer(500, MILLISECONDS)
-                .map { shoppingCartData.responseCart1 }
+                .map { shoppingCartData.responseCart1 },
         )
 
         // When
@@ -364,25 +366,27 @@ class NetworkShoppingCartSyncerTest {
         // Then
         inOrder(cartApi, shoppingCartRepository) {
             verify(cartApi, once()).synchronizeCart(
-                eq(store.id), any(),
+                eq(store.id),
+                any(),
                 argThat { request ->
                     request.events.size == 1 && request.events[0].let { it is QuantityEventJson && it.itemId == "itemId1" }
                 },
                 any(),
                 any(),
-                any()
+                any(),
             )
 
             // ! This one will be aborted ! (so never())
 
             verify(cartApi, once()).synchronizeCart(
-                eq(store.id), any(),
+                eq(store.id),
+                any(),
                 argThat { request ->
                     request.events.size == 1 && request.events[0].let { it is QuantityEventJson && it.itemId == "itemId2" }
                 },
                 any(),
                 any(),
-                any()
+                any(),
             )
         }
         verify(trackingProvider, twice()).generateTrackingData(originType = OriginType.AddToBasket)
@@ -397,7 +401,7 @@ class NetworkShoppingCartSyncerTest {
             listOf(productData.puProduct.toSnapshotItem()),
             true,
             1.0,
-            null
+            null,
         )
         val events1 = listOf(
             CartEvent(
@@ -410,8 +414,8 @@ class NetworkShoppingCartSyncerTest {
                 now(),
                 QUANTITY,
                 comment = "",
-                itemId = "itemId1"
-            )
+                itemId = "itemId1",
+            ),
         )
         val events2 = listOf(
             CartEvent(
@@ -424,24 +428,24 @@ class NetworkShoppingCartSyncerTest {
                 now(),
                 QUANTITY,
                 comment = "",
-                itemId = "itemId2"
-            )
+                itemId = "itemId2",
+            ),
         )
         given(onlinePreferences.getAuthProfile()).willReturn(
-            AuthProfile("accountId")
+            AuthProfile("accountId"),
         )
         given(shoppingCartRepository.getElementsForSync(true)).willReturn(
             // First call
             Single.just(ElementsForSync(cartSnapshot, events1)),
 
             // Second call
-            Single.just(ElementsForSync(cartSnapshot, events2))
+            Single.just(ElementsForSync(cartSnapshot, events2)),
         )
 
         given(cartApi.synchronizeCart(any(), any(), any(), any(), any(), any())).willReturn(
             // Each call will take very long time to terminate
             Single.timer(500, MILLISECONDS)
-                .map { shoppingCartData.responseCart1 }
+                .map { shoppingCartData.responseCart1 },
         )
 
         // When
@@ -453,23 +457,25 @@ class NetworkShoppingCartSyncerTest {
         // Then
         inOrder(cartApi, shoppingCartRepository) {
             verify(cartApi, once()).synchronizeCart(
-                eq(store.id), any(),
+                eq(store.id),
+                any(),
                 argThat { request ->
                     request.events.size == 1 && request.events[0].let { it is QuantityEventJson && it.itemId == "itemId1" }
                 },
                 any(),
                 any(),
-                any()
+                any(),
             )
 
             verify(cartApi, once()).synchronizeCart(
-                eq(store.id), any(),
+                eq(store.id),
+                any(),
                 argThat { request ->
                     request.events.size == 1 && request.events[0].let { it is QuantityEventJson && it.itemId == "itemId2" }
                 },
                 any(),
                 any(),
-                any()
+                any(),
             )
         }
         verify(trackingProvider, twice()).generateTrackingData(originType = OriginType.AddToBasket)
@@ -487,7 +493,7 @@ class NetworkShoppingCartSyncerTest {
             any(),
             any<FilledSynchronizedItems>(),
             any(),
-            ArgumentMatchers.isNull()
+            ArgumentMatchers.isNull(),
         )
     }
 
@@ -498,8 +504,8 @@ class NetworkShoppingCartSyncerTest {
         given(
             sharedPreferences.getBoolean(
                 FeatureFlippingConfig.getAdvantagesCartId(),
-                false
-            )
+                false,
+            ),
         ).willReturn(true)
         val totalDiscount = 3.50
         val totalLoyaltyBenefit = 4.08
@@ -508,7 +514,7 @@ class NetworkShoppingCartSyncerTest {
             listOf(productData.puProduct.toSnapshotItem()),
             true,
             1.0,
-            null
+            null,
         )
         val events = listOf(
             CartEvent(
@@ -521,7 +527,7 @@ class NetworkShoppingCartSyncerTest {
                 now(),
                 QUANTITY,
                 comment = "",
-                itemId = "itemId1"
+                itemId = "itemId1",
             ),
             CartEvent(
                 1,
@@ -533,12 +539,12 @@ class NetworkShoppingCartSyncerTest {
                 now(),
                 QUANTITY,
                 comment = "",
-                itemId = "itemId2"
-            )
+                itemId = "itemId2",
+            ),
         )
         given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("account"))
         given(shoppingCartRepository.getElementsForSync(true)).willReturn(
-            Single.just(ElementsForSync(cartSnapshot, events))
+            Single.just(ElementsForSync(cartSnapshot, events)),
         )
         given(cartApi.synchronizeCart(any(), any(), any(), any(), any(), any())).willReturn(
             Single.just(
@@ -548,10 +554,10 @@ class NetworkShoppingCartSyncerTest {
                         totalLoyaltyBenefit,
                         "SUCCESS",
                         "SUCCESS",
-                        emptyList()
-                    )
-                )
-            )
+                        emptyList(),
+                    ),
+                ),
+            ),
         )
 
         // When
@@ -565,7 +571,7 @@ class NetworkShoppingCartSyncerTest {
             .assertValue { it is FilledSynchronizedItems && it.totalLoyaltyCardBenefit == totalLoyaltyBenefit }
             .assertValue {
                 it is FilledSynchronizedItems && it.carts?.get(0)?.items?.size == shoppingCartData.responseCart1.carts?.get(
-                    0
+                    0,
                 )?.products?.size
             }
 
@@ -579,7 +585,7 @@ class NetworkShoppingCartSyncerTest {
             },
             any(),
             any(),
-            any()
+            any(),
         )
         verify(shoppingCartRepository, atMost(1)).getElementsForSync(true)
         verify(trackingProvider).generateTrackingData(originType = OriginType.AddToBasket)
@@ -594,7 +600,7 @@ class NetworkShoppingCartSyncerTest {
             listOf(productData.puProduct.toSnapshotItem()),
             true,
             1.0,
-            null
+            null,
         )
         val events = listOf(
             CartEvent(
@@ -607,19 +613,19 @@ class NetworkShoppingCartSyncerTest {
                 now(),
                 QUANTITY,
                 comment = "",
-                itemId = "itemId1"
-            )
+                itemId = "itemId1",
+            ),
         )
         given(onlinePreferences.getAuthProfile()).willReturn(
-            AuthProfile("accountId")
+            AuthProfile("accountId"),
         )
         given(shoppingCartRepository.getElementsForSync(true)).willReturn(
-            Single.just(ElementsForSync(cartSnapshot, events))
+            Single.just(ElementsForSync(cartSnapshot, events)),
         )
         given(cartApi.synchronizeCart(any(), any(), any(), any(), any(), any())).willReturn(
             Single.just(
-                shoppingCartData.responseCart1
-            )
+                shoppingCartData.responseCart1,
+            ),
         )
 
         // When
@@ -632,7 +638,7 @@ class NetworkShoppingCartSyncerTest {
             any(),
             any<FilledSynchronizedItems>(),
             any(),
-            ArgumentMatchers.isNull()
+            ArgumentMatchers.isNull(),
         )
         verify(trackingProvider).generateTrackingData(originType = OriginType.AddToBasket)
         verify(trackingProvider).recycle()
@@ -646,7 +652,7 @@ class NetworkShoppingCartSyncerTest {
             listOf(productData.puProduct.toSnapshotItem()),
             true,
             1.0,
-            null
+            null,
         )
         val events = listOf(
             CartEvent(
@@ -658,16 +664,16 @@ class NetworkShoppingCartSyncerTest {
                 true,
                 now(),
                 QUANTITY,
-                comment = ""
-            )
+                comment = "",
+            ),
         )
         given(shoppingCartRepository.getElementsForSync(false)).willReturn(
-            Single.just(ElementsForSync(cartSnapshot, events))
+            Single.just(ElementsForSync(cartSnapshot, events)),
         )
         given(cartApi.synchronizeCart(any(), any(), any(), any(), any(), any())).willReturn(
             Single.just(
-                shoppingCartData.responseCart1
-            )
+                shoppingCartData.responseCart1,
+            ),
         )
 
         // When
@@ -680,7 +686,7 @@ class NetworkShoppingCartSyncerTest {
             any(),
             any<FilledSynchronizedItems>(),
             any(),
-            ArgumentMatchers.isNull()
+            ArgumentMatchers.isNull(),
         )
         verify(trackingProvider).generateTrackingData(originType = OriginType.AddToBasket)
         verify(trackingProvider).recycle()
@@ -703,7 +709,7 @@ class NetworkShoppingCartSyncerTest {
     fun should_send_an_event_without_quantity_when_it_is_substitution() {
         // Given
         given(onlinePreferences.getAuthProfile()).willReturn(
-            AuthProfile("accountId")
+            AuthProfile("accountId"),
         )
         given(shoppingCartRepository.getElementsForSync(true)).willReturn(
             Single.just(
@@ -719,16 +725,16 @@ class NetworkShoppingCartSyncerTest {
                             false,
                             now(),
                             SUBSTITUTION,
-                            comment = ""
-                        )
-                    )
-                )
-            )
+                            comment = "",
+                        ),
+                    ),
+                ),
+            ),
         )
         given(cartApi.synchronizeCart(any(), any(), any(), any(), any(), any())).willReturn(
             Single.just(
-                shoppingCartData.responseCart1
-            )
+                shoppingCartData.responseCart1,
+            ),
         )
 
         // When
@@ -754,5 +760,5 @@ private fun Product.toSnapshotItem() = SnapshotItem(
     acceptSubstitution = true,
     quantity = 1,
     price = 7.43,
-    comment = ""
+    comment = "",
 )

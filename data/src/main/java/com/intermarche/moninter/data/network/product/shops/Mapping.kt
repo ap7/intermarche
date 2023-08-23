@@ -20,7 +20,7 @@ fun ShopLightJson.toHomeShop() = HomeShop(
     shopId = shopId,
     title = title,
     description = if (description.isNullOrBlank()) null else description,
-    images = ShopImages(imageUrls?.shopMain, imageUrls?.shopHeader)
+    images = ShopImages(imageUrls?.shopMain, imageUrls?.shopHeader),
 )
 
 fun ShopJson.toShop(imageUrl: String?, scoreLevels: List<ScoreLevel>) = Shop(
@@ -30,11 +30,11 @@ fun ShopJson.toShop(imageUrl: String?, scoreLevels: List<ScoreLevel>) = Shop(
     categories = categories.map { it.toCategory() },
     defaultCategoryProducts = defaultCategoryProducts.toProducts(
         withFilter = true,
-        scoreLevels = scoreLevels
+        scoreLevels = scoreLevels,
     ),
     images = ShopImg(imageUrls?.shopMain, imageUrls?.shopHeader),
     prospectusIdAssociated = this.prospectusIdAssociated?.toLongOrNull(),
-    campaignDesignation = campaignDesignation
+    campaignDesignation = campaignDesignation,
 )
 
 fun ShopJson.CategoryLightJson.toCategory() =
@@ -44,7 +44,7 @@ fun ShopJson.CategoryJson.toProductList(
     newTotalCountProduct: Int = 0,
     currentPage: Int = 0,
     withFilter: Boolean = false,
-    scoreLevels: List<ScoreLevel> = emptyList()
+    scoreLevels: List<ScoreLevel> = emptyList(),
 ) =
     ProductList(
         totalCount = metadata?.totalProductCount ?: newTotalCountProduct,
@@ -53,14 +53,14 @@ fun ShopJson.CategoryJson.toProductList(
         products = products?.toProducts(withFilter, scoreLevels = scoreLevels)
             ?: emptyList(),
         filters = filters?.mapNotNull { it.toFilter() } ?: emptyList(),
-        containsAlcohol = false
+        containsAlcohol = false,
     )
 
 fun ShopGaleriesJson.toGalleries(): HomeGalleries {
     return HomeGalleries(
         promoGallery = galleries.firstOrNull { it.id == PROMOTIONS.idName }
             ?.toGallery(),
-        homeGallery = galleries.firstOrNull { it.id == HOME.idName }?.toGallery()
+        homeGallery = galleries.firstOrNull { it.id == HOME.idName }?.toGallery(),
     )
 }
 
@@ -69,5 +69,5 @@ fun ShopGalleryJson.toGallery() = Gallery(
     title = title,
     text = text,
     imageUrl = imageUrl ?: "",
-    shops = shops?.map { it.toHomeShop() } ?: emptyList()
+    shops = shops?.map { it.toHomeShop() } ?: emptyList(),
 )

@@ -61,7 +61,7 @@ class ProductShelvesActivity :
         tagContext.updatePageCategory(parentCategory)
         tagManager.tagEvent(
             appellant = getString(R.string.interaction_show_rayon),
-            eventLabel = parentCategory.name
+            eventLabel = parentCategory.name,
         )
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         title = parentCategory.name
@@ -70,7 +70,7 @@ class ProductShelvesActivity :
             MonInterTheme {
                 CompositionLocalProvider(
                     LocalImpressionState provides rememberDefaultImpressionState(),
-                    LocalTagManager provides tagManager
+                    LocalTagManager provides tagManager,
                 ) {
                     val state = viewModel.state.collectAsStateWithLifecycle()
                     with(state.value) {
@@ -81,17 +81,17 @@ class ProductShelvesActivity :
                             if (this.categories.isEmpty()) {
                                 Box(
                                     modifier = Modifier.fillMaxSize(),
-                                    contentAlignment = Alignment.Center
+                                    contentAlignment = Alignment.Center,
                                 ) {
                                     TextSubtitle(
-                                        labelRes = R.string.universes_empty
+                                        labelRes = R.string.universes_empty,
                                     )
                                 }
                             } else {
                                 ShelvesContentCompose(
                                     uiData = this,
                                     onClick = ::handleCategoryClicked,
-                                    onNavigationTileClick = ::handleNavigationTileClicked
+                                    onNavigationTileClick = ::handleNavigationTileClicked,
                                 )
                             }
                         }
@@ -125,7 +125,7 @@ class ProductShelvesActivity :
         tagContext.updatePageSubCategory(category.name)
         tagManager.tagEvent(
             appellant = getString(R.string.interaction_show_rayon_details),
-            eventLabel = category.name
+            eventLabel = category.name,
         )
         goTo(ProductFamiliesActivity.createIntent(this, category, parentCategory))
     }

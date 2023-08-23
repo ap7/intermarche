@@ -10,7 +10,7 @@ class StoreMarkerBitmapDescriptorFactoryLoader(val context: Context) {
 
     private val cache = SparseArray<BitmapDescriptor>()
     fun get(
-        vectorDrawable: Int
+        vectorDrawable: Int,
     ): BitmapDescriptor {
         return cache[vectorDrawable]
             ?: BitmapDescriptorFactory.fromBitmap(context.loadVectorDrawable(vectorDrawable))

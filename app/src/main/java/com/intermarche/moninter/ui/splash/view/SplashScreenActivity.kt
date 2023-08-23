@@ -32,9 +32,11 @@ class SplashScreenActivity :
                 R.string.app_version_debug,
                 BuildConfig.BUILD_TYPE,
                 BuildConfig.HEADER_VERSION,
-                BuildConfig.VERSION_CODE.toString()
+                BuildConfig.VERSION_CODE.toString(),
             )
-        } else resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
+        } else {
+            resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
+        }
         lifecycleScope.launch {
             viewModel.doSplashScreen()
         }

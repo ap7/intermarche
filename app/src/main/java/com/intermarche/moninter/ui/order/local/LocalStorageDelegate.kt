@@ -17,7 +17,7 @@ class LocalStorageDelegateImpl(private val context: Context) : LocalStorageDeleg
     @WorkerThread
     override fun saveInvoiceFile(
         fileName: String,
-        inputStream: InputStream
+        inputStream: InputStream,
     ): Uri {
         val file = safeCreateFile(File(context.cacheDir, SHARED_CACHE_DIR), fileName)
         inputStream.use { input ->
@@ -28,7 +28,7 @@ class LocalStorageDelegateImpl(private val context: Context) : LocalStorageDeleg
         return FileProvider.getUriForFile(
             context,
             "${BuildConfig.APPLICATION_ID}.LocalFileProvider",
-            file
+            file,
         )
     }
 

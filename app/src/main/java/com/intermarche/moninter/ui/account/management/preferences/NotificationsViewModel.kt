@@ -38,7 +38,7 @@ class NotificationsViewModel(
     private val getOptInsUseCase: GetOptInsUseCase,
     private val updateOptInsUseCase: UpdateOptInsUseCase,
     val notificationManager: MobileNotificationsManager,
-    val tagManager: TagManager
+    val tagManager: TagManager,
 ) : ViewModel(), DefaultLifecycleObserver {
 
     val onNotificationPrefsChanged: MutableLiveData<Boolean> = MutableLiveData()
@@ -95,8 +95,8 @@ class NotificationsViewModel(
                     onUserOptinsChangedFromUI()
                 },
                 tagManager = tagManager,
-                eventName = INTERACTION_CONSENTEMENT_COMMUNICATION
-            )
+                eventName = INTERACTION_CONSENTEMENT_COMMUNICATION,
+            ),
         )
         optOutNavigationModel.set(
             CheckBoxWithFoldViewModel(
@@ -106,8 +106,8 @@ class NotificationsViewModel(
                     onUserOptinsChangedFromUI()
                 },
                 tagManager = tagManager,
-                eventName = INTERACTION_CONSENTEMENT_NAVIGATION
-            )
+                eventName = INTERACTION_CONSENTEMENT_NAVIGATION,
+            ),
         )
         optOutPubModel.set(
             CheckBoxWithFoldViewModel(
@@ -117,8 +117,8 @@ class NotificationsViewModel(
                     onUserOptinsChangedFromUI()
                 },
                 tagManager = tagManager,
-                eventName = INTERACTION_CONSENTEMENT_CIBLAGE_PUB
-            )
+                eventName = INTERACTION_CONSENTEMENT_CIBLAGE_PUB,
+            ),
         )
     }
 
@@ -166,15 +166,15 @@ class NotificationsViewModel(
 
             optOutCommunicationsModel.get()?.isChecked?.set(
                 optinStatus.accountOptOuts.communications.inverseValue()
-                    ?: false
+                    ?: false,
             )
             optOutNavigationModel.get()?.isChecked?.set(
                 optinStatus.accountOptOuts.navigation.inverseValue()
-                    ?: false
+                    ?: false,
             )
             optOutPubModel.get()?.isChecked?.set(
                 optinStatus.accountOptOuts.cibling.inverseValue()
-                    ?: false
+                    ?: false,
             )
 
             optinPromo = optinStatus.newsletterOptions.promo?.isActive
@@ -224,38 +224,38 @@ class NotificationsViewModel(
             smsPartner = form.optinPartnerSms,
             emailPartner = form.optinPartnerEmail,
             emailItm = form.optinEmail,
-            smsItm = form.optinSms
+            smsItm = form.optinSms,
         ),
         accountOptOuts = OptOuts(
             communications = optOutCommunicationsModel.get()?.isChecked?.get()
                 .inverseValue(),
             navigation = optOutNavigationModel.get()?.isChecked?.get().inverseValue(),
-            cibling = optOutPubModel.get()?.isChecked?.get().inverseValue()
+            cibling = optOutPubModel.get()?.isChecked?.get().inverseValue(),
         ),
         newsletterOptions = NewsletterOptions(
             driveInfo = form.optinDriveInfo?.let {
                 NewsletterOption(
                     form.optinDriveInfoTitle
                         ?: "",
-                    form.optinDriveInfo ?: false
+                    form.optinDriveInfo ?: false,
                 )
             },
             promo = NewsletterOption(
                 form.optinPromoTitle ?: "",
                 form.optinPromo
-                    ?: false
+                    ?: false,
             ),
             fid = NewsletterOption(
                 form.optinFidTitle ?: "",
                 form.optinFid
-                    ?: false
+                    ?: false,
             ),
             storeNews = NewsletterOption(
                 form.optinStoreNewsTitle ?: "",
                 form.optinStoreNews
-                    ?: false
-            )
-        )
+                    ?: false,
+            ),
+        ),
     )
 
     private fun onWriteSuccess() {
@@ -277,9 +277,9 @@ class NotificationsViewModel(
                                 is ErrorType.OptinsUpdate -> onUserOptinsChangedFromUI()
                                 is ErrorType.NewsLettersUpdate -> onUserNewsLettersChangedFromUI()
                             }
-                        })
-                    )
-                )
+                        }),
+                    ),
+                ),
             )
         }
     }
@@ -406,13 +406,13 @@ class NotificationsViewModelFactory(
     private val getOptInsUseCase: GetOptInsUseCase,
     private val updateOptInsUseCase: UpdateOptInsUseCase,
     private val notificationManager: MobileNotificationsManager,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) {
     fun create() =
         NotificationsViewModel(
             getOptInsUseCase,
             updateOptInsUseCase,
             notificationManager,
-            tagManager
+            tagManager,
         )
 }

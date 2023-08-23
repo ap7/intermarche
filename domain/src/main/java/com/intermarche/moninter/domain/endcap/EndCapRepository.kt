@@ -7,6 +7,6 @@ interface EndCapRepository {
     fun getEndCapProducts(
         storeId: String,
         familyId: Int,
-        eans: List<String>
+        eans: List<String>,
     ): Single<List<Product>>
 }

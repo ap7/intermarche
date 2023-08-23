@@ -22,7 +22,7 @@ import kotlinx.coroutines.launch
 
 class AccountChangeMailViewModel(
     private val accountIdentityUseCases: AccountIdentityUseCases,
-    @BackgroundDispatcher private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    @BackgroundDispatcher private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(AccountChangeMailForm())
@@ -33,7 +33,7 @@ class AccountChangeMailViewModel(
             _uiState.update { oldState ->
                 if (oldState.isInputValid) {
                     oldState.copy(
-                        emailInput = formInput
+                        emailInput = formInput,
                     )
                 } else {
                     val validateEmail = formInput.asMailInput().isEmailValid()
@@ -41,7 +41,7 @@ class AccountChangeMailViewModel(
                     oldState.copy(
                         emailInput = formInput,
                         isInputValid = isEmailValid,
-                        errorMessage = validateEmail.message.takeIf { it > 0 }
+                        errorMessage = validateEmail.message.takeIf { it > 0 },
                     )
                 }
             }
@@ -62,7 +62,7 @@ class AccountChangeMailViewModel(
                             R.string.signup_error_field_required
                         } else {
                             validateEmail.message.takeIf { it > 0 }
-                        }
+                        },
                     )
                 }
             }
@@ -80,13 +80,13 @@ class AccountChangeMailViewModel(
                             hasGlobalError = false,
                             errorMessage = R.string.account_credentials_error_same_email,
                             isInputValid = false,
-                            showUsedEmailErrorDialog = false
+                            showUsedEmailErrorDialog = false,
                         )
                     is AlreadyUsedEmailException -> it.copy(
                         isLoading = false,
                         showConfirmationDialog = false,
                         hasGlobalError = false,
-                        showUsedEmailErrorDialog = true
+                        showUsedEmailErrorDialog = true,
                     )
                     is EmailDomainNotAcceptedException ->
                         it.copy(
@@ -94,13 +94,13 @@ class AccountChangeMailViewModel(
                             hasGlobalError = false,
                             errorMessage = R.string.signup_email_domain_not_accepted,
                             isInputValid = false,
-                            showUsedEmailErrorDialog = false
+                            showUsedEmailErrorDialog = false,
                         )
                     else -> it.copy(
                         isLoading = false,
                         hasGlobalError = true,
                         showUsedEmailErrorDialog = false,
-                        showConfirmationDialog = false
+                        showConfirmationDialog = false,
                     )
                 }
             }
@@ -110,7 +110,7 @@ class AccountChangeMailViewModel(
                     isLoading = false,
                     showUsedEmailErrorDialog = false,
                     hasGlobalError = false,
-                    showConfirmationDialog = true
+                    showConfirmationDialog = true,
                 )
             }
         }
@@ -122,7 +122,7 @@ class AccountChangeMailViewModel(
                 it.copy(
                     isLoading = false,
                     hasGlobalError = false,
-                    showUsedEmailErrorDialog = false
+                    showUsedEmailErrorDialog = false,
                 )
             }
         }
@@ -131,7 +131,7 @@ class AccountChangeMailViewModel(
 
 @Suppress("UNCHECKED_CAST")
 class AccountChangeMailViewModelFactory(
-    private val accountIdentityUseCases: AccountIdentityUseCases
+    private val accountIdentityUseCases: AccountIdentityUseCases,
 ) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {

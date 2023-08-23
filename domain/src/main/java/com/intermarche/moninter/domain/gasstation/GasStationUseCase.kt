@@ -10,7 +10,7 @@ import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 class GasStationUseCase(
     private val gasStationRepository: GasStationRepository,
     private val storeLocalRepository: UserLocalStoreRepository,
-    private val localPreferences: LocalPreferences
+    private val localPreferences: LocalPreferences,
 ) {
 
     fun isPresent(store: Store): Boolean {

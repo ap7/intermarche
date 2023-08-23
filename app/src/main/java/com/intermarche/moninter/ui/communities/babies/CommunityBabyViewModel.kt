@@ -28,7 +28,7 @@ import timber.log.Timber
 
 class CommunityBabyViewModelFactory(
     private val now: Now,
-    private val useCase: CommunityFamilyUseCase
+    private val useCase: CommunityFamilyUseCase,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return CommunityBabyViewModel(now, useCase) as T
@@ -40,7 +40,7 @@ class CommunityBabyViewModel(
     private val now: Now,
     private val useCase: CommunityFamilyUseCase,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : CommunityBaseViewModel(useCase) {
 
     companion object {
@@ -72,7 +72,7 @@ class CommunityBabyViewModel(
                             babyName = baby.firstName,
                             babyBirthDate = DateFormatter.format(localDate),
                             update = true,
-                            allowEdition = baby.birthDate == null
+                            allowEdition = baby.birthDate == null,
                         )
                     }
                 }
@@ -85,7 +85,7 @@ class CommunityBabyViewModel(
             it.copy(
                 ongoingPregnancy = !it.ongoingPregnancy,
                 nameError = false,
-                dateErrorMessage = birthDateErrorExplanation(!it.ongoingPregnancy)
+                dateErrorMessage = birthDateErrorExplanation(!it.ongoingPregnancy),
             )
         }
     }
@@ -94,7 +94,7 @@ class CommunityBabyViewModel(
         _editingBaby.update {
             it.copy(
                 babyName = value,
-                nameError = value.isBlank() && !it.ongoingPregnancy
+                nameError = value.isBlank() && !it.ongoingPregnancy,
             )
         }
     }
@@ -110,7 +110,7 @@ class CommunityBabyViewModel(
         _editingBaby.update {
             it.copy(
                 babyBirthDate = birthDateReadable,
-                dateErrorMessage = null
+                dateErrorMessage = null,
             )
         }
     }
@@ -119,14 +119,20 @@ class CommunityBabyViewModel(
         birthDate?.let {
             return it
         } ?: kotlin.run {
-            return if (_editingBaby.value.ongoingPregnancy) maxDateBabyPregnancy
-            else maxDateBabyBorn
+            return if (_editingBaby.value.ongoingPregnancy) {
+                maxDateBabyPregnancy
+            } else {
+                maxDateBabyBorn
+            }
         }
     }
 
     fun getMaxDateAllowed(): Long {
-        return if (_editingBaby.value.ongoingPregnancy) maxDateBabyPregnancy.toEpochMilli()
-        else maxDateBabyBorn.toEpochMilli()
+        return if (_editingBaby.value.ongoingPregnancy) {
+            maxDateBabyPregnancy.toEpochMilli()
+        } else {
+            maxDateBabyBorn.toEpochMilli()
+        }
     }
 
     fun getMinDateAllowed(): Long {
@@ -147,16 +153,16 @@ class CommunityBabyViewModel(
                     dueDate = if (baby.ongoingPregnancy) dateFormatted else "",
                     birthDate = if (!baby.ongoingPregnancy) dateFormatted else "",
                 ),
-                type
+                type,
             )
             _singleEvent.emit(
                 if (response.isSuccess) {
                     SubscriptionEvent.SubscriptionSuccess
                 } else {
                     SubscriptionEvent.SubscriptionFailure(
-                        R.string.community_family_attachment_upload_error_generic
+                        R.string.community_family_attachment_upload_error_generic,
                     )
-                }
+                },
             )
             Timber.d(response.toString())
         }
@@ -170,11 +176,13 @@ class CommunityBabyViewModel(
             _editingBaby.update {
                 it.copy(
                     nameError = it.babyName.isBlank() && !it.ongoingPregnancy,
-                    dateErrorMessage = birthDateErrorExplanation(child.ongoingPregnancy)
+                    dateErrorMessage = birthDateErrorExplanation(child.ongoingPregnancy),
                 )
             }
             true
-        } else false
+        } else {
+            false
+        }
     }
 
     private fun birthDateErrorExplanation(pregnancy: Boolean): Int? {
@@ -195,7 +203,9 @@ class CommunityBabyViewModel(
                     )
             ) {
                 R.string.communities_baby_error_birth
-            } else null
+            } else {
+                null
+            }
         } ?: kotlin.run {
             errorId = R.string.community_baby_error
         }
@@ -211,5 +221,5 @@ data class CommunityBabyDetailsUiState(
     val dateErrorMessage: Int? = null,
     val update: Boolean = false,
     val conditionsExtended: Boolean = false,
-    val allowEdition: Boolean = true
+    val allowEdition: Boolean = true,
 )

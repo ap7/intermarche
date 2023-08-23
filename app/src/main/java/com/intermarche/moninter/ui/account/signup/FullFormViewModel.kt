@@ -21,7 +21,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 
 abstract class FullFormViewModel(
     val form: FullFormModel,
-    val backgroundDispatcher: CoroutineDispatcher
+    val backgroundDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
     companion object {
         private const val USER_NOT_ACTIVATED_ERROR_CODE = "USER_NOT_ACTIVATED"

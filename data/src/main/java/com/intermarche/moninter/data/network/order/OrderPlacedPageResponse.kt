@@ -12,7 +12,7 @@ data class OrderPlacedPageResponseJson(
     @SerializedName("page") val page: Int,
     @SerializedName("size") val size: Int,
     @SerializedName("customerId") val customerId: String,
-    @SerializedName("subOrders") val subOrders: List<OrderPlacedV2Json>
+    @SerializedName("subOrders") val subOrders: List<OrderPlacedV2Json>,
 )
 
 @Keep
@@ -30,7 +30,7 @@ data class OrderPlacedV2Json(
     @SerializedName("billingAddress") val billingAddressJson: Neo9OrderAddressJson?,
     @SerializedName("shippingAddress") val shippingAddressJson: Neo9OrderAddressJson?,
     @SerializedName("invoices") val invoiceList: List<InvoiceJson>?,
-    @SerializedName("globalRating") val sellerRating: SellerRating?
+    @SerializedName("globalRating") val sellerRating: SellerRating?,
 ) {
     @Keep
     data class ItemJson(
@@ -43,7 +43,7 @@ data class OrderPlacedV2Json(
         @SerializedName("picture") val picture: String,
         @SerializedName("brandName") val brandName: String,
         @SerializedName("amount") val amount: Double,
-        @SerializedName("status") val status: String?
+        @SerializedName("status") val status: String?,
     )
 
     @Keep
@@ -53,7 +53,7 @@ data class OrderPlacedV2Json(
 @Keep
 data class OrderPlacedSlotJson(
     @SerializedName("beginDate") val beginDate: String,
-    @SerializedName("endDate") val endDate: String
+    @SerializedName("endDate") val endDate: String,
 )
 
 @Keep
@@ -65,7 +65,7 @@ data class ShippingDetailsJson(
     @SerializedName("totalDeliveryTime") val totalDeliveryTime: Int,
     @SerializedName("packageTrackingNumber") val packageTrackingNumber: String?,
     @SerializedName("urlTracking") val urlTracking: String?,
-    @SerializedName("carrier") val carrier: String?
+    @SerializedName("carrier") val carrier: String?,
 )
 
 @Keep
@@ -82,12 +82,12 @@ data class Neo9OrderAddressJson(
     @SerializedName("lastname") val lastname: String?,
     @SerializedName("digicode") val digicode: String?,
     @SerializedName("mobile") val mobile: String?,
-    @SerializedName("phone") val phone: String?
+    @SerializedName("phone") val phone: String?,
 )
 
 @Keep
 data class InvoiceJson(
     @SerializedName("filename") val filename: String,
     @SerializedName("uploadDate") val uploadDate: String,
-    @SerializedName("id") val id: String
+    @SerializedName("id") val id: String,
 )

@@ -9,6 +9,6 @@ interface EndCapApi {
     @POST("produits/v1/stores/{storeId}/products/endcap")
     fun fetchEndCapProducts(
         @Path("storeId") storeId: String,
-        @Body body: EndCapRequestJson
+        @Body body: EndCapRequestJson,
     ): Single<List<EndCapProductJson>>
 }

@@ -48,18 +48,18 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import javax.inject.Inject
 
 @Suppress("TooManyFunctions")
 abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
     @LayoutRes val layoutId: Int,
-    val isReplace: Boolean = false
+    val isReplace: Boolean = false,
 ) : BaseFragment(), ProductListViewManager.Callbacks {
     @Inject
     lateinit var wineProvider: WinePartnerProvider
@@ -103,7 +103,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         return inflater.inflate(layoutId, container, false)
     }
@@ -123,7 +123,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
                 requireActivity().showFilterFragment(
                     filterUseCase = viewModel,
                     fragmentManager = parentFragmentManager,
-                    mode = viewModel.modeFilter
+                    mode = viewModel.modeFilter,
                 )
             }
         }
@@ -149,7 +149,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
                     activity?.handleLuckyCartClick(luckyCartAd)
                 }
             },
-            lifecycle = viewLifecycleOwner.lifecycle
+            lifecycle = viewLifecycleOwner.lifecycle,
         ) { cellProductActions, cellProductModel ->
             when (cellProductActions) {
                 CellProductActions.PRODUCT -> {
@@ -157,13 +157,13 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
                         ProductDetailsActivity.createIntent(
                             requireContext(),
                             cellProductModel.product,
-                            null
-                        )
+                            null,
+                        ),
                     )
                 }
                 CellProductActions.SHOPPING_LIST -> {
                     (activity as? BaseActivity)?.addToShoppingCartList(
-                        product = cellProductModel.product
+                        product = cellProductModel.product,
                     )
                 }
                 CellProductActions.ADD_CART -> {
@@ -171,10 +171,10 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
                 }
                 CellProductActions.ADD_CART_QUANTITY -> onShoppingCartQuantityClick(
                     cellProductModel,
-                    null
+                    null,
                 )
                 CellProductActions.ALTERNATIVES -> onRecommendationClick(
-                    cellProductModel.product
+                    cellProductModel.product,
                 )
 
                 CellProductActions.DELETE -> {
@@ -201,10 +201,10 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
                                 goTo(
                                     WineProposalActivity.createIntent(
                                         requireContext(),
-                                        wineItem
-                                    )
+                                        wineItem,
+                                    ),
                                 )
-                            }
+                            },
                         )
                     }
                     withContext(uiDispatcher) {
@@ -225,7 +225,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
                 productListViewManager.setLuckyCartBanner(
                     banner,
                     luckyCartPosition,
-                    luckyCartRepeatAfter
+                    luckyCartRepeatAfter,
                 )
             }, {
                 Timber.i(it)
@@ -256,7 +256,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
                 Timber.e(it)
                 CrashlyticsExceptionReporter.reportNotFatalException(
                     it,
-                    "${this::class.java.simpleName}.productList()"
+                    "${this::class.java.simpleName}.productList()",
                 )
             })
         lifecycleScope.launch {
@@ -285,7 +285,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
             items = productListResult.products,
             containsAlcoholBanner = productListResult.containsAlcohol,
             shouldResetRecyclerPosition = shouldResetRecyclerViewPosition,
-            forceUpdate = viewModel.forceUpdate
+            forceUpdate = viewModel.forceUpdate,
         )
         if (viewModel.forceUpdate) {
             viewModel.forceUpdate = false
@@ -316,13 +316,13 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
                 viewModel.updateItemQuantity(
                     model.product,
                     quantity,
-                    offerId = model.product.marketPlace?.offerId
+                    offerId = model.product.marketPlace?.offerId,
                 )
             },
             isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
-                model.product
+                model.product,
             ),
-            auctionId = auctionId
+            auctionId = auctionId,
         )
     }
 
@@ -340,8 +340,8 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
                 RecommendationActivity.createIntent(
                     it,
                     product,
-                    screenName = recommendationScreenTag
-                )
+                    screenName = recommendationScreenTag,
+                ),
             )
         }
     }

@@ -6,7 +6,7 @@ import org.robolectric.RuntimeEnvironment
 
 fun createDatabase(): MonInterDatabase = Room.inMemoryDatabaseBuilder(
     RuntimeEnvironment.application,
-    MonInterDatabase::class.java
+    MonInterDatabase::class.java,
 )
     .allowMainThreadQueries()
     .build()

@@ -77,7 +77,7 @@ interface UserShoppingCartRepository {
     fun updateSubstitution(
         product: Product,
         substitutable: Boolean,
-        onSuccess: (() -> Unit)? = null
+        onSuccess: (() -> Unit)? = null,
     ): Item
 
     fun updateCartSubstitution(hasUserAcceptSubstitution: Boolean, onSuccess: (() -> Unit)?)
@@ -91,7 +91,7 @@ interface UserShoppingCartRepository {
         offerId: String,
         quantityDiff: Int,
         onSuccess: (() -> Unit)?,
-        isUserConnected: Boolean
+        isUserConnected: Boolean,
     ): Item
 
     fun addOrUpdateComment(product: Product, comment: String): Item
@@ -133,7 +133,7 @@ interface SyncingCartRepository {
         validatedItems: List<CartEvent>,
         synchronizedItems: SynchronizedItems,
         isPersistedCart: Boolean,
-        cartId: String? = null
+        cartId: String? = null,
     ): Single<SynchronizedItems>
 
     /**
@@ -154,7 +154,7 @@ interface SyncingCartRepository {
         validatedItems: List<CartEvent>,
         synchronizedItems: SynchronizedItems.FilledSynchronizedItems,
         cartId: String?,
-        anonymousCartId: String?
+        anonymousCartId: String?,
     ): Result<Unit>
 
     suspend fun clearCartsSnapshot(): Result<Unit>

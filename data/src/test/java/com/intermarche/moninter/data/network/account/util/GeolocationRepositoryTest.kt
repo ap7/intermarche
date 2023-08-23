@@ -49,8 +49,8 @@ class GeolocationRepositoryTest {
                     Data.addressJsonManyStreetNumbers,
                     Data.addressJsonIncomplete,
                     Data.addressJsonInvalid2,
-                    Data.addressJsonValid
-                )
+                    Data.addressJsonValid,
+                ),
             )
 
         // When
@@ -75,14 +75,14 @@ class GeolocationRepositoryTest {
             longitude = addressSupplement.longitude,
             latitude = addressSupplement.latitude,
             supplements = addressSupplement.supplements,
-            checksum = addressSupplement.checksum
+            checksum = addressSupplement.checksum,
         )
         given(
             geolocationApi.getAddressesSupplements(
                 eq(address.country),
                 eq(SupplementScope.STORE_LOCATOR.name),
-                eq(address.toAddressJson())
-            )
+                eq(address.toAddressJson()),
+            ),
         ).willReturn(addressSupplementJson)
 
         // When
@@ -116,8 +116,8 @@ class GeolocationRepositoryTest {
                     Data.addressJsonManyStreetNumbers,
                     Data.addressJsonIncomplete,
                     Data.addressJsonInvalid2,
-                    Data.addressJsonValid
-                )
+                    Data.addressJsonValid,
+                ),
             )
 
         // When

@@ -50,14 +50,14 @@ class AlertDialogHelper(private val context: Context) {
             inflateBody().apply {
                 setText(text)
                 this.movementMethod = movementMethod
-            }
+            },
         )
         return this
     }
 
     fun setPositiveButton(
         textId: Int,
-        listener: (DialogInterface, Int) -> Unit
+        listener: (DialogInterface, Int) -> Unit,
     ): AlertDialogHelper {
         builder.setPositiveButton(textId, listener)
         return this
@@ -65,7 +65,7 @@ class AlertDialogHelper(private val context: Context) {
 
     fun setPositiveButton(
         text: CharSequence,
-        listener: (DialogInterface, Int) -> Unit
+        listener: (DialogInterface, Int) -> Unit,
     ): AlertDialogHelper {
         builder.setPositiveButton(text, listener)
         return this
@@ -73,7 +73,7 @@ class AlertDialogHelper(private val context: Context) {
 
     fun setNegativeButton(
         textId: Int,
-        listener: (DialogInterface, Int) -> Unit
+        listener: (DialogInterface, Int) -> Unit,
     ): AlertDialogHelper {
         builder.setNegativeButton(textId, listener)
         return this
@@ -81,7 +81,7 @@ class AlertDialogHelper(private val context: Context) {
 
     fun setNegativeButton(
         text: CharSequence,
-        listener: (DialogInterface, Int) -> Unit
+        listener: (DialogInterface, Int) -> Unit,
     ): AlertDialogHelper {
         builder.setNegativeButton(text, listener)
         return this
@@ -94,7 +94,7 @@ class AlertDialogHelper(private val context: Context) {
 
     fun setNeutralButton(
         text: CharSequence,
-        listener: (DialogInterface, Int) -> Unit
+        listener: (DialogInterface, Int) -> Unit,
     ): AlertDialogHelper {
         builder.setNeutralButton(text, listener)
         return this

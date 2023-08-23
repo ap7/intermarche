@@ -13,14 +13,14 @@ enum class AdvantageTileTypeUI(
     val action: FidelityActions,
     val titleId: Int,
     val subtitleId: Int?,
-    val iconId: Int
+    val iconId: Int,
 ) {
     EVOUCHERS(
         1,
         FidelityActions.EvouchersLink,
         R.string.advantages_tile_evouchers,
         R.string.advantages_tile_evouchers_text,
-        R.drawable.ic_evouchers
+        R.drawable.ic_evouchers,
     ) {
         override fun isVisible(benefits: BenefitsAdvantages?, loyaltyStatus: LoyaltyStatus) =
             isFrFlavor() && FeatureFlippingConfig.isEvouchersEnabled() &&
@@ -31,7 +31,7 @@ enum class AdvantageTileTypeUI(
         FidelityActions.SavingsLink,
         R.string.conso_mieux_saved,
         null,
-        R.drawable.ic_conso_savings
+        R.drawable.ic_conso_savings,
     ) {
         override fun isVisible(benefits: BenefitsAdvantages?, loyaltyStatus: LoyaltyStatus) =
             isFrFlavor()
@@ -41,7 +41,7 @@ enum class AdvantageTileTypeUI(
         FidelityActions.StickersLink,
         R.string.advantages_tile_sticker_none,
         null,
-        R.drawable.ic_tile_stickers
+        R.drawable.ic_tile_stickers,
     ) {
         override fun isVisible(benefits: BenefitsAdvantages?, loyaltyStatus: LoyaltyStatus) =
             isFrFlavor() && benefits?.operationSticker ?: false &&
@@ -52,7 +52,7 @@ enum class AdvantageTileTypeUI(
         FidelityActions.SeeCommunitiesLink,
         R.string.advantages_tile_communities,
         null,
-        R.drawable.ic_community_family
+        R.drawable.ic_community_family,
     ) {
         override fun isVisible(benefits: BenefitsAdvantages?, loyaltyStatus: LoyaltyStatus) =
             isFrFlavor() && FeatureFlippingConfig.isCardCommunautesEnabled() &&
@@ -63,7 +63,7 @@ enum class AdvantageTileTypeUI(
         FidelityActions.SeeCommunityLowBudgetLink,
         R.string.advantages_tile_low_budget,
         null,
-        R.drawable.ic_tile_low_budget
+        R.drawable.ic_tile_low_budget,
     ) {
         override fun isVisible(benefits: BenefitsAdvantages?, loyaltyStatus: LoyaltyStatus) =
             isFrFlavor() && loyaltyStatus is LoyaltyStatus.Card
@@ -73,7 +73,7 @@ enum class AdvantageTileTypeUI(
         FidelityActions.VouchersLink,
         R.string.advantages_tile_voucher_none,
         null,
-        R.drawable.ic_tile_vouchers
+        R.drawable.ic_tile_vouchers,
     ) {
         override fun isVisible(benefits: BenefitsAdvantages?, loyaltyStatus: LoyaltyStatus) =
             isFrFlavor() && benefits?.voucher ?: true
@@ -83,7 +83,7 @@ enum class AdvantageTileTypeUI(
         FidelityActions.DiscountLink,
         R.string.advantages_tile_discount_none,
         null,
-        R.drawable.ic_tile_discount
+        R.drawable.ic_tile_discount,
     ) {
         override fun isVisible(benefits: BenefitsAdvantages?, loyaltyStatus: LoyaltyStatus) =
             isFrFlavor() && benefits?.discountCodes ?: true
@@ -93,15 +93,15 @@ enum class AdvantageTileTypeUI(
         FidelityActions.CustomOffersLink,
         R.string.advantages_tiles_custom_offers_none,
         null,
-        R.drawable.ic_tile_custom_offers
+        R.drawable.ic_tile_custom_offers,
     ) {
         override fun isVisible(benefits: BenefitsAdvantages?, loyaltyStatus: LoyaltyStatus) =
             isFrFlavor() && benefits?.personalizedOffers ?: false &&
                 FeatureFlippingConfig.isCardMesOffresPersonnaliseesEnabled()
-    };
+    }, ;
 
     abstract fun isVisible(
         benefits: BenefitsAdvantages?,
-        loyaltyStatus: LoyaltyStatus = LoyaltyStatus.SignedOut
+        loyaltyStatus: LoyaltyStatus = LoyaltyStatus.SignedOut,
     ): Boolean
 }

@@ -19,19 +19,19 @@ import com.intermarche.moninter.utils.convertDpToPixel
 
 abstract class BaseSmartConsoThemeItemViewModel(
     val theme: SmartConsoPreferencesThemes,
-    override val layout: Int
+    override val layout: Int,
 ) : AutobindedViewModel {
     override val variable: Int = BR.model
 }
 
 class SmartConsoThemeItemTextViewModel(
     theme: SmartConsoPreferencesThemes,
-    layout: Int = R.layout.smart_conso_theme_text_layout
+    layout: Int = R.layout.smart_conso_theme_text_layout,
 ) : BaseSmartConsoThemeItemViewModel(layout = layout, theme = theme)
 
 class SmartConsoThemeImageItemViewModel(
     theme: SmartConsoPreferencesThemes,
-    layout: Int = R.layout.smart_conso_theme_image_layout
+    layout: Int = R.layout.smart_conso_theme_image_layout,
 ) : BaseSmartConsoThemeItemViewModel(layout = layout, theme = theme) {
     val themePicto = theme.getPictoTheme()
     val colorFilter = Color.parseColor("#d8d8d8")
@@ -39,7 +39,6 @@ class SmartConsoThemeImageItemViewModel(
 
 @BindingAdapter("textTheme")
 fun setTextTheme(textView: TextView, theme: SmartConsoPreferencesThemes) {
-
     val span = SpannableString("   ${theme.name}\n${theme.description ?: ""}")
     ContextCompat.getDrawable(textView.context, R.drawable.ic_theme_text)?.apply {
         val bullet = this
@@ -50,19 +49,19 @@ fun setTextTheme(textView: TextView, theme: SmartConsoPreferencesThemes) {
             0,
             0,
             textView.context.convertDpToPixel(10),
-            textView.context.convertDpToPixel(10)
+            textView.context.convertDpToPixel(10),
         )
         span.setSpan(
             ImageSpan(bullet, DynamicDrawableSpan.ALIGN_BASELINE),
             0,
             1,
-            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE,
         )
         span.setSpan(
             StyleSpan(Typeface.BOLD),
             2,
             theme.name.length + 4,
-            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE,
         )
 
         textView.text = span

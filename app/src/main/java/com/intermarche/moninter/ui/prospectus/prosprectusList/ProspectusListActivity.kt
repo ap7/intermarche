@@ -54,7 +54,7 @@ class ProspectusListActivity : BaseActivity(R.layout.generic_activity_nocart_com
                     onRetry = { viewModel.reloadProspectus() },
                     onProspectusClick = {
                         launchProspectus(isIpaperEnabled, it)
-                    }
+                    },
                 )
             }
         }
@@ -70,7 +70,7 @@ class ProspectusListActivity : BaseActivity(R.layout.generic_activity_nocart_com
 fun ProspectusGridScreen(
     prospectusGridUiState: State<ProspectusGridUiState>,
     onRetry: () -> Unit,
-    onProspectusClick: (prospectus: UiHomeProspectus) -> Unit
+    onProspectusClick: (prospectus: UiHomeProspectus) -> Unit,
 ) {
     when (prospectusGridUiState) {
         is State.Loading -> ItmLoaderLarge()
@@ -78,12 +78,12 @@ fun ProspectusGridScreen(
             if (prospectusGridUiState.data.uiHomeProspectusList.isEmpty()) {
                 EmptyState(
                     imageRef = R.drawable.img_prospectus_empty,
-                    titleRes = R.string.home_prospectus_empty
+                    titleRes = R.string.home_prospectus_empty,
                 )
             } else {
                 ProspectusGridLayout(
                     prospectusGridUiState.data.uiHomeProspectusList,
-                    onProspectusClick = onProspectusClick
+                    onProspectusClick = onProspectusClick,
                 )
             }
         }
@@ -92,7 +92,7 @@ fun ProspectusGridScreen(
             EmptyState(
                 titleRes = R.string.home_prospectus_error,
                 primaryActionLabelRes = R.string.retry,
-                primaryAction = { onRetry() }
+                primaryAction = { onRetry() },
             )
         }
     }

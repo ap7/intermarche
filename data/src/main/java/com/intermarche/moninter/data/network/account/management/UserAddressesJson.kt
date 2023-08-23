@@ -10,7 +10,7 @@ import com.intermarche.moninter.data.network.account.entity.NewAccountJson
 @Keep
 class UserAddressesJson(
     @SerializedName("adressesFacturation") val billingAddresses: List<UserAddressJson>?,
-    @SerializedName("adressesLivraison") val shippingAddresses: List<UserAddressJson>?
+    @SerializedName("adressesLivraison") val shippingAddresses: List<UserAddressJson>?,
 ) {
 
     /**
@@ -40,12 +40,12 @@ class UserAddressesJson(
         @SerializedName("prenom", alternate = ["firstName"]) val firstName: String? = "",
         @SerializedName(
             "principale",
-            alternate = ["isMainAddress"]
+            alternate = ["isMainAddress"],
         ) val isMainAddress: Boolean? = false,
         @SerializedName("tel") val homePhoneNumber: String?,
         @SerializedName("validity") val validity: ValidityJson? = null,
         @SerializedName("ville", alternate = ["city"]) val cityName: String,
-        @SerializedName("ignoreValidation") val ignoreValidation: Boolean? = null
+        @SerializedName("ignoreValidation") val ignoreValidation: Boolean? = null,
     )
 
     @Keep
@@ -54,6 +54,6 @@ class UserAddressesJson(
         @SerializedName("valid") val valid: Boolean,
         @SerializedName("verificationDate") val verificationDate: String?,
         @SerializedName("ignore") val ignore: Boolean,
-        @SerializedName("coordinates") val coordinates: NewAccountJson.AddressCoordinatesJson?
+        @SerializedName("coordinates") val coordinates: NewAccountJson.AddressCoordinatesJson?,
     )
 }

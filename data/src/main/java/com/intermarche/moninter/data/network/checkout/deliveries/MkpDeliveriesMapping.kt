@@ -9,7 +9,7 @@ import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 fun CartDeliveryResponseJson.CartResponseJson.toMkpDelivery(): Deliveries.MkpDelivery {
     return Deliveries.MkpDelivery(
         cart = toMkpCart(),
-        packages = delivery?.packages?.map { it.toDomain() } ?: emptyList()
+        packages = delivery?.packages?.map { it.toDomain() } ?: emptyList(),
     )
 }
 
@@ -20,10 +20,10 @@ private fun CartDeliveryResponseJson.PackageJson.toDomain() = SynchronizedItems.
             type = shippingTypeToEnum(it.id),
             name = it.name,
             price = it.price,
-            totalDeliveryTime = it.totalDeliveryTime
+            totalDeliveryTime = it.totalDeliveryTime,
         )
     },
-    items = items?.mapNotNull { it.toPackageItem() } ?: emptyList()
+    items = items?.mapNotNull { it.toPackageItem() } ?: emptyList(),
 )
 
 private fun CartDeliveryResponseJson.ItemJson.toPackageItem(): SynchronizedItems.Delivery.Package.PackageItem? {
@@ -33,7 +33,7 @@ private fun CartDeliveryResponseJson.ItemJson.toPackageItem(): SynchronizedItems
             catalog = catalog,
             unitPrice = price?.toString(),
             amount = amount,
-            quantity = quantity!!
+            quantity = quantity!!,
         )
     }.getOrNull()
 }
@@ -42,7 +42,7 @@ private fun CartDeliveryResponseJson.CartResponseJson.toMkpCart(): SynchronizedI
     val seller = SynchronizedItems.CartSeller(
         id = seller.id,
         name = seller.name,
-        amount = amount
+        amount = amount,
     )
 
     return SynchronizedItems.Cart(
@@ -56,6 +56,6 @@ private fun CartDeliveryResponseJson.CartResponseJson.toMkpCart(): SynchronizedI
         amount = amount,
         numberItems = numberItems,
         seller = seller,
-        volume = volume
+        volume = volume,
     )
 }

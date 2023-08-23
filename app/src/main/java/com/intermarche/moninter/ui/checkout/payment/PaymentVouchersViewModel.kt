@@ -20,7 +20,7 @@ import timber.log.Timber
 class PaymentVouchersViewModel(
     private val availableAmount: Double,
     private val androidResources: AndroidResources,
-    private val reductionsUseCase: UseItmReductionsUseCase
+    private val reductionsUseCase: UseItmReductionsUseCase,
 ) : AutobindedViewModel {
 
     /* ****************************************
@@ -87,7 +87,7 @@ class PaymentVouchersViewModel(
     private fun showText(shownAmount: Double) {
         val price = PriceFormatter.format(
             round = true,
-            price = shownAmount
+            price = shownAmount,
         )
         val priceSpan =
             SpannableString(androidResources.getString(R.string.coupon_use_amount, price)).apply {
@@ -95,7 +95,7 @@ class PaymentVouchersViewModel(
                     StyleSpan(Typeface.BOLD),
                     0,
                     this.length,
-                    Spannable.SPAN_INCLUSIVE_INCLUSIVE
+                    Spannable.SPAN_INCLUSIVE_INCLUSIVE,
                 )
             }
 

@@ -8,7 +8,7 @@ import org.json.JSONObject
 
 class DmpTagUseCase(
     private val dmpRepository: DmpRepository,
-    private val uniqueIdGenerator: UniqueIdGenerator
+    private val uniqueIdGenerator: UniqueIdGenerator,
 ) {
 
     fun sendTag(
@@ -17,7 +17,7 @@ class DmpTagUseCase(
         bundle: Bundle,
         userIdSha256: String?,
         userIdRcuSha256: String?,
-        eventType: String
+        eventType: String,
     ): Completable {
         val bundleToSend = Bundle(bundle)
         if (userIdRcuSha256 != null) {
@@ -53,7 +53,7 @@ fun Bundle.toJson(): JSONObject {
                     is Array<*> -> value.mapNotNull { if (it is Bundle) it.toJson() else it }
                     is ArrayList<*> -> value.mapNotNull { if (it is Bundle) it.toJson() else it }
                     else -> value
-                }
+                },
             )
             jsonObject.put(key, warpedValue)
         }

@@ -22,7 +22,7 @@ class ContributionTileViewModel(
     val redirectHandler: (Uri) -> Unit = {},
     val tagManager: TagManager,
     override val layout: Int = R.layout.contribution_tile_bloc_layout,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel, ItemListModels {
 
     override fun equals(other: Any?): Boolean =
@@ -37,19 +37,18 @@ class ContributionTileViewModel(
 @BindingAdapter("bindContributionTile", requireAll = false)
 fun bindContributionTile(
     view: View?,
-    viewModel: ContributionTileViewModel?
+    viewModel: ContributionTileViewModel?,
 ) {
     if (view is ComposeView && viewModel != null) {
         view.setContent {
             MonInterTheme {
                 CompositionLocalProvider(
                     LocalImpressionState provides rememberDefaultImpressionState(),
-                    LocalTagManager provides viewModel.tagManager
+                    LocalTagManager provides viewModel.tagManager,
                 ) {
-
                     ContributionTileBlocComposable(
                         onNavigationTileClick = viewModel.redirectHandler,
-                        navigationTile = viewModel.contributionTile
+                        navigationTile = viewModel.contributionTile,
                     )
                 }
             }

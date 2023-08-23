@@ -13,7 +13,7 @@ data class ScoreLevel(
     val labelDescription: String?,
     val key: String?,
     val min: Int?,
-    val max: Int?
+    val max: Int?,
 ) : Parcelable
 
 @Parcelize
@@ -22,7 +22,7 @@ data class ScoreNutritionLevel(
     val key: String?,
     val color: String?,
     val labelHeader: String?,
-    val labelDescription: String?
+    val labelDescription: String?,
 ) : Parcelable
 
 @Keep
@@ -31,14 +31,14 @@ data class ScoreAdditiveLevel(
     val color: String?,
     val labelHeader: String?,
     val labelDescription: String?,
-    val labelHeaderPlural: String?
+    val labelHeaderPlural: String?,
 )
 
 @Keep
 data class ScoreLevelsContainer(
     val levels: List<ScoreLevel> = emptyList(),
     @SerializedName("chips") val nutritionLevels: List<ScoreNutritionLevel> = emptyList(),
-    @SerializedName("additiveLevels") val additiveLevel: List<ScoreAdditiveLevel> = emptyList()
+    @SerializedName("additiveLevels") val additiveLevel: List<ScoreAdditiveLevel> = emptyList(),
 )
 
 @Keep
@@ -57,7 +57,7 @@ data class QualityLabel(
     val mainCtaText: String? = null,
     val secondaryCtaText: String? = null,
     val onMainCtaClicked: (() -> Unit)? = null,
-    val onSecondaryClicked: (() -> Unit)? = null
+    val onSecondaryClicked: (() -> Unit)? = null,
 ) : Parcelable
 
 @Parcelize

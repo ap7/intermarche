@@ -32,18 +32,18 @@ class NetworkProductSearchRepository(
     private val cacheUsualProducts: Cache<Array<ProductJson>>,
     private val scoreLevelsRepository: ScoreLevelsRepository,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    private val trackingContextCollector: PartnerTrackingContextCollector
+    private val trackingContextCollector: PartnerTrackingContextCollector,
 ) : ProductSearchRepository {
     override fun getProductsByIdsNtf(
         storeId: String,
-        productsIds: IntArray
+        productsIds: IntArray,
     ): Single<List<Product>> {
         return scoreLevelsRepository.getScoreLevels()
             .onErrorReturn { emptyList() }
             .flatMap { scoreLevels ->
                 return@flatMap productSearchApi.getProductDetailsByIdNtf(
                     storeId = storeId,
-                    listIds = productsIds
+                    listIds = productsIds,
                 )
                     .flatMapObservable {
                         Observable.fromIterable(it.products)
@@ -57,7 +57,7 @@ class NetworkProductSearchRepository(
     override fun getProductByQuery(
         storeId: String,
         query: Query,
-        withCache: Boolean
+        withCache: Boolean,
     ): Single<ProductList> {
         val keyBuilder = StringBuilder("")
         val queryJson = query.toJson()
@@ -112,7 +112,7 @@ class NetworkProductSearchRepository(
 
     override fun invalidateCacheUsualProducts(
         accountId: String,
-        store: Optional<Store>
+        store: Optional<Store>,
     ): Observable<Unit> {
         return Observable.fromCallable {
             cacheUsualProducts.drop(key = buildKeyForUsualProducts(accountId, store = store))
@@ -123,7 +123,7 @@ class NetworkProductSearchRepository(
 
     private fun getUsualProductsFromNetwork(
         accountId: String,
-        store: Optional<Store>
+        store: Optional<Store>,
     ): Single<List<Product>> {
         return scoreLevelsRepository.getScoreLevels()
             .flatMap { scoreLevels ->
@@ -134,7 +134,7 @@ class NetworkProductSearchRepository(
                         }
                         cacheUsualProducts.put(
                             buildKeyForUsualProducts(accountId, store),
-                            arrayCache
+                            arrayCache,
                         )
                         val resultList = list.toProducts(scoreLevels = scoreLevels)
                         return@map resultList
@@ -145,7 +145,7 @@ class NetworkProductSearchRepository(
     override fun usualProducts(
         accountId: String,
         store: Optional<Store>,
-        noCache: Boolean
+        noCache: Boolean,
     ): Single<List<Product>> {
         return if (noCache) {
             getUsualProductsFromNetwork(accountId, store)
@@ -177,7 +177,7 @@ class NetworkProductSearchRepository(
                         response.products?.map {
                             it.toProduct(scoreLevels)
                         },
-                        response.propositions
+                        response.propositions,
                     )
                 }
             }
@@ -186,7 +186,7 @@ class NetworkProductSearchRepository(
 
     override fun getProductsByEans(
         storeId: String,
-        eanList: List<String>
+        eanList: List<String>,
     ): Single<List<Product>> {
         return scoreLevelsRepository.getScoreLevels()
             .onErrorReturn { emptyList() }
@@ -202,12 +202,12 @@ class NetworkProductSearchRepository(
 
     override suspend fun getProductsByIds(
         storeId: String,
-        ids: List<String>
+        ids: List<String>,
     ): Result<List<Product>> = withContext(backgroundDispatcher) {
         executeSafeApiCall {
             productSearchApi.getProductsByIds(
                 storeId = storeId,
-                body = ids.itmIdsToRetrieveByIdsRequestJson()
+                body = ids.itmIdsToRetrieveByIdsRequestJson(),
             )
         }.mapCatching {
             it.products.map { it.toProduct() }

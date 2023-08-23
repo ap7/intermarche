@@ -21,7 +21,7 @@ import org.threeten.bp.format.DateTimeFormatter
 class StoreECommerceServicesViewModel(
     eCommerceServices: List<ECommerceService>,
     nextTimeSlots: List<NextTimeSlot>? = null,
-    onTimesSlotsRequested: ((AccessMode) -> Unit)? = null
+    onTimesSlotsRequested: ((AccessMode) -> Unit)? = null,
 ) {
     val isShown = eCommerceServices.isNotEmpty()
     val accessModes = eCommerceServices.map { service ->
@@ -38,7 +38,7 @@ class StoreECommerceServicesViewModel(
 class StoreAccessModeViewModel(
     ecService: ECommerceService,
     val nextTimeSlot: NextTimeSlot? = null,
-    private val onTimesSlotsRequested: ((AccessMode) -> Unit)?
+    private val onTimesSlotsRequested: ((AccessMode) -> Unit)?,
 ) {
 
     val accessModeDrawable = when (ecService.accessMode) {
@@ -70,7 +70,7 @@ private fun NextTimeSlot.generateTimeSlotValue(context: Context): String {
             R.string.store_detail_service_available_time_slot,
             this.timeSlot.start.toDateFormat("EEEE dd MMMM"),
             this.timeSlot.start.toDateFormat("HH:mm"),
-            this.timeSlot.end.toDateFormat("HH:mm")
+            this.timeSlot.end.toDateFormat("HH:mm"),
         )
         UNAVAILABLE -> context.getString(R.string.store_detail_service_not_available_time_slot)
         FULL -> context.getString(R.string.store_detail_service_full_time_slot)

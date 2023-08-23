@@ -13,13 +13,13 @@ data class VersionResponseJson(@SerializedName("application") val application: A
         @SerializedName("lastAvailableVersionUrl") val lastAvailableVersionUrl: String,
         @SerializedName("status") val status: String,
         @SerializedName("version") val installedVersion: String?,
-        @SerializedName("update") val update: UpdateJson?
+        @SerializedName("update") val update: UpdateJson?,
     ) {
 
         @Keep
         data class UpdateJson(
             @SerializedName("title") val title: String,
-            @SerializedName("message") val message: String
+            @SerializedName("message") val message: String,
         )
     }
 }

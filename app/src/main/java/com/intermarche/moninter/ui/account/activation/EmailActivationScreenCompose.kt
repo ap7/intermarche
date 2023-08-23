@@ -41,7 +41,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 @Composable
 fun EmailActivationScreenCompose(
     confirmationScreenUi: State<ConfirmationScreenUi>,
-    event: (UiConfirmationScreenInteraction) -> Unit
+    event: (UiConfirmationScreenInteraction) -> Unit,
 ) {
     val state = confirmationScreenUi.value
     if (state.isLoading) {
@@ -53,7 +53,7 @@ fun EmailActivationScreenCompose(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = 24.dp, vertical = 16.dp),
-            event = event
+            event = event,
         )
     }
 }
@@ -62,20 +62,20 @@ fun EmailActivationScreenCompose(
 fun ConfirmationTemplateCompose(
     template: UiTemplate,
     event: (UiConfirmationScreenInteraction) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Column(
         modifier = modifier.verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.SpaceBetween
+        verticalArrangement = Arrangement.SpaceBetween,
     ) {
         Column(
             verticalArrangement = Arrangement.Center,
-            horizontalAlignment = CenterHorizontally
+            horizontalAlignment = CenterHorizontally,
         ) {
             Spacer(modifier = Modifier.height(88.dp))
             TextDisplay(
                 labelString = template.title,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
             Spacer(modifier = Modifier.height(24.dp))
             template.descriptionSection?.message?.let {
@@ -87,8 +87,8 @@ fun ConfirmationTemplateCompose(
                             template.descriptionSection.interaction?.let {
                                 event(it)
                             }
-                        }
-                    )
+                        },
+                    ),
                 )
                 Spacer(modifier = Modifier.height(24.dp))
             }
@@ -101,8 +101,8 @@ fun ConfirmationTemplateCompose(
                             template.descriptionSection.interaction?.let {
                                 event(it)
                             }
-                        }
-                    )
+                        },
+                    ),
                 )
                 Spacer(modifier = Modifier.height(24.dp))
             }
@@ -118,7 +118,7 @@ fun ConfirmationTemplateCompose(
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 24.dp)
+                    .padding(horizontal = 24.dp),
             )
             template.secondaryButton?.let {
                 Spacer(modifier = Modifier.height(8.dp))
@@ -130,7 +130,7 @@ fun ConfirmationTemplateCompose(
                     },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 24.dp)
+                        .padding(horizontal = 24.dp),
                 )
             }
         }
@@ -138,7 +138,7 @@ fun ConfirmationTemplateCompose(
             Spacer(modifier = Modifier.height(24.dp))
             TextContentSR(
                 labelString = template.indicationMessage,
-                color = ItmColors.grey600
+                color = ItmColors.grey600,
             )
         }
     }
@@ -148,18 +148,18 @@ fun ConfirmationTemplateCompose(
 fun ErrorSectionCompose(
     errorSection: ErrorSection,
     event: (UiConfirmationScreenInteraction) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Row(
         modifier = modifier
             .fillMaxWidth()
             .background(ItmColors.orange50)
-            .padding(16.dp)
+            .padding(16.dp),
     ) {
         Icon(
             painter = painterResource(id = R.drawable.ic_warning_icon),
             tint = Color.Unspecified,
-            contentDescription = null
+            contentDescription = null,
         )
         Spacer(modifier = Modifier.width(8.dp))
         Column {
@@ -174,8 +174,8 @@ fun ErrorSectionCompose(
                         errorSection.interaction?.let {
                             event(it)
                         }
-                    }
-                )
+                    },
+                ),
             )
         }
     }
@@ -192,21 +192,21 @@ private fun ErrorSectionComposePreview() {
                     append(
                         "Le numéro de carte est invalide. Merci de réessayer plus tard " +
                             "depuis votre compte. En cas de difficultés," +
-                            " contactez le service client."
+                            " contactez le service client.",
                     )
                     addStyle(
                         SpanStyle(
                             color = ItmColors.primary,
                             fontFamily = opensansFont,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
                         ),
                         start = 106,
-                        end = 133
+                        end = 133,
                     )
-                }
+                },
             ),
             event = {},
-            Modifier.padding(16.dp)
+            Modifier.padding(16.dp),
         )
     }
 }

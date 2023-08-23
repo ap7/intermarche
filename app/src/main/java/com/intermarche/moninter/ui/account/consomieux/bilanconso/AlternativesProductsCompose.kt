@@ -36,7 +36,7 @@ import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 fun AlternativesActivityProductList(
     viewModel: AlternativesProductViewModel,
     listenerRetry: () -> Unit,
-    listener: (CellProductActions, CellProductModel) -> Unit
+    listener: (CellProductActions, CellProductModel) -> Unit,
 ) {
     val loading = viewModel.loading.observeAsState()
     val mainProduct = viewModel.mainProduct.observeAsState()
@@ -50,7 +50,7 @@ fun AlternativesActivityProductList(
         loading = loading.value ?: true,
         listenerRetry = listenerRetry,
         listener = listener,
-        throwable = error.value
+        throwable = error.value,
     )
 }
 
@@ -62,7 +62,7 @@ fun AlternativesCellProductList(
     loading: Boolean,
     listenerRetry: () -> Unit,
     listener: (CellProductActions, CellProductModel) -> Unit,
-    throwable: Throwable? = null
+    throwable: Throwable? = null,
 ) {
     MonInterTheme {
         Column(modifier = Modifier.fillMaxHeight()) {
@@ -73,7 +73,7 @@ fun AlternativesCellProductList(
                             cellModel = it,
                             shoppingListAllowed = isUserConnected,
                             listener = listener,
-                            cartRendering = CellProductCartRendering.ALTERNATIVES_PREVIEW
+                            cartRendering = CellProductCartRendering.ALTERNATIVES_PREVIEW,
                         )
                     }
                 }
@@ -96,7 +96,7 @@ fun AlternativesCellProductList(
                             CellProduct(
                                 cellModel = product,
                                 shoppingListAllowed = isUserConnected,
-                                listener = listener
+                                listener = listener,
                             )
                             Divider(color = ItmColors.grey50)
                         }
@@ -119,7 +119,7 @@ private fun AlternativesEmptyStates() {
         imageRef = R.drawable.img_cart,
         modifier = Modifier
             .fillMaxSize()
-            .padding(top = 32.dp)
+            .padding(top = 32.dp),
     )
 }
 
@@ -131,14 +131,14 @@ private fun HeaderAlternatives() {
             .fillMaxWidth()
             .height(40.dp)
             .border(1.dp, color = ItmColors.grey400)
-            .background(color = ItmColors.grey50)
+            .background(color = ItmColors.grey50),
     ) {
         Text(
             text = stringResource(id = R.string.alternatives_product_subtitle),
             fontSize = 11.sp,
             fontFamily = opensansFont,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(6.dp)
+            modifier = Modifier.padding(6.dp),
         )
     }
 }

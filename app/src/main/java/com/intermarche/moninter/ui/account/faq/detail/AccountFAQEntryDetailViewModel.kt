@@ -17,7 +17,7 @@ class AccountFAQEntryDetailViewModel(
     private val onFAQRedirectionClicked: ((FAQAction) -> Unit)? = null,
     private val onFaqExpanded: ((String) -> Unit)? = null,
     override val layout: Int = R.layout.faq_tile_answer,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     val labelQuestion = faqQuestion.label
@@ -33,7 +33,7 @@ class AccountFAQEntryDetailViewModel(
                         FAQAnswerTextViewModel(it, onFAQRedirectionClicked)
                     }
                 }
-            }
+            },
         )
         if (FeatureFlippingConfig.isNpsFaqEnabled()) {
             add(FAQAnswerFeedbackViewModel(onFAQRedirectionClicked))

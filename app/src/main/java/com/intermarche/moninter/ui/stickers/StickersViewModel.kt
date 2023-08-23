@@ -20,20 +20,20 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.security.InvalidParameterException
 import timber.log.Timber
+import java.security.InvalidParameterException
 
 class StickersViewModel(
     private val isHighlightShownUseCase: IsHighlightShownUseCase,
     private val stickersUseCase: StickersUseCase,
     private val filterOperationCode: String?,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) : ViewModel() {
 
     val actionShowOnboarding = EmptyLiveEvent()
 
     val isShowManualOnStart get() = isHighlightShownUseCase.canShowHighlight(
-        Highlights.STICKERS_MANUAL
+        Highlights.STICKERS_MANUAL,
     )
 
     fun hasSeenOnboarding() {
@@ -61,7 +61,7 @@ class StickersViewModel(
                     StickersManualViewModel(
                         this@StickersViewModel,
                         stickersUseCase,
-                        isShowManualOnStart
+                        isShowManualOnStart,
                     )
                 else -> throw InvalidParameterException()
             } as T
@@ -90,7 +90,7 @@ class StickersViewModel(
     fun hasSeenManual() {
         isHighlightShownUseCase.hasSeenHighlight(Highlights.STICKERS_MANUAL)
         if (isHighlightShownUseCase.canShowHighlight(
-                Highlights.STICKERS_HIGHLIGHT_ONBOARDING
+                Highlights.STICKERS_HIGHLIGHT_ONBOARDING,
             )
         ) {
             actionShowOnboarding.pushEvent()
@@ -103,7 +103,9 @@ class StickersViewModel(
     private fun displayOperations(operations: List<StickersOperation>) {
         val operationsToDisplay = if (filterOperationCode != null) {
             operations.filter { it.code == filterOperationCode }
-        } else operations
+        } else {
+            operations
+        }
 
         if (operationsToDisplay.isNotEmpty()) {
             stickers.value = operationsToDisplay.map {
@@ -115,8 +117,8 @@ class StickersViewModel(
                     titleRes = R.string.stickers_nocampaign_title,
                     imageRes = drawable.img_stickers_fid,
                     infoRes = R.string.stickers_nocampaign_desc,
-                    actions = emptyList()
-                )
+                    actions = emptyList(),
+                ),
             )
         }
     }
@@ -127,8 +129,8 @@ class StickersViewModel(
             EmptyStateViewModel(
                 titleRes = throwable.toCommonErrorStringRes(),
                 imageRes = drawable.img_warning_connect,
-                actions = emptyList()
-            )
+                actions = emptyList(),
+            ),
         )
     }
 
@@ -139,7 +141,9 @@ class StickersViewModel(
             .subscribe({ isPilotPdv ->
                 highlightBalanceDesc = if (isPilotPdv) {
                     R.string.stickers_highlights_balance
-                } else R.string.stickers_highlights_balance_nopilot
+                } else {
+                    R.string.stickers_highlights_balance_nopilot
+                }
             }, { Timber.e(it) })
 
         compositeDisposable += stickersUseCase.getOperations()
@@ -152,7 +156,7 @@ class StickersViewModel(
 class StickersViewModelFactoryBuilder(
     private val isHighlightShownUseCase: IsHighlightShownUseCase,
     private val stickersUseCase: StickersUseCase,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) {
     fun build(operationCode: String?): Factory {
         return object : Factory {
@@ -161,7 +165,7 @@ class StickersViewModelFactoryBuilder(
                     isHighlightShownUseCase,
                     stickersUseCase,
                     operationCode,
-                    tagManager
+                    tagManager,
                 ) as T
             }
         }

@@ -16,7 +16,7 @@ import io.reactivex.subjects.BehaviorSubject
 
 class ProspectusProductsUseCase(
     private val userLocalStoreRepository: UserLocalStoreRepository,
-    private val prospectusRepository: ProspectusRepository
+    private val prospectusRepository: ProspectusRepository,
 ) : FiltrableProductListUseCase {
 
     override var currentSort: Sort = Sort.DEFAULT
@@ -44,8 +44,8 @@ class ProspectusProductsUseCase(
             is RequestState.Success -> RequestState.Success(
                 ProductsFilters(
                     filters = it.data.filters,
-                    totalProductCount = it.data.products.size
-                )
+                    totalProductCount = it.data.products.size,
+                ),
             )
             is RequestState.Loading -> RequestState.Loading()
             is RequestState.Error -> RequestState.Error(it.throwable)
@@ -65,8 +65,8 @@ class ProspectusProductsUseCase(
                         storeId = storeId,
                         universes = emptyList(),
                         brands = emptyList(),
-                        forceLoad = false
-                    ).onErrorReturn { ProspectusProducts(emptyList(), emptyList()) }
+                        forceLoad = false,
+                    ).onErrorReturn { ProspectusProducts(emptyList(), emptyList()) },
                 ) { prospectus, products ->
                     prospectus.prospectusProducts = products
                     prospectus.hasFilter = products.filters.isNotEmpty()
@@ -94,7 +94,7 @@ class ProspectusProductsUseCase(
                 storeId = it,
                 universes = universes,
                 brands = brands,
-                forceLoad = true
+                forceLoad = true,
             )
         }
             .map { products ->

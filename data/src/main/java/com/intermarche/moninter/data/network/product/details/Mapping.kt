@@ -6,9 +6,9 @@ import com.intermarche.moninter.data.network.product.toProducts
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.details.Additive
-import com.intermarche.moninter.domain.product.details.INNIT_ADDITIVE_RATING
 import com.intermarche.moninter.domain.product.details.INNIT_BIO_KEY
-import com.intermarche.moninter.domain.product.details.INNIT_NUTRITION_RATING
+import com.intermarche.moninter.domain.product.details.InnitAdditiveRating
+import com.intermarche.moninter.domain.product.details.InnitNutritionRating
 import com.intermarche.moninter.domain.product.details.NutritionFacts
 import com.intermarche.moninter.domain.product.details.PRIVATE_COPY_TAX_ID
 import com.intermarche.moninter.domain.product.details.ProductDetails
@@ -47,7 +47,7 @@ internal fun ProductDetailsJson.toDomain(scoreLevels: List<ScoreLevel>): Product
             legal = categories?.ingredients?.legal,
             allergens = categories?.ingredients?.allergens?.toAllergens(),
             producer = categories?.ingredients?.producer,
-            packaging = categories?.usefulInfo?.packaging
+            packaging = categories?.usefulInfo?.packaging,
         ),
         nutritionFacts = categories?.nutritionFacts?.toDomain(),
         productHeterogeneous = productsHeterogeneous?.toProducts(scoreLevels = scoreLevels)
@@ -66,7 +66,7 @@ internal fun ProductDetailsJson.toDomain(scoreLevels: List<ScoreLevel>): Product
             ?: extension?.features?.sections?.firstOrNull {
                 it.id == PRIVATE_COPY_TAX_ID
             }?.value?.toDoubleOrNull(),
-        sponsoredShop = sponsoredShop?.toDomain(this)
+        sponsoredShop = sponsoredShop?.toDomain(this),
     )
 }
 
@@ -95,7 +95,7 @@ private fun ProductNutritionFactsJson.toDomain() = NutritionFacts(
     fibers = fibers,
     fat = fat,
     energyKJ = energyKJ?.toInt(),
-    carbohydrates = carbohydrates
+    carbohydrates = carbohydrates,
 )
 
 private fun AlternativeProductJson.toDomain(scoreLevels: List<ScoreLevel>): Product {
@@ -105,7 +105,7 @@ private fun AlternativeProductJson.toDomain(scoreLevels: List<ScoreLevel>): Prod
 private fun ProductNutriscoreJson?.toDomain() = ProductNutriscore(
     id = this?.id,
     label = this?.label,
-    details = this?.details?.toDomain()
+    details = this?.details?.toDomain(),
 )
 
 private fun ProductNutritionJson?.toDomain() = ProductNutrition(
@@ -113,18 +113,17 @@ private fun ProductNutritionJson?.toDomain() = ProductNutrition(
     pictoUrl = this?.pictoUrl,
     sections = this?.sections?.map {
         it.toDomain()
-    }
+    },
 )
 
 private fun ProductInformationsJson?.toDomain(features: ProductFeaturesJson?) = ProductInformations(
     label = this?.label,
     pictoUrl = this?.pictoUrl,
-    sections = this?.sections?.toDomain(features)
+    sections = this?.sections?.toDomain(features),
 )
 
 // Merge informations with features
-private fun List<ProductInfoSectionsJson>.toDomain(features: ProductFeaturesJson?):
-    List<ProductInfoSection> {
+private fun List<ProductInfoSectionsJson>.toDomain(features: ProductFeaturesJson?): List<ProductInfoSection> {
     val listOfInformations = mutableListOf<ProductInfoSection>()
     listOfInformations.addAll(this.map { it.toDomain() })
     features?.sections?.filter { it.id != PRIVATE_COPY_TAX_ID }.let { list ->
@@ -138,14 +137,14 @@ private fun List<ProductInfoSectionsJson>.toDomain(features: ProductFeaturesJson
 internal fun ProductNutriscoreDetailsJson.toDomain() = ProductNutriscoreDetails(
     referenceUnit = referenceUnit,
     label = label,
-    percentage = percentage
+    percentage = percentage,
 )
 
 internal fun ProductInfoSectionsJson.toDomain() = ProductInfoSection(
     id = id,
     type = type,
     label = label,
-    value = value
+    value = value,
 )
 
 internal fun ProductNutritionSectionsJson.toDomain() = ProductNutritionSection(
@@ -155,18 +154,18 @@ internal fun ProductNutritionSectionsJson.toDomain() = ProductNutritionSection(
         it.groupValues.map { element ->
             element.toDomain()
         }
-    }
+    },
 )
 
 internal fun ProductNutritionSectionsValuesJson.toDomain() = ProductNutritionSectionValue(
     label = label,
     value = value?.checkVal()
         ?: "",
-    InnitRating = rating?.toInnitNutritionRating()
+    InnitRating = rating?.toInnitNutritionRating(),
 )
 
-private fun String.toInnitNutritionRating(): INNIT_NUTRITION_RATING? {
-    return INNIT_NUTRITION_RATING.values().firstOrNull { it.key == this }
+private fun String.toInnitNutritionRating(): InnitNutritionRating? {
+    return InnitNutritionRating.values().firstOrNull { it.key == this }
 }
 
 private fun String.toAllergens(): List<String> = split(";")
@@ -174,22 +173,23 @@ private fun String.toAllergens(): List<String> = split(";")
 private fun String.checkVal(): String {
     return if (this.isEmpty()) {
         "-"
-    } else this
+    } else {
+        this
+    }
 }
 
-internal fun ProductScoreInnitJson?.toDomain(scoreLevels: List<ScoreLevel>? = emptyList()):
-    ProductScoreInnit? {
+internal fun ProductScoreInnitJson?.toDomain(scoreLevels: List<ScoreLevel>? = emptyList()): ProductScoreInnit? {
     if (!FeatureFlippingConfig.isGlobalSmartConsoEnabled()) return null
     return this?.default?.let { score ->
         val qualificationList: MutableList<ProductInnitQualification> = mutableListOf()
         qualificationList.addAll(
             labelsJson?.qualification?.mapNotNull { it.toProductInnitQualification() }
-                ?: emptyList()
+                ?: emptyList(),
         )
         qualificationList.addAll(
             labelsJson?.desirables?.mapNotNull { it.toProductInnitQualification() }
                 ?.filter { it !in qualificationList }
-                ?: emptyList()
+                ?: emptyList(),
         )
 
         this.scoreInnitRatingJson?.key?.let { key ->
@@ -204,10 +204,12 @@ internal fun ProductScoreInnitJson?.toDomain(scoreLevels: List<ScoreLevel>? = em
                     ?.mapNotNull { it.toProductInnitQualification() },
                 isBio = qualificationJson?.any { it.key == INNIT_BIO_KEY }
                     ?: false,
-                productInnitQualifications = if (qualificationList.isNotEmpty())
-                    qualificationList else
-                    null,
-                ecoScore = ecoScore
+                productInnitQualifications = if (qualificationList.isNotEmpty()) {
+                    qualificationList
+                } else {
+                    null
+                },
+                ecoScore = ecoScore,
             )
         }
     }
@@ -220,16 +222,15 @@ fun ProductInnitKeyValueJson.toProductInnitQualification(): ProductInnitQualific
 }
 
 fun AdditiveJson.toDomain(): Additive? {
-
     val label = this.nameJson?.label
     val code = this.nameJson?.code
-    val rating = INNIT_ADDITIVE_RATING.values().firstOrNull { it.key == this.levelJson?.key }
+    val rating = InnitAdditiveRating.values().firstOrNull { it.key == this.levelJson?.key }
     return if (label != null && rating != null) {
         Additive(
             name = if (code == null) label else "$label ($code)",
             rating = rating,
             key = this.nameJson?.key
-                ?: ""
+                ?: "",
         )
     } else {
         null
@@ -240,8 +241,8 @@ internal fun SponsoredShopJson.toDomain(productDetail: ProductDetailsJson): Spon
     if (this.label.isNullOrBlank() || this.shopId.isNullOrBlank()) {
         ExceptionReporter.defaultReporter.reportException(
             SponsoredShopMalformedDataException(
-                message = productDetail.toString()
-            )
+                message = productDetail.toString(),
+            ),
         )
         null
     } else {

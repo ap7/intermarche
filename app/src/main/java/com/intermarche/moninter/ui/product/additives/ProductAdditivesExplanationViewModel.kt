@@ -21,19 +21,19 @@ import timber.log.Timber
 
 class ProductAdditivesExplanationViewModelFactory(
     private val scoreLevelsRepository: ScoreLevelsRepository,
-    private val getProductDetailsInteractor: GetProductDetailsInteractor
+    private val getProductDetailsInteractor: GetProductDetailsInteractor,
 ) {
     fun supply(additives: List<Additive>) = ProductAdditivesExplanationViewModel(
         additives,
         scoreLevelsRepository,
-        getProductDetailsInteractor
+        getProductDetailsInteractor,
     )
 }
 
 class ProductAdditivesExplanationViewModel(
     private val additives: List<Additive>,
     private val scoreLevelsRepository: ScoreLevelsRepository,
-    private val getProductDetailsInteractor: GetProductDetailsInteractor
+    private val getProductDetailsInteractor: GetProductDetailsInteractor,
 ) : ViewModel() {
 
     val observableAdditives = ObservableArrayList<ProductAdditiveViewHolder>()
@@ -61,10 +61,10 @@ class ProductAdditivesExplanationViewModel(
                                 seeSourcesLiveData.value = detailTest
                                 true
                             },
-                            opened = index == 0
+                            opened = index == 0,
                         )
                     }
-                }
+                },
             )
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribeOn(ItmSchedulers.io())
@@ -72,7 +72,7 @@ class ProductAdditivesExplanationViewModel(
                     observableAdditives.addAll(it)
                 }, {
                     Timber.e(it)
-                })
+                }),
         )
     }
 

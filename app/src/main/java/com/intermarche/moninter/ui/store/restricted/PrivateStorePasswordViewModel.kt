@@ -18,7 +18,7 @@ import io.reactivex.rxkotlin.plusAssign
 class PrivateStorePasswordViewModelFactory(
     private val saveDriveStore: SaveUserDriveStoreInteractor,
     private val localPreferences: LocalPreferences,
-    private val storeRepository: StoreRepository
+    private val storeRepository: StoreRepository,
 ) {
     fun supply(store: Store) =
         PrivateStorePasswordViewModel(saveDriveStore, localPreferences, storeRepository, store)
@@ -28,7 +28,7 @@ class PrivateStorePasswordViewModel(
     private val saveDriveStore: SaveUserDriveStoreInteractor,
     private val localPreferences: LocalPreferences,
     private val storeRepository: StoreRepository,
-    private val store: Store
+    private val store: Store,
 ) : ViewModel() {
 
     private val compositeDisposable = CompositeDisposable()

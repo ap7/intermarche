@@ -8,5 +8,5 @@ data class CumbersomeProductsUiState(
     val showDialog: Boolean = false,
     val title: LabelHolder? = null,
     val message: LabelHolder? = null,
-    val ctaLabel: LabelHolder? = null
+    val ctaLabel: LabelHolder? = null,
 )

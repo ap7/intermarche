@@ -24,13 +24,13 @@ class UserStoresManager(
     private val userLocalStoreRepository: UserLocalStoreRepository,
     private val storeRepository: StoreRepository,
     private val onlinePreferences: OnlinePreferences,
-    private val updateAccountInformationsUseCase: UpdateAccountInformationsUseCase
+    private val updateAccountInformationsUseCase: UpdateAccountInformationsUseCase,
 ) {
 
     private val onNewLocalStorage = BehaviorSubject.createDefault(Unit)
     fun observeStoreStatus(
         forceLoad: Boolean = false,
-        updateStoreInfo: Boolean = false
+        updateStoreInfo: Boolean = false,
     ): Observable<StoreStatus> =
         Observables.combineLatest(onlinePreferences.observeAccount(), onNewLocalStorage)
             .switchMapSingle { (optAccount, _) ->
@@ -40,7 +40,7 @@ class UserStoresManager(
                             throw it
                         } else {
                             StoreStatusUnknown(
-                                it
+                                it,
                             )
                         }
                     }
@@ -48,7 +48,7 @@ class UserStoresManager(
 
     fun observeStoreStatusSafe(
         forceLoad: Boolean = false,
-        updateStoreInfo: Boolean = false
+        updateStoreInfo: Boolean = false,
     ): Observable<Optional<StorePresent>> {
         return Observables.combineLatest(onlinePreferences.observeAccount(), onNewLocalStorage)
             .flatMapSingle { (optAccount, _) ->
@@ -107,7 +107,7 @@ class UserStoresManager(
     private fun getStoreStatus(
         account: Account?,
         forceLoad: Boolean = false,
-        updateStoreInfo: Boolean = false
+        updateStoreInfo: Boolean = false,
     ): Single<StoreStatus> {
         val accountStoreId = account?.storeId
         val localStore = userLocalStoreRepository.getLocalStore()
@@ -119,7 +119,7 @@ class UserStoresManager(
 
             forceLoad -> manageGetAccountStore(
                 accountStoreId,
-                true
+                true,
             )
 
             localStore != null && accountStoreId == localStore.id -> {
@@ -138,21 +138,21 @@ class UserStoresManager(
                     Single.just(localStore)
                 }.map {
                     StorePresent(
-                        it
+                        it,
                     )
                 }
             }
 
             localStore == null -> manageGetAccountStore(
                 accountStoreId,
-                forceLoad
+                forceLoad,
             )
 
             else -> {
                 manageLocalStoreAndAccountStore(
                     accountStoreId,
                     localStore,
-                    forceLoad
+                    forceLoad,
                 )
             }
         }
@@ -170,7 +170,7 @@ class UserStoresManager(
 
     private fun manageGetAccountStore(
         storeId: String,
-        forceLoad: Boolean = false
+        forceLoad: Boolean = false,
     ): Single<StoreStatus> {
         return getStore(storeId, forceLoad).flatMap { store ->
             saveToLocalStorageIfNecessary(store = store, forceLoad = true)
@@ -192,7 +192,7 @@ class UserStoresManager(
     private fun manageLocalStoreAndAccountStore(
         accountStoreId: String,
         localStore: Store,
-        forceLoad: Boolean = false
+        forceLoad: Boolean = false,
     ): Single<StoreStatus> {
         return getStore(accountStoreId, forceLoad).flatMap { store: Store ->
             Single.just(UserShouldChooseBetween(listOf(localStore, store)))
@@ -236,8 +236,8 @@ class UserStoresManager(
 
             else -> Completable.error(
                 IllegalStateException(
-                    "AuthProfile and account should be null or non-null simultaneously."
-                )
+                    "AuthProfile and account should be null or non-null simultaneously.",
+                ),
             )
         }
     }

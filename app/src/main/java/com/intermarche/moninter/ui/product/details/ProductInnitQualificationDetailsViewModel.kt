@@ -26,21 +26,21 @@ import com.intermarche.moninter.R.string.product_qualification_details_header
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.landing.MobileLandingUseCase
 import com.intermarche.moninter.domain.product.QualityLabel
-import com.intermarche.moninter.domain.product.SORT_TYPE_LABELS.ORDER
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
+import com.intermarche.moninter.domain.product.SortTypeLabels.ORDER
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.schedulers.Schedulers
-import kotlin.properties.Delegates
 import timber.log.Timber
+import kotlin.properties.Delegates
 
 abstract class ProductQualificationDetailsViewModel(
     internal val onExpendView: (Boolean) -> Unit,
     internal val onLabelClicked: (Int, Int) -> Unit,
-    val productId: String
+    val productId: String,
 ) {
     abstract val sectionTextRes: Int
     abstract val sectionIconRes: Int
@@ -65,25 +65,26 @@ abstract class ProductQualificationDetailsViewModel(
     }
 
     fun getItemDecoration(): List<ItemDecoration> {
-        return listOf<ItemDecoration>(object : ItemDecoration() {
-            override fun getItemOffsets(
-                outRect: Rect,
-                view: View,
-                parent: RecyclerView,
-                state: State
-            ) {
-                with(outRect) {
-                    val position = parent.getChildAdapterPosition(view)
-                    val space =
-                        parent.context.resources.getDimensionPixelSize(R.dimen.labels_innit_margin)
-                    val lastPosition = (parent.adapter?.itemCount ?: 0) - 1
-                    left = if (position == 0) space else space / 2
-                    right = if (position == lastPosition) space else space / 2
-                    top = 0
-                    bottom = 0
+        return listOf<ItemDecoration>(
+            object : ItemDecoration() {
+                override fun getItemOffsets(
+                    outRect: Rect,
+                    view: View,
+                    parent: RecyclerView,
+                    state: State,
+                ) {
+                    with(outRect) {
+                        val position = parent.getChildAdapterPosition(view)
+                        val space =
+                            parent.context.resources.getDimensionPixelSize(R.dimen.labels_innit_margin)
+                        val lastPosition = (parent.adapter?.itemCount ?: 0) - 1
+                        left = if (position == 0) space else space / 2
+                        right = if (position == lastPosition) space else space / 2
+                        top = 0
+                        bottom = 0
+                    }
                 }
-            }
-        }
+            },
         )
     }
 
@@ -99,7 +100,7 @@ abstract class ProductQualificationDetailsViewModel(
                 labelTitle.set(display)
                 descriptionLabel.set(description)
                 this@ProductQualificationDetailsViewModel.secondarynCtaText.set(
-                    secondaryCtaText ?: ""
+                    secondaryCtaText ?: "",
                 )
                 this@ProductQualificationDetailsViewModel.mainCtaText.set(mainCtaText ?: "")
             }
@@ -127,8 +128,8 @@ abstract class ProductQualificationDetailsViewModel(
                     isSelectedByDefault = indexSelected == null,
                     onSelected = { key ->
                         indexSelected = index
-                    }
-                )
+                    },
+                ),
             )
             if (indexSelected == null) {
                 indexSelected = index
@@ -164,11 +165,11 @@ class ProductLocalProducerLabelViewModel(
     onLocalProducerButtonIsClicked: () -> Unit,
     onRedirectToLocalProducerMobileLanding: (() -> Unit)?,
     tagProductId: String,
-    mobileLandingUseCase: MobileLandingUseCase
+    mobileLandingUseCase: MobileLandingUseCase,
 ) : ProductQualificationDetailsViewModel(
     onExpendView,
     onLabelClicked,
-    tagProductId
+    tagProductId,
 ) {
     override val sectionTextRes: Int = product_qualification_details_header
     override val sectionIconRes: Int = R.drawable.ic_labels
@@ -187,7 +188,7 @@ class ProductLocalProducerLabelViewModel(
                     mainCtaText = getStringI18N(local_producer_see_all),
                     onMainCtaClicked = onLocalProducerButtonIsClicked,
                     secondaryCtaText = if (it) getStringI18N(local_producer_see_mobile_landing) else "",
-                    onSecondaryClicked = if (it) onRedirectToLocalProducerMobileLanding else null
+                    onSecondaryClicked = if (it) onRedirectToLocalProducerMobileLanding else null,
                 )
             }
             .observeOn(AndroidSchedulers.mainThread())
@@ -210,11 +211,11 @@ class ProductInnitQualificationDetailsViewModel(
     onLocalProducerButtonIsClicked: (() -> Unit)?,
     onRedirectToLocalProducerMobileLanding: (() -> Unit)?,
     tagProductId: String,
-    mobileLandingUseCase: MobileLandingUseCase
+    mobileLandingUseCase: MobileLandingUseCase,
 ) : ProductQualificationDetailsViewModel(
     onExpendView,
     onLabelClicked,
-    tagProductId
+    tagProductId,
 ) {
     override val sectionTextRes: Int = product_qualification_details_header
     override val sectionIconRes: Int = R.drawable.ic_labels
@@ -245,8 +246,8 @@ class ProductInnitQualificationDetailsViewModel(
                                     mainCtaText = getStringI18N(local_producer_see_all),
                                     onMainCtaClicked = onLocalProducerButtonIsClicked,
                                     onSecondaryClicked = if (it) onRedirectToLocalProducerMobileLanding else null,
-                                    secondaryCtaText = if (it) getStringI18N(R.string.local_producer_see_mobile_landing) else ""
-                                )
+                                    secondaryCtaText = if (it) getStringI18N(R.string.local_producer_see_mobile_landing) else "",
+                                ),
                             )
                         }
                         mutableList.toList()
@@ -268,7 +269,7 @@ class QualityLabelViewModel(
     val onSelected: (Int) -> Unit,
     private val isSelectedByDefault: Boolean = false,
     override val layout: Int = R.layout.product_qualification_item,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     val selected: ObservableBoolean = ObservableBoolean(isSelectedByDefault)

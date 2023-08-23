@@ -39,24 +39,24 @@ class ChooseDeliveryModeViewModel(
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val tagManager: TagManager,
     private val resources: AndroidResources,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     sealed class SingleEvent {
         data class BackToCart(
             val error: DeliveryActivity.DeliveryError? = null,
-            val reloadDeliveries: Boolean = false
+            val reloadDeliveries: Boolean = false,
         ) : SingleEvent()
         data class SelectShippingAddress(
             val shippingAddress: UserAddress? = null,
-            val error: DeliveryActivity.DeliveryError? = null
+            val error: DeliveryActivity.DeliveryError? = null,
         ) : SingleEvent()
         data class CreateShippingAddress(
             val address: UserAddress? = null,
-            val error: DeliveryActivity.DeliveryError? = null
+            val error: DeliveryActivity.DeliveryError? = null,
         ) : SingleEvent()
         data class ReloadDeliveries(
-            val error: DeliveryActivity.DeliveryError? = null
+            val error: DeliveryActivity.DeliveryError? = null,
         ) : SingleEvent()
         data class ToastPositive(@StringRes val messageRes: Int) : SingleEvent()
         data class ToastError(val throwable: Throwable) : SingleEvent()
@@ -101,7 +101,7 @@ class ChooseDeliveryModeViewModel(
                                 imageRef = R.drawable.img_warning_connect,
                                 primaryActionLabelRes = R.string.retry,
                                 primaryAction = ::refreshDeliveries,
-                            )
+                            ),
                         )
                     }
 
@@ -123,7 +123,7 @@ class ChooseDeliveryModeViewModel(
                         editShippingAddressUseCase = editShippingAddressUseCase,
                         tagManager = tagManager,
                         resources = resources,
-                        viewModelScope = viewModelScope
+                        viewModelScope = viewModelScope,
                     )
                 Store.AccessMode.DRIVE24 ->
                     Drive24ModeViewModel(
@@ -131,7 +131,7 @@ class ChooseDeliveryModeViewModel(
                         deliveryMethod = it,
                         chooseDeliveryUseCase = chooseDeliveryUseCase,
                         resources = resources,
-                        viewModelScope = viewModelScope
+                        viewModelScope = viewModelScope,
                     )
                 else -> DeliveryModeViewModel(it, chooseDeliveryUseCase, resources, viewModelScope)
             }
@@ -166,7 +166,8 @@ class ChooseDeliveryModeViewModel(
         when (errorToFix?.error) {
             is DeliveryMethod.Error.NoShippingAddress,
             is DeliveryMethod.Error.ShippingAddressNotServed,
-            is DeliveryMethod.Error.AddressNeedsRectification -> {
+            is DeliveryMethod.Error.AddressNeedsRectification,
+            -> {
                 chooseDeliveryUseCase.getMethod(Store.AccessMode.SHIPPING)?.let {
                     if (it.error == null) {
                         _singleEvent.emit(SingleEvent.ToastPositive(R.string.delivery_mode_shipping_fixed_message))
@@ -178,7 +179,8 @@ class ChooseDeliveryModeViewModel(
             is DeliveryMethod.Error.MinimumOrderAmount,
             is DeliveryMethod.Error.Unavailable,
             is DeliveryMethod.Error.VolumeConflict,
-            is DeliveryMethod.Error.CumbersomeProducts -> {
+            is DeliveryMethod.Error.CumbersomeProducts,
+            -> {
                 chooseDeliveryUseCase.getMethod(Store.AccessMode.DRIVE24)?.let {
                     if (it.error == null) {
                         _singleEvent.emit(SingleEvent.ToastPositive(R.string.delivery_mode_drive24_fixed_message))
@@ -199,7 +201,7 @@ class ChooseDeliveryModeViewModelFactory(
     private val editShippingAddressUseCase: EditShippingAddressUseCase,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val resources: AndroidResources,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return ChooseDeliveryModeViewModel(
@@ -209,7 +211,7 @@ class ChooseDeliveryModeViewModelFactory(
             editShippingAddressUseCase,
             quantityUpdateUseCase,
             tagManager,
-            resources
+            resources,
         ) as T
     }
 }

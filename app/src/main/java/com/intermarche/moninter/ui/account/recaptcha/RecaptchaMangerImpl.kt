@@ -15,7 +15,7 @@ class RecaptchaMangerImpl : RecaptchaManager {
         captchaKey: String,
         captchaLog: RecaptchaManager.CaptchaLog,
         actionAfterRecaptcha: (String?) -> Unit,
-        onErrorAction: () -> Unit
+        onErrorAction: () -> Unit,
     ) {
         if (FeatureFlippingConfig.isRecaptchaEnterpriseEnabled()) {
             activity.lifecycleScope.launch {

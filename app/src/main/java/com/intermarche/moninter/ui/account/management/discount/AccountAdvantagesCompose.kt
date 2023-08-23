@@ -64,7 +64,7 @@ import com.intermarche.moninter.utils.isNullOrEmpty
 @Composable
 fun AccountAdvantagesActivityCompose(
     listenerFidelity: (FidelityActions) -> Unit,
-    viewModel: AccountAdvantagesViewModel
+    viewModel: AccountAdvantagesViewModel,
 ) {
     val loyaltyState = viewModel.loyaltyStatus.collectAsStateWithLifecycle()
     val loyaltyInfos = viewModel.loyaltyState.collectAsStateWithLifecycle()
@@ -77,7 +77,7 @@ fun AccountAdvantagesActivityCompose(
             val status = loyaltyState.value
             if (status !is LoyaltyStatus.Card && status != LoyaltyStatus.Pro) {
                 val bottomSheetScaffoldState = rememberBottomSheetScaffoldState(
-                    bottomSheetState = BottomSheetState(BottomSheetValue.Collapsed)
+                    bottomSheetState = BottomSheetState(BottomSheetValue.Collapsed),
                 )
                 BottomSheetScaffold(
                     scaffoldState = bottomSheetScaffoldState,
@@ -86,10 +86,10 @@ fun AccountAdvantagesActivityCompose(
                             status,
                             { listenerFidelity.invoke(FidelityActions.CardCreate) },
                             { listenerFidelity.invoke(FidelityActions.CardLink) },
-                            { listenerFidelity.invoke(FidelityActions.SeeFidelityAdvantagesLink) }
+                            { listenerFidelity.invoke(FidelityActions.SeeFidelityAdvantagesLink) },
                         )
                     },
-                    sheetPeekHeight = 144.dp
+                    sheetPeekHeight = 144.dp,
                 ) {
                     AccountAdvantagesCompose(
                         loyaltyState.value,
@@ -97,7 +97,7 @@ fun AccountAdvantagesActivityCompose(
                         visitInfos.value,
                         vouchers.value,
                         listTiles.value,
-                        listenerFidelity
+                        listenerFidelity,
                     )
                 }
             } else {
@@ -107,7 +107,7 @@ fun AccountAdvantagesActivityCompose(
                     visitInfos.value,
                     vouchers.value,
                     listTiles.value,
-                    listenerFidelity
+                    listenerFidelity,
                 )
             }
         }
@@ -115,7 +115,7 @@ fun AccountAdvantagesActivityCompose(
             ErrorState(
                 titleRef = R.string.error_title,
                 descRef = R.string.error_tech_message,
-                onClickPrimaryAction = { listenerFidelity.invoke(FidelityActions.Retry) }
+                onClickPrimaryAction = { listenerFidelity.invoke(FidelityActions.Retry) },
             )
         }
         is State.Loading -> {
@@ -130,44 +130,43 @@ fun AccountAdvantagesBottomSheetContent(
     listenerCreate: () -> Unit,
     listenerAssociate: () -> Unit,
     listenerAdvantages: () -> Unit,
-    reverseCTA: Boolean = false
+    reverseCTA: Boolean = false,
 ) {
     Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
         ItmCard(
             modifier = Modifier.fillMaxWidth(),
-            false
+            false,
         ) {
-
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
             ) {
                 ItmDivider(
-                    modifier = Modifier.width(64.dp)
+                    modifier = Modifier.width(64.dp),
                 )
                 Box(
                     contentAlignment = Alignment.BottomCenter,
-                    modifier = Modifier.padding(top = 8.dp)
+                    modifier = Modifier.padding(top = 8.dp),
                 ) {
                     Image(
                         painter = painterResource(id = R.drawable.img_fid_card),
                         contentDescription = "",
                         modifier = Modifier
                             .size(width = 108.dp, height = 70.dp)
-                            .padding(bottom = 8.dp)
+                            .padding(bottom = 8.dp),
                     )
                     if (status != LoyaltyStatus.Activating) {
                         if (!reverseCTA) {
                             ItmFilledButton(
                                 labelRes = R.string.loyalty_create_card,
-                                onClick = { listenerCreate.invoke() }
+                                onClick = { listenerCreate.invoke() },
                             )
                         } else {
                             ItmFilledButton(
                                 labelRes = R.string.loyalty_setup_linking_cta_primary,
-                                onClick = { listenerAssociate.invoke() }
+                                onClick = { listenerAssociate.invoke() },
                             )
                         }
                     }
@@ -178,7 +177,9 @@ fun AccountAdvantagesBottomSheetContent(
                     } else {
                         R.string.loyalty_create_card_secondary
                     }
-                } else R.string.loyalty_setup_activating
+                } else {
+                    R.string.loyalty_setup_activating
+                }
                 ItmTextButtonBlack(
                     labelRes = wording,
                     onClick = {
@@ -189,7 +190,7 @@ fun AccountAdvantagesBottomSheetContent(
                                 listenerCreate.invoke()
                             }
                         }
-                    }
+                    },
                 )
             }
         }
@@ -198,7 +199,7 @@ fun AccountAdvantagesBottomSheetContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(white)
-                    .padding(16.dp)
+                    .padding(16.dp),
             ) {
                 TextContentLB(labelRes = R.string.advantages_explanation_bottom_sheet_title)
                 TextContentSR(labelRes = R.string.advantages_explanation_bottom_sheet_desc)
@@ -208,7 +209,7 @@ fun AccountAdvantagesBottomSheetContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(green50)
-                    .padding(16.dp)
+                    .padding(16.dp),
             ) {
                 Spacer(modifier = Modifier.height(8.dp))
                 TextContentLB(labelRes = R.string.advantages_explanation_text_title)
@@ -219,7 +220,7 @@ fun AccountAdvantagesBottomSheetContent(
                         R.string.advantages_explanation_text2_v2,
                         R.string.advantages_explanation_text3_v2,
                         R.string.advantages_explanation_text4_v2,
-                        R.string.advantages_explanation_text5_v2
+                        R.string.advantages_explanation_text5_v2,
                     )
                 listAdvantages.forEach {
                     AdvantagesExplanationText(it)
@@ -235,7 +236,7 @@ fun AccountAdvantagesBottomSheetContent(
                         .fillMaxWidth()
                         .clickable {
                             listenerAdvantages.invoke()
-                        }
+                        },
                 )
             }
         }
@@ -249,14 +250,14 @@ fun AccountAdvantagesCompose(
     visitsInfos: VisitDiscountUIData?,
     voucherInfos: VoucherInfosUIData?,
     listTiles: List<AdvantageTileTypeUI>?,
-    listenerFidelity: (FidelityActions) -> Unit
+    listenerFidelity: (FidelityActions) -> Unit,
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
         LazyVerticalGrid(
             GridCells.Fixed(VerticalGridMaxRow),
             modifier = Modifier
                 .fillMaxSize()
-                .background(blueGrey)
+                .background(blueGrey),
         ) {
             item(span = { GridItemSpan(VerticalGridMaxRow) }) {
                 if (status != null && status != LoyaltyStatus.Pro) {
@@ -266,7 +267,7 @@ fun AccountAdvantagesCompose(
                         modifier = Modifier
                             .height(20.dp)
                             .fillMaxWidth()
-                            .background(white)
+                            .background(white),
                     )
                 }
             }
@@ -277,7 +278,7 @@ fun AccountAdvantagesCompose(
                             .fillMaxWidth()
                             .background(white)
                             .padding(start = 32.dp, end = 32.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         loyaltyInfo?.balanceUiState?.forEach {
                             LoyaltyBalanceItem(loyaltyBalanceUiState = it)
@@ -306,7 +307,7 @@ fun AccountAdvantagesCompose(
                         Spacer(
                             modifier = Modifier
                                 .size(155.dp)
-                                .fillMaxWidth()
+                                .fillMaxWidth(),
                         )
                     }
                 }
@@ -316,17 +317,17 @@ fun AccountAdvantagesCompose(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(green50)
+                            .background(green50),
                     ) {
                         Spacer(
                             modifier = Modifier
                                 .height(24.dp)
                                 .fillMaxWidth()
-                                .background(blueGrey)
+                                .background(blueGrey),
                         )
                         Text(
                             stringResource(
-                                id = R.string.advantages_explanation_title
+                                id = R.string.advantages_explanation_title,
                             ),
                             fontFamily = intermarcheFont,
                             fontWeight = FontWeight.Bold,
@@ -335,8 +336,8 @@ fun AccountAdvantagesCompose(
                                 start = 16.dp,
                                 end = 16.dp,
                                 top = 16.dp,
-                                bottom = 8.dp
-                            )
+                                bottom = 8.dp,
+                            ),
                         )
                         val listAdvantages =
                             listOf(
@@ -344,23 +345,23 @@ fun AccountAdvantagesCompose(
                                 R.string.advantages_explanation_text2_v2,
                                 R.string.advantages_explanation_text3_v2,
                                 R.string.advantages_explanation_text4_v2,
-                                R.string.advantages_explanation_text5_v2
+                                R.string.advantages_explanation_text5_v2,
                             )
                         listAdvantages.forEach {
                             AdvantagesExplanationText(it)
                         }
                         ItmTextButtonBlack(
                             stringResource(
-                                id = R.string.advantages_explanation_cta
+                                id = R.string.advantages_explanation_cta,
                             ),
                             onClick = {
                                 listenerFidelity.invoke(
-                                    FidelityActions.SeeFidelityAdvantagesLink
+                                    FidelityActions.SeeFidelityAdvantagesLink,
                                 )
                             },
                             modifier = Modifier
                                 .padding(horizontal = 32.dp, vertical = 18.dp)
-                                .align(Alignment.End)
+                                .align(Alignment.End),
                         )
                     }
                 }
@@ -376,7 +377,7 @@ fun AccountAdvantagesCompose(
 private fun AdvantagesExplanationText(stringId: Int) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
     ) {
         Image(
             painter = painterResource(id = R.drawable.ic_advantages_check),
@@ -385,12 +386,12 @@ private fun AdvantagesExplanationText(stringId: Int) {
                 start = 12.dp,
                 top = 4.dp,
                 bottom = 4.dp,
-                end = 4.dp
-            )
+                end = 4.dp,
+            ),
         )
         Text(
             stringResource(
-                id = stringId
+                id = stringId,
             ),
             fontFamily = opensansFont,
             fontWeight = FontWeight.Normal,
@@ -399,8 +400,8 @@ private fun AdvantagesExplanationText(stringId: Int) {
                 start = 4.dp,
                 top = 4.dp,
                 bottom = 4.dp,
-                end = 8.dp
-            )
+                end = 8.dp,
+            ),
         )
     }
 }
@@ -409,7 +410,7 @@ private fun AdvantagesExplanationText(stringId: Int) {
 private fun CreateCardIncentive(
     boxScope: BoxScope,
     status: LoyaltyStatus?,
-    listenerFidelity: (FidelityActions) -> Unit
+    listenerFidelity: (FidelityActions) -> Unit,
 ) {
     boxScope.apply {
         if (status == LoyaltyStatus.None || status == LoyaltyStatus.Activating) {
@@ -417,35 +418,38 @@ private fun CreateCardIncentive(
                 elevation = 24.dp,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .align(Alignment.BottomCenter)
+                    .align(Alignment.BottomCenter),
             ) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(16.dp)
+                        .padding(16.dp),
                 ) {
                     Box(
                         contentAlignment = Alignment.BottomCenter,
-                        modifier = Modifier.padding(top = 8.dp)
+                        modifier = Modifier.padding(top = 8.dp),
                     ) {
                         Image(
                             painter = painterResource(id = R.drawable.img_fid_card),
                             contentDescription = "",
                             modifier = Modifier
                                 .size(width = 108.dp, height = 70.dp)
-                                .padding(bottom = 8.dp)
+                                .padding(bottom = 8.dp),
                         )
                         if (status != LoyaltyStatus.Activating) {
                             ItmFilledButton(
                                 labelRes = R.string.loyalty_create_card,
-                                onClick = { listenerFidelity.invoke(FidelityActions.CardCreate) }
+                                onClick = { listenerFidelity.invoke(FidelityActions.CardCreate) },
                             )
                         }
                     }
                     val wording =
-                        if (status != LoyaltyStatus.Activating) R.string.loyalty_setup_linking_cta
-                        else R.string.loyalty_setup_activating
+                        if (status != LoyaltyStatus.Activating) {
+                            R.string.loyalty_setup_linking_cta
+                        } else {
+                            R.string.loyalty_setup_activating
+                        }
                     val size = if (status != LoyaltyStatus.Activating) 14.sp else 12.sp
                     Text(
                         stringResource(id = wording),
@@ -459,7 +463,7 @@ private fun CreateCardIncentive(
                                 if (status != LoyaltyStatus.Activating) {
                                     listenerFidelity.invoke(FidelityActions.CardLink)
                                 }
-                            }
+                            },
                     )
                 }
             }

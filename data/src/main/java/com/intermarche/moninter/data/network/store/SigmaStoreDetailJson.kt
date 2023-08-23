@@ -10,5 +10,5 @@ import com.google.gson.annotations.SerializedName
 @Keep
 data class SigmaStoreDetailJson(
     @SerializedName("idIdentity") val id: Int,
-    @SerializedName("codePdv") val storeId: String
+    @SerializedName("codePdv") val storeId: String,
 )

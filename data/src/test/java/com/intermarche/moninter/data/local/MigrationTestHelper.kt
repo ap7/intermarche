@@ -15,13 +15,13 @@ import androidx.room.util.TableInfo.ForeignKey
 import androidx.room.util.TableInfo.Index
 import com.intermarche.moninter.data.local.sqlite.SQLiteMigration
 import com.intermarche.moninter.data.local.sqlite.toRoomMigration
+import org.junit.rules.ExternalResource
 import java.io.Closeable
 import java.io.File
 import java.sql.Connection
 import java.sql.DriverManager
 import java.sql.ResultSet
 import java.util.TreeMap
-import org.junit.rules.ExternalResource
 
 class MigrationHelper(private val dbName: String) : ExternalResource() {
 
@@ -41,7 +41,7 @@ class MigrationHelper(private val dbName: String) : ExternalResource() {
         dbToUpgrade: DatabaseBundle,
         toVersion: Int,
         validateDroppedTables: Boolean,
-        vararg migrations: SQLiteMigration
+        vararg migrations: SQLiteMigration,
     ) {
         runMigrations(dbToUpgrade, toVersion, *migrations)
         validateMigration(loadSchema(toVersion).database, validateDroppedTables)
@@ -58,7 +58,7 @@ class MigrationHelper(private val dbName: String) : ExternalResource() {
     private fun runMigrations(
         dbToUpgrade: DatabaseBundle,
         toVersion: Int,
-        vararg migrations: SQLiteMigration
+        vararg migrations: SQLiteMigration,
     ) {
         val roomMigrationMapping = migrations.associateBy { it.toRoomMigration() }
         val migrationContainer =
@@ -70,7 +70,7 @@ class MigrationHelper(private val dbName: String) : ExternalResource() {
 
     private fun validateMigration(
         expectedDatabase: DatabaseBundle,
-        validateDroppedTables: Boolean
+        validateDroppedTables: Boolean,
     ) {
         val tables = expectedDatabase.entitiesByTableName
         val diffErrors = arrayListOf<Pair<TableInfo, TableInfo>>()
@@ -94,9 +94,8 @@ class MigrationHelper(private val dbName: String) : ExternalResource() {
             jdbcHelper.executeQuery(
                 "SELECT name FROM sqlite_master WHERE type='table'" +
                     " AND name NOT IN('${Room.MASTER_TABLE_NAME}', " +
-                    "'android_metadata', 'sqlite_sequence')"
+                    "'android_metadata', 'sqlite_sequence')",
             ).use {
-
                 it.forEach { rs ->
                     val tableName = rs.getString("name")
                     if (!tables.containsKey(tableName)) {
@@ -110,7 +109,7 @@ class MigrationHelper(private val dbName: String) : ExternalResource() {
     private fun loadSchema(version: Int): SchemaBundle {
         val schemaStream =
             Thread.currentThread().contextClassLoader.getResourceAsStream(
-                "schemas/${MonInterDatabase::class.java.canonicalName}/$version.json"
+                "schemas/${MonInterDatabase::class.java.canonicalName}/$version.json",
             )
         return SchemaBundle.deserialize(schemaStream)
     }
@@ -148,7 +147,7 @@ private fun EntityBundle.toColumnMap(): Map<String, TableInfo.Column> {
                 field.columnName,
                 field.affinity,
                 field.isNonNull,
-                primaryKey.findPosition(field)
+                primaryKey.findPosition(field),
             )
         }
         .associateBy { column -> column.name }
@@ -170,9 +169,11 @@ private fun List<ForeignKeyBundle>?.toForeignKeys(): Set<TableInfo.ForeignKey> {
             add(
                 TableInfo.ForeignKey(
                     foreignKeyBundle.table,
-                    foreignKeyBundle.onDelete, foreignKeyBundle.onUpdate,
-                    foreignKeyBundle.columns, foreignKeyBundle.referencedColumns
-                )
+                    foreignKeyBundle.onDelete,
+                    foreignKeyBundle.onUpdate,
+                    foreignKeyBundle.columns,
+                    foreignKeyBundle.referencedColumns,
+                ),
             )
         }
     }
@@ -218,8 +219,8 @@ private fun Connection.readForeignKeys(tableName: String): Set<ForeignKey> {
                         cursor.getString("on_delete"),
                         cursor.getString("on_update"),
                         myColumns,
-                        refColumns
-                    )
+                        refColumns,
+                    ),
                 )
             }
             foreignKeys
@@ -235,8 +236,8 @@ private fun ResultSet.readForeignKeyFieldMappings(): List<ForeignKeyWithSequence
                     cursor.getInt("id"),
                     cursor.getInt("seq"),
                     cursor.getString("from"),
-                    cursor.getString("to")
-                )
+                    cursor.getString("to"),
+                ),
             )
         }
     }.apply { sort() }
@@ -286,7 +287,7 @@ internal class ForeignKeyWithSequence(
     val mId: Int,
     val sequence: Int,
     val from: String,
-    val to: String
+    val to: String,
 ) : Comparable<ForeignKeyWithSequence> {
 
     override fun compareTo(o: ForeignKeyWithSequence): Int {

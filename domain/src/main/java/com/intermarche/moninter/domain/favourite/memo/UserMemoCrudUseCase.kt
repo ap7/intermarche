@@ -26,8 +26,8 @@ class UserMemoCrudUseCase(private val memoRepository: UserMemoRepository) {
                 timeStamp = System.currentTimeMillis(),
                 value = value,
                 done = false,
-                accountId = accountId
-            )
+                accountId = accountId,
+            ),
         )
             .subscribeOn(ItmSchedulers.io())
     }

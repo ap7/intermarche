@@ -11,6 +11,6 @@ interface DmpApi {
         @Query("g.did") uid: String,
         @Query("Wvar") tagJson: String,
         @Query("gdpr") gdpr: Int,
-        @Query("gdpr_consent") consent: String?
+        @Query("gdpr_consent") consent: String?,
     ): Completable
 }

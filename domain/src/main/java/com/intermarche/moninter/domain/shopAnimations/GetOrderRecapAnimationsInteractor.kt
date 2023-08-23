@@ -4,7 +4,7 @@ import io.reactivex.Single
 import timber.log.Timber
 
 class GetOrderRecapAnimationsInteractor(
-    private val shopAnimationsRepository: ShopAnimationsRepository
+    private val shopAnimationsRepository: ShopAnimationsRepository,
 ) {
 
     fun execute(orderId: String): Single<List<ShopAnimation>> = shopAnimationsRepository

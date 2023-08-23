@@ -19,7 +19,7 @@ data class AddressAutoComplete(
     val locality: String? = null,
     val streetNumberList: List<String> = emptyList(),
     val supplements: List<String> = emptyList(),
-    val isFreeEntry: Boolean = false
+    val isFreeEntry: Boolean = false,
 ) : Parcelable {
     val line3 get() = if (streetNumber.isNotBlank()) "$streetNumber $streetName" else streetName
     fun asTwoLines() = "$line3\n$postalCode $city"
@@ -32,7 +32,7 @@ data class AddressSupplement(
     val longitude: Double?,
     val latitude: Double?,
     val supplements: List<String>,
-    val checksum: String
+    val checksum: String,
 )
 
 @Keep

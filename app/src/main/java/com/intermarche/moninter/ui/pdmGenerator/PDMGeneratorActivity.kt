@@ -37,16 +37,16 @@ class PDMGeneratorActivity : BaseActivity(layoutId = R.layout.pdm_generator_layo
             this,
             Observer {
                 shareFile(file = it)
-            }
+            },
         )
         viewModel.failedFileCreation.observe(
             this,
             Observer {
                 displaySnackbar(
                     messageString = it.toCommonErrorString(resources = resources),
-                    duration = Snackbar.LENGTH_LONG
+                    duration = Snackbar.LENGTH_LONG,
                 )
-            }
+            },
         )
     }
 
@@ -63,7 +63,7 @@ class PDMGeneratorActivity : BaseActivity(layoutId = R.layout.pdm_generator_layo
             val fileURI: Uri = FileProvider.getUriForFile(
                 this,
                 "${BuildConfig.APPLICATION_ID}.LocalFileProvider",
-                file
+                file,
             )
             intentShareFile.putExtra(Intent.EXTRA_STREAM, fileURI)
             intentShareFile.putExtra(Intent.EXTRA_SUBJECT, "PDM")

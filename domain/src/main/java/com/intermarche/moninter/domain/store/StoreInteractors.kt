@@ -15,13 +15,13 @@ class SaveUserDriveStoreInteractor(
     private val userProfile: UserProfile,
     private val storesManager: UserStoresManager,
     private val storeRepository: StoreRepository,
-    private val cartsSyncerJobsRepository: CartsSyncerJobsRepository
+    private val cartsSyncerJobsRepository: CartsSyncerJobsRepository,
 ) {
 
     fun execute(
         driveStore: Store,
         onComplete: (() -> Unit)? = null,
-        ignorePrivatePdv: Boolean = false
+        ignorePrivatePdv: Boolean = false,
     ): Completable {
         if (driveStore.isPrivate && !userProfile.hasAccessToStore(driveStore.id) &&
             !ignorePrivatePdv
@@ -55,7 +55,7 @@ class SaveUserDriveStoreInteractor(
  */
 class SaveUserLoyaltyStoreInteractor(
     private val userProfile: UserProfile,
-    private val storeRepository: StoreRepository
+    private val storeRepository: StoreRepository,
 ) {
 
     fun execute(loyaltyStore: Store): Completable {
@@ -74,7 +74,7 @@ class SaveUserLoyaltyStoreInteractor(
  */
 @Suppress("TooGenericExceptionCaught", "SwallowedException")
 class StoreNextTimeSlotInteractor(
-    private val storeRepository: StoreRepository
+    private val storeRepository: StoreRepository,
 ) {
     suspend fun getNextTimeSlots(storeId: String?): List<NextTimeSlot> {
         return storeId?.let { id ->

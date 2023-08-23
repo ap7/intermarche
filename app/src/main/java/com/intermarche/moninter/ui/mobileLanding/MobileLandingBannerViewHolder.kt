@@ -12,7 +12,7 @@ import com.intermarche.moninter.ui.utils.toColor
 class MobileLandingBannerViewHolder(
     val item: MobileLandingItem?,
     override val layout: Int = R.layout.mobile_landing_banner_tile,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     val imageBanner = BuildConfig.CDN_URL + item?.media

@@ -82,20 +82,20 @@ const val DashStrokeOffset = 10f
 fun CustomOffersScreen(
     viewModel: CustomOffersViewModel,
     listenerCustomOffers: (action: CustomOffersAction) -> Unit,
-    listenerTracking: (action: CustomOffersTracking) -> Unit
+    listenerTracking: (action: CustomOffersTracking) -> Unit,
 ) {
     val customOffersState = viewModel.customOffers.collectAsStateWithLifecycle()
     val favCustomOffersState = viewModel.customFavOffers.collectAsStateWithLifecycle()
 
     Scaffold(
         modifier = Modifier,
-        snackbarHost = { ItmSnackbarHost(viewModel.wordingFeedback) }
+        snackbarHost = { ItmSnackbarHost(viewModel.wordingFeedback) },
     ) {
         CustomOffersPager(
             customOffersState.value,
             favCustomOffersState.value,
             listenerCustomOffers,
-            listenerTracking
+            listenerTracking,
         )
     }
 }
@@ -106,17 +106,17 @@ fun CustomOffersPager(
     offers: State<CustomOffersUIData>,
     favOffers: State<CustomOffersUIData>,
     listenerCustomOffers: (action: CustomOffersAction) -> Unit,
-    listenerTracking: (action: CustomOffersTracking) -> Unit
+    listenerTracking: (action: CustomOffersTracking) -> Unit,
 ) {
     val pages = arrayListOf(
         stringResource(
             id = R.string.custom_offers_tab_all,
-            (offers as? State.Success)?.data?.maxNbOffers ?: 0
+            (offers as? State.Success)?.data?.maxNbOffers ?: 0,
         ),
         stringResource(
             id = R.string.custom_offers_tab_fav,
-            (favOffers as? State.Success)?.data?.maxNbOffers ?: 0
-        )
+            (favOffers as? State.Success)?.data?.maxNbOffers ?: 0,
+        ),
     )
 
     val scope = rememberCoroutineScope()
@@ -130,10 +130,10 @@ fun CustomOffersPager(
             contentColor = primary,
             indicator = { tabPositions ->
                 TabRowDefaults.Indicator(
-                    Modifier.pagerTabIndicatorOffset(pagerState, tabPositions)
+                    Modifier.pagerTabIndicatorOffset(pagerState, tabPositions),
                 )
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             pages.forEachIndexed { index, title ->
                 ItmTab(
@@ -143,13 +143,13 @@ fun CustomOffersPager(
                         scope.launch {
                             pagerState.animateScrollToPage(index)
                         }
-                    }
+                    },
                 )
             }
         }
         HorizontalPager(
             count = pages.size,
-            state = pagerState
+            state = pagerState,
         ) { page ->
             when (page) {
                 0 -> {
@@ -161,10 +161,10 @@ fun CustomOffersPager(
                         is State.Error -> ErrorState(
                             onClickPrimaryAction = {
                                 listenerCustomOffers.invoke(
-                                    CustomOffersAction.RetryOffers
+                                    CustomOffersAction.RetryOffers,
                                 )
                             },
-                            throwable = offers.throwable
+                            throwable = offers.throwable,
                         )
                     }
                 }
@@ -177,10 +177,10 @@ fun CustomOffersPager(
                         is State.Error -> ErrorState(
                             onClickPrimaryAction = {
                                 listenerCustomOffers.invoke(
-                                    CustomOffersAction.RetryFavOffers
+                                    CustomOffersAction.RetryFavOffers,
                                 )
                             },
-                            throwable = favOffers.throwable
+                            throwable = favOffers.throwable,
                         )
                     }
                 }
@@ -195,7 +195,7 @@ fun TrackOffersContent(
     offers: State<CustomOffersUIData>,
     favOffers: State<CustomOffersUIData>,
     listenerTracking: (action: CustomOffersTracking) -> Unit,
-    pagerState: PagerState
+    pagerState: PagerState,
 ) {
     LaunchedEffect(pagerState) {
         snapshotFlow { pagerState.currentPage }.collect { page ->
@@ -227,7 +227,7 @@ fun TrackOffersContent(
 @Composable
 fun CustomOffersList(
     offers: CustomOffersUIData,
-    listenerCustomOffers: (action: CustomOffersAction) -> Unit
+    listenerCustomOffers: (action: CustomOffersAction) -> Unit,
 ) {
     val listState = rememberLazyListState()
     if (offers.listOffers.isNotEmpty()) {
@@ -235,7 +235,7 @@ fun CustomOffersList(
             state = listState,
             modifier = Modifier
                 .fillMaxSize()
-                .background(grey50)
+                .background(grey50),
         ) {
             stickyHeader {
                 HeaderCustomOffer(true)
@@ -259,10 +259,10 @@ fun CustomOffersList(
                     primaryActionLabelRes = redirectWording,
                     primaryAction = {
                         listenerCustomOffers.invoke(
-                            CustomOffersAction.SeePromotions
+                            CustomOffersAction.SeePromotions,
                         )
-                    }
-                )
+                    },
+                ),
             )
         }
     }
@@ -272,7 +272,7 @@ fun CustomOffersList(
 @Composable
 fun CustomOffersFavoriteList(
     offers: CustomOffersUIData,
-    listenerCustomOffers: (action: CustomOffersAction) -> Unit
+    listenerCustomOffers: (action: CustomOffersAction) -> Unit,
 ) {
     val listState = rememberLazyListState()
     if (offers.listOffers.isNotEmpty()) {
@@ -280,7 +280,7 @@ fun CustomOffersFavoriteList(
             state = listState,
             modifier = Modifier
                 .fillMaxSize()
-                .background(grey50)
+                .background(grey50),
         ) {
             stickyHeader {
                 HeaderCustomOffer(true)
@@ -298,8 +298,8 @@ fun CustomOffersFavoriteList(
                 EmptyStateModel(
                     titleRes = R.string.custom_offers_fav_empty_title,
                     descRes = R.string.custom_offers_fav_empty_message,
-                    imageRef = R.drawable.ic_custom_offers_empty
-                )
+                    imageRef = R.drawable.ic_custom_offers_empty,
+                ),
             )
         }
     }
@@ -311,15 +311,18 @@ fun HeaderCustomOffer(warning: Boolean = false) {
         modifier = Modifier
             .fillMaxWidth()
             .background(white)
-            .padding(vertical = 8.dp, horizontal = 24.dp)
+            .padding(vertical = 8.dp, horizontal = 24.dp),
     ) {
         TextContentSB(
             labelString = stringResource(
-                if (warning) R.string.custom_offers_store_warning_uses
-                else R.string.custom_offers_store_warning
+                if (warning) {
+                    R.string.custom_offers_store_warning_uses
+                } else {
+                    R.string.custom_offers_store_warning
+                },
             ),
             textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         )
     }
 }
@@ -327,7 +330,7 @@ fun HeaderCustomOffer(warning: Boolean = false) {
 @Composable
 fun CustomOfferCell(
     offer: CustomOfferUIData,
-    listenerCustomOffers: (action: CustomOffersAction) -> Unit
+    listenerCustomOffers: (action: CustomOffersAction) -> Unit,
 ) {
     Row(
         modifier = Modifier
@@ -338,13 +341,13 @@ fun CustomOfferCell(
                 if (offer.isAvailable()) {
                     listenerCustomOffers.invoke(CustomOffersAction.ClickOffer(offer))
                 }
-            }
+            },
     ) {
         Card(
             shape = RoundedCornerShape(16.dp),
             modifier = Modifier
                 .width(116.dp)
-                .fillMaxHeight()
+                .fillMaxHeight(),
         ) {
             Column(
                 verticalArrangement = Arrangement.Center,
@@ -352,23 +355,23 @@ fun CustomOfferCell(
                 modifier = Modifier
                     .padding(horizontal = 4.dp)
                     .fillMaxWidth()
-                    .fillMaxHeight()
+                    .fillMaxHeight(),
             ) {
                 if (offer.availabilityType != CustomOfferUnavailabilityType.AVAILABLE) {
                     TextContentSB(
                         labelRes = R.string.custom_offers_offers_remaining_uses_max_reached,
                         textAlign = TextAlign.Center,
                         color = grey500,
-                        modifier = Modifier.width(64.dp)
+                        modifier = Modifier.width(64.dp),
                     )
                 } else {
                     TextDisplay(
                         labelString = stringResource(
                             id = offer.discountValue.second,
-                            offer.discountValue.first
+                            offer.discountValue.first,
                         ),
                         color = if (offer.isAvailable()) primary else grey500,
-                        textAlign = TextAlign.Center
+                        textAlign = TextAlign.Center,
                     )
                     val discountType = when {
                         offer.freeBundleQty > 0 -> {
@@ -394,16 +397,16 @@ fun CustomOfferCell(
             pathEffect = PathEffect.dashPathEffect(
                 floatArrayOf(
                     DashStrokeOffset,
-                    DashStrokeOffset
+                    DashStrokeOffset,
                 ),
-                0f
-            )
+                0f,
+            ),
         )
         Canvas(
             Modifier
                 .width(1.dp)
                 .fillMaxHeight()
-                .padding(vertical = 16.dp)
+                .padding(vertical = 16.dp),
         ) {
             drawRoundRect(color = shadeBlack90, style = stroke)
         }
@@ -411,18 +414,18 @@ fun CustomOfferCell(
             shape = RoundedCornerShape(16.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .fillMaxHeight()
+                .fillMaxHeight(),
         ) {
             Row(
                 horizontalArrangement = Arrangement.Center,
                 modifier = Modifier
-                    .padding(4.dp)
+                    .padding(4.dp),
             ) {
                 Column(
                     modifier = Modifier
                         .width(48.dp)
                         .height(80.dp)
-                        .alpha(if (offer.isAvailable()) ALPHA_ENABLED else ALPHA_DISABLED)
+                        .alpha(if (offer.isAvailable()) ALPHA_ENABLED else ALPHA_DISABLED),
                 ) {
                     Spacer(modifier = Modifier.height(8.dp))
                     LoadImage(
@@ -431,19 +434,19 @@ fun CustomOfferCell(
                             previewPlaceHolder = R.drawable.ic_product_error,
                             error = R.drawable.ic_product_error,
                         ),
-                        modifier = Modifier.width(48.dp)
+                        modifier = Modifier.width(48.dp),
                     )
                 }
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .fillMaxHeight()
-                        .padding(start = 8.dp, end = 8.dp, top = 8.dp)
+                        .padding(start = 8.dp, end = 8.dp, top = 8.dp),
                 ) {
                     ConstraintLayout(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = 4.dp)
+                            .padding(top = 4.dp),
                     ) {
                         val (imgRef, textRef) = createRefs()
                         TextContentLB(
@@ -454,24 +457,27 @@ fun CustomOfferCell(
                                 start.linkTo(parent.start)
                                 end.linkTo(imgRef.start)
                                 width = Dimension.fillToConstraints
-                            }
+                            },
                         )
                         if (offer.availabilityType == CustomOfferUnavailabilityType.AVAILABLE) {
-                            val favIcon = if (offer.favorite) R.drawable.ic_offers_fav_on
-                            else R.drawable.ic_offers_fav
+                            val favIcon = if (offer.favorite) {
+                                R.drawable.ic_offers_fav_on
+                            } else {
+                                R.drawable.ic_offers_fav
+                            }
                             Image(
                                 painter = painterResource(id = favIcon),
                                 contentDescription = null,
                                 modifier = Modifier
                                     .clickable {
                                         listenerCustomOffers.invoke(
-                                            CustomOffersAction.ClickFavorite(offer)
+                                            CustomOffersAction.ClickFavorite(offer),
                                         )
                                     }
                                     .constrainAs(imgRef) {
                                         top.linkTo(parent.top)
                                         end.linkTo(parent.end)
-                                    }
+                                    },
                             )
                         }
                     }
@@ -479,7 +485,7 @@ fun CustomOfferCell(
                         val value = if (offer.maxUsesReachedDate != null) {
                             stringResource(
                                 R.string.custom_offers_offers_all_uses_max_reached,
-                                offer.maxUsesReachedDate
+                                offer.maxUsesReachedDate,
                             )
                         } else {
                             stringResource(R.string.custom_offers_offers_uses_max_reached)
@@ -488,36 +494,36 @@ fun CustomOfferCell(
                     } else {
                         Row(
                             verticalAlignment = Alignment.Top,
-                            modifier = Modifier.padding(top = 4.dp)
+                            modifier = Modifier.padding(top = 4.dp),
                         ) {
                             Image(
                                 painter = painterResource(id = R.drawable.ic_offers_ticket),
                                 contentDescription = null,
                                 modifier = Modifier
-                                    .size(16.dp)
+                                    .size(16.dp),
                             )
                             TextContentSR(
                                 labelString = stringResource(
                                     id = R.string.custom_offers_offers_remaining,
                                     offer.offersRemaining,
-                                    offer.maxAvailableOffers
+                                    offer.maxAvailableOffers,
                                 ),
                                 modifier = Modifier.padding(start = 8.dp),
                                 maxLines = 2,
-                                overflow = TextOverflow.Ellipsis
+                                overflow = TextOverflow.Ellipsis,
                             )
                         }
                         TextContentSB(
                             labelString = quantityStringResource(
                                 id = R.plurals.custom_offers_products_offers,
                                 offer.totalProducts,
-                                offer.totalProducts
+                                offer.totalProducts,
                             ),
                             color = primary,
                             textAlign = TextAlign.End,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(top = 4.dp, end = 12.dp)
+                                .padding(top = 4.dp, end = 12.dp),
                         )
                     }
                 }

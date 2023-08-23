@@ -20,7 +20,6 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import io.reactivex.Single
-import java.util.TimeZone
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -36,6 +35,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
+import java.util.TimeZone
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -82,7 +82,7 @@ class ProspectusListViewModelTest {
         validityEndDate = ZonedDateTime.of(2023, 1, 21, 23, 55, 6, 0, ZoneId.of("+01:00")),
         catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
         catalogId = 3605,
-        campaignDesignation = "050727062023-PfTm5nRF"
+        campaignDesignation = "050727062023-PfTm5nRF",
     )
     val uiHomeProspectus = UiHomeProspectus(
         prospectusSummary = prospectus,
@@ -90,7 +90,7 @@ class ProspectusListViewModelTest {
         thumbnailUrl = "https://www.intermarche.com/home/prospectus.html/proximite/uploads/catalog/3255/images/3/0.jpg",
         validity = if (BuildConfig.FLAVOR == "fr") "Du 16/01 au 21/01" else "De 16/01 a 21/01",
         catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
-        catalogId = 3605
+        catalogId = 3605,
     )
 
     @Test
@@ -100,9 +100,9 @@ class ProspectusListViewModelTest {
             given(useCase.getProspectusSummaryList(any(), any())).willReturn(
                 Result.success(
                     listOf(
-                        prospectus
-                    )
-                )
+                        prospectus,
+                    ),
+                ),
             )
             // Then
             testLifecycleOwner.currentState = Lifecycle.State.RESUMED
@@ -112,10 +112,10 @@ class ProspectusListViewModelTest {
                     State.Success<ProspectusGridUiState>(
                         ProspectusGridUiState(
                             uiHomeProspectusList = listOf(
-                                uiHomeProspectus.copy(prospectus)
-                            )
-                        )
-                    )
+                                uiHomeProspectus.copy(prospectus),
+                            ),
+                        ),
+                    ),
                 )
                 cancelAndIgnoreRemainingEvents()
             }
@@ -129,9 +129,9 @@ class ProspectusListViewModelTest {
 
                 Result.success(
                     listOf(
-                        prospectus
-                    )
-                )
+                        prospectus,
+                    ),
+                ),
 
             )
             // Then
@@ -142,10 +142,10 @@ class ProspectusListViewModelTest {
                     State.Success<ProspectusGridUiState>(
                         ProspectusGridUiState(
                             uiHomeProspectusList = listOf(
-                                uiHomeProspectus.copy(prospectus)
-                            )
-                        )
-                    )
+                                uiHomeProspectus.copy(prospectus),
+                            ),
+                        ),
+                    ),
                 )
                 cancelAndIgnoreRemainingEvents()
             }
@@ -157,8 +157,8 @@ class ProspectusListViewModelTest {
         runTest {
             given(useCase.getProspectusSummaryList(any(), any())).willReturn(
                 Result.failure(
-                    Throwable("Test faill")
-                )
+                    Throwable("Test faill"),
+                ),
             )
             // Then
             viewModel.reloadProspectus()

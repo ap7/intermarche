@@ -7,7 +7,7 @@ import com.intermarche.moninter.data.network.AddToCartRulesJson
 @Keep
 data class ProspectusResponseJson(
     @SerializedName("message") val message: String,
-    @SerializedName("catalog") val catalog: ProspectusJson
+    @SerializedName("catalog") val catalog: ProspectusJson,
 ) {
 
     @Keep
@@ -16,13 +16,13 @@ data class ProspectusResponseJson(
         @Keep
         data class ProspectusDoublePageJson(
             @SerializedName("pageNumber") val pageNumber: String,
-            @SerializedName("doublepage") val doublepage: List<ProspectusPageJson>
+            @SerializedName("doublepage") val doublepage: List<ProspectusPageJson>,
         ) {
 
             @Keep
             data class ProspectusPageJson(
                 @SerializedName("background") val prospectusPageUrl: String,
-                @SerializedName("zooms") val zooms: List<ProspectusZoomJson> = emptyList()
+                @SerializedName("zooms") val zooms: List<ProspectusZoomJson> = emptyList(),
             ) {
 
                 @Keep
@@ -41,11 +41,11 @@ data class ProspectusResponseJson(
                     @SerializedName("unitPrice") val unitPrice: Double?,
                     @SerializedName(
                         "main_image",
-                        alternate = ["mainImage"]
+                        alternate = ["mainImage"],
                     ) val mainImageUrl: String?,
                     @SerializedName(
                         "src_middle",
-                        alternate = ["srcMiddle"]
+                        alternate = ["srcMiddle"],
                     ) val srcMiddleUrl: String?,
                     @SerializedName("id", alternate = ["zoomId"]) val id: Long,
                     @SerializedName("info") val info: String,
@@ -54,8 +54,8 @@ data class ProspectusResponseJson(
                     @SerializedName("addToCartRules") val addToCartRulesJson: AddToCartRulesJson?,
                     @SerializedName(
                         "meca_result",
-                        alternate = ["mecaResult"]
-                    ) val mecaResult: String?
+                        alternate = ["mecaResult"],
+                    ) val mecaResult: String?,
                 )
             }
         }

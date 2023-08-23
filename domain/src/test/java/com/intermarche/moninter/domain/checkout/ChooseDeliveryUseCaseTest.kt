@@ -41,7 +41,7 @@ class ChooseDeliveryUseCaseTest {
     fun setUp() {
         ItmSchedulers.initForTests()
         useCase = ChooseDeliveryUseCase(
-            checkoutInfosRepository, localPreferences, localStoreRepository
+            checkoutInfosRepository, localPreferences, localStoreRepository,
         )
     }
 
@@ -76,19 +76,19 @@ class ChooseDeliveryUseCaseTest {
                                                             locationFees = 0.0,
                                                             volumeFees = 0.0,
                                                             cost = 0.0,
-                                                            totalCost = 0.0
-                                                        )
-                                                    )
-                                                )
-                                            )
-                                        )
-                                    )
-                                )
-                            )
-                        )
-                    )
-                )
-            )
+                                                            totalCost = 0.0,
+                                                        ),
+                                                    ),
+                                                ),
+                                            ),
+                                        ),
+                                    ),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            ),
         )
 
         // When

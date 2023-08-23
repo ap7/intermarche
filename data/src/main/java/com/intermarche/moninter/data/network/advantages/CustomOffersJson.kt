@@ -17,7 +17,7 @@ const val CUSTOM_OFFERS_DEFAULT_SIZE = 20L
 data class CustomOfferRequestJson(
     @SerializedName("page") val page: Long,
     @SerializedName("favorite") val favorite: Boolean = false,
-    @SerializedName("size") val size: Long = CUSTOM_OFFERS_DEFAULT_SIZE
+    @SerializedName("size") val size: Long = CUSTOM_OFFERS_DEFAULT_SIZE,
 )
 
 @Keep
@@ -26,7 +26,7 @@ data class CustomOfferResponseJson(
     @SerializedName("currentPage") val currentPage: Long,
     @SerializedName("numberOfElements") val numberOfElements: Long,
     @SerializedName("totalPages") val totalPages: Long,
-    @SerializedName("offers") val offers: List<CustomOfferJson>
+    @SerializedName("offers") val offers: List<CustomOfferJson>,
 )
 
 @Keep
@@ -40,13 +40,13 @@ data class CustomOfferJson(
     @SerializedName("discount") val discount: CustomOfferDiscountJson,
     @SerializedName("products") val products: List<CustomOfferProductJson>,
     @SerializedName("image") val image: String,
-    @SerializedName("favorite") val favorite: Boolean
+    @SerializedName("favorite") val favorite: Boolean,
 )
 
 @Keep
 data class CustomOfferFavJson(
     @SerializedName("id") val offerId: String,
-    @SerializedName("endDate") val endDate: String
+    @SerializedName("endDate") val endDate: String,
 )
 
 @Keep
@@ -54,7 +54,7 @@ data class CustomOfferDiscountJson(
     @SerializedName("type") val type: String,
     @SerializedName("unit") val unit: String,
     @SerializedName("value") val value: Double,
-    @SerializedName("minimumNumberProduct") val minimumNumberProduct: Long
+    @SerializedName("minimumNumberProduct") val minimumNumberProduct: Long,
 )
 
 @Keep
@@ -62,7 +62,7 @@ data class CustomOfferProductJson(
     @SerializedName("ean") val ean: String,
     @SerializedName("category") val category: String?,
     @SerializedName("brand") val brand: String?,
-    @SerializedName("department") val department: String?
+    @SerializedName("department") val department: String?,
 )
 
 fun CustomOfferJson.toDomain(): CustomOffer {
@@ -76,7 +76,7 @@ fun CustomOfferJson.toDomain(): CustomOffer {
         discount.toDomain(),
         products.map { it.toDomain() },
         image,
-        favorite
+        favorite,
     )
 }
 
@@ -86,7 +86,7 @@ fun CustomOfferResponseJson.toDomain(): CustomOfferResponse {
         currentPage,
         numberOfElements,
         totalPages,
-        offers.map { it.toDomain() }
+        offers.map { it.toDomain() },
     )
 }
 
@@ -95,7 +95,7 @@ fun CustomOfferDiscountJson.toDomain(): CustomOfferDiscount {
         CustomOfferType.valueOf(type),
         CustomOfferUnit.valueOf(unit),
         value,
-        minimumNumberProduct
+        minimumNumberProduct,
     )
 }
 
@@ -106,7 +106,7 @@ fun CustomOfferProductJson.toDomain(): CustomOfferProduct {
 fun CustomOffer.toData(): CustomOfferFavJson {
     return CustomOfferFavJson(
         offerId,
-        endDate.format(helenaDateFormatter)
+        endDate.format(helenaDateFormatter),
     )
 }
 
@@ -115,7 +115,7 @@ fun CustomOfferDiscount.toData(): CustomOfferDiscountJson {
         type.name,
         unit.name,
         value,
-        minimumNumberProduct
+        minimumNumberProduct,
     )
 }
 

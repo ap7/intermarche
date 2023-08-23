@@ -19,7 +19,7 @@ class ZonedDateTimeParcelerTest {
 
     @Parcelize
     private data class MyWrapper(
-        val date: @WriteWith<ZonedDateTimeParceler> ZonedDateTime
+        val date: @WriteWith<ZonedDateTimeParceler> ZonedDateTime,
     ) : Parcelable
 
     @Test

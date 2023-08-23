@@ -37,10 +37,10 @@ class InnitGaugeView(context: Context, attrs: AttributeSet) : View(context, attr
                         if (index == (colors.size - 1)) radiusBar else 0F,
                         if (index == (colors.size - 1)) radiusBar else 0F,
                         if (index == 0) radiusBar else 0F,
-                        if (index == 0) radiusBar else 0F
+                        if (index == 0) radiusBar else 0F,
                     )
                     this.setColor(color)
-                }
+                },
             )
         }
         numberOfBars = shapes.size
@@ -77,7 +77,7 @@ class InnitGaugeView(context: Context, attrs: AttributeSet) : View(context, attr
                         getStartOfBar(index, width).toInt(),
                         topBar,
                         getEndOfBar(index, width).toInt(),
-                        topBar + heightBar.toInt()
+                        topBar + heightBar.toInt(),
                     )
                     shape.draw(canvas)
                     if (index in 0 until (shapes.size - 1)) {
@@ -86,7 +86,7 @@ class InnitGaugeView(context: Context, attrs: AttributeSet) : View(context, attr
                             topBar.toFloat(),
                             getEndOfBar(index, width) + spaceBetweenBars,
                             topBar + heightBar,
-                            paintSeparator
+                            paintSeparator,
                         )
                     }
                 }

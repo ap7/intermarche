@@ -5,7 +5,7 @@ import com.google.gson.annotations.SerializedName
 
 @Keep
 data class RetrieveByIdsRequestJson(
-    @SerializedName("items") val items: List<ProductItemJson>
+    @SerializedName("items") val items: List<ProductItemJson>,
 ) {
     data class ProductItemJson(
         @SerializedName("id") val id: String,

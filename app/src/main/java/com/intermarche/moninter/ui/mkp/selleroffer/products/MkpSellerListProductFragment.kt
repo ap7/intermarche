@@ -30,7 +30,7 @@ import javax.inject.Inject
 
 class MkpSellerListProductFragment :
     BaseListProductFragment<MkpSellerListProductViewModelFactory>(
-        R.layout.mkp_seller_product_list_fragment
+        R.layout.mkp_seller_product_list_fragment,
     ) {
 
     companion object {
@@ -109,7 +109,7 @@ class MkpSellerListProductViewModelFactory(
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     val tagManager: TagManager,
     private val getShopUseCase: GetShopUseCase,
-    private val consentManager: ConsentManager
+    private val consentManager: ConsentManager,
 ) : ProductListViewModelFactory {
     override fun supply(): BaseViewModelProductList {
         return BaseViewModelProductList(
@@ -127,7 +127,7 @@ class MkpSellerListProductViewModelFactory(
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,
             getShopUseCase = getShopUseCase,
-            consentManager = consentManager
+            consentManager = consentManager,
         )
     }
 }

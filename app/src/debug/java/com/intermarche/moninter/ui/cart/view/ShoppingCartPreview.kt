@@ -12,7 +12,7 @@ val itemFixture = ShoppingCart.Item(
     quantityIncrementCount = 3,
     acceptsSubstitution = true,
     isSynced = true,
-    price = 3.99
+    price = 3.99,
 )
 
 @Preview
@@ -24,7 +24,7 @@ private fun UnavailableCartPreview() {
             expanded = true,
             onClickDeleteAllUnavailableItems = {},
             onClickExpand = { _ -> },
-            listener = { _, _ -> }
+            listener = { _, _ -> },
         )
     }
 }
@@ -40,7 +40,7 @@ private fun CartHeaderPreview() {
                 cartsIndex = null,
                 productsCount = 4,
                 remainingAmountForFreeDelivery = null,
-            )
+            ),
         )
     }
 }

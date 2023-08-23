@@ -52,19 +52,19 @@ fun FlashSaleBloc(highlightBenefit: HighlightBenefit?, benefit: Benefit?) {
 fun ProductCellHighlightedBloc(
     label: String,
     backgroundColor: Color = ItmLocalColors.currentlyBenefitColor,
-    textColor: Color = ItmColors.white
+    textColor: Color = ItmColors.white,
 ) {
     Text(
         modifier = Modifier
             .fillMaxWidth()
             .background(
                 color = backgroundColor,
-                shape = RoundedCornerShape(4.dp)
+                shape = RoundedCornerShape(4.dp),
             )
             .padding(4.dp),
         text = label,
         textAlign = TextAlign.Center,
         style = moment,
-        color = textColor
+        color = textColor,
     )
 }

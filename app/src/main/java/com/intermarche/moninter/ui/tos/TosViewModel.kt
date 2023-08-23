@@ -8,14 +8,14 @@ import io.reactivex.Single
 
 class TosViewModelFactory(
     private val termsOfServiceApi: TermsOfServiceApi,
-    private val urlEnvConfig: UrlEnvConfig
+    private val urlEnvConfig: UrlEnvConfig,
 ) {
     fun supply(): TosViewModel = TosViewModel(termsOfServiceApi, urlEnvConfig)
 }
 
 open class TosViewModel(
     private val termsOfServiceApi: TermsOfServiceApi,
-    val urlEnvConfig: UrlEnvConfig
+    val urlEnvConfig: UrlEnvConfig,
 ) : ViewModel() {
 
     fun observeTermsOfService(): Single<String> {

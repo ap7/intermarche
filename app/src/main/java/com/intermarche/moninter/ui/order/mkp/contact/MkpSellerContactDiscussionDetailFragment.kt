@@ -32,7 +32,7 @@ class MkpSellerContactDiscussionDetailFragment : BaseFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         injector.appComponent().inject(this)
         return ComposeView(requireContext()).apply {
@@ -41,14 +41,14 @@ class MkpSellerContactDiscussionDetailFragment : BaseFragment() {
                 val errorStateContent: @Composable () -> Unit = {
                     ErrorState(
                         titleRef = R.string.order_mkp_contact_seller_error_message,
-                        onClickPrimaryAction = { viewModel.load() }
+                        onClickPrimaryAction = { viewModel.load() },
                     )
                 }
                 MonInterTheme {
                     MkpSellerContactCompose(
                         uiStateFlow = viewModel.uiState,
                         retry = retryListener,
-                        errorContent = errorStateContent
+                        errorContent = errorStateContent,
                     ) { uiData ->
                         uiData.discussions.find {
                             it.id == args.threadId
@@ -64,10 +64,10 @@ class MkpSellerContactDiscussionDetailFragment : BaseFragment() {
                                             orderId = args.orderId,
                                             sellerId = args.sellerId,
                                             threadId = threadId,
-                                            subject = discussion.subject
-                                        )
+                                            subject = discussion.subject,
+                                        ),
                                     )
-                                }
+                                },
                             )
                         } ?: run {
                             if (uiData.isRefreshing) {

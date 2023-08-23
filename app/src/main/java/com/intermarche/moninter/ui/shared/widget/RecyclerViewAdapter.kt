@@ -71,7 +71,7 @@ interface AdapterDelegate<in T : Any> {
 
 class ArrayAdapter<D : Any>(
     delegate: AdapterDelegate<D>,
-    private var itemList: MutableList<D> = mutableListOf<D>()
+    private var itemList: MutableList<D> = mutableListOf<D>(),
 ) : RecyclerViewAdapter<D>(delegate) {
 
     override fun getItemCount() = itemList.size
@@ -89,10 +89,12 @@ class ArrayAdapter<D : Any>(
             setItems(itemList)
         } else {
             this.itemList.addAll(itemList)
-            if (notifyChanges) notifyItemRangeInserted(
-                currentItemCount,
-                itemCount - currentItemCount
-            )
+            if (notifyChanges) {
+                notifyItemRangeInserted(
+                    currentItemCount,
+                    itemCount - currentItemCount,
+                )
+            }
         }
     }
 
@@ -118,7 +120,7 @@ fun <D : Any> ArrayAdapter<D>.removeItem(item: D) {
 
 class SimpleDelegate<in D : Any>(
     private val viewResId: Int,
-    private val createViewHolder: (View) -> ViewHolderDelegate<D>
+    private val createViewHolder: (View) -> ViewHolderDelegate<D>,
 ) : AdapterDelegate<D> {
     override fun createViewHolderDelegate(parent: ViewGroup, viewType: Int) =
         createViewHolder(parent.inflate(viewResId))
@@ -142,7 +144,7 @@ data class ListItem<out T>(override val viewType: Int, val data: T) : MixedDeleg
 class Binder<D : Any, T : D>(
     val viewType: Int,
     private val viewResId: Int,
-    private val createViewHolder: (View) -> ViewHolderDelegate<T>
+    private val createViewHolder: (View) -> ViewHolderDelegate<T>,
 ) {
     fun createViewHolder(parent: ViewGroup) =
         createViewHolder(parent.inflate(viewResId)) as ViewHolderDelegate<D>

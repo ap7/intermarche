@@ -21,8 +21,8 @@ import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorLauncherParams
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import javax.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class SocialAccountCompletionActivity : BaseActivity(R.layout.generic_compose_view) {
 
@@ -39,8 +39,11 @@ class SocialAccountCompletionActivity : BaseActivity(R.layout.generic_compose_vi
             source.intentFor<SocialAccountCompletionActivity>().apply {
                 addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
                 addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
-                action = if (isSuccess) FINISH_SOCIAL_ACCOUNT_COMPLETION_SUCCESS else
+                action = if (isSuccess) {
+                    FINISH_SOCIAL_ACCOUNT_COMPLETION_SUCCESS
+                } else {
                     FINISH_SOCIAL_ACCOUNT_COMPLETION_FAILURE
+                }
             }
     }
 
@@ -88,8 +91,8 @@ class SocialAccountCompletionActivity : BaseActivity(R.layout.generic_compose_vi
                             goTo(
                                 SignUpTypeActivity.createIntent(
                                     this@SocialAccountCompletionActivity,
-                                    isAccountIncompleteFlow = true
-                                )
+                                    isAccountIncompleteFlow = true,
+                                ),
                             )
                         }
                         SocialAccountCompletionViewModel.SingleEvent.GoToStoreLoc -> {
@@ -98,9 +101,9 @@ class SocialAccountCompletionActivity : BaseActivity(R.layout.generic_compose_vi
                                     this@SocialAccountCompletionActivity,
                                     StoreLocatorLauncherParams(
                                         StoreType.DRIVE,
-                                        flowType = StoreLocFlowType.SOCIAL_ACCOUNT_INCOMPLETE
-                                    )
-                                )
+                                        flowType = StoreLocFlowType.SOCIAL_ACCOUNT_INCOMPLETE,
+                                    ),
+                                ),
                             )
                         }
                     }

@@ -15,7 +15,7 @@ import java.text.DecimalFormatSymbols
 class PriceOutlineTextView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
-    defStyleAttr: Int = 0
+    defStyleAttr: Int = 0,
 ) : AppCompatTextView(context, attrs, defStyleAttr) {
 
     var intPartPaint = Paint()
@@ -64,7 +64,7 @@ class PriceOutlineTextView @JvmOverloads constructor(
             decimalPrice,
             bounds.width().toFloat() + strokeWidth,
             realLineHeight,
-            decimalPartPaint
+            decimalPartPaint,
         )
     }
 

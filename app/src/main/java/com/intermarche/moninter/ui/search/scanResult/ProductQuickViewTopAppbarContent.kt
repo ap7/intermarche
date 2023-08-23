@@ -27,7 +27,7 @@ fun ProductQuickViewTopAppbarContent(
     searchState: ToolbarSearchUiState,
     onSearchRequest: () -> Unit = {},
     onScanBarCodeRequest: () -> Unit = {},
-    onCartClickListener: () -> Unit = {}
+    onCartClickListener: () -> Unit = {},
 ) {
     Box(
         modifier = modifier
@@ -39,23 +39,23 @@ fun ProductQuickViewTopAppbarContent(
             modifier = Modifier
                 .fillMaxHeight(),
             horizontalArrangement = Arrangement.End,
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.displaySmall,
-                text = title
+                text = title,
             )
             ItmCartSearchTopAppBar(
                 modifier = Modifier,
                 searchState = searchState,
                 onSearchRequest = onSearchRequest,
-                onScanBarCodeRequest = onScanBarCodeRequest
+                onScanBarCodeRequest = onScanBarCodeRequest,
             )
             if (cartSummaryUiState != null) {
                 CartComposeWithBadge(
                     cartState = cartSummaryUiState,
-                    onCartClickListener = onCartClickListener
+                    onCartClickListener = onCartClickListener,
                 )
             }
         }

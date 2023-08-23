@@ -31,7 +31,7 @@ data class CellProductModel(
     val marketPlaceSeller: String?,
     val offerId: String? = null,
     val marketPlaceDelivery: String?,
-    val highlightBenefit: HighlightBenefit? = null
+    val highlightBenefit: HighlightBenefit? = null,
 ) : ItemListModels {
 
     override fun equals(other: Any?): Boolean {

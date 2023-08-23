@@ -82,7 +82,7 @@ fun AccountDashboardCompose(
     loyaltyState: LiveData<DashBoardEntryState>,
     showGames: Boolean,
     actionListener: (AccountDashboardActions) -> Unit,
-    dashBoardEntryTextItemsState: StateFlow<List<AccountConnectedViewModel.DashBoardEntryTextItem>>
+    dashBoardEntryTextItemsState: StateFlow<List<AccountConnectedViewModel.DashBoardEntryTextItem>>,
 ) {
     MonInterTheme {
         val headerStateObserver = accountHeaderState.collectAsStateWithLifecycle()
@@ -91,14 +91,14 @@ fun AccountDashboardCompose(
         val ordersStateObserver =
             ordersState.observeAsState(
                 DashBoardEntryState.INIT(
-                    AccountDashboardEntry.ORDERS_NO_TICKETS
-                )
+                    AccountDashboardEntry.ORDERS_NO_TICKETS,
+                ),
             )
         val loyaltyStateObserver =
             loyaltyState.observeAsState(
                 DashBoardEntryState.INIT(
-                    AccountDashboardEntry.LOYALTY
-                )
+                    AccountDashboardEntry.LOYALTY,
+                ),
             )
         val scrollState = rememberLazyListState()
         val isHeaderExpanded = remember {
@@ -110,7 +110,7 @@ fun AccountDashboardCompose(
         ConstraintLayout(
             modifier = Modifier
                 .fillMaxSize()
-                .background(ItmColors.blueGrey)
+                .background(ItmColors.blueGrey),
         ) {
             val (headerSmallRef, listRef) = createRefs()
             Card(
@@ -121,7 +121,7 @@ fun AccountDashboardCompose(
                         top.linkTo(parent.top)
                     }
                     .height(80.dp)
-                    .background(white)
+                    .background(white),
             ) {
                 AccountDashboardCollapsedHeader(headerStateObserver.value, actionListener)
             }
@@ -129,13 +129,17 @@ fun AccountDashboardCompose(
             val heightOffset = when (val headerData = headerStateObserver.value) {
                 is State.Success -> if (headerData.data.loyaltyStatus !is LoyaltyStatus.Card) {
                     HeaderHeightNoFidOffset
-                } else 0
+                } else {
+                    0
+                }
                 else -> 0
             }
             val heightFirstElem = when (val headerData = headerStateObserver.value) {
                 is State.Success -> if (headerData.data.loyaltyStatus !is LoyaltyStatus.Pro) {
                     HeaderHeightFirstElem
-                } else 0
+                } else {
+                    0
+                }
                 else -> 0
             }
             LazyColumn(
@@ -148,7 +152,7 @@ fun AccountDashboardCompose(
                         bottom.linkTo(parent.bottom)
                         height = Dimension.fillToConstraints
                         width = Dimension.fillToConstraints
-                    }
+                    },
             ) {
                 item {
                     Spacer(modifier = Modifier.height(heightFirstElem.dp + heightOffset.dp))
@@ -163,8 +167,8 @@ fun AccountDashboardCompose(
                         Spacer(modifier = Modifier.height(24.dp))
                         DashboardEntryCompose(
                             entryState = DashBoardEntryState.INIT(
-                                AccountDashboardEntry.GAMES
-                            )
+                                AccountDashboardEntry.GAMES,
+                            ),
                         ) {
                             actionListener(it)
                         }
@@ -187,12 +191,12 @@ fun AccountDashboardCompose(
             AnimatedVisibility(
                 visible = isHeaderExpanded.value,
                 enter = fadeIn(),
-                exit = fadeOut()
+                exit = fadeOut(),
             ) {
                 AccountDashboardHeader(
                     headerStateObserver.value,
                     actionListener,
-                    heightOffset
+                    heightOffset,
                 )
             }
         }
@@ -202,20 +206,22 @@ fun AccountDashboardCompose(
 @Composable
 fun AccountDashboardCollapsedHeader(
     headerStateObserver: State<DashBoardHeaderAccountDisplay>,
-    actionListener: (AccountDashboardActions) -> Unit
+    actionListener: (AccountDashboardActions) -> Unit,
 ) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(80.dp)
-            .padding(start = 24.dp)
+            .padding(start = 24.dp),
     ) {
         when (headerStateObserver) {
             is State.Success -> {
                 val nameAlignment =
                     if (headerStateObserver.data.loyaltyStatus is LoyaltyStatus.Pro) {
                         Alignment.Center
-                    } else Alignment.CenterStart
+                    } else {
+                        Alignment.CenterStart
+                    }
                 Divider(modifier = Modifier.width(24.dp))
                 Text(
                     text = headerStateObserver.data.displayName,
@@ -223,7 +229,7 @@ fun AccountDashboardCollapsedHeader(
                     fontWeight = FontWeight.Bold,
                     fontSize = 24.sp,
                     modifier = Modifier
-                        .align(nameAlignment)
+                        .align(nameAlignment),
                 )
                 if (headerStateObserver.data.loyaltyStatus is LoyaltyStatus.Card) {
                     Box(
@@ -234,21 +240,21 @@ fun AccountDashboardCollapsedHeader(
                             }
                             .padding(end = 24.dp)
                             .height(60.dp)
-                            .width(72.dp)
+                            .width(72.dp),
                     ) {
                         Image(
                             painter = painterResource(id = R.drawable.img_fid_card),
                             contentDescription = "",
                             modifier = Modifier
                                 .align(Alignment.CenterStart)
-                                .size(width = 60.dp, height = 48.dp)
+                                .size(width = 60.dp, height = 48.dp),
                         )
                         Image(
                             painter = painterResource(id = R.drawable.ic_eye_black),
                             contentDescription = "",
                             modifier = Modifier
                                 .align(Alignment.BottomEnd)
-                                .size(24.dp)
+                                .size(24.dp),
                         )
                     }
                 }
@@ -263,7 +269,7 @@ fun AccountDashboardCollapsedHeader(
 fun AccountDashboardHeader(
     headerStateObserver: State<DashBoardHeaderAccountDisplay>,
     actionListener: (AccountDashboardActions) -> Unit,
-    heightOffset: Int
+    heightOffset: Int,
 ) {
     Card(
         elevation = CardDefaults.cardElevation(8.dp),
@@ -271,7 +277,7 @@ fun AccountDashboardHeader(
         modifier = Modifier
             .fillMaxWidth()
             .background(white)
-            .height(140.dp + heightOffset.dp)
+            .height(140.dp + heightOffset.dp),
     ) {
         when (headerStateObserver) {
             is State.Success -> {
@@ -279,17 +285,17 @@ fun AccountDashboardHeader(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier
                         .padding(6.dp)
-                        .fillMaxWidth()
+                        .fillMaxWidth(),
                 ) {
                     Text(
                         text = stringResource(
                             R.string.home_hello_title,
-                            headerStateObserver.data.displayName
+                            headerStateObserver.data.displayName,
                         ),
                         fontFamily = intermarcheFont,
                         fontWeight = FontWeight.Bold,
                         fontSize = 18.sp,
-                        modifier = Modifier.padding(top = 16.dp)
+                        modifier = Modifier.padding(top = 16.dp),
                     )
                     if (headerStateObserver.data.loyaltyStatus is LoyaltyStatus.Card) {
                         Spacer(modifier = Modifier.height(20.dp))
@@ -299,21 +305,21 @@ fun AccountDashboardHeader(
                                     actionListener.invoke(AccountDashboardActions.GoToCard)
                                 }
                                 .height(58.dp)
-                                .width(86.dp)
+                                .width(86.dp),
                         ) {
                             Image(
                                 painter = painterResource(id = R.drawable.img_fid_card),
                                 contentDescription = "",
                                 modifier = Modifier
                                     .align(Alignment.TopStart)
-                                    .size(width = 74.dp, height = 46.dp)
+                                    .size(width = 74.dp, height = 46.dp),
                             )
                             Image(
                                 painter = painterResource(id = R.drawable.ic_eye_black),
                                 contentDescription = "",
                                 modifier = Modifier
                                     .align(Alignment.BottomEnd)
-                                    .size(24.dp)
+                                    .size(24.dp),
                             )
                         }
                     } else {
@@ -321,7 +327,7 @@ fun AccountDashboardHeader(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             modifier = Modifier
                                 .width(IntrinsicSize.Max)
-                                .padding(horizontal = 8.dp)
+                                .padding(horizontal = 8.dp),
                         ) {
                             val isNotPro =
                                 headerStateObserver.data.loyaltyStatus !is LoyaltyStatus.Pro
@@ -329,43 +335,43 @@ fun AccountDashboardHeader(
                                 headerStateObserver.data.loyaltyStatus is LoyaltyStatus.Activating
                             Spacer(modifier = Modifier.height(12.dp))
                             Box(
-                                contentAlignment = Alignment.BottomCenter
+                                contentAlignment = Alignment.BottomCenter,
                             ) {
                                 Image(
                                     painter = painterResource(
-                                        id = R.drawable.img_fid_card
+                                        id = R.drawable.img_fid_card,
                                     ),
                                     contentDescription = "",
                                     modifier = Modifier
                                         .size(width = 74.dp, height = 46.dp)
-                                        .align(Alignment.TopCenter)
+                                        .align(Alignment.TopCenter),
                                 )
                                 if (isNotPro && !isActivating) {
                                     Column(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .padding(top = 24.dp)
+                                            .padding(top = 24.dp),
                                     ) {
                                         ItmFilledButton(
                                             labelRes = R.string.loyalty_create_card,
                                             modifier = Modifier.fillMaxWidth(),
                                             onClick = {
                                                 actionListener.invoke(
-                                                    AccountDashboardActions.GoToCreateCard
+                                                    AccountDashboardActions.GoToCreateCard,
                                                 )
-                                            }
+                                            },
                                         )
 
                                         SecondaryOutlinedButtonBlack(
                                             label = stringResource(
-                                                R.string.loyalty_setup_linking_cta
+                                                R.string.loyalty_setup_linking_cta,
                                             ),
                                             modifier = Modifier.fillMaxWidth(),
                                             onClick = {
                                                 actionListener.invoke(
-                                                    AccountDashboardActions.GoToLinkCard
+                                                    AccountDashboardActions.GoToLinkCard,
                                                 )
-                                            }
+                                            },
                                         )
                                     }
                                 }
@@ -379,7 +385,7 @@ fun AccountDashboardHeader(
                                     textAlign = TextAlign.Center,
                                     fontSize = 12.sp,
                                     modifier = Modifier
-                                        .padding(8.dp)
+                                        .padding(8.dp),
                                 )
                             }
                         }
@@ -395,7 +401,7 @@ fun AccountDashboardHeader(
 @Composable
 fun DashboardEntryCompose(
     entryState: DashBoardEntryState,
-    action: (AccountDashboardActions) -> Unit
+    action: (AccountDashboardActions) -> Unit,
 ) {
     ItmCard(
         modifier = Modifier
@@ -404,38 +410,39 @@ fun DashboardEntryCompose(
         withElevation = true,
         onClick = {
             action(entryState.accountDashboardEntry.action)
-        }
+        },
     ) {
         Row(
             Modifier
                 .fillMaxSize()
                 .defaultMinSize(minHeight = 88.dp)
                 .padding(horizontal = 16.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Image(
                 painter = painterResource(id = entryState.accountDashboardEntry.iconRes),
                 contentDescription = stringResource(
-                    id = entryState.accountDashboardEntry.titleRes
-                )
+                    id = entryState.accountDashboardEntry.titleRes,
+                ),
             )
             Spacer(modifier = Modifier.width(16.dp))
             Column(
                 verticalArrangement = Arrangement.SpaceEvenly,
-                modifier = Modifier.weight(1.0F)
+                modifier = Modifier.weight(1.0F),
             ) {
                 Text(
                     text = stringResource(id = entryState.accountDashboardEntry.titleRes),
-                    style = ItmTextStyles.title2
+                    style = ItmTextStyles.title2,
                 )
 
                 when (entryState) {
                     is DashBoardEntryState.INIT, is DashBoardEntryState.ERROR,
-                    is DashBoardEntryState.LOADING -> TextContentSB(
+                    is DashBoardEntryState.LOADING,
+                    -> TextContentSB(
                         labelString = stringResource(
-                            id = entryState.accountDashboardEntry.defaultDescRes
+                            id = entryState.accountDashboardEntry.defaultDescRes,
                         ),
-                        color = ItmColors.grey700
+                        color = ItmColors.grey700,
                     )
                     is DashBoardEntryState.SUCCESS -> {
                         TextContentSB(
@@ -445,38 +452,38 @@ fun DashboardEntryCompose(
                                         .getOrDefault(0)
                                     if (intValue == 0) {
                                         stringResource(
-                                            entryState.accountDashboardEntry.defaultDescRes
+                                            entryState.accountDashboardEntry.defaultDescRes,
                                         )
                                     } else {
                                         quantityStringResource(
                                             id = entryState.accountDashboardEntry.descRes,
                                             quantity = intValue,
-                                            formatArgs = arrayOf(intValue)
+                                            formatArgs = arrayOf(intValue),
                                         )
                                     }
                                 } else {
                                     stringResource(
                                         id = entryState.accountDashboardEntry.descRes,
-                                        entryState.lastUpdate
+                                        entryState.lastUpdate,
                                     )
                                 }
                                 append(desc)
                                 if (!entryState.accountDashboardEntry.isOrderRelated) {
                                     val styledDesc = stringResource(
                                         id = R.string.account_dashboard_entry_time,
-                                        entryState.lastUpdate
+                                        entryState.lastUpdate,
                                     )
                                     addStyle(
                                         SpanStyle(
                                             fontFamily = opensansFont,
-                                            fontWeight = FontWeight.Normal
+                                            fontWeight = FontWeight.Normal,
                                         ),
                                         start = desc.indexOf(styledDesc),
-                                        end = desc.indexOf(styledDesc) + styledDesc.length
+                                        end = desc.indexOf(styledDesc) + styledDesc.length,
                                     )
                                 }
                             },
-                            color = ItmColors.grey700
+                            color = ItmColors.grey700,
                         )
                     }
                 }
@@ -486,7 +493,7 @@ fun DashboardEntryCompose(
                     if (!entryState.accountDashboardEntry.isOrderRelated) {
                         Text(
                             text = stringResource(
-                                id = entryState.accountDashboardEntry.defaultValueRes
+                                id = entryState.accountDashboardEntry.defaultValueRes,
                             ),
                             style = ItmTextStyles.display,
                             color = entryState.accountDashboardEntry.color,
@@ -502,7 +509,7 @@ fun DashboardEntryCompose(
                     }
                 }
                 is DashBoardEntryState.LOADING -> ItmLoaderSmall(
-                    withContaner = false
+                    withContaner = false,
                 )
             }
         }
@@ -515,7 +522,7 @@ fun AccountClickableEntryText(textRes: Int, action: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 24.dp)
-            .clickable { action() }
+            .clickable { action() },
     ) {
         Spacer(modifier = Modifier.height(8.dp))
         Text(
@@ -523,7 +530,7 @@ fun AccountClickableEntryText(textRes: Int, action: () -> Unit) {
             fontFamily = intermarcheFont,
             fontWeight = FontWeight.Bold,
             fontSize = 18.sp,
-            color = ItmColors.defaultTextColor
+            color = ItmColors.defaultTextColor,
         )
         Spacer(modifier = Modifier.height(8.dp))
         Divider(color = ItmColors.outline)
@@ -536,7 +543,7 @@ fun PreviewAccountClickableEntryText() {
     Box(modifier = Modifier.padding(16.dp)) {
         AccountClickableEntryText(
             textRes = R.string.account_dashboard_entry_sav_title,
-            action = { }
+            action = { },
         )
     }
 }
@@ -547,24 +554,24 @@ fun PreviewDashboardEntryCompose() {
     Column(modifier = Modifier.padding(16.dp)) {
         DashboardEntryCompose(
             entryState = DashBoardEntryState.INIT(
-                accountDashboardEntry = AccountDashboardEntry.LOYALTY
-            )
+                accountDashboardEntry = AccountDashboardEntry.LOYALTY,
+            ),
         ) {}
         Spacer(modifier = Modifier.height(16.dp))
         DashboardEntryCompose(
             entryState = DashBoardEntryState.SUCCESS(
                 accountDashboardEntry = AccountDashboardEntry.LOYALTY,
                 value = "16,00 €",
-                lastUpdate = "10/02"
-            )
+                lastUpdate = "10/02",
+            ),
         ) {}
         Spacer(modifier = Modifier.height(16.dp))
         DashboardEntryCompose(
             entryState = DashBoardEntryState.SUCCESS(
                 accountDashboardEntry = AccountDashboardEntry.ORDERS_TICKETS,
                 value = "5",
-                lastUpdate = "10/02"
-            )
+                lastUpdate = "10/02",
+            ),
         ) {}
     }
 }

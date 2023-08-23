@@ -49,7 +49,8 @@ fun buildBottomSheetExpandedState(bottomSheetBehaviour: BottomSheetBehavior<*>):
         override fun onStateChanged(bottomSheet: View, newState: Int) {
             isExpanded.value = when (newState) {
                 BottomSheetBehavior.STATE_EXPANDED,
-                BottomSheetBehavior.STATE_HALF_EXPANDED -> true
+                BottomSheetBehavior.STATE_HALF_EXPANDED,
+                -> true
                 else -> false
             }
         }
@@ -64,7 +65,7 @@ fun buildBottomSheetExpandedState(bottomSheetBehaviour: BottomSheetBehavior<*>):
 fun CheckoutFooter(
     state: CheckoutFooterUiState,
     bottomSheetBehaviour: BottomSheetBehavior<*>,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val isExpanded = remember { buildBottomSheetExpandedState(bottomSheetBehaviour) }
     Column(modifier = Modifier.background(ItmColors.grey50)) {
@@ -72,7 +73,7 @@ fun CheckoutFooter(
             state = state,
             isExpanded = isExpanded.value,
             onToggleExpand = bottomSheetBehaviour::toggleExpand,
-            columnScope = this
+            columnScope = this,
         )
     }
 }
@@ -83,7 +84,7 @@ fun CheckoutFooter(
     state: CheckoutFooterUiState,
     isExpanded: Boolean,
     onToggleExpand: (Boolean) -> Unit,
-    columnScope: ColumnScope
+    columnScope: ColumnScope,
 ) {
     state.apply {
         columnScope.apply {
@@ -95,7 +96,7 @@ fun CheckoutFooter(
                 enabled = enabled,
                 onClick = onClick,
                 isExpanded = isExpanded,
-                onToggleExpand = onToggleExpand
+                onToggleExpand = onToggleExpand,
             )
             TotalCostRow(itemsCount = itemsCount, amount = total)
             preparationCost?.let { OfferableCostRow(R.string.checkout_footer_preparationcost, it) }
@@ -114,17 +115,17 @@ fun CheckoutFooter(
                 verticalAlignment = Alignment.Bottom,
                 modifier = Modifier
                     .padding(top = 8.dp, bottom = 16.dp)
-                    .padding(horizontal = 16.dp)
+                    .padding(horizontal = 16.dp),
             ) {
                 TextContentLB(labelRes = R.string.checkout_footer_total_expanded)
                 TextContentSR(
                     labelRes = R.string.checkout_footer_include_tva,
-                    modifier = Modifier.padding(bottom = 3.dp)
+                    modifier = Modifier.padding(bottom = 3.dp),
                 )
                 DashedDivider(
                     Modifier
                         .weight(1f)
-                        .padding(bottom = 5.dp)
+                        .padding(bottom = 5.dp),
                 )
                 TextContentLB(PriceFormatter.itmPriceFormat(price = balance))
             }
@@ -142,47 +143,52 @@ internal fun CartFooterHead(
     enabled: Boolean,
     onClick: () -> Unit,
     onToggleExpand: (Boolean) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
             .height(72.dp)
-            .padding(top = 8.dp, bottom = 16.dp)
+            .padding(top = 8.dp, bottom = 16.dp),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = spacedBy(8.dp),
             modifier = Modifier
                 .weight(1f)
-                .padding(start = 8.dp, end = 8.dp)
+                .padding(start = 8.dp, end = 8.dp),
 
         ) {
             IconButton(
                 onClick = { onToggleExpand(!isExpanded) },
-                modifier = Modifier.size(48.dp)
+                modifier = Modifier.size(48.dp),
             ) {
                 Icon(
                     painterResource(
                         if (isExpanded) {
                             com.intermarche.moninter.design_system.R.drawable.ic_chevron_up
-                        } else com.intermarche.moninter.design_system.R.drawable.ic_chevron_down
+                        } else {
+                            com.intermarche.moninter.design_system.R.drawable.ic_chevron_down
+                        },
                     ),
                     null,
-                    modifier = Modifier.size(32.dp)
+                    modifier = Modifier.size(32.dp),
                 )
             }
             Column {
                 TextContentSB(
-                    labelRes = if (isPaymentStep) R.string.checkout_footer_total_to_pay
-                    else R.string.checkout_footer_subtotal
+                    labelRes = if (isPaymentStep) {
+                        R.string.checkout_footer_total_to_pay
+                    } else {
+                        R.string.checkout_footer_subtotal
+                    },
                 )
                 Text(
                     PriceFormatter.itmPriceFormat(price = price),
                     fontFamily = opensansFont,
                     fontWeight = FontWeight.Bold,
                     fontSize = 20.sp,
-                    lineHeight = 27.sp
+                    lineHeight = 27.sp,
                 )
             }
         }
@@ -196,7 +202,7 @@ internal fun CartFooterHead(
             enabled = enabled,
             isLoading = isLoading,
             isLarge = true,
-            withAutoSize = true
+            withAutoSize = true,
         )
     }
 }
@@ -204,7 +210,7 @@ internal fun CartFooterHead(
 @Composable
 internal fun TotalCostRow(
     itemsCount: Int,
-    amount: Double
+    amount: Double,
 ) {
     PricingDetailRow(
         modifier = Modifier
@@ -213,15 +219,15 @@ internal fun TotalCostRow(
         state = PricingDetailRowUiState(
             label = stringRes(R.string.checkout_footer_items_count, itemsCount),
             amount = LabelHolder.StringData(PriceFormatter.itmPriceFormat(price = amount)),
-            amountColor = ItmColors.defaultTextColor
-        )
+            amountColor = ItmColors.defaultTextColor,
+        ),
     )
 }
 
 @Composable
 internal fun OfferableCostRow(
     @StringRes labelRes: Int,
-    amount: Double
+    amount: Double,
 ) {
     PricingDetailRow(
         modifier = Modifier
@@ -230,8 +236,8 @@ internal fun OfferableCostRow(
         state = PricingDetailRowUiState(
             label = stringRes(labelRes),
             amount = buildOfferableAmount(amount),
-            amountColor = computeOfferableAmountColor(amount)
-        )
+            amountColor = computeOfferableAmountColor(amount),
+        ),
     )
 }
 
@@ -239,7 +245,7 @@ internal fun OfferableCostRow(
 internal fun CartFooterRow(
     @StringRes labelRes: Int,
     amount: Double,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     PricingDetailRow(
         modifier = modifier
@@ -248,7 +254,7 @@ internal fun CartFooterRow(
         state = PricingDetailRowUiState(
             label = stringRes(labelRes),
             amount = LabelHolder.StringData(PriceFormatter.itmPriceFormat(price = amount)),
-            amountColor = computeAmountColor(amount)
-        )
+            amountColor = computeAmountColor(amount),
+        ),
     )
 }

@@ -27,13 +27,13 @@ class AndroidResources(private val context: Context) {
     fun getPluralString(
         @PluralsRes pluralsRes: Int,
         quantity: Int,
-        vararg formatArgs: Any
+        vararg formatArgs: Any,
     ): String {
         return WordingService.getQuantityStringI18N(
             MonInterApplication.resources,
             pluralsRes,
             quantity,
-            *formatArgs
+            *formatArgs,
         )
     }
     fun getColor(resId: Int): Int = ContextCompat.getColor(context, resId)

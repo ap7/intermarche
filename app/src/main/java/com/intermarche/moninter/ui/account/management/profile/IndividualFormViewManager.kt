@@ -15,16 +15,16 @@ class IndividualFormViewManager(
     private val form: AccountProfileViewModel.FormModel,
     genders: List<Account.Gender>,
     private val showBirthDatePicker: (LocalDate?, DatePickerDialog.OnDateSetListener) -> Unit,
-    submitForm: () -> Unit
+    submitForm: () -> Unit,
 ) : BaseFormViewManager(
     view,
     form,
     genders,
-    submitForm
+    submitForm,
 ) {
 
     private val birthDateView by view.bindView<TextInputEditText>(
-        R.id.account_profil_textinput_birthdate
+        R.id.account_profil_textinput_birthdate,
     )
 
     init {
@@ -56,7 +56,7 @@ class IndividualFormViewManager(
                     form.birthDate = date
                     birthDateView.setText(DateFormatter.format(date))
                 }
-            }
+            },
         )
     }
 }

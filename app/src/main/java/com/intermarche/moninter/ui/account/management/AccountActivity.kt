@@ -55,12 +55,12 @@ import com.intermarche.moninter.utils.intentFor
 import com.usabilla.sdk.ubform.sdk.entity.FeedbackResult
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import javax.inject.Inject
 
 @Suppress("TooManyFunctions")
 class AccountActivity :
@@ -115,7 +115,7 @@ class AccountActivity :
                         .height(SearchUiConfig.TOP_APPBAR_HEIGHT_SIZE)
                         .background(ItmColors.white),
                     horizontalArrangement = Arrangement.End,
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     NotificationIconWithBadge(state.value) {
                         goTo(NotificationCenterActivity.createIntent(this@AccountActivity))
@@ -150,7 +150,7 @@ class AccountActivity :
                             .border(
                                 width = 2.dp,
                                 color = Color.White,
-                                shape = CircleShape
+                                shape = CircleShape,
                             ),
                     ) {
                         Badge(
@@ -164,7 +164,7 @@ class AccountActivity :
                                 text = "$count",
                                 style = ItmAppBarStyles.badgeStyle,
                                 modifier = Modifier
-                                    .align(Alignment.CenterVertically)
+                                    .align(Alignment.CenterVertically),
                             )
                         }
                     }
@@ -183,11 +183,11 @@ class AccountActivity :
         if (tagManager.isUserInChatBot()) {
             tagManager.tagEvent(
                 getString(R.string.interaction_finish_chatbot),
-                eventLabel = null
+                eventLabel = null,
             )
             tagManager.tagEvent(
                 getString(R.string.interaction_chatbot_duration),
-                eventLabel = tagManager.getDurationChatBot().toString()
+                eventLabel = tagManager.getDurationChatBot().toString(),
             )
         }
 
@@ -201,7 +201,7 @@ class AccountActivity :
                     invalidateOptionsMenu()
                     handleStoreStatus(it)
                 },
-                { t -> Timber.e(t) }
+                { t -> Timber.e(t) },
             )
 
         toggleFragment()
@@ -236,21 +236,21 @@ class AccountActivity :
 
             MoreMenuItems.PERSONAL_DATA.itemId -> {
                 tagManager.tagAccountMoreMenuInteraction(
-                    MoreMenuItems.PERSONAL_DATA.interactionLabel
+                    MoreMenuItems.PERSONAL_DATA.interactionLabel,
                 )
                 goToPersonalData()
             }
 
             MoreMenuItems.COOKIES.itemId -> {
                 tagManager.tagAccountMoreMenuInteraction(
-                    MoreMenuItems.COOKIES.interactionLabel
+                    MoreMenuItems.COOKIES.interactionLabel,
                 )
                 goToCookies()
             }
 
             MoreMenuItems.USER_CONSENT.itemId -> {
                 tagManager.tagAccountMoreMenuInteraction(
-                    MoreMenuItems.USER_CONSENT.interactionLabel
+                    MoreMenuItems.USER_CONSENT.interactionLabel,
                 )
                 consentManager.showPreferenceNotice(this)
             }
@@ -265,7 +265,7 @@ class AccountActivity :
     override fun onSignInFailure() {
         displaySnackbar(
             messageRes = R.string.signin_email_error_dialog_unknown_msg,
-            duration = Snackbar.LENGTH_LONG
+            duration = Snackbar.LENGTH_LONG,
         )
     }
 
@@ -278,7 +278,7 @@ class AccountActivity :
         DISSOCIATE_CARD(R.id.account_menu_dissociate, "supprimer_carte"),
         DELETE_ACCOUNT(R.id.account_menu_delete, "supprimer_mon_compte"),
         LOGOUT(R.id.account_menu_signout, "déconnexion"),
-        SAV(R.id.account_menu_contact_sav, "sav")
+        SAV(R.id.account_menu_contact_sav, "sav"),
     }
 
     /* *********************************************
@@ -301,7 +301,7 @@ class AccountActivity :
             .replace(
                 R.id.fragment_placeholder,
                 AccountConnectedFragment.newInstance(),
-                TAG_FRAGMENT_CONNECTED
+                TAG_FRAGMENT_CONNECTED,
             )
             .commit()
     }
@@ -313,7 +313,7 @@ class AccountActivity :
                 .replace(
                     R.id.fragment_placeholder,
                     AccountNotConnectedFragment.newInstance(),
-                    TAG_FRAGMENT_NOT_CONNECTED
+                    TAG_FRAGMENT_NOT_CONNECTED,
                 )
                 .commit()
         }
@@ -324,5 +324,5 @@ enum class OrdersRedirectionType {
     ORDERS,
     RECEIPTS,
     MKP,
-    NONE
+    NONE,
 }

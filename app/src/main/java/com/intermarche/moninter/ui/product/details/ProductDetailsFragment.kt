@@ -32,7 +32,7 @@ import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.ADD_TO_CART_FROM.SHOPPING_LIST
+import com.intermarche.moninter.analytics.AddToCartFrom.SHOPPING_LIST
 import com.intermarche.moninter.databinding.ProductDetailsFragmentBinding
 import com.intermarche.moninter.domain.landing.MobileLandingUseCase
 import com.intermarche.moninter.system.SMART_CONSO_RECAP_PATH
@@ -124,7 +124,7 @@ open class ProductDetailsFragment : BaseFragment() {
             }
         binding.scrollView.smoothScrollBy(
             0,
-            binding.scrollView.getTopCoordinateOfChild(view) - binding.scrollView.scrollY - offset
+            binding.scrollView.getTopCoordinateOfChild(view) - binding.scrollView.scrollY - offset,
         )
     }
 
@@ -172,13 +172,13 @@ open class ProductDetailsFragment : BaseFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         binding = DataBindingUtil.inflate<ProductDetailsFragmentBinding>(
             inflater,
             R.layout.product_details_fragment,
             container,
-            false
+            false,
         )
         binding.lifecycleOwner = viewLifecycleOwner
         binding.model = viewModel
@@ -193,29 +193,29 @@ open class ProductDetailsFragment : BaseFragment() {
                     it?.let {
                         tagManager.tagEvent(
                             appellant = getString(R.string.interaction_seller_other_offre_product),
-                            eventLabel = it
+                            eventLabel = it,
                         )
                     }
                 }
-            }
+            },
         )
         viewModel.onLabelClicked.observe(
             viewLifecycleOwner,
             Observer {
                 onLabelClicked(it.first, it.second)
-            }
+            },
         )
         viewModel.innitTopClickedObservable.observe(
             viewLifecycleOwner,
             Observer {
                 scrollToTopOfView(binding.root.findViewById(R.id.score_container))
-            }
+            },
         )
         viewModel.ecoScoreTopClickedObservable.observe(
             viewLifecycleOwner,
             Observer {
                 scrollToTopOfView(binding.root.findViewById(R.id.container_ecoscore))
-            }
+            },
         )
         viewModel.onExpendLabels.observe(
             viewLifecycleOwner,
@@ -224,15 +224,15 @@ open class ProductDetailsFragment : BaseFragment() {
                     Handler(Looper.getMainLooper()).postDelayed({
                         scrollToView(
                             binding.root.findViewById(R.id.product_qualification_details),
-                            false
+                            false,
                         )
                     }, DELAY_TIME_SCROLL)
                 }
-            }
+            },
         )
 
         viewModel.onSeeAllLocalProductClicked.observe(
-            viewLifecycleOwner
+            viewLifecycleOwner,
         ) { productId ->
             tagManager.sendSeeAllLocalProductClick(productId)
             activity?.let {
@@ -246,8 +246,8 @@ open class ProductDetailsFragment : BaseFragment() {
                 goTo(
                     MobileLandingActivity.createIntent(
                         it,
-                        key = MobileLandingUseCase.LOCAL_PRODUCER_MOBILE_LANDING_KEY
-                    )
+                        key = MobileLandingUseCase.LOCAL_PRODUCER_MOBILE_LANDING_KEY,
+                    ),
                 )
             }
         }
@@ -281,11 +281,11 @@ open class ProductDetailsFragment : BaseFragment() {
                 Handler(Looper.getMainLooper()).postDelayed({
                     scrollToView(binding.productAlternativesContainer, true)
                 }, DELAY_TIME_SCROLL)
-            }
+            },
         )
         binding.customOfferDesc.setContent {
             CustomOfferExplanationDetailScreen(
-                viewModel.customOfferData
+                viewModel.customOfferData,
             ) {
                 goTo(LoyaltyTosActivity.createIntent(requireActivity(), true))
             }
@@ -298,7 +298,7 @@ open class ProductDetailsFragment : BaseFragment() {
             it.adapter = ProductDetailsFragmentPagerAdapter(
                 viewModel.imageUrls,
                 childFragmentManager,
-                gray = viewModel.productInfoUnavailableType != null && viewModel.isMarketPlace
+                gray = viewModel.productInfoUnavailableType != null && viewModel.isMarketPlace,
             )
             binding.root.findViewById<TabLayout>(R.id.product_image_pager_indicator)
                 .setupWithViewPager(it)
@@ -308,7 +308,7 @@ open class ProductDetailsFragment : BaseFragment() {
             viewLifecycleOwner,
             Observer {
                 createTabsFromSections(it)
-            }
+            },
         )
         viewModel.goToPreferencesNutritionInnitListingObservable.observe(
             viewLifecycleOwner,
@@ -316,7 +316,7 @@ open class ProductDetailsFragment : BaseFragment() {
                 activity?.let {
                     goTo(Intent(it, PreferencesNutritionInnitListingActivity::class.java))
                 }
-            }
+            },
         )
 
         viewModel.onAddToCart.observe(
@@ -331,14 +331,14 @@ open class ProductDetailsFragment : BaseFragment() {
                         viewModel.updateItemQuantity(
                             addToCartParams.product,
                             quantity,
-                            offerId = addToCartParams.offerId
+                            offerId = addToCartParams.offerId,
                         )
                     },
                     isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
-                        addToCartParams.product
-                    )
+                        addToCartParams.product,
+                    ),
                 )
-            }
+            },
         )
         viewModel.onSearchProduct.observe(
             viewLifecycleOwner,
@@ -346,7 +346,7 @@ open class ProductDetailsFragment : BaseFragment() {
                 activity?.let {
                     goTo(ShoppingCartActivity.createIntent(it))
                 }
-            }
+            },
         )
         viewModel.onGotoShoppingCart.observe(
             viewLifecycleOwner,
@@ -354,7 +354,7 @@ open class ProductDetailsFragment : BaseFragment() {
                 activity?.let {
                     goTo(ShoppingCartActivity.createIntent(it))
                 }
-            }
+            },
         )
         viewModel.onOpenQuantityPicker.observe(
             viewLifecycleOwner,
@@ -368,11 +368,11 @@ open class ProductDetailsFragment : BaseFragment() {
                                 paramas.product.idProduit == it.productId
                             }?.quantity
                                 ?: paramas.quantityIncrementCount,
-                            offerId = paramas.offerId
+                            offerId = paramas.offerId,
                         )
                     }
                 }
-            }
+            },
         )
 
         viewLifecycleOwner.lifecycleScope.launch {
@@ -382,7 +382,7 @@ open class ProductDetailsFragment : BaseFragment() {
                         goTo(MkpSellerOfferActivity.createIntent(it, seller))
                         tagManager.tagInteractionSellerOfferClick(
                             sellerName = seller.name.toString(),
-                            screenTechnicalName = screenName
+                            screenTechnicalName = screenName,
                         )
                     }
                 }
@@ -397,8 +397,8 @@ open class ProductDetailsFragment : BaseFragment() {
                             RecommendationActivity.createIntent(
                                 it,
                                 product,
-                                screenName = RecommendationScreenTag.PRODUCT_DETAIL
-                            )
+                                screenName = RecommendationScreenTag.PRODUCT_DETAIL,
+                            ),
                         )
                     }
                 }
@@ -406,26 +406,26 @@ open class ProductDetailsFragment : BaseFragment() {
         }
 
         viewModel.onDetailSellerClick.observe(
-            viewLifecycleOwner
+            viewLifecycleOwner,
         ) { seller ->
             if (seller != null) {
                 activity?.let {
                     goTo(
                         MkpSellerInfoActivity.createIntent(
                             it,
-                            seller = seller
-                        )
+                            seller = seller,
+                        ),
                     )
                     tagManager.tagEvent(
                         getString(R.string.interaction_seller_mkp),
                         seller.name.toString(),
-                        eventPageName = screenName
+                        eventPageName = screenName,
                     )
                 }
             }
         }
         viewModel.onTaxClick.observe(
-            viewLifecycleOwner
+            viewLifecycleOwner,
         ) { taxType ->
             if (taxType != null) {
                 activity?.let {
@@ -456,15 +456,15 @@ open class ProductDetailsFragment : BaseFragment() {
                     alertDialogBuilder.setView(dialogView)
                     alertDialogBuilder.setNegativeButton(
                         getString(
-                            R.string.close_dialog
-                        )
+                            R.string.close_dialog,
+                        ),
                     ) { dialog, which ->
                         dialog.dismiss()
                     }
                     alertDialogBuilder.setCancelable(true)
                     alertDialogBuilder.show()
                 }
-            }
+            },
         )
 
         viewModel.onLotProductCompositionClick.observe(
@@ -476,12 +476,12 @@ open class ProductDetailsFragment : BaseFragment() {
                             ProductDetailsActivity.createIntent(
                                 context,
                                 product = productLocal,
-                                from = null
-                            )
+                                from = null,
+                            ),
                         )
                     }
                 }
-            }
+            },
         )
 
         viewModel.onAddToShoppingListClick.observe(
@@ -495,12 +495,12 @@ open class ProductDetailsFragment : BaseFragment() {
                             0,
                             from = SHOPPING_LIST,
                             isInDetails = true,
-                            productNutrition = it.productNutrition
+                            productNutrition = it.productNutrition,
                         )
                         context.addToShoppingCartList(it.product)
                     }
                 }
-            }
+            },
         )
         viewModel.onShowDetails.observe(
             viewLifecycleOwner,
@@ -510,7 +510,7 @@ open class ProductDetailsFragment : BaseFragment() {
                         goTo(ProductDetailsActivity.createIntent(context, productLocal, null))
                     }
                 }
-            }
+            },
         )
 
         viewModel.scoreInnitExplanationClickedObservable.observe(
@@ -519,13 +519,13 @@ open class ProductDetailsFragment : BaseFragment() {
                 activity?.let { context ->
                     tagManager.tagEvent(
                         appellant = getString(R.string.interaction_affichage_popin),
-                        eventLabel = getString(R.string.event_label_innit)
+                        eventLabel = getString(R.string.event_label_innit),
                     )
                     ScoreInnitExplanationDialogFragment.newInstance(customScore = it).apply {
                         this.show(context.supportFragmentManager, "InnitExplanationDialogFragment")
                     }
                 }
-            }
+            },
         )
         viewModel.ecoScoreExplanationClickedObservable.observe(
             viewLifecycleOwner,
@@ -535,7 +535,7 @@ open class ProductDetailsFragment : BaseFragment() {
                         this.show(context.supportFragmentManager, "EcoExplanationDialogFragment")
                     }
                 }
-            }
+            },
         )
         viewModel.goMobileLandingInnit.observe(
             viewLifecycleOwner,
@@ -543,10 +543,10 @@ open class ProductDetailsFragment : BaseFragment() {
                 (activity as? BaseActivity)?.redirect(
                     Uri.parse(
                         "${BuildConfig.APP_SCHEME}://" +
-                            "${BuildConfig.APP_HOST}/landing/smartconso"
-                    )
+                            "${BuildConfig.APP_HOST}/landing/smartconso",
+                    ),
                 )
-            }
+            },
         )
         viewModel.goToSmartConsoPreferencesObservable.observe(
             viewLifecycleOwner,
@@ -554,10 +554,10 @@ open class ProductDetailsFragment : BaseFragment() {
                 (activity as? BaseActivity)?.redirect(
                     Uri.parse(
                         "${BuildConfig.APP_SCHEME}://" +
-                            "${BuildConfig.APP_HOST}$SMART_CONSO_RECAP_PATH"
-                    )
+                            "${BuildConfig.APP_HOST}$SMART_CONSO_RECAP_PATH",
+                    ),
                 )
-            }
+            },
         )
 
         viewModel.goToAdditivesExplanationObservable.observe(
@@ -566,7 +566,7 @@ open class ProductDetailsFragment : BaseFragment() {
                 activity?.let { context ->
                     goTo(ProductAdditivesExplanationActivity.createIntent(context, it))
                 }
-            }
+            },
         )
         viewModel.scoreInnitNutritionExplanationClickedObservable.observe(
             viewLifecycleOwner,
@@ -575,11 +575,11 @@ open class ProductDetailsFragment : BaseFragment() {
                     ScoreInnitExplanationDialogFragment.newInstance(nutritionMode = true).apply {
                         this.show(
                             context.supportFragmentManager,
-                            "InnitNutritionExplanationDialogFragment"
+                            "InnitNutritionExplanationDialogFragment",
                         )
                     }
                 }
-            }
+            },
         )
         viewModel.additiveClickedObservable.observe(
             viewLifecycleOwner,
@@ -587,7 +587,7 @@ open class ProductDetailsFragment : BaseFragment() {
                 (binding.root as? ViewGroup)?.let {
                     TransitionManager.beginDelayedTransition(it)
                 }
-            }
+            },
         )
         viewModel.detailsLoadedObservable.observe(
             viewLifecycleOwner,
@@ -597,7 +597,7 @@ open class ProductDetailsFragment : BaseFragment() {
                         screenshotUsabilla = getScreenshotBitmapFromView(view)
                     }
                 }
-            }
+            },
         )
 
         return binding.root
@@ -619,7 +619,7 @@ open class ProductDetailsFragment : BaseFragment() {
                                         onShopClick = {
                                             tagManager.tagMDDProduct(label, it)
                                             goTo(ShopActivity.createIntent(requireContext(), it))
-                                        }
+                                        },
                                     )
                                 }
                             }
@@ -635,7 +635,7 @@ open class ProductDetailsFragment : BaseFragment() {
                     state.value?.let { stateProduct ->
                         StateProductCompose(
                             stateProduct = stateProduct.state,
-                            stateExplanation = stateProduct.stateExplanation
+                            stateExplanation = stateProduct.stateExplanation,
                         )
                     }
                 }

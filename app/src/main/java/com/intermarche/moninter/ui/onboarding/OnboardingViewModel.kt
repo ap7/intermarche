@@ -14,7 +14,7 @@ import kotlinx.coroutines.withContext
 
 class OnboardingViewModelFactory(
     private val isFreshVisitorUseCase: IsFreshVisitorUseCase,
-    private val userProfile: UserProfile
+    private val userProfile: UserProfile,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return OnboardingViewModel(isFreshVisitorUseCase, userProfile) as T
@@ -24,7 +24,7 @@ class OnboardingViewModelFactory(
 class OnboardingViewModel(
     private val isFreshVisitorUseCase: IsFreshVisitorUseCase,
     private val userProfile: UserProfile,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     val indicatorVisibility = ObservableBoolean(false)
@@ -58,7 +58,7 @@ class OnboardingViewModel(
 
     suspend fun getDatasetFromState(
         templates: ArrayList<OnboardingTemplates.PageTemplate>,
-        isUpdate: Boolean
+        isUpdate: Boolean,
     ): List<OnBoardingFragmentViewHolder> {
         return withContext(backgroundDispatcher) {
             dataset = templates.map {
@@ -68,7 +68,7 @@ class OnboardingViewModel(
                     it.description,
                     it.firstCta,
                     it.secondCta,
-                    isUpdate
+                    isUpdate,
                 )
             }
 
@@ -115,7 +115,9 @@ class OnboardingViewModel(
             } ?: kotlin.run {
                 currentAction = if (isLastElement()) {
                     OnboardingActions.FINISH
-                } else OnboardingActions.NEXT
+                } else {
+                    OnboardingActions.NEXT
+                }
             }
         }
     }
@@ -124,5 +126,5 @@ class OnboardingViewModel(
 enum class OnboardingActions(var dataId: String? = null) {
     FINISH,
     NEXT,
-    REDIRECTION
+    REDIRECTION,
 }

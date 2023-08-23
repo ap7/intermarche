@@ -11,7 +11,7 @@ class DmpRepositoryImp(private val dmpApi: DmpApi) : DmpRepository {
             uid = uid,
             tagJson = tag,
             consent = consent,
-            gdpr = if (grpd) 1 else 0
+            gdpr = if (grpd) 1 else 0,
         )
             .subscribeOn(ItmSchedulers.io())
     }

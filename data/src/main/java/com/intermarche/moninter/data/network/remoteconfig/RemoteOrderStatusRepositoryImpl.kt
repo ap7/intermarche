@@ -11,7 +11,7 @@ import kotlinx.coroutines.withContext
 
 class RemoteOrderStatusRepositoryImpl(
     private val remoteConfigContract: RemoteConfigContract,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : RemoteOrderStatusRepository {
     override suspend fun fetchRemoteOrderStatusConfig(): Result<RemoteOrderStatusConfig> {
         return withContext(backgroundDispatcher) {

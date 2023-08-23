@@ -21,7 +21,7 @@ data class Deliveries(
     val mkpDeliveries: List<MkpDelivery>? = null,
     val defaultPaymentTypes: List<DeliveryMethod.PaymentOption.Type>? = null,
     val conflict: CheckoutConflicts?,
-    val synchronizeDateTime: ZonedDateTime
+    val synchronizeDateTime: ZonedDateTime,
 ) : Parcelable {
     val isNonBlockingConflict: Boolean get() = conflict?.isCommonError == true &&
         (itmDeliveryMethods != null || mkpDeliveries?.isNotEmpty() == true)
@@ -30,7 +30,7 @@ data class Deliveries(
     @Parcelize
     data class MkpDelivery(
         val cart: SynchronizedItems.Cart,
-        val packages: List<SynchronizedItems.Delivery.Package>
+        val packages: List<SynchronizedItems.Delivery.Package>,
     ) : Parcelable
 
     @Keep
@@ -45,7 +45,7 @@ data class Deliveries(
         val id: Int,
         val minCosts: Double?,
         val deliveryCosts: List<DeliveryCosts>,
-        val available: Boolean
+        val available: Boolean,
     ) : Parcelable
 
     @Keep
@@ -54,7 +54,7 @@ data class Deliveries(
         val cost: Double,
         val volumeCost: Double?,
         val housingCost: Double?,
-        val totalCost: Double
+        val totalCost: Double,
     ) : Parcelable
 }
 
@@ -62,5 +62,5 @@ open class DeliveriesConflictFoundException(
     val deliveries: Deliveries,
     errorBody: String?,
     throwable: Throwable,
-    message: String = ""
+    message: String = "",
 ) : CommonConflictFoundException(errorBody, throwable, message)

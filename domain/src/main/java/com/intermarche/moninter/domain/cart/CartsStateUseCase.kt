@@ -19,7 +19,7 @@ class CartsStateUseCase(
     private val shoppingCartRepository: ShoppingCartRepository,
     // TODO 20220902: create a repository with current store as a flow.
     storesManager: UserStoresManager,
-    appScope: CoroutineScope
+    appScope: CoroutineScope,
 ) {
 
     val cartsState: StateFlow<CartsState> = storesManager.observeStoreStatus()
@@ -27,11 +27,13 @@ class CartsStateUseCase(
             if ((storeStatus as? StorePresent)?.store?.eCommerceIsAvailable() == true) {
                 shoppingCartRepository.changes.asFlow().map {}.onStart { emit(Unit) }
                     .map { computeEcomCartsState() }
-            } else flowOf(CartsState.UnavailableCart)
+            } else {
+                flowOf(CartsState.UnavailableCart)
+            }
         }.stateIn(
             scope = appScope,
             started = SharingStarted.Lazily,
-            initialValue = CartsState.EmptyCart
+            initialValue = CartsState.EmptyCart,
         )
 
     private fun computeEcomCartsState(): CartsState {
@@ -50,14 +52,14 @@ class CartsStateUseCase(
                 .filter {
                     it.product.stock > 0 && it.quantityIncrementCount > 0
                 },
-            syncedItems = shoppingCartRepository.snapshot?.syncedItems ?: emptyList()
+            syncedItems = shoppingCartRepository.snapshot?.syncedItems ?: emptyList(),
         )
         return snapshotPrice + notSynchronizedBalance
     }
 
     private fun computeNotSynchronizedBalance(
         currentItems: List<ShoppingCart.Item>,
-        syncedItems: List<SnapshotItem>
+        syncedItems: List<SnapshotItem>,
     ): Double {
         return currentItems.sumOf { item: ShoppingCart.Item ->
             val syncedItem = syncedItems.firstOrNull { it.itemId == item.product.itemId }

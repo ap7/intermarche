@@ -30,7 +30,7 @@ class ScanHistoryViewModelFactory(
     private val resources: AndroidResources,
     private val userSession: UserSession,
     private val tagContext: TagContext,
-    private val quantityUpdateUseCase: QuantityUpdateUseCase
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return ScanHistoryViewModel(
@@ -39,7 +39,7 @@ class ScanHistoryViewModelFactory(
             resources,
             userSession,
             tagContext,
-            quantityUpdateUseCase
+            quantityUpdateUseCase,
         ) as T
     }
 }
@@ -50,7 +50,7 @@ class ScanHistoryViewModel(
     private val resources: AndroidResources,
     private val userSession: UserSession,
     tagContext: TagContext,
-    quantityUpdateUseCase: QuantityUpdateUseCase
+    quantityUpdateUseCase: QuantityUpdateUseCase,
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext),
     LifecycleObserver {
 
@@ -123,7 +123,7 @@ class ScanHistoryViewModel(
             detail.toCellModel(
                 shoppingCart[detail.getIdProduct()],
                 countryLocale,
-                resources
+                resources,
             )
         }
     }

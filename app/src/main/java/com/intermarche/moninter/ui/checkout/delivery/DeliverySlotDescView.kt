@@ -34,8 +34,8 @@ class DeliverySlotDescView(override val view: View) : ViewHolderDelegate<UiDeliv
                         PriceFormatter.format(
                             locale = countryLocale,
                             currency = currency,
-                            price = item.price ?: 0.0
-                        )
+                            price = item.price ?: 0.0,
+                        ),
                     )
 
                 binding.deliverySlotFeeMoreInfo.wording =
@@ -58,7 +58,7 @@ class DeliverySlotDescView(override val view: View) : ViewHolderDelegate<UiDeliv
                             R.drawable.ic_help,
                             0,
                             R.drawable.ic_keyboard_arrow_down,
-                            0
+                            0,
                         )
                     }
                 }
@@ -68,7 +68,7 @@ class DeliverySlotDescView(override val view: View) : ViewHolderDelegate<UiDeliv
                             R.drawable.ic_help,
                             0,
                             R.drawable.ic_keyboard_arrow_up,
-                            0
+                            0,
                         )
                         val buttonRect = Rect()
                         getDrawingRect(buttonRect)

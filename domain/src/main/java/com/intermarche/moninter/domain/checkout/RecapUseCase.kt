@@ -4,7 +4,7 @@ import com.intermarche.moninter.domain.UserProfile
 
 class RecapUseCase(
     private val checkoutInfosRepository: CheckoutInfosRepository,
-    private val userProfile: UserProfile
+    private val userProfile: UserProfile,
 ) {
 
     var deliveryInstructions: String?

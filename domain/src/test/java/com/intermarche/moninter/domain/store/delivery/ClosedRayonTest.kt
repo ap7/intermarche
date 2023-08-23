@@ -23,14 +23,14 @@ class ClosedRayonTest {
             id = 1,
             open = false,
             labelRayon = "poisson",
-            productsIds = emptyList()
+            productsIds = emptyList(),
 
         )
         meatRayon = RayonTimeSlot(
             id = 2,
             open = false,
             labelRayon = "viande",
-            productsIds = emptyList()
+            productsIds = emptyList(),
         )
         closedRayons = listOf<RayonTimeSlot>(fishRayon, meatRayon)
         val timeSlot1 = TimeSlot(
@@ -42,7 +42,7 @@ class ClosedRayonTest {
             status = mock(),
             type = mock(),
             rayonTimeSlots = closedRayons,
-            minFees = null
+            minFees = null,
         )
         val timeSlot2 = TimeSlot(
             start = ZonedDateTime.from(now()),
@@ -53,7 +53,7 @@ class ClosedRayonTest {
             status = mock(),
             type = mock(),
             rayonTimeSlots = closedRayons,
-            minFees = null
+            minFees = null,
         )
         val timeSlot3 = TimeSlot(
             start = ZonedDateTime.from(now()),
@@ -64,14 +64,13 @@ class ClosedRayonTest {
             status = mock(),
             type = mock(),
             rayonTimeSlots = listOf(fishRayon),
-            minFees = null
+            minFees = null,
         )
         day = Day(date = LocalDate.now(), timeSlots = listOf(timeSlot1, timeSlot2, timeSlot3))
     }
 
     @Test
     fun should_get_closed_rayon_for_a_day() {
-
         // When
         val closedRayonsReturn = day.getClosedRayons()
         // Then

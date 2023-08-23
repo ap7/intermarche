@@ -9,5 +9,5 @@ data class OrderPlacedPageRequest(
     @SerializedName("catalogs") val catalogTypes: List<CatalogType>,
     @SerializedName("page") val page: Int,
     @SerializedName("size") val size: Int,
-    @SerializedName("orderStatus") val orderStatus: List<String>?
+    @SerializedName("orderStatus") val orderStatus: List<String>?,
 )

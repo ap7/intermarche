@@ -28,13 +28,13 @@ import kotlinx.coroutines.launch
 fun CartRecommendationsScreen(
     viewModel: CartRecommendationViewModel,
     itemListener: (actions: CellProductActions, item: ShoppingCart.Item) -> Unit,
-    onClickValidate: () -> Unit
+    onClickValidate: () -> Unit,
 ) {
     val state = viewModel.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
 
     val bottomSheetScaffoldState = rememberBottomSheetScaffoldState(
-        bottomSheetState = BottomSheetState(BottomSheetValue.Collapsed)
+        bottomSheetState = BottomSheetState(BottomSheetValue.Collapsed),
     )
 
     BottomSheetScaffold(
@@ -46,15 +46,18 @@ fun CartRecommendationsScreen(
                 isExpanded = bottomSheetScaffoldState.bottomSheetState.isExpanded,
                 onToggleExpand = { expand ->
                     scope.launch {
-                        if (expand) bottomSheetScaffoldState.bottomSheetState.expand()
-                        else bottomSheetScaffoldState.bottomSheetState.collapse()
+                        if (expand) {
+                            bottomSheetScaffoldState.bottomSheetState.expand()
+                        } else {
+                            bottomSheetScaffoldState.bottomSheetState.collapse()
+                        }
                     }
                 },
-                columnScope = this
+                columnScope = this,
             )
         },
         modifier = Modifier
-            .fillMaxSize()
+            .fillMaxSize(),
     ) {
         val paddedModifier = Modifier.padding(paddingValues = it)
         LazyColumn(modifier = paddedModifier) {

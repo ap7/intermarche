@@ -13,7 +13,6 @@ class CustomSwipeToRefresh(context: Context, attrs: AttributeSet) :
     private var mPrevX: Float = 0.toFloat()
 
     override fun onInterceptTouchEvent(event: MotionEvent): Boolean {
-
         when (event.action) {
             MotionEvent.ACTION_DOWN -> {
                 val motionEvent = MotionEvent.obtain(event)

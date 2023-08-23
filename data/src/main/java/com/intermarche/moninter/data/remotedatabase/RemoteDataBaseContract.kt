@@ -15,7 +15,9 @@ class RemoteDataBaseContract(baseUrl: String) {
 
     fun observeValue(key: String): SharedFlow<Map<*, *>?> {
         val mutableSharedFlow: MutableSharedFlow<Map<*, *>?> = MutableSharedFlow(
-            replay = 1, extraBufferCapacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST
+            replay = 1,
+            extraBufferCapacity = 1,
+            onBufferOverflow = BufferOverflow.DROP_OLDEST,
         )
 
         firebaseDatabase.getReference(key).addValueEventListener(object : ValueEventListener {

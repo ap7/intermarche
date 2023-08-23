@@ -42,7 +42,7 @@ class BilanConsoSpendableActivity :
                     when (redirection) {
                         SavingsRedirection.SHOPPING -> {
                             goTo(
-                                PromoShopActivity.createIntent(this)
+                                PromoShopActivity.createIntent(this),
                             )
                         }
                         SavingsRedirection.FID -> {
@@ -51,20 +51,20 @@ class BilanConsoSpendableActivity :
                         SavingsRedirection.QUESTIONNAIRE -> Unit
                     }
                 }
-            }
+            },
         )
         lifecycle.addObserver(viewModel)
         viewModel.trackingScreen.observe(
             this,
             Observer {
                 tagManager.tagScreenView(it)
-            }
+            },
         )
         viewModel.trackingInteraction.observe(
             this,
             Observer {
                 tagManager.tagEvent(getString(it.first), it.second)
-            }
+            },
         )
     }
 

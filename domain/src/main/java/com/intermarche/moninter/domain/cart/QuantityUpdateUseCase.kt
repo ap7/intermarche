@@ -3,14 +3,14 @@ package com.intermarche.moninter.domain.cart
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.hasPicnicLotProducts
-import kotlin.coroutines.resume
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlin.coroutines.resume
 
 class QuantityUpdateUseCase(
     private val shoppingCartRepository: UserShoppingCartRepository,
     private val userSession: UserSession,
-    private val cartsSyncerJobsRepository: CartsSyncerJobsRepository
+    private val cartsSyncerJobsRepository: CartsSyncerJobsRepository,
 ) {
     companion object {
         const val MAXIMUM_ITM_PRODUCTS_COUNT = 244
@@ -19,7 +19,7 @@ class QuantityUpdateUseCase(
     suspend fun addToCart(
         product: Product,
         toAddQuantity: Int,
-        offerId: String? = null // to force an itemId different from the default one.
+        offerId: String? = null, // to force an itemId different from the default one.
     ) {
         val productToAdd = offerId?.let { product.copy(itemId = it) } ?: product
         addToCartNoSync(productToAdd, toAddQuantity)
@@ -33,11 +33,13 @@ class QuantityUpdateUseCase(
 
     suspend fun addToCartNoSync(
         product: Product,
-        toAddQuantity: Int
+        toAddQuantity: Int,
     ) {
         if (product.hasPicnicLotProducts()) {
             addLotProductIntoCart(product, toAddQuantity)
-        } else internalAddToCart(product, toAddQuantity)
+        } else {
+            internalAddToCart(product, toAddQuantity)
+        }
     }
 
     suspend fun addAllToCartNoSync(items: Collection<Pair<Product, Int>>) {
@@ -74,9 +76,8 @@ class QuantityUpdateUseCase(
 
     private suspend fun addLotProductIntoCart(
         product: Product,
-        toAddQuantity: Int
+        toAddQuantity: Int,
     ) {
-
         // Update in local repository of product batch "lot"
         val productInCartIndex = shoppingCartRepository.lotListProducts.indexOfFirst {
             it.productId == product.idProduit
@@ -86,7 +87,7 @@ class QuantityUpdateUseCase(
             toAddQuantity +
                 (shoppingCartRepository.lotListProducts.getOrNull(productInCartIndex)?.quantity ?: 0),
             product.idProduit,
-            product.typeLot ?: Product.LotType.PICNIC
+            product.typeLot ?: Product.LotType.PICNIC,
         )
 
         if (productInCartIndex != -1) {
@@ -99,7 +100,7 @@ class QuantityUpdateUseCase(
             lotProduct.lotItemQuantity?.let { quantityByBatch ->
                 internalAddToCart(
                     lotProduct,
-                    toAddQuantity * quantityByBatch
+                    toAddQuantity * quantityByBatch,
                 )
             }
         }
@@ -107,23 +108,23 @@ class QuantityUpdateUseCase(
 
     private suspend fun internalAddToCart(
         product: Product,
-        toAddQuantity: Int
+        toAddQuantity: Int,
     ) {
         shoppingCartRepository.addToCartEvent.emit(product to toAddQuantity)
         return suspendCancellableCoroutine { continuation ->
-            if (product.isMarketPlace && product.itemId != null)
+            if (product.isMarketPlace && product.itemId != null) {
                 shoppingCartRepository.addMkpProductToCart(
                     product = product,
                     offerId = product.itemId,
                     quantityDiff = toAddQuantity,
                     onSuccess = { continuation.resume(Unit) },
-                    isUserConnected = userSession.isSignedIn()
+                    isUserConnected = userSession.isSignedIn(),
                 )
-
-            else
+            } else {
                 shoppingCartRepository.addProductToCart(product, toAddQuantity) {
                     continuation.resume(Unit)
                 }
+            }
         }
     }
 }

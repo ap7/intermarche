@@ -10,7 +10,7 @@ import io.reactivex.Observable
 class LocalProductCategoryRepository(
     private val transaction: Transaction,
     private val categoryDao: ProductCategoryDao,
-    private val configRepository: LocalConfigRepository
+    private val configRepository: LocalConfigRepository,
 ) {
 
     fun getLastHash(): String? {

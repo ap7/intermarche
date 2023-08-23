@@ -69,7 +69,7 @@ fun ItmOutlinedTextField(
     imeAction: ImeAction = ImeAction.Done,
     singleLine: Boolean = false,
     maxLines: Int = Int.MAX_VALUE,
-    keyboardActions: KeyboardActions? = null
+    keyboardActions: KeyboardActions? = null,
 ) {
     val colors = TextFieldDefaults.textFieldColors(
         textColor = ItmColors.defaultTextColor,
@@ -86,22 +86,24 @@ fun ItmOutlinedTextField(
         errorLabelColor = ItmColors.errorColor,
         placeholderColor = ItmColors.grey600,
         disabledPlaceholderColor = ItmColors.grey400,
-        cursorColor = ItmColors.grey600
+        cursorColor = ItmColors.grey600,
     )
 
     val errorMessage = toNullableAnnotatedString(
         errorMessageString,
         errorMessageRes,
         errorMessageAnnotatedString,
-        errorMessageResData
+        errorMessageResData,
     )
 
-    val bottomLabel = if (isError && errorMessage != null) errorMessage else {
+    val bottomLabel = if (isError && errorMessage != null) {
+        errorMessage
+    } else {
         toNullableAnnotatedString(
             helpTextString,
             helpTextRes,
             helpTextAnnotatedString,
-            helpTextResData
+            helpTextResData,
         )
     }
 
@@ -126,7 +128,7 @@ fun ItmOutlinedTextField(
 
     Column(
         modifier = modifier
-            .width(IntrinsicSize.Min)
+            .width(IntrinsicSize.Min),
     ) {
         OutlinedTextField(
             value = value,
@@ -138,7 +140,7 @@ fun ItmOutlinedTextField(
                     labelString,
                     labelRes,
                     labelAnnotatedString,
-                    labelResData
+                    labelResData,
                 )?.let { Text(it) }
             },
             placeholder = {
@@ -146,7 +148,7 @@ fun ItmOutlinedTextField(
                     placeholderString,
                     placeholderRes,
                     placeholderAnnotatedString,
-                    placeholderResData
+                    placeholderResData,
                 )?.let { Text(it) }
             },
             isError = isError || maxCountError,
@@ -156,30 +158,30 @@ fun ItmOutlinedTextField(
             interactionSource = interactionSource,
             keyboardOptions = KeyboardOptions.Default.copy(
                 imeAction = imeAction,
-                keyboardType = keyboardType
+                keyboardType = keyboardType,
             ),
             keyboardActions = keyboardActions ?: KeyboardActions(onDone = { keyboardController?.hide() }),
             singleLine = singleLine,
             maxLines = maxLines,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         )
         if (bottomLabel != null || counterLabel != null) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 8.dp)
-                    .padding(top = 2.dp)
+                    .padding(top = 2.dp),
             ) {
                 bottomLabel?.let {
                     TextContentSR(
                         labelAnnotatedString = it,
-                        color = if (isError) ItmColors.errorColor else ItmColors.grey600
+                        color = if (isError) ItmColors.errorColor else ItmColors.grey600,
                     )
                 } ?: counterLabel?.let {
                     Spacer(modifier = Modifier.weight(1f))
                     TextContentSR(
                         labelString = it,
-                        color = if (maxCountError) ItmColors.errorColor else ItmColors.grey600
+                        color = if (maxCountError) ItmColors.errorColor else ItmColors.grey600,
                     )
                 }
             }
@@ -213,7 +215,7 @@ fun ItmFilledTextField(
     errorMessageAnnotatedString: AnnotatedString? = null,
     errorMessageResData: LabelHolder? = null,
     maxChars: Int? = null,
-    trailingIcon: @Composable (() -> Unit)? = null
+    trailingIcon: @Composable (() -> Unit)? = null,
 ) {
     val colors = TextFieldDefaults.textFieldColors(
         textColor = ItmColors.defaultTextColor,
@@ -230,21 +232,23 @@ fun ItmFilledTextField(
         errorLabelColor = ItmColors.errorColor,
         placeholderColor = ItmColors.grey600,
         disabledPlaceholderColor = ItmColors.grey400,
-        cursorColor = ItmColors.grey600
+        cursorColor = ItmColors.grey600,
     )
     val errorMessage = toNullableAnnotatedString(
         errorMessageString,
         errorMessageRes,
         errorMessageAnnotatedString,
-        errorMessageResData
+        errorMessageResData,
     )
 
-    val bottomLabel = if (isError && errorMessage != null) errorMessage else {
+    val bottomLabel = if (isError && errorMessage != null) {
+        errorMessage
+    } else {
         toNullableAnnotatedString(
             helpTextString,
             helpTextRes,
             helpTextAnnotatedString,
-            helpTextResData
+            helpTextResData,
         )
     }
 
@@ -252,7 +256,7 @@ fun ItmFilledTextField(
 
     Column(
         modifier = modifier
-            .width(IntrinsicSize.Min)
+            .width(IntrinsicSize.Min),
     ) {
         TextField(
             value = value,
@@ -264,7 +268,7 @@ fun ItmFilledTextField(
                     labelString,
                     labelRes,
                     labelAnnotatedString,
-                    labelResData
+                    labelResData,
                 )?.let { Text(it) }
             },
             placeholder = {
@@ -272,26 +276,26 @@ fun ItmFilledTextField(
                     placeholderString,
                     placeholderRes,
                     placeholderAnnotatedString,
-                    placeholderResData
+                    placeholderResData,
                 )?.let { Text(it) }
             },
             isError = isError,
             colors = colors,
             textStyle = ItmTextStyles.contentLR,
             modifier = Modifier.fillMaxWidth(),
-            trailingIcon = trailingIcon
+            trailingIcon = trailingIcon,
         )
         if (bottomLabel != null || counterLabel != null) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp)
-                    .padding(top = 2.dp)
+                    .padding(top = 2.dp),
             ) {
                 bottomLabel?.let {
                     TextContentSR(
                         labelAnnotatedString = it,
-                        color = if (isError) ItmColors.errorColor else ItmColors.grey600
+                        color = if (isError) ItmColors.errorColor else ItmColors.grey600,
                     )
                 }
                 Spacer(modifier = Modifier.weight(1f))

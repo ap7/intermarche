@@ -28,15 +28,15 @@ class PaymentDeliveryFeesViewModel : AutobindedViewModel {
         lines = listOf(
             PaymentDeliveryFeesLineViewModel(
                 null,
-                pkgs.sumOf { it.pickedShippingType?.price ?: 0.0 }
-            )
+                pkgs.sumOf { it.pickedShippingType?.price ?: 0.0 },
+            ),
         )
     }
 
     constructor(
         pickedPartner: ServiceProviderMetaData?,
         shippingExtraCostViewModel: ShippingExtraCostViewModel?,
-        totalCommand: TotalCommand
+        totalCommand: TotalCommand,
     ) {
         val models = ArrayList<AutobindedViewModel>()
 
@@ -55,7 +55,7 @@ class PaymentDeliveryFeesViewModel : AutobindedViewModel {
 
 class PaymentDeliveryPartnerDetailModel(
     private val pickedPartner: ServiceProviderMetaData,
-    private val shippingExtraCostViewModel: ShippingExtraCostViewModel?
+    private val shippingExtraCostViewModel: ShippingExtraCostViewModel?,
 ) : AutobindedViewModel {
 
     override val layout: Int = R.layout.delivery_partner_details
@@ -77,11 +77,11 @@ class PaymentDeliveryPartnerDetailModel(
                 context.supportFragmentManager.let { manager ->
                     DeliveryPartnerDescriptionDialogFragment.newInstance(
                         pickedPartner = pickedPartner,
-                        deliveryRule = shippingExtraCostViewModel.getLabel(context.resources)
+                        deliveryRule = shippingExtraCostViewModel.getLabel(context.resources),
                     )
                         .show(
                             manager,
-                            DeliveryPartnerDescriptionDialogFragment.TAG_DELIVERY_PARTNER_DESC_DIALOG
+                            DeliveryPartnerDescriptionDialogFragment.TAG_DELIVERY_PARTNER_DESC_DIALOG,
                         )
                 }
             }

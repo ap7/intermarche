@@ -152,10 +152,10 @@ class UriToIntentMapperTest {
         given(
             mockPreferences.getBoolean(
                 eq(FeatureFlippingConfig.getGlobalSmartConsoId()),
-                any()
-            )
+                any(),
+            ),
         ).willReturn { true }
-        given(consentManager.checkVendor(Vendors.Adjust)).willReturn(true)
+        given(consentManager.checkVendor(Vendors.ADJUST)).willReturn(true)
         intentMapper = UriToIntentMapper(
             activity,
             userStoreManager,
@@ -182,7 +182,7 @@ class UriToIntentMapperTest {
             // assert
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(smartConsoRecapPathLink))
-                    .getOrNull()!!.component!!.className
+                    .getOrNull()!!.component!!.className,
             ).isEqualTo(SmartConsoPrefencesRecapActivity::class.java.canonicalName)
         }
     }
@@ -194,12 +194,12 @@ class UriToIntentMapperTest {
             given(
                 mockPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getGlobalHelpCenterId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(helpPathLink))
-                    .getOrNull()!!.component!!.className
+                    .getOrNull()!!.component!!.className,
             ).isEqualTo(AccountHelpActivity::class.java.canonicalName)
         }
     }
@@ -211,14 +211,14 @@ class UriToIntentMapperTest {
             given(
                 mockPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getGlobalHelpCenterId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
             given(userSession.isSignedIn()).willAnswer { true }
 
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(faqPathLink))
-                    .getOrNull()!!.component!!.className
+                    .getOrNull()!!.component!!.className,
             ).isEqualTo(AccountFAQActivity::class.java.canonicalName)
         }
     }
@@ -230,14 +230,14 @@ class UriToIntentMapperTest {
             given(
                 mockPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getGlobalHelpCenterId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
             given(userSession.isSignedIn()).willAnswer { true }
 
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(faqInnitPathLink))
-                    .getOrNull()!!.component!!.className
+                    .getOrNull()!!.component!!.className,
             ).isEqualTo(AccountFAQActivity::class.java.canonicalName)
         }
     }
@@ -247,7 +247,7 @@ class UriToIntentMapperTest {
         runTest {
             // given
             Truth.assertThat(
-                intentMapper.dispatchData(Uri.parse(homeLink)).getOrNull()!!.component!!.className
+                intentMapper.dispatchData(Uri.parse(homeLink)).getOrNull()!!.component!!.className,
             ).isEqualTo(HomeActivity::class.java.canonicalName)
         }
     }
@@ -257,7 +257,7 @@ class UriToIntentMapperTest {
         runTest {
             // given
             Truth.assertThat(
-                intentMapper.dispatchData(Uri.parse(cartLink)).getOrNull()!!.component!!.className
+                intentMapper.dispatchData(Uri.parse(cartLink)).getOrNull()!!.component!!.className,
             ).isEqualTo(ShoppingCartActivity::class.java.canonicalName)
         }
     }
@@ -269,7 +269,7 @@ class UriToIntentMapperTest {
 
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(loyaltyLink))
-                    .getOrNull()!!.component!!.className
+                    .getOrNull()!!.component!!.className,
             ).isEqualTo(AccountAdvantagesActivity::class.java.canonicalName)
         }
     }
@@ -293,18 +293,18 @@ class UriToIntentMapperTest {
             given(
                 mockPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getGameHubId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
 
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(challengesLink))
-                    .getOrNull()!!.component!!.className
+                    .getOrNull()!!.component!!.className,
             ).isEqualTo(GamesHubActivity::class.java.canonicalName)
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(challengesLink))
                     .getOrNull()!!
-                    .getSerializableExtra(GamesHubActivity.KEY_GAMES_REDIRECTION)!!
+                    .getSerializableExtra(GamesHubActivity.KEY_GAMES_REDIRECTION)!!,
             ).isInstanceOf(GameHubEntry.CHALLENGES::class.java)
         }
     }
@@ -316,18 +316,18 @@ class UriToIntentMapperTest {
             given(
                 mockPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getEvouchersId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
 
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(eVouchersLink))
-                    .getOrNull()!!.component!!.className
+                    .getOrNull()!!.component!!.className,
             ).isEqualTo(AccountAdvantagesActivity::class.java.canonicalName)
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(eVouchersLink))
                     .getOrNull()!!
-                    .getSerializableExtra(AccountAdvantagesActivity.EVOUCHERS_REDIRECTION_KEY)!!
+                    .getSerializableExtra(AccountAdvantagesActivity.EVOUCHERS_REDIRECTION_KEY)!!,
             ).isEqualTo(true)
         }
     }
@@ -339,8 +339,8 @@ class UriToIntentMapperTest {
             given(
                 mockPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getGameHubId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
 
             val exception = intentMapper.dispatchData(Uri.parse(challengesLink)).exceptionOrNull()!!
@@ -359,8 +359,8 @@ class UriToIntentMapperTest {
             given(
                 mockPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getEvouchersId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
 
             val exception = intentMapper.dispatchData(Uri.parse(eVouchersLink)).exceptionOrNull()!!
@@ -370,8 +370,8 @@ class UriToIntentMapperTest {
             Truth.assertThat(
                 (exception).intent.getBooleanExtra(
                     AccountAdvantagesActivity.EVOUCHERS_REDIRECTION_KEY,
-                    false
-                )
+                    false,
+                ),
             ).isEqualTo(true)
         }
     }
@@ -383,13 +383,13 @@ class UriToIntentMapperTest {
             given(
                 mockPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getGameHubId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
 
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(gamesHubLink))
-                    .getOrNull()!!.component!!.className
+                    .getOrNull()!!.component!!.className,
             ).isEqualTo(GamesHubActivity::class.java.canonicalName)
         }
     }
@@ -401,8 +401,8 @@ class UriToIntentMapperTest {
             given(
                 mockPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getGameHubId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
 
             val exception = intentMapper.dispatchData(Uri.parse(gamesHubLink)).exceptionOrNull()!!
@@ -419,18 +419,18 @@ class UriToIntentMapperTest {
             given(
                 mockPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getGameHubId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
 
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(fidGamesLink))
-                    .getOrNull()!!.component!!.className
+                    .getOrNull()!!.component!!.className,
             ).isEqualTo(GamesHubActivity::class.java.canonicalName)
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(challengesLink))
                     .getOrNull()!!
-                    .getSerializableExtra(GamesHubActivity.KEY_GAMES_REDIRECTION)!!
+                    .getSerializableExtra(GamesHubActivity.KEY_GAMES_REDIRECTION)!!,
             ).isInstanceOf(GameHubEntry.BIG_GAMES::class.java)
         }
     }
@@ -442,8 +442,8 @@ class UriToIntentMapperTest {
             given(
                 mockPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getGameHubId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn { true }
 
             val exception = intentMapper.dispatchData(Uri.parse(fidGamesLink)).exceptionOrNull()!!
@@ -462,12 +462,12 @@ class UriToIntentMapperTest {
 
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(ordersLink))
-                    .getOrNull()!!.component!!.className
+                    .getOrNull()!!.component!!.className,
             ).isEqualTo(OrdersHistoryActivity::class.java.canonicalName)
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(ordersLink))
                     .getOrNull()!!
-                    .getStringExtra(OrdersHistoryActivity.REDIRECTION_PAGE)!!
+                    .getStringExtra(OrdersHistoryActivity.REDIRECTION_PAGE)!!,
             ).isEqualTo(OrdersRedirectionType.ORDERS.name)
         }
     }
@@ -493,12 +493,12 @@ class UriToIntentMapperTest {
 
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(receiptsLink))
-                    .getOrNull()!!.component!!.className
+                    .getOrNull()!!.component!!.className,
             ).isEqualTo(OrdersHistoryActivity::class.java.canonicalName)
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(receiptsLink))
                     .getOrNull()!!
-                    .getStringExtra(OrdersHistoryActivity.REDIRECTION_PAGE)!!
+                    .getStringExtra(OrdersHistoryActivity.REDIRECTION_PAGE)!!,
             ).isEqualTo(OrdersRedirectionType.RECEIPTS.name)
         }
     }
@@ -522,7 +522,7 @@ class UriToIntentMapperTest {
         runTest {
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(favouriteLink))
-                    .getOrNull()!!.component!!.className
+                    .getOrNull()!!.component!!.className,
             ).isEqualTo(FavouriteActivity::class.java.canonicalName)
         }
     }
@@ -532,18 +532,17 @@ class UriToIntentMapperTest {
         runTest {
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(accountLink))
-                    .getOrNull()!!.component!!.className
+                    .getOrNull()!!.component!!.className,
             ).isEqualTo(AccountActivity::class.java.canonicalName)
         }
     }
 
     @Test
     fun should_dispatch_link_to_store() {
-
         runTest {
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(storeLocatorLink))
-                    .getOrNull()!!.component!!.className
+                    .getOrNull()!!.component!!.className,
             ).isEqualTo(StoreLocatorActivity::class.java.canonicalName)
         }
     }
@@ -554,15 +553,15 @@ class UriToIntentMapperTest {
             val expectedOptions = SearchActivity.DeepLinkOptions(
                 "pomme",
                 listOf(2465, 5935),
-                isProductNotFound = false
+                isProductNotFound = false,
             )
             val result = intentMapper.dispatchData(Uri.parse(filteredSearchLink)).getOrNull()!!
             Truth.assertThat(result.component!!.className)
                 .isEqualTo(SearchActivity::class.java.canonicalName)
             Truth.assertThat(
                 result.extras?.getParcelable<SearchActivity.DeepLinkOptions>(
-                    "PARAM_SEARCH_DEEP_LINK_OPTIONS"
-                )
+                    "PARAM_SEARCH_DEEP_LINK_OPTIONS",
+                ),
             ).isEqualTo(expectedOptions)
         }
     }
@@ -572,7 +571,7 @@ class UriToIntentMapperTest {
         runTest {
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(searchLink))
-                    .getOrNull()!!.component!!.className
+                    .getOrNull()!!.component!!.className,
             ).isEqualTo(SearchActivity::class.java.canonicalName)
         }
     }
@@ -582,13 +581,13 @@ class UriToIntentMapperTest {
         runTest {
             given(userStoreManager.getStoreOrError()).willReturn(
                 Single.just(
-                    store
-                )
+                    store,
+                ),
             )
             val result = intentMapper.dispatchData(Uri.parse(storeDetailLink)).getOrNull()!!
 
             Truth.assertThat(
-                result.component!!.className
+                result.component!!.className,
             ).isEqualTo(StoreDetailActivityLegacy::class.java.canonicalName)
             Truth.assertThat(result.getParcelableExtra<Store>("EXTRA_STORE"))
                 .isEqualTo(store)
@@ -599,17 +598,16 @@ class UriToIntentMapperTest {
 
     @Test
     fun should_get_exception_when_dispatching_link_and_detail_not_available() {
-
         runTest {
             given(userStoreManager.getStoreOrError()).willReturn(
                 Single.error(
-                    StoreStatusException(UserShouldChoose)
-                )
+                    StoreStatusException(UserShouldChoose),
+                ),
             )
             val result = intentMapper.dispatchData(Uri.parse(storeDetailLink))
 
             Truth.assertThat(
-                result.exceptionOrNull()
+                result.exceptionOrNull(),
             ).isNotNull()
         }
     }
@@ -620,11 +618,11 @@ class UriToIntentMapperTest {
             val result = intentMapper.dispatchData(Uri.parse(shopLink))
                 .getOrNull()
             Truth.assertThat(
-                result!!.component!!.className
+                result!!.component!!.className,
             ).isEqualTo(ShopActivity::class.java.canonicalName)
 
             Truth.assertThat(
-                result!!.getStringExtra("x-shop_id")
+                result!!.getStringExtra("x-shop_id"),
             ).isEqualTo("222")
         }
     }
@@ -635,7 +633,7 @@ class UriToIntentMapperTest {
             val result = intentMapper.dispatchData(Uri.parse(unkownPathLink))
 
             Truth.assertThat(
-                result.getOrNull()
+                result.getOrNull(),
             ).isNull()
             Truth.assertThat(result.exceptionOrNull()).isNotNull()
         }
@@ -646,7 +644,7 @@ class UriToIntentMapperTest {
         runTest {
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(feedbackCallbackWebLink))
-                    .getOrNull()!!.component!!.className
+                    .getOrNull()!!.component!!.className,
             ).isEqualTo(CallbackActivity::class.java.canonicalName)
         }
     }
@@ -662,13 +660,13 @@ class UriToIntentMapperTest {
                 validityEndDate = mock(),
                 catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
                 catalogId = 3605,
-                campaignDesignation = "050727062023-PfTm5nRF"
+                campaignDesignation = "050727062023-PfTm5nRF",
             )
             given(userStoreManager.getStoreOrError()).willReturn(
-                Single.just(store)
+                Single.just(store),
             )
             given(prospectusProviderUseCase.getProspectusSummaryList(any(), any())).willReturn(
-                eq(Result.success(listOf(prospectus)))
+                eq(Result.success(listOf(prospectus))),
             )
             // when
             val result = intentMapper.dispatchData(Uri.parse(prospectusLink)).getOrThrow()
@@ -691,21 +689,21 @@ class UriToIntentMapperTest {
                 validityEndDate = mock(),
                 catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
                 catalogId = 36,
-                campaignDesignation = "050727062023-PfTm5nRF"
+                campaignDesignation = "050727062023-PfTm5nRF",
             )
 
             given(prospectusProviderUseCase.getProspectusSummaryList(any(), any())).willReturn(
-                eq(Result.success(listOf(prospectus)))
+                eq(Result.success(listOf(prospectus))),
             )
             given(userStoreManager.getStoreOrError()).willReturn(
                 Single.just(
-                    store
-                )
+                    store,
+                ),
             )
 
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(prospectusLink))
-                    .exceptionOrNull()
+                    .exceptionOrNull(),
             )
                 .isNotNull()
         }
@@ -717,14 +715,14 @@ class UriToIntentMapperTest {
             given(userStoreManager.getStoreOrError()).willReturn(
                 Single.error(
                     StoreStatusException(
-                        UserShouldChoose
-                    )
-                )
+                        UserShouldChoose,
+                    ),
+                ),
             )
 
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(prospectusLink))
-                    .exceptionOrNull()
+                    .exceptionOrNull(),
             ).isNotNull()
         }
     }
@@ -734,8 +732,8 @@ class UriToIntentMapperTest {
         // given
         given(userStoreManager.getStoreOrError()).willReturn(
             Single.just(
-                store
-            )
+                store,
+            ),
         )
         // when
         val result = intentMapper.dispatchData(Uri.parse(prospectusHubLink)).getOrThrow()
@@ -751,10 +749,10 @@ class UriToIntentMapperTest {
             eq(
                 Result.failure(
                     StoreStatusException(
-                        UserShouldChoose
-                    )
-                )
-            )
+                        UserShouldChoose,
+                    ),
+                ),
+            ),
         )
         // when
         val result = intentMapper.dispatchData(Uri.parse(prospectusHubLink))
@@ -780,7 +778,7 @@ class UriToIntentMapperTest {
         runTest {
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse("https://${BuildConfig.DOMAIN_NAME}/commandes/panier"))
-                    .getOrNull()!!.component?.className
+                    .getOrNull()!!.component?.className,
             )
                 .isEqualTo(ShoppingCartActivity::class.java.canonicalName)
         }
@@ -793,7 +791,7 @@ class UriToIntentMapperTest {
 
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse("https://${BuildConfig.DOMAIN_NAME}/gestion-de-compte/mes-courses"))
-                    .getOrNull()!!.component?.className
+                    .getOrNull()!!.component?.className,
             )
                 .isEqualTo(OrdersHistoryActivity::class.java.canonicalName)
         }

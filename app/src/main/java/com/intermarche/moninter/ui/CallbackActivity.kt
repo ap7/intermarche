@@ -22,7 +22,7 @@ class CallbackActivity : AppCompatActivity() {
 
         displaySnackbar(
             messageRes = R.string.feedback_callback_message,
-            duration = Snackbar.LENGTH_LONG
+            duration = Snackbar.LENGTH_LONG,
         ).apply {
             addCallback(object : Snackbar.Callback() {
                 override fun onDismissed(snackbar: Snackbar, event: Int) {

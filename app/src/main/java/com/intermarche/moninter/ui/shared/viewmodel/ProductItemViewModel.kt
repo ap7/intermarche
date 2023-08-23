@@ -42,7 +42,9 @@ data class ProductItemViewModel(
     val isUserConnected: Boolean = false,
     override val layout: Int = if (CellProductRenderChooser.isProductCellRedesignEnabled) {
         R.layout.compose_view_cell_product_binded
-    } else R.layout.product_list_item_old,
+    } else {
+        R.layout.product_list_item_old
+    },
     override val variable: Int = BR.model,
     val mentionProspectusVisibility: Boolean = false,
     val addToCartVisibility: Boolean = true,
@@ -50,7 +52,7 @@ data class ProductItemViewModel(
     val showSimilarProducts: Boolean = true,
     val isProductReplace: Boolean = false,
     val isInSlider: Boolean = false,
-    private val onSelectionChanged: MutableSharedFlow<Unit>? = null
+    private val onSelectionChanged: MutableSharedFlow<Unit>? = null,
 ) : AutobindedViewModel {
 
     // ================================================
@@ -74,22 +76,22 @@ data class ProductItemViewModel(
         ObservableField(
             cellModel.product.pictograms.firstOrNull { pictogram ->
                 pictogram.idCategory == Product.Pictogram.CategoryType.QUALITY.id
-            }?.imageUrl
+            }?.imageUrl,
         )
     val regularPictoQualityLocalProducer: ObservableField<String?> =
         ObservableField(
             cellModel.product.pictograms.firstOrNull { pictogram ->
                 pictogram.idCategory == Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER.id
-            }?.imageUrl
+            }?.imageUrl,
         )
     val numberOfRegularPictoGrams: ObservableInt =
         ObservableInt(
             cellModel.product.pictograms.filter {
                 it.idCategory in listOf(
                     Product.Pictogram.CategoryType.QUALITY.id,
-                    Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER.id
+                    Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER.id,
                 )
-            }.size
+            }.size,
         )
     val description: CharSequence = cellModel.description
     val brand: String? = cellModel.product.brand
@@ -109,15 +111,21 @@ data class ProductItemViewModel(
     val urlPicto1 =
         if (cellModel.pictogramsToQuickView.size > 0) {
             cellModel.pictogramsToQuickView[0]
-        } else ""
+        } else {
+            ""
+        }
     val urlPicto2 =
         if (cellModel.pictogramsToQuickView.size > 1) {
             cellModel.pictogramsToQuickView[1]
-        } else ""
+        } else {
+            ""
+        }
     val urlPicto3 =
         if (cellModel.pictogramsToQuickView.size > 2) {
             cellModel.pictogramsToQuickView[2]
-        } else ""
+        } else {
+            ""
+        }
     val deliveryVisibility = cellModel.marketPlaceDelivery != null
     val mkpDelivery = cellModel.marketPlaceDelivery
     val mkpSellerVisibility = cellModel.marketPlaceSeller != null
@@ -141,7 +149,7 @@ data class ProductItemViewModel(
     var isAddToShoppingListVisible =
         ObservableBoolean(
             !cellModel.product.isMarketPlace && isUserConnected &&
-                !isProductReplace && cellModel.product.idProduit.isNotBlank()
+                !isProductReplace && cellModel.product.idProduit.isNotBlank(),
         )
 
     init {
@@ -171,7 +179,7 @@ data class ProductItemViewModel(
                         flashSaleViewModel.isFlashSale.set(false)
                     },
                     product = cellModel.product,
-                    resources = resources
+                    resources = resources,
                 )
             }
         }
@@ -192,7 +200,7 @@ data class ProductItemViewModel(
     fun updateShoppingListAvailability(ecommerce: Boolean) {
         isAddToShoppingListVisible.set(
             ecommerce && !cellModel.product.isMarketPlace &&
-                isUserConnected && !isProductReplace && cellModel.product.idProduit.isNotBlank()
+                isUserConnected && !isProductReplace && cellModel.product.idProduit.isNotBlank(),
         )
     }
 
@@ -272,7 +280,7 @@ data class ProductItemViewModel(
         USER_CONNECTED_WITHOUT_ECOMMERCE,
         USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY,
         USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY,
-        USER_NOT_CONNECTED
+        USER_NOT_CONNECTED,
     }
 }
 

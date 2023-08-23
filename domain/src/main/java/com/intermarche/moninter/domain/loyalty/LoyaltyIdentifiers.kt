@@ -9,7 +9,7 @@ data class LoyaltyIdentifiers(
     var cardNumber: String,
     var firstName: String,
     var lastName: String,
-    var birthDate: LocalDate
+    var birthDate: LocalDate,
 )
 
 fun Account.toLoyaltyIdentifiers(): LoyaltyIdentifiers? {
@@ -18,7 +18,7 @@ fun Account.toLoyaltyIdentifiers(): LoyaltyIdentifiers? {
             cardNumber = loyaltyCard!!.cardNumber,
             firstName = firstName!!,
             lastName = lastName!!,
-            birthDate = birthDate!!
+            birthDate = birthDate!!,
         )
     }.getOrNull()
 }

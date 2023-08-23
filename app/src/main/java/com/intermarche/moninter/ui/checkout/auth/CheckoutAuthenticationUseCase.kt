@@ -10,7 +10,7 @@ import io.reactivex.rxkotlin.Observables
 
 class CheckoutAuthenticationUseCase(
     private val shoppingCart: ShoppingCart,
-    private val storesManager: UserStoresManager
+    private val storesManager: UserStoresManager,
 ) {
     private fun observeShoppingCartSyncChanges(): Observable<Boolean> =
         shoppingCart.observeItems(CartType.ITM)
@@ -21,11 +21,11 @@ class CheckoutAuthenticationUseCase(
 
     fun observeShopOrCartUpdates(): Observable<Pair<Boolean, Boolean>> = Observables.combineLatest(
         observeShoppingCartSyncChanges(),
-        storesManager.observeStoreStatus()
+        storesManager.observeStoreStatus(),
     ) { hasCartChanged: Boolean, storeStatus: StoreStatus ->
         Pair(
             hasCartChanged,
-            storeStatus !is StorePresent
+            storeStatus !is StorePresent,
         )
     }
 }

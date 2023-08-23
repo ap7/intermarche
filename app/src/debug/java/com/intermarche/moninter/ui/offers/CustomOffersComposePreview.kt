@@ -20,7 +20,7 @@ val customOfferPreview = CustomOffer(
     CustomOfferDiscount(CustomOfferType.IMMEDIATE, CustomOfferUnit.PERCENT, 0.0, 0L),
     emptyList(),
     "",
-    false
+    false,
 )
 
 val offerUiDataPreview = CustomOfferUIData(
@@ -39,7 +39,7 @@ val offerUiDataPreview = CustomOfferUIData(
     0,
     customOfferPreview,
     CustomOfferUnavailabilityType.MAX_USES_REACHED,
-    "22/11/2022"
+    "22/11/2022",
 )
 
 @Preview

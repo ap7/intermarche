@@ -82,7 +82,7 @@ class NetworkAccountServiceTest {
             listOf(),
             listOf(),
             Gson(),
-            testDispatcher
+            testDispatcher,
         )
         FeatureFlippingLocal.init(featureFlippingSharedPreferences)
     }
@@ -100,7 +100,7 @@ class NetworkAccountServiceTest {
                 "{\n" + "\t\"errors\": [{\n" +
                     "\t\t\"code\": \"EMAIL_ALREADY_USED\",\n" +
                     "\t\t\"message\": \"The email acthg@yopmail.com is already used\"\n" +
-                    "\t}]\n" + "}"
+                    "\t}]\n" + "}",
             )
         }
         val res = accountService.validateCredentials("email", null, "recaptcha")
@@ -121,7 +121,7 @@ class NetworkAccountServiceTest {
                   "message": "L'identifiant de civilité est incorrect.",
                 }
             ]
-            """
+            """,
             )
         }
         val res = accountService.validateCredentials("email", null, "recaptcha")
@@ -147,12 +147,12 @@ class NetworkAccountServiceTest {
                 "prenom": "Yop",
                 "dateN": "15/01/1982"
                 }
-            """
+            """,
             )
         }
         val result = accountService.updateAccountNew(
             "idAccount",
-            AccountRequestBuilder.createAccountRequest { }
+            AccountRequestBuilder.createAccountRequest { },
         )
         assertThat(result.isSuccess).isTrue()
     }
@@ -164,7 +164,7 @@ class NetworkAccountServiceTest {
         }
         val result = accountService.updateAccountNew(
             "idAccount",
-            AccountRequestBuilder.createAccountRequest { }
+            AccountRequestBuilder.createAccountRequest { },
         )
         assertThat(result.isFailure).isTrue()
         assertThat(result.exceptionOrNull()).isInstanceOf(Exception::class.java)
@@ -206,7 +206,7 @@ class NetworkAccountServiceTest {
                 MockResponse().setResponseCode(400)
                     .setBody(
                         "{\"code\":\"erreur.id.mdp.inconnu\"," +
-                            "\"message\":\"L'identifiant ou le mot de passe est inconnu.\"}"
+                            "\"message\":\"L'identifiant ou le mot de passe est inconnu.\"}",
                     )
             }
 
@@ -230,7 +230,7 @@ class NetworkAccountServiceTest {
                     .setBody(
                         "{ \"err\": [{ \"code\": \"erreur.email.unique\"," +
                             " \"message\": \"Il existe déjà un compte avec cet email.\"," +
-                            " \"champs\": [] }]}"
+                            " \"champs\": [] }]}",
                     )
             }
 
@@ -264,7 +264,7 @@ class NetworkAccountServiceTest {
                 sublocality = null,
                 postalCode = null,
                 city = null,
-                country = null
+                country = null,
             ),
             optins = null,
             optouts = null,
@@ -273,12 +273,12 @@ class NetworkAccountServiceTest {
             loyaltyCard = NewAccountJson.LoyaltyCardJson(
                 "123456789",
                 "",
-                0
+                0,
             ),
             profileType = Account.ProfileType.NATURAL,
             userId = "accountId",
             nif = null,
-            siren = null
+            siren = null,
         )
         given(api.getAccount(eq("accountId"))).willReturn(Single.just(accountJson))
         val onlinePreferences = mock<OnlinePreferences>()
@@ -288,7 +288,7 @@ class NetworkAccountServiceTest {
             saveLoyaltyStoreInteractor = saveLoyaltyStoreInteractor,
             genders = emptyList(),
             countries = emptyList(),
-            gson = mock()
+            gson = mock(),
         )
 
         // When
@@ -321,7 +321,7 @@ class NetworkAccountServiceTest {
             profileType = Account.ProfileType.NATURAL,
             userId = "accountId",
             nif = null,
-            siren = null
+            siren = null,
         )
         given(api.getAccount(eq("accountId"))).willReturn(Single.just(accountJson))
         val onlinePreferences = mock<OnlinePreferences>()
@@ -331,7 +331,7 @@ class NetworkAccountServiceTest {
             saveLoyaltyStoreInteractor = saveLoyaltyStoreInteractor,
             genders = emptyList(),
             countries = emptyList(),
-            gson = mock()
+            gson = mock(),
         )
 
         // When
@@ -350,14 +350,14 @@ class NetworkAccountServiceTest {
                 "{\n" + "\t\"errors\": [{\n" +
                     "\t\t\"code\": \"REFUSED\",\n" +
                     "\t\t\"message\": \"Requested function not available\"\n" +
-                    "\t}]\n" + "}"
+                    "\t}]\n" + "}",
             )
         }
         val res = accountService.getPELWalletUrl(
             "firstname",
             "lastname",
             "accountId",
-            "storeId"
+            "storeId",
         )
         assertThat(res.isFailure).isTrue()
         assertThat(res.exceptionOrNull()).isInstanceOf(PaylineNotConfiguredException::class.java)
@@ -371,14 +371,14 @@ class NetworkAccountServiceTest {
                      {
                      "redirectURL" : "url"
                      }
-                """
+                """,
             )
         }
         val res = accountService.getPELWalletUrl(
             "firstname",
             "lastname",
             "accountId",
-            "storeId"
+            "storeId",
         )
         assertThat(res.isSuccess).isTrue()
         assertThat(res.getOrNull()).isEqualTo("url")

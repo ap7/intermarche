@@ -11,8 +11,8 @@ import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.capitalize
 import com.intermarche.moninter.utils.countryLocale
-import java.util.Locale
 import org.threeten.bp.format.DateTimeFormatter
+import java.util.Locale
 
 data class UiOrderDetailsRecap(
     val recapItem: OrderPlaced,
@@ -32,13 +32,13 @@ data class UiOrderDetailsRecap(
     val canDisplayInvoice: Boolean,
     val canDisplayBarcode: Boolean,
     val canDisplayRelaunchOrder: Boolean = false,
-    val invoiceUrl: String?
+    val invoiceUrl: String?,
 ) : MixedDelegate.Item {
     override val viewType = R.id.type_order_details_recap_item
 }
 
 private fun dateTimeFormatter(at: String) = DateTimeFormatter.ofPattern(
-    "EEEE dd/MM/YYYY '$at' HH:mm"
+    "EEEE dd/MM/YYYY '$at' HH:mm",
 )
 
 internal fun OrderPlaced.toPickUpDateTimeLabel(locale: Locale = countryLocale, at: String): String {
@@ -57,20 +57,20 @@ internal fun OrderPlaced.toPaymentLabel(androidResources: AndroidResources): Str
 internal fun OrderPlaced.toUiOrderInformations(
     androidResources: AndroidResources,
     locale: Locale = countryLocale,
-    isInList: Boolean = false
+    isInList: Boolean = false,
 ): String {
     return totalPaid?.let {
         val formattedPrice = PriceFormatter.format(
             locale,
             currency,
-            it
+            it,
         )
         if (isInList) {
             if (itemCount == 0) {
                 androidResources.getString(
                     R.string.account_orders_item_detail_list_item_zero_products,
                     orderNumber,
-                    formattedPrice
+                    formattedPrice,
                 )
             } else {
                 androidResources.getString(
@@ -79,16 +79,16 @@ internal fun OrderPlaced.toUiOrderInformations(
                     androidResources.getPluralString(
                         R.plurals.shopping_cart_item_count,
                         itemCount,
-                        itemCount
+                        itemCount,
                     ),
-                    formattedPrice
+                    formattedPrice,
                 )
             }
         } else {
             if (itemCount == 0) {
                 androidResources.getString(
                     R.string.account_orders_item_detail_zero_products,
-                    formattedPrice
+                    formattedPrice,
                 )
             } else {
                 androidResources.getString(
@@ -96,9 +96,9 @@ internal fun OrderPlaced.toUiOrderInformations(
                     androidResources.getPluralString(
                         R.plurals.shopping_cart_item_count,
                         itemCount,
-                        itemCount
+                        itemCount,
                     ),
-                    formattedPrice
+                    formattedPrice,
                 )
             }
         }
@@ -109,7 +109,9 @@ fun OrderPlaced.getStoreLabel(resources: AndroidResources): String {
     val name = fullStoreName(store?.model, store?.city)
     return if (name.trim().isEmpty()) {
         resources.getString(R.string.store_label, storeName)
-    } else name
+    } else {
+        name
+    }
 }
 
 val OrderPlaced.storeAddress: String?

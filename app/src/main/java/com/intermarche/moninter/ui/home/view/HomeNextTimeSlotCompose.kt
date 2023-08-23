@@ -62,17 +62,17 @@ fun StoreInformationView(
     ladTimeSlot: NextTimeSlot?,
     onClick: () -> Unit,
     onClickChangeStore: () -> Unit,
-    onClickTimeSlots: () -> Unit
+    onClickTimeSlots: () -> Unit,
 ) {
     ItmCard(
         withElevation = true,
         modifier = modifier
             .fillMaxWidth()
             .wrapContentHeight(),
-        onClick = onClick
+        onClick = onClick,
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             StoreStateRow(store, onClickChangeStore)
             if (store?.eCommerceIsAvailable() == true) {
@@ -84,10 +84,10 @@ fun StoreInformationView(
                             .clickable(
                                 onClick = {},
                                 interactionSource = remember { MutableInteractionSource() },
-                                indication = null
+                                indication = null,
                             )
                             .padding(horizontal = 16.dp, vertical = 8.dp),
-                        ladTimeSlot = ladTimeSlot
+                        ladTimeSlot = ladTimeSlot,
                     )
                 }
                 ItmDivider()
@@ -100,14 +100,14 @@ fun StoreInformationView(
                             }
                             .padding(vertical = 8.dp),
                         labelRes = R.string.home_see_next_slots_message,
-                        textAlign = TextAlign.Center
+                        textAlign = TextAlign.Center,
                     )
                 } else {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(vertical = 8.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
+                        horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         TextContentMB(labelRes = R.string.home_next_timeslot_error_title)
                         TextContentMR(labelRes = R.string.home_next_timeslot_error_message)
@@ -123,11 +123,11 @@ private fun NextTimeSlotRow(
     modifier: Modifier = Modifier,
     @DrawableRes iconRes: Int,
     contentDescription: String? = null,
-    rightContent: @Composable RowScope.() -> Unit
+    rightContent: @Composable RowScope.() -> Unit,
 ) {
     Row(
         modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             painter = painterResource(id = iconRes),
@@ -135,7 +135,7 @@ private fun NextTimeSlotRow(
             tint = ItmColors.defaultTextColor,
             modifier = Modifier
                 .padding(end = 8.dp)
-                .size(16.dp)
+                .size(16.dp),
         )
         rightContent()
     }
@@ -144,7 +144,7 @@ private fun NextTimeSlotRow(
 @Composable
 private fun StoreStateRow(
     store: Store?,
-    onClickChangeStore: () -> Unit
+    onClickChangeStore: () -> Unit,
 ) {
     store?.let { currentStore ->
         Box {
@@ -158,7 +158,7 @@ private fun StoreStateRow(
                 StoreNextExceptionalDate(store = currentStore)
             }
             val actions = mutableListOf(
-                stringResource(R.string.home_store_menu_change) to onClickChangeStore
+                stringResource(R.string.home_store_menu_change) to onClickChangeStore,
             )
             MoreMenu(
                 actions = actions,
@@ -166,9 +166,9 @@ private fun StoreStateRow(
                     .align(Alignment.TopEnd)
                     .padding(top = 8.dp),
                 contentDescription = getContentDescriptionForAutomation(
-                    id = R.string.home_store_menu_content_desc
+                    id = R.string.home_store_menu_content_desc,
                 ),
-                iconModifier = Modifier.size(16.dp)
+                iconModifier = Modifier.size(16.dp),
             )
         }
     }
@@ -177,7 +177,7 @@ private fun StoreStateRow(
 @Composable
 private fun HomeStoreNameCompose(store: Store) {
     val storeNameContentDesc = getContentDescriptionForAutomation(
-        id = R.string.home_store_name_content_desc
+        id = R.string.home_store_name_content_desc,
     )
     Text(
         text = buildAnnotatedString {
@@ -186,14 +186,14 @@ private fun HomeStoreNameCompose(store: Store) {
                 ItmTextStyles
                     .subtitleB
                     .toSpanStyle()
-                    .copy(color = ItmColors.primary)
+                    .copy(color = ItmColors.primary),
             ) {
                 append(store.modelLabel)
                 append(" ")
             }
             withStyle(
                 style = ItmTextStyles.subtitleB.toSpanStyle()
-                    .copy(color = ItmColors.defaultTextColor)
+                    .copy(color = ItmColors.defaultTextColor),
             ) {
                 append(store.address.townLabel ?: "")
             }
@@ -202,7 +202,7 @@ private fun HomeStoreNameCompose(store: Store) {
         overflow = TextOverflow.Ellipsis,
         modifier = Modifier.semantics {
             contentDescription = storeNameContentDesc ?: store.fullStoreName
-        }
+        },
     )
 }
 
@@ -214,18 +214,18 @@ private fun storeOpenUntilText(store: Store): AnnotatedString {
     return when (state) {
         StoreState.OPEN, StoreState.CLOSING_SOON -> htmlStringResource(
             R.string.store_locator_cell_open_till_msg_with_font,
-            closureTimeLabel
+            closureTimeLabel,
         )
 
         StoreState.CLOSED_WILL_OPEN_SAME_DAY -> htmlStringResource(
             R.string.store_locator_cell_closed_will_open_same_day_msg_with_font,
-            openingTimeLabel
+            openingTimeLabel,
         )
 
         StoreState.CLOSED_WILL_OPEN_NEXT_DAYS -> htmlStringResource(
             R.string.store_locator_cell_closed_will_open_next_days_msg_with_font,
             wording,
-            openingTimeLabel
+            openingTimeLabel,
         )
 
         StoreState.UNDEFINED ->
@@ -237,18 +237,21 @@ private fun storeOpenUntilText(store: Store): AnnotatedString {
 private fun StoreNextExceptionalDate(store: Store) {
     store.getNextExceptionalDate()?.let {
         val dateLabel = (
-            if (it.date?.from == it.date?.to) it.date?.getLabelFrom(
-                showMonth = true,
-                canShowYear = false
-            )
-            else it.date?.getLabel()
+            if (it.date?.from == it.date?.to) {
+                it.date?.getLabelFrom(
+                    showMonth = true,
+                    canShowYear = false,
+                )
+            } else {
+                it.date?.getLabel()
+            }
             ).toString()
         var slotLabel = it.slots
             ?.filterNotNull()
             ?.sortedBy { s -> s.from }
             ?.joinToString(
                 separator = ", ",
-                transform = { s -> "${s.from.uiFormat()} - ${s.to.uiFormat()}" }
+                transform = { s -> "${s.from.uiFormat()} - ${s.to.uiFormat()}" },
             ) ?: ""
 
         if (slotLabel.isNotBlank()) slotLabel = "\n$slotLabel"
@@ -259,18 +262,20 @@ private fun StoreNextExceptionalDate(store: Store) {
                 htmlStringResource(
                     id = R.string.store_detail_exceptional_opening,
                     dateLabel,
-                    slotLabel
+                    slotLabel,
                 )
             } else {
                 htmlStringResource(
                     R.string.store_detail_exceptional_closing,
                     dateLabel,
-                    slotLabel
+                    slotLabel,
                 )
             },
             color = if (it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING) {
                 ItmColors.positiveColor
-            } else ItmColors.warningColor
+            } else {
+                ItmColors.warningColor
+            },
         )
     }
 }
@@ -279,12 +284,12 @@ private fun StoreNextExceptionalDate(store: Store) {
 private fun LADFreeDeliveryRow(modifier: Modifier = Modifier, ladTimeSlot: NextTimeSlot) {
     NextTimeSlotRow(
         modifier = modifier,
-        iconRes = ladTimeSlot.accessMode.toImageRes()
+        iconRes = ladTimeSlot.accessMode.toImageRes(),
     ) {
         FreeDelivery(
             modifier = Modifier
                 .fillMaxWidth(),
-            timeSlot = ladTimeSlot
+            timeSlot = ladTimeSlot,
         )
     }
 }
@@ -322,7 +327,7 @@ private fun FreeDelivery(timeSlot: NextTimeSlot, modifier: Modifier = Modifier) 
 
             TextContentMR(
                 labelAnnotatedString = htmlStringResource(res, threshold),
-                modifier = modifier
+                modifier = modifier,
             )
         }
     }

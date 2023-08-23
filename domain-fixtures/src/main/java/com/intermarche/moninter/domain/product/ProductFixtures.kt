@@ -30,7 +30,7 @@ val productFixture = Product(
     isAvailableInStore = true,
     collector = null,
     imageUrls = emptyList(),
-    idProduitNtf = ""
+    idProduitNtf = "",
 )
 
 fun Product.legacyPuFixture() = productFixture.copy(
@@ -64,7 +64,7 @@ fun Product.legacyPuFixture() = productFixture.copy(
             "Qualité",
             "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",
             1,
-            "100% Lait Français"
+            "100% Lait Français",
         ),
         Product.Pictogram(
             11377,
@@ -72,13 +72,13 @@ fun Product.legacyPuFixture() = productFixture.copy(
             "Capacité",
             "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",
             1,
-            ""
-        )
+            "",
+        ),
     ),
     isAvailableInStore = true,
     collector = null,
     imageUrls = emptyList(),
-    idProduitNtf = ""
+    idProduitNtf = "",
 )
 
 @Suppress("LongMethod")
@@ -116,7 +116,7 @@ fun Product.legacyMkpFixture() = copy(
         "https://catalogue-assets-inte.oneplace.neo9-solutions.fr" +
             "/media/image/5d10fff3b13dbc1934ea0123/4ad032fcc3d64034937c37fd02df2dee",
         "https://catalogue-assets-inte.oneplace.neo9-solutions.fr" +
-            "/media/image/5d10fff4a2b251170eb9227a/04c582f1c64b4a89bcc90e52da7cd41f"
+            "/media/image/5d10fff4a2b251170eb9227a/04c582f1c64b4a89bcc90e52da7cd41f",
     ),
     privateData = "",
     benefits = emptyList(),
@@ -139,21 +139,21 @@ fun Product.legacyMkpFixture() = copy(
                     label = "Express",
                     code = "2",
                     freeDeliveryThresholdAmount = null,
-                    price = null
+                    price = null,
                 ),
                 Mode(
                     isPriceFixed = null,
                     label = "Livraison au pied du domicile",
                     code = "3",
                     freeDeliveryThresholdAmount = null,
-                    price = null
+                    price = null,
                 ),
                 Mode(
                     isPriceFixed = null,
                     label = "Livraison dans la pièce de votre choix",
                     code = "4",
                     freeDeliveryThresholdAmount = null,
-                    price = null
+                    price = null,
                 ),
                 Mode(
                     isPriceFixed = null,
@@ -161,17 +161,17 @@ fun Product.legacyMkpFixture() = copy(
                     code = "5",
                     freeDeliveryThresholdAmount = null,
                     totalDeliveryMinDays = 4,
-                    price = null
+                    price = null,
                 ),
                 Mode(
                     isPriceFixed = null,
                     label = "En magasin",
                     code = "RETPDV",
                     freeDeliveryThresholdAmount = null,
-                    price = null
-                )
+                    price = null,
+                ),
             ),
-            type = null
+            type = null,
         ),
         offerId = "91156",
         offers = listOf(
@@ -189,38 +189,38 @@ fun Product.legacyMkpFixture() = copy(
                             label = "Express",
                             code = "2",
                             freeDeliveryThresholdAmount = null,
-                            price = null
+                            price = null,
                         ),
                         Mode(
                             isPriceFixed = null,
                             label = "Livraison au pied du domicile",
                             code = "3",
                             freeDeliveryThresholdAmount = null,
-                            price = null
+                            price = null,
                         ),
                         Mode(
                             isPriceFixed = null,
                             label = "Livraison dans la pièce de votre choix",
                             code = "4",
                             freeDeliveryThresholdAmount = null,
-                            price = null
+                            price = null,
                         ),
                         Mode(
                             isPriceFixed = null,
                             label = "Standard",
                             code = "5",
                             freeDeliveryThresholdAmount = null,
-                            price = null
+                            price = null,
                         ),
                         Mode(
                             isPriceFixed = null,
                             label = "En magasin",
                             code = "RETPDV",
                             freeDeliveryThresholdAmount = null,
-                            price = null
-                        )
+                            price = null,
+                        ),
                     ),
-                    type = null
+                    type = null,
                 ),
                 offerId = "91155",
                 unitPrice = 0.0,
@@ -230,13 +230,13 @@ fun Product.legacyMkpFixture() = copy(
                     id = "2000",
                     name = "Boutique de test",
                     ratings = Ratings(rate = 0.toFloat(), reviewsCount = 0),
-                    detailSeller = "https://int-mkt.mousquetaires.com/op/shops/Boutique de test-2000"
+                    detailSeller = "https://int-mkt.mousquetaires.com/op/shops/Boutique de test-2000",
                 ),
                 prixBarre = null,
                 quantity = 0,
                 stock = 5555,
                 benefits = emptyList(),
-                ecoparticipationDeee = null
+                ecoparticipationDeee = null,
             ),
             SimilarOffer(
                 bestOffer = true,
@@ -252,38 +252,38 @@ fun Product.legacyMkpFixture() = copy(
                             label = "Express",
                             code = "2",
                             freeDeliveryThresholdAmount = null,
-                            price = null
+                            price = null,
                         ),
                         Mode(
                             isPriceFixed = null,
                             label = "Livraison au pied du domicile",
                             code = "3",
                             freeDeliveryThresholdAmount = null,
-                            price = null
+                            price = null,
                         ),
                         Mode(
                             isPriceFixed = null,
                             label = "Livraison dans la pièce de votre choix",
                             code = "4",
                             freeDeliveryThresholdAmount = null,
-                            price = null
+                            price = null,
                         ),
                         Mode(
                             isPriceFixed = null,
                             label = "Standard",
                             code = "5",
                             freeDeliveryThresholdAmount = null,
-                            price = null
+                            price = null,
                         ),
                         Mode(
                             isPriceFixed = null,
                             label = "En magasin",
                             code = "RETPDV",
                             freeDeliveryThresholdAmount = null,
-                            price = null
-                        )
+                            price = null,
+                        ),
                     ),
-                    type = null
+                    type = null,
                 ),
                 offerId = "91156",
                 unitPrice = 0.0,
@@ -293,14 +293,14 @@ fun Product.legacyMkpFixture() = copy(
                     id = "2000",
                     name = "Boutique de test",
                     ratings = Ratings(rate = 0.toFloat(), reviewsCount = 0),
-                    detailSeller = "https://int-mkt.mousquetaires.com/op/shops/Boutique de test-2000"
+                    detailSeller = "https://int-mkt.mousquetaires.com/op/shops/Boutique de test-2000",
                 ),
                 prixBarre = null,
                 quantity = 0,
                 stock = 5555,
                 benefits = emptyList(),
-                ecoparticipationDeee = null
-            )
+                ecoparticipationDeee = null,
+            ),
         ),
         state = "Neuf",
         benefits = emptyList(),
@@ -308,8 +308,8 @@ fun Product.legacyMkpFixture() = copy(
             id = "2000",
             name = "Boutique de test",
             ratings = Ratings(rate = 0.toFloat(), reviewsCount = 0),
-            detailSeller = "https://int-mkt.mousquetaires.com/op/shops/Boutique de test-2000"
-        )
+            detailSeller = "https://int-mkt.mousquetaires.com/op/shops/Boutique de test-2000",
+        ),
     ),
     isMarketPlace = true,
     offers = emptyList(),
@@ -322,5 +322,5 @@ fun Product.legacyMkpFixture() = copy(
     libelleGrammage = null,
     weightUnit = null,
     provider = null,
-    isRecommended = false
+    isRecommended = false,
 )

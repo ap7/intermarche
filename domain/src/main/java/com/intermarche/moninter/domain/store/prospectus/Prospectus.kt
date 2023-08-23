@@ -15,14 +15,14 @@ import kotlinx.parcelize.Parcelize
 data class Prospectus(
     val pages: List<ProspectusPage>,
     @SerializedName("products_filters") var prospectusProducts: ProspectusProducts? = null,
-    @SerializedName("hasFilter") var hasFilter: Boolean = false
+    @SerializedName("hasFilter") var hasFilter: Boolean = false,
 ) : Parcelable {
     @Parcelize
     @Keep
     data class ProspectusPage(
         val pageImageUrl: String,
         val position: Int,
-        val zooms: List<Zoom> = emptyList()
+        val zooms: List<Zoom> = emptyList(),
     ) : Parcelable {
         @Parcelize
         @Keep
@@ -45,7 +45,7 @@ data class Prospectus(
             val addToCartRules: AddToCartRules?,
             val price: Double?,
             val unitPrice: Double?,
-            val itemId: String?
+            val itemId: String?,
         ) : Parcelable
     }
 }
@@ -60,7 +60,7 @@ fun Zoom.toProductDetails(): ProductDetails {
         informations = ProductInformations(
             label = this.info,
             pictoUrl = this.mainImageUrl,
-            sections = null
+            sections = null,
         ),
         nutrition = null,
         nutriscore = null,
@@ -88,11 +88,11 @@ fun Zoom.toProductDetails(): ProductDetails {
             privateData = null,
             shelveId = null,
             type = null,
-            universeId = null
+            universeId = null,
         ),
         ecoparticipationDeee = null,
         productBrandImage = null,
         idTypeStockage = null,
-        standardProductScoreInnit = null
+        standardProductScoreInnit = null,
     )
 }

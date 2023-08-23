@@ -37,7 +37,7 @@ class OrderViewManager(
     private val view: RecyclerView,
     private val isEcommerceAvailable: Boolean,
     onCancelOrderClicked: (orderNumber: String) -> Unit,
-    onRelaunchButtonClicked: (order: OrderPlaced) -> Unit
+    onRelaunchButtonClicked: (order: OrderPlaced) -> Unit,
 ) {
 
     var orderPlaced: OrderPlaced? = null
@@ -46,20 +46,20 @@ class OrderViewManager(
             MixedDelegate(
                 Binder(
                     R.id.type_order_details_recap_item,
-                    R.layout.order_details_list_recap_item
+                    R.layout.order_details_list_recap_item,
                 ) { view ->
                     OrderDetailsRecapView(
                         view,
                         isEcommerceAvailable,
                         onCancelOrderClicked,
-                        onRelaunchButtonClicked
+                        onRelaunchButtonClicked,
                     )
                 },
                 Binder(
                     R.id.type_read_only_product_item,
-                    R.layout.product_list_item_read_only
-                ) { view -> ReadOnlyProductView(view, true) }
-            )
+                    R.layout.product_list_item_read_only,
+                ) { view -> ReadOnlyProductView(view, true) },
+            ),
         ).also { view.adapter = it }
     }
 
@@ -84,8 +84,8 @@ class OrderViewManager(
         val itemList = mutableListOf<Item>(
             order.toUiOrderDetailsRecap(
                 resources,
-                remoteOrderStatusConfig = remoteOrderStatusConfig
-            )
+                remoteOrderStatusConfig = remoteOrderStatusConfig,
+            ),
         )
             .apply { addAll(order.toProductList(resources = resources)) }
 
@@ -102,7 +102,7 @@ class OrderViewManager(
 
     private fun cancelButton(): LoadingButton? {
         return view.findViewHolderForAdapterPosition(0)?.itemView?.findViewById(
-            R.id.order_details_cancel_button
+            R.id.order_details_cancel_button,
         )
     }
 }
@@ -110,7 +110,7 @@ class OrderViewManager(
 fun OrderPlaced.toUiOrderDetailsRecap(
     resources: AndroidResources,
     locale: Locale = countryLocale,
-    remoteOrderStatusConfig: RemoteOrderStatusConfig? = null
+    remoteOrderStatusConfig: RemoteOrderStatusConfig? = null,
 ) =
     UiOrderDetailsRecap(
         recapItem = this,
@@ -130,18 +130,18 @@ fun OrderPlaced.toUiOrderDetailsRecap(
         canDisplayInvoice = canDisplayInvoice,
         canDisplayBarcode = canDisplayBarcode,
         canDisplayRelaunchOrder = canDisplayRelaunchOrder,
-        invoiceUrl = invoiceUrl
+        invoiceUrl = invoiceUrl,
     )
 
 fun OrderPlaced.toProductList(
     locale: Locale = countryLocale,
-    resources: AndroidResources
+    resources: AndroidResources,
 ): List<UiReadOnlyProduct> = items.map { it.toProduct(locale, currency, resources) }
 
 fun OrderPlaced.Item.toProduct(
     locale: Locale,
     currency: Currency,
-    resources: AndroidResources
+    resources: AndroidResources,
 ): UiReadOnlyProduct {
     return UiReadOnlyProduct(
         product = product,
@@ -153,7 +153,7 @@ fun OrderPlaced.Item.toProduct(
         currency = currency,
         resources = resources,
         quantityIncrementCount = quantityIncrementCount,
-        status = ""
+        status = "",
     )
 }
 
@@ -162,7 +162,8 @@ internal val OrderPlaced.canHaveReminder: Boolean
         Status.PENDING_VALIDATION,
         Status.READY,
         Status.IN_PREPARATION,
-        Status.CONFIRMED -> true
+        Status.CONFIRMED,
+        -> true
         else -> false
     }
 
@@ -172,7 +173,7 @@ internal val OrderPlaced.canDisplayInvoice: Boolean
 internal val OrderPlaced.canDisplayRelaunchOrder: Boolean
     get() {
         val isStatusOk = status in listOf(
-            Status.DELIVERED, Status.DENIED, Status.CANCELED, Status.CONTACT_STORE
+            Status.DELIVERED, Status.DENIED, Status.CANCELED, Status.CONTACT_STORE,
         )
         return isStatusOk && itemCount > 0
     }
@@ -182,12 +183,14 @@ fun OrderPlaced.Item.getQuantityLabel(locale: Locale): String = when (type) {
         resolveQuantity(
             firstQuantityIncrement,
             quantityIncrement,
-            quantityIncrementCount
+            quantityIncrementCount,
         ),
-        type, locale
+        type,
+        locale,
     )
     Product.ProductType.PPV, Product.ProductType.PUV, Product.ProductType.PUP,
-    Product.ProductType.PU -> quantityIncrementCount.toString()
+    Product.ProductType.PU,
+    -> quantityIncrementCount.toString()
 }
 
 val OrderPlaced.Item.decorateLabel: CharSequence
@@ -196,7 +199,7 @@ val OrderPlaced.Item.decorateLabel: CharSequence
 fun OrderPlaced.Item.decorateTotalPrice(
     resources: AndroidResources,
     locale: Locale,
-    currency: Currency
+    currency: Currency,
 ): Spannable {
     return decoratePrice(amountPaid, locale, currency, resources, null)
 }

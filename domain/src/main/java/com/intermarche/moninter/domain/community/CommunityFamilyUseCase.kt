@@ -2,13 +2,13 @@ package com.intermarche.moninter.domain.community
 
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsRepository
-import java.io.InputStream
 import org.threeten.bp.LocalDate
+import java.io.InputStream
 
 class CommunityFamilyUseCase(
     private val repo: CommunityRepository,
     private val userProfile: UserProfile,
-    private val remoteParamsRepository: RemoteParamsRepository
+    private val remoteParamsRepository: RemoteParamsRepository,
 ) {
     companion object {
         const val COMMUNITY_TYPE_FAMILY = "BIG_FAMILY"
@@ -19,7 +19,7 @@ class CommunityFamilyUseCase(
     suspend fun adhereToFamily(
         children: List<CommunityFamilyChild>,
         files: List<Pair<InputStream, String>>,
-        type: CommunityStatusType
+        type: CommunityStatusType,
     ): Result<CommunityResponse> {
         return if (type == CommunityStatusType.REGISTRATION) {
             repo.sendFamilyAdhesion(
@@ -27,9 +27,9 @@ class CommunityFamilyUseCase(
                 CommunityRequest(
                     COMMUNITY_TYPE_FAMILY,
                     type.name,
-                    children
+                    children,
                 ),
-                files
+                files,
             )
         } else {
             repo.patchCommunityAdhesion(
@@ -37,16 +37,16 @@ class CommunityFamilyUseCase(
                 CommunityRequest(
                     COMMUNITY_TYPE_FAMILY,
                     type.name,
-                    children
+                    children,
                 ),
-                files
+                files,
             )
         }
     }
 
     suspend fun adhereToBaby(
         baby: CommunityBaby,
-        type: CommunityStatusType
+        type: CommunityStatusType,
     ): Result<CommunityResponse> {
         return if (type == CommunityStatusType.REGISTRATION) {
             repo.sendBabyAdhesion(
@@ -54,8 +54,8 @@ class CommunityFamilyUseCase(
                 CommunityRequest(
                     COMMUNITY_TYPE_BABY,
                     type.name,
-                    infant = baby
-                )
+                    infant = baby,
+                ),
             )
         } else {
             repo.patchBabyAdhesion(
@@ -63,15 +63,15 @@ class CommunityFamilyUseCase(
                 CommunityRequest(
                     COMMUNITY_TYPE_BABY,
                     type.name,
-                    infant = baby
-                )
+                    infant = baby,
+                ),
             )
         }
     }
 
     suspend fun adhereToBudget(
         files: List<Pair<InputStream, String>>,
-        type: CommunityStatusType
+        type: CommunityStatusType,
     ): Result<CommunityResponse> {
         return if (type == CommunityStatusType.REGISTRATION) {
             repo.sendBudgetAdhesion(
@@ -80,7 +80,7 @@ class CommunityFamilyUseCase(
                     COMMUNITY_TYPE_BUDGET,
                     type.name,
                 ),
-                files
+                files,
             )
         } else {
             repo.patchBudgetAdhesion(
@@ -89,7 +89,7 @@ class CommunityFamilyUseCase(
                     COMMUNITY_TYPE_BUDGET,
                     type.name,
                 ),
-                files
+                files,
             )
         }
     }
@@ -104,12 +104,15 @@ class CommunityFamilyUseCase(
 
     private fun getApiStatusFromResponse(
         status: CommunityStatus?,
-        expiration: LocalDate?
+        expiration: LocalDate?,
     ): CommunityStatusType {
         return when (status) {
             CommunityStatus.VALIDE -> CommunityStatusType.UPDATE
-            CommunityStatus.REFUSE -> if (expiration != null) CommunityStatusType.EXTENSION
-            else CommunityStatusType.UPDATE
+            CommunityStatus.REFUSE -> if (expiration != null) {
+                CommunityStatusType.EXTENSION
+            } else {
+                CommunityStatusType.UPDATE
+            }
             CommunityStatus.ARRIVE_A_EXPIRATION -> CommunityStatusType.EXTENSION
             else -> CommunityStatusType.REGISTRATION
         }
@@ -122,7 +125,7 @@ class CommunityFamilyUseCase(
     suspend fun deleteCommunityMembership(type: String): Result<CommunityResponse> {
         return repo.deleteCommunityAdhesion(
             getUserID(),
-            type
+            type,
         )
     }
 

@@ -26,14 +26,14 @@ import com.intermarche.moninter.ui.splash.view.LoginProvider
 @Composable
 fun SignUpCredentialsScreenCompose(
     providers: List<LoginProvider>,
-    onLoginWithProviderClick: (LoginProvider) -> Unit
+    onLoginWithProviderClick: (LoginProvider) -> Unit,
 ) {
     MonInterTheme {
         Column(
             Modifier.fillMaxWidth()
                 .wrapContentHeight()
                 .padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 0.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             providers.forEach {
                 if (it is LoginProvider.Google) {
@@ -47,7 +47,7 @@ fun SignUpCredentialsScreenCompose(
                 }
             }
             DividerWithWordingCompose(
-                R.string.or
+                R.string.or,
             )
         }
     }
@@ -56,57 +56,57 @@ fun SignUpCredentialsScreenCompose(
 @Composable
 fun LoginWithGoogleButton(
     modifier: Modifier = Modifier,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     SecondaryOutlinedButtonBlack(
         label = stringResource(id = R.string.signup_account_creation_with_google),
         iconRes = R.drawable.ic_google_logo,
         ignoreDrawableTint = true,
         onClick = onClick,
-        modifier = modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth(),
     )
 }
 
 @Composable
 fun LoginWithAppleButton(
     modifier: Modifier = Modifier,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     SecondaryOutlinedButtonBlack(
         label = stringResource(id = R.string.signup_account_creation_with_apple),
         iconRes = R.drawable.ic_apple_logo,
         ignoreDrawableTint = true,
         onClick = onClick,
-        modifier = modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth(),
     )
 }
 
 @Composable
 fun DividerWithWordingCompose(
     labelRes: Int,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = CenterVertically,
-        horizontalArrangement = Arrangement.Center
+        horizontalArrangement = Arrangement.Center,
     ) {
         Box(
             Modifier
                 .weight(1f)
                 .height(1.dp)
-                .background(color = ItmColors.outline)
+                .background(color = ItmColors.outline),
         )
         SubtitleB(
             labelRes = labelRes,
             modifier = Modifier.padding(horizontal = 16.dp),
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
         )
         Box(
             Modifier
                 .weight(1f)
                 .height(1.dp)
-                .background(color = ItmColors.outline)
+                .background(color = ItmColors.outline),
         )
     }
 }
@@ -119,9 +119,9 @@ private fun DividerWithWordingPreview() {
             SignUpCredentialsScreenCompose(
                 listOf(
                     LoginProvider.Google(isActivated = true),
-                    LoginProvider.Apple(isActivated = true)
+                    LoginProvider.Apple(isActivated = true),
                 ),
-                {}
+                {},
             )
         }
     }

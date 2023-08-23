@@ -75,8 +75,8 @@ class CustomOfferProductsActivity :
                             context = this,
                             product = cellProductModel.product,
                             from = OpenedFrom.FROM_CUSTOM_OFFERS,
-                            customOffer = viewModel.customOffer.value?.data
-                        )
+                            customOffer = viewModel.customOffer.value?.data,
+                        ),
                     )
                 }
             }

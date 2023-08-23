@@ -10,7 +10,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.ADD_TO_CART_FROM
+import com.intermarche.moninter.analytics.AddToCartFrom
 import com.intermarche.moninter.databinding.ActivityRecommendationBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.recommendation.RecommendationScope.PRODUCT
@@ -31,8 +31,8 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogIn
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import javax.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class RecommendationActivity :
     BaseShoppingCartToolbarActivity(R.layout.activity_recommendation),
@@ -42,26 +42,28 @@ class RecommendationActivity :
 
     class ResultContract(
         private val isReplaceScope: Boolean,
-        private val screenName: RecommendationScreenTag?
+        private val screenName: RecommendationScreenTag?,
     ) : ActivityResultContract<Product, Product?>() {
         override fun createIntent(
             context: Context,
-            input: Product
+            input: Product,
         ): Intent {
             return Companion.createIntent(
                 source = context,
                 product = input,
                 isReplaceScope = isReplaceScope,
-                screenName = screenName
+                screenName = screenName,
             )
         }
 
         override fun parseResult(resultCode: Int, intent: Intent?): Product? {
             return if (resultCode == Activity.RESULT_OK) {
                 intent?.getParcelableExtra<Product>(
-                    ARG_NEW_PRODUCT
+                    ARG_NEW_PRODUCT,
                 )
-            } else null
+            } else {
+                null
+            }
         }
     }
 
@@ -74,7 +76,7 @@ class RecommendationActivity :
             source: Context,
             product: Product,
             isReplaceScope: Boolean = false,
-            screenName: RecommendationScreenTag?
+            screenName: RecommendationScreenTag?,
         ): Intent {
             return source.intentFor<RecommendationActivity>().apply {
                 putExtra(PRODUCT_KEY, product)
@@ -91,7 +93,7 @@ class RecommendationActivity :
     val viewModel by viewModels<RecommendationMainViewModel> {
         viewModelFactory.build(
             intent.getParcelableExtra(PRODUCT_KEY),
-            intent.getBooleanExtra(IS_REPLACE_SCOPE_KEY, false)
+            intent.getBooleanExtra(IS_REPLACE_SCOPE_KEY, false),
         )
     }
 
@@ -128,8 +130,8 @@ class RecommendationActivity :
                         ?: "",
                     scope,
                     isReplaceScope,
-                    screenName
-                )
+                    screenName,
+                ),
             )
             .commit()
         toolbar?.setNavigationOnClickListener { finish() }
@@ -144,9 +146,9 @@ class RecommendationActivity :
                                 intent.apply {
                                     putExtra(
                                         ARG_NEW_PRODUCT,
-                                        event.product
+                                        event.product,
                                     )
-                                }
+                                },
                             )
                             finish()
                         }
@@ -158,8 +160,8 @@ class RecommendationActivity :
                                 ProductDetailsActivity.createIntent(
                                     this@RecommendationActivity,
                                     event.product,
-                                    null
-                                )
+                                    null,
+                                ),
                             )
                         }
                     }
@@ -173,19 +175,19 @@ class RecommendationActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?
+        auctionId: String?,
     ) {
         tagManager.tagAddToCart(
             product,
             newQuantity = newQuantity,
             oldQuantity = oldQuantity,
-            ADD_TO_CART_FROM.RECOMMENDATION_UNAVAILABLE
+            AddToCartFrom.RECOMMENDATION_UNAVAILABLE,
         )
         if (isReplaceScope) {
             viewModel.replaceItmProduct(
                 newProduct = product,
                 oldProduct = productUnavailable,
-                newQuantity = newQuantity
+                newQuantity = newQuantity,
             )
         } else {
             viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
@@ -202,7 +204,7 @@ class RecommendationActivity :
             product,
             viewModel.getShoppingCartItemQuantity(product = product, offerId = offerId),
             offerId = offerId,
-            isProductReplace = true
+            isProductReplace = true,
         )
     }
 }

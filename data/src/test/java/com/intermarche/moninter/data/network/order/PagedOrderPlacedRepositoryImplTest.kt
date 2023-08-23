@@ -37,7 +37,7 @@ class PagedOrderPlacedRepositoryImplTest {
             amount = 10.0,
             label = "label",
             brandName = null,
-            picture = null
+            picture = null,
         )
     }
 
@@ -64,19 +64,19 @@ class PagedOrderPlacedRepositoryImplTest {
     @Test
     fun testCancelMkpOrderShouldSuccess() = runTest {
         given(ordersPlacedApi.cancelMkpOrder(any(), any(), any())).willReturn(
-            Response.success(Unit)
+            Response.success(Unit),
         )
 
         val expectedRequest = CancelMkpOrderRequest(listOf(expectedRequestItem))
         val result = repository.cancelMkpOrder(
             customerId = "customerId",
             subOrderId = "OrderId",
-            items = listOf(itemFixture)
+            items = listOf(itemFixture),
         )
         verify(ordersPlacedApi).cancelMkpOrder(
             accountId = "customerId",
             subOrderId = "OrderId",
-            request = expectedRequest
+            request = expectedRequest,
         )
         Truth.assertThat(result.isSuccess).isTrue()
     }
@@ -84,19 +84,19 @@ class PagedOrderPlacedRepositoryImplTest {
     @Test
     fun testCancelMkpOrderWhenApiErrorShouldReturnError() = runTest {
         given(ordersPlacedApi.cancelMkpOrder(any(), any(), any())).willThrow(
-            NullPointerException()
+            NullPointerException(),
         )
 
         val expectedRequest = CancelMkpOrderRequest(listOf(expectedRequestItem))
         val result = repository.cancelMkpOrder(
             customerId = "customerId",
             subOrderId = "OrderId",
-            items = listOf(itemFixture)
+            items = listOf(itemFixture),
         )
         verify(ordersPlacedApi).cancelMkpOrder(
             accountId = "customerId",
             subOrderId = "OrderId",
-            request = expectedRequest
+            request = expectedRequest,
         )
         Truth.assertThat(result.isFailure).isTrue()
         Truth.assertThat(result.exceptionOrNull()).isInstanceOf(UnexpectedException::class.java)

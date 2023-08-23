@@ -24,7 +24,7 @@ class ChangeStoreManagerImp(
     private val shoppingCart: ShoppingCart,
     private val saveUserLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor,
     private val saveUserDriveStoreInteractor: SaveUserDriveStoreInteractor,
-    private val usualProductsRepository: ProductSearchRepository
+    private val usualProductsRepository: ProductSearchRepository,
 ) : ChangeStoreManager {
     override fun saveStore(store: Store, storeType: StoreType, force: Boolean): Completable {
         return when (storeType) {
@@ -50,7 +50,7 @@ class ChangeStoreManagerImp(
                     return@flatMap usualProductsRepository.invalidateCacheUsualProducts(
                         accountId = userProfile.getAuthProfile()?.accountId
                             ?: "",
-                        store = it
+                        store = it,
                     )
                 }
                 .subscribeOn(ItmSchedulers.io())

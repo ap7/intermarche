@@ -40,7 +40,7 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
 
         fun newInstance(
             deliveryMethod: DeliveryMethod,
-            isInSingleMode: Boolean
+            isInSingleMode: Boolean,
         ): DeliverySlotsFragment {
             val bundle = createBundle(deliveryMethod, isInSingleMode)
             return DeliverySlotsFragment().apply { arguments = bundle }
@@ -48,7 +48,7 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
 
         fun createBundle(
             deliveryMethod: DeliveryMethod,
-            isInSingleMode: Boolean
+            isInSingleMode: Boolean,
         ): Bundle {
             return Bundle().apply {
                 putParcelable(DELIVERY_METHOD_ARG, deliveryMethod)
@@ -60,7 +60,7 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         return inflater.inflate(R.layout.delivery_slots_fragment, container, false)
     }
@@ -96,8 +96,8 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
                                 titleRes = R.string.delivery_shipping_legal_notice_dialog_title,
                                 messageRes = R.string.delivery_shipping_legal_notice_dialog_desc,
                                 primaryActionLabelRes = R.string.ok,
-                                primaryAction = { activityViewModel.hideLegalNoticeDialog() }
-                            )
+                                primaryAction = { activityViewModel.hideLegalNoticeDialog() },
+                            ),
                         )
                     }
                 }
@@ -117,10 +117,10 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
                     price = activityViewModel.getCartPrice(),
                     bagsItemViewModel = activityViewModel.getOwnBagsItemViewModel(deliveryMethod.accessMode),
                     tagManager = tagManager,
-                    onLegalNoticeMoreInfo = { activityViewModel.showLegalNoticeDialog() }
+                    onLegalNoticeMoreInfo = { activityViewModel.showLegalNoticeDialog() },
                 ),
 
-                emptyView = view.findViewById<View>(R.id.delivery_empty_view_container)
+                emptyView = view.findViewById<View>(R.id.delivery_empty_view_container),
             )
 
             if (isInEmptyState) {
@@ -128,8 +128,11 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
             }
 
             activityViewModel.selectedTimeSlot.observe(viewLifecycleOwner) { selected: Pair<AccessMode, Int>? ->
-                val slotId = if (selected?.first == deliveryMethod.accessMode)
-                    selected.second else null
+                val slotId = if (selected?.first == deliveryMethod.accessMode) {
+                    selected.second
+                } else {
+                    null
+                }
                 viewManager?.updateSelected(slotId)
             }
         }
@@ -140,7 +143,7 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
         context?.let { context ->
             tagManager.tagEvent(
                 context.getString(R.string.interaction_checkout_shipping_tab),
-                deliveryMethod.toTitle(context)
+                deliveryMethod.toTitle(context),
             )
         }
         viewManager?.onResume()

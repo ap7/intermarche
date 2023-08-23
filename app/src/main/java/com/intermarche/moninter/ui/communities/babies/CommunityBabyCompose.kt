@@ -41,7 +41,7 @@ import com.intermarche.moninter.ui.designsystem.molecules.ItmOutlinedTextField
 @Composable
 fun CommunityBabyActivity(
     viewModel: CommunityBabyViewModel,
-    listenerCommunitiesAction: (action: CommunityBabyAction) -> Unit
+    listenerCommunitiesAction: (action: CommunityBabyAction) -> Unit,
 ) {
     val uiStateFamily = viewModel.editingBaby.collectAsStateWithLifecycle()
 
@@ -51,33 +51,33 @@ fun CommunityBabyActivity(
 @Composable
 fun CommunityBabyScreen(
     uiState: CommunityBabyDetailsUiState,
-    listenerAction: (action: CommunityBabyAction) -> Unit
+    listenerAction: (action: CommunityBabyAction) -> Unit,
 ) {
     Column(
         modifier = Modifier
             .background(blueGrey)
             .fillMaxWidth()
             .fillMaxHeight()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(rememberScrollState()),
     ) {
         Card(
             shape = RoundedCornerShape(16.dp),
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(16.dp),
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp)
+                    .padding(16.dp),
             ) {
                 Row(
                     horizontalArrangement = Arrangement.Center,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 ) {
                     Image(
                         painterResource(R.drawable.ic_community_baby),
                         null,
                         modifier = Modifier
-                            .size(40.dp)
+                            .size(40.dp),
                     )
                 }
                 Spacer(modifier = Modifier.height(16.dp))
@@ -87,7 +87,7 @@ fun CommunityBabyScreen(
                     stringResource(id = R.string.community_baby_mandatory),
                     color = grey600,
                     textAlign = TextAlign.End,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 )
                 Spacer(modifier = Modifier.height(24.dp))
                 ItmCheckBox(
@@ -96,7 +96,7 @@ fun CommunityBabyScreen(
                     enabled = uiState.allowEdition,
                     onCheckedChange = {
                         listenerAction.invoke(CommunityBabyAction.UpdatePregnancy)
-                    }
+                    },
                 )
                 Spacer(modifier = Modifier.height(24.dp))
                 ItmOutlinedTextField(
@@ -109,19 +109,22 @@ fun CommunityBabyScreen(
                     isError = uiState.nameError,
                     enabled = uiState.allowEdition,
                     errorMessageRes = R.string.community_baby_error,
-                    imeAction = ImeAction.Done
+                    imeAction = ImeAction.Done,
                 )
                 if (uiState.ongoingPregnancy) {
                     TextContentSR(
                         stringResource(id = R.string.community_baby_optional),
                         color = grey600,
-                        modifier = Modifier.padding(start = 16.dp, top = 4.dp)
+                        modifier = Modifier.padding(start = 16.dp, top = 4.dp),
                     )
                 }
                 Spacer(modifier = Modifier.height(44.dp))
                 Box {
-                    val hint = if (uiState.ongoingPregnancy) R.string.community_baby_pregnancy_date
-                    else R.string.community_baby_birth_date
+                    val hint = if (uiState.ongoingPregnancy) {
+                        R.string.community_baby_pregnancy_date
+                    } else {
+                        R.string.community_baby_birth_date
+                    }
                     ItmOutlinedTextField(
                         value = uiState.babyBirthDate,
                         onValueChange = {},
@@ -130,7 +133,7 @@ fun CommunityBabyScreen(
                         modifier = Modifier.fillMaxWidth(),
                         isError = uiState.dateErrorMessage != null,
                         errorMessageRes = uiState.dateErrorMessage
-                            ?: R.string.community_family_child_error
+                            ?: R.string.community_family_child_error,
                     )
                     Spacer(
                         modifier = Modifier
@@ -140,19 +143,22 @@ fun CommunityBabyScreen(
                                 if (uiState.allowEdition) {
                                     listenerAction.invoke(CommunityBabyAction.DisplayDate)
                                 }
-                            }
+                            },
                     )
                 }
                 Spacer(modifier = Modifier.height(44.dp))
-                val wording = if (uiState.update) R.string.community_family_attachment_update_cta
-                else R.string.community_family_attachment_valid_cta
+                val wording = if (uiState.update) {
+                    R.string.community_family_attachment_update_cta
+                } else {
+                    R.string.community_family_attachment_valid_cta
+                }
                 ItmFilledButton(
                     labelRes = wording,
                     onClick = {
                         listenerAction.invoke(CommunityBabyAction.ValidBaby)
                     },
                     enabled = uiState.allowEdition,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 )
             }
         }
@@ -164,11 +170,11 @@ fun CommunityBabyScreen(
             },
             {
                 listenerAction.invoke(CommunityBabyAction.ClickConditionsLink)
-            }
+            },
         )
         TextContentSR(
             stringResource(R.string.community_family_attachment_valid_cta_conditions),
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(16.dp),
         )
         Spacer(modifier = Modifier.height(24.dp))
         TextContentSB(
@@ -177,7 +183,7 @@ fun CommunityBabyScreen(
                 .padding(horizontal = 40.dp)
                 .clickable {
                     listenerAction.invoke(CommunityBabyAction.SeeCGU)
-                }
+                },
         )
         Spacer(modifier = Modifier.height(8.dp))
     }
@@ -188,7 +194,7 @@ fun CommunityBabyScreen(
 fun PreviewBaby() {
     MonInterTheme {
         CommunityBabyScreen(
-            CommunityBabyDetailsUiState()
+            CommunityBabyDetailsUiState(),
         ) {
             // Later
         }
@@ -200,7 +206,7 @@ fun PreviewBaby() {
 fun PreviewBabyExtended() {
     MonInterTheme {
         CommunityBabyScreen(
-            CommunityBabyDetailsUiState(conditionsExtended = true)
+            CommunityBabyDetailsUiState(conditionsExtended = true),
         ) { }
     }
 }
@@ -211,9 +217,10 @@ fun PreviewBabyEdit() {
     MonInterTheme {
         CommunityBabyScreen(
             CommunityBabyDetailsUiState(
-                babyName = "nom", babyBirthDate = "18/07/1990",
-                update = true
-            )
+                babyName = "nom",
+                babyBirthDate = "18/07/1990",
+                update = true,
+            ),
         ) { }
     }
 }
@@ -224,9 +231,11 @@ fun PreviewBabyEditDisabled() {
     MonInterTheme {
         CommunityBabyScreen(
             CommunityBabyDetailsUiState(
-                babyName = "nom", babyBirthDate = "18/07/1990",
-                update = true, allowEdition = false
-            )
+                babyName = "nom",
+                babyBirthDate = "18/07/1990",
+                update = true,
+                allowEdition = false,
+            ),
         ) { }
     }
 }

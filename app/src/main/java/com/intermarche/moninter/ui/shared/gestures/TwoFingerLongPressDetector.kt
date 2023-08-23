@@ -8,7 +8,7 @@ import kotlin.math.abs
 
 class TwoFingerLongPressDetector(
     context: Context,
-    action: () -> Unit
+    action: () -> Unit,
 ) {
 
     private val touchSlop: Int = ViewConfiguration.get(context).scaledTouchSlop
@@ -23,7 +23,6 @@ class TwoFingerLongPressDetector(
 
     fun onTouchEvent(event: MotionEvent): Boolean = false.also {
         when (event.actionMasked) {
-
             MotionEvent.ACTION_DOWN -> {
                 primaryFinger = Touch(event, touchSlop)
                 secondaryFinger = null
@@ -77,7 +76,7 @@ class TwoFingerLongPressDetector(
     // Finger Touch = Down event
     private class Touch(
         downEvent: MotionEvent,
-        private val touchSlop: Int
+        private val touchSlop: Int,
     ) {
 
         private val downTimestamp = downEvent.eventTime

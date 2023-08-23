@@ -49,21 +49,21 @@ fun HomePromotionSliderComposable(
     onHomeShopSelected: (HomeShop) -> Unit,
     retryFetch: () -> Unit,
     listenerCellProduct: (CellProductActions, CellProductModel) -> Unit,
-    onHomeShopRedirection: (String) -> Unit
+    onHomeShopRedirection: (String) -> Unit,
 ) {
     if (shopsState.homeShops.isNotEmpty()) {
         Column(
             modifier = modifier
                 .fillMaxWidth()
                 .background(ItmColors.blueGrey)
-                .padding(top = 8.dp, bottom = 16.dp)
+                .padding(top = 8.dp, bottom = 16.dp),
 
         ) {
             TextTitle2(
                 stringResource(R.string.home_promo_shops_slider_title),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp)
+                    .padding(horizontal = 16.dp),
             )
 
             Spacer(Modifier.height(8.dp))
@@ -76,7 +76,7 @@ fun HomePromotionSliderComposable(
                     shopsState.homeShops.firstOrNull { it.shopId == selectedId }?.let { homeShop ->
                         onHomeShopSelected(homeShop)
                     }
-                }
+                },
             )
             Spacer(Modifier.height(16.dp))
             if (shopsState.loading) {
@@ -88,24 +88,24 @@ fun HomePromotionSliderComposable(
                         throwable = error,
                         onClickPrimaryAction = {
                             retryFetch()
-                        }
+                        },
                     )
                 } else {
                     if (shopsState.productList.isNotEmpty()) {
                         CompositionLocalProvider(
-                            LocalOverscrollConfiguration provides null
+                            LocalOverscrollConfiguration provides null,
                         ) {
                             if (CellProductRenderChooser.isProductCellRedesignEnabled) {
                                 HomePromotionProductListSlider(
                                     shopsState,
                                     onHomeShopRedirection,
-                                    listenerCellProduct
+                                    listenerCellProduct,
                                 )
                             } else {
                                 HomePromotionProductListSliderLegacy(
                                     shopsState,
                                     onHomeShopRedirection,
-                                    listenerCellProduct
+                                    listenerCellProduct,
                                 )
                             }
                         }
@@ -113,7 +113,7 @@ fun HomePromotionSliderComposable(
                         HomePromotionEmptyState(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .padding(horizontal = 8.dp)
+                                .padding(horizontal = 8.dp),
                         )
                     }
                 }
@@ -126,7 +126,7 @@ fun HomePromotionSliderComposable(
 fun HomePromotionProductListSlider(
     shopsState: HomePromotionSliderState,
     onHomeShopRedirection: (String) -> Unit,
-    listenerCellProduct: (CellProductActions, CellProductModel) -> Unit
+    listenerCellProduct: (CellProductActions, CellProductModel) -> Unit,
 ) {
     Row(
         modifier = Modifier
@@ -134,7 +134,7 @@ fun HomePromotionProductListSlider(
             .horizontalScroll(rememberScrollState())
             .height(IntrinsicSize.Max)
             .padding(horizontal = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         shopsState.selectedHomeShopId?.let { shopId ->
             shopsState.homeShops.firstOrNull { item ->
@@ -146,7 +146,7 @@ fun HomePromotionProductListSlider(
                     imageUrl = selectedShop.images.mainImageUrl,
                     onVisualShopClick = {
                         onHomeShopRedirection(it)
-                    }
+                    },
 
                 )
             }
@@ -156,7 +156,7 @@ fun HomePromotionProductListSlider(
                 cellModel = it,
                 shoppingListAllowed = shopsState.isAddToShoListAllowed,
                 cartRendering = CellProductCartRendering.SLIDER,
-                listener = listenerCellProduct
+                listener = listenerCellProduct,
             )
         }
         shopsState.selectedHomeShopId?.let { shopId ->
@@ -164,7 +164,7 @@ fun HomePromotionProductListSlider(
                 shopId = shopId,
                 onSeeMoreProductClick = {
                     onHomeShopRedirection(it)
-                }
+                },
             )
         }
     }
@@ -174,12 +174,12 @@ fun HomePromotionProductListSlider(
 fun HomePromotionProductListSliderLegacy(
     shopsState: HomePromotionSliderState,
     onHomeShopRedirection: (String) -> Unit,
-    listenerCellProduct: (CellProductActions, CellProductModel) -> Unit
+    listenerCellProduct: (CellProductActions, CellProductModel) -> Unit,
 ) {
     LazyRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
-        contentPadding = PaddingValues(horizontal = 16.dp)
+        contentPadding = PaddingValues(horizontal = 16.dp),
     ) {
         /***
          * Card visual shop to see more product
@@ -195,7 +195,7 @@ fun HomePromotionProductListSliderLegacy(
                         imageUrl = selectedShop.images.mainImageUrl,
                         onVisualShopClick = {
                             onHomeShopRedirection(it)
-                        }
+                        },
 
                     )
                 }
@@ -213,7 +213,7 @@ fun HomePromotionProductListSliderLegacy(
                 cellModel = productCell,
                 shoppingListAllowed = shopsState.isAddToShoListAllowed,
                 cartRendering = CellProductCartRendering.SLIDER,
-                listener = listenerCellProduct
+                listener = listenerCellProduct,
             )
         }
 
@@ -226,7 +226,7 @@ fun HomePromotionProductListSliderLegacy(
                     shopId = shopId,
                     onSeeMoreProductClick = {
                         onHomeShopRedirection(it)
-                    }
+                    },
                 )
             }
         }
@@ -238,13 +238,13 @@ fun HomePromotionEmptyState(modifier: Modifier) {
     Column(
         modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Image(painterResource(R.drawable.img_no_product), null)
         TextContentMSB(
             labelRes = R.string.shop_no_product,
             textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         )
     }
 }

@@ -69,10 +69,10 @@ class ProductUniversesActivity :
                     onChangeStore = {
                         storeLocatorActivityResultLauncher.launch(
                             StoreLocatorLauncherParams(
-                                StoreType.DRIVE
-                            )
+                                StoreType.DRIVE,
+                            ),
                         )
-                    }
+                    },
                 )
             }
         }
@@ -81,7 +81,7 @@ class ProductUniversesActivity :
             this,
             Observer {
                 displaySnackbar(messageRes = R.string.refresh_data_failed)
-            }
+            },
         )
 
         viewModel.handleStoreStatus.observe(
@@ -90,7 +90,7 @@ class ProductUniversesActivity :
                 event?.getValue()?.let {
                     handleStoreStatus(it.storeStatus)
                 }
-            }
+            },
         )
     }
 

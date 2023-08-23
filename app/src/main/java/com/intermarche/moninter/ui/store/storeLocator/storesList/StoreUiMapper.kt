@@ -27,12 +27,12 @@ class StoreUiMapperImp(private val context: Context, private val now: Now) : Sto
             },
             servicesList = store.eCommerceServices.mapNotNull {
                 it.accessMode.toStoreServiceUi(
-                    if (courbeIso) store.deliversCoordinates else true
+                    if (courbeIso) store.deliversCoordinates else true,
                 )
             },
             addressUi = store.formatPdvAddress(),
             gasStationInfo = store.getGasStationUiState(),
-            indexInList = index
+            indexInList = index,
         )
     }
 }

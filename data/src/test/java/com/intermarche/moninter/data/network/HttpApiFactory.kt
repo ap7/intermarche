@@ -2,7 +2,6 @@ package com.intermarche.moninter.data.network
 
 import com.intermarche.moninter.data.BuildConfig
 import com.intermarche.moninter.domain.utils.buildGson
-import java.util.concurrent.TimeUnit.SECONDS
 import okhttp3.OkHttpClient
 import okhttp3.OkHttpClient.Builder
 import okhttp3.logging.HttpLoggingInterceptor
@@ -10,6 +9,7 @@ import okhttp3.logging.HttpLoggingInterceptor.Level.BODY
 import okhttp3.logging.HttpLoggingInterceptor.Level.NONE
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import java.util.concurrent.TimeUnit.SECONDS
 
 class HttpApiFactory(baseUrl: String) {
 
@@ -25,7 +25,7 @@ class HttpApiFactory(baseUrl: String) {
             .addInterceptor(
                 HttpLoggingInterceptor().apply {
                     level = if (BuildConfig.DEBUG) BODY else NONE
-                }
+                },
             )
             .build()
     }

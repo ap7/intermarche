@@ -18,28 +18,28 @@ internal enum class StoreLocSearchTypes(val value: String) {
 
 enum class RetailMediaFromCalled(val value: String) {
     HOME("homepage"), RAYON("rayon"), SEARCH("recherche"),
-    SHOP("boutique")
+    SHOP("boutique"),
 }
 
 enum class ConsumerPromotionType(val value: String) {
     WITH_PROMOTION_PRODUCT("promo_en_cours"),
     WITHOUT_PROMOTION_PRODUCT("sans_promo"),
-    NEUTRAL_PROMOTION_PRODUCT("promo_en_cours_neutre")
+    NEUTRAL_PROMOTION_PRODUCT("promo_en_cours_neutre"),
 }
 
 enum class ConsumerLoyaltyCardType(val value: String) {
     WITH_LOYALTY_CARD("encarte"),
-    WITHOUT_LOYALTY_CARD("non_encarte")
+    WITHOUT_LOYALTY_CARD("non_encarte"),
 }
 
 enum class HomeSliderBlocType(val value: String) {
     PROMOTIONS("Promotions"),
     PROSPECTUS("Prospectus"),
-    GAME("Jeux")
+    GAME("Jeux"),
 }
 
 @Suppress("ClassNaming")
-enum class ADD_TO_CART_FROM(val tagEcomEvent: String) {
+enum class AddToCartFrom(val tagEcomEvent: String) {
     CLASSIC("ecom_add_to_cart"),
     HISTORIC("ecom_add_to_cart_from_order"),
     POP_DISCOUNT("ecom_add_to_cart_from_promo_popin"),
@@ -53,7 +53,7 @@ enum class ADD_TO_CART_FROM(val tagEcomEvent: String) {
     ADS_MARRONNIERS("ecom_add_to_cart_from_marronniers"),
     END_CAP("ecom_add_to_cart_from_endcap"),
     LUCKY_CART("ecom_add_to_cart_from_endcap"),
-    CONSUMER_PROMOTION_PRODUCT("ecom_add_to_cart_from_bottomsheet")
+    CONSUMER_PROMOTION_PRODUCT("ecom_add_to_cart_from_bottomsheet"),
 }
 
 enum class BasketType(val value: String) {

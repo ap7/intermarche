@@ -24,7 +24,7 @@ data class StickersOperation(
     val landingUrl: String,
     val bookingUrl: String?,
     val associatedStoreId: String?,
-    var balance: Int = 0
+    var balance: Int = 0,
 ) : Parcelable {
 
     @Keep

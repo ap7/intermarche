@@ -6,7 +6,7 @@ import com.intermarche.moninter.domain.UserProfile
 
 class IntermarcheUserProfile(
     private val localPreferences: LocalPreferences,
-    private val onlinePreferences: OnlinePreferences
+    private val onlinePreferences: OnlinePreferences,
 ) : UserProfile, OnlinePreferences by onlinePreferences, LocalPreferences by localPreferences {
 
     override fun isLoyaltyPending(): Boolean {

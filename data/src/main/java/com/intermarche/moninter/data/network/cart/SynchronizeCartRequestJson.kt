@@ -11,7 +11,7 @@ data class SynchronizeCartRequestJson(
     @SerializedName("customerDateTime") val dateClient: String = ZonedDateTime.now()
         .toOffsetDateTime().toString(),
     @SerializedName("lastSynchronizedCart") val lastSynchronizedCart: CheckoutRequestJson?,
-    @SerializedName("events") val events: List<EventJson>
+    @SerializedName("events") val events: List<EventJson>,
 )
 
 @Keep
@@ -26,7 +26,7 @@ sealed class EventJson(@SerializedName("type") val type: String) {
         @SerializedName("quantity") val quantityDiff: Int,
         @SerializedName("lastQuantity") val lastQuantity: Int?,
         @SerializedName("trackingCode") val trackingCode: String?,
-        @SerializedName("sponsorshipTag") val sponsorshipTag: String?
+        @SerializedName("sponsorshipTag") val sponsorshipTag: String?,
     ) : EventJson("QUANTITY")
 
     @Keep
@@ -35,7 +35,7 @@ sealed class EventJson(@SerializedName("type") val type: String) {
         @SerializedName("itemId") val itemId: String?,
         @SerializedName("itemParentId") val itemParentId: String?,
         @SerializedName("dateTime") val modificationDate: ZonedDateTime,
-        @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean?
+        @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean?,
     ) : EventJson("PRODUCT_SUBSTITUTION")
 
     @Keep
@@ -44,13 +44,13 @@ sealed class EventJson(@SerializedName("type") val type: String) {
         @SerializedName("itemId") val itemId: String?,
         @SerializedName("itemParentId") val itemParentId: String?,
         @SerializedName("dateTime") val modificationDate: ZonedDateTime,
-        @SerializedName("comment") val comment: String
+        @SerializedName("comment") val comment: String,
     ) : EventJson("COMMENT")
 
     @Keep
     data class CartSubstitutionEventJson(
         @SerializedName("catalog") val catalog: CatalogType?,
         @SerializedName("dateTime") val modificationDate: ZonedDateTime,
-        @SerializedName("acceptSubstitution") val acceptsSubstitution: Boolean?
+        @SerializedName("acceptSubstitution") val acceptsSubstitution: Boolean?,
     ) : EventJson("CART_SUBSTITUTION")
 }

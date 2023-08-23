@@ -53,10 +53,10 @@ class AccountDeletionViewModelTest {
                 accountRepository = accountRepository,
                 userProfile = userProfile,
                 userSession = userSession,
-                backgroundDispatcher = testDispatcher
+                backgroundDispatcher = testDispatcher,
             )
             given(accountRepository.delete("accountId")).willReturn(
-                Result.success(Unit)
+                Result.success(Unit),
             )
 
             // when
@@ -67,17 +67,17 @@ class AccountDeletionViewModelTest {
                 val firstItem = awaitItem()
                 Truth.assertThat(firstItem)
                     .isInstanceOf(
-                        AccountDeletionUiState.Init::class.java
+                        AccountDeletionUiState.Init::class.java,
                     )
                 val secondItem = awaitItem()
                 Truth.assertThat(secondItem)
                     .isInstanceOf(
-                        AccountDeletionUiState.Loading::class.java
+                        AccountDeletionUiState.Loading::class.java,
                     )
                 val thirdItem = awaitItem()
                 Truth.assertThat(thirdItem)
                     .isInstanceOf(
-                        AccountDeletionUiState.FinishWithSuccess::class.java
+                        AccountDeletionUiState.FinishWithSuccess::class.java,
                     )
             }
             then(userSession).should(once()).signOut()
@@ -92,10 +92,10 @@ class AccountDeletionViewModelTest {
                 accountRepository = accountRepository,
                 userProfile = userProfile,
                 userSession = mock(),
-                backgroundDispatcher = testDispatcher
+                backgroundDispatcher = testDispatcher,
             )
             given(accountRepository.delete("accountId")).willReturn(
-                Result.failure(Throwable())
+                Result.failure(Throwable()),
             )
 
             // when
@@ -106,17 +106,17 @@ class AccountDeletionViewModelTest {
                 val firstItem = awaitItem()
                 Truth.assertThat(firstItem)
                     .isInstanceOf(
-                        AccountDeletionUiState.Init::class.java
+                        AccountDeletionUiState.Init::class.java,
                     )
                 val secondItem = awaitItem()
                 Truth.assertThat(secondItem)
                     .isInstanceOf(
-                        AccountDeletionUiState.Loading::class.java
+                        AccountDeletionUiState.Loading::class.java,
                     )
                 val thirdItem = awaitItem()
                 Truth.assertThat(thirdItem)
                     .isInstanceOf(
-                        AccountDeletionUiState.ShowError::class.java
+                        AccountDeletionUiState.ShowError::class.java,
                     )
             }
         }

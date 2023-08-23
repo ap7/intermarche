@@ -37,7 +37,7 @@ import com.intermarche.moninter.utils.ComposePackagePrivate
 fun Quantity(
     model: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     model.apply {
         when (renderingMode) {
@@ -47,7 +47,8 @@ fun Quantity(
             CellProductCartRendering.SCAN_HISTORY,
             CellProductCartRendering.ALTERNATIVES_PREVIEW,
             CellProductCartRendering.END_CAPS_SUMMARY,
-            CellProductCartRendering.END_CAPS_LIST ->
+            CellProductCartRendering.END_CAPS_LIST,
+            ->
                 ShelfQuantity(model = model, listener = listener, modifier = modifier)
 
             CellProductCartRendering.CART ->
@@ -57,7 +58,8 @@ fun Quantity(
                 AlternativeHistoryOldBlocCompose(modifier, model, listener)
 
             CellProductCartRendering.HISTORY,
-            CellProductCartRendering.CUMBERSOME ->
+            CellProductCartRendering.CUMBERSOME,
+            ->
                 QuantityOrdered(quantityLabel = model.quantityLabel, modifier = modifier)
 
             CellProductCartRendering.NONE -> Unit
@@ -69,7 +71,7 @@ fun Quantity(
 private fun ShelfQuantity(
     model: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     model.apply {
         when {
@@ -88,7 +90,7 @@ private fun ShelfQuantity(
                     SimilarProductBtnCompose(
                         model = model,
                         listener = listener,
-                        modifier = modifier
+                        modifier = modifier,
                     )
                 }
         }
@@ -99,7 +101,7 @@ private fun ShelfQuantity(
 private fun CartQuantity(
     model: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     model.apply {
         when {
@@ -129,7 +131,7 @@ private fun CartQuantity(
 @Composable
 fun QuantityOrdered(
     quantityLabel: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Column(
         verticalArrangement = Arrangement.Center,
@@ -139,8 +141,8 @@ fun QuantityOrdered(
             .border(
                 1.dp,
                 color = ItmColors.outline,
-                RoundedCornerShape(4.dp)
-            )
+                RoundedCornerShape(4.dp),
+            ),
     ) {
         Text(
             text = quantityLabel,
@@ -148,7 +150,7 @@ fun QuantityOrdered(
             fontFamily = opensansFont,
             fontWeight = FontWeight.Bold,
             fontSize = 14.sp,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         )
     }
 }
@@ -163,20 +165,20 @@ private fun Modifier.cartQuantityModifier() =
 internal fun ItemQuantityIcon(
     @DrawableRes iconRes: Int,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .cartQuantityModifier()
             .clickable { onClick.invoke() }
-            .background(ItmColors.primary)
+            .background(ItmColors.primary),
     ) {
         Image(
             painter = painterResource(id = iconRes),
             contentDescription = "",
             modifier = Modifier
-                .size(25.dp)
+                .size(25.dp),
         )
     }
 }
@@ -186,12 +188,12 @@ internal fun ItemQuantityIcon(
 fun SimilarProductBtnCompose(
     model: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     ItemQuantityIcon(iconRes = R.drawable.ic_substitution, {
         listener.invoke(
             CellProductActions.ALTERNATIVES,
-            model
+            model,
         )
     }, modifier = modifier)
 }
@@ -201,12 +203,12 @@ fun SimilarProductBtnCompose(
 fun AddToCart(
     model: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     ItemQuantityIcon(iconRes = R.drawable.ic_cart_add, {
         listener.invoke(
             CellProductActions.ADD_CART,
-            model
+            model,
         )
     }, modifier = modifier)
 }
@@ -215,7 +217,7 @@ fun AddToCart(
 fun QuantityPicker(
     model: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     // Quantity picker case
     Row(
@@ -227,15 +229,15 @@ fun QuantityPicker(
             .clickable {
                 listener.invoke(
                     CellProductActions.ADD_CART_QUANTITY,
-                    model
+                    model,
                 )
             }
             .border(
                 2.dp,
                 color = ItmColors.primary,
-                RoundedCornerShape(4.dp)
+                RoundedCornerShape(4.dp),
             )
-            .padding(4.dp)
+            .padding(4.dp),
     ) {
         Text(
             text = model.quantityLabel,
@@ -245,11 +247,11 @@ fun QuantityPicker(
             fontFamily = opensansFont,
             fontWeight = FontWeight.Bold,
             lineHeight = 11.sp,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         Image(
             painter = painterResource(id = R.drawable.ic_up_down),
-            contentDescription = null
+            contentDescription = null,
         )
     }
 }
@@ -258,19 +260,19 @@ fun QuantityPicker(
 fun IconDeleteItem(
     model: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .height(40.dp)
             .width(44.dp)
-            .clickable { listener.invoke(CellProductActions.DELETE, model) }
+            .clickable { listener.invoke(CellProductActions.DELETE, model) },
     ) {
         Icon(
             painterResource(id = R.drawable.ic_poubelle),
             null,
-            modifier = Modifier.size(24.dp)
+            modifier = Modifier.size(24.dp),
         )
     }
 }

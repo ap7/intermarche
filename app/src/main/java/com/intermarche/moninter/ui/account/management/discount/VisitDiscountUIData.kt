@@ -10,18 +10,18 @@ data class VisitDiscountUIData(
     val maxVisitBonus: Int = MaxVisitBonus,
     val remainingOrderOnline: Int = 0,
     val remainingVisitStore: Int = 0,
-    val listVisits: ArrayList<VisitDiscountInfosUIData> = arrayListOf()
+    val listVisits: ArrayList<VisitDiscountInfosUIData> = arrayListOf(),
 )
 
 data class VisitDiscountInfosUIData(
     val activated: Boolean = false,
-    val discountAmount: Int = RegularBonus
+    val discountAmount: Int = RegularBonus,
 )
 
 fun formatVisitsInfos(
     info: LoyaltyState.Infos?,
     maxVisits: Int,
-    currentMonth: Int
+    currentMonth: Int,
 ): VisitDiscountUIData {
     if (info == null) return VisitDiscountUIData()
     val currentVisits = info.visitsInProgress
@@ -32,8 +32,8 @@ fun formatVisitsInfos(
         listVisits.add(
             VisitDiscountInfosUIData(
                 i <= currentVisits,
-                if (i == maxVisits) MaxVisitBonus else RegularBonus
-            )
+                if (i == maxVisits) MaxVisitBonus else RegularBonus,
+            ),
         )
     }
     val maxVisitsNumber = getRemainingVisitsNeeded(maxVisits, currentVisits)
@@ -44,7 +44,7 @@ fun formatVisitsInfos(
         MaxVisitBonus,
         maxVisitsNumber.first,
         maxVisitsNumber.second,
-        listVisits
+        listVisits,
     )
 }
 

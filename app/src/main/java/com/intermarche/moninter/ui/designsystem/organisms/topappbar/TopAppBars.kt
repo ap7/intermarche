@@ -35,9 +35,8 @@ fun ShoppingCartTopAppBarContent(
     searchState: ToolbarSearchUiState,
     onSearchRequest: () -> Unit = {},
     onScanBarCodeRequest: () -> Unit = {},
-    onCartClickListener: () -> Unit = {}
+    onCartClickListener: () -> Unit = {},
 ) {
-
     Box(
         modifier = modifier
             .wrapContentWidth()
@@ -54,21 +53,21 @@ fun ShoppingCartTopAppBarContent(
                             .padding(start = 16.dp)
                     } else {
                         Modifier.wrapContentWidth()
-                    }
+                    },
                 ),
             horizontalArrangement = Arrangement.End,
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             ItmCartSearchTopAppBar(
                 modifier = Modifier.weight(1f),
                 searchState = searchState,
                 onSearchRequest = onSearchRequest,
-                onScanBarCodeRequest = onScanBarCodeRequest
+                onScanBarCodeRequest = onScanBarCodeRequest,
             )
             if (cartSummaryUiState != null) {
                 CartComposeWithBadge(
                     cartState = cartSummaryUiState,
-                    onCartClickListener = onCartClickListener
+                    onCartClickListener = onCartClickListener,
                 )
             }
         }
@@ -81,7 +80,7 @@ fun ItmCartSearchTopAppBar(
     modifier: Modifier,
     searchState: ToolbarSearchUiState,
     onSearchRequest: () -> Unit,
-    onScanBarCodeRequest: () -> Unit
+    onScanBarCodeRequest: () -> Unit,
 ) {
     searchState.type?.takeIf { searchState.isEnabled }?.run {
         if (searchState.isExpanded && this == TEXT_AND_SCAN) {
@@ -90,7 +89,7 @@ fun ItmCartSearchTopAppBar(
                 searchText = searchState.searchValue,
                 placeholderText = stringResource(id = string.search_query_hint),
                 onSearchRequest = onSearchRequest,
-                onScanBarCodeRequest = onScanBarCodeRequest
+                onScanBarCodeRequest = onScanBarCodeRequest,
             )
         } else {
             val action = when (this) {
@@ -99,7 +98,8 @@ fun ItmCartSearchTopAppBar(
             }
             CompositionLocalProvider(LocalMinimumTouchTargetEnforcement provides false) {
                 IconButton(
-                    modifier = Modifier, onClick = action
+                    modifier = Modifier,
+                    onClick = action,
                 ) {
                     Icon(
                         modifier = Modifier.size(24.dp),
@@ -117,5 +117,5 @@ data class ToolbarSearchUiState(
     val searchValue: String = "",
     val isExpanded: Boolean = false,
     val type: SearchType? = null,
-    val isEnabled: Boolean = true
+    val isEnabled: Boolean = true,
 )

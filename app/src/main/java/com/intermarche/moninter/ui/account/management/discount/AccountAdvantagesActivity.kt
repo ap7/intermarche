@@ -31,8 +31,8 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
-import javax.inject.Inject
 import timber.log.Timber
+import javax.inject.Inject
 
 class AccountAdvantagesActivity :
     BaseActivity(R.layout.generic_activity_nocart_compose) {
@@ -70,7 +70,7 @@ class AccountAdvantagesActivity :
         viewModel.signedOutRedirection.observe(this) { onBackPressed() }
         viewModel.redirectToUrl.observe(this) { openCustomTab(it) }
         viewModel.getEVouchers(
-            intent.getBooleanExtra(EVOUCHERS_REDIRECTION_KEY, false)
+            intent.getBooleanExtra(EVOUCHERS_REDIRECTION_KEY, false),
         )
     }
 
@@ -120,7 +120,7 @@ class AccountAdvantagesActivity :
             R.id.loyalty_delete_menu_item_delete -> {
                 startActivityForResult(
                     LoyaltyDeleteActivity.createIntent(this),
-                    DELETE_REQUEST_CODE
+                    DELETE_REQUEST_CODE,
                 )
                 true
             }
@@ -145,7 +145,7 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
     object CardRedirect : FidelityActions() {
         override fun action(activity: Activity) {
             activity.goTo(
-                FullScreenLoyaltyCardActivity.createIntent(activity)
+                FullScreenLoyaltyCardActivity.createIntent(activity),
             )
         }
 
@@ -163,7 +163,7 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
             tagManager.tagEvent(
                 activity.getString(R.string.interaction_loyalty_new_card),
                 activity.getString(R.string.op_card),
-                eventPageName = activity.getString(R.string.screen_sscard_has_card_choice)
+                eventPageName = activity.getString(R.string.screen_sscard_has_card_choice),
             )
         }
     }
@@ -177,7 +177,7 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
             tagManager.tagEvent(
                 activity.getString(R.string.interaction_loyalty_keep_card),
                 activity.getString(R.string.op_card),
-                eventPageName = activity.getString(R.string.screen_sscard_has_card_choice)
+                eventPageName = activity.getString(R.string.screen_sscard_has_card_choice),
             )
         }
     }
@@ -190,7 +190,7 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
         override fun tracking(activity: Activity, tagManager: TagManager) {
             tagManager.tagEvent(
                 appellant = INTERACTION_ADVANTAGES,
-                eventLabel = "les_operations_vignettes"
+                eventLabel = "les_operations_vignettes",
             )
         }
     }
@@ -200,15 +200,15 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
             activity.goTo(
                 AccountDiscountsActivityLegacy.createIntent(
                     activity,
-                    DiscountLegacyFragmentDisplay.Coupons
-                )
+                    DiscountLegacyFragmentDisplay.Coupons,
+                ),
             )
         }
 
         override fun tracking(activity: Activity, tagManager: TagManager) {
             tagManager.tagEvent(
                 appellant = INTERACTION_ADVANTAGES,
-                eventLabel = "mes_bons_d_achat"
+                eventLabel = "mes_bons_d_achat",
             )
         }
     }
@@ -231,7 +231,7 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
         override fun tracking(activity: Activity, tagManager: TagManager) {
             tagManager.tagEvent(
                 appellant = activity.getString(R.string.interaction_sous_rubrique_mon_compte),
-                eventLabel = "consomieux::mes_euros_economises"
+                eventLabel = "consomieux::mes_euros_economises",
             )
         }
     }
@@ -241,15 +241,15 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
             activity.goTo(
                 AccountDiscountsActivityLegacy.createIntent(
                     activity,
-                    DiscountLegacyFragmentDisplay.Codes
-                )
+                    DiscountLegacyFragmentDisplay.Codes,
+                ),
             )
         }
 
         override fun tracking(activity: Activity, tagManager: TagManager) {
             tagManager.tagEvent(
                 appellant = INTERACTION_ADVANTAGES,
-                eventLabel = "mes_codes_de_reduction"
+                eventLabel = "mes_codes_de_reduction",
             )
         }
     }
@@ -262,7 +262,7 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
         override fun tracking(activity: Activity, tagManager: TagManager) {
             tagManager.tagEvent(
                 appellant = INTERACTION_ADVANTAGES,
-                eventLabel = "mes_offres_personnalisees"
+                eventLabel = "mes_offres_personnalisees",
             )
         }
     }
@@ -283,7 +283,7 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
                 activity.goTo(CommunitiesActivity.createIntent(activity, true))
             } else {
                 activity.openCustomTab(
-                    Uri.parse(activity.getString(R.string.loyalty_low_budget_url))
+                    Uri.parse(activity.getString(R.string.loyalty_low_budget_url)),
                 )
             }
         }
@@ -291,7 +291,7 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
         override fun tracking(activity: Activity, tagManager: TagManager) {
             tagManager.tagEvent(
                 appellant = INTERACTION_ADVANTAGES,
-                eventLabel = "l_avantage_petits_budgets"
+                eventLabel = "l_avantage_petits_budgets",
             )
         }
     }
@@ -304,7 +304,7 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
         override fun tracking(activity: Activity, tagManager: TagManager) {
             tagManager.tagEvent(
                 appellant = INTERACTION_ADVANTAGES,
-                eventLabel = "les_communautes"
+                eventLabel = "les_communautes",
             )
         }
     }

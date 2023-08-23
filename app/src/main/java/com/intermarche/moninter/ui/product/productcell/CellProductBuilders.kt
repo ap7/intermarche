@@ -54,7 +54,7 @@ fun CellProduct(
     showProspectusMention: Boolean = false,
     cellProductModifier: Modifier = Modifier
         .fillMaxWidth()
-        .wrapContentHeight()
+        .wrapContentHeight(),
 ) {
     MonInterTheme {
         val overflowActions = arrayListOf<Pair<String, () -> Unit>>()
@@ -62,8 +62,8 @@ fun CellProduct(
             overflowActions.add(
                 0,
                 Pair(
-                    stringResource(id = R.string.scan_history_add_list)
-                ) { listener.invoke(CellProductActions.SHOPPING_LIST, cellModel) }
+                    stringResource(id = R.string.scan_history_add_list),
+                ) { listener.invoke(CellProductActions.SHOPPING_LIST, cellModel) },
             )
         }
         overflowActions.addAll(listActionsOverflow)
@@ -77,7 +77,7 @@ fun CellProduct(
             customOffer = customOffer,
             highlightBenefit = cellModel.highlightBenefit,
             isAddToCartEnabled = isAddToCartEnabled,
-            showProspectusMention = showProspectusMention
+            showProspectusMention = showProspectusMention,
         )
         if (cartRendering == CellProductCartRendering.SLIDER ||
             cartRendering == QUADRIPTIQUE_SLIDER
@@ -85,14 +85,14 @@ fun CellProduct(
             CellProductSlider(
                 state = state,
                 listener = { action, _ -> listener(action, cellModel) },
-                listActionsOverflow = overflowActions
+                listActionsOverflow = overflowActions,
             )
         } else {
             CellProduct(
                 modifier = cellProductModifier,
                 state = state,
                 listener = { action, _ -> listener(action, cellModel) },
-                listActionsOverflow = overflowActions
+                listActionsOverflow = overflowActions,
             )
         }
     }
@@ -103,7 +103,7 @@ fun CellProduct(
 fun CartCellProduct(
     item: ShoppingCart.Item,
     listener: (CellProductActions, ShoppingCart.Item) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     MonInterTheme {
         CartCellProduct(
@@ -114,7 +114,7 @@ fun CartCellProduct(
                 strikeThroughPrice = item
                     .decoratePriceBeforeDiscount(countryLocale, currency)?.toString(),
                 price = PriceFormatter.itmPriceFormat(price = item.price),
-                hasComment = !item.comment.isNullOrBlank()
+                hasComment = !item.comment.isNullOrBlank(),
                 // isUserConnected: Boolean = false,
                 // customOffer: Boolean = false
             ),
@@ -123,9 +123,9 @@ fun CartCellProduct(
                 stringResource(string.add_comment_to_picker)
                     to { listener(COMMENT, item) },
                 stringResource(string.remove_cart_item)
-                    to { listener(DELETE, item) }
+                    to { listener(DELETE, item) },
             ),
-            modifier = modifier
+            modifier = modifier,
         )
     }
 }
@@ -134,7 +134,7 @@ fun CartCellProduct(
 @Composable
 fun CellProductReadOnly(
     item: ShoppingCart.Item,
-    cartRendering: CellProductCartRendering = CellProductCartRendering.CUMBERSOME
+    cartRendering: CellProductCartRendering = CellProductCartRendering.CUMBERSOME,
 ) {
     MonInterTheme {
         CartCellProduct(
@@ -144,9 +144,9 @@ fun CellProductReadOnly(
                 quantity = item.quantityIncrementCount,
                 strikeThroughPrice = item.decoratePriceBeforeDiscount(countryLocale, currency)
                     ?.toString(),
-                price = PriceFormatter.itmPriceFormat(price = item.price)
+                price = PriceFormatter.itmPriceFormat(price = item.price),
             ),
-            listener = { _, _ -> }
+            listener = { _, _ -> },
         )
     }
 }
@@ -162,7 +162,7 @@ fun Product.toCellProductUiState(
     hasComment: Boolean = false,
     highlightBenefit: HighlightBenefit? = null,
     isAddToCartEnabled: Boolean = true,
-    showProspectusMention: Boolean = false
+    showProspectusMention: Boolean = false,
 ): CellProductUiState {
     val pictos = pictosToQuickView()
     return CellProductUiState(
@@ -188,16 +188,20 @@ fun Product.toCellProductUiState(
         hasAlternatives = hasAlternatives ?: false,
         quantityLabel = quantityLabel,
         quantity = quantity,
-        price = if (isAvailable || showProspectusMention) ProductPriceModel(
-            hasBenefit = hasBenefit,
-            price = price,
-            strikeThroughPrice = strikeThroughPrice,
-            pricePerUnit = toPricePerUnitLabel(countryLocale),
-            isPriceHighlighted = (
-                (hasBenefit && !(benefit is LoyaltyCardBenefit || benefit is BundleDiscount)) ||
-                    (cartRendering != CART && strikeThroughPrice != null)
-                )
-        ) else null,
+        price = if (isAvailable || showProspectusMention) {
+            ProductPriceModel(
+                hasBenefit = hasBenefit,
+                price = price,
+                strikeThroughPrice = strikeThroughPrice,
+                pricePerUnit = toPricePerUnitLabel(countryLocale),
+                isPriceHighlighted = (
+                    (hasBenefit && !(benefit is LoyaltyCardBenefit || benefit is BundleDiscount)) ||
+                        (cartRendering != CART && strikeThroughPrice != null)
+                    ),
+            )
+        } else {
+            null
+        },
         customOffer = customOffer,
         marketPlaceSeller = marketPlace?.seller?.name,
         marketPlaceDelivery = getDeliveryLabel(),
@@ -212,14 +216,14 @@ fun Product.toCellProductUiState(
         isSponsored = isSponsored,
         isSimilarProductAllowed = isAddToCartEnabled && marketPlace == null &&
             FeatureFlippingConfig.isEmerchGlobalEnabled(),
-        endCapLabel = endCapProductLabel
+        endCapLabel = endCapProductLabel,
     )
 }
 
 @Composable
 fun ProductItemViewCompose(
     productItemViewModel: ProductItemViewModel,
-    cellProductCartRendering: CellProductCartRendering? = null
+    cellProductCartRendering: CellProductCartRendering? = null,
 ) {
     val quantityLabelState = productItemViewModel.quantityLabelState.collectAsStateWithLifecycle()
     val quantityInCartState = productItemViewModel.quantityInCartState.collectAsStateWithLifecycle()
@@ -229,7 +233,9 @@ fun ProductItemViewCompose(
             CellProductCartRendering.ALTERNATIVES_PREVIEW
         } else if (productItemViewModel.isInSlider) {
             CellProductCartRendering.SLIDER
-        } else CellProductCartRendering.SHELF
+        } else {
+            CellProductCartRendering.SHELF
+        }
     CellProduct(
         cellModel = productItemViewModel.cellModel,
         quantityLabel = quantityLabelState.value,
@@ -240,7 +246,7 @@ fun ProductItemViewCompose(
             when (cellProductActions) {
                 CellProductActions.PRODUCT ->
                     productItemViewModel.listener?.onShowDetails(
-                        productItemViewModel
+                        productItemViewModel,
                     )
                 CellProductActions.SHOPPING_LIST ->
                     productItemViewModel.onAddToShoppingListCLick()
@@ -257,32 +263,32 @@ fun ProductItemViewCompose(
             }
         },
         isAddToCartEnabled = productItemViewModel.addToCartVisibility,
-        showProspectusMention = productItemViewModel.mentionProspectusVisibility
+        showProspectusMention = productItemViewModel.mentionProspectusVisibility,
     )
 }
 
 @Composable
 fun CellProduct(
     viewModel: ProductCellViewModel,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     CellProduct(
         modifier = modifier,
         state = viewModel.state,
         listener = viewModel.listener,
-        listActionsOverflow = viewModel.overflowActions
+        listActionsOverflow = viewModel.overflowActions,
     )
 }
 
 @Composable
 fun CellProductSlider(
     viewModel: ProductCellViewModel,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     CellProductSlider(
         state = viewModel.state,
         listener = viewModel.listener,
         modifier = modifier,
-        isCartScope = true
+        isCartScope = true,
     )
 }

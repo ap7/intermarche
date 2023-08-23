@@ -14,7 +14,7 @@ class ItmUserSession(
     private val authStateManager: AuthStateRepository,
     private val newsletterOptionsStorage: LocalNewsletterOptionsStorage,
     private val shoppingCartSyncer: ShoppingCartSyncer,
-    private val userCacheService: UserCacheService
+    private val userCacheService: UserCacheService,
 ) : UserSession {
 
     override fun isSignedIn(): Boolean {

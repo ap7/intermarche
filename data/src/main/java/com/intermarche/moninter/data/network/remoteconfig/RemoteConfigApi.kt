@@ -6,16 +6,16 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.utils.runSuspendCatching
 import io.reactivex.Observable
-import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.withContext
+import java.util.concurrent.TimeUnit
 
 class RemoteConfigApi(
     private val refreshIntervalSec: Long,
     private val defaultValue: Int,
-    private val backgroundDispatcher: CoroutineDispatcher
+    private val backgroundDispatcher: CoroutineDispatcher,
 ) : RemoteConfigContract {
 
     companion object {
@@ -26,7 +26,7 @@ class RemoteConfigApi(
         setConfigSettingsAsync(
             FirebaseRemoteConfigSettings.Builder()
                 .setMinimumFetchIntervalInSeconds(refreshIntervalSec)
-                .build()
+                .build(),
         )
         setDefaultsAsync(defaultValue)
     }
@@ -39,7 +39,7 @@ class RemoteConfigApi(
             _onFetchFinished.emit(
                 runSuspendCatching {
                     Tasks.await(remoteConfig.fetchAndActivate(), fetchTimeOutInSec, TimeUnit.SECONDS)
-                }
+                },
             )
         }
     }

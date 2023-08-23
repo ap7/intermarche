@@ -59,7 +59,7 @@ class ConsoMieuxRecapActivity :
                                     setMessage(R.string.smart_conso_optin_uncheck_dialog_message)
                                     setCancelable(false)
                                     setPositiveButton(
-                                        R.string.smart_conso_optin_uncheck_dialog_button_text
+                                        R.string.smart_conso_optin_uncheck_dialog_button_text,
                                     ) { dI, _ ->
                                         dI.dismiss()
                                         viewModel.updateOptin(false)
@@ -99,14 +99,14 @@ class ConsoMieuxRecapActivity :
                     setMessage(R.string.smart_conso_preferences_delet_dialog_message)
                     setCancelable(false)
                     setPositiveButton(
-                        R.string.smart_conso_preferences_delet_dialog_button_text
+                        R.string.smart_conso_preferences_delet_dialog_button_text,
                     ) { dialogInterface, _ ->
                         tagManager.tagScreenView(
-                            appellant = getString(R.string.screen_reset_ses)
+                            appellant = getString(R.string.screen_reset_ses),
                         )
                         tagManager.tagEvent(
                             getString(R.string.interaction_my_score_reset),
-                            getString(R.string.event_label_reset)
+                            getString(R.string.event_label_reset),
                         )
                         dialogInterface.dismiss()
                         tagContext.onQuestionnaireSESUpdated(false, true)
@@ -115,7 +115,7 @@ class ConsoMieuxRecapActivity :
                     setNegativeButton(R.string.cancel) { dialogInterface, _ ->
                         tagManager.tagEvent(
                             getString(R.string.interaction_my_score_reset),
-                            getString(R.string.cancel)
+                            getString(R.string.cancel),
                         )
                         dialogInterface.dismiss()
                     }
@@ -154,8 +154,8 @@ sealed class RecapPrefsActions {
 enum class RecapBulletPointExplanation(val boldText: Int, val regularText: Int) {
     QUESTIONS(
         R.string.consomieux_recap_questions_bold,
-        R.string.consomieux_recap_questions_regular
+        R.string.consomieux_recap_questions_regular,
     ),
     SHELVES(R.string.consomieux_recap_shelves_bold, R.string.consomieux_recap_shelves_regular),
-    SCORE(R.string.consomieux_recap_score_bold, R.string.consomieux_recap_score_regular)
+    SCORE(R.string.consomieux_recap_score_bold, R.string.consomieux_recap_score_regular),
 }

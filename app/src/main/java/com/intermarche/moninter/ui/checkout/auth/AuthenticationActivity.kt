@@ -33,8 +33,8 @@ import com.intermarche.moninter.utils.launchSignInFragment
 import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import javax.inject.Inject
 import timber.log.Timber
+import javax.inject.Inject
 
 class AuthenticationActivity :
     BaseActivity(R.layout.account_not_connected_fragment),
@@ -125,7 +125,7 @@ class AuthenticationActivity :
                 Timber.e(it)
                 CrashlyticsExceptionReporter.reportNotFatalException(
                     it,
-                    "${this::class.java.simpleName}.observeShopOrCartUpdates()"
+                    "${this::class.java.simpleName}.observeShopOrCartUpdates()",
                 )
             })
     }
@@ -140,7 +140,7 @@ class AuthenticationActivity :
                 Intent().apply {
                     putExtra(NEED_CART_CHANGED_NOTIFICATION, hasCartChanged)
                     putExtra(NEED_STORE_CHANGED, hasStoreChanged)
-                }
+                },
             )
             finish()
         }
@@ -157,7 +157,7 @@ class AuthenticationActivity :
     override fun onSignInFailure() {
         displaySnackbar(
             messageRes = R.string.signin_email_error_dialog_unknown_msg,
-            duration = Snackbar.LENGTH_LONG
+            duration = Snackbar.LENGTH_LONG,
         )
     }
 

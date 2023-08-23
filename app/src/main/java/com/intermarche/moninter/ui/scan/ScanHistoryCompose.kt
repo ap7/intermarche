@@ -37,7 +37,7 @@ import kotlinx.coroutines.flow.asStateFlow
 fun ScanHistoryActivityList(
     viewmodel: ScanHistoryViewModel,
     listenerDelete: () -> Unit,
-    listener: (CellProductActions, CellProductModel) -> Unit
+    listener: (CellProductActions, CellProductModel) -> Unit,
 ) {
     val listProductsState = viewmodel.listCellProductsScanned.asStateFlow().collectAsStateWithLifecycle()
     val loadingState = viewmodel.loading.observeAsState()
@@ -47,7 +47,7 @@ fun ScanHistoryActivityList(
         isUserConnected = viewmodel.isUserSignedIn(),
         loading = loadingState.value ?: true,
         listenerDelete = listenerDelete,
-        listener = listener
+        listener = listener,
     )
 }
 
@@ -57,7 +57,7 @@ fun ScanHistoryList(
     isUserConnected: Boolean,
     loading: Boolean,
     listenerDelete: () -> Unit,
-    listener: (CellProductActions, CellProductModel) -> Unit
+    listener: (CellProductActions, CellProductModel) -> Unit,
 ) {
     MonInterTheme {
         if (loading) {
@@ -74,14 +74,14 @@ fun ScanHistoryList(
                         items = listProducts,
                         key = { item ->
                             item.product.idProduit
-                        }
+                        },
                     ) { product ->
                         // Actions available in overflow
                         val listItemsMenu = arrayListOf<Pair<String, () -> Unit>>()
                         listItemsMenu.add(
                             Pair(stringResource(id = R.string.scan_history_delete)) {
                                 listener.invoke(CellProductActions.DELETE, product)
-                            }
+                            },
                         )
 
                         CellProduct(
@@ -89,7 +89,7 @@ fun ScanHistoryList(
                             shoppingListAllowed = isUserConnected,
                             listener = listener,
                             listActionsOverflow = listItemsMenu,
-                            cartRendering = CellProductCartRendering.SCAN_HISTORY
+                            cartRendering = CellProductCartRendering.SCAN_HISTORY,
                         )
                         ItmDivider()
                     }
@@ -105,9 +105,9 @@ fun ScanHistoryList(
                         addStyle(
                             SpanStyle(fontFamily = opensansFont, fontWeight = FontWeight.Bold),
                             start = wording.indexOf(boldWording),
-                            end = wording.indexOf(boldWording) + boldWording.length
+                            end = wording.indexOf(boldWording) + boldWording.length,
                         )
-                    }
+                    },
                 )
             }
         }
@@ -117,22 +117,24 @@ fun ScanHistoryList(
 @Composable
 fun CreateScanHistoryHeader(
     listProducts: List<CellProductModel>,
-    listenerDelete: () -> Unit
+    listenerDelete: () -> Unit,
 ) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .background(ItmColors.grey100)
-            .padding(DP_12)
+            .padding(DP_12),
     ) {
         val text = quantityStringResource(
-            R.plurals.product_list_header_results_nbr, listProducts.size, listProducts.size
+            R.plurals.product_list_header_results_nbr,
+            listProducts.size,
+            listProducts.size,
         )
         Text(
             text = text,
             color = ItmColors.grey700,
             fontSize = 14.sp,
-            modifier = Modifier.align(Alignment.CenterStart)
+            modifier = Modifier.align(Alignment.CenterStart),
         )
         Text(
             text = stringResource(id = R.string.scan_history_empty),
@@ -144,7 +146,7 @@ fun CreateScanHistoryHeader(
                 .align(Alignment.CenterEnd)
                 .clickable {
                     listenerDelete.invoke()
-                }
+                },
         )
     }
 }

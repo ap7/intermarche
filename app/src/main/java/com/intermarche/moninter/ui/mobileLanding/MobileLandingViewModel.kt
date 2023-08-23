@@ -80,7 +80,7 @@ class MobileLandingViewModel(private val mobileLandingUseCase: MobileLandingUseC
             // We extract the child Title to display it
             title.set(
                 listMobileItems.firstOrNull { it.type == TITLE }?.value
-                    ?: ""
+                    ?: "",
             )
 
             getStickyAction(PRIMARY_ACTION)?.let {
@@ -103,7 +103,7 @@ class MobileLandingViewModel(private val mobileLandingUseCase: MobileLandingUseC
                 outRect: Rect,
                 view: View,
                 parent: RecyclerView,
-                state: RecyclerView.State
+                state: RecyclerView.State,
             ) {
                 super.getItemOffsets(outRect, view, parent, state)
                 with(outRect) {
@@ -141,11 +141,11 @@ class MobileLandingViewModel(private val mobileLandingUseCase: MobileLandingUseC
                             MobileLandingItemViewHolder(
                                 it,
                                 ::onTileClicked,
-                                layout = getLayoutId(it.type)
+                                layout = getLayoutId(it.type),
                             )
                         }
                     }
-                }
+                },
         )
         mobileLandingContent.addAll(listItems)
         landingFullyLoaded.value = true
@@ -161,7 +161,8 @@ class MobileLandingViewModel(private val mobileLandingUseCase: MobileLandingUseC
             PRIMARY_ACTION -> R.layout.mobile_landing_cta_tile
             SECONDARY_ACTION -> R.layout.mobile_landing_link_tile
             TITLE,
-            MORE_MENU -> -1
+            MORE_MENU,
+            -> -1
             Divider -> R.layout.mobile_landing_divder
         }
     }

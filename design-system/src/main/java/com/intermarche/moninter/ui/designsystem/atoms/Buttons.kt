@@ -60,7 +60,7 @@ fun ItmFilledButton(
     contentDesc: String = toString(labelString, labelRes, labelAnnotatedString, labelResData),
     isLoading: Boolean = false,
     isLarge: Boolean = false,
-    withAutoSize: Boolean = false
+    withAutoSize: Boolean = false,
 ) {
     Button(
         onClick = {
@@ -72,10 +72,10 @@ fun ItmFilledButton(
         enabled = enabled,
         colors = ButtonDefaults.buttonColors(
             disabledContainerColor = ItmColors.outline,
-            disabledContentColor = ItmColors.grey700
+            disabledContentColor = ItmColors.grey700,
         ),
         shape = buttonShape,
-        elevation = null
+        elevation = null,
     ) {
         if (!isLoading) {
             if (drawableRes != null) {
@@ -84,7 +84,7 @@ fun ItmFilledButton(
                     null,
                     modifier = Modifier
                         .size(18.dp)
-                        .padding(end = 8.dp)
+                        .padding(end = 8.dp),
                 )
             }
             if (withAutoSize) {
@@ -93,12 +93,12 @@ fun ItmFilledButton(
                         labelString,
                         labelRes,
                         labelAnnotatedString,
-                        labelResData
+                        labelResData,
                     ),
                     color = ItmColors.white,
                     textStyle = getButtonTextStyle(isLarge),
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.semantics { contentDescription = contentDesc }
+                    modifier = Modifier.semantics { contentDescription = contentDesc },
                 )
             } else {
                 Text(
@@ -106,11 +106,11 @@ fun ItmFilledButton(
                         labelString,
                         labelRes,
                         labelAnnotatedString,
-                        labelResData
+                        labelResData,
                     ),
                     style = getButtonTextStyle(isLarge),
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.semantics { contentDescription = contentDesc }
+                    modifier = Modifier.semantics { contentDescription = contentDesc },
                 )
             }
         } else {
@@ -131,7 +131,7 @@ fun ItmTextButton(
     enabled: Boolean = true,
     isLoading: Boolean = false,
     contentDesc: String = toString(labelString, labelRes, labelAnnotatedString, labelResData),
-    isLarge: Boolean = false
+    isLarge: Boolean = false,
 ) {
     TextButton(
         modifier = modifier,
@@ -140,7 +140,7 @@ fun ItmTextButton(
             if (!isLoading) onClick.invoke()
         },
         shape = buttonShape,
-        enabled = enabled
+        enabled = enabled,
     ) {
         AnimatedVisibility(isLoading) {
             ItmLoaderSmall(withContaner = false)
@@ -151,11 +151,11 @@ fun ItmTextButton(
                     labelString,
                     labelRes,
                     labelAnnotatedString,
-                    labelResData
+                    labelResData,
                 ),
                 modifier = Modifier.semantics { contentDescription = contentDesc },
                 style = getButtonTextStyle(isLarge),
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
         }
     }
@@ -175,13 +175,13 @@ fun ItmTextButtonBlack(
     contentDesc: String = toString(labelString, labelRes, labelAnnotatedString, labelResData),
     isLarge: Boolean = false,
     noMargins: Boolean = false,
-    @DrawableRes drawableEndRes: Int? = null
+    @DrawableRes drawableEndRes: Int? = null,
 ) {
     TextButton(
         modifier = modifier,
         colors = ButtonDefaults.textButtonColors(
             contentColor = ItmColors.grey900,
-            disabledContentColor = ItmColors.grey500
+            disabledContentColor = ItmColors.grey500,
         ),
         onClick = {
             if (!isLoading) onClick.invoke()
@@ -192,12 +192,12 @@ fun ItmTextButtonBlack(
                 start = 2.dp,
                 top = ButtonDefaults.ContentPadding.calculateTopPadding(),
                 end = 2.dp,
-                bottom = ButtonDefaults.ContentPadding.calculateBottomPadding()
+                bottom = ButtonDefaults.ContentPadding.calculateBottomPadding(),
             )
         } else {
             ButtonDefaults.TextButtonContentPadding
         },
-        enabled = enabled
+        enabled = enabled,
     ) {
         AnimatedVisibility(isLoading) {
             ItmLoaderSmall(withContaner = false)
@@ -208,10 +208,10 @@ fun ItmTextButtonBlack(
                     labelString,
                     labelRes,
                     labelAnnotatedString,
-                    labelResData
+                    labelResData,
                 ),
                 modifier = Modifier.semantics { contentDescription = contentDesc },
-                style = getButtonTextStyle(isLarge)
+                style = getButtonTextStyle(isLarge),
             )
             if (drawableEndRes != null) {
                 Image(
@@ -219,7 +219,7 @@ fun ItmTextButtonBlack(
                     null,
                     modifier = Modifier
                         .size(18.dp)
-                        .padding(start = 8.dp)
+                        .padding(start = 8.dp),
                 )
             }
         }
@@ -230,7 +230,7 @@ fun ItmTextButtonBlack(
 fun SecondaryOutlinedIconButton(
     @DrawableRes iconRes: Int,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     OutlinedButton(
         modifier = modifier.size(48.dp),
@@ -239,14 +239,14 @@ fun SecondaryOutlinedIconButton(
         border = BorderStroke(1.dp, ItmColors.defaultTextColor),
         colors = ButtonDefaults.outlinedButtonColors(
             contentColor = ItmColors.grey900,
-            disabledContentColor = ItmColors.grey500
+            disabledContentColor = ItmColors.grey500,
         ),
-        contentPadding = PaddingValues(15.dp)
+        contentPadding = PaddingValues(15.dp),
     ) {
         Image(
             painterResource(id = iconRes),
             null,
-            modifier = Modifier.size(18.dp)
+            modifier = Modifier.size(18.dp),
         )
     }
 }
@@ -258,7 +258,7 @@ fun SecondaryOutlinedButtonAccent(
     isLoading: Boolean = false,
     isLarge: Boolean = false,
     enabled: Boolean = true,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     OutlinedButton(
         onClick = onClick,
@@ -267,9 +267,9 @@ fun SecondaryOutlinedButtonAccent(
         enabled = enabled,
         border = BorderStroke(
             1.dp,
-            if (!enabled) ItmColors.grey500 else ItmColors.primary
+            if (!enabled) ItmColors.grey500 else ItmColors.primary,
         ),
-        modifier = modifier.semantics { contentDescription = label }
+        modifier = modifier.semantics { contentDescription = label },
     ) {
         if (isLoading) {
             ItmLoaderSmall(withContaner = false)
@@ -277,7 +277,7 @@ fun SecondaryOutlinedButtonAccent(
             Text(
                 label,
                 style = getButtonTextStyle(isLarge),
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
         }
     }
@@ -294,7 +294,7 @@ fun SecondaryOutlinedButtonBlack(
     ignoreDrawableTint: Boolean = false,
     isTransparentContainer: Boolean = true,
     shape: Shape = buttonShape,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     OutlinedButton(
         onClick = {
@@ -305,10 +305,10 @@ fun SecondaryOutlinedButtonBlack(
         colors = ButtonDefaults.outlinedButtonColors(
             containerColor = if (isTransparentContainer) Color.Transparent else ItmColors.white,
             contentColor = Color.Black,
-            disabledContentColor = ItmColors.grey500
+            disabledContentColor = ItmColors.grey500,
         ),
         enabled = enabled,
-        modifier = modifier.semantics { contentDescription = label }
+        modifier = modifier.semantics { contentDescription = label },
 
     ) {
         if (isLoading) {
@@ -319,13 +319,13 @@ fun SecondaryOutlinedButtonBlack(
                     painterResource(iconRes),
                     contentDescription = null,
                     modifier = Modifier.padding(end = 8.dp),
-                    tint = if (ignoreDrawableTint) Color.Unspecified else LocalContentColor.current
+                    tint = if (ignoreDrawableTint) Color.Unspecified else LocalContentColor.current,
                 )
             }
             Text(
                 label,
                 style = getButtonTextStyle(isLarge),
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
         }
     }
@@ -341,7 +341,7 @@ fun SecondaryOutlinedButtonWhite(
     @DrawableRes iconRes: Int? = null,
     ignoreDrawableTint: Boolean = false,
     isTransparentContainer: Boolean = true,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     OutlinedButton(
         onClick = {
@@ -352,10 +352,10 @@ fun SecondaryOutlinedButtonWhite(
         colors = ButtonDefaults.outlinedButtonColors(
             containerColor = if (isTransparentContainer) Color.Transparent else ItmColors.white,
             contentColor = ItmColors.white,
-            disabledContentColor = ItmColors.grey500
+            disabledContentColor = ItmColors.grey500,
         ),
         enabled = enabled,
-        modifier = modifier.semantics { contentDescription = label }
+        modifier = modifier.semantics { contentDescription = label },
 
     ) {
         if (isLoading) {
@@ -366,13 +366,13 @@ fun SecondaryOutlinedButtonWhite(
                     painterResource(iconRes),
                     contentDescription = null,
                     modifier = Modifier.padding(end = 8.dp),
-                    tint = if (ignoreDrawableTint) Color.Unspecified else LocalContentColor.current
+                    tint = if (ignoreDrawableTint) Color.Unspecified else LocalContentColor.current,
                 )
             }
             Text(
                 label,
                 style = getButtonTextStyle(isLarge),
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
         }
     }
@@ -384,12 +384,12 @@ fun <T> SegmentedButtons(
     secondButton: SegmentedButtonConfig<T>,
     onButtonClick: (T) -> Unit,
     isTransparentContainer: Boolean = true,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
-        modifier = modifier
+        modifier = modifier,
     ) {
         SecondaryOutlinedButtonBlack(
             label = firstButton.label,
@@ -397,7 +397,7 @@ fun <T> SegmentedButtons(
             shape = semiLeftButtonShape,
             isTransparentContainer = isTransparentContainer,
             onClick = { onButtonClick(firstButton.action) },
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         SecondaryOutlinedButtonBlack(
             label = secondButton.label,
@@ -405,7 +405,7 @@ fun <T> SegmentedButtons(
             shape = semiRightButtonShape,
             isTransparentContainer = isTransparentContainer,
             onClick = { onButtonClick(secondButton.action) },
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
     }
 }
@@ -414,7 +414,7 @@ fun <T> SegmentedButtons(
 data class SegmentedButtonConfig<T>(
     val label: String,
     val image: Int?,
-    val action: T
+    val action: T,
 )
 
 fun getButtonTextStyle(isLarge: Boolean): TextStyle {
@@ -426,13 +426,13 @@ val semiLeftButtonShape = RoundedCornerShape(
     topStart = 8.dp,
     bottomStart = 8.dp,
     topEnd = 0.dp,
-    bottomEnd = 0.dp
+    bottomEnd = 0.dp,
 )
 val semiRightButtonShape = RoundedCornerShape(
     topStart = 0.dp,
     bottomStart = 0.dp,
     topEnd = 8.dp,
-    bottomEnd = 8.dp
+    bottomEnd = 8.dp,
 )
 
 @Preview
@@ -445,33 +445,33 @@ fun PreviewButton() {
         Column(
             verticalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.verticalScroll(
-                rememberScrollState()
-            )
+                rememberScrollState(),
+            ),
         ) {
             ItmFilledButton(
                 "Button",
                 isLoading = isLoading.value,
-                onClick = { isLoading.value = !isLoading.value }
+                onClick = { isLoading.value = !isLoading.value },
             )
             ItmFilledButton(
                 "Button Large",
                 isLarge = true,
                 isLoading = isLoading.value,
-                onClick = { isLoading.value = !isLoading.value }
+                onClick = { isLoading.value = !isLoading.value },
             )
             ItmFilledButton("Button", onClick = {}, isLoading = true)
             ItmFilledButton("Button", onClick = {}, enabled = false)
 
             SecondaryOutlinedButtonAccent(
                 "Secondary Outlined Button",
-                {}
+                {},
             )
             SecondaryOutlinedButtonAccent("Secondary Outlined Button Large", {}, isLarge = true)
             SecondaryOutlinedButtonAccent(
                 "Secondary Outlined Button Loading",
                 {},
                 isLarge = true,
-                isLoading = true
+                isLoading = true,
             )
 
             SecondaryOutlinedButtonAccent(
@@ -479,20 +479,20 @@ fun PreviewButton() {
                 {},
                 isLarge = true,
                 isLoading = false,
-                enabled = false
+                enabled = false,
             )
 
             SecondaryOutlinedButtonBlack(
                 "outline Black Button",
                 {},
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
             SecondaryOutlinedButtonBlack("outline Black Button Large", {}, isLarge = true)
             SecondaryOutlinedButtonBlack(
                 "outline Black Button Loading",
                 {},
                 isLarge = true,
-                isLoading = true
+                isLoading = true,
             )
 
             SecondaryOutlinedButtonBlack(
@@ -500,21 +500,21 @@ fun PreviewButton() {
                 {},
                 isLarge = true,
                 isLoading = false,
-                enabled = false
+                enabled = false,
             )
 
             SegmentedButtons(
                 firstButton = SegmentedButtonConfig(
                     "first button",
                     R.drawable.ic_information_system,
-                    String
+                    String,
                 ),
                 secondButton = SegmentedButtonConfig(
                     "second button",
                     null,
-                    String
+                    String,
                 ),
-                onButtonClick = {}
+                onButtonClick = {},
             )
 
             ItmTextButton(labelString = "Secondary Button", onClick = {})
@@ -522,11 +522,11 @@ fun PreviewButton() {
             ItmTextButton(
                 labelString = "Secondary Button",
                 isLoading = isLoading.value,
-                onClick = { isLoading.value = !isLoading.value }
+                onClick = { isLoading.value = !isLoading.value },
             )
             SecondaryOutlinedIconButton(
                 iconRes = R.drawable.ic_chevron_down,
-                onClick = {}
+                onClick = {},
             )
 
             ItmTextButtonBlack(onClick = {}, labelString = "Black")

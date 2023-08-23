@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.product.universes
 import com.intermarche.moninter.ui.product.universes.view.UniverseItemViewHolder
 
 sealed class UniversesListViewState(
-    open val isLoading: Boolean
+    open val isLoading: Boolean,
 ) {
     object NoEcommerce : UniversesListViewState(false)
     object Init :
@@ -11,7 +11,7 @@ sealed class UniversesListViewState(
 
     data class SplitListState(
         override val isLoading: Boolean,
-        val map: Map<UniversesItemType, List<UniverseItemViewHolder>>
+        val map: Map<UniversesItemType, List<UniverseItemViewHolder>>,
     ) :
         UniversesListViewState(isLoading)
 
@@ -19,6 +19,6 @@ sealed class UniversesListViewState(
         UniversesListViewState(isLoading)
 
     data class EmptyState(override val isLoading: Boolean) : UniversesListViewState(
-        isLoading
+        isLoading,
     )
 }

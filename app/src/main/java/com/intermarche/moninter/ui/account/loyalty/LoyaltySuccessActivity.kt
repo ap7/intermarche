@@ -39,7 +39,6 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
         val btnText: String
         val email = viewModel.getUserEmail()
         when (val flowType = viewModel.flowType) {
-
             is FlowType.CREATION -> {
                 titleText = getStringI18N(R.string.loyalty_success_creation_title)
                 msgText = getStringI18N(R.string.loyalty_success_creation_msg, email)
@@ -50,16 +49,22 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
                 msgText = getStringI18N(R.string.loyalty_success_linking_msg)
                 btnText = getStringI18N(R.string.loyalty_success_button)
             }
-            is FlowType.LS_CARD_FLOW -> {
+            is FlowType.LsCardFlow -> {
                 setTitle(getStringI18N(R.string.loyalty_success_card_activation_page_title))
                 titleText = getStringI18N(R.string.loyalty_success_card_activation_title)
                 msgText = getStringI18N(
-                    if (flowType.isActivationOnly) R.string.loyalty_success_card_activation_message
-                    else R.string.loyalty_success_card_attach_message
+                    if (flowType.isActivationOnly) {
+                        R.string.loyalty_success_card_activation_message
+                    } else {
+                        R.string.loyalty_success_card_attach_message
+                    },
                 )
                 btnText = getStringI18N(
-                    if (flowType.isActivationOnly) R.string.loyalty_ls_activation_success_button
-                    else R.string.loyalty_ls_attach_success_button
+                    if (flowType.isActivationOnly) {
+                        R.string.loyalty_ls_activation_success_button
+                    } else {
+                        R.string.loyalty_ls_attach_success_button
+                    },
                 )
                 if (!flowType.isActivationOnly) image.setImageResource(R.drawable.ic_ls_waiting_association)
             }

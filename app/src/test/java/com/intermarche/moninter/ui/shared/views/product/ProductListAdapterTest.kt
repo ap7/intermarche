@@ -80,17 +80,17 @@ class ProductListAdapterTest : TestCase() {
             "B",
             "P",
             "P",
-            "P"
+            "P",
         )
 
         val insertPositions = productListAdapter.getLuckyCartPositions(
             modelList.size,
             bannerStartPosition,
-            bannerRepeatCycle
+            bannerRepeatCycle,
         )
         assertEquals(
             expectedListWithBanner,
-            productListAdapter.addBannersToModules(insertPositions, modelList) { "B" }
+            productListAdapter.addBannersToModules(insertPositions, modelList) { "B" },
         )
     }
 
@@ -117,8 +117,8 @@ class ProductListAdapterTest : TestCase() {
         Shadows.shadowOf(Looper.getMainLooper()).idle()
         Truth.assertThat(productListAdapter.getItems()).isEqualTo(
             listOf(
-                ErrorListItem("test2")
-            )
+                ErrorListItem("test2"),
+            ),
         )
     }
 
@@ -138,8 +138,8 @@ class ProductListAdapterTest : TestCase() {
         Shadows.shadowOf(Looper.getMainLooper()).idle()
         Truth.assertThat(productListAdapter.getItems()).isEqualTo(
             listOf(
-                LoaderListItem
-            )
+                LoaderListItem,
+            ),
         )
     }
 

@@ -59,11 +59,11 @@ class CashbackViewModelTest {
         hasLoyalty: Boolean = true,
         isLoyaltyUsableOnCurrentStore: Boolean = true,
         balance: Double = 12.5,
-        maxCashbackAmount: Double = 19.0
+        maxCashbackAmount: Double = 19.0,
     ) {
         given(reductionsUseCase.hasLoyaltyCard()).willReturn(hasLoyalty)
         given(reductionsUseCase.isLoyaltyUsableOnCurrentStore()).willReturn(
-            isLoyaltyUsableOnCurrentStore
+            isLoyaltyUsableOnCurrentStore,
         )
         given(reductionsUseCase.getAvailableBalance()).willReturn(Observable.just(balance to maxCashbackAmount))
     }
@@ -284,7 +284,7 @@ class CashbackViewModelTest {
         val userInput = "12.33"
 
         given(reductionsUseCase.setLoyaltyCashback(any())).willThrow(
-            UseItmReductionsUseCase.PaymentTotalMustBePositiveException::class.java
+            UseItmReductionsUseCase.PaymentTotalMustBePositiveException::class.java,
         )
 
         // When

@@ -16,7 +16,7 @@ class BarCodeScannerModule {
         val options = BarcodeScannerOptions.Builder().setBarcodeFormats(
             Barcode.EAN_8,
             Barcode.EAN_13,
-            Barcode.CODE_128
+            Barcode.CODE_128,
         ).build()
 
         return BarcodeScanning.getClient(options)

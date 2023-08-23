@@ -22,7 +22,7 @@ import timber.log.Timber
 class RemoteConfigSyncerStartWorker(
     private val remoteConfigContract: RemoteConfigContract,
     private val remoteConfigSyncer: RemoteConfigSyncer,
-    private val exceptionReporter: ExceptionReporter
+    private val exceptionReporter: ExceptionReporter,
 ) : DefaultLifecycleObserver {
 
     private var startObserving: Boolean = false
@@ -58,7 +58,8 @@ class RemoteConfigSyncerStartWorker(
                             // Means no network, nothing to report.
                             is java.net.SocketTimeoutException,
                             is java.net.UnknownHostException,
-                            is javax.net.ssl.SSLHandshakeException -> {
+                            is javax.net.ssl.SSLHandshakeException,
+                            -> {
                             }
 
                             else -> exceptionReporter.reportException(error)
@@ -73,7 +74,7 @@ class RemoteConfigSyncerStartWorker(
 
 class RemoteConfigSyncer(
     private val featureFlippingRepository: FeatureFlippingRepository,
-    private val getRemoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase
+    private val getRemoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase,
 ) {
     suspend fun doSync(backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO) {
         getRemoteOrderStatusConfigUseCase.execute()

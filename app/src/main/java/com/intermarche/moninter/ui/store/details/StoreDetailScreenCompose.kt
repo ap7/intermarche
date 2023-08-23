@@ -71,7 +71,7 @@ import com.intermarche.moninter.ui.prospectus.prosprectusList.components.Prospec
 @Composable
 fun StoreDetailScreenCompose(
     storeDetailUiState: StoreDetailUiState,
-    onAction: (StoreDetailActions) -> Unit
+    onAction: (StoreDetailActions) -> Unit,
 ) {
     if (storeDetailUiState.isLoading) {
         ItmLoaderLarge()
@@ -84,10 +84,10 @@ fun StoreDetailScreenCompose(
                     } else {
                         R.string.store_detail_store_title
                     },
-                    onBack = { onAction(StoreDetailActions.OnBackPressed) }
+                    onBack = { onAction(StoreDetailActions.OnBackPressed) },
                 )
             },
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
         ) {
             if (storeDetailUiState.errorRes != null) {
                 EmptyState(
@@ -99,7 +99,7 @@ fun StoreDetailScreenCompose(
                     },
                     imageRef = R.drawable.img_warning_connect,
                     modifier = Modifier
-                        .background(ItmColors.blueGrey)
+                        .background(ItmColors.blueGrey),
                 )
             } else {
                 StoreInfoCompose(
@@ -110,7 +110,7 @@ fun StoreDetailScreenCompose(
                     modifier = Modifier
                         .background(ItmColors.blueGrey)
                         .padding(it)
-                        .padding(16.dp)
+                        .padding(16.dp),
                 )
             }
         }
@@ -121,18 +121,18 @@ fun StoreDetailScreenCompose(
 fun StoreInfoCompose(
     storeDetailUiState: StoreDetailUiState,
     onAction: (StoreDetailActions) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(rememberScrollState()),
     ) {
         Column(modifier = modifier) {
             storeDetailUiState.store?.let { store ->
                 StoreNameCompose(
                     storeName = store.fullStoreName,
-                    storeVocation = store.modelLabel
+                    storeVocation = store.modelLabel,
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 StoreAddressInfoCompose(store)
@@ -143,17 +143,17 @@ fun StoreInfoCompose(
                     firstButton = SegmentedButtonConfig(
                         label = stringResource(id = R.string.store_detail_cta_itinerary_label),
                         image = R.drawable.ic_itinerary_image,
-                        action = StoreDetailActions.GoToStore
+                        action = StoreDetailActions.GoToStore,
                     ),
                     secondButton = SegmentedButtonConfig(
                         label = stringResource(id = R.string.store_detail_cta_call_label),
                         image = R.drawable.ic_phone_image,
-                        action = StoreDetailActions.CallStore(store.contact?.tel ?: "")
+                        action = StoreDetailActions.CallStore(store.contact?.tel ?: ""),
                     ),
                     onButtonClick = { onAction(it) },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .align(CenterHorizontally)
+                        .align(CenterHorizontally),
                 )
                 Spacer(modifier = Modifier.height(32.dp))
             }
@@ -161,14 +161,14 @@ fun StoreInfoCompose(
                 StoreOpeningStateEntryCardCompose(
                     state = it,
                     action = { onAction(it) },
-                    Modifier.align(CenterHorizontally)
+                    Modifier.align(CenterHorizontally),
                 )
                 if (storeDetailUiState.gasStationDetailsUi.hasGasStation) {
                     Spacer(modifier = Modifier.height(24.dp))
                     GasStationOpeningStateEntryCardCompose(
                         state = storeDetailUiState.gasStationDetailsUi,
                         onAction = { onAction(it) },
-                        modifier = Modifier.align(CenterHorizontally)
+                        modifier = Modifier.align(CenterHorizontally),
                     )
                 }
             }
@@ -193,7 +193,7 @@ fun StoreInfoCompose(
                     },
                     modifier = Modifier
                         .align(CenterHorizontally)
-                        .fillMaxWidth()
+                        .fillMaxWidth(),
                 )
             } else {
                 ItmFilledButton(
@@ -203,7 +203,7 @@ fun StoreInfoCompose(
                     },
                     modifier = Modifier
                         .align(CenterHorizontally)
-                        .fillMaxWidth()
+                        .fillMaxWidth(),
                 )
             }
         }
@@ -213,7 +213,7 @@ fun StoreInfoCompose(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier
                     .background(ItmColors.white)
-                    .fillMaxWidth()
+                    .fillMaxWidth(),
 
             ) {
                 TextTitle1(
@@ -221,7 +221,7 @@ fun StoreInfoCompose(
                     textAlign = TextAlign.Center,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 24.dp, vertical = 16.dp)
+                        .padding(horizontal = 24.dp, vertical = 16.dp),
                 )
                 LazyRow(
                     modifier = Modifier.fillMaxWidth(),
@@ -238,10 +238,10 @@ fun StoreInfoCompose(
                                 onAction(
                                     StoreDetailActions.GoToProspectus(
                                         it,
-                                        storeDetailUiState.prospectusesUi.paperEnabled
-                                    )
+                                        storeDetailUiState.prospectusesUi.paperEnabled,
+                                    ),
                                 )
-                            }
+                            },
                         )
                     }
                 }
@@ -253,7 +253,7 @@ fun StoreInfoCompose(
 
 @Composable
 fun StoreServicesEntryCardCompose(
-    onAction: (StoreDetailActions) -> Unit
+    onAction: (StoreDetailActions) -> Unit,
 ) {
     ItmCard(
         modifier = Modifier
@@ -263,26 +263,26 @@ fun StoreServicesEntryCardCompose(
             onAction(
                 StoreDetailActions.ChangeBottomSheetState(
                     true,
-                    BottomSheetContentType.STORE_SERVICES
-                )
+                    BottomSheetContentType.STORE_SERVICES,
+                ),
             )
-        }
+        },
     ) {
         Row(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .padding(16.dp)
-                .fillMaxWidth()
+                .fillMaxWidth(),
         ) {
             TextTitle1(
-                labelRes = R.string.store_services_sheet_title
+                labelRes = R.string.store_services_sheet_title,
             )
             Icon(
                 painter = painterResource(id = R.drawable.chevron_right),
                 tint = Color.Black,
                 contentDescription = null,
-                modifier = Modifier.align(Alignment.CenterVertically)
+                modifier = Modifier.align(Alignment.CenterVertically),
             )
         }
     }
@@ -298,13 +298,13 @@ fun StoreAddressInfoCompose(store: Store) {
 fun StoreDeliveryTypes(store: Store) {
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         store.eCommerceServices.map { it.accessMode.toStoreDeliveryTypeUi() }.forEach {
             StoreServiceItemCompose(
                 it.text,
                 it.imageRes,
-                imageBackgroundColor = ItmColors.blueGrey
+                imageBackgroundColor = ItmColors.blueGrey,
             )
         }
     }
@@ -314,22 +314,22 @@ fun StoreDeliveryTypes(store: Store) {
 @Composable
 fun StorePaymentModes(
     paymentModesUrls: List<String>,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Column(
         modifier = modifier
-            .fillMaxWidth()
+            .fillMaxWidth(),
     ) {
         TextTitle1(labelRes = R.string.store_detail_payment_modes_title)
         Spacer(modifier = Modifier.height(8.dp))
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(16.dp)
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             paymentModesUrls.forEach {
                 LoadImage(
                     imageUrl = it,
-                    modifier = Modifier.size(48.dp)
+                    modifier = Modifier.size(48.dp),
                 )
             }
         }
@@ -340,7 +340,7 @@ fun StorePaymentModes(
 fun StoreOpeningStateEntryCardCompose(
     state: StoreOpenTillMessageUi,
     action: (StoreDetailActions) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     ItmCard(
         modifier = modifier
@@ -350,30 +350,31 @@ fun StoreOpeningStateEntryCardCompose(
             action(
                 StoreDetailActions.ChangeBottomSheetState(
                     true,
-                    BottomSheetContentType.OPENING_DAYS
-                )
+                    BottomSheetContentType.OPENING_DAYS,
+                ),
             )
-        }
+        },
     ) {
         Row(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .padding(12.dp)
-                .fillMaxWidth()
+                .fillMaxWidth(),
         ) {
             FlowRow(
                 modifier = Modifier.weight(1f),
-                horizontalArrangement = Arrangement.SpaceBetween
+                horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 TextTitle1(
                     labelRes = R.string.store_detail_timeslot_title,
-                    modifier = Modifier.padding(4.dp)
+                    modifier = Modifier.padding(4.dp),
                 )
                 when (state.state) {
                     StoreOpenTillMessageUi.StoreState.CLOSED_WILL_OPEN_SAME_DAY -> {
                         TagLightenError(
-                            text = state.hourMessage, modifier = Modifier.padding(4.dp)
+                            text = state.hourMessage,
+                            modifier = Modifier.padding(4.dp),
                         )
                     }
 
@@ -381,20 +382,21 @@ fun StoreOpeningStateEntryCardCompose(
                         TagLightenError(
                             text =
                             stringResource(id = R.string.store_locator_list_item_store_closed),
-                            modifier = Modifier.padding(4.dp)
+                            modifier = Modifier.padding(4.dp),
                         )
                     }
 
                     StoreOpenTillMessageUi.StoreState.CLOSING_SOON -> {
                         TagLightenWarning(
                             text = stringResource(id = R.string.store_locator_list_item_store_closing_soon),
-                            modifier = Modifier.padding(4.dp)
+                            modifier = Modifier.padding(4.dp),
                         )
                     }
 
                     StoreOpenTillMessageUi.StoreState.OPEN -> {
                         TagLightenPositive(
-                            text = state.hourMessage, modifier = Modifier.padding(4.dp)
+                            text = state.hourMessage,
+                            modifier = Modifier.padding(4.dp),
                         )
                     }
                 }
@@ -403,7 +405,7 @@ fun StoreOpeningStateEntryCardCompose(
                 painter = painterResource(id = R.drawable.chevron_right),
                 tint = Color.Black,
                 contentDescription = null,
-                modifier = Modifier.align(Alignment.CenterVertically)
+                modifier = Modifier.align(Alignment.CenterVertically),
             )
         }
     }
@@ -415,7 +417,7 @@ fun GasStationOpeningStateEntryCardCompose(
     state: GasStationDetailsUi,
     isStation24: Boolean = false,
     onAction: (StoreDetailActions) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     ItmCard(
         modifier = modifier.fillMaxWidth(),
@@ -424,30 +426,30 @@ fun GasStationOpeningStateEntryCardCompose(
             onAction(
                 StoreDetailActions.ChangeBottomSheetState(
                     true,
-                    BottomSheetContentType.GAS_STATION
-                )
+                    BottomSheetContentType.GAS_STATION,
+                ),
             )
-        }
+        },
     ) {
         Row(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .padding(12.dp)
-                .fillMaxWidth()
+                .fillMaxWidth(),
         ) {
             FlowRow(
                 modifier = Modifier.weight(1f),
-                horizontalArrangement = Arrangement.SpaceBetween
+                horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 TextTitle1(
                     labelRes = R.string.store_detail_gas_station_timeslot_title,
-                    modifier = Modifier.padding(4.dp)
+                    modifier = Modifier.padding(4.dp),
                 )
                 if (!state.isOpen) {
                     TagLightenError(
                         text = state.openingMessage?.hourMessage ?: "",
-                        modifier = Modifier.padding(4.dp)
+                        modifier = Modifier.padding(4.dp),
                     )
                 } else {
                     TagLightenPositive(
@@ -456,7 +458,7 @@ fun GasStationOpeningStateEntryCardCompose(
                         } else {
                             state.openingMessage?.hourMessage ?: ""
                         },
-                        modifier = Modifier.padding(4.dp)
+                        modifier = Modifier.padding(4.dp),
                     )
                 }
             }
@@ -464,7 +466,7 @@ fun GasStationOpeningStateEntryCardCompose(
                 painter = painterResource(id = R.drawable.chevron_right),
                 tint = Color.Black,
                 contentDescription = null,
-                modifier = Modifier.align(Alignment.CenterVertically)
+                modifier = Modifier.align(Alignment.CenterVertically),
             )
         }
     }
@@ -473,21 +475,21 @@ fun GasStationOpeningStateEntryCardCompose(
 @Composable
 fun StoreServicesCompose(
     storeGroupedServices: List<Store.ServiceGroup>,
-    onAction: (StoreDetailActions) -> Unit
+    onAction: (StoreDetailActions) -> Unit,
 ) {
     Column(
         Modifier
             .background(ItmColors.white)
             .fillMaxSize()
-            .padding(vertical = 16.dp, horizontal = 24.dp)
+            .padding(vertical = 16.dp, horizontal = 24.dp),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             TextTitle1(
-                labelRes = R.string.store_services_sheet_title
+                labelRes = R.string.store_services_sheet_title,
             )
             ItmTextButton(
                 labelRes = R.string.close_dialog,
@@ -495,10 +497,10 @@ fun StoreServicesCompose(
                     onAction(
                         StoreDetailActions.ChangeBottomSheetState(
                             false,
-                            BottomSheetContentType.STORE_SERVICES
-                        )
+                            BottomSheetContentType.STORE_SERVICES,
+                        ),
                     )
-                }
+                },
             )
         }
         Spacer(modifier = Modifier.height(16.dp))
@@ -517,13 +519,13 @@ fun StoreServicesCompose(
 fun ServiceGroupCompose(
     serviceGroup: Store.ServiceGroup,
     onAction: (StoreDetailActions) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier.fillMaxWidth()
+        modifier.fillMaxWidth(),
     ) {
         SubtitleB(
-            labelString = serviceGroup.title
+            labelString = serviceGroup.title,
         )
         serviceGroup.serviceList.forEach { service ->
             Column {
@@ -533,11 +535,11 @@ fun ServiceGroupCompose(
                     Spacer(modifier = modifier.width(8.dp))
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         TextContentMR(
-                            labelString = service.label
+                            labelString = service.label,
                         )
                         service.description?.let {
                             TextContentSR(
-                                labelString = it
+                                labelString = it,
                             )
                         }
                         service.redirectionUrl?.let {
@@ -546,7 +548,7 @@ fun ServiceGroupCompose(
                                 color = ItmColors.primary,
                                 modifier = modifier.clickable(onClick = {
                                     onAction(StoreDetailActions.RedirectToServiceUrl(it))
-                                })
+                                }),
                             )
                         }
                     }
@@ -561,21 +563,21 @@ fun ServiceGroupCompose(
 @Composable
 fun StoreOpeningDaysCompose(
     storeDetailUiState: StoreDetailUiState,
-    onAction: (StoreDetailActions) -> Unit
+    onAction: (StoreDetailActions) -> Unit,
 ) {
     Column(
         Modifier
             .background(ItmColors.white)
             .fillMaxSize()
-            .padding(vertical = 16.dp, horizontal = 24.dp)
+            .padding(vertical = 16.dp, horizontal = 24.dp),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             TextTitle1(
-                labelRes = R.string.opening_days_sheet_title
+                labelRes = R.string.opening_days_sheet_title,
             )
             ItmTextButton(
                 labelRes = R.string.close_dialog,
@@ -583,10 +585,10 @@ fun StoreOpeningDaysCompose(
                     onAction(
                         StoreDetailActions.ChangeBottomSheetState(
                             false,
-                            BottomSheetContentType.OPENING_DAYS
-                        )
+                            BottomSheetContentType.OPENING_DAYS,
+                        ),
                     )
-                }
+                },
             )
         }
         Spacer(modifier = Modifier.height(16.dp))
@@ -595,14 +597,14 @@ fun StoreOpeningDaysCompose(
                 if (it.isBold) {
                     TextContentMB(
                         labelString = it.day,
-                        modifier = Modifier.defaultMinSize(minWidth = 72.dp)
+                        modifier = Modifier.defaultMinSize(minWidth = 72.dp),
                     )
                     Spacer(modifier = Modifier.width(24.dp))
                     TextContentMB(labelString = it.time)
                 } else {
                     TextContentMR(
                         labelString = it.day,
-                        modifier = Modifier.defaultMinSize(minWidth = 72.dp)
+                        modifier = Modifier.defaultMinSize(minWidth = 72.dp),
                     )
                     Spacer(modifier = Modifier.width(24.dp))
                     TextContentMR(labelString = it.time)
@@ -639,10 +641,10 @@ private fun StoreHeaderInfoPreview() {
                 store = eCommerceStore,
                 storeOpenTillMessageUi = StoreOpenTillMessageUi(
                     StoreOpenTillMessageUi.StoreState.OPEN,
-                    "Ouvert jusqu’à 20H00"
-                )
+                    "Ouvert jusqu’à 20H00",
+                ),
             ),
-            {}
+            {},
         )
     }
 }
@@ -660,17 +662,17 @@ private val eCommerceStore by lazy {
             LatLon(0.0, 0.0),
             "postCode",
             "townLabel",
-            "region"
+            "region",
         ),
         services = listOf(Store.Service("serviceCode", "serviceName")),
         eCommerceServices = listOf(
             Store.ECommerceService(Store.AccessMode.DRIVE),
             Store.ECommerceService(Store.AccessMode.DRIVE24),
             Store.ECommerceService(Store.AccessMode.PICKUP),
-            Store.ECommerceService(Store.AccessMode.SHIPPING)
+            Store.ECommerceService(Store.AccessMode.SHIPPING),
         ),
         openingDays = emptyList(),
         distance = 1,
-        exceptionalDates = emptyList()
+        exceptionalDates = emptyList(),
     )
 }

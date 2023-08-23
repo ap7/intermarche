@@ -61,12 +61,12 @@ class MkpSellerEvaluationsListActivity : BaseActivity(R.layout.generic_activity_
             MonInterTheme {
                 Surface(
                     modifier = Modifier
-                        .fillMaxSize()
+                        .fillMaxSize(),
                 ) {
                     MkpSellerEvaluationListScreen(
                         viewModel = viewModel,
                         globalReview = intent.extras?.getFloat(SELLER_RATING_KEY),
-                        loadMore = viewModel::loadEvaluation
+                        loadMore = viewModel::loadEvaluation,
                     )
                 }
             }
@@ -83,7 +83,7 @@ class MkpSellerEvaluationsListActivity : BaseActivity(R.layout.generic_activity_
 fun MkpSellerEvaluationListScreen(
     viewModel: MkpSellerEvaluationListViewModel,
     globalReview: Float?,
-    loadMore: (() -> Unit)
+    loadMore: (() -> Unit),
 ) {
     val state = viewModel.state.observeAsState()
     when (val value = state.value) {
@@ -103,7 +103,7 @@ fun MkpSellerEvaluationListScreen(
                 isLoading = value is MkpSellerEvaluationListState.Loading,
                 reviews = value.evaluations,
                 globalReview = globalReview,
-                loadMore = loadMore
+                loadMore = loadMore,
             )
         }
     }
@@ -114,21 +114,21 @@ fun MkpSellerReviewsList(
     reviews: List<MkpSellerEvaluation>,
     isLoading: Boolean,
     globalReview: Float?,
-    loadMore: (() -> Unit)
+    loadMore: (() -> Unit),
 ) {
     val listState = rememberLazyListState()
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
             .padding(horizontal = 16.dp),
-        state = listState
+        state = listState,
     ) {
         if (globalReview != null) {
             item {
                 ItmRatingGlobal(
                     rating = globalReview,
                     "($globalReview/5)",
-                    Modifier.padding(16.dp)
+                    Modifier.padding(16.dp),
                 )
             }
             item {
@@ -138,7 +138,7 @@ fun MkpSellerReviewsList(
         itemsIndexed(reviews) { index, item ->
             MkpSellerReviewComposable(
                 item,
-                if (index == 0) Modifier.padding(top = 16.dp) else Modifier.padding(bottom = 8.dp)
+                if (index == 0) Modifier.padding(top = 16.dp) else Modifier.padding(bottom = 8.dp),
             )
         }
         if (isLoading) {
@@ -160,10 +160,10 @@ fun MkpSellerReviewComposable(evaluation: MkpSellerEvaluation, modifier: Modifie
         postDate = evaluation.date?.let {
             stringResource(
                 id = R.string.mkp_seller_date_posted,
-                it
+                it,
             )
         },
         comment = evaluation.comment,
-        modifier = modifier
+        modifier = modifier,
     )
 }

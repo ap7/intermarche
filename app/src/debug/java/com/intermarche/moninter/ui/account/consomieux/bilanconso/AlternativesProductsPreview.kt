@@ -14,7 +14,7 @@ fun previewComposeAlternatesLoading() {
         listProducts = null,
         loading = true,
         listenerRetry = {},
-        listener = listenerCell
+        listener = listenerCell,
     )
 }
 
@@ -26,7 +26,7 @@ fun previewComposeAlternatesError() {
         listProducts = null,
         loading = false,
         listenerRetry = {},
-        listener = listenerCell
+        listener = listenerCell,
     )
 }
 
@@ -38,7 +38,7 @@ fun previewComposeAlternatesLoaded() {
         listProducts = listPreviewCells,
         loading = false,
         listenerRetry = {},
-        listener = listenerCell
+        listener = listenerCell,
     )
 }
 
@@ -50,6 +50,6 @@ fun previewComposeAlternatesEmpty() {
         listProducts = arrayListOf(),
         loading = false,
         listenerRetry = {},
-        listener = listenerCell
+        listener = listenerCell,
     )
 }

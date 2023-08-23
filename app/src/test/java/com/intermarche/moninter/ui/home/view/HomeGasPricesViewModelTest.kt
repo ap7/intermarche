@@ -12,8 +12,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.NoDataAvailableException
 import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_GAS_PRICES_ID
-import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_TYPE
 import com.intermarche.moninter.domain.dynamicui.DynamicUiItem
+import com.intermarche.moninter.domain.dynamicui.DynamicUiType
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.gasstation.GasPrice.Type.E85
 import com.intermarche.moninter.domain.gasstation.GasPrice.Type.GAZOLE
@@ -78,15 +78,16 @@ class HomeGasPricesViewModelTest {
             // Given
             given(
                 getDynamicUiUseCase.getCategoryDynamicUi(
-                    DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME
-                )
+                    DYNAMIC_UI_GAS_PRICES_ID,
+                    DynamicUiType.HOME,
+                ),
             ).willReturn(Single.just(Optional(null)))
 
             // When
             viewModel = HomeGasPricesViewModel(
                 gasStationUseCase,
                 getDynamicUiUseCase,
-                backgroundDispatcher = backgroundDisptacher
+                backgroundDispatcher = backgroundDisptacher,
             )
 
             // Then
@@ -106,8 +107,9 @@ class HomeGasPricesViewModelTest {
             // Given
             given(
                 getDynamicUiUseCase.getCategoryDynamicUi(
-                    DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME
-                )
+                    DYNAMIC_UI_GAS_PRICES_ID,
+                    DynamicUiType.HOME,
+                ),
             ).willReturn(
                 Single.just(
                     Optional(
@@ -119,17 +121,17 @@ class HomeGasPricesViewModelTest {
                             fontSize = 18,
                             textPosition = null,
                             backgroundImage = "BIO.jpg",
-                            gridImage = null
-                        )
-                    )
-                )
+                            gridImage = null,
+                        ),
+                    ),
+                ),
             )
 
             // When
             viewModel = HomeGasPricesViewModel(
                 gasStationUseCase,
                 getDynamicUiUseCase,
-                backgroundDispatcher = backgroundDisptacher
+                backgroundDispatcher = backgroundDisptacher,
             )
 
             // Then
@@ -138,11 +140,13 @@ class HomeGasPricesViewModelTest {
             assertEquals(18, viewModel.textSize.get())
             assertEquals(Color.parseColor("#000000"), viewModel.textColor.get())
             Truth.assertThat(
-                viewModel.imageUrl.get()
+                viewModel.imageUrl.get(),
             ).isEqualTo(
-                if (BuildConfig.FLAVOR == "fr")
+                if (BuildConfig.FLAVOR == "fr") {
                     "${BuildConfig.CDN_URL}mobileAppAssets/BIO.jpg"
-                else "${BuildConfig.CDN_URL}BIO.jpg"
+                } else {
+                    "${BuildConfig.CDN_URL}BIO.jpg"
+                },
             )
         }
     }
@@ -152,8 +156,9 @@ class HomeGasPricesViewModelTest {
         // Given
         given(
             getDynamicUiUseCase.getCategoryDynamicUi(
-                DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME
-            )
+                DYNAMIC_UI_GAS_PRICES_ID,
+                DynamicUiType.HOME,
+            ),
         ).willReturn(Single.just(Optional(null)))
 
         given(gasStationUseCase.getSortedPrices()).willReturn(Result.success(Data().gasPrices))
@@ -161,7 +166,7 @@ class HomeGasPricesViewModelTest {
         // When
         viewModel = HomeGasPricesViewModel(
             gasStationUseCase, getDynamicUiUseCase,
-            backgroundDispatcher = backgroundDisptacher
+            backgroundDispatcher = backgroundDisptacher,
         )
         viewModel.refresh()
 
@@ -176,20 +181,21 @@ class HomeGasPricesViewModelTest {
         // Given
         given(
             getDynamicUiUseCase.getCategoryDynamicUi(
-                DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME
-            )
+                DYNAMIC_UI_GAS_PRICES_ID,
+                DynamicUiType.HOME,
+            ),
         ).willReturn(Single.just(Optional(null)))
 
         given(gasStationUseCase.getSortedPrices()).willReturn(
             Result.failure(
-                NoDataAvailableException()
-            )
+                NoDataAvailableException(),
+            ),
         )
 
         // When
         viewModel = HomeGasPricesViewModel(
             gasStationUseCase, getDynamicUiUseCase,
-            backgroundDispatcher = backgroundDisptacher
+            backgroundDispatcher = backgroundDisptacher,
         )
 
         viewModel.refresh()
@@ -203,8 +209,9 @@ class HomeGasPricesViewModelTest {
         // Given
         given(
             getDynamicUiUseCase.getCategoryDynamicUi(
-                DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME
-            )
+                DYNAMIC_UI_GAS_PRICES_ID,
+                DynamicUiType.HOME,
+            ),
         ).willReturn(Single.just(Optional(null)))
 
         given(gasStationUseCase.getSortedPrices()).willReturn(Result.success(Data().gasPrices))
@@ -213,7 +220,7 @@ class HomeGasPricesViewModelTest {
         // When
         viewModel = HomeGasPricesViewModel(
             gasStationUseCase, getDynamicUiUseCase,
-            backgroundDispatcher = backgroundDisptacher
+            backgroundDispatcher = backgroundDisptacher,
         )
 
         viewModel.refresh()
@@ -227,8 +234,9 @@ class HomeGasPricesViewModelTest {
         // Given
         given(
             getDynamicUiUseCase.getCategoryDynamicUi(
-                DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME
-            )
+                DYNAMIC_UI_GAS_PRICES_ID,
+                DynamicUiType.HOME,
+            ),
         ).willReturn(Single.just(Optional(null)))
         //   given(gasStationUseCase.getSortedPrices()).willReturn(Single.just(Data().gasPrices))
         val order = listOf(GAZOLE, SP95, E85)
@@ -240,7 +248,7 @@ class HomeGasPricesViewModelTest {
         viewModel = HomeGasPricesViewModel(
             gasStationUseCase,
             getDynamicUiUseCase,
-            backgroundDispatcher = backgroundDisptacher
+            backgroundDispatcher = backgroundDisptacher,
         )
 //        viewModel.onResume()
         viewModel.onClickEditOrder(view)
@@ -258,15 +266,16 @@ class HomeGasPricesViewModelTest {
         // Given
         given(
             getDynamicUiUseCase.getCategoryDynamicUi(
-                DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME
-            )
+                DYNAMIC_UI_GAS_PRICES_ID,
+                DynamicUiType.HOME,
+            ),
         ).willReturn(Single.just(Optional(null)))
         given(gasStationUseCase.getSortedPrices()).willReturn(Result.success(Data().gasPrices))
         given(gasStationUseCase.getHours()).willReturn(true)
 
         viewModel = HomeGasPricesViewModel(
             gasStationUseCase, getDynamicUiUseCase,
-            backgroundDispatcher = backgroundDisptacher
+            backgroundDispatcher = backgroundDisptacher,
         )
         val order = listOf(GAZOLE, SP95, E85)
         val context = ApplicationProvider.getApplicationContext<Context>()

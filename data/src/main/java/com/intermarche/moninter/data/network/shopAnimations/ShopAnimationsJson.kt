@@ -5,7 +5,7 @@ import com.google.gson.annotations.SerializedName
 
 @Keep
 data class ShopAnimationsJson(
-    @SerializedName("animations") val animations: List<ShopAnimationJson>?
+    @SerializedName("animations") val animations: List<ShopAnimationJson>?,
 )
 
 @Keep
@@ -18,7 +18,7 @@ data class ShopAnimationJson(
     @SerializedName("images") val images: List<ShopAnimationImageJson>,
     @SerializedName("actions") val actions: List<ShopAnimationActionsJson>?,
     @SerializedName("type") val type: AnimationTypeJson,
-    @SerializedName("animations") val childAnimations: List<ShopAnimationJson>?
+    @SerializedName("animations") val childAnimations: List<ShopAnimationJson>?,
 )
 
 @Keep
@@ -26,13 +26,13 @@ data class ShopAnimationActionsJson(
     @SerializedName("type") val type: ActionTypeJson,
     @SerializedName("typeAction") val typeActionUrl: ActionTypeUrlJson?,
     @SerializedName("valeur") val value: String,
-    @SerializedName("texte") val text: String?
+    @SerializedName("texte") val text: String?,
 )
 
 @Keep
 data class ShopAnimationImageJson(
     @SerializedName("url") val url: String,
-    @SerializedName("type") val type: ImageTypeJson
+    @SerializedName("type") val type: ImageTypeJson,
 )
 
 @Keep
@@ -41,7 +41,7 @@ enum class ImageTypeJson {
     BACKGROUND,
 
     @SerializedName("FOREGROUND")
-    FOREGROUND
+    FOREGROUND,
 }
 
 @Keep
@@ -50,7 +50,7 @@ enum class ActionTypeJson {
     SHOP,
 
     @SerializedName("HTTP")
-    URL
+    URL,
 }
 
 @Keep
@@ -59,7 +59,7 @@ enum class ActionTypeUrlJson {
     LANDING_PAGE,
 
     @SerializedName("REGLEMENT")
-    JACKPOT_URL
+    JACKPOT_URL,
 }
 
 @Keep
@@ -71,5 +71,5 @@ enum class AnimationTypeJson {
     CONTENT,
 
     @SerializedName("JEUX_CONCOURS")
-    JACKPOT
+    JACKPOT,
 }

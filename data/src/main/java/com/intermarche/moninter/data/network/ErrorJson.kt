@@ -8,13 +8,13 @@ import java.util.regex.Pattern
 data class ErrorJson(
     @SerializedName("code") val code: String?,
     @SerializedName("message") val message: String?,
-    @SerializedName("errors") val errors: List<ErrorUnitJson>? = emptyList()
+    @SerializedName("errors") val errors: List<ErrorUnitJson>? = emptyList(),
 )
 
 @Keep
 data class ErrorUnitJson(
     @SerializedName("code") val code: String?,
-    @SerializedName("message") val message: String?
+    @SerializedName("message") val message: String?,
 )
 
 /**

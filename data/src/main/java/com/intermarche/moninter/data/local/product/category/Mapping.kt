@@ -16,7 +16,7 @@ fun ProductCategoryEntity.toCategory() = ProductCategory(
     isPresentAlcoholProduct = isPresentAlcoholProduct,
     imageSquareUrl = imageSquareUrl,
     shopId = shopId,
-    contributionTiles = contributionTiles.toDomain()
+    contributionTiles = contributionTiles.toDomain(),
 )
 
 fun Iterable<ContributionTileJson>?.toDomain(): List<ContributionTile> =
@@ -34,12 +34,12 @@ internal fun ProductCategoryJson.toEntity(order: Int, parentId: Int? = null) =
         isPresentAlcoholProduct = isPresentAlcoholProduct ?: false,
         imageSquareUrl = getImageSquareUrl(),
         shopId = shopId,
-        contributionTiles = contributionTiles
+        contributionTiles = contributionTiles,
     )
 
 internal fun Iterable<ProductCategoryJson>.toEntities(
     parentId: Int? = null,
-    destination: MutableList<ProductCategoryEntity> = mutableListOf()
+    destination: MutableList<ProductCategoryEntity> = mutableListOf(),
 ): List<ProductCategoryEntity> =
     destination.also { destination ->
         var order = 0

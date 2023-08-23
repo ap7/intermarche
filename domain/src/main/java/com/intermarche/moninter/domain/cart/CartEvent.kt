@@ -22,7 +22,7 @@ data class CartEvent(
     val catalog: CatalogType? = null,
     val sellerId: String? = null,
     val lastQuantity: Int? = null,
-    val sponsorshipTag: String? = null
+    val sponsorshipTag: String? = null,
 )
 
 @Keep
@@ -41,7 +41,7 @@ val defaultCatalogType by lazy {
     } else {
         listOf(
             CatalogType.PDV,
-            CatalogType.MKP
+            CatalogType.MKP,
         )
     }
 }

@@ -14,7 +14,7 @@ class SignOutUseCase(
     private val onlinePreferences: OnlinePreferences,
     private val userSession: UserSession,
     private val syncAccountInteractor: SyncAccountInteractor,
-    private val loyaltyRepository: LoyaltyRepository
+    private val loyaltyRepository: LoyaltyRepository,
 ) {
 
     fun doSignOut(): Single<SignOutInfos> {
@@ -25,13 +25,15 @@ class SignOutUseCase(
             syncAccountInteractor.reinitCache()
             Pair(rcId, loyaltyId)
         }.flatMap { (rcId, loyaltyId) ->
-            if (loyaltyId != null)
+            if (loyaltyId != null) {
                 loyaltyRepository.getLoyaltyInfos(
                     loyaltyIdentifiers = loyaltyId,
                     forceLoad = false,
-                    withCacheFallBack = true
+                    withCacheFallBack = true,
                 ).map { SignOutInfos(rcId, it.infos?.stickersBalances) }
-            else Single.just(SignOutInfos(rcId, null))
+            } else {
+                Single.just(SignOutInfos(rcId, null))
+            }
         }
     }
 
@@ -45,5 +47,5 @@ class SignOutUseCase(
 
 data class SignOutInfos(
     val rcId: String? = null,
-    val stickersBalances: List<StickersBalance>? = null
+    val stickersBalances: List<StickersBalance>? = null,
 )

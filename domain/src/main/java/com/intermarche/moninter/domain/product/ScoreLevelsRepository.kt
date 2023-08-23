@@ -9,9 +9,9 @@ interface ScoreLevelsRepository {
     fun getScoreNutritionInitLevel(): Single<List<ScoreNutritionLevel>>
     fun getScoreAdditiveLevel(): Single<List<ScoreAdditiveLevel>>
     fun getQualificationsInnit(): Single<List<QualityLabel>>
-    fun getLabelsByKey(keys: IntArray, sortTypeLabels: SORT_TYPE_LABELS): Single<List<QualityLabel>>
+    fun getLabelsByKey(keys: IntArray, sortTypeLabels: SortTypeLabels): Single<List<QualityLabel>>
 }
 
-enum class SORT_TYPE_LABELS {
+enum class SortTypeLabels {
     ORDER, ALPHABETIC
 }

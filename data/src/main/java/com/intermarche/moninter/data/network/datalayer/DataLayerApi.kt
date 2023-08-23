@@ -7,6 +7,6 @@ interface DataLayerApi {
     @GET("data-layer/v1/principal")
     suspend fun getDataLayerUser(
         @Query("pdv") pdvId: String,
-        @Query("userId") userId: String?
+        @Query("userId") userId: String?,
     ): DataLayerJson
 }

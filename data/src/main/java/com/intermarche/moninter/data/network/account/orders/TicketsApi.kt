@@ -14,13 +14,13 @@ interface TicketsApi {
     @POST("consommateur/v1/customers/{customerId}/transactions")
     suspend fun getTickets(
         @Path("customerId") userId: String,
-        @Body requestJson: TicketsRequestJson
+        @Body requestJson: TicketsRequestJson,
     ): Response<TicketsResponseJson>
 
     @GET("consommateur/v1/customers/{customerId}/transactions/{transactionId}")
     suspend fun getTicketDetails(
         @Path("customerId") userId: String,
-        @Path("transactionId") transactionId: String
+        @Path("transactionId") transactionId: String,
     ): Response<TicketDetailResponseJson>
 
     @Headers("accept:application/pdf")
@@ -28,6 +28,6 @@ interface TicketsApi {
     @GET("consommateur/v1/customers/{customerId}/receipts/{receiptId}")
     suspend fun getReceiptUrl(
         @Path("customerId") userId: String,
-        @Path("receiptId") receiptId: String
+        @Path("receiptId") receiptId: String,
     ): Response<ResponseBody>
 }

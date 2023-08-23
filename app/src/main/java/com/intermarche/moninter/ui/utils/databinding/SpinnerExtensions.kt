@@ -22,7 +22,7 @@ fun setPossibleValues(view: Spinner, possibleValues: List<Pair<Any, String>>) {
 fun bindSpinnerData(
     view: Spinner,
     newSelectedValue: Any?,
-    changeListener: InverseBindingListener?
+    changeListener: InverseBindingListener?,
 ) {
     view.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
         override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {

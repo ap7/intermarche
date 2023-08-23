@@ -16,7 +16,7 @@ class TagDebugPagerAdapter(val context: Context, val debuggers: List<TagDebug<ou
         return RecyclerView(context).apply {
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.MATCH_PARENT
+                ViewGroup.LayoutParams.MATCH_PARENT,
             )
             autobind(
                 this,
@@ -33,14 +33,14 @@ class TagDebugPagerAdapter(val context: Context, val debuggers: List<TagDebug<ou
                                         TagDebugDetailActivity.createIntent(
                                             context,
                                             tagValue.second,
-                                            tagValue.first
-                                        )
+                                            tagValue.first,
+                                        ),
                                     )
                                 }
-                            }
+                            },
                         )
                     },
-                null, null, null, null, null, null, null, null, null
+                null, null, null, null, null, null, null, null, null,
             )
         }.also {
             container.addView(it)

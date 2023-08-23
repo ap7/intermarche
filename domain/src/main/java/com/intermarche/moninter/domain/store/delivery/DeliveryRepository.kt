@@ -6,6 +6,6 @@ import com.intermarche.moninter.domain.store.CityEligibility
 fun interface DeliveryRepository {
     suspend fun getAddressesEligibility(
         storeId: String,
-        addresses: List<UserAddress>
+        addresses: List<UserAddress>,
     ): Result<List<CityEligibility>>
 }

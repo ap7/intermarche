@@ -30,7 +30,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.State as UiState
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
@@ -39,11 +38,12 @@ import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.ui.toState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import com.intermarche.moninter.ui.State as UiState
 
 @Composable
 fun LegalNoticeCompose(
     uiStateFlow: StateFlow<UiState<List<LegalNoticeItem>>>,
-    actionListener: (LegalNoticeAction) -> Unit = {}
+    actionListener: (LegalNoticeAction) -> Unit = {},
 ) {
     val uiData: State<UiState<List<LegalNoticeItem>>> = uiStateFlow.collectAsStateWithLifecycle()
     MonInterTheme {
@@ -57,17 +57,17 @@ fun LegalNoticeCompose(
 @Composable
 fun LegalNoticeContent(
     legalNoticeItems: List<LegalNoticeItem>,
-    actionListener: (LegalNoticeAction) -> Unit
+    actionListener: (LegalNoticeAction) -> Unit,
 ) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(ItmColors.blueGrey)
+            .background(ItmColors.blueGrey),
     ) {
         Column(
             modifier = Modifier
                 .weight(1F, true)
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(rememberScrollState()),
         ) {
             legalNoticeItems.forEach { entry ->
                 LegalNoticeItemContent(icon = entry.icon, title = entry.title) {
@@ -82,7 +82,7 @@ fun LegalNoticeContent(
 fun LegalNoticeItemContent(
     @DrawableRes icon: Int,
     @StringRes title: Int,
-    onClick: (() -> Unit) = {}
+    onClick: (() -> Unit) = {},
 ) {
     ItmCard(
         modifier = Modifier
@@ -91,22 +91,22 @@ fun LegalNoticeItemContent(
             .defaultMinSize(minHeight = 124.dp)
             .padding(top = 24.dp, start = 24.dp, end = 24.dp),
         withElevation = true,
-        onClick = onClick
+        onClick = onClick,
     ) {
         Column(
             modifier = Modifier.padding(vertical = 16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             val titleText = stringResource(title)
             Box(
                 modifier = Modifier
                     .size(40.dp)
-                    .background(color = ItmColors.grey50, shape = CircleShape)
+                    .background(color = ItmColors.grey50, shape = CircleShape),
             ) {
                 Image(
                     painter = painterResource(id = icon),
                     contentDescription = titleText,
-                    modifier = Modifier.align(Alignment.Center)
+                    modifier = Modifier.align(Alignment.Center),
                 )
             }
             Text(
@@ -116,7 +116,7 @@ fun LegalNoticeItemContent(
                 textAlign = TextAlign.Center,
                 fontSize = 18.sp,
                 maxLines = 2,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
             )
         }
     }
@@ -128,7 +128,7 @@ fun PreviewLegalNoticeItem() {
     MonInterTheme {
         LegalNoticeItemContent(
             icon = R.drawable.ic_account_legal_notice_fidelity_card,
-            title = R.string.account_legal_notice_cgu_fid_title
+            title = R.string.account_legal_notice_cgu_fid_title,
         )
     }
 }
@@ -148,8 +148,8 @@ fun PreviewLegalNoticeContentCompose() {
             title = R.string.account_legal_notice_cgv_title,
             action = LegalNoticeAction.NavigateToWebTab(
                 "",
-                LegalNoticeAction.WebLegalNoticeType.ITM
-            )
+                LegalNoticeAction.WebLegalNoticeType.ITM,
+            ),
         )
     }.let {
         LegalNoticeCompose(MutableStateFlow(it.toState()))

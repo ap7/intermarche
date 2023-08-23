@@ -18,18 +18,18 @@ val intermarcheFont = FontFamily(
     Font(R.font.intermarche_regular, FontWeight.Normal),
     Font(R.font.intermarche_bold, FontWeight.Bold),
     Font(R.font.intermarche_heavy_italic, FontWeight.ExtraBold, FontStyle.Italic),
-    Font(R.font.intermarche_heavy, FontWeight.ExtraBold)
+    Font(R.font.intermarche_heavy, FontWeight.ExtraBold),
 )
 
 val opensansFont = FontFamily(
     Font(R.font.opensans_regular, FontWeight.Normal),
     Font(R.font.opensans_semibold, FontWeight.SemiBold),
-    Font(R.font.opensans_bold, FontWeight.Bold)
+    Font(R.font.opensans_bold, FontWeight.Bold),
 )
 
 val opensansFontCondensed by lazy {
     FontFamily(
-        Font(R.font.opensans_condensed_light, FontWeight.Light)
+        Font(R.font.opensans_condensed_light, FontWeight.Light),
     )
 }
 
@@ -50,14 +50,14 @@ val itmThemeColorScheme = lightColorScheme(
     outline = ItmColors.outline,
     background = ItmColors.white,
     surfaceTint = ItmColors.white,
-    surfaceVariant = ItmColors.white
+    surfaceVariant = ItmColors.white,
 )
 val itmloyaltyThemeColorScheme =
     itmThemeColorScheme.copy(
         background = ItmColors.loyaltyColor,
         onBackground = ItmColors.white,
         surface = ItmColors.loyaltyColor,
-        onSurfaceVariant = ItmColors.white
+        onSurfaceVariant = ItmColors.white,
     )
 
 val itmThemeTypography = androidx.compose.material3.Typography(
@@ -72,22 +72,22 @@ val itmThemeTypography = androidx.compose.material3.Typography(
     labelLarge = TextStyle(
         fontFamily = opensansFont,
         fontWeight = FontWeight.Bold,
-        fontSize = 13.sp
+        fontSize = 13.sp,
     ),
     titleLarge = TextStyle(
         fontFamily = intermarcheFont,
         fontWeight = FontWeight.Bold,
         fontSize = 16.sp,
-        lineHeight = 19.2.sp
+        lineHeight = 19.2.sp,
     ),
     titleMedium = ItmTextStyles.contentLR,
-    bodySmall = ItmTextStyles.contentSR
+    bodySmall = ItmTextStyles.contentSR,
 )
 
 val itmThemeShapes = Shapes(
     extraSmall = RoundedCornerShape(8.dp),
     small = RoundedCornerShape(4.dp),
-    medium = RoundedCornerShape(16.dp)
+    medium = RoundedCornerShape(16.dp),
 )
 
 @Composable
@@ -96,7 +96,7 @@ fun MonInterTheme(content: @Composable () -> Unit) {
         colorScheme = itmThemeColorScheme,
         typography = itmThemeTypography,
         content = content,
-        shapes = itmThemeShapes
+        shapes = itmThemeShapes,
     )
 }
 
@@ -106,6 +106,6 @@ fun ItmLoyaltyTheme(content: @Composable () -> Unit) {
         colorScheme = itmloyaltyThemeColorScheme,
         typography = itmThemeTypography,
         content = content,
-        shapes = itmThemeShapes
+        shapes = itmThemeShapes,
     )
 }

@@ -25,7 +25,9 @@ class GetRemotePilotPdvUseCase {
                             userLocalStoreRepository.getLocalStore()?.id in it
                         }
                         .onErrorReturn { false }
-                } else Single.just(true)
+                } else {
+                    Single.just(true)
+                }
             } else {
                 Single.just(false)
             }

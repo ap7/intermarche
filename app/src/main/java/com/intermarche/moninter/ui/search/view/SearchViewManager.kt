@@ -47,7 +47,7 @@ class SearchViewManager(
     private val coroutineScope: CoroutineScope,
     luckyCartClickListener: ProductListAdapter.LuckyCartClickListener?,
     private val lifecycle: Lifecycle,
-    private val listener: (CellProductActions, CellProductModel) -> Unit
+    private val listener: (CellProductActions, CellProductModel) -> Unit,
 ) {
 
     private val completionLayout by rootView.bindView<RecyclerView>(R.id.search_completion_layout)
@@ -77,7 +77,7 @@ class SearchViewManager(
             luckyCartClickListener = luckyCartClickListener,
             isInSearch = true,
             listener = listener,
-            lifecycle = lifecycle
+            lifecycle = lifecycle,
         )
     }
 
@@ -113,13 +113,13 @@ class SearchViewManager(
                             if (currentQuery.isNotBlank()) {
                                 tagManager.tagEvent(
                                     appellant = INTERACTION_BUTTON_SEE_ALL_RESULT_SEARCH,
-                                    eventLabel = inputText
+                                    eventLabel = inputText,
                                 )
                                 setQuery(currentQuery)
                             }
                         },
                         label = LocalContext.current.getString(R.string.see_all_products_fab_cta),
-                        icon = null
+                        icon = null,
                     )
                 }
             }
@@ -179,14 +179,14 @@ class SearchViewManager(
         items: List<CellProductModel>,
         containsAlcoholBanner: Boolean,
         shouldResetRecyclerViewPosition: Boolean = false,
-        forceUpdate: Boolean = false
+        forceUpdate: Boolean = false,
     ) {
         productListViewManager.setData(
             selectedFilters = selectedFilters,
             items = items,
             containsAlcoholBanner = containsAlcoholBanner,
             shouldResetRecyclerViewPosition,
-            forceUpdate = forceUpdate
+            forceUpdate = forceUpdate,
         )
     }
 
@@ -225,7 +225,7 @@ data class SearchToolBarUiState(
     val isEcommerceAvailable: Boolean = true,
     val searchTerms: String = "",
     val requestFocus: Boolean = true,
-    val currentSearchInput: String = ""
+    val currentSearchInput: String = "",
 )
 
 sealed class SearchEvent

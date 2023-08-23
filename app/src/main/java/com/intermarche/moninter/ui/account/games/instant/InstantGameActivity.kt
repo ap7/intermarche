@@ -40,8 +40,8 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.webViewIntent
-import javax.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compose) {
 
@@ -54,7 +54,7 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
     private val viewModel by viewModels<InstantGameViewModel> { viewModelFactory }
 
     private val receiptCodeLauncher = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
+        ActivityResultContracts.StartActivityForResult(),
     ) { result: ActivityResult ->
         if (result.resultCode == RESULT_OK && result.data?.hasExtra(EXTRA_BARCODE) == true) {
             result.data?.let {
@@ -80,7 +80,7 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
         }
 
     private val webviewLauncher = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
+        ActivityResultContracts.StartActivityForResult(),
     ) { _: ActivityResult ->
         viewModel.displayReward()
     }
@@ -91,15 +91,15 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
                 receiptCodeLauncher.launch(
                     SimpleBarCodeScannerActivity.createIntent(
                         this,
-                        getString(R.string.games_instant_title)
-                    )
+                        getString(R.string.games_instant_title),
+                    ),
                 )
             }
 
             is InstantGameAction.ValidateReceipt -> {
                 tagManager.tagEvent(
                     INTERACTION_INSTANT_GAME_NO_CARD,
-                    if (it.fromScan) "scan" else "manuel"
+                    if (it.fromScan) "scan" else "manuel",
                 )
                 viewModel.sendReceiptNumber()
             }
@@ -116,8 +116,11 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
             InstantGameAction.AddCardToAccount -> {
                 tagManager.tagEvent(
                     INTERACTION_INSTANT_GAME_CARD_CREATED,
-                    if (viewModel.getSelectedChoice() is UiLoyaltyChoiceState.AttachCardOption)
-                        "1" else "2"
+                    if (viewModel.getSelectedChoice() is UiLoyaltyChoiceState.AttachCardOption) {
+                        "1"
+                    } else {
+                        "2"
+                    },
                 )
                 viewModel.createCard()
             }
@@ -158,8 +161,8 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
                 cardScannerLauncher.launch(
                     SimpleBarCodeScannerActivity.createIntent(
                         this,
-                        null
-                    )
+                        null,
+                    ),
                 )
             }
 
@@ -167,8 +170,8 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
                 tosLauncher.launch(
                     LoyaltyTosActivity.createIntent(
                         source = this,
-                        withResult = true
-                    )
+                        withResult = true,
+                    ),
                 )
             }
 
@@ -193,7 +196,7 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
                     viewModel.observeState().collectAsStateWithLifecycle().value,
                     viewModel.getGameCardState().collectAsStateWithLifecycle().value,
                     gamesAction,
-                    eventCard
+                    eventCard,
                 )
             }
         }
@@ -208,7 +211,7 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
             lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.urlRedirection.collect {
                     webviewLauncher.launch(
-                        webViewIntent(it, R.string.games_instant_title, INSTANT_GAME_OVERRIDER)
+                        webViewIntent(it, R.string.games_instant_title, INSTANT_GAME_OVERRIDER),
                     )
                 }
             }
@@ -225,7 +228,9 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
         return if (item.itemId == android.R.id.home) {
             onBackPressed()
             true
-        } else return super.onOptionsItemSelected(item)
+        } else {
+            return super.onOptionsItemSelected(item)
+        }
     }
 }
 
@@ -252,12 +257,12 @@ data class InstantGameUiState(
     val playLoading: Boolean = false,
     val playError: Boolean = false,
     val winnerStatus: Boolean = false,
-    val hideRewardCard: Boolean = false
+    val hideRewardCard: Boolean = false,
 )
 
 data class InstantGameInputInfos(
     val receiptValue: String = "",
-    val inputError: InstantGameInputError = InstantGameInputError.SIZE
+    val inputError: InstantGameInputError = InstantGameInputError.SIZE,
 ) {
     fun hasInputErrorMessage() = inputError == InstantGameInputError.API
 
@@ -274,5 +279,5 @@ enum class InstantGameType {
 enum class InstantGameInputError {
     NONE,
     SIZE,
-    API
+    API,
 }

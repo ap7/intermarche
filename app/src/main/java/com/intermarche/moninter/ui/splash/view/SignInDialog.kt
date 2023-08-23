@@ -23,9 +23,9 @@ import com.intermarche.moninter.ui.shared.entities.parcelable
 import com.intermarche.moninter.ui.shared.viewmodel.LoaderAutobindedViewModel
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.injector
-import javax.inject.Inject
 import kotlinx.coroutines.launch
 import kotlinx.parcelize.Parcelize
+import javax.inject.Inject
 
 class SignInDialog : DialogFragment() {
 
@@ -43,21 +43,21 @@ class SignInDialog : DialogFragment() {
     }
 
     private val itmConnectLauncherContract = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
+        ActivityResultContracts.StartActivityForResult(),
     ) {
         when (it.resultCode) {
             Activity.RESULT_CANCELED -> dismiss()
             Activity.RESULT_OK -> {
                 val isSocialLoginSuccess = it?.data?.hasExtra(
-                    SocialAccountCompletionActivity.FINISH_SOCIAL_ACCOUNT_COMPLETION_SUCCESS
+                    SocialAccountCompletionActivity.FINISH_SOCIAL_ACCOUNT_COMPLETION_SUCCESS,
                 ) == true
                 val provider = when (val value = loginProvider) {
                     is LoginProvider.Apple -> value.copy(
-                        isAccountIncompleteCompletion = isSocialLoginSuccess
+                        isAccountIncompleteCompletion = isSocialLoginSuccess,
                     )
 
                     is LoginProvider.Google -> value.copy(
-                        isAccountIncompleteCompletion = isSocialLoginSuccess
+                        isAccountIncompleteCompletion = isSocialLoginSuccess,
                     )
 
                     is LoginProvider.ITM -> value
@@ -86,7 +86,7 @@ class SignInDialog : DialogFragment() {
         requiredArguments {
             loginProvider = parcelable(LOGIN_PROVIDER_KEY) ?: LoginProvider.ITM()
             itmConnectLauncherContract.launch(
-                ItmConnectActivity.createIntent(requireActivity(), loginProvider)
+                ItmConnectActivity.createIntent(requireActivity(), loginProvider),
             )
         }
     }
@@ -103,7 +103,7 @@ class SignInDialog : DialogFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         val contextThemeWrapper =
             ContextThemeWrapper(activity, R.style.AppTheme)
@@ -136,7 +136,7 @@ sealed class LoginProvider(open val trackingLabel: String, open val isActivated:
     data class Google(
         val isAccountIncompleteCompletion: Boolean = false,
         override val trackingLabel: String = "google",
-        override val isActivated: Boolean = FeatureFlippingConfig.isSocialLoginWithGoogleEnabled()
+        override val isActivated: Boolean = FeatureFlippingConfig.isSocialLoginWithGoogleEnabled(),
     ) : LoginProvider(trackingLabel, isActivated)
 
     @Keep
@@ -144,6 +144,6 @@ sealed class LoginProvider(open val trackingLabel: String, open val isActivated:
     data class Apple(
         val isAccountIncompleteCompletion: Boolean = false,
         override val trackingLabel: String = "apple",
-        override val isActivated: Boolean = FeatureFlippingConfig.isSocialLoginWithAppleEnabled()
+        override val isActivated: Boolean = FeatureFlippingConfig.isSocialLoginWithAppleEnabled(),
     ) : LoginProvider(trackingLabel, isActivated)
 }

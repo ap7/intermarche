@@ -34,9 +34,9 @@ object Data {
         delivery = SynchronizedItems.Delivery(
             catalog = SynchronizedItems.CartType.PDV,
             timeSlots = deliveryMethods,
-            packages = null
+            packages = null,
         ),
-        volume = 0.0
+        volume = 0.0,
     )
 
     val seller = SynchronizedItems.CartSeller(id = "1", name = "Boutique de test", amount = 1000.0)
@@ -44,14 +44,14 @@ object Data {
     val shippingType = SynchronizedItems.Delivery.Package.ShippingType(
         type = ShippingTypeEnum.RETPDV,
         price = 10.0,
-        name = "Retrait Pdv"
+        name = "Retrait Pdv",
     )
     val packageItem = SynchronizedItems.Delivery.Package.PackageItem(
         id = "1",
         amount = 100.0,
         quantity = 2,
         catalog = SynchronizedItems.CartType.MKP,
-        unitPrice = "100.0"
+        unitPrice = "100.0",
     )
 
     val pkg = SynchronizedItems.Delivery.Package(
@@ -59,9 +59,9 @@ object Data {
         pickedShippingType = null,
         allowedShippingTypes = listOf(
             shippingType,
-            shippingType.copy(type = ShippingTypeEnum.EXP)
+            shippingType.copy(type = ShippingTypeEnum.EXP),
         ),
-        items = listOf(packageItem)
+        items = listOf(packageItem),
     )
 
     val deliveries = Deliveries(
@@ -70,12 +70,12 @@ object Data {
         valuations = SynchronizedItems.Valorization(
             totalDiscount = 1.0,
             totalLoyaltyCardBenefit = 0.0,
-            collectors = emptyList()
+            collectors = emptyList(),
         ),
         itmDeliveryMethods = deliveryMethods,
         mkpDeliveries = null,
         conflict = null,
-        synchronizeDateTime = ZonedDateTime.now(ZoneId.of("Europe/Paris"))
+        synchronizeDateTime = ZonedDateTime.now(ZoneId.of("Europe/Paris")),
     )
 
     val filledSynchronizedItems = SynchronizedItems.FilledSynchronizedItems(
@@ -87,7 +87,7 @@ object Data {
         amount = 0.0,
         itemsCount = 0,
         animations = emptyList(),
-        carts = listOf(itmCart)
+        carts = listOf(itmCart),
     )
 
     val checkoutData = CheckoutData(deliveries = deliveries)
@@ -105,7 +105,7 @@ object Data {
         usageDate = null,
         endDate = now().plusDays(1),
         motive = "motive",
-        status = CouponStatus.ACTIVE
+        status = CouponStatus.ACTIVE,
     )
 
     val storeCoupon = StoreCoupons(
@@ -114,7 +114,7 @@ object Data {
         cityName = "CityName",
         vocation = "vocation",
         coupons = listOf(coupon),
-        expiration = now().plusDays(1)
+        expiration = now().plusDays(1),
     )
 
     val loyaltyState = LoyaltyState(
@@ -128,8 +128,8 @@ object Data {
             "Encore 2 visites !",
             LoyaltyState.BalanceReset(1, LocalDate.now(), LocalDate.now().plusDays(1)),
             true,
-            emptyList()
+            emptyList(),
         ),
-        status = LoyaltyState.Status.OK
+        status = LoyaltyState.Status.OK,
     )
 }

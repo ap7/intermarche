@@ -32,10 +32,10 @@ class AccountCredentialsInfosActivity :
             AccountCredentialsInfosScreenCompose(viewModel.uiState) { action ->
                 when (action) {
                     AccountCredentialInfosAction.NavigateToChangeMail -> goTo(
-                        AccountChangeMailActivity.createIntent(this)
+                        AccountChangeMailActivity.createIntent(this),
                     )
                     AccountCredentialInfosAction.NavigateToChangePassword -> goTo(
-                        AccountChangePasswordActivity.createIntent(this)
+                        AccountChangePasswordActivity.createIntent(this),
                     )
                 }
             }

@@ -14,11 +14,15 @@ import io.reactivex.disposables.CompositeDisposable
 
 class InnitExplanationViewModelFactory(private val scoreLevelsRepository: ScoreLevelsRepository) {
     fun supply(nutrition: Boolean, customScore: Boolean, bilanConso: Boolean) =
-        if (!nutrition) ScoreInnitExplanationViewModel(
-            scoreLevelsRepository,
-            customScore,
-            bilanConso
-        ) else NutritionInnitExplanationViewModel(scoreLevelsRepository)
+        if (!nutrition) {
+            ScoreInnitExplanationViewModel(
+                scoreLevelsRepository,
+                customScore,
+                bilanConso,
+            )
+        } else {
+            NutritionInnitExplanationViewModel(scoreLevelsRepository)
+        }
 }
 
 abstract class InnitExplanationViewModel(private val scoreLevelsRepository: ScoreLevelsRepository) :
@@ -38,7 +42,7 @@ abstract class InnitExplanationViewModel(private val scoreLevelsRepository: Scor
 class ScoreInnitExplanationViewModel(
     private val scoreLevelsRepository: ScoreLevelsRepository,
     val customScore: Boolean,
-    val bilanConso: Boolean = false
+    val bilanConso: Boolean = false,
 ) : InnitExplanationViewModel(scoreLevelsRepository) {
     val levels: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
 
@@ -59,7 +63,7 @@ class ScoreInnitExplanationViewModel(
                     if (customScore && it.isAvoidableLevel()) {
                         ScoreInnitExplanationLevelAvoidViewHolder(
                             color = Color.parseColor(it.color),
-                            label = it.labelHeader ?: ""
+                            label = it.labelHeader ?: "",
                         )
                     } else {
                         ScoreInnitExplanationLevelViewModel(
@@ -67,7 +71,7 @@ class ScoreInnitExplanationViewModel(
                             it.max.toString(),
                             color = Color.parseColor(it.color),
                             label = it.labelHeader
-                                ?: ""
+                                ?: "",
                         )
                     }
                 }
@@ -77,7 +81,7 @@ class ScoreInnitExplanationViewModel(
                 .subscribe({
                     levels.add(it)
                 }, {
-                })
+                }),
         )
     }
 
@@ -112,14 +116,14 @@ class NutritionInnitExplanationViewModel(private val scoreLevelsRepository: Scor
                         Color.parseColor(it.color),
                         it.labelHeader
                             ?: "",
-                        it.labelDescription ?: ""
+                        it.labelDescription ?: "",
                     )
                 }
                 .doOnSubscribe { levels.clear() }
                 .subscribe({
                     levels.add(it)
                 }, {
-                })
+                }),
         )
     }
 }
@@ -130,14 +134,14 @@ class ScoreInnitExplanationLevelViewModel(
     val label: String,
     val color: Int,
     override val layout: Int = R.layout.score_level_explanation_item,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel
 
 class ScoreInnitExplanationLevelAvoidViewHolder(
     val color: Int,
     val label: String,
     override val layout: Int = R.layout.score_level_explanation_avoid_item,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel
 
 class NutritionInnitExplanationLevelViewModel(
@@ -145,5 +149,5 @@ class NutritionInnitExplanationLevelViewModel(
     val label: String,
     val description: String,
     override val layout: Int = R.layout.nutrition_level_explanation_item,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel

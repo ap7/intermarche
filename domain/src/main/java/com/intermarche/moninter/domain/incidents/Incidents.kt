@@ -6,7 +6,7 @@ import androidx.annotation.Keep
 data class Incident(
     val frequency: IncidentsFrequency,
     val incidentsType: IncidentsType,
-    val statusIncidents: StatusIncidents
+    val statusIncidents: StatusIncidents,
 )
 
 @Keep
@@ -21,7 +21,7 @@ enum class StatusIncidents(val key: String) {
 
 @Keep
 enum class IncidentsType(val key: String) {
-    PEL("PEL")
+    PEL("PEL"),
 }
 
 @Keep
@@ -30,7 +30,7 @@ data class GlobalIncident(
     val id: String,
     val title: String?,
     val severity: GlobalIncidentSeverity,
-    val specificStores: List<String>? = emptyList()
+    val specificStores: List<String>? = emptyList(),
 )
 
 enum class GlobalIncidentSeverity {

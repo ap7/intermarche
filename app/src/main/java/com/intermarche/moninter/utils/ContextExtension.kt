@@ -127,7 +127,7 @@ fun Activity.goTo(intent: Intent, requestCode: Int) {
 
 @Deprecated(
     replaceWith = ReplaceWith("ActivityResultContract"),
-    message = "Use android registerForActivityResult"
+    message = "Use android registerForActivityResult",
 )
 fun Fragment.goTo(intent: Intent, requestCode: Int) {
     startActivityForResult(intent, requestCode)
@@ -182,19 +182,19 @@ fun Activity.displaySnackbar(
     duration: Int = Snackbar.LENGTH_SHORT,
     snackbarType: SnackbarType = SnackbarType.NORMAL,
     view: View? = null,
-    action: ((Snackbar) -> Unit)? = null
+    action: ((Snackbar) -> Unit)? = null,
 ): Snackbar {
     val messageWithFont = buildCharSequence(
         messageString,
         messageRes,
-        messageCharSequence
+        messageCharSequence,
     ).let {
         val spannable = it.toSpannable()
         spannable.setSpan(
             FontProvider.FontType.OPENSANS,
             0,
             it.length,
-            Spannable.SPAN_INCLUSIVE_INCLUSIVE
+            Spannable.SPAN_INCLUSIVE_INCLUSIVE,
         )
         spannable
     }
@@ -207,13 +207,13 @@ fun Activity.displaySnackbar(
     return Snackbar.make(contentView, messageWithFont, duration)
         .apply {
             if (action != null && (
-                actionLabelString != null ||
-                    actionLabelRes != null ||
-                    actionLabelCharSequence != null
-                )
+                    actionLabelString != null ||
+                        actionLabelRes != null ||
+                        actionLabelCharSequence != null
+                    )
             ) {
                 setAction(
-                    buildCharSequence(actionLabelString, actionLabelRes, actionLabelCharSequence)
+                    buildCharSequence(actionLabelString, actionLabelRes, actionLabelCharSequence),
                 ) { action(this) }
             }
             setActionTextColor(getColorCompat(snackbarType.actionColorResId))
@@ -227,7 +227,7 @@ fun Activity.displayPdfFileOrShowError(uri: Uri) {
     if (!openPdfFile(uri)) {
         displaySnackbar(
             messageRes = R.string.order_details_invoice_open_pdf_failed,
-            duration = Snackbar.LENGTH_LONG
+            duration = Snackbar.LENGTH_LONG,
         )
     }
 }
@@ -235,11 +235,11 @@ fun Activity.displayPdfFileOrShowError(uri: Uri) {
 enum class SnackbarType(
     val actionColorResId: Int,
     val backgroundColorRes: Int,
-    val textColorRes: Int
+    val textColorRes: Int,
 ) {
     NORMAL(R.color.white, R.color.grey800, R.color.white),
     ERROR(R.color.primary, R.color.grey800, R.color.white),
-    POSITIVE(R.color.positive_color, R.color.green50, R.color.positive_color)
+    POSITIVE(R.color.positive_color, R.color.green50, R.color.positive_color),
 }
 
 fun Context.toast(message: String, duration: Int = Toast.LENGTH_LONG) =
@@ -253,7 +253,7 @@ fun Context.addEventToCalendar(
     startDate: ZonedDateTime?,
     endDate: ZonedDateTime?,
     availability: Int = CalendarContract.Events.AVAILABILITY_BUSY,
-    location: String? = null
+    location: String? = null,
 ) {
     startActivity(
         Intent(Intent.ACTION_INSERT)
@@ -262,7 +262,7 @@ fun Context.addEventToCalendar(
             .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, endDate?.toEpochMilli())
             .putExtra(CalendarContract.Events.TITLE, title)
             .putExtra(CalendarContract.Events.EVENT_LOCATION, location)
-            .putExtra(CalendarContract.Events.AVAILABILITY, availability)
+            .putExtra(CalendarContract.Events.AVAILABILITY, availability),
     )
 }
 
@@ -271,7 +271,7 @@ fun Context.showDatePicker(
     hintDate: LocalDate? = null,
     titleRes: Int = R.string.full_form_field_birthdate,
     maxDate: Long = legalSubscriptionBirthDate.toEpochMilli(),
-    minDate: Long? = null
+    minDate: Long? = null,
 ): DatePickerDialog {
     return (hintDate ?: hintSubscriptionBirthDate).let { date ->
         DatePickerDialog(
@@ -280,7 +280,7 @@ fun Context.showDatePicker(
             listener,
             date.year,
             date.monthValue.minus(1),
-            date.dayOfMonth
+            date.dayOfMonth,
         ).apply {
             setTitle(titleRes)
             datePicker.maxDate = maxDate
@@ -300,8 +300,8 @@ fun Activity.launchProspectus(paperEnabled: Boolean, prospectus: UiHomeProspectu
             FlutterProspectusActivity.createIntent(
                 this,
                 prospectus.name,
-                prospectus.catalogId
-            )
+                prospectus.catalogId,
+            ),
         )
     }
 }
@@ -377,10 +377,10 @@ fun Context.goToAppSettings() {
         startActivity(
             Intent(
                 Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                Uri.fromParts("package", packageName, null)
+                Uri.fromParts("package", packageName, null),
             ).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
+            },
         )
     } catch (e: ActivityNotFoundException) {
         CrashlyticsExceptionReporter.reportNotFatalException(e, "goToAppSettings Failed")
@@ -428,11 +428,11 @@ fun Context.cacheFlutterEngine(engineId: String = MonInterApplication.PROSPECTUS
     // Flutter
     val flutterEngine = FlutterEngine(this) // Instantiate a FlutterEngine.
     flutterEngine.dartExecutor.executeDartEntrypoint(
-        DartExecutor.DartEntrypoint.createDefault()
+        DartExecutor.DartEntrypoint.createDefault(),
     ) // Start executing Dart code to pre-warm the FlutterEngine.
     FlutterEngineCache.getInstance().put(
         engineId,
-        flutterEngine
+        flutterEngine,
     ) // Cache the FlutterEngine to be used by FlutterActivity.
 }
 

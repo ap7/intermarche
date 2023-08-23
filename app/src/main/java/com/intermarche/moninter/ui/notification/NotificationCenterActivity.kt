@@ -26,8 +26,8 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import javax.inject.Inject
 import timber.log.Timber
+import javax.inject.Inject
 
 class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_center) {
     @Inject
@@ -54,8 +54,8 @@ class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_c
                     viewModel.markNotificationAsRead(it)
                     bindings.notificationCenterList.adapter?.notifyItemChanged(it)
                 },
-                swipeRefreshLayout = bindings.notificationSwipeRefresh
-            )
+                swipeRefreshLayout = bindings.notificationSwipeRefresh,
+            ),
         )
     }
 
@@ -88,7 +88,7 @@ class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_c
             } catch (e: BatchMessagingException) {
                 CrashlyticsExceptionReporter.reportNotFatalException(
                     e,
-                    "Mobile Landing error Notification center"
+                    "Mobile Landing error Notification center",
                 )
             } finally {
                 Messaging.setAutomaticMode(true)
@@ -101,7 +101,7 @@ class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_c
                 if (it) {
                     buildAppSettingsNotification()
                 }
-            }
+            },
         )
         viewModel.onUserEnableNotificationListener.observe(
             this,
@@ -109,7 +109,7 @@ class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_c
                 if (it) {
                     displaySnackbar(messageRes = R.string.notification_enabled_success_message)
                 }
-            }
+            },
         )
 
         itemTouchHelper.attachToRecyclerView(bindings.notificationCenterList)
@@ -122,7 +122,6 @@ class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_c
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
         menu.run {
-
             findItem(R.id.mark_all_read)?.apply {
                 this.isVisible = viewModel.hasNotification
             }

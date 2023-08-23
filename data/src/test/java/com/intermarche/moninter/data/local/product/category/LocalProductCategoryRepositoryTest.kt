@@ -34,7 +34,7 @@ class LocalProductCategoryRepositoryTest {
         repository = LocalProductCategoryRepository(
             Transaction(db),
             db.productCategoryDao(),
-            LocalConfigRepository(db.configDao())
+            LocalConfigRepository(db.configDao()),
         )
         data = Data()
     }
@@ -90,7 +90,7 @@ class LocalProductCategoryRepositoryTest {
             .assertValueCount(2)
             .assertValues(
                 listOf(),
-                listOf(data.domain.category1, data.domain.category2, data.domain.category4)
+                listOf(data.domain.category1, data.domain.category2, data.domain.category4),
             )
     }
 
@@ -106,7 +106,7 @@ class LocalProductCategoryRepositoryTest {
             .assertValueCount(2)
             .assertValues(
                 listOf(),
-                listOf(data.domain.category5)
+                listOf(data.domain.category5),
             )
     }
 

@@ -49,7 +49,7 @@ class MappingTest {
         42,
         23,
         0,
-        ZONE_ID_PARIS
+        ZONE_ID_PARIS,
     )
 
     private val expectedDateTimeStr = "2017-03-17T08:42:23+01:00"
@@ -59,7 +59,7 @@ class MappingTest {
         totalLoyaltyCardBenefit = 1.01,
         loyaltyStatus = "SUCCESS",
         discountStatus = "SUCCESS",
-        collectors = emptyList()
+        collectors = emptyList(),
     )
 
     val responseCart by lazy {
@@ -82,9 +82,9 @@ class MappingTest {
                     cartType = CartType.PDV,
                     numberItems = 1,
                     seller = CartSellerJson(ITM_SELLER_ID, ITM_SELLER_NAME),
-                    volume = 0.0
-                )
-            )
+                    volume = 0.0,
+                ),
+            ),
         )
     }
 
@@ -121,8 +121,8 @@ class MappingTest {
                         "",
                         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11835.jpg",
                         1,
-                        "produit Bio"
-                    )
+                        "produit Bio",
+                    ),
                 ),
                 shelveId = 15,
                 familyId = 18,
@@ -132,13 +132,13 @@ class MappingTest {
                 marketPlace = null,
                 catalog = PDV,
                 collectorPoint = 0,
-                lotListProductsJson = null
+                lotListProductsJson = null,
             ),
             quantity = 4,
             acceptsSubstitution = true,
             amount = 3.16,
             comment = "",
-            modificationDate = null
+            modificationDate = null,
         )
     }
 
@@ -161,8 +161,8 @@ class MappingTest {
         given(
             mockPreferences.getBoolean(
                 FeatureFlippingConfig.getAdvantagesCartId(),
-                false
-            )
+                false,
+            ),
         ).willReturn(true)
         // Given
         val expected = FilledSynchronizedItems(
@@ -187,7 +187,7 @@ class MappingTest {
                     valorization = Valorization(
                         totalDiscount = 2.02,
                         totalLoyaltyCardBenefit = 1.01,
-                        collectors = emptyList()
+                        collectors = emptyList(),
                     ),
                     items = listOf(
                         Item(
@@ -225,8 +225,8 @@ class MappingTest {
                                         labelCategory = "",
                                         imageUrl = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11835.jpg",
                                         idZone = 1,
-                                        tooltip = "produit Bio"
-                                    )
+                                        tooltip = "produit Bio",
+                                    ),
                                 ),
                                 productOrigin = null,
                                 universeId = 12,
@@ -242,7 +242,7 @@ class MappingTest {
                                 standardProductScoreInnit = null,
                                 customProductScoreInnit = null,
                                 libelleGrammage = null,
-                                weightUnit = null
+                                weightUnit = null,
                             ),
                             quantityIncrementCount = 4,
                             acceptsSubstitution = true,
@@ -253,9 +253,9 @@ class MappingTest {
                             seller = CartSeller(
                                 id = ITM_SELLER_ID,
                                 name = ITM_SELLER_NAME,
-                                amount = 349.55
-                            )
-                        )
+                                amount = 349.55,
+                            ),
+                        ),
                     ),
                     acceptsSubstitution = true,
                     cartType = CartType.PDV,
@@ -264,12 +264,12 @@ class MappingTest {
                     seller = CartSeller(
                         id = ITM_SELLER_ID,
                         name = ITM_SELLER_NAME,
-                        amount = 349.55
+                        amount = 349.55,
                     ),
                     conflict = null,
-                    volume = 0.0
-                )
-            )
+                    volume = 0.0,
+                ),
+            ),
         )
         // When
         val synchronizedItems = responseCart.toSynchronizedItems()
@@ -283,8 +283,8 @@ class MappingTest {
         given(
             mockPreferences.getBoolean(
                 FeatureFlippingConfig.getAdvantagesCartId(),
-                false
-            )
+                false,
+            ),
         ).willReturn(false)
         // Given
         val expected = FilledSynchronizedItems(
@@ -309,7 +309,7 @@ class MappingTest {
                     valorization = Valorization(
                         totalDiscount = null,
                         totalLoyaltyCardBenefit = 1.01,
-                        collectors = emptyList()
+                        collectors = emptyList(),
                     ),
                     items = listOf(
                         Item(
@@ -347,8 +347,8 @@ class MappingTest {
                                         labelCategory = "",
                                         imageUrl = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11835.jpg",
                                         idZone = 1,
-                                        tooltip = "produit Bio"
-                                    )
+                                        tooltip = "produit Bio",
+                                    ),
                                 ),
                                 productOrigin = null,
                                 universeId = 12,
@@ -364,7 +364,7 @@ class MappingTest {
                                 standardProductScoreInnit = null,
                                 customProductScoreInnit = null,
                                 libelleGrammage = null,
-                                weightUnit = null
+                                weightUnit = null,
                             ),
                             quantityIncrementCount = 4,
                             acceptsSubstitution = true,
@@ -375,9 +375,9 @@ class MappingTest {
                             seller = CartSeller(
                                 id = ITM_SELLER_ID,
                                 name = ITM_SELLER_NAME,
-                                amount = 349.55
-                            )
-                        )
+                                amount = 349.55,
+                            ),
+                        ),
                     ),
                     acceptsSubstitution = true,
                     cartType = CartType.PDV,
@@ -386,12 +386,12 @@ class MappingTest {
                     seller = CartSeller(
                         id = ITM_SELLER_ID,
                         name = ITM_SELLER_NAME,
-                        amount = 349.55
+                        amount = 349.55,
                     ),
                     conflict = null,
-                    volume = 0.0
-                )
-            )
+                    volume = 0.0,
+                ),
+            ),
         )
         // When
         val synchronizedItems = responseCart.toSynchronizedItems()

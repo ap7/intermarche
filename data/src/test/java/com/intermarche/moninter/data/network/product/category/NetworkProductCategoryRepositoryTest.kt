@@ -33,20 +33,20 @@ class NetworkProductCategoryRepositoryTest {
         // Given
         val response = Response.success<ProductCategoryResponseJson>(
             ProductCategoryResponseJson(listOf()),
-            Headers.Builder().add("etag", "").build()
+            Headers.Builder().add("etag", "").build(),
         )
         given(
             api.categories(
                 any(),
                 any(),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(
             Single.create<Response<ProductCategoryResponseJson>> { emitter ->
                 emitter.onSuccess(
-                    response
+                    response,
                 )
-            }
+            },
         )
         // Then
         repository.getCategories("", "")
@@ -60,20 +60,20 @@ class NetworkProductCategoryRepositoryTest {
         // Given
         val response = Response.success<ProductCategoryResponseJson>(
             ProductCategoryResponseJson(listOf()),
-            Headers.Builder().add("etag", "").build()
+            Headers.Builder().add("etag", "").build(),
         )
         given(
             api.categories(
                 any(),
                 any(),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(
             Single.create<Response<ProductCategoryResponseJson>> { emitter ->
                 emitter.onSuccess(
-                    response
+                    response,
                 )
-            }
+            },
         )
         // When
         val test = repository.getCategories("abcd", "", forceLoad = true).test()
@@ -92,14 +92,14 @@ class NetworkProductCategoryRepositoryTest {
             api.categories(
                 any(),
                 any(),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(
             Single.create<Response<ProductCategoryResponseJson>> { emitter ->
                 emitter.onError(
-                    Exception()
+                    Exception(),
                 )
-            }
+            },
         )
         // Then
         repository.getCategories("", "")
@@ -119,22 +119,22 @@ class NetworkProductCategoryRepositoryTest {
                 .request(
                     Request.Builder()
                         .url("http://ere/e")
-                        .build()
+                        .build(),
                 )
-                .build()
+                .build(),
         )
         given(
             api.categories(
                 any(),
                 any(),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(
             Single.create<Response<ProductCategoryResponseJson>> { emitter ->
                 emitter.onSuccess(
-                    response
+                    response,
                 )
-            }
+            },
         )
         // Then
         repository.getCategories("", "")

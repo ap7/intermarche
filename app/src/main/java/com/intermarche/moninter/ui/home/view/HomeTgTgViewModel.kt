@@ -10,7 +10,7 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 class HomeTgTgViewModel(
     override val layout: Int = R.layout.tgtg_layout,
     override val variable: Int = BR.model,
-    val redirection: (String) -> Unit
+    val redirection: (String) -> Unit,
 ) : AutobindedViewModel {
     val tgtgLink: ObservableField<TGTGLink?> = ObservableField()
     fun onMoreInfoClicked() {

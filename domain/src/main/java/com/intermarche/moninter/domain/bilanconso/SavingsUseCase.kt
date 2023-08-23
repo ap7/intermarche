@@ -6,15 +6,15 @@ import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
 import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Single
-import java.util.Calendar
 import org.threeten.bp.Month
+import java.util.Calendar
 
 class SavingsUseCase(
     val repository: BilanConsoSavingsRepository,
     val userProfile: UserProfile,
     val pdvsPilot: RemotePilotPdvRepo,
     val onlinePreferences: OnlinePreferences,
-    val now: Now
+    val now: Now,
 ) {
 
     fun getAccountId() = userProfile.getAuthProfile()?.accountId ?: ""
@@ -45,14 +45,14 @@ class SavingsUseCase(
     fun getSavingsForYear(): Single<BilanConsoSavings> {
         return repository.getSavingsByYears(
             getAccountId(),
-            Calendar.getInstance().get(Calendar.YEAR)
+            Calendar.getInstance().get(Calendar.YEAR),
         ).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
     }
 
     fun getSavingsForLastYear(): Single<BilanConsoSavings> {
         return repository.getSavingsByYears(
             getAccountId(),
-            Calendar.getInstance().get(Calendar.YEAR) - 1
+            Calendar.getInstance().get(Calendar.YEAR) - 1,
         ).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
     }
 

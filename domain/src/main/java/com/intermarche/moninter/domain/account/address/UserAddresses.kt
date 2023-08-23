@@ -7,7 +7,7 @@ import kotlinx.parcelize.Parcelize
 
 data class UserAddresses(
     @Deprecated("Use Account's nested address instead") val billingAddresses: List<UserAddress>,
-    val shippingAddresses: List<UserAddress>
+    val shippingAddresses: List<UserAddress>,
 )
 
 @Parcelize
@@ -20,7 +20,7 @@ data class BillingAddress(
     val country: Country,
     val building: String?,
     val sublocality: String?,
-    val floor: Floor?
+    val floor: Floor?,
 ) : Parcelable
 
 @Parcelize
@@ -30,7 +30,7 @@ data class UserAddress(
     val label: String,
     val isMainAddress: Boolean,
     val addressInfo: UserAddressInfo,
-    val userInfo: UserInfo
+    val userInfo: UserInfo,
 ) : Parcelable {
     companion object {
         const val ID_ADDRESS_IN_CREATION = 0
@@ -60,7 +60,7 @@ data class UserAddressInfo(
     val isValid: Boolean = false,
     val ignoreValidation: Boolean? = null,
     val latitude: Double? = null,
-    val longitude: Double? = null
+    val longitude: Double? = null,
 ) : Parcelable
 
 @Parcelize
@@ -69,7 +69,7 @@ data class UserInfo(
     val firstName: String,
     val lastName: String,
     val mobilePhoneNumber: String? = null,
-    val homePhoneNumber: String? = null
+    val homePhoneNumber: String? = null,
 ) : Parcelable
 
 enum class Floor {
@@ -83,7 +83,7 @@ enum class Floor {
     FLOOR_7,
     FLOOR_8,
     FLOOR_9,
-    FLOOR_10_PLUS
+    FLOOR_10_PLUS,
 }
 
 fun BillingAddress.toUserAddressTemplate(): UserAddress =
@@ -94,7 +94,7 @@ fun BillingAddress.toUserAddressTemplate(): UserAddress =
             firstName = "",
             lastName = "",
             mobilePhoneNumber = null,
-            homePhoneNumber = null
+            homePhoneNumber = null,
         ),
         addressInfo = UserAddressInfo(
             floor = this.floor,
@@ -108,6 +108,6 @@ fun BillingAddress.toUserAddressTemplate(): UserAddress =
             country = this.country,
             postBox = this.sublocality,
             mainAddress = this.address,
-            building = this.building
-        )
+            building = this.building,
+        ),
     )

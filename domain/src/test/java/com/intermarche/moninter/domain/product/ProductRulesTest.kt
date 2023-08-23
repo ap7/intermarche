@@ -58,7 +58,7 @@ class ProductRulesTest {
             isAvailableInStore = true,
             initialPrice = 7.77,
             maxQuantityIncrementCount = 2,
-            benefits = emptyList()
+            benefits = emptyList(),
         )
 
         // Then
@@ -94,7 +94,7 @@ class ProductRulesTest {
             stock = 2,
             isAvailableInStore = true,
             initialPrice = 0.0,
-            benefits = emptyList()
+            benefits = emptyList(),
         )
         // When
         val isAvailable = product.isAvailable
@@ -131,7 +131,7 @@ class ProductRulesTest {
         val expected = 42.0
         val product = data.puProduct.copy(
             initialPrice = 20.0,
-            benefits = listOf(data.percentageImmediateReduction.copy(amount = 6.0))
+            benefits = listOf(data.percentageImmediateReduction.copy(amount = 6.0)),
         )
         // When
         val price = product.computePrice(3)
@@ -153,7 +153,7 @@ class ProductRulesTest {
             collector = Collector(
                 "NoëXXL",
                 "https://driveimg1.intermarche.com/fr/Ressources/images/publication/16916.png",
-                1
+                1,
             ),
             conditioning = "la brique de 750 g",
             familyId = 4682,
@@ -176,14 +176,14 @@ class ProductRulesTest {
                     value = 50.0,
                     amount = 0.7700,
                     expirationDate = ZonedDateTime.now().plusDays(1),
-                    maxAllowedCount = 99
+                    maxAllowedCount = 99,
                 ),
                 CurrentlyBenefit(
                     maxAllowedCount = null,
-                    expirationDate = ZonedDateTime.now().plusDays(1)
-                )
+                    expirationDate = ZonedDateTime.now().plusDays(1),
+                ),
             ),
-            imageUrls = emptyList(), idProduitNtf = ""
+            imageUrls = emptyList(), idProduitNtf = "",
         )
 
         // When
@@ -201,7 +201,7 @@ class ProductRulesTest {
             data.puProduct.copy(
                 benefits = emptyList(),
                 initialPrice = 10.0,
-                strikethroughPrice = 11.0
+                strikethroughPrice = 11.0,
             )
         assertThat(product.hasUnitDiscount).isTrue()
     }
@@ -216,10 +216,10 @@ class ProductRulesTest {
                         value = null,
                         amount = 0.0,
                         expirationDate = ZonedDateTime.now().plusDays(1),
-                        maxAllowedCount = 99
-                    )
+                        maxAllowedCount = 99,
+                    ),
                 ),
-                initialPrice = 10.0
+                initialPrice = 10.0,
             )
         assertThat(product3.hasUnitDiscount).isFalse()
     }
@@ -230,7 +230,7 @@ class ProductRulesTest {
             data.puProduct.copy(
                 benefits = emptyList(),
                 initialPrice = 10.0,
-                strikethroughPrice = null
+                strikethroughPrice = null,
             )
         assertThat(product2.hasUnitDiscount).isFalse()
     }

@@ -71,7 +71,7 @@ class EditShippingAddressViewModelTest {
             editShippingAddressUseCase,
             tagManager,
             AddressFreeEntryScope.ACCOUNT,
-            testDispatcher
+            testDispatcher,
         )
     }
 
@@ -130,9 +130,9 @@ class EditShippingAddressViewModelTest {
                     streetId = "",
                     longitude = null,
                     latitude = null,
-                    checksum = ""
+                    checksum = "",
                 ),
-                selectedAddress
+                selectedAddress,
             )
             assertTrue(isFlat == true)
             assertTrue(hasElevator)
@@ -175,10 +175,10 @@ class EditShippingAddressViewModelTest {
         val suggestion = addressAutoCompleteFixture
         val expectedAddress = addressAutoCompleteFixture.copy(
             supplements = listOf("Bat A"),
-            checksum = "new-checksum"
+            checksum = "new-checksum",
         )
         given(
-            editShippingAddressUseCase.enrichWithSupplements(eq(suggestion))
+            editShippingAddressUseCase.enrichWithSupplements(eq(suggestion)),
         )
             .willReturn(expectedAddress)
 
@@ -207,8 +207,8 @@ class EditShippingAddressViewModelTest {
             listOf(
                 addressAutoCompleteFixture.streetNumberFixture("1"),
                 addressAutoCompleteFixture.streetNumberFixture("2"),
-                addressAutoCompleteFixture.streetNumberFixture("3")
-            )
+                addressAutoCompleteFixture.streetNumberFixture("3"),
+            ),
         )
 
         // When
@@ -279,8 +279,8 @@ class EditShippingAddressViewModelTest {
                 any(),
                 any(),
                 any(),
-                eq(false)
-            )
+                eq(false),
+            ),
         ).willReturn(Result.success(Unit))
         viewModel.onValidate()
     }
@@ -312,11 +312,11 @@ class EditShippingAddressViewModelTest {
             assertNotNull(addressNotFoundError)
             assertEquals(
                 R.string.account_address_edit_address_not_found_title,
-                addressNotFoundError?.titleRes
+                addressNotFoundError?.titleRes,
             )
             assertEquals(
                 R.string.account_address_edit_address_not_found_message,
-                addressNotFoundError?.messageRes
+                addressNotFoundError?.messageRes,
             )
             assertNotNull(addressNotFoundError?.primaryAction)
             assertNotNull(addressNotFoundError?.secondaryAction)

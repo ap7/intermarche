@@ -12,11 +12,13 @@ fun OrderTag.toBundle(pageName: String): Bundle {
     bundle.putString(EVENT_CATEGORY_KEY, "ecommerce")
     bundle.putString(PAGE_NAME_KEY, pageName)
     bundle.putString(
-        FirebaseAnalytics.Param.TRANSACTION_ID, orderId ?: UNDEFINED
+        FirebaseAnalytics.Param.TRANSACTION_ID,
+        orderId ?: UNDEFINED,
     )
     bundle.putString(FirebaseAnalytics.Param.CURRENCY, "EUR")
     bundle.putDouble(
-        FirebaseAnalytics.Param.VALUE, orderTotal?.round() ?: 0.0
+        FirebaseAnalytics.Param.VALUE,
+        orderTotal?.round() ?: 0.0,
     )
     bundle.putDouble(FirebaseAnalytics.Param.SHIPPING, orderShipping.round())
     if (orderCoupon != null) {
@@ -29,8 +31,8 @@ fun OrderTag.toBundle(pageName: String): Bundle {
                 it.quantityIncrementCount,
                 acceptSubstitution = it.acceptsSubstitution,
                 isInDetails = false,
-                productNutrition = null
-            )
+                productNutrition = null,
+            ),
         )
     }
     bundle.putParcelableArrayList("items", productsBundle)
@@ -42,5 +44,5 @@ data class OrderTag(
     val orderTotal: Double?,
     val orderShipping: Double = 0.0,
     val orderCoupon: String?,
-    val shoppingCartItems: List<ShoppingCart.Item> = emptyList()
+    val shoppingCartItems: List<ShoppingCart.Item> = emptyList(),
 )

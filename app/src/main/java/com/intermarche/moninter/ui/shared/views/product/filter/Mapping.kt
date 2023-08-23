@@ -11,30 +11,30 @@ enum class SortCriteria { NONE, PRICE, ALL }
 @Keep
 sealed class Mode(
     open val showItmOnlyProductFilter: Boolean,
-    open val sortCriteria: SortCriteria
+    open val sortCriteria: SortCriteria,
 ) {
     @Keep
     object Search : Mode(
         showItmOnlyProductFilter = AppVariantConfig.isMkpEnabled,
-        sortCriteria = SortCriteria.ALL
+        sortCriteria = SortCriteria.ALL,
     )
 
     @Keep
     data class Category(
         override val showItmOnlyProductFilter: Boolean = AppVariantConfig.isMkpEnabled,
-        override val sortCriteria: SortCriteria = SortCriteria.ALL
+        override val sortCriteria: SortCriteria = SortCriteria.ALL,
     ) : Mode(showItmOnlyProductFilter, SortCriteria.ALL)
 
     @Keep
     object Prospectus : Mode(
         showItmOnlyProductFilter = false,
-        sortCriteria = SortCriteria.NONE
+        sortCriteria = SortCriteria.NONE,
     )
 
     @Keep
     object SearchMkp : Mode(
         showItmOnlyProductFilter = false,
-        sortCriteria = SortCriteria.PRICE
+        sortCriteria = SortCriteria.PRICE,
     )
 }
 
@@ -44,8 +44,11 @@ fun FilterType.toName(mode: Mode): String = when (this) {
     FilterType.CATEGORY -> getStringI18N(R.string.search_filter_group_subfamilies)
     FilterType.CRITERIA -> getStringI18N(R.string.search_filter_group_criterias)
     FilterType.UNIVERSE -> getStringI18N(
-        if (mode == Mode.Prospectus) R.string.search_filter_group_subfamilies
-        else R.string.search_filter_group_universes
+        if (mode == Mode.Prospectus) {
+            R.string.search_filter_group_subfamilies
+        } else {
+            R.string.search_filter_group_universes
+        },
     )
     else -> this.value
 }

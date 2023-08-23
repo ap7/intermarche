@@ -16,14 +16,14 @@ data class ProductCategory(
     val isPresentAlcoholProduct: Boolean? = null,
     val shopId: String? = null,
     val imageSquareUrl: String? = null,
-    val contributionTiles: List<ContributionTile> = emptyList()
+    val contributionTiles: List<ContributionTile> = emptyList(),
 ) : Parcelable
 
 @Parcelize
 @Keep
 data class SimplifiedProductCategory(
     val id: Int,
-    val name: String
+    val name: String,
 ) : Parcelable
 
 val PROMO_SHOP_ID by lazy {
@@ -40,13 +40,13 @@ const val MKP_UNIVERSE_ID = 12195
 data class ContributionTile(
     val type: Type,
     val label: String,
-    val medias: List<ContributionMedia>
+    val medias: List<ContributionMedia>,
 ) : Parcelable {
     @Keep
     enum class Type {
         BRAND,
         LIST,
-        NAVIGATION
+        NAVIGATION,
     }
 
     @Parcelize
@@ -54,13 +54,13 @@ data class ContributionTile(
     data class ContributionMedia(
         val linkType: MediaLinkType,
         val imageUrl: String,
-        val link: String
+        val link: String,
     ) : Parcelable {
         @Keep
         enum class MediaLinkType {
             FAMILY,
             SHOP,
-            URL
+            URL,
         }
     }
 }

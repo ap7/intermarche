@@ -64,7 +64,7 @@ sealed class ConsoMieuxActions {
             activity.goTo(BilanConsoSavingsActivity.createIntent(activity))
             activity.tagManager.tagEvent(
                 appellant = activity.getString(R.string.interaction_sous_rubrique_mon_compte),
-                eventLabel = "consomieux::mes_euros_economises"
+                eventLabel = "consomieux::mes_euros_economises",
             )
         }
     }
@@ -74,7 +74,7 @@ sealed class ConsoMieuxActions {
             activity.goTo(SmartConsoPrefencesRecapActivity.createIntent(activity))
             activity.tagManager.tagEvent(
                 appellant = activity.getString(R.string.interaction_sous_rubrique_mon_compte),
-                eventLabel = "consomieux::mes_preferences_alimentaires"
+                eventLabel = "consomieux::mes_preferences_alimentaires",
             )
         }
     }
@@ -84,7 +84,7 @@ sealed class ConsoMieuxActions {
             activity.goTo(BilanConsoReportsActivity.createIntent(activity))
             activity.tagManager.tagEvent(
                 appellant = activity.getString(R.string.interaction_sous_rubrique_mon_compte),
-                eventLabel = "consomieux::ma_consommation_en_detail"
+                eventLabel = "consomieux::ma_consommation_en_detail",
             )
         }
     }

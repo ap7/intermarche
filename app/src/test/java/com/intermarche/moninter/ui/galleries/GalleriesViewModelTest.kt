@@ -57,8 +57,11 @@ class GalleriesViewModelTest {
         // Given
 
         val gallery = Gallery(
-            id = "1234", title = "title", text = "text", imageUrl = "imageURL",
-            shops = emptyList()
+            id = "1234",
+            title = "title",
+            text = "text",
+            imageUrl = "imageURL",
+            shops = emptyList(),
         )
         given(interactor.execute(any(), any())).willReturn(Observable.just(gallery))
 
@@ -91,8 +94,8 @@ class GalleriesViewModelTest {
         description = null,
         images = ShopImages(
             "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png",
-            "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header9725.png"
-        )
+            "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header9725.png",
+        ),
     )
     private val organic = HomeShop(
         shopId = "222",
@@ -100,12 +103,15 @@ class GalleriesViewModelTest {
         description = null,
         images = HomeShop.ShopImages(
             "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12477.png",
-            "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header12477.png"
-        )
+            "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header12477.png",
+        ),
     )
 
     val gallery = Gallery(
-        id = "1234", title = "title", text = "text", imageUrl = "imageURL",
-        shops = listOf(benefits, organic)
+        id = "1234",
+        title = "title",
+        text = "text",
+        imageUrl = "imageURL",
+        shops = listOf(benefits, organic),
     )
 }

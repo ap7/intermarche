@@ -20,7 +20,7 @@ import kotlinx.coroutines.launch
 fun SliderPromotionTitles(
     titlesList: List<HomeShopTitleItem>,
     selectedHomeShopId: String?,
-    onSelectedItem: (String) -> Unit
+    onSelectedItem: (String) -> Unit,
 ) {
     val coroutineScope = rememberCoroutineScope()
     val listState = rememberLazyListState()
@@ -29,7 +29,7 @@ fun SliderPromotionTitles(
         modifier = Modifier.fillMaxWidth(),
         state = listState,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        contentPadding = PaddingValues(horizontal = 16.dp)
+        contentPadding = PaddingValues(horizontal = 16.dp),
     ) {
         items(titlesList) { item ->
             ItmFilterChips(
@@ -40,7 +40,9 @@ fun SliderPromotionTitles(
                 },
                 state = if (item.id == selectedHomeShopId) {
                     ChipsState.SELECTED
-                } else ChipsState.ENABLED
+                } else {
+                    ChipsState.ENABLED
+                },
             )
         }
         if (selectedHomeShopId != null) {
@@ -65,7 +67,7 @@ fun SliderPromotionTitlesPreview() {
         HomeShopTitleItem("Du bio en promos", "id2"),
         HomeShopTitleItem("Le grand destockage", "id3"),
         HomeShopTitleItem("Les promos de nos paertenaires", "id4"),
-        HomeShopTitleItem("Foire aux vins", "id5")
+        HomeShopTitleItem("Foire aux vins", "id5"),
 
     )
     SliderPromotionTitles(fakeTitlesList, selectedHomeShopId = "1332", {})

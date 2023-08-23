@@ -95,7 +95,7 @@ class NetworkLoyaltyRepositoryTest {
                                 "balance": 0,
                                 "dateTime": null
                             }]
-                    }"""
+                    }""",
             )
         }
 
@@ -105,7 +105,7 @@ class NetworkLoyaltyRepositoryTest {
         val observer = TestObserver<LoyaltyState>()
         loyaltyRepository.getLoyaltyInfos(
             LoyaltyIdentifiers("", "", "", any()),
-            ZonedDateTime.now()
+            ZonedDateTime.now(),
         ).subscribe(observer)
 
         observer.assertValue(
@@ -119,14 +119,14 @@ class NetworkLoyaltyRepositoryTest {
                     storeId = "12345",
                     dateTime = ZonedDateTime.parse(
                         "2017-01-01T11:59:59+01:00",
-                        DateTimeFormatter.ISO_OFFSET_DATE_TIME
+                        DateTimeFormatter.ISO_OFFSET_DATE_TIME,
                     ),
                     operational = true,
                     stickersBalances = listOf(
-                        StickersBalance("LET", 0, null)
-                    )
-                )
-            )
+                        StickersBalance("LET", 0, null),
+                    ),
+                ),
+            ),
         )
         observer.assertComplete()
         observer.assertNoErrors()
@@ -139,7 +139,7 @@ class NetworkLoyaltyRepositoryTest {
                 """{
                          "code" : "CARD_RESILATED",
                          "msg" : "Carte Résiliée"
-                    }"""
+                    }""",
             )
         }
 
@@ -150,7 +150,7 @@ class NetworkLoyaltyRepositoryTest {
         val observer = TestObserver<LoyaltyState>()
         loyaltyRepository.getLoyaltyInfos(
             LoyaltyIdentifiers("", "", "", any()),
-            ZonedDateTime.now()
+            ZonedDateTime.now(),
         ).subscribe(observer)
         observer.assertError { error -> error == LoyaltyException(LoyaltyException.Type.CARD_RESILATED) }
     }
@@ -168,7 +168,7 @@ class NetworkLoyaltyRepositoryTest {
         val observer = TestObserver<LoyaltyState>()
         loyaltyRepository.getLoyaltyInfos(
             LoyaltyIdentifiers("", "", "", any()),
-            ZonedDateTime.now()
+            ZonedDateTime.now(),
         ).subscribe(observer)
         observer.assertError { error -> error is ServiceUnavailableException }
     }
@@ -181,7 +181,7 @@ class NetworkLoyaltyRepositoryTest {
                 """{
                          "code" : "USER_INFO_INCORRECT",
                          "msg" : "Le nom/prénom (ou date de naissance si renseignée) ne correspond pas au porteur de la carte"
-                    }"""
+                    }""",
             )
         }
 
@@ -192,7 +192,7 @@ class NetworkLoyaltyRepositoryTest {
         val observer = TestObserver<LoyaltyState>()
         loyaltyRepository.getLoyaltyInfos(
             LoyaltyIdentifiers("", "", "", any()),
-            ZonedDateTime.now()
+            ZonedDateTime.now(),
         ).subscribe(observer)
         observer.assertError { error ->
             error == LoyaltyException(LoyaltyException.Type.BAD_MATCHING)
@@ -206,7 +206,7 @@ class NetworkLoyaltyRepositoryTest {
                 """{
                          "code" : "CARD_INVALID",
                          "msg" : "Algorithme incorrect"
-                    }"""
+                    }""",
             )
         }
 
@@ -217,7 +217,7 @@ class NetworkLoyaltyRepositoryTest {
         val observer = TestObserver<LoyaltyState>()
         loyaltyRepository.getLoyaltyInfos(
             LoyaltyIdentifiers("", "", "", any()),
-            ZonedDateTime.now()
+            ZonedDateTime.now(),
         ).subscribe(observer)
         observer.assertError { error ->
             error == LoyaltyException(LoyaltyException.Type.CARD_INVALID)
@@ -234,7 +234,7 @@ class NetworkLoyaltyRepositoryTest {
             loyaltyApi = loyaltyApi,
             onlinePreferences = mock(),
             gson = gson,
-            cache = cache
+            cache = cache,
         )
         val response = LoyaltyResponseExtendedJson(
             loyaltyNumber = "loyaltyNumber",
@@ -251,14 +251,14 @@ class NetworkLoyaltyRepositoryTest {
             resetEndDate = "2018-01-07",
             bonusSentence = "Bravo !",
             cardStatus = null,
-            operationsBalances = emptyList()
+            operationsBalances = emptyList(),
         )
         given(loyaltyApi.getLoyaltyInfos(any(), any())).willReturn(
             Single.just(
                 Response.success(
-                    response
-                )
-            )
+                    response,
+                ),
+            ),
         )
 
         /* WHEN */
@@ -286,7 +286,7 @@ class NetworkLoyaltyRepositoryTest {
             loyaltyApi = loyaltyApi,
             onlinePreferences = mock(),
             gson = gson,
-            cache = cache
+            cache = cache,
         )
         val response = LoyaltyResponseExtendedJson(
             loyaltyNumber = "loyaltyNumber",
@@ -303,14 +303,14 @@ class NetworkLoyaltyRepositoryTest {
             resetBalanceMeasuredDate = null,
             resetEndDate = null,
             cardStatus = null,
-            operationsBalances = emptyList()
+            operationsBalances = emptyList(),
         )
         given(loyaltyApi.getLoyaltyInfos(any(), any())).willReturn(
             Single.just(
                 Response.success(
-                    response
-                )
-            )
+                    response,
+                ),
+            ),
         )
 
         /* WHEN */
@@ -334,7 +334,7 @@ class NetworkLoyaltyRepositoryTest {
             loyaltyApi = loyaltyApi,
             onlinePreferences = mock(),
             gson = gson,
-            cache = cache
+            cache = cache,
         )
         val response = LoyaltyResponseExtendedJson(
             loyaltyNumber = "loyaltyNumber",
@@ -351,14 +351,14 @@ class NetworkLoyaltyRepositoryTest {
             resetEndDate = "13/01/2018",
             bonusSentence = "Bravo !",
             cardStatus = null,
-            operationsBalances = emptyList()
+            operationsBalances = emptyList(),
         )
         given(loyaltyApi.getLoyaltyInfos(any(), any())).willReturn(
             Single.just(
                 Response.success(
-                    response
-                )
-            )
+                    response,
+                ),
+            ),
         )
 
         /* WHEN */
@@ -382,7 +382,7 @@ class NetworkLoyaltyRepositoryTest {
             loyaltyApi = loyaltyApi,
             onlinePreferences = mock(),
             gson = gson,
-            cache = cache
+            cache = cache,
         )
         val response = LoyaltyResponseExtendedJson(
             loyaltyNumber = "loyaltyNumber",
@@ -399,14 +399,14 @@ class NetworkLoyaltyRepositoryTest {
             resetEndDate = "05/01/2018", // Unexpected format
             bonusSentence = "Bravo !",
             cardStatus = null,
-            operationsBalances = emptyList()
+            operationsBalances = emptyList(),
         )
         given(loyaltyApi.getLoyaltyInfos(any(), any())).willReturn(
             Single.just(
                 Response.success(
-                    response
-                )
-            )
+                    response,
+                ),
+            ),
         )
 
         /* WHEN */
@@ -428,7 +428,10 @@ class NetworkLoyaltyRepositoryTest {
             NetworkLoyaltyRepository(loyaltyApi, mock(), Gson(), cache)
         // When
         loyaltyRepository.deleteLoyaltyCard(
-            "id", "firstName", "lastName", "oldCardNumber"
+            "id",
+            "firstName",
+            "lastName",
+            "oldCardNumber",
         )
         // Then
         then(cache).should(once()).drop("oldCardNumber:firstName:lastName")
@@ -450,8 +453,8 @@ class NetworkLoyaltyRepositoryTest {
                 "1234567890123456789",
                 "Firstname",
                 "Lastname",
-                any()
-            )
+                any(),
+            ),
         ).test()
 
         // Then
@@ -480,14 +483,14 @@ class NetworkLoyaltyRepositoryTest {
             resetEndDate = "2018-01-05",
             bonusSentence = "Bravo !",
             cardStatus = null,
-            operationsBalances = emptyList()
+            operationsBalances = emptyList(),
         )
         given(loyaltyApi.getLoyaltyInfos(any(), any())).willReturn(
             Single.just(
                 Response.success(
-                    response
-                )
-            )
+                    response,
+                ),
+            ),
         )
 
         val loyaltyRepository =
@@ -499,9 +502,9 @@ class NetworkLoyaltyRepositoryTest {
                 "1234567890123456789",
                 "Firstname",
                 "Lastname",
-                LocalDate.of(2020, 1, 1)
+                LocalDate.of(2020, 1, 1),
             ),
-            forceLoad = true
+            forceLoad = true,
         ).test()
 
         // Then
@@ -512,7 +515,7 @@ class NetworkLoyaltyRepositoryTest {
         verify(cache, once()).put(
             any(),
             argThat { it.infos!!.loyaltyNumber == "loyaltyNumber" },
-            any()
+            any(),
         )
     }
 }

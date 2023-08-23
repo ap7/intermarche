@@ -30,7 +30,7 @@ class RecapAddressViewModel(
     private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
     private val recapUseCase: RecapUseCase,
     private val tagManager: TagManager,
-    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : RecapBaseViewModel(totalCommandUseCase, backgroundDispatcher) {
     val actionRedirection = LiveEvent<RecapAddressRedirections>()
 
@@ -206,8 +206,8 @@ class RecapAddressViewModel(
             billingAddressLabel.set(
                 billingAddress.toFormattedAddress(
                     recapUseCase.account?.firstName,
-                    recapUseCase.account?.lastName
-                )
+                    recapUseCase.account?.lastName,
+                ),
             )
         }
     }
@@ -256,7 +256,7 @@ class RecapAddressViewModel(
             isDriveMode = checkoutAddressesUseCase.isDriveMode(),
             idDeliveryPartner = recapUseCase.chosenDeliveryProviderId,
             mkpSellerNames = recapUseCase.getMkpSellerNames(),
-            mkpDeliveryOptions = recapUseCase.getMkpDeliverOptions()
+            mkpDeliveryOptions = recapUseCase.getMkpDeliverOptions(),
         )
     }
 }
@@ -269,14 +269,14 @@ class RecapAddressViewModelFactory(
     private val totalCommandUseCase: TotalCommandUseCase,
     private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
     private val recapUseCase: RecapUseCase,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) {
     fun supply(): RecapAddressViewModel {
         return RecapAddressViewModel(
             totalCommandUseCase,
             checkoutAddressesUseCase,
             recapUseCase,
-            tagManager
+            tagManager,
         )
     }
 }

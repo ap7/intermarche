@@ -14,12 +14,12 @@ data class HomeUiState(
     val headerState: HomeHeaderState = HomeHeaderState(),
     val loyaltyUiData: HomeLoyaltyUiData = UndefinedHomeLoyaltyUiData,
     val portugalLoyaltyUiData: HomePortugalLoyaltyUiData = UndefinedLoyaltyPortugalUiData,
-    val consumerPromotionProductUiData: ConsumerPromotionProductUiData? = null
+    val consumerPromotionProductUiData: ConsumerPromotionProductUiData? = null,
 )
 
 data class HomeHeaderState(
     val userName: String = "",
-    @StringRes val messagePrefixRes: Int = R.string.welcome_home_screen
+    @StringRes val messagePrefixRes: Int = R.string.welcome_home_screen,
 )
 
 // Special Portugal
@@ -27,7 +27,7 @@ sealed class HomePortugalLoyaltyUiData
 data class LoyaltyBalanceUiState(val description: String = "", val balance: String = "")
 data class LoyaltyPortugalUiState(
     val mainBalanceUiState: LoyaltyBalanceUiState,
-    val loyaltyBalancesUiState: List<LoyaltyBalanceUiState> = emptyList()
+    val loyaltyBalancesUiState: List<LoyaltyBalanceUiState> = emptyList(),
 ) : HomePortugalLoyaltyUiData()
 
 object EmptyLoyaltyPortugalUiData : HomePortugalLoyaltyUiData()
@@ -36,7 +36,7 @@ object UndefinedLoyaltyPortugalUiData : HomePortugalLoyaltyUiData()
 data class ConsumerPromotionProductUiData(
     val title: LabelHolder,
     val description: LabelHolder? = null,
-    val blocType: PromotionType
+    val blocType: PromotionType,
 )
 
 sealed class HomeLoyaltyUiData
@@ -47,5 +47,5 @@ object UndefinedHomeLoyaltyUiData : HomeLoyaltyUiData()
 enum class PromotionType {
     PROMOTION_PRODUCT,
     NEUTRAL_PROMOTION_PRODUCT,
-    WITHOUT_PROMOTION
+    WITHOUT_PROMOTION,
 }

@@ -25,7 +25,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 @Composable
 fun PresentTypography() {
     Column(
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         TextDisplay("Display")
         TextContentSR("TextDisplay")

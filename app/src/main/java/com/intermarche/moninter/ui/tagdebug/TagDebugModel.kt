@@ -9,7 +9,7 @@ class TagDebugModel(
     val tag: Pair<String, Pair<String, List<String>>>,
     val tagDebugClickListener: TagDebugClickListener,
     override val layout: Int = R.layout.item_tag_debug,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     fun getTitle(): String = tag.second.first

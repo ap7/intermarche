@@ -1,8 +1,8 @@
 package com.intermarche.moninter.utils
 
 import com.google.common.truth.Truth
-import java.util.Locale
 import org.junit.Test
+import java.util.Locale
 
 class CapacityFormatterTest {
 
@@ -15,7 +15,7 @@ class CapacityFormatterTest {
             500,
             1000,
             "g",
-            "kg"
+            "kg",
         )
 
         Truth.assertThat(capacity).isEqualTo("500g")
@@ -28,7 +28,7 @@ class CapacityFormatterTest {
             1300,
             1000,
             "g",
-            "kg"
+            "kg",
         )
 
         Truth.assertThat(capacity).isEqualTo("1,3kg")
@@ -41,7 +41,7 @@ class CapacityFormatterTest {
             1500,
             1000,
             "ml",
-            "l"
+            "l",
         )
 
         Truth.assertThat(capacity).isEqualTo("1,5l")

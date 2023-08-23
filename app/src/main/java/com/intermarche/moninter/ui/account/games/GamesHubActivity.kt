@@ -26,8 +26,8 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.openWebView
-import javax.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class GamesHubActivity : BaseActivity(R.layout.generic_activity_nocart_compose) {
 
@@ -121,7 +121,7 @@ class GamesHubActivity : BaseActivity(R.layout.generic_activity_nocart_compose) 
 enum class GameHubEntry(
     val icon: Int,
     val title: Int,
-    val subtitle: Int
+    val subtitle: Int,
 ) {
     INSTANT(
         R.drawable.ic_games_instant,
@@ -137,7 +137,7 @@ enum class GameHubEntry(
         R.drawable.ic_games_big_games,
         R.string.games_big_games_title,
         R.string.games_big_games_desc,
-    )
+    ),
 }
 
 data class GameHubEntryUiState(val type: GameHubEntry, val loading: Boolean = false)

@@ -17,8 +17,14 @@ class AccountContactFormDetailsViewModelTest {
 
     val viewModel: AccountContactFormDetailsViewModel =
         AccountContactFormDetailsViewModel(
-            mock(), mock(), mock(), mock(), mock(), mock(), mock(),
-            mock()
+            mock(),
+            mock(),
+            mock(),
+            mock(),
+            mock(),
+            mock(),
+            mock(),
+            mock(),
         )
 
     @Test

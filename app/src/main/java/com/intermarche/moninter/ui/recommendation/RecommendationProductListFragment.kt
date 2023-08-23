@@ -9,7 +9,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.ADD_TO_CART_FROM
+import com.intermarche.moninter.analytics.AddToCartFrom
 import com.intermarche.moninter.databinding.FragmentRecommendationProductListBinding
 import com.intermarche.moninter.domain.recommendation.RecommendationScope
 import com.intermarche.moninter.ui.BaseActivity
@@ -34,7 +34,7 @@ class RecommendationProductListFragment : BaseFragment() {
             productId: String,
             scope: RecommendationScope,
             isReplaceScope: Boolean,
-            screenName: String
+            screenName: String,
         ) =
             RecommendationProductListFragment().apply {
                 arguments = Bundle().apply {
@@ -90,14 +90,14 @@ class RecommendationProductListFragment : BaseFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         // Inflate the layout for this fragment
         binding = DataBindingUtil.inflate(
             inflater,
             R.layout.fragment_recommendation_product_list,
             container,
-            false
+            false,
         )
         return binding.root
     }
@@ -123,19 +123,19 @@ class RecommendationProductListFragment : BaseFragment() {
                         viewModel.updateItemQuantity(
                             addToCartParams.product,
                             quantity,
-                            offerId = addToCartParams.offerId
+                            offerId = addToCartParams.offerId,
                         )
                     },
                     isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
-                        addToCartParams.product
+                        addToCartParams.product,
                     ),
                     from = if (scope == RecommendationScope.CART) {
-                        ADD_TO_CART_FROM.RECOMMENDATION_STEP_1
+                        AddToCartFrom.RECOMMENDATION_STEP_1
                     } else {
-                        ADD_TO_CART_FROM.RECOMMENDATION_UNAVAILABLE
-                    }
+                        AddToCartFrom.RECOMMENDATION_UNAVAILABLE
+                    },
                 )
-            }
+            },
         )
         viewModel.onShowDetails.observe(
             viewLifecycleOwner,
@@ -145,7 +145,7 @@ class RecommendationProductListFragment : BaseFragment() {
                         goTo(ProductDetailsActivity.createIntent(context, productLocal, null))
                     }
                 }
-            }
+            },
         )
         viewModel.onOpenQuantityPicker.observe(
             viewLifecycleOwner,
@@ -157,11 +157,11 @@ class RecommendationProductListFragment : BaseFragment() {
                             paramas.product,
                             paramas.quantityIncrementCount,
                             isProductReplace = isReplaceScope,
-                            offerId = paramas.offerId
+                            offerId = paramas.offerId,
                         )
                     }
                 }
-            }
+            },
         )
         viewModel.onAddToShoppingListClick.observe(
             viewLifecycleOwner,
@@ -171,7 +171,7 @@ class RecommendationProductListFragment : BaseFragment() {
                         context.addToShoppingCartList(it.product)
                     }
                 }
-            }
+            },
         )
     }
 }
@@ -186,5 +186,5 @@ enum class RecommendationScreenTag(val screenName: String) {
     MEMO("screen_recommendation_memo"),
     SCAN("screen_recommendation_scan"),
     AUTOCOMPLET("screen_recommendation_search_autocomplet"),
-    PRODUCT_DETAIL("screen_recommendation_product_details")
+    PRODUCT_DETAIL("screen_recommendation_product_details"),
 }

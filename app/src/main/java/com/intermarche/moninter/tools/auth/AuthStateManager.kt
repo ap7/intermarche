@@ -8,20 +8,20 @@ import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
-import java.util.concurrent.atomic.AtomicReference
-import java.util.concurrent.locks.ReentrantLock
-import kotlin.concurrent.withLock
 import net.openid.appauth.AuthState
 import net.openid.appauth.AuthorizationException
 import net.openid.appauth.AuthorizationResponse
 import net.openid.appauth.AuthorizationServiceConfiguration
 import net.openid.appauth.TokenResponse
 import timber.log.Timber
+import java.util.concurrent.atomic.AtomicReference
+import java.util.concurrent.locks.ReentrantLock
+import kotlin.concurrent.withLock
 
 class AuthStateManager(
     private val securedSharedPref: SecuredSharedPref,
     private val exceptionReporter: ExceptionReporter,
-    private val urlEnvConfig: UrlEnvConfig
+    private val urlEnvConfig: UrlEnvConfig,
 ) : AuthStateRepository {
 
     companion object {
@@ -88,7 +88,7 @@ class AuthStateManager(
 
     fun updateAfterAuthorization(
         response: AuthorizationResponse?,
-        ex: AuthorizationException?
+        ex: AuthorizationException?,
     ): AuthState {
         lock.withLock {
             val current = currentState
@@ -122,8 +122,8 @@ class AuthStateManager(
                 Timber.w(TAG, "Failed to deserialize stored auth state - discarding")
                 exceptionReporter.reportException(
                     AuthStateDeserializeNotFatalException(
-                        "Failed to deserialize stored auth state : $authStateJson"
-                    )
+                        "Failed to deserialize stored auth state : $authStateJson",
+                    ),
                 )
                 AuthState()
             }

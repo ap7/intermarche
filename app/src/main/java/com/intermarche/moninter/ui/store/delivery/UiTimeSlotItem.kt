@@ -12,7 +12,7 @@ import com.intermarche.moninter.utils.countryLocale
 data class UiTimeSlotItem(
     val slot: TimeSlot,
     val closedRayons: List<RayonTimeSlot>,
-    var selected: Boolean = false
+    var selected: Boolean = false,
 ) : MixedDelegate.Item {
     override val viewType = R.id.type_delivery_slot_item
 

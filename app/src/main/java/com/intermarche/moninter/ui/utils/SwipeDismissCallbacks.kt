@@ -26,7 +26,7 @@ import com.intermarche.moninter.R.drawable
 class SwipeDismissCallbacks(
     context: Context,
     private val isDismissable: (Int) -> Boolean,
-    private val deleteItem: (Int) -> Unit
+    private val deleteItem: (Int) -> Unit,
 ) : Callback() {
 
     private val dismissDrawable = ContextCompat.getDrawable(context, drawable.ic_trash_white)
@@ -53,7 +53,7 @@ class SwipeDismissCallbacks(
     override fun onMove(
         recyclerView: RecyclerView,
         viewHolder: ViewHolder,
-        target: ViewHolder
+        target: ViewHolder,
     ): Boolean = false // Not handled
 
     override fun onSwiped(viewHolder: ViewHolder, direction: Int) {
@@ -67,7 +67,7 @@ class SwipeDismissCallbacks(
         dX: Float,
         dY: Float,
         actionState: Int,
-        isCurrentlyActive: Boolean
+        isCurrentlyActive: Boolean,
     ) {
         val itemView = viewHolder.itemView
         val itemHeight = itemView.bottom - itemView.top

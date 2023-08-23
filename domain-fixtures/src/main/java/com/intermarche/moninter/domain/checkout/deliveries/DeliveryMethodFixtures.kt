@@ -21,7 +21,7 @@ val timeSlotFixtureLegacy = DeliveryMethod.TimeSlot(
     status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
     freeShipping = true,
     rayonTimeSlots = emptyList(),
-    minFees = null
+    minFees = null,
 )
 
 val timeSlotFixture = Deliveries.TimeSlot(
@@ -35,9 +35,9 @@ val timeSlotFixture = Deliveries.TimeSlot(
             volumeCost = null,
             housingCost = null,
             totalCost = 3.0,
-        )
+        ),
     ),
-    available = true
+    available = true,
 )
 
 fun Deliveries.TimeSlot.unavailableFixture() = copy(available = false)
@@ -54,8 +54,8 @@ fun Deliveries.TimeSlot.costsFixtures(
             volumeCost = volumeCost,
             housingCost = housingCost,
             totalCost = totalCost,
-        )
-    )
+        ),
+    ),
 )
 
 val deliveryMethodFixture = DeliveryMethod(
@@ -87,25 +87,25 @@ val deliveryMethodFixture = DeliveryMethod(
     daysList = listOf(
         DeliveryMethod.Day(
             date = LocalDate.now(),
-            timeSlots = listOf(timeSlotFixtureLegacy)
-        )
+            timeSlots = listOf(timeSlotFixtureLegacy),
+        ),
     ),
     days = listOf(
         Deliveries.Day(
             date = LocalDate.now(),
-            timeSlots = listOf(timeSlotFixture)
-        )
+            timeSlots = listOf(timeSlotFixture),
+        ),
     ),
     paymentsList = listOf(
         DeliveryMethod.PaymentOption(
             methods = listOf(DeliveryMethod.PaymentOption.Method.CARD),
-            type = DeliveryMethod.PaymentOption.Type.ONLINE
-        )
+            type = DeliveryMethod.PaymentOption.Type.ONLINE,
+        ),
     ),
     hasMobileParking = false,
     isMovingForThePlanet = false,
     pickupAddress = null,
-    shippingAddress = null
+    shippingAddress = null,
 )
 
 val shippingMethodFixture = deliveryMethodFixture
@@ -132,16 +132,16 @@ fun DeliveryMethod.minAmountFixture(minAmount: Double) = copy(minAmount = minAmo
 
 fun DeliveryMethod.deliveryTypeFixture(deliveryType: DeliveryType) = copy(
     deliveryType = deliveryType,
-    accessMode = deliveryType.toAccessMode()
+    accessMode = deliveryType.toAccessMode(),
 )
 
 fun DeliveryMethod.timeSlotsFixtures(timeSlots: List<Deliveries.TimeSlot>) = copy(
     days = listOf(
         Deliveries.Day(
             date = LocalDate.now(),
-            timeSlots = timeSlots
-        )
-    )
+            timeSlots = timeSlots,
+        ),
+    ),
 )
 
 fun DeliveryMethod.housingExtraCostsFixture(
@@ -151,15 +151,15 @@ fun DeliveryMethod.housingExtraCostsFixture(
 ) = copy(
     hasLocationExtraCost = hasLocationExtraCost,
     locationExtraCostAmount = locationExtraCostAmount,
-    floorType = floorType
+    floorType = floorType,
 )
 
 fun DeliveryMethod.volumeExtraCostsFixture(
     hasVolumeExtraCost: Boolean,
     volumeExtraCostAmount: Double = 0.0,
-    volumeExtraCost: Int = 0
+    volumeExtraCost: Int = 0,
 ) = copy(
     hasVolumeExtraCost = hasVolumeExtraCost,
     volumeExtraCostAmount = volumeExtraCostAmount,
-    volumeExtraCost = volumeExtraCost
+    volumeExtraCost = volumeExtraCost,
 )

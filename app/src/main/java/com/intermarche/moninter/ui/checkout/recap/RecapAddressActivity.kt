@@ -10,7 +10,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
+import com.intermarche.moninter.analytics.trackers.google.CheckoutStep
 import com.intermarche.moninter.databinding.ActivityRecapAddressBinding
 import com.intermarche.moninter.domain.account.address.BillingAddress
 import com.intermarche.moninter.domain.account.address.UserAddress
@@ -32,8 +32,8 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import javax.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_address) {
 
@@ -87,14 +87,14 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
 
                 CheckoutFooter(
                     state = state.value,
-                    bottomSheetBehaviour = bottomSheetBehaviour
+                    bottomSheetBehaviour = bottomSheetBehaviour,
                 )
             }
         }
     }
 
     override fun onResume() {
-        tagContext.updateCheckoutStep(CHECKOUT_STEP.RECAP)
+        tagContext.updateCheckoutStep(CheckoutStep.RECAP)
         super.onResume()
     }
 
@@ -103,20 +103,21 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
             this,
             EventObserver {
                 onNext()
-            }
+            },
         )
         recapAddressViewModel.actionEditShippingAddress.observe(
             this,
             EventObserver {
                 editShippingAddress(it)
-            }
+            },
         )
         recapAddressViewModel.actionEditBillingAddress.observe(
             this,
             EventObserver {
-                if (it != null)
+                if (it != null) {
                     editBillingAddress(it)
-            }
+                }
+            },
         )
 
         recapAddressViewModel.actionRedirection.observe(this, ::onRedirect)
@@ -145,9 +146,9 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
                 SelectShippingAddressActivity.createIntent(
                     this,
                     userAddress,
-                    recapAddressViewModel.isAddressRestrictedToCurrentStore()
+                    recapAddressViewModel.isAddressRestrictedToCurrentStore(),
                 ),
-                CODE_SHIPPING_ADDRESS
+                CODE_SHIPPING_ADDRESS,
             )
         } ?: run {
             goTo(
@@ -155,9 +156,9 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
                     this,
                     userAddress,
                     isMainAddress = true,
-                    restrictToCurrentStore = recapAddressViewModel.isAddressRestrictedToCurrentStore()
+                    restrictToCurrentStore = recapAddressViewModel.isAddressRestrictedToCurrentStore(),
                 ),
-                CODE_CREATE_SHIPPING_ADDRESS
+                CODE_CREATE_SHIPPING_ADDRESS,
             )
         }
     }
@@ -165,7 +166,7 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
     private fun editBillingAddress(billingAddress: BillingAddress) {
         goTo(
             AccountEditBillingAddressActivity.createIntent(this, billingAddress),
-            CODE_BILLING_ADDRESS
+            CODE_BILLING_ADDRESS,
         )
     }
 
@@ -178,7 +179,7 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
                 CODE_SHIPPING_ADDRESS -> {
                     recapAddressViewModel.updateShippingAddress(
                         data?.getBooleanExtra(EXTRA_REQUEST_UPDATE, false),
-                        data?.getParcelableExtra(EXTRA_CURRENT_CHOSEN_ADDRESS)
+                        data?.getParcelableExtra(EXTRA_CURRENT_CHOSEN_ADDRESS),
                     )
                 }
                 CODE_BILLING_ADDRESS -> {

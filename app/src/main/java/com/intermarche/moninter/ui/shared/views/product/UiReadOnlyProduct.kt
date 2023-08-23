@@ -22,7 +22,7 @@ data class UiReadOnlyProduct(
     val currency: Currency,
     val resources: AndroidResources,
     val quantityIncrementCount: Int? = null,
-    var status: String?
+    var status: String?,
 ) : MixedDelegate.Item {
     override val viewType = R.id.type_read_only_product_item
 

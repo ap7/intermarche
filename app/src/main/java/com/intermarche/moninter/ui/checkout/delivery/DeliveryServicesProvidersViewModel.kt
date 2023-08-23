@@ -30,14 +30,14 @@ class DeliveryServicesProvidersViewModel(
     val chooseDeliveryUseCase: ChooseDeliveryUseCase,
     private val totalCommandUseCase: TotalCommandUseCase,
     private val tagManager: TagManager,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
     private val _state = MutableStateFlow(
         CheckoutFooterUiState(
             actionLabelRes = R.string.common_continue,
             enabled = false,
-            onClick = ::goToNextActivity
-        )
+            onClick = ::goToNextActivity,
+        ),
     )
     val state: StateFlow<CheckoutFooterUiState> = _state
 
@@ -65,7 +65,7 @@ class DeliveryServicesProvidersViewModel(
         cartNumber = 1,
         productCount = totalCommandUseCase.getProductCount(ITM_SELLER_ID),
         price = totalCommandUseCase.getCartPrice(ITM_SELLER_ID),
-        clearCart = null
+        clearCart = null,
     )
 
     private fun buildItems(): List<AutobindedViewModel> {
@@ -82,10 +82,10 @@ class DeliveryServicesProvidersViewModel(
                             providerMetaData = serviceProviderMetaData,
                             deliveryCost = serviceProvider.deliveryCost,
                             onDeliveryServiceProviderPicked = ::onClickItem,
-                            isSelected = serviceProvider.id == selectedDeliveryProviderId.value
+                            isSelected = serviceProvider.id == selectedDeliveryProviderId.value,
                         )
                     }
-            }.filterNotNull()
+            }.filterNotNull(),
         )
 
         list.add(DeliverServiceProviderFooterViewModel(chooseDeliveryUseCase.getSelectedMethod()))
@@ -100,14 +100,14 @@ class DeliveryServicesProvidersViewModel(
 
     enum class NextActivityType {
         CHECKOUT_RECAP_ACTIVITY,
-        MKP_PACKAGES_SELLER
+        MKP_PACKAGES_SELLER,
     }
 
     val nextActivityToDisplay = MutableLiveData<NextActivityType>()
     private fun goToNextActivity() {
         tagManager.tagEvent(
             appellant = INTERACTION_CHOOSE_PARTNER_CLICK,
-            eventLabel = chosenPartnerLabel
+            eventLabel = chosenPartnerLabel,
         )
         tagManager.sendCheckoutNext(DeliveryServicesProvidersActivity::class.java.simpleName)
 
@@ -125,11 +125,13 @@ class DeliveryServicesProvidersViewModel(
 class DeliveryServicesProvidersViewModelFactory(
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
     private val totalCommandUseCase: TotalCommandUseCase,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 
 ) {
     fun supply() = DeliveryServicesProvidersViewModel(
-        chooseDeliveryUseCase, totalCommandUseCase, tagManager
+        chooseDeliveryUseCase,
+        totalCommandUseCase,
+        tagManager,
     )
 }
 
@@ -137,7 +139,7 @@ class DeliveryServicesProviderItemViewModel(
     val providerMetaData: ServiceProviderMetaData,
     deliveryCost: DeliveryMethod.DeliveryCost,
     val onDeliveryServiceProviderPicked: (String) -> Unit,
-    val isSelected: Boolean
+    val isSelected: Boolean,
 ) : AutobindedViewModel {
     override val layout: Int = R.layout.delivery_service_provider_item_layout
     override val variable: Int = BR.model
@@ -155,15 +157,15 @@ class DeliveryServicesProviderItemViewModel(
             volumeFee > 0.0 && locationFee > 0.0 -> context.getString(
                 R.string.delivery_services_provider_fees_remak_all_fees,
                 PriceFormatter.format(price = locationFee),
-                PriceFormatter.format(price = volumeFee)
+                PriceFormatter.format(price = volumeFee),
             )
             volumeFee > 0.0 && locationFee <= 0.0 -> context.getString(
                 R.string.delivery_services_provider_fees_remak_volume_fees_only,
-                PriceFormatter.format(price = volumeFee)
+                PriceFormatter.format(price = volumeFee),
             )
             volumeFee <= 0.0 && locationFee > 0.0 -> context.getString(
                 R.string.delivery_services_provider_fees_remak_location_fees_only,
-                PriceFormatter.format(price = locationFee)
+                PriceFormatter.format(price = locationFee),
             )
             else -> ""
         }
@@ -175,7 +177,7 @@ class DeliveryServicesProviderItemViewModel(
 
 class DeliveryServiceProviderHeaderViewModel(
     override val layout: Int = R.layout.delivery_service_provider_header_view,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel
 
 class DeliverServiceProviderFooterViewModel(deliveryMethod: DeliveryMethod?) : AutobindedViewModel {

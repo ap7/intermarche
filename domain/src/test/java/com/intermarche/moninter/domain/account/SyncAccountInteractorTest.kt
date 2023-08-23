@@ -50,9 +50,9 @@ class SyncAccountInteractorTest {
         given(syncAccountService.syncUserInfo(any())).willReturn(
             Single.error(
                 RuntimeException(
-                    "Test error"
-                )
-            )
+                    "Test error",
+                ),
+            ),
         )
 
         // When

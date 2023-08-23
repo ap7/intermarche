@@ -30,7 +30,7 @@ class IntermarcheOnlinePreferences(
     private val preferencesStorage: PreferencesStorage,
     private val gson: Gson,
     private val exceptionReporter: ExceptionReporter,
-    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : OnlinePreferences {
 
     companion object {
@@ -216,14 +216,14 @@ class IntermarcheOnlinePreferences(
             } else {
                 preferencesStorage.save(
                     ANIMATION_CONSENT_KEY,
-                    filterValues?.joinToString(separator = ANIMATION_CONSENT_KEY_DELIMITER) + "$ANIMATION_CONSENT_KEY_DELIMITER$newValue"
+                    filterValues?.joinToString(separator = ANIMATION_CONSENT_KEY_DELIMITER) + "$ANIMATION_CONSENT_KEY_DELIMITER$newValue",
                 )
             }
         } else {
             preferencesStorage.save(
                 ANIMATION_CONSENT_KEY,
                 filterValues?.joinToString(separator = ANIMATION_CONSENT_KEY_DELIMITER)
-                    ?: ""
+                    ?: "",
             )
         }
     }
@@ -248,13 +248,17 @@ class IntermarcheOnlinePreferences(
         if (productIds.isNotEmpty()) {
             val distinctProductId = productIds.distinct()
             val savedValue = preferencesStorage.get(STOCK_CHANGED_KEY) ?: ""
-            val savedProductIds = if (savedValue.isEmpty()) mutableListOf() else savedValue.split(
-                STOCK_CHANGED_DELIMITER
-            ).toMutableList()
+            val savedProductIds = if (savedValue.isEmpty()) {
+                mutableListOf()
+            } else {
+                savedValue.split(
+                    STOCK_CHANGED_DELIMITER,
+                ).toMutableList()
+            }
             savedProductIds.addAll(distinctProductId.filterNot { it in savedProductIds })
             preferencesStorage.save(
                 STOCK_CHANGED_KEY,
-                savedProductIds.joinToString(STOCK_CHANGED_DELIMITER)
+                savedProductIds.joinToString(STOCK_CHANGED_DELIMITER),
             )
         }
     }
@@ -293,8 +297,12 @@ class IntermarcheOnlinePreferences(
 
     override fun isHomeRemoteRowHide(id: Int): Boolean {
         val storedValues = preferencesStorage.get(HOME_REMOTE_ROW_KEY) ?: ""
-        return if (storedValues.isBlank()) false else id in storedValues.split("::")
-            .map { Integer.parseInt(it) }
+        return if (storedValues.isBlank()) {
+            false
+        } else {
+            id in storedValues.split("::")
+                .map { Integer.parseInt(it) }
+        }
     }
 
     override fun hideHomeRemoteRow(id: Int) {

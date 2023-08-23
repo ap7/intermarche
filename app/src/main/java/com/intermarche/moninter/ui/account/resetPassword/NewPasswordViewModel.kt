@@ -19,7 +19,7 @@ import io.reactivex.rxkotlin.plusAssign
 
 class NewPasswordViewModel(
     private val token: String,
-    private val restPasswordUseCase: ResetPasswordUseCase
+    private val restPasswordUseCase: ResetPasswordUseCase,
 ) : ViewModel() {
 
     private val compositeDisposable = CompositeDisposable()
@@ -43,9 +43,13 @@ class NewPasswordViewModel(
             }, {
                 isLoading.set(false)
                 _onEvent.value =
-                    if (it is TokenNewPasswordNotValidError) RequestNewToken else ErrorMessageEvent(
-                        messageRes = it.toCommonErrorStringRes(true)
-                    )
+                    if (it is TokenNewPasswordNotValidError) {
+                        RequestNewToken
+                    } else {
+                        ErrorMessageEvent(
+                            messageRes = it.toCommonErrorStringRes(true),
+                        )
+                    }
             })
     }
 
@@ -62,7 +66,7 @@ class NewPasswordViewModel(
                 }, {
                     isLoading.set(false)
                     _onEvent.value = TypeEventNewPassword.ErrorMessageEvent(
-                        messageRes = it.toCommonErrorStringRes(true)
+                        messageRes = it.toCommonErrorStringRes(true),
                     )
                 })
         } else {

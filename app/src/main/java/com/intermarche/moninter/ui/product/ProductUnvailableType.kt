@@ -9,17 +9,17 @@ import com.intermarche.moninter.ui.product.ProductInfoUnavailableType.PRODUCT_ST
 enum class ProductInfoUnavailableType(
     val specialLabel: Int,
     val alpha: Float = 1.0F,
-    val picto: Int?
+    val picto: Int?,
 ) {
     PRODUCT_NOT_SOLD_IN_PDV(
         specialLabel = R.string.product_not_availble,
         alpha = 0.5F,
-        picto = R.drawable.ic_unavailble_catalogue
+        picto = R.drawable.ic_unavailble_catalogue,
     ),
     PRODUCT_STOCK_ZERO(
         specialLabel = R.string.product_not_availble,
-        picto = R.drawable.ic_unavailable_zero_stock
-    )
+        picto = R.drawable.ic_unavailable_zero_stock,
+    ),
 }
 
 val Product.productInfoUnavailableType: ProductInfoUnavailableType?

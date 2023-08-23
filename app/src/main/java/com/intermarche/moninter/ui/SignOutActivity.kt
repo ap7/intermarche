@@ -20,7 +20,7 @@ class SignOutActivity : BaseActivity() {
         fun createIntent(
             source: Context,
             isResetData: Boolean = false,
-            showPopupOnLogout: Boolean = false
+            showPopupOnLogout: Boolean = false,
         ): Intent {
             return source.intentFor<SignOutActivity>().apply {
                 putExtra(RESET_DATA_KEY, isResetData)
@@ -61,7 +61,9 @@ class SignOutActivity : BaseActivity() {
             if (showPopupOnLogout) {
                 goTo(HomeActivity.createIntent(this, true))
                 finish()
-            } else goTo(createAutoCloseIntent(this))
+            } else {
+                goTo(createAutoCloseIntent(this))
+            }
         }
     }
 

@@ -32,7 +32,6 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.design_system.R as DSR
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
@@ -47,31 +46,32 @@ import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.utils.ItmSnackbarHost
+import com.intermarche.moninter.design_system.R as DSR
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CustomOffersProductsScreen(
     viewModel: CustomOfferProductsViewModel,
     listenerActions: (CustomOfferProductsAction) -> Unit,
-    listenerCell: (CellProductActions, CellProductModel) -> Unit
+    listenerCell: (CellProductActions, CellProductModel) -> Unit,
 ) {
     val customOffer = viewModel.customOffer.observeAsState()
     val products = viewModel.customOfferProducts.collectAsStateWithLifecycle()
 
     Scaffold(
         modifier = Modifier,
-        snackbarHost = { ItmSnackbarHost(viewModel.wordingFeedback) }
+        snackbarHost = { ItmSnackbarHost(viewModel.wordingFeedback) },
     ) { _ ->
         when (val productList = products.value) {
             is State.Success -> CustomOffersProductsList(
                 customOffer.value,
                 productList.data,
                 listenerActions,
-                listenerCell
+                listenerCell,
             )
             is State.Error -> ErrorState(
                 onClickPrimaryAction = { listenerActions.invoke(CustomOfferProductsAction.Retry) },
-                throwable = productList.throwable
+                throwable = productList.throwable,
             )
             else -> ItmLoaderLarge()
         }
@@ -84,7 +84,7 @@ fun CustomOffersProductsList(
     offer: CustomOfferUIData?,
     listProducts: List<CellProductModel>,
     listenerActions: (CustomOfferProductsAction) -> Unit,
-    listenerCell: (CellProductActions, CellProductModel) -> Unit
+    listenerCell: (CellProductActions, CellProductModel) -> Unit,
 ) {
     LazyColumn {
         stickyHeader {
@@ -101,7 +101,7 @@ fun CustomOffersProductsList(
                 shoppingListAllowed = false,
                 listener = listenerCell,
                 cartRendering = CellProductCartRendering.NONE,
-                customOffer = true
+                customOffer = true,
             )
             ItmDivider()
         }
@@ -112,34 +112,34 @@ fun CustomOffersProductsList(
 fun CustomOfferDetail(
     offer: CustomOfferUIData,
     backgroundColor: Color = blueGrey,
-    listener: (CustomOfferProductsAction) -> Unit
+    listener: (CustomOfferProductsAction) -> Unit,
 ) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .background(backgroundColor)
+            .background(backgroundColor),
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(modifier = Modifier.fillMaxWidth()) {
                 Row(
                     horizontalArrangement = Arrangement.Start,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 ) {
                     Image(
                         painter = painterResource(id = R.drawable.ic_offers_ticket),
                         contentDescription = null,
-                        modifier = Modifier.size(16.dp)
+                        modifier = Modifier.size(16.dp),
                     )
                     Text(
                         text = stringResource(
                             id = R.string.custom_offers_offers_remaining_uses,
                             offer.offersRemaining,
-                            offer.maxAvailableOffers
+                            offer.maxAvailableOffers,
                         ),
                         fontFamily = opensansFont,
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 13.sp,
-                        modifier = Modifier.padding(start = 8.dp)
+                        modifier = Modifier.padding(start = 8.dp),
                     )
                 }
             }
@@ -149,19 +149,19 @@ fun CustomOfferDetail(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { listener.invoke(CustomOfferProductsAction.SeeCGU) }
+                    .clickable { listener.invoke(CustomOfferProductsAction.SeeCGU) },
             ) {
                 Image(
                     painter = painterResource(id = DSR.drawable.ic_question_filled),
                     contentDescription = null,
-                    modifier = Modifier.size(16.dp)
+                    modifier = Modifier.size(16.dp),
                 )
                 Text(
                     text = stringResource(id = R.string.custom_offers_offers_cgu),
                     fontFamily = opensansFont,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 13.sp,
-                    modifier = Modifier.padding(start = 8.dp)
+                    modifier = Modifier.padding(start = 8.dp),
                 )
             }
         }
@@ -171,7 +171,7 @@ fun CustomOfferDetail(
 @Composable
 fun CustomOfferExplanationDetailScreen(
     offer: MutableLiveData<Pair<CustomOfferUIData, String>>,
-    listener: () -> Unit
+    listener: () -> Unit,
 ) {
     val customOfferData = offer.observeAsState().value
     customOfferData?.apply {
@@ -183,7 +183,7 @@ fun CustomOfferExplanationDetailScreen(
 fun CustomOfferExplanationDetail(
     offer: CustomOfferUIData,
     discount: String,
-    listener: () -> Unit
+    listener: () -> Unit,
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Spacer(modifier = Modifier.height(24.dp))
@@ -191,21 +191,23 @@ fun CustomOfferExplanationDetail(
             stringResource(
                 R.string.custom_offers_detail_discount_detail_bundle,
                 discount,
-                offer.data.discount.minimumNumberProduct
+                offer.data.discount.minimumNumberProduct,
             )
         } else if (discount.isNotBlank()) {
             stringResource(R.string.custom_offers_detail_discount_detail, discount)
-        } else null
+        } else {
+            null
+        }
         textValue?.let {
             TextContentSR(
                 it,
-                modifier = Modifier.padding(horizontal = 16.dp)
+                modifier = Modifier.padding(horizontal = 16.dp),
             )
             Spacer(modifier = Modifier.height(8.dp))
         }
         TextContentSR(
             labelRes = R.string.custom_offers_detail_discount_conditions,
-            modifier = Modifier.padding(horizontal = 16.dp)
+            modifier = Modifier.padding(horizontal = 16.dp),
         )
         CustomOfferDetail(offer, white) {
             if (it is CustomOfferProductsAction.SeeCGU) listener.invoke()
@@ -215,13 +217,13 @@ fun CustomOfferExplanationDetail(
         Spacer(modifier = Modifier.height(16.dp))
         TextContentSB(
             labelRes = R.string.custom_offers_detail_discount_usage_title,
-            modifier = Modifier.padding(horizontal = 16.dp)
+            modifier = Modifier.padding(horizontal = 16.dp),
         )
         Spacer(modifier = Modifier.height(16.dp))
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp)
+                .padding(horizontal = 16.dp),
         ) {
             Image(painterResource(R.drawable.ic_custom_offer_store), contentDescription = null)
             Spacer(modifier = Modifier.width(8.dp))

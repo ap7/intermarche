@@ -65,7 +65,7 @@ private fun PresentIcon(drawableRes: Int, name: String) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = spacedBy(16.dp),
-            modifier = Modifier.align(Alignment.Center)
+            modifier = Modifier.align(Alignment.Center),
         ) {
             Image(painterResource(id = drawableRes), null)
             TextContentMR(labelString = name)
@@ -85,7 +85,7 @@ private fun filterSuggestions(input: String): List<Pair<DSComponent, String>> {
 
 @Composable
 fun SearchDesignSystemScreen(
-    onBack: () -> Unit
+    onBack: () -> Unit,
 ) {
     val input = remember { mutableStateOf("") }
     val suggestions = remember { mutableStateOf(emptyList<Pair<DSComponent, String>>()) }
@@ -97,7 +97,7 @@ fun SearchDesignSystemScreen(
     Column(
         modifier = Modifier
             .background(ItmColors.white)
-            .fillMaxSize()
+            .fillMaxSize(),
     ) {
         TopAppBarSearch(
             hint = R.string.hint_editext_comment,
@@ -108,7 +108,7 @@ fun SearchDesignSystemScreen(
                 input.value = it
                 suggestions.value = filterSuggestions(it)
             },
-            focusRequester = focusRequester
+            focusRequester = focusRequester,
         )
         LaunchedEffect(Unit) {
             if (input.value.isEmpty()) {
@@ -124,7 +124,7 @@ fun SearchDesignSystemScreen(
         } ?: if (suggestions.value.isNotEmpty()) {
             LazyColumn(
                 modifier = Modifier
-                    .fillMaxSize()
+                    .fillMaxSize(),
             ) {
                 items(suggestions.value) { suggestion ->
                     TextContentSR(
@@ -132,7 +132,7 @@ fun SearchDesignSystemScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(16.dp)
-                            .clickable { showValue.value = suggestion.first }
+                            .clickable { showValue.value = suggestion.first },
                     )
                 }
             }

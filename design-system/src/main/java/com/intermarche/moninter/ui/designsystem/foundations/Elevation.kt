@@ -30,15 +30,15 @@ fun PreviewElevation() {
     Column(
         verticalArrangement = Arrangement.spacedBy(24.dp),
         modifier = Modifier.fillMaxSize().padding(16.dp).verticalScroll(
-            rememberScrollState()
-        )
+            rememberScrollState(),
+        ),
     ) {
         MonInterTheme {
             Card(
                 modifier = Modifier.size(100.dp),
                 elevation = CardDefaults.cardElevation(
-                    ELEVATION_XS
-                )
+                    ELEVATION_XS,
+                ),
             ) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(text = "XS")
@@ -48,8 +48,8 @@ fun PreviewElevation() {
             Card(
                 modifier = Modifier.size(100.dp),
                 elevation = CardDefaults.cardElevation(
-                    ELEVATION_SM
-                )
+                    ELEVATION_SM,
+                ),
             ) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(text = "SM")
@@ -59,8 +59,8 @@ fun PreviewElevation() {
             Card(
                 modifier = Modifier.size(100.dp),
                 elevation = CardDefaults.cardElevation(
-                    ELEVATION_MD
-                )
+                    ELEVATION_MD,
+                ),
             ) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(text = "MD")
@@ -70,8 +70,8 @@ fun PreviewElevation() {
             Card(
                 modifier = Modifier.size(100.dp),
                 elevation = CardDefaults.cardElevation(
-                    ELEVATION_LG
-                )
+                    ELEVATION_LG,
+                ),
             ) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(text = "LG")

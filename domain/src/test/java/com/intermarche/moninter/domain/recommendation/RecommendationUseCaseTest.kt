@@ -3,7 +3,6 @@ package com.intermarche.moninter.domain.recommendation
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.store.Data.store as dummyStore
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import io.reactivex.Single
 import org.junit.Before
@@ -12,6 +11,7 @@ import org.junit.runner.RunWith
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
+import com.intermarche.moninter.domain.store.Data.store as dummyStore
 
 @RunWith(MockitoJUnitRunner::class)
 class RecommendationUseCaseTest {
@@ -35,7 +35,7 @@ class RecommendationUseCaseTest {
             userStoresManager,
             recommendationRepository,
             recommendationParamsRepository,
-            shoppingCartRepository
+            shoppingCartRepository,
         )
     }
 
@@ -54,8 +54,8 @@ class RecommendationUseCaseTest {
                 true,
                 shoppingCartRepository.getAll(CartType.ITM).mapNotNull {
                     it.product.itemId
-                }
-            )
+                },
+            ),
         ).willReturn(Single.just(value))
 
         // When
@@ -89,7 +89,7 @@ class RecommendationUseCaseTest {
         val res = useCase.getRecommendationByProduct(
             listOf(productId),
             scope = RecommendationScope.CART,
-            true
+            true,
         ).test()
         // Then
         res.assertOf {

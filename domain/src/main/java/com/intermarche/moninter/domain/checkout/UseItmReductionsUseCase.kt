@@ -46,7 +46,7 @@ class UseItmReductionsUseCase(
     private fun validateAmounts(
         benefit: Double = discountAmount,
         coupons: Double = vouchersAmount,
-        cashback: Double = cashbackAmount
+        cashback: Double = cashbackAmount,
     ) {
         if (toCents(itmCartPrice - (benefit + coupons + cashback))
             < toCents(MIN_ITM_AMOUNT)
@@ -98,7 +98,7 @@ class UseItmReductionsUseCase(
                 discountCodeRepository.validateDiscountCode(
                     accountId = it.accountId,
                     discountCode = discountCode,
-                    deliveryType = checkoutInfosRepository.checkoutData.getMethod()?.deliveryType
+                    deliveryType = checkoutInfosRepository.checkoutData.getMethod()?.deliveryType,
                 )
             }
     }
@@ -132,6 +132,7 @@ class UseItmReductionsUseCase(
 
     val isVouchersUsed: Boolean get() =
         checkoutInfosRepository.checkoutData.useVouchers ?: false
+
     @Throws(PaymentTotalMustBePositiveException::class)
     fun setUseVouchers(value: Double, useVouchers: Boolean) {
         if (useVouchers) {
@@ -170,8 +171,8 @@ class UseItmReductionsUseCase(
                             cashbackBalance,
                             max(
                                 0.0,
-                                itmCartPrice - (discountAmount + vouchersAmount) - MIN_ITM_AMOUNT
-                            )
+                                itmCartPrice - (discountAmount + vouchersAmount) - MIN_ITM_AMOUNT,
+                            ),
                         )
 
                         cashbackBalance to maxCashbackAmount
@@ -197,11 +198,13 @@ class UseItmReductionsUseCase(
             loyaltyRepository.getLoyaltyInfos(
                 loyaltyIdentifiers = loyaltyIdentifiers,
                 forceLoad = true,
-                withCacheFallBack = false
+                withCacheFallBack = false,
             )
-        } else Single.error(
-            IllegalStateException("Loyalty identifiers should be valid at this point !")
-        )
+        } else {
+            Single.error(
+                IllegalStateException("Loyalty identifiers should be valid at this point !"),
+            )
+        }
     }
 
     private fun requireAccount(): Account {
@@ -223,8 +226,8 @@ class UseItmReductionsUseCase(
                 usedDiscount = null,
                 useVouchers = null,
                 usableVouchersAmount = 0.0,
-                usedLoyalty = 0.0
-            )
+                usedLoyalty = 0.0,
+            ),
         )
     }
 }

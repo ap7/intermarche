@@ -9,7 +9,7 @@ class TutorialViewModel(
     val messageRes: Int,
     private val onDismissListener: () -> Unit,
     override val layout: Int = R.layout.tutorial_layout,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
     fun onDismiss() = onDismissListener()
 }

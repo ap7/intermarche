@@ -7,15 +7,14 @@ import java.net.HttpURLConnection.HTTP_NOT_MODIFIED
 
 class NetworkProductCategoryRepository(
     private val productCategoryApi: ProductCategoryApi,
-    private val cache: Cache<RawProductCategories>
+    private val cache: Cache<RawProductCategories>,
 ) {
 
     fun getCategories(
         lastHash: String?,
         storeId: String,
-        forceLoad: Boolean = false
+        forceLoad: Boolean = false,
     ): Single<RawProductCategories> {
-
         if (!forceLoad) {
             cache.get(storeId)?.let {
                 return Single.just(it)
@@ -28,7 +27,7 @@ class NetworkProductCategoryRepository(
                 when {
                     response.isSuccessful -> RawProductCategories(
                         response.headers()["etag"]!!,
-                        response.body()!!.categories
+                        response.body()!!.categories,
                     )
                     response.code() == HTTP_NOT_MODIFIED -> throw NotModifiedException()
                     else -> throw Exception()

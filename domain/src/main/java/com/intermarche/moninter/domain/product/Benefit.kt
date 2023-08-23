@@ -3,9 +3,9 @@ package com.intermarche.moninter.domain.product
 import android.os.Parcelable
 import androidx.annotation.Keep
 import com.intermarche.moninter.domain.product.details.FlashSale
-import kotlin.math.min
 import kotlinx.parcelize.Parcelize
 import org.threeten.bp.ZonedDateTime
+import kotlin.math.min
 
 interface Benefit : Parcelable {
 
@@ -42,7 +42,7 @@ data class LoyaltyCardBenefit(
     override val expirationDate: ZonedDateTime?,
     override val flashSale: FlashSale? = null,
     override val startDate: ZonedDateTime? = null,
-    override val notOutOfDate: Boolean? = null
+    override val notOutOfDate: Boolean? = null,
 ) : Benefit {
     override val maxAllowedProductCount: Int?
         get() = maxAllowedCount
@@ -56,7 +56,7 @@ data class CurrentlyBenefit(
     override val expirationDate: ZonedDateTime?,
     override val flashSale: FlashSale? = null,
     override val startDate: ZonedDateTime? = null,
-    override val notOutOfDate: Boolean? = null
+    override val notOutOfDate: Boolean? = null,
 ) : Benefit {
 
     override val maxAllowedProductCount: Int?
@@ -70,7 +70,7 @@ data class GoodDealBenefit(
     override val expirationDate: ZonedDateTime?,
     override val flashSale: FlashSale? = null,
     override val startDate: ZonedDateTime? = null,
-    override val notOutOfDate: Boolean? = null
+    override val notOutOfDate: Boolean? = null,
 ) : Benefit {
 
     override val maxAllowedProductCount: Int?
@@ -88,7 +88,7 @@ data class ImmediateReduction(
     override val expirationDate: ZonedDateTime?,
     override val flashSale: FlashSale? = null,
     override val startDate: ZonedDateTime? = null,
-    override val notOutOfDate: Boolean? = null
+    override val notOutOfDate: Boolean? = null,
 ) : Discount {
     override val maxAllowedProductCount: Int?
         get() = maxAllowedCount
@@ -111,7 +111,7 @@ data class BundleDiscount(
     override val expirationDate: ZonedDateTime?,
     override val flashSale: FlashSale? = null,
     override val startDate: ZonedDateTime? = null,
-    override val notOutOfDate: Boolean? = null
+    override val notOutOfDate: Boolean? = null,
 ) : Discount {
 
     override val maxAllowedProductCount: Int?
@@ -119,10 +119,14 @@ data class BundleDiscount(
 
     override fun computeDiscount(productCount: Int): Double {
         val bundleCount = (productCount / bundleSize).toInt()
-        return amount * if (maxAllowedCount == null) bundleCount else min(
-            bundleCount,
-            maxAllowedCount
-        )
+        return amount * if (maxAllowedCount == null) {
+            bundleCount
+        } else {
+            min(
+                bundleCount,
+                maxAllowedCount,
+            )
+        }
     }
 
     @Keep

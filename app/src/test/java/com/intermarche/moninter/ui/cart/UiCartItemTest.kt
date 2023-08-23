@@ -9,16 +9,16 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Discount
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.product.Data as ProductData
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import java.util.Currency
-import java.util.Locale
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.util.Currency
+import java.util.Locale
+import com.intermarche.moninter.ui.product.Data as ProductData
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -32,7 +32,7 @@ class UiCartItemTest {
         5,
         productData.domain.product.isSubstitutable,
         true,
-        comment = ""
+        comment = "",
     )
 
     private val currency = Currency.getInstance("EUR")
@@ -71,7 +71,7 @@ class UiCartItemTest {
         val styleSpan = decoratePrice.getSpans(
             decimalSeparatorIndex,
             decoratePrice.length,
-            RelativeSizeSpan::class.java
+            RelativeSizeSpan::class.java,
         )
         Truth.assertThat((styleSpan.size)).isEqualTo(0)
     }
@@ -81,7 +81,7 @@ class UiCartItemTest {
         // given
         val item =
             shoppingCartItem.copy(
-                product = shoppingCartItem.product.copy(benefits = listOf(mock()))
+                product = shoppingCartItem.product.copy(benefits = listOf(mock())),
             )
         // when
         val decoratePrice = item.decoratePrice(resources, Locale.FRANCE, currency)
@@ -114,9 +114,9 @@ class UiCartItemTest {
         val item = shoppingCartItem.copy(
             product = shoppingCartItem.product.copy(
                 benefits = listOf(discount),
-                initialPrice = 37.00
+                initialPrice = 37.00,
             ),
-            quantityIncrementCount = 2
+            quantityIncrementCount = 2,
         )
         val expected = "74,00 €"
         // when
@@ -133,7 +133,7 @@ class UiCartItemTest {
         given(discount.unitAmount).willAnswer { 2.0 }
         val item =
             shoppingCartItem.copy(
-                product = shoppingCartItem.product.copy(benefits = listOf(discount))
+                product = shoppingCartItem.product.copy(benefits = listOf(discount)),
             )
         // when
         val decorateTotalPrice = item.decoratePriceBeforeDiscount(Locale.FRANCE, currency)
@@ -141,7 +141,7 @@ class UiCartItemTest {
         val styleSpan = decorateTotalPrice!!.getSpans(
             0,
             decorateTotalPrice.length,
-            StrikethroughSpan::class.java
+            StrikethroughSpan::class.java,
         )
         Truth.assertThat(styleSpan[0] is StrikethroughSpan).isTrue()
     }

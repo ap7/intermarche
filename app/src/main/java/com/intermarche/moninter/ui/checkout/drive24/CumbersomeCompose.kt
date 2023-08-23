@@ -30,7 +30,7 @@ import com.intermarche.moninter.ui.product.productcell.CellProductReadOnly
 fun CumbersomeView(
     cumbersomeProducts: List<ShoppingCart.Item>,
     totalProductCount: Int,
-    onClickDeleteAll: () -> Unit
+    onClickDeleteAll: () -> Unit,
 ) {
     // Use a column instead of a LazyColumn to have appbar_scrolling_view_behavior
     // and we don't expect a lot of product here.
@@ -38,7 +38,7 @@ fun CumbersomeView(
         CumbersomeHeader(
             cumbersomeProductsCount = cumbersomeProducts.size,
             totalProductCount = totalProductCount,
-            onClickDeleteAll = onClickDeleteAll
+            onClickDeleteAll = onClickDeleteAll,
         )
 
         cumbersomeProducts.forEach { cartItem ->
@@ -52,25 +52,25 @@ fun CumbersomeView(
 private fun CumbersomeHeader(
     cumbersomeProductsCount: Int,
     totalProductCount: Int,
-    onClickDeleteAll: () -> Unit
+    onClickDeleteAll: () -> Unit,
 ) {
     Column {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
                 .padding(horizontal = 24.dp)
-                .padding(top = 24.dp, bottom = 8.dp)
+                .padding(top = 24.dp, bottom = 8.dp),
         ) {
             Image(painter = painterResource(R.drawable.img_cumbersome), null)
             Spacer(Modifier.height(16.dp))
             Text(
                 stringResource(R.string.delivery_drive24_cumbersome_recap_description),
                 style = MaterialTheme.typography.headlineMedium,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
             ItmTextButton(
                 labelRes = R.string.delivery_drive24_cumbersome_recap_delete_button,
-                onClick = onClickDeleteAll
+                onClick = onClickDeleteAll,
             )
         }
         ItmDivider()
@@ -78,20 +78,20 @@ private fun CumbersomeHeader(
             modifier = Modifier
                 .background(color = ItmColors.grey50)
                 .padding(16.dp)
-                .fillMaxWidth()
+                .fillMaxWidth(),
         ) {
             TextContentSB(
                 labelRes = R.string.delivery_drive24_cumbersome_list_header,
-                modifier = Modifier.align(Alignment.CenterStart)
+                modifier = Modifier.align(Alignment.CenterStart),
             )
             TextContentSR(
                 stringResource(
                     id = R.string.delivery_drive24_cumbersome_list_header_count,
                     cumbersomeProductsCount,
-                    totalProductCount
+                    totalProductCount,
                 ),
                 color = ItmColors.grey400,
-                modifier = Modifier.align(Alignment.CenterEnd)
+                modifier = Modifier.align(Alignment.CenterEnd),
             )
         }
         ItmDivider()

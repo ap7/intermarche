@@ -31,10 +31,10 @@ import com.intermarche.moninter.ui.shared.views.product.filter.showFilterFragmen
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import javax.inject.Inject
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class MkpSellerOfferActivity :
     BaseShoppingCartToolbarActivity(R.layout.seller_offer_activity),
@@ -76,10 +76,10 @@ class MkpSellerOfferActivity :
                                 goTo(
                                     MkpSellerInfoActivity.createIntent(
                                         source = this@MkpSellerOfferActivity,
-                                        seller = seller
-                                    )
+                                        seller = seller,
+                                    ),
                                 )
-                            }
+                            },
                         )
                     }
                 }
@@ -100,7 +100,7 @@ class MkpSellerOfferActivity :
                                 MonInterTheme {
                                     MkpSellerOfferScreen(
                                         sellerScreenState = it,
-                                        retrySellerInfo = { viewModel.retrySellerInfo() }
+                                        retrySellerInfo = { viewModel.retrySellerInfo() },
                                     )
                                 }
                             }
@@ -119,7 +119,7 @@ class MkpSellerOfferActivity :
                                 showFilterFragment(
                                     filterUseCase = fragment.viewModel,
                                     fragmentManager = supportFragmentManager,
-                                    mode = fragment.viewModel.modeFilter
+                                    mode = fragment.viewModel.modeFilter,
                                 )
                             }
                         }
@@ -143,7 +143,7 @@ class MkpSellerOfferActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?
+        auctionId: String?,
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
         tagManager.tagAddToCart(product, newQuantity, oldQuantity, auctionId = auctionId)
@@ -155,7 +155,7 @@ class MkpSellerOfferActivity :
             product,
             viewModel.getShoppingCartItemQuantity(product, offerId = offerId),
             offerId = offerId,
-            auctionId = auctionId
+            auctionId = auctionId,
         )
     }
 

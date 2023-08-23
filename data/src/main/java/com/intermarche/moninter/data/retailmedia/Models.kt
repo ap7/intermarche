@@ -25,7 +25,7 @@ object RetailMediaConst {
 @Keep
 data class XanderAdsRequestJson(
     @SerializedName("tags") val tags: List<XanderAdsTagJson>,
-    @SerializedName("device") val device: XanderAdsDeviceRequestJson
+    @SerializedName("device") val device: XanderAdsDeviceRequestJson,
 )
 
 @Keep
@@ -36,7 +36,7 @@ data class XanderAdsDeviceRequestJson(
     @SerializedName("device_id") val deviceId: DeviceIdContainer? = null,
     @SerializedName("os") val os: String = "android",
     @SerializedName("limit_ad_tracking") val limitAdTracking: Boolean = false,
-    @SerializedName("devtime") val devTime: Long = System.currentTimeMillis()
+    @SerializedName("devtime") val devTime: Long = System.currentTimeMillis(),
 )
 
 @Keep
@@ -53,13 +53,13 @@ fun getDeviceModelName(): String? {
 @Keep
 data class XanderAdsTagJson(
     @SerializedName("id") val id: Int,
-    @SerializedName("keywords") val keywords: List<KeywordJson>
+    @SerializedName("keywords") val keywords: List<KeywordJson>,
 )
 
 @Keep
 data class KeywordJson(
     @SerializedName("key") val key: String,
-    @SerializedName("value") val value: List<String>
+    @SerializedName("value") val value: List<String>,
 )
 
 fun RetailMediaRequest.toXanderAdsTagJson(): XanderAdsTagJson {
@@ -81,7 +81,7 @@ fun RetailMediaRequest.toXanderAdsTagJson(): XanderAdsTagJson {
     }
     return XanderAdsTagJson(
         id = this.placementID,
-        keywords = requests
+        keywords = requests,
     )
 }
 
@@ -90,8 +90,8 @@ fun List<RetailMediaRequest>.toXanderAdsRequestJson(idfa: String?): XanderAdsReq
         tags = this.map { it.toXanderAdsTagJson() },
         device = XanderAdsDeviceRequestJson(
             userAgent = this.first().userAgent,
-            deviceId = if (idfa.isNullOrBlank()) null else DeviceIdContainer(idfa)
-        )
+            deviceId = if (idfa.isNullOrBlank()) null else DeviceIdContainer(idfa),
+        ),
     )
 }
 
@@ -116,13 +116,13 @@ fun RetailMediaRequest.prepareRequest(idfa: String?): XanderAdsRequestJson {
         tags = listOf(
             XanderAdsTagJson(
                 id = this.placementID,
-                keywords = requests
-            )
+                keywords = requests,
+            ),
         ),
         device = XanderAdsDeviceRequestJson(
             userAgent = this.userAgent,
-            deviceId = if (idfa.isNullOrBlank()) null else DeviceIdContainer(idfa)
-        )
+            deviceId = if (idfa.isNullOrBlank()) null else DeviceIdContainer(idfa),
+        ),
     )
 }
 
@@ -132,7 +132,7 @@ data class XanderAdsResponse(@SerializedName("tags") val tags: List<XanderTagRes
 @Keep
 data class XanderTagResponseJson(
     @SerializedName("auction_id") val auctionId: String?,
-    @SerializedName("ads") val ads: List<AdJson>?
+    @SerializedName("ads") val ads: List<AdJson>?,
 )
 
 @Keep
@@ -148,7 +148,7 @@ data class AdJson(@SerializedName("rtb") val rtb: Rtb?) {
             @SerializedName("icon") val brandImage: ImageJson?,
             @SerializedName("main_img") val mainImage: ImageJson?,
             @SerializedName("link") val clickTrackersLinksJson: ClickTrackersJson?,
-            @SerializedName("desc2") val nativeAdJsonPart2: String?
+            @SerializedName("desc2") val nativeAdJsonPart2: String?,
         ) {
 
             @Keep
@@ -160,13 +160,13 @@ data class AdJson(@SerializedName("rtb") val rtb: Rtb?) {
 @Keep
 data class ClickTrackersJson(
     @SerializedName("url") val mainLink: String?,
-    @SerializedName("click_trackers") val clicktrakersLinks: List<String>? = emptyList()
+    @SerializedName("click_trackers") val clicktrakersLinks: List<String>? = emptyList(),
 )
 
 @Keep
 data class RetailMediaPlacementJson(
     @SerializedName("template") val template: TemplateRetailMediaFormat?,
-    @SerializedName("content") val content: RetailMediaContentPlacementJson?
+    @SerializedName("content") val content: RetailMediaContentPlacementJson?,
 )
 
 @Keep
@@ -174,14 +174,14 @@ data class RetailMediaContentPlacementJson(
     @SerializedName("borderColor") val borderColor: String?,
     @SerializedName("callToAction") val callToAction: CallToActionRetailMediaJson?,
     @SerializedName("products") val productsRetailMedia: List<ProductRetailMediaJson>?,
-    @SerializedName("title") val title: String? = null
+    @SerializedName("title") val title: String? = null,
 )
 
 @Keep
 data class ProductRetailMediaJson(
 
     @SerializedName("productIds") val productIds: List<String>?,
-    @SerializedName("callToAction") val callToAction: CallToActionRetailMediaJson?
+    @SerializedName("callToAction") val callToAction: CallToActionRetailMediaJson?,
 )
 
 @Keep
@@ -192,7 +192,7 @@ data class CallToActionRetailMediaJson(
     @SerializedName("textColor") val textColor: String?,
     @SerializedName("textHoverColor") val textHoverColor: String?,
     @SerializedName("redirectionUrlApp") val redirectionUrl: String?,
-    @SerializedName("shopId") val shopId: String?
+    @SerializedName("shopId") val shopId: String?,
 )
 
 fun CallToActionRetailMediaJson.toDomain(): CallToActionRetailMedia? {
@@ -204,7 +204,7 @@ fun CallToActionRetailMediaJson.toDomain(): CallToActionRetailMedia? {
         textColor = textColor,
         textHoverColor = textHoverColor,
         redirectionUrl = redirectionUrl,
-        shopId = shopId
+        shopId = shopId,
     )
 }
 
@@ -215,7 +215,7 @@ fun ProductRetailMediaJson.toDomain(): ProductRetailMedia? {
         } else {
             ProductRetailMedia(
                 productIds = it,
-                callToAction?.toDomain()
+                callToAction?.toDomain(),
             )
         }
     }
@@ -227,7 +227,7 @@ data class RetailMediaPlacement(
     val borderColor: String?,
     val callToAction: CallToActionRetailMedia?,
     val productsRetailMedia: List<ProductRetailMedia>,
-    val title: String? = null
+    val title: String? = null,
 )
 
 @Suppress("ReturnCount")
@@ -244,6 +244,6 @@ fun RetailMediaPlacementJson.mapToModel(): RetailMediaPlacement? {
         productsRetailMedia = productRetailMediaList ?: emptyList(),
         borderColor = content.borderColor,
         callToAction = this.content.callToAction?.toDomain(),
-        title = if (content.title.isNullOrBlank()) null else content.title
+        title = if (content.title.isNullOrBlank()) null else content.title,
     )
 }

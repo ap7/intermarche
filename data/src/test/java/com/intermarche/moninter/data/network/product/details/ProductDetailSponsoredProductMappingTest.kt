@@ -33,7 +33,7 @@ class ProductDetailSponsoredProductMappingTest {
     fun shouldMapSponsoredShopOnProductDetail() {
         // Given
         val productDetailsJson = Data.productDetailsJson.copy(
-            sponsoredShop = SponsoredShopJson(label = "Label", shopId = "12345")
+            sponsoredShop = SponsoredShopJson(label = "Label", shopId = "12345"),
         )
         // When
         val sponsoredShop = productDetailsJson.toDomain(emptyList()).sponsoredShop
@@ -46,7 +46,7 @@ class ProductDetailSponsoredProductMappingTest {
     fun shouldReportErrorAndMapSponsoredShopToNullOnProductDetail() {
         // Given
         val productDetailsJson = Data.productDetailsJson.copy(
-            sponsoredShop = SponsoredShopJson(label = "", shopId = "")
+            sponsoredShop = SponsoredShopJson(label = "", shopId = ""),
         )
         // When
         val productDetails = productDetailsJson.toDomain(emptyList())
@@ -54,7 +54,7 @@ class ProductDetailSponsoredProductMappingTest {
         Truth.assertThat(productDetails.sponsoredShop).isNull()
         verify(mockExceptionReporter).reportException(
             throwable = argThat { it is SponsoredShopMalformedDataException },
-            log = nullable(String::class.java)
+            log = nullable(String::class.java),
         )
     }
 }

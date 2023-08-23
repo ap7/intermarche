@@ -17,7 +17,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 
 val alfaSlabFont = FontFamily(
-    Font(R.font.alfaslab_regular, FontWeight.Normal)
+    Font(R.font.alfaslab_regular, FontWeight.Normal),
 )
 
 val gamesBackgroundShade = Color(0x1D, 0x1D, 0x1D, 0x8C)
@@ -31,8 +31,8 @@ val gameTextStyle = TextStyle(
     shadow = Shadow(
         color = ItmColors.shadeBlack62,
         offset = Offset(x = 4f, y = 8f),
-        blurRadius = 4f
-    )
+        blurRadius = 4f,
+    ),
 )
 
 @Composable

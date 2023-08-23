@@ -53,12 +53,12 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import javax.inject.Inject
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.browser.BrowserSelector
 import timber.log.Timber
+import javax.inject.Inject
 
 class AccountConnectedFragment : BaseFragment() {
 
@@ -92,8 +92,8 @@ class AccountConnectedFragment : BaseFragment() {
                 tagInteractionOnAccountDashboard(InteractionTags.ORDERS)
                 goTo(
                     OrdersHistoryActivity.createIntent(
-                        requireActivity()
-                    )
+                        requireActivity(),
+                    ),
                 )
             }
 
@@ -101,8 +101,8 @@ class AccountConnectedFragment : BaseFragment() {
                 tagInteractionOnAccountDashboard(InteractionTags.ADVANTAGES)
                 goTo(
                     AccountAdvantagesActivity.createIntent(
-                        requireActivity()
-                    )
+                        requireActivity(),
+                    ),
                 )
             }
 
@@ -110,8 +110,8 @@ class AccountConnectedFragment : BaseFragment() {
                 tagInteractionOnAccountDashboard(InteractionTags.INFORMATIONS)
                 goTo(
                     AccountInfoActivity.createIntent(
-                        requireActivity()
-                    )
+                        requireActivity(),
+                    ),
                 )
             }
 
@@ -119,8 +119,8 @@ class AccountConnectedFragment : BaseFragment() {
                 tagInteractionOnAccountDashboard(InteractionTags.SAV)
                 goTo(
                     AccountHelpActivity.createIntent(
-                        requireActivity()
-                    )
+                        requireActivity(),
+                    ),
                 )
             }
 
@@ -128,22 +128,22 @@ class AccountConnectedFragment : BaseFragment() {
                 tagInteractionOnAccountDashboard(InteractionTags.LEGAL_NOTICE)
                 goTo(
                     AccountLegalNoticeActivity.createIntent(
-                        requireActivity()
-                    )
+                        requireActivity(),
+                    ),
                 )
             }
 
             AccountDashboardActions.GoToCard -> goTo(
                 FullScreenLoyaltyCardActivity.createIntent(
-                    requireActivity()
-                )
+                    requireActivity(),
+                ),
             )
 
             AccountDashboardActions.GoToCreateCard -> {
                 tagManager.tagEvent(
                     getString(R.string.interaction_loyalty_new_card),
                     getString(R.string.op_card),
-                    eventPageName = getString(R.string.screen_sscard_has_card_choice)
+                    eventPageName = getString(R.string.screen_sscard_has_card_choice),
                 )
                 goTo(LoyaltyTosActivity.createIntent(requireActivity()))
             }
@@ -152,7 +152,7 @@ class AccountConnectedFragment : BaseFragment() {
                 tagManager.tagEvent(
                     getString(R.string.interaction_loyalty_keep_card),
                     getString(R.string.op_card),
-                    eventPageName = getString(R.string.screen_sscard_has_card_choice)
+                    eventPageName = getString(R.string.screen_sscard_has_card_choice),
                 )
                 goTo(LoyaltyLinkingActivity.createIntent(requireActivity()))
             }
@@ -166,7 +166,7 @@ class AccountConnectedFragment : BaseFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         lifecycle.addObserver(viewModel)
         return inflater.inflate(R.layout.account_connected_fragment, container, false).also {
@@ -177,7 +177,7 @@ class AccountConnectedFragment : BaseFragment() {
                     loyaltyState = viewModel.loyaltyState,
                     showGames = viewModel.shouldShowGamesHub,
                     actionListener = eventActionListener,
-                    dashBoardEntryTextItemsState = viewModel.dashBoardEntryTextItems
+                    dashBoardEntryTextItemsState = viewModel.dashBoardEntryTextItems,
                 )
             }
         }
@@ -194,7 +194,7 @@ class AccountConnectedFragment : BaseFragment() {
             },
             browserPackageName = BrowserSelector.select(
                 requireContext(),
-                authConfig.browserMatcher
+                authConfig.browserMatcher,
             )?.packageName,
             onCustomTabReady = {
                 lifecycleScope.launch {
@@ -204,7 +204,7 @@ class AccountConnectedFragment : BaseFragment() {
                         }
                     }
                 }
-            }
+            },
         )
     }
 
@@ -253,7 +253,7 @@ class AccountConnectedFragment : BaseFragment() {
                 Timber.e(it)
                 CrashlyticsExceptionReporter.reportNotFatalException(
                     it,
-                    "${this::class.java.simpleName}.observeAccount()"
+                    "${this::class.java.simpleName}.observeAccount()",
                 )
             })
 
@@ -271,21 +271,21 @@ class AccountConnectedFragment : BaseFragment() {
         when (item.itemId) {
             AccountActivity.MoreMenuItems.LOGOUT.itemId -> {
                 tagManager.tagAccountMoreMenuInteraction(
-                    AccountActivity.MoreMenuItems.LOGOUT.interactionLabel
+                    AccountActivity.MoreMenuItems.LOGOUT.interactionLabel,
                 )
                 showSignOutDialog()
             }
 
             AccountActivity.MoreMenuItems.DELETE_ACCOUNT.itemId -> context?.let {
                 tagManager.tagAccountMoreMenuInteraction(
-                    AccountActivity.MoreMenuItems.DELETE_ACCOUNT.interactionLabel
+                    AccountActivity.MoreMenuItems.DELETE_ACCOUNT.interactionLabel,
                 )
                 goTo(AccountDeletionActivity.createIntent(it))
             }
 
             AccountActivity.MoreMenuItems.DISSOCIATE_CARD.itemId -> {
                 tagManager.tagAccountMoreMenuInteraction(
-                    AccountActivity.MoreMenuItems.DISSOCIATE_CARD.interactionLabel
+                    AccountActivity.MoreMenuItems.DISSOCIATE_CARD.interactionLabel,
                 )
                 activity?.let {
                     startActivity(LoyaltyDeleteActivity.createIntent(it))
@@ -310,7 +310,7 @@ class AccountConnectedFragment : BaseFragment() {
                 requireActivity().let {
                     tagManager.tagEvent(
                         appellant = getString(R.string.interaction_signin_logout),
-                        eventLabel = getString(R.string.event_label_succes)
+                        eventLabel = getString(R.string.event_label_succes),
                     )
                 }
                 activityViewModel.doSignOut()
@@ -327,13 +327,13 @@ class AccountConnectedFragment : BaseFragment() {
         CONSOMIEUX("consomieux"),
         INFORMATIONS("mes_informations"),
         LEGAL_NOTICE("mentions_légales"),
-        SAV("aide_et_contact")
+        SAV("aide_et_contact"),
     }
 
     private fun tagInteractionOnAccountDashboard(tag: InteractionTags) {
         tagManager.tagEvent(
             appellant = getString(R.string.interaction_rubrique_mon_compte),
-            eventLabel = tag.label
+            eventLabel = tag.label,
         )
     }
 }
@@ -342,7 +342,7 @@ class CustomTabsLogoutHelper(
     private val activity: FragmentActivity,
     private val onFinishCallback: () -> Unit,
     private val browserPackageName: String?,
-    private val onCustomTabReady: (CustomTabsLogoutHelper) -> Unit
+    private val onCustomTabReady: (CustomTabsLogoutHelper) -> Unit,
 ) : DefaultLifecycleObserver {
 
     private lateinit var customTabsServiceConnection: CustomTabsServiceConnection
@@ -361,7 +361,7 @@ class CustomTabsLogoutHelper(
         customTabsServiceConnection = object : CustomTabsServiceConnection() {
             override fun onCustomTabsServiceConnected(
                 name: ComponentName,
-                client: CustomTabsClient
+                client: CustomTabsClient,
             ) {
                 client.warmup(0L)
                 customTabsClient = client
@@ -377,7 +377,7 @@ class CustomTabsLogoutHelper(
                                     CrashlyticsExceptionReporter.reportNotFatalException(
                                         e,
                                         this::class.java.simpleName +
-                                            ".startCustomTabsForLogout()"
+                                            ".startCustomTabsForLogout()",
                                     )
                                 }
                             }
@@ -390,7 +390,7 @@ class CustomTabsLogoutHelper(
                                         CrashlyticsExceptionReporter.reportNotFatalException(
                                             e,
                                             this::class.java.simpleName +
-                                                ".startCustomTabsForLogout()"
+                                                ".startCustomTabsForLogout()",
                                         )
                                     }
                                 }
@@ -409,7 +409,7 @@ class CustomTabsLogoutHelper(
             CustomTabsClient.bindCustomTabsService(
                 applicationContext,
                 browserPackageName,
-                customTabsServiceConnection
+                customTabsServiceConnection,
             )
         }.getOrElse { false }
     }

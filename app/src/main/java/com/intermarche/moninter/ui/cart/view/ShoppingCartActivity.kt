@@ -13,8 +13,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.ADD_TO_CART_FROM
-import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
+import com.intermarche.moninter.analytics.AddToCartFrom
+import com.intermarche.moninter.analytics.trackers.google.CheckoutStep
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 import com.intermarche.moninter.domain.onboarding.ActionOnAddToCart
@@ -80,14 +80,14 @@ import com.intermarche.moninter.utils.toast
 import com.intermarche.moninter.utils.valueOf
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.util.Locale
-import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import java.util.Locale
+import javax.inject.Inject
 
 @Suppress("LargeClass", "TooManyFunctions", "MaxLineLength")
 class ShoppingCartActivity :
@@ -154,8 +154,8 @@ class ShoppingCartActivity :
                         message = singleEvent.message.asString(this),
                         actionLabel = singleEvent.actionLabel?.let { getString(it) },
                         duration = singleEvent.duration,
-                        action = singleEvent.action
-                    )
+                        action = singleEvent.action,
+                    ),
                 )
             }
 
@@ -163,21 +163,21 @@ class ShoppingCartActivity :
                 snackbarMessages.emit(
                     SnackBarComposeDataHolder(
                         message = singleEvent.throwable.toCommonErrorString(resources),
-                        duration = SnackbarDuration.Short
-                    )
+                        duration = SnackbarDuration.Short,
+                    ),
                 )
 
             is ShoppingCartViewModel.SingleEvent.ShowProductsCountExceededDialog ->
                 showAddProductLimitationDialog(
                     context = this@ShoppingCartActivity,
-                    numberOfProductsToDelete = singleEvent.exceeded
+                    numberOfProductsToDelete = singleEvent.exceeded,
                 )
 
             is ShoppingCartViewModel.SingleEvent.ShowBusinessErrorDialog ->
                 showBusinessExceptionDialog(
                     getString(singleEvent.titleRes),
                     singleEvent.message.toCharSequence(this@ShoppingCartActivity).toString(),
-                    iconId = R.drawable.img_warning
+                    iconId = R.drawable.img_warning,
                 )
 
             is ShoppingCartViewModel.SingleEvent.ShowUnsynchronizedCartDialog ->
@@ -187,8 +187,8 @@ class ShoppingCartActivity :
                 StoreLocatorActivityResultContract()
                     .createIntent(
                         this@ShoppingCartActivity,
-                        StoreLocatorLauncherParams(StoreType.DRIVE)
-                    )
+                        StoreLocatorLauncherParams(StoreType.DRIVE),
+                    ),
             )
 
             ShoppingCartViewModel.SingleEvent.GoToProductUniverses ->
@@ -202,11 +202,11 @@ class ShoppingCartActivity :
                     FeatureFlippingConfig.isSocialLoginWithAppleEnabled()
                 ) {
                     offlineScreenActivityResultLauncher.launch(
-                        OfflineScreenActivity.createIntent(this)
+                        OfflineScreenActivity.createIntent(this),
                     )
                 } else {
                     authenticationLauncher.launch(
-                        AuthenticationActivity.createIntent(this@ShoppingCartActivity)
+                        AuthenticationActivity.createIntent(this@ShoppingCartActivity),
                     )
                 }
 
@@ -226,7 +226,7 @@ class ShoppingCartActivity :
                     singleEvent.deliveries,
                     singleEvent.commercialGameIds,
                     singleEvent.noItm,
-                    singleEvent.showAlcoholWarning
+                    singleEvent.showAlcoholWarning,
                 )
 
             is ShoppingCartViewModel.SingleEvent.GoToSubstitution ->
@@ -251,8 +251,8 @@ class ShoppingCartActivity :
             is ActionOnAddToCart.PushUserToConnect ->
                 snackbarMessages.emit(
                     SnackBarComposeDataHolder(
-                        message = getString(R.string.alert_to_connect_add_to_cart)
-                    )
+                        message = getString(R.string.alert_to_connect_add_to_cart),
+                    ),
                 )
 
             else -> super.handleOnAddToCartAdditionalEvents(event)
@@ -285,7 +285,7 @@ class ShoppingCartActivity :
                     if (it.data?.hasExtra(OfflineScreenActivity.LOGIN_FAILURE_KEY) == true) {
                         displaySnackbar(
                             messageRes = R.string.signin_email_error_dialog_unknown_msg,
-                            duration = Snackbar.LENGTH_LONG
+                            duration = Snackbar.LENGTH_LONG,
                         )
                     }
                 }
@@ -295,13 +295,13 @@ class ShoppingCartActivity :
         }
 
     private val authenticationLauncher = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
+        ActivityResultContracts.StartActivityForResult(),
     ) {
         if (it.resultCode == Activity.RESULT_OK) {
             it.data?.let {
                 val hasCartChanged = it.getBooleanExtra(
                     AuthenticationActivity.NEED_CART_CHANGED_NOTIFICATION,
-                    false
+                    false,
                 )
                 val hasToChangeStore =
                     it.getBooleanExtra(AuthenticationActivity.NEED_STORE_CHANGED, false)
@@ -327,22 +327,22 @@ class ShoppingCartActivity :
     private val replaceProductLauncher = registerForActivityResult(
         RecommendationActivity.ResultContract(
             isReplaceScope = true,
-            screenName = RecommendationScreenTag.CART
-        )
+            screenName = RecommendationScreenTag.CART,
+        ),
     ) { newProduct ->
         newProduct?.let {
             lifecycleScope.launch {
                 snackbarMessages.emit(
                     SnackBarComposeDataHolder(
-                        message = getString(R.string.product_replace_success)
-                    )
+                        message = getString(R.string.product_replace_success),
+                    ),
                 )
             }
         }
     }
 
     private val accountCompletionActivityLauncher = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
+        ActivityResultContracts.StartActivityForResult(),
     ) {
         when (it.resultCode) {
             RESULT_OK ->
@@ -354,25 +354,25 @@ class ShoppingCartActivity :
                         SnackBarComposeDataHolder(
                             message = getString(R.string.shopping_cart_account_completion_failed),
                             actionLabel = getString(R.string.retry),
-                            action = ::startAccountCompletionFlow
-                        )
+                            action = ::startAccountCompletionFlow,
+                        ),
                     )
                 }
         }
     }
 
     private val checkoutLauncher = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
+        ActivityResultContracts.StartActivityForResult(),
     ) { result ->
         recommendationContainer?.go()
         viewModel.onCheckoutResult(
             resultCode = result.resultCode,
             deliveries = result.data?.getParcelableExtra<Deliveries>(
-                DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_PARAM
+                DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_PARAM,
             ),
             deliveryError = result.data?.getParcelableExtra<DeliveryActivity.DeliveryError>(
-                DeliveryActivity.DELIVERY_ERROR_PARAM
-            )
+                DeliveryActivity.DELIVERY_ERROR_PARAM,
+            ),
         )
     }
 
@@ -429,13 +429,13 @@ class ShoppingCartActivity :
     /*   Quantity Picker   */
     /* ******************* */
 
-    internal fun showQuantityPicker(item: ShoppingCart.Item, from: ADD_TO_CART_FROM) =
+    internal fun showQuantityPicker(item: ShoppingCart.Item, from: AddToCartFrom) =
         QuantityPickerDialog.show(
             this,
             item.product,
             item.quantityIncrementCount,
             offerId = item.offerId,
-            auctionId = from.name
+            auctionId = from.name,
         )
 
     override fun onQuantityItemPicked(
@@ -443,13 +443,13 @@ class ShoppingCartActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?
+        auctionId: String?,
     ) {
         tagManager.tagAddToCart(
             product,
             newQuantity,
             oldQuantity,
-            from = valueOf(auctionId, ADD_TO_CART_FROM.CLASSIC)
+            from = valueOf(auctionId, AddToCartFrom.CLASSIC),
         )
         if (newQuantity == 0) {
             viewModel.removeFromCart(product, oldQuantity)
@@ -465,7 +465,7 @@ class ShoppingCartActivity :
     internal fun onDeleteProduct(shoppingCartItem: ShoppingCart.Item) {
         viewModel.removeFromCart(
             shoppingCartItem.product,
-            shoppingCartItem.quantityIncrementCount
+            shoppingCartItem.quantityIncrementCount,
         )
     }
 
@@ -495,9 +495,9 @@ class ShoppingCartActivity :
             .replace(
                 R.id.recommendation_fragment_container,
                 CartRecommendationFragment.newInstance(
-                    recommendedProducts
+                    recommendedProducts,
                 ),
-                RECOMMENDATION_FRAGMENT_TAG
+                RECOMMENDATION_FRAGMENT_TAG,
             )
             .commit()
         recommendationContainer?.show(true)
@@ -507,7 +507,7 @@ class ShoppingCartActivity :
         deliveries: Deliveries,
         commercialGameIds: List<Int>,
         noItm: Boolean,
-        showAlcoholWarning: Boolean
+        showAlcoholWarning: Boolean,
     ) {
         var nextStepIntent = if (FeatureFlippingConfig.isNewTimeslotsEnabled()) {
             this.intentFor<DeliveryActivity>()
@@ -521,7 +521,7 @@ class ShoppingCartActivity :
             nextStepIntent = CheckoutAlcoholWarningActivity.createIntent(
                 source = this,
                 nextStep = nextStepIntent,
-                requestCode = CHECKOUT_REQUEST_CODE
+                requestCode = CHECKOUT_REQUEST_CODE,
             )
         }
 
@@ -543,7 +543,7 @@ class ShoppingCartActivity :
 
     private fun startAccountCompletionFlow() {
         accountCompletionActivityLauncher.launch(
-            AccountCompletionActivity.createIntent(this)
+            AccountCompletionActivity.createIntent(this),
         )
     }
 
@@ -567,7 +567,7 @@ class ShoppingCartActivity :
         Timber.e("onJackpotChecked Activity")
         tagManager.tagEvent(
             appellant = getString(R.string.interaction_check_jackpot),
-            eventLabel = animation.title
+            eventLabel = animation.title,
         )
     }
 
@@ -602,11 +602,11 @@ class ShoppingCartActivity :
                     super.sendScreenTag()
                 }
 
-                tagContext.updateCheckoutStep(CHECKOUT_STEP.CART)
+                tagContext.updateCheckoutStep(CheckoutStep.CART)
                 tagManager.sendCheckoutStepECom(
                     uiState.carts.firstOrNull { it.sellerId == ITM_SELLER_ID }
                         ?.itemsByUniverse?.flatMap { it.second }
-                        ?: emptyList()
+                        ?: emptyList(),
                 )
             }
         }
@@ -641,7 +641,7 @@ class ShoppingCartActivity :
                     onClickBack = ::onBackPressed,
                     onRefresh = viewModel::refreshCarts,
                     listener = listenerCellActions,
-                    listenerLuckyCart = listenerLuckyCartCellActions
+                    listenerLuckyCart = listenerLuckyCartCellActions,
                 )
             }
         }
@@ -649,7 +649,7 @@ class ShoppingCartActivity :
 
     val listenerCellActions: (
         actions: CellProductActions,
-        item: ShoppingCart.Item
+        item: ShoppingCart.Item,
     ) -> Unit =
         { action, item ->
             when (action) {
@@ -658,8 +658,8 @@ class ShoppingCartActivity :
                         ProductDetailsActivity.createIntent(
                             this,
                             product = item.product,
-                            from = OpenedFrom.FROM_CART
-                        )
+                            from = OpenedFrom.FROM_CART,
+                        ),
                     )
                 }
 
@@ -668,12 +668,12 @@ class ShoppingCartActivity :
                         item.product,
                         1,
                         0,
-                        auctionId = ADD_TO_CART_FROM.CLASSIC.name
+                        auctionId = AddToCartFrom.CLASSIC.name,
                     )
 
                 CellProductActions.ADD_CART_QUANTITY -> showQuantityPicker(
                     item,
-                    from = ADD_TO_CART_FROM.CLASSIC
+                    from = AddToCartFrom.CLASSIC,
                 )
 
                 CellProductActions.DELETE -> onDeleteProduct(item)
@@ -685,7 +685,7 @@ class ShoppingCartActivity :
 
     val listenerLuckyCartCellActions: (
         actions: CellProductActions,
-        item: ShoppingCart.Item
+        item: ShoppingCart.Item,
     ) -> Unit =
         { action, item ->
             when (action) {
@@ -694,8 +694,8 @@ class ShoppingCartActivity :
                         ProductDetailsActivity.createIntent(
                             this,
                             product = item.product,
-                            from = OpenedFrom.FROM_CART
-                        )
+                            from = OpenedFrom.FROM_CART,
+                        ),
                     )
                     lifecycleScope.launch(Dispatchers.IO) {
                         tagManager.tagClickProductDetailsFromLuckyCart(item)
@@ -707,12 +707,12 @@ class ShoppingCartActivity :
                         item.product,
                         1,
                         0,
-                        auctionId = ADD_TO_CART_FROM.LUCKY_CART.name
+                        auctionId = AddToCartFrom.LUCKY_CART.name,
                     )
 
                 CellProductActions.ADD_CART_QUANTITY -> showQuantityPicker(
                     item,
-                    from = ADD_TO_CART_FROM.LUCKY_CART
+                    from = AddToCartFrom.LUCKY_CART,
                 )
 
                 else -> listenerCellActions(action, item)

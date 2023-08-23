@@ -21,7 +21,7 @@ interface FavouriteListsApi {
         @Path("rcId") rcId: String,
         @Path("listId") listId: String,
         @Query("numero_pdv") pdvId: String,
-        @Body body: ProductSearchRequestJson
+        @Body body: ProductSearchRequestJson,
     ): Single<ShopJson.CategoryJson>
 
     @PATCH("consommateur/v1/consommateurs/{rcId}/listes_courses/{listId}/produits")
@@ -29,25 +29,25 @@ interface FavouriteListsApi {
         @Path("rcId") rcId: String,
         @Path("listId") listId: String,
         @Query("numero_pdv") pdvId: String,
-        @Body request: ProductListRequestJson
+        @Body request: ProductListRequestJson,
     ): Completable
 
     @POST("consommateur/v1/consommateurs/{rcId}/listes_courses")
     fun createNewShoppingList(
         @Path("rcId") rcId: String,
-        @Body request: NameShoppingListRequestJson
+        @Body request: NameShoppingListRequestJson,
     ): Single<ShoppingListItemJson>
 
     @PATCH("consommateur/v1/consommateurs/{rcId}/listes_courses/{listId}")
     fun updateShoppingListName(
         @Path("rcId") rcId: String,
         @Path("listId") listId: String,
-        @Body request: NameShoppingListRequestJson
+        @Body request: NameShoppingListRequestJson,
     ): Completable
 
     @DELETE("consommateur/v1/consommateurs/{rcId}/listes_courses/{listId}")
     fun deleteShoppingList(
         @Path("rcId") rcId: String,
-        @Path("listId") listId: String
+        @Path("listId") listId: String,
     ): Completable
 }

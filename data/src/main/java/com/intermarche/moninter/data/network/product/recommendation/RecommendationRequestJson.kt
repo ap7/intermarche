@@ -9,5 +9,5 @@ data class RecommendationRequestJson(
     @SerializedName("scope") val scope: String,
     @SerializedName("scopePrediggo") val scopePrediggo: String,
     @SerializedName("excludeFromResponse") val excludeFromResponse: List<String>?,
-    @SerializedName("userConsent") val userConsent: Boolean
+    @SerializedName("userConsent") val userConsent: Boolean,
 )

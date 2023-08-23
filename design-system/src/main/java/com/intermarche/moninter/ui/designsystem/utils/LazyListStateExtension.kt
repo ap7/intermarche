@@ -33,7 +33,7 @@ fun LazyListState.isScrollingUp(): Boolean {
 
 @Composable
 fun LazyListState.OnBottomReached(
-    loadMore: () -> Unit
+    loadMore: () -> Unit,
 ) {
     val shouldLoadMore = remember {
         derivedStateOf {

@@ -15,7 +15,7 @@ import javax.inject.Inject
 open class GATagTextView @JvmOverloads constructor(
     context: Context,
     attributeSet: AttributeSet? = null,
-    defStyleAttr: Int = 0
+    defStyleAttr: Int = 0,
 ) : AppCompatTextView(context, attributeSet, defStyleAttr) {
     var eventLabel: String? = null
     var eventName: String? = null
@@ -38,14 +38,14 @@ class GATAGUtils {
         fun getEventParams(
             context: Context,
             defStyleAttr: Int,
-            attributeSet: AttributeSet?
+            attributeSet: AttributeSet?,
         ): Pair<String?, String?> {
             val attrs = attributeSet?.let {
                 context.theme.obtainStyledAttributes(it, R.styleable.GaEvent, defStyleAttr, 0)
             }
             return (
                 attrs?.getString(R.styleable.GaEvent_eventLabel) to attrs?.getString(
-                    R.styleable.GaEvent_eventName
+                    R.styleable.GaEvent_eventName,
                 )
                 )
         }
@@ -85,12 +85,12 @@ open class GaClickListener() : View.OnClickListener {
                     }
                     tagManager.tagEvent(
                         appellant = eventName,
-                        eventLabel = eventLabel
+                        eventLabel = eventLabel,
                     )
                 } else {
                     tagManager.tagEvent(
                         appellant = eventName,
-                        eventLabel = eventLabel
+                        eventLabel = eventLabel,
                     )
                 }
             }

@@ -90,7 +90,7 @@ class UriToIntentMapperFactory(
     private val userProfile: UserProfile,
     private val notificationsManager: MobileNotificationsManager,
     private val consentManager: ConsentManager,
-    private val exceptionReporter: ExceptionReporter
+    private val exceptionReporter: ExceptionReporter,
 ) {
     fun supply(activity: BaseActivity): UriToIntentMapper {
         return UriToIntentMapper(
@@ -105,7 +105,7 @@ class UriToIntentMapperFactory(
             userProfile,
             notificationsManager,
             consentManager = consentManager,
-            exceptionReporter = exceptionReporter
+            exceptionReporter = exceptionReporter,
         )
     }
 }
@@ -124,7 +124,7 @@ class UriToIntentMapper(
     private val notificationsManager: MobileNotificationsManager,
     private val consentManager: ConsentManager,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    private val exceptionReporter: ExceptionReporter
+    private val exceptionReporter: ExceptionReporter,
 ) {
 
     companion object {
@@ -134,7 +134,7 @@ class UriToIntentMapper(
 
     suspend fun dispatchData(uri: Uri): Result<Intent> {
         return withContext(backgroundDispatcher) {
-            if (consentManager.checkVendor(Vendors.Adjust)) {
+            if (consentManager.checkVendor(Vendors.ADJUST)) {
                 Adjust.appWillOpenUrl(uri, activity.applicationContext)
             }
             val scheme = uri.scheme
@@ -160,25 +160,25 @@ class UriToIntentMapper(
             uri.encodedPath?.let {
                 when {
                     it.startsWith(
-                        HOME_PATH, ignoreCase = true
+                        HOME_PATH, ignoreCase = true,
                     ) -> Result.success(HomeActivity.createIntent(activity))
 
                     it.startsWith(SCAN_PATH, ignoreCase = true) -> Result.success(
-                        SearchBarCodeScannerActivity.createIntent(activity)
+                        SearchBarCodeScannerActivity.createIntent(activity),
                     )
 
                     it.startsWith(STORE_LOCATOR_PATH, ignoreCase = true) -> Result.success(
                         StoreLocatorActivityResultContract().createIntent(
-                            activity, StoreLocatorLauncherParams(StoreType.DRIVE)
-                        )
+                            activity, StoreLocatorLauncherParams(StoreType.DRIVE),
+                        ),
                     )
 
                     it.startsWith(FEEDBACK_PATH, ignoreCase = true) -> Result.success(
-                        FeedbackActivity.createIntent(activity, uri.lastPathSegment)
+                        FeedbackActivity.createIntent(activity, uri.lastPathSegment),
                     )
 
                     it.startsWith(CART_PATH, ignoreCase = true) -> Result.success(
-                        ShoppingCartActivity.createIntent(activity)
+                        ShoppingCartActivity.createIntent(activity),
                     )
 
                     it.startsWith(LOYALTY_PATH, ignoreCase = true) ->
@@ -186,12 +186,12 @@ class UriToIntentMapper(
 
                     it.startsWith(CHALLENGES_PATH, ignoreCase = true) ->
                         manageSignedInFeature(
-                            GamesHubActivity.createIntent(activity, GameHubEntry.CHALLENGES)
+                            GamesHubActivity.createIntent(activity, GameHubEntry.CHALLENGES),
                         )
 
                     it.startsWith(EVOUCHERS_PATH, ignoreCase = true) ->
                         manageSignedInFeature(
-                            AccountAdvantagesActivity.createIntent(activity, true)
+                            AccountAdvantagesActivity.createIntent(activity, true),
                         )
 
                     it.startsWith(SAVINGS_PATH, ignoreCase = true) ->
@@ -208,17 +208,17 @@ class UriToIntentMapper(
 
                     it.startsWith(FID_GAMES_PATH, true) ->
                         manageSignedInFeature(
-                            GamesHubActivity.createIntent(activity, GameHubEntry.BIG_GAMES)
+                            GamesHubActivity.createIntent(activity, GameHubEntry.BIG_GAMES),
                         )
 
                     it.startsWith(INSTANT_GAME_PATH, true) ->
                         manageSignedInFeature(
-                            GamesHubActivity.createIntent(activity, GameHubEntry.INSTANT)
+                            GamesHubActivity.createIntent(activity, GameHubEntry.INSTANT),
                         )
 
                     it.startsWith(BILAN_CONSO_RECAP_PATH) -> manageBilanConso()
                     it.matches(ACCOUNT_STICKERS_PATH.toRegex()) -> Result.success(
-                        StickersActivity.createIntent(activity)
+                        StickersActivity.createIntent(activity),
                     )
 
                     it.matches(ACCOUNT_CUSTOM_OFFERS_PATH.toRegex()) ->
@@ -226,43 +226,43 @@ class UriToIntentMapper(
 
                     it.matches(ACCOUNT_VOUCHER_PATH.toRegex()) -> Result.success(
                         AccountDiscountsActivityLegacy.createIntent(
-                            activity, DiscountLegacyFragmentDisplay.Coupons
-                        )
+                            activity, DiscountLegacyFragmentDisplay.Coupons,
+                        ),
                     )
 
                     it.startsWith(ACCOUNT_PATH, ignoreCase = true) -> Result.success(
-                        AccountActivity.createIntent(activity)
+                        AccountActivity.createIntent(activity),
                     )
 
                     it.startsWith(
-                        STORE_DETAIL_PATH, ignoreCase = true
+                        STORE_DETAIL_PATH, ignoreCase = true,
                     ) -> storeDetailIntent()
 
                     it.startsWith(ORDER_HISTORY_PATH, ignoreCase = true) ->
                         manageSignedInFeature(
                             OrdersHistoryActivity.createIntent(
-                                activity, OrdersRedirectionType.ORDERS
-                            )
+                                activity, OrdersRedirectionType.ORDERS,
+                            ),
                         )
 
                     it.startsWith(TICKETS_HISTORY_PATH, ignoreCase = true) ->
                         manageSignedInFeature(
                             OrdersHistoryActivity.createIntent(
                                 activity,
-                                OrdersRedirectionType.RECEIPTS
-                            )
+                                OrdersRedirectionType.RECEIPTS,
+                            ),
                         )
 
                     it.matches(FAVOURITE_PATH.toRegex()) -> manageFavouritePath()
 
                     it.matches(FAQ_PATH.toRegex()) -> Result.success(
                         AccountFAQActivity.createIntent(
-                            activity, true, false
-                        )
+                            activity, true, false,
+                        ),
                     )
 
                     it.matches(FAVOURITE_SHOPPING_LIST_DETAILS_PATH.toRegex()) -> manageFavouriteShoppingListDetailsPath(
-                        uri
+                        uri,
                     )
 
                     it.matches(SEARCH_PATH_PATTERN.toRegex()) -> runSuspendCatching {
@@ -273,7 +273,7 @@ class UriToIntentMapper(
 
                     it.matches(DETAILS_PRODUCT_PATH.toRegex()) -> productDetailsIntent(
                         uri = uri,
-                        onErrorIntent = { originUri -> generateDetailsFallbackIntent(originUri) }
+                        onErrorIntent = { originUri -> generateDetailsFallbackIntent(originUri) },
                     )
 
                     it.matches(FAVOURITE_SHOPPING_LISTS_PATH.toRegex()) -> manageFavouriteShoppingListPath()
@@ -285,8 +285,8 @@ class UriToIntentMapper(
                     it.matches(PROSPECTUS_PATH_PATTERN.toRegex()) -> prospectusIntent(uri)
                     it.matches(ACCOUNT_VALIDATION_PATH.toRegex()) -> Result.success(
                         EmailActivationActivity.createIntentWithUri(
-                            activity, uri
-                        )
+                            activity, uri,
+                        ),
                     )
 
                     it.matches(MKP_RECAP_PATH.toRegex()) -> manageRemainingItmCart()
@@ -312,8 +312,8 @@ class UriToIntentMapper(
                 } else {
                     throw UserNoAuthenticated(
                         SmartConsoPrefencesRecapActivity.createIntent(
-                            activity
-                        )
+                            activity,
+                        ),
                     )
                 }
             }
@@ -324,8 +324,10 @@ class UriToIntentMapper(
         return withContext(backgroundDispatcher) {
             Result.success(
                 NewPasswordActivity.createIntent(
-                    activity, uri.getQueryParameter("token"), uri.getQueryParameter("email")
-                )
+                    activity,
+                    uri.getQueryParameter("token"),
+                    uri.getQueryParameter("email"),
+                ),
             )
         }
     }
@@ -334,7 +336,8 @@ class UriToIntentMapper(
         return withContext(backgroundDispatcher) {
             runSuspendCatching {
                 PasswordResetRequestActivity.createIntent(
-                    activity, uri.getQueryParameter("email")
+                    activity,
+                    uri.getQueryParameter("email"),
                 )
             }
         }
@@ -361,23 +364,36 @@ class UriToIntentMapper(
                 val pathSegment = uri.pathSegments
                 when (pathSegment.size) {
                     1 -> AccountHelpActivity.createIntent(
-                        activity, notLogOnUserUi = !userSession.isSignedIn()
+                        activity,
+                        notLogOnUserUi = !userSession.isSignedIn(),
                     )
 
-                    2 -> if (pathSegment[1] == FAQ) AccountFAQActivity.createIntent(
-                        activity
-                    ) else AccountHelpActivity.createIntent(
-                        activity, notLogOnUserUi = !userSession.isSignedIn()
-                    )
+                    2 -> if (pathSegment[1] == FAQ) {
+                        AccountFAQActivity.createIntent(
+                            activity,
+                        )
+                    } else {
+                        AccountHelpActivity.createIntent(
+                            activity,
+                            notLogOnUserUi = !userSession.isSignedIn(),
+                        )
+                    }
 
-                    3 -> if (pathSegment[1] == FAQ) AccountFAQActivity.createIntent(
-                        activity, goToInnitFaq = pathSegment[2] == INNIT
-                    ) else AccountHelpActivity.createIntent(
-                        activity, notLogOnUserUi = !userSession.isSignedIn()
-                    )
+                    3 -> if (pathSegment[1] == FAQ) {
+                        AccountFAQActivity.createIntent(
+                            activity,
+                            goToInnitFaq = pathSegment[2] == INNIT,
+                        )
+                    } else {
+                        AccountHelpActivity.createIntent(
+                            activity,
+                            notLogOnUserUi = !userSession.isSignedIn(),
+                        )
+                    }
 
                     else -> AccountHelpActivity.createIntent(
-                        activity, notLogOnUserUi = !userSession.isSignedIn()
+                        activity,
+                        notLogOnUserUi = !userSession.isSignedIn(),
                     )
                 }
             }
@@ -399,7 +415,7 @@ class UriToIntentMapper(
                             NotificationsActivity.createIntent(
                                 source = activity,
                                 forceOptin = !notificationsManager.isSystemNotificationEnabled(),
-                                showAppSettings = !notificationsManager.isSystemNotificationEnabled()
+                                showAppSettings = !notificationsManager.isSystemNotificationEnabled(),
                             )
                         } else {
                             NotificationsActivity.createIntent(source = activity)
@@ -428,14 +444,16 @@ class UriToIntentMapper(
                                         source = activity,
                                         selectedListId = listId,
                                         selectedListName = it.libelle,
-                                        listSize = it.nbProduct
+                                        listSize = it.nbProduct,
                                     )
                                 }.onErrorReturn {
                                     FavouriteActivity.createIntent(activity)
                                 }.await()
                         } ?: FavouriteActivity.createIntent(activity)
                     } ?: FavouriteActivity.createIntent(activity)
-                } else FavouriteActivity.createIntent(activity)
+                } else {
+                    FavouriteActivity.createIntent(activity)
+                }
             }
         }
     }
@@ -448,8 +466,8 @@ class UriToIntentMapper(
                 } else {
                     throw UserNoAuthenticated(
                         FavouriteShoppingListsActivity.createIntent(
-                            activity
-                        )
+                            activity,
+                        ),
                     )
                 }
             }
@@ -461,7 +479,9 @@ class UriToIntentMapper(
             runSuspendCatching {
                 if (userSession.isSignedIn()) {
                     FavouriteProductsActivity.createIntent(activity)
-                } else throw UserNoAuthenticated(FavouriteProductsActivity.createIntent(activity))
+                } else {
+                    throw UserNoAuthenticated(FavouriteProductsActivity.createIntent(activity))
+                }
             }
         }
     }
@@ -491,14 +511,14 @@ class UriToIntentMapper(
                             if (universeId != null && rayonId != null) {
                                 observeProductCategory(universeId, rayonId).await().let {
                                     ProductFamiliesActivity.createIntent(
-                                        activity, universe = it.first, category = it.second
+                                        activity, universe = it.first, category = it.second,
                                     )
                                 }
                             } else {
                                 if (universeId != null) {
                                     getUniverseById(universeId).await().let {
                                         ProductShelvesActivity.createIntent(
-                                            activity, it
+                                            activity, it,
                                         )
                                     }
                                 } else {
@@ -516,7 +536,7 @@ class UriToIntentMapper(
                                         activity,
                                         universe = it.first,
                                         category = it.second,
-                                        familyId = familyId
+                                        familyId = familyId,
                                     )
                                 }
                             } else {
@@ -560,7 +580,7 @@ class UriToIntentMapper(
 
     private fun observeProductCategory(
         universeId: Int,
-        rayonId: Int
+        rayonId: Int,
     ): Single<Pair<ProductCategory, ProductCategory>> {
         return getUniverseById(universeId).flatMap { productCategory ->
             val univers = productCategory
@@ -596,8 +616,8 @@ class UriToIntentMapper(
     private fun shopPromotionIntent(): Result<Intent> {
         return Result.success(
             PromoShopActivity.createIntent(
-                activity
-            )
+                activity,
+            ),
         )
     }
 
@@ -619,19 +639,19 @@ class UriToIntentMapper(
 
                             "mes-courses" -> {
                                 OrdersHistoryActivity.createIntent(
-                                    activity
+                                    activity,
                                 )
                             }
 
                             "conso-mieux" -> {
                                 AccountConsoMieuxActivity.createIntent(
-                                    activity
+                                    activity,
                                 )
                             }
 
                             "mes-infos" -> {
                                 AccountInfoActivity.createIntent(
-                                    activity
+                                    activity,
                                 )
                             }
 
@@ -662,7 +682,7 @@ class UriToIntentMapper(
     @Suppress("TooGenericExceptionThrown")
     private suspend fun productDetailsIntent(
         uri: Uri,
-        onErrorIntent: (Uri) -> Intent
+        onErrorIntent: (Uri) -> Intent,
     ): Result<Intent> {
         return withContext(backgroundDispatcher) {
             runSuspendCatching {
@@ -672,12 +692,12 @@ class UriToIntentMapper(
                         throw Throwable("wrong IdProduct")
                     } else {
                         getProductDetailsInteractor.getProductById(
-                            idProduct, isMarketPlace = isMarketPlaceContainMkp(uri)
+                            idProduct, isMarketPlace = isMarketPlaceContainMkp(uri),
                         ).map {
                             val productDetails = it.safeGet()
                             if (productDetails != null) {
                                 ProductDetailsActivity.createIntent(
-                                    activity, productDetails = productDetails
+                                    activity, productDetails = productDetails,
                                 )
                             } else {
                                 onErrorIntent.invoke(uri)
@@ -707,30 +727,32 @@ class UriToIntentMapper(
                         handleProspectusLink(
                             uri,
                             prospectusProviderUseCase.getProspectusSummaryList(
-                                FeatureFlippingConfig.isProspectusIpaperEnabled()
+                                FeatureFlippingConfig.isProspectusIpaperEnabled(),
                             ).getOrDefault(
-                                emptyList()
-                            )
+                                emptyList(),
+                            ),
                         )
                     }
                 }
             }.onFailure {
                 exceptionReporter.reportException(
                     it,
-                    "${this::class.java.simpleName} Prospectus deeplink error for uri: $uri"
+                    "${this::class.java.simpleName} Prospectus deeplink error for uri: $uri",
                 )
             }
         }
 
     private fun handleProspectusLink(
         uri: Uri,
-        list: List<ProspectusSummary>
+        list: List<ProspectusSummary>,
     ): Intent {
         val id = uri.lastPathSegment?.toLong()
             ?: throw IllegalArgumentException("Id in deeplink prospectus is null")
         return list.findProspectus(id).let { prospectus ->
             FlutterProspectusActivity.createIntent(
-                activity, prospectus.name, id
+                activity,
+                prospectus.name,
+                id,
             )
         }
     }
@@ -747,7 +769,7 @@ class UriToIntentMapper(
         return keyword?.let {
             SearchActivity.createIntent(
                 activity,
-                SearchActivity.DeepLinkOptions(it, filters, false)
+                SearchActivity.DeepLinkOptions(it, filters, false),
             )
         } ?: throw IllegalArgumentException("keyword null")
     }
@@ -759,7 +781,7 @@ class UriToIntentMapper(
 
         return SearchActivity.createIntent(
             activity,
-            SearchActivity.DeepLinkOptions(keywords, emptyList(), isProductNotFound = true)
+            SearchActivity.DeepLinkOptions(keywords, emptyList(), isProductNotFound = true),
         )
     }
 
@@ -777,7 +799,8 @@ class UriToIntentMapper(
             runSuspendCatching {
                 userStoresManager.getStoreOrError().await().let {
                     StoreDetailsActivityResultContract().createIntent(
-                        activity, StoreDetailsLauncherParams(StoreType.DRIVE, it)
+                        activity,
+                        StoreDetailsLauncherParams(StoreType.DRIVE, it),
                     )
                 }
             }
@@ -792,17 +815,17 @@ class UriToIntentMapper(
             path == HOME_PATH -> Result.success(HomeActivity.createIntent(activity))
             path?.matches(WEB_CART.toRegex()) == true -> Result.success(
                 ShoppingCartActivity.createIntent(
-                    activity
-                )
+                    activity,
+                ),
             )
 
             path?.matches(DETAIL_PRODUCT_WEB_PATH.toRegex()) == true -> productDetailsIntent(
                 uri = uri,
-                onErrorIntent = { originUri -> generateDetailsFallbackIntent(originUri) }
+                onErrorIntent = { originUri -> generateDetailsFallbackIntent(originUri) },
             )
 
             path == WEB_PROSPECTUS_HUB -> Result.success(
-                createProspectusHubIntent()
+                createProspectusHubIntent(),
             )
 
             path == STORE_DETAIL_WEB_PATH -> storeDetailIntent()
@@ -817,7 +840,7 @@ class UriToIntentMapper(
     }
 
     private fun createProspectusHubIntent() = ProspectusListActivity.createIntent(
-        activity
+        activity,
     )
 
     private fun Collection<ProspectusSummary>.findProspectus(id: Long) =

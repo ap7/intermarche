@@ -106,10 +106,10 @@ class FiltersViewModelTest {
                 filters = listOf(
                     FixturesFiltersModel.sortGroup,
                     FixturesFiltersModel.chipsGroup1.copy(expanded = false),
-                    FixturesFiltersModel.chipsGroup2
-                )
+                    FixturesFiltersModel.chipsGroup2,
+                ),
             ),
-            state2
+            state2,
         )
 
         assertEquals(
@@ -117,20 +117,20 @@ class FiltersViewModelTest {
                 filters = listOf(
                     FixturesFiltersModel.sortGroup,
                     FixturesFiltersModel.chipsGroup1.copy(expanded = false),
-                    FixturesFiltersModel.chipsGroup2
-                )
+                    FixturesFiltersModel.chipsGroup2,
+                ),
             ),
-            state3
+            state3,
         )
 
         assertEquals(
             FixturesFiltersModel.stateReady2.copy(
                 filters = listOf(
                     FixturesFiltersModel.sortGroup,
-                    FixturesFiltersModel.chipsGroup1.copy(expanded = false)
-                )
+                    FixturesFiltersModel.chipsGroup1.copy(expanded = false),
+                ),
             ),
-            state4
+            state4,
         )
     }
 
@@ -139,8 +139,8 @@ class FiltersViewModelTest {
         // Given
         given(filtrableProductListUseCase.filtersState).willReturn(
             Observable.just(
-                RequestState.Success(ProductsFiltersFixtures.productsFilters2)
-            )
+                RequestState.Success(ProductsFiltersFixtures.productsFilters2),
+            ),
         )
         viewModel.submitAction(FiltersViewModel.Action.Init)
 
@@ -158,8 +158,8 @@ class FiltersViewModelTest {
         // Given
         given(filtrableProductListUseCase.filtersState).willReturn(
             Observable.just(
-                RequestState.Success(ProductsFiltersFixtures.productsFilters2)
-            )
+                RequestState.Success(ProductsFiltersFixtures.productsFilters2),
+            ),
         )
         viewModel.submitAction(FiltersViewModel.Action.Init)
 
@@ -169,7 +169,7 @@ class FiltersViewModelTest {
             when (eventsCount) {
                 1 -> assertEquals(
                     FiltersViewModel.SingleEvent.TagSendFilterButtonPressed,
-                    it.getValue()
+                    it.getValue(),
                 )
                 2 -> assertEquals(FiltersViewModel.SingleEvent.Close, it.getValue())
             }
@@ -201,17 +201,17 @@ class FiltersViewModelTest {
         // Given
         given(filtrableProductListUseCase.filtersState).willReturn(
             Observable.just(
-                RequestState.Success(ProductsFiltersFixtures.productsFilters2)
-            )
+                RequestState.Success(ProductsFiltersFixtures.productsFilters2),
+            ),
         )
         viewModel.submitAction(FiltersViewModel.Action.Init)
 
         given(filtrableProductListUseCase.toggleFilter(QueryFixtures.filter11)).willReturn(
-            Completable.complete()
+            Completable.complete(),
         )
         viewModel.submitAction(
             FiltersViewModel.Action
-                .ToggleFilter(FixturesFiltersModel.filterChips11)
+                .ToggleFilter(FixturesFiltersModel.filterChips11),
         )
     }
 
@@ -223,9 +223,9 @@ class FiltersViewModelTest {
             given(filtrableProductListUseCase.filtersState).willReturn(
                 Observable.just(
                     RequestState.Success(
-                        ProductsFiltersFixtures.productsFilter1
-                    )
-                )
+                        ProductsFiltersFixtures.productsFilter1,
+                    ),
+                ),
             )
             viewModel.submitAction(FiltersViewModel.Action.Init)
             given(filtrableProductListUseCase.filters)
@@ -235,8 +235,8 @@ class FiltersViewModelTest {
             val state1 = viewModel.state.value
             viewModel.submitAction(
                 FiltersViewModel.Action.ExpandGroup(
-                    state1!!.filters[1] as ChipsGroupModel
-                )
+                    state1!!.filters[1] as ChipsGroupModel,
+                ),
             )
 
             val state2 = viewModel.state.value
@@ -258,8 +258,8 @@ class FiltersViewModelTest {
         // Given
         given(filtrableProductListUseCase.filtersState).willReturn(
             Observable.just(
-                RequestState.Error(Exception())
-            )
+                RequestState.Error(Exception()),
+            ),
         )
         viewModel.submitAction(FiltersViewModel.Action.Init)
 
@@ -274,8 +274,8 @@ class FiltersViewModelTest {
         given(
             mockPref.getBoolean(
                 FeatureFlippingConfig.getOriginFranceId(),
-                false
-            )
+                false,
+            ),
         ).willReturn(true)
 
         val requestState1 =
@@ -293,8 +293,8 @@ class FiltersViewModelTest {
         given(
             mockPref.getBoolean(
                 FeatureFlippingConfig.getOriginFranceId(),
-                false
-            )
+                false,
+            ),
         ).willReturn(false)
         val requestState1 =
             RequestState.Success(data = ProductsFiltersFixtures.productsFilterWithOriginFrance)
@@ -305,7 +305,7 @@ class FiltersViewModelTest {
             .isFalse()
         Truth.assertThat(
             (state.filters as List<ChipsGroupModel>)
-                .flatMap { it.filters }.contains(originFranceFilterViewModelFFOff)
+                .flatMap { it.filters }.contains(originFranceFilterViewModelFFOff),
         )
             .isTrue()
     }
@@ -317,8 +317,8 @@ class FiltersViewModelTest {
         given(
             mockPref.getBoolean(
                 FeatureFlippingConfig.getOriginFranceId(),
-                false
-            )
+                false,
+            ),
         ).willReturn(true)
 
         val requestState1 =

@@ -17,9 +17,9 @@ class UserAddressViewModelTest {
                 addressInfo = address.addressInfo.copy(
                     mainAddress = "33 rue du chemin vert",
                     cityName = "Paris",
-                    zipCode = "75011"
-                )
-            )
+                    zipCode = "75011",
+                ),
+            ),
         )
 
         // Then

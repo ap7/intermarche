@@ -84,7 +84,7 @@ class ItmConnectViewModelTest {
         } catch (e: Exception) {
             Assume.assumeNoException(
                 "AuthorizationService is not mockable with this JDK version",
-                e
+                e,
             )
         }
 
@@ -101,8 +101,8 @@ class ItmConnectViewModelTest {
         BDDMockito.given(
             sharedPreferences.getBoolean(
                 eq(FeatureFlippingConfig.getAnonymousCartId()),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(false)
 
         viewModel = ItmConnectViewModel(
@@ -115,7 +115,7 @@ class ItmConnectViewModelTest {
             LoginProvider.ITM(),
             mock(),
             tagManager,
-            testDispatcher
+            testDispatcher,
         )
     }
 
@@ -129,7 +129,7 @@ class ItmConnectViewModelTest {
             val builder = CustomTabsIntent.Builder()
             given(authorizationService.createCustomTabsIntentBuilder()).willReturn(builder)
             given(authorizationService.getAuthorizationRequestIntent(any(), any())).willReturn(
-                intent
+                intent,
             )
 
             given(mergeCartsOnAuthUseCase.isLocalCartEmpty()).willReturn(true)
@@ -140,7 +140,7 @@ class ItmConnectViewModelTest {
                     assertTrue(event is LaunchChromeCustomTabFromIntent)
                     assertEquals(
                         intent,
-                        (event as LaunchChromeCustomTabFromIntent).intent
+                        (event as LaunchChromeCustomTabFromIntent).intent,
                     )
                     collected = true
                 }
@@ -241,15 +241,15 @@ class ItmConnectViewModelTest {
                     },
                     "code": "test",
                     "scope": "test"
-                }"""
+                }""",
             )
         }
 
         given(
             authorizationService.performTokenRequest(
                 any(),
-                any()
-            )
+                any(),
+            ),
         ).willAnswer { invocation -> invocation.callRealMethod() }
 
         // When
@@ -277,7 +277,7 @@ class ItmConnectViewModelTest {
                     },
                     "code": "test",
                     "scope": "test"
-                }"""
+                }""",
             )
         }
 

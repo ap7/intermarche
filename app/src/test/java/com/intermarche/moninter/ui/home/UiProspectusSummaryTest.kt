@@ -37,7 +37,7 @@ class UiProspectusSummaryTest {
             validityEndDate = ZonedDateTime.of(2018, 1, 21, 23, 55, 6, 0, ZoneId.of("+01:00")),
             catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
             catalogId = 17,
-            campaignDesignation = "050727062023-PfTm5nRF"
+            campaignDesignation = "050727062023-PfTm5nRF",
         )
 
         val expected = UiHomeProspectus(
@@ -47,7 +47,7 @@ class UiProspectusSummaryTest {
                 "catalog/3255/images/3/0.jpg",
             validity = if (BuildConfig.FLAVOR == "fr") "Du 16/01 au 21/01" else "De 16/01 a 21/01",
             catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
-            catalogId = 17
+            catalogId = 17,
         )
         // Then
         Truth.assertThat(prospectus.toUiProspectusSummary(ZoneId.of("+01:00")))

@@ -23,18 +23,18 @@ import timber.log.Timber
 class AccountSavContactFormThemesViewModelFactory(private val savRepository: SavRepository) {
     fun supply(
         onSavContactFormThemeClick: (ContactFormTheme) -> Unit,
-        underThemesList: List<ContactFormTheme>?
+        underThemesList: List<ContactFormTheme>?,
     ) = AccountSavContactFormThemesViewModel(
         savRepository,
         onSavContactFormThemeClick,
-        underThemesList
+        underThemesList,
     )
 }
 
 class AccountSavContactFormThemesViewModel(
     private val savRepository: SavRepository,
     private val onSavContactFormThemeClick: (ContactFormTheme) -> Unit,
-    val underThemesList: List<ContactFormTheme>?
+    val underThemesList: List<ContactFormTheme>?,
 ) : ViewModel(), DefaultLifecycleObserver {
 
     val savContactFormThemesList = ObservableArrayList<AutobindedViewModel>()
@@ -75,7 +75,7 @@ class AccountSavContactFormThemesViewModel(
         savContactFormThemesList.addAll(
             themesList.map {
                 AccountSavContactFormThemeViewModel(it, ::onThemeClick)
-            }
+            },
         )
     }
 
@@ -90,9 +90,9 @@ class AccountSavContactFormThemesViewModel(
                 titleRes = throwable.toCommonErrorStringRes(),
                 imageRes = R.drawable.img_warning_connect,
                 actions = listOf(
-                    ActionViewModel(actionRes = R.string.retry, onClick = ::refreshData)
-                )
-            )
+                    ActionViewModel(actionRes = R.string.retry, onClick = ::refreshData),
+                ),
+            ),
         )
     }
 }

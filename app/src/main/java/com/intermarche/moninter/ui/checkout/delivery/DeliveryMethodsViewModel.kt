@@ -62,7 +62,7 @@ class DeliveryMethodsMainViewModel(
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val tagManager: TagManager,
     private val tagContext: TagContext,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel(), DefaultLifecycleObserver {
 
     private val compositeDisposable = CompositeDisposable()
@@ -82,7 +82,7 @@ class DeliveryMethodsMainViewModel(
     val selectedSlot: DeliveryMethod.TimeSlot?
         get() = chooseDeliveryUseCase.getSlot(
             selectedTimeSlot.value?.second,
-            selectedTimeSlot.value?.first
+            selectedTimeSlot.value?.first,
         )
 
     val progressDeletingVisible = MutableLiveData(false)
@@ -102,7 +102,7 @@ class DeliveryMethodsMainViewModel(
         totalCommandUseCase.totalCommand.collect { totalCommand ->
             _state.update { s ->
                 s.copy(
-                    footerUiState = s.footerUiState.copyTotalCommand(totalCommand)
+                    footerUiState = s.footerUiState.copyTotalCommand(totalCommand),
                 )
             }
         }
@@ -119,8 +119,8 @@ class DeliveryMethodsMainViewModel(
                 chooseDeliveryUseCase,
                 removeItemsForDeliveryUseCase,
                 totalCommandUseCase,
-                this
-            )
+                this,
+            ),
         )
 
         _state.update { s ->
@@ -129,8 +129,8 @@ class DeliveryMethodsMainViewModel(
                 footerUiState = s.footerUiState.copy(
                     actionLabelRes = R.string.common_continue,
                     onClick = ::goToNextScreen,
-                    enabled = false
-                )
+                    enabled = false,
+                ),
             )
         }
     }
@@ -152,7 +152,7 @@ class DeliveryMethodsMainViewModel(
     fun getClosedRayonItems(): List<ShoppingCart.Item> {
         return removeItemsForDeliveryUseCase.getClosedRayonItems(
             selectedTimeSlot.value?.first,
-            selectedTimeSlot.value?.second
+            selectedTimeSlot.value?.second,
         )
     }
 
@@ -178,7 +178,7 @@ class DeliveryMethodsMainViewModel(
                 is DeliveriesConflictFoundException -> {
                     finishWithResult.postValue(
                         DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_CODE to
-                            throwable.deliveries
+                            throwable.deliveries,
                     )
                 }
                 is UnauthorizedException ->
@@ -216,7 +216,7 @@ class DeliveryMethodsMainViewModel(
                 tagContext.updateStoreSelectedSlotDeliveryPartners(
                     chooseDeliveryUseCase.getSelectedMethod()?.serviceProvidersMetaData
                         ?: emptyList(),
-                    slot.serviceProviders
+                    slot.serviceProviders,
                 )
             }
 
@@ -227,14 +227,14 @@ class DeliveryMethodsMainViewModel(
     fun removeUnavailableItemsAndReselect(items: List<ShoppingCart.Item>) =
         viewModelScope.launch(backgroundDispatcher) {
             quantityUpdateUseCase.addAllToCart(
-                items.map { it.product to -it.quantityIncrementCount }
+                items.map { it.product to -it.quantityIncrementCount },
             )
             reloadDeliveries()
 
             withContext(Dispatchers.Main) {
                 if (chooseDeliveryUseCase.hasMkpDeliveries && !chooseDeliveryUseCase.hasItmDeliveries) {
                     actionNavigate.pushEvent(
-                        DeliveryMethodsRedirections.MKPPackagesSeller(doFinish = true)
+                        DeliveryMethodsRedirections.MKPPackagesSeller(doFinish = true),
                     )
                 } else {
                     val accessMode = selectedTimeSlot.value?.first
@@ -265,41 +265,45 @@ class DeliveryMethodsMainViewModel(
                         PriceFormatter.format(
                             price = deliveryMethod.minAmount,
                             currency = null,
-                            round = true
-                        )
+                            round = true,
+                        ),
                     ),
                     imageRef = imageRef,
-                    descRes = R.string.delivery_error_min_command_msg
+                    descRes = R.string.delivery_error_min_command_msg,
                 )
-            } else deliveryMethod.error?.let {
-                EmptyStateModel(
-                    titleRes = R.string.information,
-                    descResData = when (it) {
-                        is DeliveryMethod.Error.VolumeConflict ->
-                            stringRes(
-                                R.string.payment_max_volume_error_empty_state,
-                                it.authorizedVolume.toString()
+            } else {
+                deliveryMethod.error?.let {
+                    EmptyStateModel(
+                        titleRes = R.string.information,
+                        descResData = when (it) {
+                            is DeliveryMethod.Error.VolumeConflict ->
+                                stringRes(
+                                    R.string.payment_max_volume_error_empty_state,
+                                    it.authorizedVolume.toString(),
+                                )
+                            is DeliveryMethod.Error.AuthorizedPaymentTypes ->
+                                stringRes(R.string.delivery_method_error_authorized_payment)
+                            else -> LabelHolder.StringData("")
+                        },
+                        imageRef = imageRef,
+                        primaryActionLabelRes = R.string.payment_max_volume_cta,
+                        primaryAction = {
+                            actionNavigate.pushEvent(
+                                DeliveryMethodsRedirections.BackToCart,
                             )
-                        is DeliveryMethod.Error.AuthorizedPaymentTypes ->
-                            stringRes(R.string.delivery_method_error_authorized_payment)
-                        else -> LabelHolder.StringData("")
-                    },
-                    imageRef = imageRef,
-                    primaryActionLabelRes = R.string.payment_max_volume_cta,
-                    primaryAction = {
-                        actionNavigate.pushEvent(
-                            DeliveryMethodsRedirections.BackToCart
-                        )
-                    }
-                )
-            } ?: if (deliveryMethod.daysList.isEmpty() &&
-                deliveryMethod.serviceStatus != DeliveryMethod.ServiceStatus.IS_NOT_SERVED
-            ) {
-                EmptyStateModel(
-                    titleRes = R.string.delivery_error_empty_title,
-                    imageRef = imageRef
-                )
-            } else null
+                        },
+                    )
+                } ?: if (deliveryMethod.daysList.isEmpty() &&
+                    deliveryMethod.serviceStatus != DeliveryMethod.ServiceStatus.IS_NOT_SERVED
+                ) {
+                    EmptyStateModel(
+                        titleRes = R.string.delivery_error_empty_title,
+                        imageRef = imageRef,
+                    )
+                } else {
+                    null
+                }
+            }
         }
     }
 
@@ -372,7 +376,7 @@ class DeliveryMethodsViewModel(
     chooseDeliveryUseCase: ChooseDeliveryUseCase,
     private val removeItemsForDeliveryUseCase: RemoveItemsForDeliveryUseCase,
     totalCommandUseCase: TotalCommandUseCase,
-    private val parentViewModel: DeliveryMethodsMainViewModel
+    private val parentViewModel: DeliveryMethodsMainViewModel,
 ) {
 
     private val deliveryMethodsList = chooseDeliveryUseCase.sortedDeliveryMethods
@@ -387,7 +391,7 @@ class DeliveryMethodsViewModel(
         cartNumber = 1,
         productCount = totalCommandUseCase.getProductCount(ITM_SELLER_ID),
         price = totalCommandUseCase.getCartPrice(ITM_SELLER_ID),
-        clearCart = null
+        clearCart = null,
     )
 
     val cumbersome get() = removeItemsForDeliveryUseCase.getCumbersomeItems()
@@ -419,7 +423,7 @@ class DeliveryMethodsMainViewModelFactory(
     private val freeShippingConditionUseCase: FreeShippingConditionUseCase,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val tagManager: TagManager,
-    private val tagContext: TagContext
+    private val tagContext: TagContext,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T = DeliveryMethodsMainViewModel(
         chooseDeliveryUseCase,
@@ -430,6 +434,6 @@ class DeliveryMethodsMainViewModelFactory(
         freeShippingConditionUseCase,
         quantityUpdateUseCase,
         tagManager,
-        tagContext
+        tagContext,
     ) as T
 }

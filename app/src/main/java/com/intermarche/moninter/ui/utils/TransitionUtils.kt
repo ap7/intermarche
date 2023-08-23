@@ -20,7 +20,7 @@ fun <T : Fragment> T.applyDefaultTransitions(
     sharedElementsEnter: Transition = sharedEltsTransition(),
     sharedElementsEnterStartOffset: Long? = null,
     sharedElementsReturn: Transition = sharedEltsTransition(),
-    sharedElementsReturnStartOffset: Long? = null
+    sharedElementsReturnStartOffset: Long? = null,
 ): T = apply {
     this.enterTransition = enter.apply {
         enterStartOffset?.let { setStartDelay(it) }
@@ -49,7 +49,7 @@ fun Window.applyDefaultTransitions(
     sharedElementsEnter: Transition = sharedEltsTransition(),
     sharedElementsEnterStartOffset: Long? = null,
     sharedElementsReturn: Transition = sharedEltsTransition(),
-    sharedElementsReturnStartOffset: Long? = null
+    sharedElementsReturnStartOffset: Long? = null,
 ): Window = apply {
     this.enterTransition = enter.apply {
         enterStartOffset?.let { setStartDelay(it) }

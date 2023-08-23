@@ -31,7 +31,7 @@ class RecapDeliveryItemItm(
     val isEnabled: Boolean = true,
     val isOrderRecap: Boolean = false,
     private val storeName: String? = null,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) : AutobindedViewModel {
     override val layout: Int = R.layout.recap_delivery_item
     override val variable: Int = BR.model
@@ -59,9 +59,13 @@ class RecapDeliveryItemItm(
     }
 
     fun getMarginTop(context: Context): Float {
-        return if (isOrderRecap) context.resources.getDimension(R.dimen.value_4dp) else context.resources.getDimension(
-            R.dimen.zero
-        )
+        return if (isOrderRecap) {
+            context.resources.getDimension(R.dimen.value_4dp)
+        } else {
+            context.resources.getDimension(
+                R.dimen.zero,
+            )
+        }
     }
 
     fun getDeliveryTime(): String {
@@ -103,7 +107,9 @@ class RecapDeliveryItemItm(
             } else {
                 R.color.red
             }
-        } else R.color.grey400
+        } else {
+            R.color.grey400
+        }
     }
 
     fun onDeliveryPartnerClicked(context: Context) {
@@ -113,11 +119,11 @@ class RecapDeliveryItemItm(
                     context.supportFragmentManager.let { manager ->
                         DeliveryPartnerDescriptionDialogFragment.newInstance(
                             pickedPartner = pickedPartner,
-                            deliveryRule = shippingExtraCostViewModel.getLabel(context.resources)
+                            deliveryRule = shippingExtraCostViewModel.getLabel(context.resources),
                         )
                             .show(
                                 manager,
-                                DeliveryPartnerDescriptionDialogFragment.TAG_DELIVERY_PARTNER_DESC_DIALOG
+                                DeliveryPartnerDescriptionDialogFragment.TAG_DELIVERY_PARTNER_DESC_DIALOG,
                             )
                     }
                 }
@@ -128,14 +134,14 @@ class RecapDeliveryItemItm(
     fun onAddReminderClick(context: Context) {
         tagManager.tagEvent(
             context.getString(R.string.interaction_add_to_agenda),
-            context.getString(R.string.interaction_success)
+            context.getString(R.string.interaction_success),
         )
         timeSlot?.let {
             context.addEventToCalendar(
                 title = context.resources.getString(R.string.itm_order_reminder_event_title),
                 startDate = it.start,
                 endDate = it.end,
-                location = storeName
+                location = storeName,
             )
         }
     }

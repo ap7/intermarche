@@ -54,9 +54,9 @@ class AccountFullFormViewModelTest {
                 "FRA",
                 listOf(Account.Country("FRA", "France")),
                 listOf(),
-                tagManager = mock()
+                tagManager = mock(),
             ),
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
     }
 
@@ -65,8 +65,8 @@ class AccountFullFormViewModelTest {
         // Given
         given(updateAccountInformationsUseCase.execute(any())).willReturn(
             Result.success(
-                Unit
-            )
+                Unit,
+            ),
         )
 
         // When
@@ -77,7 +77,7 @@ class AccountFullFormViewModelTest {
             advanceUntilIdle()
             val result = awaitItem()
             Truth.assertThat(result).isInstanceOf(
-                AccountCompletionViewModel.SingleEvent.AccountCreationSuccess::class.java
+                AccountCompletionViewModel.SingleEvent.AccountCreationSuccess::class.java,
             )
         }
     }
@@ -87,8 +87,8 @@ class AccountFullFormViewModelTest {
         // Given
         given(updateAccountInformationsUseCase.execute(any())).willReturn(
             Result.failure(
-                Exception()
-            )
+                Exception(),
+            ),
         )
 
         // When
@@ -99,7 +99,7 @@ class AccountFullFormViewModelTest {
             advanceUntilIdle()
             val result = awaitItem()
             Truth.assertThat(result).isInstanceOf(
-                AccountCompletionViewModel.SingleEvent.AccountCreationFailure::class.java
+                AccountCompletionViewModel.SingleEvent.AccountCreationFailure::class.java,
             )
         }
     }

@@ -75,8 +75,8 @@ class ServerCartsRepositoryImplTest {
                 synchronizeCartRequestJson = any(),
                 rcId = eq(customerId),
                 anonymousCartId = any(),
-                isActiveAnonymousPersistence = any()
-            )
+                isActiveAnonymousPersistence = any(),
+            ),
         ).willReturn(Data().json.responseCart1)
 
         // When
@@ -85,7 +85,7 @@ class ServerCartsRepositoryImplTest {
             storeId = storeId,
             rcId = customerId,
             anonymousCartId = null,
-            cartSnapshot = null
+            cartSnapshot = null,
         )
 
         // Then
@@ -102,8 +102,8 @@ class ServerCartsRepositoryImplTest {
                 synchronizeCartRequestJson = any(),
                 rcId = eq(customerId),
                 anonymousCartId = any(),
-                isActiveAnonymousPersistence = any()
-            )
+                isActiveAnonymousPersistence = any(),
+            ),
         ).willReturn(Data().json.responseCart1)
 
         // When
@@ -113,7 +113,7 @@ class ServerCartsRepositoryImplTest {
             anonymousCartId = null,
             valuationNeeded = true,
             events = emptyList(),
-            cartSnapshot = null
+            cartSnapshot = null,
         )
 
         // Then
@@ -129,8 +129,8 @@ class ServerCartsRepositoryImplTest {
                 synchronizeCartRequestJson = any(),
                 rcId = eq(customerId),
                 anonymousCartId = any(),
-                isActiveAnonymousPersistence = any()
-            )
+                isActiveAnonymousPersistence = any(),
+            ),
         ).willReturn(Data().json.responseCart1)
 
         // When
@@ -141,7 +141,7 @@ class ServerCartsRepositoryImplTest {
             anonymousCartId = null,
             valuationNeeded = false,
             events = emptyList(),
-            cartSnapshot = null
+            cartSnapshot = null,
         )
 
         // Then
@@ -158,7 +158,7 @@ class ServerCartsRepositoryImplTest {
         acceptsSubstitution = false,
         date = ZonedDateTime.now(),
         type = CartEventType.QUANTITY,
-        comment = ""
+        comment = "",
     )
 
     @Test
@@ -181,7 +181,7 @@ class ServerCartsRepositoryImplTest {
             quantityDiff = 1,
             lastQuantity = 0,
             trackingCode = null,
-            sponsorshipTag = null
+            sponsorshipTag = null,
         )
 
         val captor = ArgumentCaptor.forClass(SynchronizeCartRequestJson::class.java)
@@ -195,7 +195,7 @@ class ServerCartsRepositoryImplTest {
             anonymousCartId = null,
             valuationNeeded = false,
             events = listOf(event),
-            cartSnapshot = null
+            cartSnapshot = null,
         )
 
         // Then
@@ -205,7 +205,7 @@ class ServerCartsRepositoryImplTest {
             synchronizeCartRequestJson = captor.kapture(),
             rcId = eq(customerId),
             anonymousCartId = any(),
-            isActiveAnonymousPersistence = any()
+            isActiveAnonymousPersistence = any(),
         )
 
         assertEquals(eventJson, captor.value.events.first())
@@ -225,7 +225,7 @@ class ServerCartsRepositoryImplTest {
             anonymousCartId = null,
             valuationNeeded = false,
             events = emptyList(),
-            cartSnapshot = null
+            cartSnapshot = null,
         )
 
         // Then
@@ -235,7 +235,7 @@ class ServerCartsRepositoryImplTest {
             synchronizeCartRequestJson = captor.kapture(),
             rcId = eq(customerId),
             anonymousCartId = any(),
-            isActiveAnonymousPersistence = any()
+            isActiveAnonymousPersistence = any(),
         )
 
         assertNull(captor.value.lastSynchronizedCart)
@@ -255,7 +255,7 @@ class ServerCartsRepositoryImplTest {
             anonymousCartId = null,
             valuationNeeded = false,
             events = emptyList(),
-            cartSnapshot = synchronizedCart
+            cartSnapshot = synchronizedCart,
         )
 
         // Then
@@ -265,7 +265,7 @@ class ServerCartsRepositoryImplTest {
             synchronizeCartRequestJson = captor.kapture(),
             rcId = eq(customerId),
             anonymousCartId = any(),
-            isActiveAnonymousPersistence = any()
+            isActiveAnonymousPersistence = any(),
         )
 
         assertEquals(175.0, captor.value.lastSynchronizedCart?.amount)
@@ -340,10 +340,10 @@ class ServerCartsRepositoryImplTest {
                 Response.error<SynchronizeCartResponseJson>(
                     404,
                     readStringContentFile(
-                        "shopping_cart_synchronize_response_404_unknown_cart_id.json"
-                    ).toResponseBody()
-                )
-            )
+                        "shopping_cart_synchronize_response_404_unknown_cart_id.json",
+                    ).toResponseBody(),
+                ),
+            ),
         )
 
         // When
@@ -353,7 +353,7 @@ class ServerCartsRepositoryImplTest {
             anonymousCartId = null,
             valuationNeeded = false,
             events = emptyList(),
-            cartSnapshot = synchronizedCart
+            cartSnapshot = synchronizedCart,
         )
 
         // Then
@@ -368,10 +368,10 @@ class ServerCartsRepositoryImplTest {
                 Response.error<SynchronizeCartResponseJson>(
                     404,
                     readStringContentFile(
-                        "shopping_cart_synchronize_response_404_unknown_cart_id.json"
-                    ).toResponseBody()
-                )
-            )
+                        "shopping_cart_synchronize_response_404_unknown_cart_id.json",
+                    ).toResponseBody(),
+                ),
+            ),
         )
 
         // When
@@ -379,7 +379,7 @@ class ServerCartsRepositoryImplTest {
             storeId = storeId,
             rcId = customerId,
             anonymousCartId = null,
-            cartSnapshot = null
+            cartSnapshot = null,
         )
 
         // Then

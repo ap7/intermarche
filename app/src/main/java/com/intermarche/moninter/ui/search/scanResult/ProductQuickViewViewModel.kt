@@ -48,7 +48,7 @@ class ProductQuickViewViewModelFactory(
     private val tagContext: TagContext,
     private val resources: AndroidResources,
     private val quickViewUseCase: QuickViewUseCase,
-    private val quantityUpdateUseCase: QuantityUpdateUseCase
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
 ) {
     fun supply(productDetails: ProductDetails): ProductQuickViewViewModel {
         return ProductQuickViewViewModel(
@@ -59,7 +59,7 @@ class ProductQuickViewViewModelFactory(
             resources,
             productDetails,
             quickViewUseCase,
-            quantityUpdateUseCase
+            quantityUpdateUseCase,
         )
     }
 }
@@ -67,7 +67,7 @@ class ProductQuickViewViewModelFactory(
 abstract class BaseProductInteractionViewModel(
     protected val shoppingCart: ShoppingCart,
     quantityUpdateUseCase: QuantityUpdateUseCase,
-    tagContext: TagContext
+    tagContext: TagContext,
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext), ProductRegularListener {
 
     val onAddToCart: MutableLiveData<AddToCartParams> = MutableLiveData()
@@ -85,7 +85,7 @@ abstract class BaseProductInteractionViewModel(
         onOpenQuantityPicker.value = QuantityUpdateParams(
             model.product,
             getShoppingCartItemQuantity(model.product) ?: 0,
-            null
+            null,
         )
     }
 
@@ -98,7 +98,7 @@ abstract class BaseProductInteractionViewModel(
     }
 
     override fun onShowDetails(
-        productItemViewModel: ProductItemViewModel
+        productItemViewModel: ProductItemViewModel,
     ) {
         onShowDetails.value = productItemViewModel.cellModel.product
     }
@@ -113,7 +113,7 @@ open class ProductQuickViewViewModel(
     private val resources: AndroidResources,
     val productDetails: ProductDetails,
     private val quickViewUseCase: QuickViewUseCase,
-    quantityUpdateUseCase: QuantityUpdateUseCase
+    quantityUpdateUseCase: QuantityUpdateUseCase,
 ) : BaseProductInteractionViewModel(shoppingCart, quantityUpdateUseCase, tagContext) {
     val priceVisibility: ObservableBoolean =
         ObservableBoolean(
@@ -122,7 +122,9 @@ open class ProductQuickViewViewModel(
                     productDetails.product.idProduit.isBlank() &&
                         productDetails.product.addToCartRules?.addToCart == false
                     )
-            } else false
+            } else {
+                false
+            },
         )
 
     private val compositeSubscription = CompositeDisposable()
@@ -160,14 +162,14 @@ open class ProductQuickViewViewModel(
                         it.toCellModel(
                             shoppingCartItemOptional.safeGet(),
                             countryLocale,
-                            resources
+                            resources,
                         ),
                         resources = resources,
                         listener = this,
                         isUserConnected = userSession.isSignedIn(),
                         mentionProspectusVisibility = mentionProspectusVisibility,
                         addToCartVisibility = addToCartVisibility,
-                        priceVisibility = priceVisibility
+                        priceVisibility = priceVisibility,
                     )
                     viewHolder.updateShoppingListAvailability(ecommerce)
                     productQuickView.set(viewHolder)

@@ -41,7 +41,7 @@ class ItmWebViewActivity :
             MonInterTheme {
                 ItmWebview(
                     intent.getStringExtra(KEY_WEBVIEW_URL) ?: "",
-                    overrider?.overrideUrl
+                    overrider?.overrideUrl,
                 ) {
                     overrider?.actionAfterOverride(this, it)
                 }
@@ -59,7 +59,9 @@ class ItmWebViewActivity :
     private fun getOverriderType(type: String?): WebViewOverriderType? {
         return if (type == INSTANT_GAME_OVERRIDER) {
             WebViewOverriderType.InstantGames
-        } else null
+        } else {
+            null
+        }
     }
 }
 
@@ -68,7 +70,7 @@ sealed class WebViewOverriderType(val overrideUrl: String = "") {
     abstract fun actionAfterOverride(activity: Activity, urlContent: String)
 
     object InstantGames : WebViewOverriderType(
-        "${BuildConfig.APP_SCHEME}://${BuildConfig.APP_HOST}$INSTANT_GAMES"
+        "${BuildConfig.APP_SCHEME}://${BuildConfig.APP_HOST}$INSTANT_GAMES",
     ) {
         const val INSTANT_GAME_OVERRIDER = "INSTANT_GAME_OVERRIDER"
 

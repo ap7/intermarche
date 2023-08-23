@@ -22,7 +22,7 @@ interface StoreApi {
         @Query("min") minResult: Int?,
         @Query("lat") lat: Double?,
         @Query("lon") long: Double?,
-        @Query("r") radius: Int?
+        @Query("r") radius: Int?,
     ): StoresSearchResponseJson
 
     @GET("pdvs/v4/pdvs/zone")
@@ -34,7 +34,7 @@ interface StoreApi {
         @Query("min") minResult: Int?,
         @Query("lat") lat: Double?,
         @Query("lon") long: Double?,
-        @Query("r") radius: Int?
+        @Query("r") radius: Int?,
     ): Single<Response<StoresSearchResponseJson>>
 
     @GET("pdvs/v3/pdvs/{idStore}")
@@ -42,7 +42,7 @@ interface StoreApi {
 
     @GET("creneaux/v1/pdvs/{storeId}/creneaux?externalLad=true")
     fun storeTimeSlots(
-        @Path("storeId") id: String
+        @Path("storeId") id: String,
     ): Single<StoreDeliveryJson>
 
     @GET("creneaux/v1/pdvs/{storeId}/prochains-creneaux")
@@ -51,24 +51,24 @@ interface StoreApi {
     @GET("pdvs/v3/pdvs/search-by-commune")
     suspend fun getStoresShippingForCity(
         @Query("commune") city: String,
-        @Query("code_postal") zipCode: String
+        @Query("code_postal") zipCode: String,
     ): List<SigmaStoreDetailJson>
 
     @GET("pdvs/v3/pdvs/search-by-commune")
     fun getStoresShippingInCity(
         @Query("commune") city: String,
-        @Query("code_postal") zipCode: String
+        @Query("code_postal") zipCode: String,
     ): Single<List<SigmaStoreDetailJson>>
 
     @POST("pdvs/v3/pdvs/{storeId}/adresses-livraison")
     suspend fun getCitiesShippedByStore(
         @Path("storeId") storeId: String,
-        @Body request: GetCitiesShippedByStoreRequestJson
+        @Body request: GetCitiesShippedByStoreRequestJson,
     ): List<ShippedCityJson>
 
     @GET("pdvs/v2/pdvs/{idStore}/verification-code/{accessCode}")
     fun checkPassword(
         @Path("idStore") storeId: String,
-        @Path("accessCode") accessCode: String
+        @Path("accessCode") accessCode: String,
     ): Completable
 }

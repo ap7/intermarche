@@ -37,7 +37,7 @@ class ShoppingListEditTextDialogFragment : DialogFragment(), ShoppingListCreatio
             fragmentManager: FragmentManager,
             popupContext: PopupContext,
             product: Product? = null,
-            listId: Int = 0
+            listId: Int = 0,
         ) = ShoppingListEditTextDialogFragment().apply {
             this.popupContext = popupContext
             this.product = product
@@ -48,13 +48,13 @@ class ShoppingListEditTextDialogFragment : DialogFragment(), ShoppingListCreatio
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         bindings = DataBindingUtil.inflate(
             inflater,
             R.layout.general_layout_dialog_fragment,
             container,
-            false
+            false,
         )
         return bindings.root
     }
@@ -107,7 +107,7 @@ class ShoppingListEditTextDialogFragment : DialogFragment(), ShoppingListCreatio
             if (isAdded) {
                 ChooseBetweenShoppingListsDialogFragment.newInstance(
                     product = prod,
-                    fragmentManager = parentFragmentManager
+                    fragmentManager = parentFragmentManager,
                 )
             }
         } ?: listener?.onSuccessfulListOperation(popupContext)
@@ -119,7 +119,7 @@ class ShoppingListEditTextDialogFragment : DialogFragment(), ShoppingListCreatio
 
     enum class PopupContext {
         RENAME_LIST,
-        CREATE_LIST
+        CREATE_LIST,
     }
 
     override fun onDismiss(dialog: DialogInterface) {

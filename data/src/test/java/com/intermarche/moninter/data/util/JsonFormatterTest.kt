@@ -138,8 +138,8 @@ class JsonFormatterTest {
                 11,
                 29,
                 354000000,
-                ZoneId.ofOffset("", ZoneOffset.ofHours(2))
-            )
+                ZoneId.ofOffset("", ZoneOffset.ofHours(2)),
+            ),
         )
         Truth.assertThat(parsed2).isEqualTo(
             OffsetDateTime.of(
@@ -150,8 +150,8 @@ class JsonFormatterTest {
                 11,
                 29,
                 354000000,
-                ZoneOffset.ofHours(2)
-            )
+                ZoneOffset.ofHours(2),
+            ),
         )
     }
 }

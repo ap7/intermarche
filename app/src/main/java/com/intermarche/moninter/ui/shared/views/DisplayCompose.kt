@@ -23,7 +23,7 @@ import com.intermarche.moninter.ui.utils.clickhandler.handleDisplayRetailMediaCl
 fun DisplayRetailMediaCompose(
     displayFormat: DisplayFormat?,
     tagManager: TagManager,
-    fromCalled: RetailMediaFromCalled
+    fromCalled: RetailMediaFromCalled,
 ) {
     if (displayFormat != null) {
         MonInterTheme {
@@ -40,13 +40,13 @@ fun DisplayRetailMediaCompose(
                                 tagManager,
                                 shopId,
                                 fromCalled = fromCalled,
-                                auctionId = displayFormat.retailMediaAd.auctionId
+                                auctionId = displayFormat.retailMediaAd.auctionId,
                             )
-                        }
+                        },
                 ) {
                     LoadImage(
                         imageUrl = displayFormat.retailMediaAd.bannerImageUrl,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
                     )
                     displayFormat.retailMediaAd.callToAction?.let {
                         ItmFilledButton(
@@ -57,12 +57,12 @@ fun DisplayRetailMediaCompose(
                                     tagManager,
                                     shopId,
                                     fromCalled = fromCalled,
-                                    auctionId = displayFormat.retailMediaAd.auctionId
+                                    auctionId = displayFormat.retailMediaAd.auctionId,
                                 )
                             },
                             modifier = Modifier
                                 .align(Alignment.BottomCenter)
-                                .padding(bottom = 16.dp)
+                                .padding(bottom = 16.dp),
                         )
                     }
                 }

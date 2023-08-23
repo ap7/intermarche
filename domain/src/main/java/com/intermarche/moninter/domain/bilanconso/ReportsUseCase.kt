@@ -8,15 +8,15 @@ import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepositor
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Observable
 import io.reactivex.Single
-import java.util.Calendar
 import kotlinx.coroutines.rx2.await
+import java.util.Calendar
 
 class ReportsUseCase(
     val repository: BilanConsoReportsRepository,
     val userProfile: UserProfile,
     private val scoreLevelsRepository: ScoreLevelsRepository,
     private val smartConsoPreferencesRepository: SmartConsoPreferencesRepository,
-    private val questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository
+    private val questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
 ) {
 
     private fun getAccountId() = userProfile.getAuthProfile()?.accountId ?: ""
@@ -34,14 +34,14 @@ class ReportsUseCase(
     fun getReportsForYear(): Single<BilanConsoReports> {
         return repository.getReportsByYear(
             getAccountId(),
-            Calendar.getInstance().get(Calendar.YEAR)
+            Calendar.getInstance().get(Calendar.YEAR),
         ).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
     }
 
     fun getReportsForLastYear(): Single<BilanConsoReports> {
         return repository.getReportsByYear(
             getAccountId(),
-            Calendar.getInstance().get(Calendar.YEAR) - 1
+            Calendar.getInstance().get(Calendar.YEAR) - 1,
         ).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
     }
 
@@ -58,7 +58,7 @@ class ReportsUseCase(
                 .flatMap {
                     smartConsoPreferencesRepository.getSmartConsoPreferencesResponse(
                         accountId = accountId,
-                        questionnaireId = it
+                        questionnaireId = it,
                     )
                 }
                 .map {
@@ -75,7 +75,7 @@ class ReportsUseCase(
             val mandatoryQuestions = form.steps.sumOf { it.questions.count { it.mandatory } }
             val answers = smartConsoPreferencesRepository.getSmartConsoPreferencesResponse(
                 accountId,
-                form.questionnaireId
+                form.questionnaireId,
             ).await().first.answers?.size ?: 0
             return answers >= mandatoryQuestions
         }
@@ -91,7 +91,7 @@ class ReportsUseCase(
             }
             .filter { score ->
                 score.max != null && score.color != null && score.labelHeader != null && currentReports.getReportType(
-                    BilanConsoReports.ReportType.SCORE
+                    BilanConsoReports.ReportType.SCORE,
                 ).reports.any { it.id == score.key }
             }.map { score ->
                 val report =

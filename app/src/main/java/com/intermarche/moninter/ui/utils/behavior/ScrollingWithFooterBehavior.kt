@@ -9,7 +9,7 @@ import com.google.android.material.appbar.AppBarLayout.ScrollingViewBehavior
 
 class ScrollingWithFooterBehavior @JvmOverloads constructor(
     context: Context? = null,
-    attributeSet: AttributeSet? = null
+    attributeSet: AttributeSet? = null,
 ) : ScrollingViewBehavior() {
 
     private var appBarLayout: AppBarLayout? = null
@@ -17,9 +17,8 @@ class ScrollingWithFooterBehavior @JvmOverloads constructor(
     override fun onDependentViewChanged(
         parent: CoordinatorLayout,
         child: View,
-        dependency: View
+        dependency: View,
     ): Boolean {
-
         if (appBarLayout == null) {
             appBarLayout = dependency as AppBarLayout
         }
@@ -33,7 +32,7 @@ class ScrollingWithFooterBehavior @JvmOverloads constructor(
                 child.paddingLeft,
                 child.paddingTop,
                 child.paddingRight,
-                bottomPadding
+                bottomPadding,
             )
             child.requestLayout()
         }

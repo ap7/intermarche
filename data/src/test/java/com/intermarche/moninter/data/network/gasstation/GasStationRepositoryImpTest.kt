@@ -11,7 +11,6 @@ import com.intermarche.moninter.domain.gasstation.GasPrice.Type.SP98
 import com.intermarche.moninter.domain.gasstation.GasPricesForStation
 import com.intermarche.moninter.domain.gasstation.GasStationRepository
 import com.intermarche.moninter.utils.any
-import java.util.Calendar
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -25,6 +24,7 @@ import org.mockito.BDDMockito.given
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
 import org.threeten.bp.Instant
+import java.util.Calendar
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(MockitoJUnitRunner::class)
@@ -84,7 +84,7 @@ class GasStationRepositoryImpTest {
                         "price": 1.179,
                         "fuelDisplayPosition": 4
                     }]
-                }"""
+                }""",
             )
         }
         given(cache.get(any())).willReturn(null)
@@ -130,26 +130,26 @@ class GasStationRepositoryImpTest {
                 type = E10,
                 name = "E10",
                 price = 1.275,
-                updateDate = date
+                updateDate = date,
             ),
             GasPrice(
                 type = SP98,
                 name = "SP98",
                 price = 1.349,
-                updateDate = date
+                updateDate = date,
             ),
             GasPrice(
                 type = SP95,
                 name = "SP95",
                 price = 1.329,
-                updateDate = date
+                updateDate = date,
             ),
             GasPrice(
                 type = GAZOLE,
                 name = "Gazole",
                 price = 1.179,
-                updateDate = date
-            )
-        )
+                updateDate = date,
+            ),
+        ),
     )
 }

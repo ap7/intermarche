@@ -11,7 +11,7 @@ class BillingUserAddressViewModel(
     private val onEditAddress: (BillingAddress) -> Unit,
     val title: Int = 0,
     override val layout: Int = R.layout.account_address_billing,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
     val hasTitle = title != 0
     val address = rawAddress.address

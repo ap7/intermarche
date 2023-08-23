@@ -21,7 +21,7 @@ class TimeSlotDividerItemDecoration(context: Context) : RecyclerView.ItemDecorat
         if (mDivider == null) {
             Log.w(
                 TAG,
-                "@android:attr/listDivider was not set in the theme used for this " + "TimeSlotDividerItemDecoration. Please set that attribute all call setDrawable()"
+                "@android:attr/listDivider was not set in the theme used for this " + "TimeSlotDividerItemDecoration. Please set that attribute all call setDrawable()",
             )
         }
         a.recycle()
@@ -43,8 +43,10 @@ class TimeSlotDividerItemDecoration(context: Context) : RecyclerView.ItemDecorat
             left = parent.paddingLeft
             right = parent.width - parent.paddingRight
             canvas.clipRect(
-                left, parent.paddingTop, right,
-                parent.height - parent.paddingBottom
+                left,
+                parent.paddingTop,
+                right,
+                parent.height - parent.paddingBottom,
             )
         } else {
             left = 0
@@ -69,7 +71,7 @@ class TimeSlotDividerItemDecoration(context: Context) : RecyclerView.ItemDecorat
         outRect: Rect,
         view: View,
         parent: RecyclerView,
-        state: RecyclerView.State
+        state: RecyclerView.State,
     ) {
         if (mDivider == null) {
             outRect.set(0, 0, 0, 0)

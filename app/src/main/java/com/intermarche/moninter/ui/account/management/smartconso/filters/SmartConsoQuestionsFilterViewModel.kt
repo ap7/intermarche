@@ -24,13 +24,13 @@ import com.intermarche.moninter.utils.convertDpToPixel
 class SmartConsoQuestionsFilterViewModelFactory {
     fun supply(
         actualFilters: SmartConsoPreferencesQuestionnaireFilters,
-        smartConsoPreferencesQuestionnaire: SmartConsoPreferencesQuestionnaire
+        smartConsoPreferencesQuestionnaire: SmartConsoPreferencesQuestionnaire,
     ) = SmartConsoQuestionsFilterViewModel(actualFilters, smartConsoPreferencesQuestionnaire)
 }
 
 class SmartConsoQuestionsFilterViewModel(
     val actualFilters: SmartConsoPreferencesQuestionnaireFilters,
-    val smartConsoPreferencesQuestionnaire: SmartConsoPreferencesQuestionnaire
+    val smartConsoPreferencesQuestionnaire: SmartConsoPreferencesQuestionnaire,
 ) : ViewModel(), LifecycleObserver {
 
     // Orientation
@@ -117,7 +117,7 @@ class SmartConsoQuestionsFilterViewModel(
     fun resetFilters(
         context: Context,
         allThemesButton: SmartConsoRadioButton,
-        allQuestionsButton: SmartConsoRadioButton
+        allQuestionsButton: SmartConsoRadioButton,
     ) {
         actualFilters.orientation = SmartConsoPreferencesFilterOrientation.HORIZONTAL
         initOrientationBackground(context)
@@ -132,7 +132,7 @@ class SmartConsoQuestionsFilterViewModel(
     fun getAvailableQuestions(context: Context): String = context.resources.getQuantityString(
         R.plurals.score_filter_button_questions_filtered,
         getAvailableQuestions(),
-        getAvailableQuestions()
+        getAvailableQuestions(),
     )
 
     private fun getAvailableQuestionsAlphaValue() = if (getAvailableQuestions() == 0) 0.5f else 1f

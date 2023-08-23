@@ -21,19 +21,19 @@ import com.intermarche.moninter.ui.prospectus.prosprectusList.components.Prospec
 @Composable
 fun ProspectusGridLayout(
     prospectusList: List<UiHomeProspectus>,
-    onProspectusClick: (prospectus: UiHomeProspectus) -> Unit
+    onProspectusClick: (prospectus: UiHomeProspectus) -> Unit,
 ) {
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
-        contentPadding = PaddingValues(16.dp)
+        contentPadding = PaddingValues(16.dp),
     ) {
         items(prospectusList.size) { prospectusItem ->
             ProspectusItem(
                 uiHomeProspectus = prospectusList[prospectusItem],
                 modifier = Modifier.height(300.dp),
-                onProspectusClick = { onProspectusClick(it) }
+                onProspectusClick = { onProspectusClick(it) },
             )
         }
     }
@@ -43,7 +43,7 @@ fun ProspectusGridLayout(
 @Preview(showBackground = true)
 @Composable
 fun ProspectusGridLayoutPreview(
-    @PreviewParameter(ProspectusDataProviderPreview::class) fakeProspectusSummary: ProspectusSummary
+    @PreviewParameter(ProspectusDataProviderPreview::class) fakeProspectusSummary: ProspectusSummary,
 ) {
     val p1 = UiHomeProspectus(
         prospectusSummary = fakeProspectusSummary,
@@ -53,7 +53,7 @@ fun ProspectusGridLayoutPreview(
         validity = "Du 16/01 au 21/01",
         catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/" +
             "0118GRJanvier2?v=v01",
-        catalogId = 17
+        catalogId = 17,
     )
 
     val p2 = UiHomeProspectus(
@@ -64,7 +64,7 @@ fun ProspectusGridLayoutPreview(
         validity = "Du 16/01 au 21/01",
         catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/" +
             "0118GRJanvier2?v=v01",
-        catalogId = 17
+        catalogId = 17,
     )
     val p3 = UiHomeProspectus(
         prospectusSummary = fakeProspectusSummary,
@@ -74,7 +74,7 @@ fun ProspectusGridLayoutPreview(
         validity = "Du 16/01 au 21/01",
         catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/" +
             "0118GRJanvier2?v=v01",
-        catalogId = 17
+        catalogId = 17,
     )
     val p4 = UiHomeProspectus(
         prospectusSummary = fakeProspectusSummary,
@@ -84,7 +84,7 @@ fun ProspectusGridLayoutPreview(
         validity = "Du 16/01 au 21/01",
         catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/" +
             "0118GRJanvier2?v=v01",
-        catalogId = 17
+        catalogId = 17,
     )
     val fakeProspectusList = listOf(p1, p2, p3, p4)
     ProspectusGridLayout(fakeProspectusList) {}

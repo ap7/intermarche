@@ -18,7 +18,7 @@ import com.intermarche.moninter.utils.isPermissionGranted
 class LocationPermissionDelegate(
     private val hostActivity: AppCompatActivity,
     private val registry: ActivityResultRegistry,
-    private val onPermissionAlreadyGranted: () -> Unit
+    private val onPermissionAlreadyGranted: () -> Unit,
 ) : DefaultLifecycleObserver {
 
     companion object {
@@ -32,7 +32,7 @@ class LocationPermissionDelegate(
         permissionsLauncher = registry.register(
             PERMISSION_REQUEST_KEY,
             owner,
-            ActivityResultContracts.RequestMultiplePermissions()
+            ActivityResultContracts.RequestMultiplePermissions(),
         ) { permissionMap ->
             val granted = permissionMap.values.any { it }
             if (granted) {
@@ -45,7 +45,7 @@ class LocationPermissionDelegate(
 
     private fun onPermissionRefused() {
         showPermissionSnackBar(
-            hostActivity.getString(R.string.store_locator_permission_go_to_param_action_label)
+            hostActivity.getString(R.string.store_locator_permission_go_to_param_action_label),
         ) {
             hostActivity.goToAppSettings()
         }
@@ -54,14 +54,14 @@ class LocationPermissionDelegate(
     private fun showPermissionSnackBar(actionLabel: String, positiveAction: () -> Unit) {
         hostActivity.displaySnackbar(
             messageString = hostActivity.getString(
-                R.string.store_locator_permission_rationale_message
+                R.string.store_locator_permission_rationale_message,
             ),
             actionLabelString = actionLabel,
             duration = Snackbar.LENGTH_LONG,
             snackbarType = SnackbarType.NORMAL,
             action = {
                 positiveAction()
-            }
+            },
         )
     }
 
@@ -74,23 +74,23 @@ class LocationPermissionDelegate(
             shouldShowLocationRationale()
             -> {
                 showPermissionSnackBar(
-                    hostActivity.getString(R.string.store_locator_permission_rationale_action_label)
+                    hostActivity.getString(R.string.store_locator_permission_rationale_action_label),
                 ) {
                     permissionsLauncher.launch(
-                        arrayOf(ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION)
+                        arrayOf(ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION),
                     )
                 }
             }
             else -> permissionsLauncher.launch(
-                arrayOf(ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION)
+                arrayOf(ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION),
             )
         }
     }
 
     private fun shouldShowLocationRationale() =
         hostActivity.shouldShowRequestPermissionRationale(
-            ACCESS_COARSE_LOCATION
+            ACCESS_COARSE_LOCATION,
         ) || hostActivity.shouldShowRequestPermissionRationale(
-            ACCESS_FINE_LOCATION
+            ACCESS_FINE_LOCATION,
         )
 }

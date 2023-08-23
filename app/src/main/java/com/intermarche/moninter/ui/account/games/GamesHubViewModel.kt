@@ -25,7 +25,7 @@ class GamesHubViewModel(
     val gamesUseCase: GamesUseCase,
     val tagManager: TagManager,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     private val _hubUiState = MutableStateFlow(GamesHubUiState())
@@ -61,7 +61,7 @@ class GamesHubViewModel(
         viewModelScope.launch(backgroundDispatcher) {
             val listGames = arrayListOf(
                 GameHubEntryUiState(GameHubEntry.CHALLENGES, challengesLoading),
-                GameHubEntryUiState(GameHubEntry.BIG_GAMES)
+                GameHubEntryUiState(GameHubEntry.BIG_GAMES),
             )
             if (FeatureFlippingConfig.isGameInstantEnabled() && gamesUseCase.getCampaign().isSuccess) {
                 listGames.add(0, GameHubEntryUiState(GameHubEntry.INSTANT))
@@ -89,7 +89,7 @@ class GamesHubViewModel(
 class GamesHubViewModelFactory(
     val useCase: AccountAdvantagesUseCase,
     val gamesUseCase: GamesUseCase,
-    val tagManager: TagManager
+    val tagManager: TagManager,
 ) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {

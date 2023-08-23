@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.store.delivery
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.ui.store.Data as StoreData
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -14,6 +13,7 @@ import org.junit.Test
 import org.mockito.Mock
 import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
+import com.intermarche.moninter.ui.store.Data as StoreData
 
 class TimeSlotsViewModelTest {
 

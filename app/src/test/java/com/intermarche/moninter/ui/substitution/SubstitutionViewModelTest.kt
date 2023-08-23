@@ -19,7 +19,6 @@ import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.once
 import io.reactivex.Observable
-import java.util.Locale
 import kotlinx.coroutines.test.TestCoroutineDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Before
@@ -34,6 +33,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -80,7 +80,7 @@ class SubstitutionViewModelTest {
             idProduit = "1",
             isSubstitutable = true,
             pricePerUnit = 2.20,
-            imageUrl = "url1"
+            imageUrl = "url1",
         )
         val product2 = product.copy(idProduit = "2", isSubstitutable = true, pricePerUnit = 3.66)
         val product3 = product.copy(idProduit = "3", isSubstitutable = false, pricePerUnit = 2.48)
@@ -89,21 +89,21 @@ class SubstitutionViewModelTest {
             product = product1,
             quantityIncrementCount = 1,
             acceptsSubstitution = true,
-            isSynced = true
+            isSynced = true,
         )
 
         val item2 = Item(
             product = product2,
             quantityIncrementCount = 1,
             acceptsSubstitution = false,
-            isSynced = true
+            isSynced = true,
         )
 
         val item3 = Item(
             product = product3,
             quantityIncrementCount = 1,
             acceptsSubstitution = false,
-            isSynced = true
+            isSynced = true,
         )
 
         givenCart((listOf(item1, item2, item3)))
@@ -115,38 +115,38 @@ class SubstitutionViewModelTest {
             productCategoryRepository = productCategoryRepository,
             locale = locale,
             substitutionUseCase = substitutionUseCase,
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
         viewModel.observeShoppingCart()
 
         // then
         assertThat(viewModel.viewModels[0]).isInstanceOf(SubstitutionHeaderViewModel::class.java)
         assertThat(
-            (viewModel.viewModels[0] as SubstitutionHeaderViewModel).isAuthorisedToReplacedOn.get()
+            (viewModel.viewModels[0] as SubstitutionHeaderViewModel).isAuthorisedToReplacedOn.get(),
         ).isTrue()
         assertThat(viewModel.viewModels).hasSize(5)
         assertThat(viewModel.viewModels[2]).isInstanceOf(SubstitutableProductViewModel::class.java)
         assertThat(
-            (viewModel.viewModels[2] as SubstitutableProductViewModel).isSubstitutable
+            (viewModel.viewModels[2] as SubstitutableProductViewModel).isSubstitutable,
         ).isTrue()
         assertThat(
-            (viewModel.viewModels[2] as SubstitutableProductViewModel).description.toString()
+            (viewModel.viewModels[2] as SubstitutableProductViewModel).description.toString(),
         ).isEqualTo(
-            "Saumon fumé BIO"
+            "Saumon fumé BIO",
         )
         assertThat(
-            (viewModel.viewModels[2] as SubstitutableProductViewModel).imageUrl
+            (viewModel.viewModels[2] as SubstitutableProductViewModel).imageUrl,
         ).isEqualTo("url1")
         assertThat((viewModel.viewModels[2] as SubstitutableProductViewModel).volume).isNull()
         assertThat((viewModel.viewModels[2] as SubstitutableProductViewModel).hasVolume).isFalse()
         assertThat(
-            (viewModel.viewModels[2] as SubstitutableProductViewModel).conditioning
+            (viewModel.viewModels[2] as SubstitutableProductViewModel).conditioning,
         ).isEqualTo("La barquette de 4 tranches ")
         assertThat(
-            (viewModel.viewModels[2] as SubstitutableProductViewModel).importantPictoViewModel
+            (viewModel.viewModels[2] as SubstitutableProductViewModel).importantPictoViewModel,
         ).isNull()
         assertThat(
-            (viewModel.viewModels[2] as SubstitutableProductViewModel).isChecked.get()
+            (viewModel.viewModels[2] as SubstitutableProductViewModel).isChecked.get(),
         ).isTrue()
         assertThat(viewModel.emptyStateViewModel.get()).isNull()
     }
@@ -164,7 +164,7 @@ class SubstitutionViewModelTest {
             productCategoryRepository = productCategoryRepository,
             locale = locale,
             substitutionUseCase = substitutionUseCase,
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
         viewModel.observeShoppingCart()
 
@@ -182,13 +182,13 @@ class SubstitutionViewModelTest {
             product = product1,
             quantityIncrementCount = 1,
             acceptsSubstitution = true,
-            isSynced = true
+            isSynced = true,
         )
         val item2 = Item(
             product = product2,
             quantityIncrementCount = 1,
             acceptsSubstitution = true,
-            isSynced = true
+            isSynced = true,
         )
 
         givenCart((listOf(item1, item2)))
@@ -200,7 +200,7 @@ class SubstitutionViewModelTest {
             productCategoryRepository = productCategoryRepository,
             locale = locale,
             substitutionUseCase = substitutionUseCase,
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
         viewModel.observeShoppingCart()
 
@@ -220,25 +220,25 @@ class SubstitutionViewModelTest {
             product = product1,
             quantityIncrementCount = 1,
             acceptsSubstitution = false,
-            isSynced = true
+            isSynced = true,
         )
         val item2 = Item(
             product = product2,
             quantityIncrementCount = 1,
             acceptsSubstitution = false,
-            isSynced = true
+            isSynced = true,
         )
         val item3 = Item(
             product = product3,
             quantityIncrementCount = 1,
             acceptsSubstitution = false,
-            isSynced = true
+            isSynced = true,
         )
         val item4 = Item(
             product = product4,
             quantityIncrementCount = 1,
             acceptsSubstitution = true,
-            isSynced = true
+            isSynced = true,
         )
 
         givenCart((listOf(item1, item2, item3, item4)))
@@ -250,13 +250,13 @@ class SubstitutionViewModelTest {
             productCategoryRepository = productCategoryRepository,
             locale = locale,
             substitutionUseCase = substitutionUseCase,
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
         viewModel.observeShoppingCart()
 
         // then
         assertThat(
-            (viewModel.viewModels[0] as SubstitutionHeaderViewModel).isSubstituteAll.get()
+            (viewModel.viewModels[0] as SubstitutionHeaderViewModel).isSubstituteAll.get(),
         ).isTrue()
     }
 
@@ -271,19 +271,19 @@ class SubstitutionViewModelTest {
             product = product1,
             quantityIncrementCount = 1,
             acceptsSubstitution = true,
-            isSynced = true
+            isSynced = true,
         )
         val item2 = Item(
             product = product2,
             quantityIncrementCount = 1,
             acceptsSubstitution = true,
-            isSynced = true
+            isSynced = true,
         )
         val item3 = Item(
             product = product3,
             quantityIncrementCount = 1,
             acceptsSubstitution = false,
-            isSynced = true
+            isSynced = true,
         )
 
         givenCart((listOf(item1, item2, item3)))
@@ -296,13 +296,13 @@ class SubstitutionViewModelTest {
             productCategoryRepository = productCategoryRepository,
             locale = locale,
             substitutionUseCase = substitutionUseCase,
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
         viewModel.observeShoppingCart()
 
         // then
         assertThat(
-            (viewModel.viewModels[0] as SubstitutionHeaderViewModel).isSubstituteAll.get()
+            (viewModel.viewModels[0] as SubstitutionHeaderViewModel).isSubstituteAll.get(),
         ).isFalse()
     }
 
@@ -317,19 +317,19 @@ class SubstitutionViewModelTest {
             product = product1,
             quantityIncrementCount = 1,
             acceptsSubstitution = true,
-            isSynced = true
+            isSynced = true,
         )
         val item2 = Item(
             product = product2,
             quantityIncrementCount = 1,
             acceptsSubstitution = true,
-            isSynced = true
+            isSynced = true,
         )
         val item3 = Item(
             product = product3,
             quantityIncrementCount = 1,
             acceptsSubstitution = false,
-            isSynced = true
+            isSynced = true,
         )
 
         givenCart((listOf(item1, item2, item3)))
@@ -342,12 +342,12 @@ class SubstitutionViewModelTest {
             productCategoryRepository = productCategoryRepository,
             locale = locale,
             substitutionUseCase = substitutionUseCase,
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
         viewModel.observeShoppingCart()
         // then
         assertThat(
-            (viewModel.viewModels[0] as SubstitutionHeaderViewModel).isSubstituteAll.get()
+            (viewModel.viewModels[0] as SubstitutionHeaderViewModel).isSubstituteAll.get(),
         ).isFalse()
     }
 
@@ -363,25 +363,25 @@ class SubstitutionViewModelTest {
             product = product1,
             quantityIncrementCount = 1,
             acceptsSubstitution = false,
-            isSynced = true
+            isSynced = true,
         )
         val item2 = Item(
             product = product2,
             quantityIncrementCount = 1,
             acceptsSubstitution = false,
-            isSynced = true
+            isSynced = true,
         )
         val item3 = Item(
             product = product3,
             quantityIncrementCount = 1,
             acceptsSubstitution = false,
-            isSynced = true
+            isSynced = true,
         )
         val item4 = Item(
             product = product4,
             quantityIncrementCount = 1,
             acceptsSubstitution = true,
-            isSynced = true
+            isSynced = true,
         )
 
         givenCart((listOf(item1, item2, item3, item4)))
@@ -394,13 +394,13 @@ class SubstitutionViewModelTest {
             productCategoryRepository = productCategoryRepository,
             locale = locale,
             substitutionUseCase = substitutionUseCase,
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
         viewModel.observeShoppingCart()
 
         // then
         assertThat(
-            (viewModel.viewModels[0] as SubstitutionHeaderViewModel).productNumber.get()
+            (viewModel.viewModels[0] as SubstitutionHeaderViewModel).productNumber.get(),
         ).contains("1")
     }
 
@@ -416,25 +416,25 @@ class SubstitutionViewModelTest {
             product = product1,
             quantityIncrementCount = 1,
             acceptsSubstitution = false,
-            isSynced = true
+            isSynced = true,
         )
         val item2 = Item(
             product = product2,
             quantityIncrementCount = 1,
             acceptsSubstitution = false,
-            isSynced = true
+            isSynced = true,
         )
         val item3 = Item(
             product = product3,
             quantityIncrementCount = 1,
             acceptsSubstitution = false,
-            isSynced = true
+            isSynced = true,
         )
         val item4 = Item(
             product = product4,
             quantityIncrementCount = 1,
             acceptsSubstitution = false,
-            isSynced = true
+            isSynced = true,
         )
 
         givenCart((listOf(item1, item2, item3, item4)))
@@ -446,22 +446,22 @@ class SubstitutionViewModelTest {
             productCategoryRepository = productCategoryRepository,
             locale = locale,
             substitutionUseCase = substitutionUseCase,
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
         viewModel.observeShoppingCart()
 
         val substitutionHeader = viewModel.viewModels[0] as SubstitutionHeaderViewModel
         assertThat(
-            (viewModel.viewModels[2] as SubstitutableProductViewModel).isChecked.get()
+            (viewModel.viewModels[2] as SubstitutableProductViewModel).isChecked.get(),
         ).isFalse()
         assertThat(
-            (viewModel.viewModels[3] as SubstitutableProductViewModel).isChecked.get()
+            (viewModel.viewModels[3] as SubstitutableProductViewModel).isChecked.get(),
         ).isFalse()
         assertThat(
-            (viewModel.viewModels[4] as SubstitutableProductViewModel).isChecked.get()
+            (viewModel.viewModels[4] as SubstitutableProductViewModel).isChecked.get(),
         ).isFalse()
         assertThat(
-            (viewModel.viewModels[5] as SubstitutableProductViewModel).isChecked.get()
+            (viewModel.viewModels[5] as SubstitutableProductViewModel).isChecked.get(),
         ).isFalse()
 
         substitutionHeader.isSubstituteAll.set(true)
@@ -470,16 +470,16 @@ class SubstitutionViewModelTest {
         shadowOf(Looper.getMainLooper()).idle()
         // then
         assertThat(
-            (viewModel.viewModels[2] as SubstitutableProductViewModel).isChecked.get()
+            (viewModel.viewModels[2] as SubstitutableProductViewModel).isChecked.get(),
         ).isTrue()
         assertThat(
-            (viewModel.viewModels[3] as SubstitutableProductViewModel).isChecked.get()
+            (viewModel.viewModels[3] as SubstitutableProductViewModel).isChecked.get(),
         ).isTrue()
         assertThat(
-            (viewModel.viewModels[4] as SubstitutableProductViewModel).isChecked.get()
+            (viewModel.viewModels[4] as SubstitutableProductViewModel).isChecked.get(),
         ).isTrue()
         assertThat(
-            (viewModel.viewModels[5] as SubstitutableProductViewModel).isChecked.get()
+            (viewModel.viewModels[5] as SubstitutableProductViewModel).isChecked.get(),
         ).isTrue()
     }
 
@@ -496,25 +496,25 @@ class SubstitutionViewModelTest {
             product = product1,
             quantityIncrementCount = 1,
             acceptsSubstitution = true,
-            isSynced = true
+            isSynced = true,
         )
         val item2 = Item(
             product = product2,
             quantityIncrementCount = 1,
             acceptsSubstitution = true,
-            isSynced = true
+            isSynced = true,
         )
         val item3 = Item(
             product = product3,
             quantityIncrementCount = 1,
             acceptsSubstitution = true,
-            isSynced = true
+            isSynced = true,
         )
         val item4 = Item(
             product = product4,
             quantityIncrementCount = 1,
             acceptsSubstitution = true,
-            isSynced = true
+            isSynced = true,
         )
 
         givenCart((listOf(item1, item2, item3, item4)))
@@ -525,22 +525,22 @@ class SubstitutionViewModelTest {
             productCategoryRepository = productCategoryRepository,
             locale = locale,
             substitutionUseCase = substitutionUseCase,
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
         viewModel.observeShoppingCart()
 
         val substitutionHeader = viewModel.viewModels[0] as SubstitutionHeaderViewModel
         assertThat(
-            (viewModel.viewModels[2] as SubstitutableProductViewModel).isChecked.get()
+            (viewModel.viewModels[2] as SubstitutableProductViewModel).isChecked.get(),
         ).isTrue()
         assertThat(
-            (viewModel.viewModels[3] as SubstitutableProductViewModel).isChecked.get()
+            (viewModel.viewModels[3] as SubstitutableProductViewModel).isChecked.get(),
         ).isTrue()
         assertThat(
-            (viewModel.viewModels[4] as SubstitutableProductViewModel).isChecked.get()
+            (viewModel.viewModels[4] as SubstitutableProductViewModel).isChecked.get(),
         ).isTrue()
         assertThat(
-            (viewModel.viewModels[5] as SubstitutableProductViewModel).isChecked.get()
+            (viewModel.viewModels[5] as SubstitutableProductViewModel).isChecked.get(),
         ).isTrue()
         // when
         substitutionHeader.isSubstituteAll.set(false)
@@ -550,19 +550,19 @@ class SubstitutionViewModelTest {
 
         // then
         assertThat(
-            (viewModel.viewModels[2] as SubstitutableProductViewModel).isChecked.get()
+            (viewModel.viewModels[2] as SubstitutableProductViewModel).isChecked.get(),
         ).isFalse()
         assertThat(
-            (viewModel.viewModels[3] as SubstitutableProductViewModel).isChecked.get()
+            (viewModel.viewModels[3] as SubstitutableProductViewModel).isChecked.get(),
         ).isFalse()
         assertThat(
-            (viewModel.viewModels[4] as SubstitutableProductViewModel).isChecked.get()
+            (viewModel.viewModels[4] as SubstitutableProductViewModel).isChecked.get(),
         ).isFalse()
         assertThat(
-            (viewModel.viewModels[5] as SubstitutableProductViewModel).isChecked.get()
+            (viewModel.viewModels[5] as SubstitutableProductViewModel).isChecked.get(),
         ).isFalse()
         assertThat(
-            (viewModel.headerViewModel).isAuthorisedToReplacedOn.get()
+            (viewModel.headerViewModel).isAuthorisedToReplacedOn.get(),
         ).isTrue()
     }
 
@@ -575,7 +575,7 @@ class SubstitutionViewModelTest {
             product = product1,
             quantityIncrementCount = 1,
             acceptsSubstitution = true,
-            isSynced = true
+            isSynced = true,
         )
 
         givenCart((listOf(item1)))
@@ -588,13 +588,13 @@ class SubstitutionViewModelTest {
             productCategoryRepository = productCategoryRepository,
             locale = locale,
             substitutionUseCase = substitutionUseCase,
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
         viewModel.observeShoppingCart()
 
         // then
         assertThat(
-            (viewModel.viewModels[2] as SubstitutableProductViewModel).isChecked.get()
+            (viewModel.viewModels[2] as SubstitutableProductViewModel).isChecked.get(),
         ).isTrue()
     }
 
@@ -607,7 +607,7 @@ class SubstitutionViewModelTest {
             product = product1,
             quantityIncrementCount = 1,
             acceptsSubstitution = false,
-            isSynced = true
+            isSynced = true,
         )
 
         givenCart((listOf(item1)))
@@ -620,13 +620,13 @@ class SubstitutionViewModelTest {
             productCategoryRepository = productCategoryRepository,
             locale = locale,
             substitutionUseCase = substitutionUseCase,
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
         viewModel.observeShoppingCart()
 
         // then
         assertThat(
-            (viewModel.viewModels[2] as SubstitutableProductViewModel).isChecked.get()
+            (viewModel.viewModels[2] as SubstitutableProductViewModel).isChecked.get(),
         ).isFalse()
     }
 
@@ -639,7 +639,7 @@ class SubstitutionViewModelTest {
             product = product1,
             quantityIncrementCount = 1,
             acceptsSubstitution = false,
-            isSynced = true
+            isSynced = true,
         )
 
         givenCart((listOf(item1)))
@@ -651,7 +651,7 @@ class SubstitutionViewModelTest {
             productCategoryRepository = productCategoryRepository,
             locale = locale,
             substitutionUseCase = substitutionUseCase,
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
         viewModel.observeShoppingCart()
 
@@ -674,7 +674,7 @@ class SubstitutionViewModelTest {
             product = product1,
             quantityIncrementCount = 1,
             acceptsSubstitution = true,
-            isSynced = true
+            isSynced = true,
         )
 
         givenCart((listOf(item1)))
@@ -686,7 +686,7 @@ class SubstitutionViewModelTest {
             productCategoryRepository = productCategoryRepository,
             locale = locale,
             substitutionUseCase = substitutionUseCase,
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
         viewModel.observeShoppingCart()
 
@@ -712,25 +712,25 @@ class SubstitutionViewModelTest {
             product = product1,
             quantityIncrementCount = 1,
             acceptsSubstitution = true,
-            isSynced = true
+            isSynced = true,
         )
         val item2 = Item(
             product = product2,
             quantityIncrementCount = 1,
             acceptsSubstitution = true,
-            isSynced = true
+            isSynced = true,
         )
         val item3 = Item(
             product = product3,
             quantityIncrementCount = 1,
             acceptsSubstitution = true,
-            isSynced = true
+            isSynced = true,
         )
         val item4 = Item(
             product = product4,
             quantityIncrementCount = 1,
             acceptsSubstitution = true,
-            isSynced = true
+            isSynced = true,
         )
 
         givenCart((listOf(item1, item2, item3, item4)))
@@ -742,7 +742,7 @@ class SubstitutionViewModelTest {
             productCategoryRepository = productCategoryRepository,
             locale = locale,
             substitutionUseCase = substitutionUseCase,
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
         viewModel.observeShoppingCart()
 
@@ -753,7 +753,7 @@ class SubstitutionViewModelTest {
             product1 to true,
             product2 to false,
             product3 to false,
-            product4 to true
+            product4 to true,
         )
 
         // when

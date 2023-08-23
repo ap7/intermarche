@@ -23,7 +23,7 @@ class ProductTest {
         val product = data.puProduct.copy(
             initialPrice = 10.0,
             type = Product.ProductType.PU,
-            benefits = emptyList()
+            benefits = emptyList(),
         )
         // When
         val price = product.computePrice(quantity = 3)
@@ -42,7 +42,7 @@ class ProductTest {
             firstQuantityIncrement = 500,
             maxQuantityIncrementCount = 5000,
             quantityIncrement = 250,
-            benefits = emptyList()
+            benefits = emptyList(),
         )
         // When
         val price = product.computePrice(quantity = 11)
@@ -56,7 +56,7 @@ class ProductTest {
         val product = data.puProduct.copy(
             initialPrice = 10.0,
             type = Product.ProductType.PU,
-            benefits = listOf(data.amountImmediateReduction)
+            benefits = listOf(data.amountImmediateReduction),
         )
         // When
         val price = product.computePrice(quantity = 3)
@@ -97,7 +97,7 @@ class ProductTest {
             collector = null,
             firstQuantityIncrement = 600,
             benefits = listOf(LoyaltyCardBenefit(PERCENTAGE, 5.0, 0.0985, 99, now().plusYears(1))),
-            imageUrls = emptyList(), idProduitNtf = ""
+            imageUrls = emptyList(), idProduitNtf = "",
         )
 
         // When

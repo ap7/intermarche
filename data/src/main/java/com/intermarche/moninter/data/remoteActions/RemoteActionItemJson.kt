@@ -6,5 +6,5 @@ import com.google.gson.annotations.SerializedName
 @Keep
 data class RemoteActionItemJson(
     @SerializedName("reset") val restData: Boolean = false,
-    @SerializedName("logout") val logout: Boolean = false
+    @SerializedName("logout") val logout: Boolean = false,
 )

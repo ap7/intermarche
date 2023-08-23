@@ -35,7 +35,7 @@ class SplashViewModelFactory(
     private val remoteConfigContract: RemoteConfigContract,
     private val isFreshVisitorUseCase: IsFreshVisitorUseCase,
     private val remoteConfigSyncer: RemoteConfigSyncer,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return SplashViewModel(
@@ -46,7 +46,7 @@ class SplashViewModelFactory(
             appVersionStatusManager,
             isFreshVisitorUseCase,
             remoteConfigSyncer,
-            backgroundDispatcher
+            backgroundDispatcher,
         ) as T
     }
 }
@@ -60,7 +60,7 @@ class SplashViewModel(
     private val appVersionStatusManager: AppVersionStatusManager,
     private val isFreshVisitorUseCase: IsFreshVisitorUseCase,
     private val remoteConfigSyncer: RemoteConfigSyncer,
-    private val backgroundDispatcher: CoroutineDispatcher
+    private val backgroundDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
 
     var deepLink: Uri? = null
@@ -77,7 +77,7 @@ class SplashViewModel(
 
     private val _appVersionInfos:
         MutableStateFlow<Pair<Result<AppVersionInfos>?, Result<Configuration>?>?> =
-            MutableStateFlow(null)
+        MutableStateFlow(null)
     val appVersionInfos: StateFlow<Pair<Result<AppVersionInfos>?, Result<Configuration>?>?> =
         _appVersionInfos
 
@@ -90,7 +90,7 @@ class SplashViewModel(
             runSuspendCatching {
                 remoteOnboardingTemplatesUseCase.getAppOnboarding(
                     BuildConfig.VERSION_CODE.toString(),
-                    BuildConfig.HEADER_VERSION
+                    BuildConfig.HEADER_VERSION,
                 ).await()
             }
         }
@@ -109,7 +109,7 @@ class SplashViewModel(
                         null,
                         runSuspendCatching {
                             appVersionStatusManager.checkAppVersionStatus().await()
-                        }
+                        },
                     )
                 }
             }

@@ -30,7 +30,7 @@ fun TextDisplay(
     softWrap: Boolean = true,
     maxLines: Int = Int.MAX_VALUE,
     inlineContent: Map<String, InlineTextContent> = mapOf(),
-    onTextLayout: (TextLayoutResult) -> Unit = {}
+    onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
         style = ItmTextStyles.display,
@@ -42,7 +42,7 @@ fun TextDisplay(
         softWrap = softWrap,
         maxLines = maxLines,
         inlineContent = inlineContent,
-        onTextLayout = onTextLayout
+        onTextLayout = onTextLayout,
     )
 }
 
@@ -59,7 +59,7 @@ fun TextTitle1(
     softWrap: Boolean = true,
     maxLines: Int = Int.MAX_VALUE,
     inlineContent: Map<String, InlineTextContent> = mapOf(),
-    onTextLayout: (TextLayoutResult) -> Unit = {}
+    onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
         style = MaterialTheme.typography.titleLarge,
@@ -75,7 +75,7 @@ fun TextTitle1(
         softWrap = softWrap,
         maxLines = maxLines,
         inlineContent = inlineContent,
-        onTextLayout = onTextLayout
+        onTextLayout = onTextLayout,
     )
 }
 
@@ -92,7 +92,7 @@ fun TextTitle2(
     softWrap: Boolean = true,
     maxLines: Int = Int.MAX_VALUE,
     inlineContent: Map<String, InlineTextContent> = mapOf(),
-    onTextLayout: (TextLayoutResult) -> Unit = {}
+    onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
         style = ItmTextStyles.title2,
@@ -104,7 +104,7 @@ fun TextTitle2(
         softWrap = softWrap,
         maxLines = maxLines,
         inlineContent = inlineContent,
-        onTextLayout = onTextLayout
+        onTextLayout = onTextLayout,
     )
 }
 
@@ -121,7 +121,7 @@ fun TextSubtitle(
     softWrap: Boolean = true,
     maxLines: Int = Int.MAX_VALUE,
     inlineContent: Map<String, InlineTextContent> = mapOf(),
-    onTextLayout: (TextLayoutResult) -> Unit = {}
+    onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
         style = ItmTextStyles.subtitleB,
@@ -133,6 +133,6 @@ fun TextSubtitle(
         softWrap = softWrap,
         maxLines = maxLines,
         inlineContent = inlineContent,
-        onTextLayout = onTextLayout
+        onTextLayout = onTextLayout,
     )
 }

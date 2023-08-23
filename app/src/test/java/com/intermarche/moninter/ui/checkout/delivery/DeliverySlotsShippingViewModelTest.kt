@@ -41,6 +41,7 @@ class DeliverySlotsShippingViewModelTest {
 
     @Mock
     lateinit var checkoutAddressesUseCase: CheckoutAddressesUseCase
+
     @Mock
     lateinit var editShippingAddressesUseCase: EditShippingAddressUseCase
 
@@ -60,7 +61,7 @@ class DeliverySlotsShippingViewModelTest {
             checkoutAddressesUseCase,
             editShippingAddressesUseCase,
             tagManager,
-            testDispatcher
+            testDispatcher,
         )
     }
 
@@ -69,8 +70,8 @@ class DeliverySlotsShippingViewModelTest {
         // Given
         given(checkoutAddressesUseCase.fetchCandidatesShippingAddresses()).willReturn(
             Result.success(
-                CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress(Data.address)
-            )
+                CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress(Data.address),
+            ),
         )
 
         // When
@@ -88,8 +89,8 @@ class DeliverySlotsShippingViewModelTest {
         // Given
         given(checkoutAddressesUseCase.fetchCandidatesShippingAddresses()).willReturn(
             Result.success(
-                CheckoutAddressesUseCase.CandidateShippingAddress.None
-            )
+                CheckoutAddressesUseCase.CandidateShippingAddress.None,
+            ),
         )
 
         // When
@@ -102,11 +103,11 @@ class DeliverySlotsShippingViewModelTest {
             assertNotNull(emptyStateModel)
             assertEquals(
                 R.string.delivery_shipping_address_no_delivered_address_state,
-                emptyStateModel?.titleRes
+                emptyStateModel?.titleRes,
             )
             assertEquals(
                 R.string.delivery_shipping_address_add_address,
-                emptyStateModel?.primaryActionLabelRes
+                emptyStateModel?.primaryActionLabelRes,
             )
         }
     }
@@ -114,12 +115,11 @@ class DeliverySlotsShippingViewModelTest {
     @Test
     fun should_check_billing_address_and_suggest_convert_it_when_no_other_address_is_served_and_billing_is_served() =
         runTest {
-
             // Given
             given(checkoutAddressesUseCase.fetchCandidatesShippingAddresses()).willReturn(
                 Result.success(
-                    CheckoutAddressesUseCase.CandidateShippingAddress.BillingAddress(Data.address)
-                )
+                    CheckoutAddressesUseCase.CandidateShippingAddress.BillingAddress(Data.address),
+                ),
             )
 
             // When
@@ -132,19 +132,19 @@ class DeliverySlotsShippingViewModelTest {
                 assertNotNull(emptyStateModel)
                 assertEquals(
                     R.string.delivery_shipping_address_convert_billing_address_title,
-                    emptyStateModel?.titleRes
+                    emptyStateModel?.titleRes,
                 )
                 assertEquals(
                     R.string.delivery_shipping_address_convert_billing_address_body,
-                    emptyStateModel?.descRes
+                    emptyStateModel?.descRes,
                 )
                 assertEquals(
                     R.string.delivery_shipping_address_convert_billing_address_action,
-                    emptyStateModel?.primaryActionLabelRes
+                    emptyStateModel?.primaryActionLabelRes,
                 )
                 assertEquals(
                     R.string.delivery_shipping_address_add_address,
-                    emptyStateModel?.secondaryActionLabelRes
+                    emptyStateModel?.secondaryActionLabelRes,
                 )
             }
         }
@@ -153,7 +153,7 @@ class DeliverySlotsShippingViewModelTest {
     fun should_not_be_loading_and_result_be_null_when_error_occurred() = runTest {
         // Given
         given(checkoutAddressesUseCase.fetchCandidatesShippingAddresses()).willReturn(
-            Result.failure(Exception())
+            Result.failure(Exception()),
         )
 
         // When
@@ -167,7 +167,7 @@ class DeliverySlotsShippingViewModelTest {
             assertNotNull(emptyStateModel)
             assertEquals(
                 R.string.retry,
-                emptyStateModel?.secondaryActionLabelRes
+                emptyStateModel?.secondaryActionLabelRes,
             )
         }
     }
@@ -178,16 +178,16 @@ class DeliverySlotsShippingViewModelTest {
         given(
             mockPrefs.getBoolean(
                 eq(FeatureFlippingConfig.getAddressRectificationId()),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(true)
 
         val userAddress =
             Data.address.let { it.copy(addressInfo = it.addressInfo.copy(isValid = false)) }
         given(checkoutAddressesUseCase.fetchCandidatesShippingAddresses()).willReturn(
             Result.success(
-                CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress(userAddress)
-            )
+                CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress(userAddress),
+            ),
         )
 
         given(editShippingAddressesUseCase.addressAutoComplete(any()))
@@ -209,16 +209,16 @@ class DeliverySlotsShippingViewModelTest {
         given(
             mockPrefs.getBoolean(
                 eq(FeatureFlippingConfig.getAddressRectificationId()),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(true)
 
         val userAddress =
             Data.address.let { it.copy(addressInfo = it.addressInfo.copy(isValid = false)) }
         given(checkoutAddressesUseCase.fetchCandidatesShippingAddresses()).willReturn(
             Result.success(
-                CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress(userAddress)
-            )
+                CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress(userAddress),
+            ),
         )
 
         given(editShippingAddressesUseCase.addressAutoComplete(any()))

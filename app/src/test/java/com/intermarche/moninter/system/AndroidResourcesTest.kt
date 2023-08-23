@@ -33,8 +33,8 @@ class AndroidResourcesTest {
             androidResources.getString(
                 R.string.delivery_fragment_full_title,
                 "value1",
-                "value2"
-            )
+                "value2",
+            ),
         ).isEqualTo("value1 - value2")
     }
 }

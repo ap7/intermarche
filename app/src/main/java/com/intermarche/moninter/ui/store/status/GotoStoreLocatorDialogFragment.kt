@@ -21,7 +21,7 @@ class GotoStoreLocatorDialogFragment : DialogFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         val contextThemeWrapper =
             ContextThemeWrapper(activity, R.style.AppTheme)
@@ -46,8 +46,9 @@ class GotoStoreLocatorDialogFragment : DialogFragment() {
         if (isAdded && context != null) {
             goTo(
                 StoreLocatorActivityResultContract().createIntent(
-                    context, StoreLocatorLauncherParams(StoreType.DRIVE)
-                )
+                    context,
+                    StoreLocatorLauncherParams(StoreType.DRIVE),
+                ),
             )
         }
         dismiss()

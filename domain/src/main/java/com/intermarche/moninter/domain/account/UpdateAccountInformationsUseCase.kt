@@ -5,7 +5,7 @@ import com.intermarche.moninter.domain.OnlinePreferences
 
 class UpdateAccountInformationsUseCase(
     private val accountService: AccountService,
-    private val onlinePreferences: OnlinePreferences
+    private val onlinePreferences: OnlinePreferences,
 ) {
     suspend fun execute(accountRequest: AccountRequest): Result<Unit> {
         return onlinePreferences.getAuthProfile()?.accountId?.let { accountId ->

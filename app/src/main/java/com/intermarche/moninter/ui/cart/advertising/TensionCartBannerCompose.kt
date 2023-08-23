@@ -28,9 +28,8 @@ private const val IMAGE_ASPECT_RATIO = 375f / 221f
 fun TensionCartBanner(
     viewModel: TensionCartViewModel,
     listener: (CellProductActions, ShoppingCart.Item) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
-
     viewModel.state.collectAsStateWithLifecycle().value?.let {
         val backgroundColor = Color(it.backgroundColor)
         Column(
@@ -48,7 +47,7 @@ fun TensionCartBanner(
                     .horizontalScroll(rememberScrollState())
                     .height(IntrinsicSize.Max)
                     .padding(horizontal = 8.dp, vertical = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 it.items.forEach() { cellViewModel ->
                     cellViewModel.initListener(listener)

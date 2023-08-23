@@ -8,7 +8,6 @@ import com.intermarche.moninter.ui.home.view.ScrollDirection.BOTTOM_TO_TOP
 import com.intermarche.moninter.ui.home.view.ScrollDirection.END_TO_START
 import com.intermarche.moninter.ui.home.view.ScrollDirection.START_TO_END
 import com.intermarche.moninter.ui.home.view.ScrollDirection.TOP_TO_BOTTOM
-import kotlin.math.abs
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
@@ -21,6 +20,7 @@ import kotlinx.coroutines.flow.filterNot
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
+import kotlin.math.abs
 
 /**
  * LaunchEffect to monitor scroll on Column Row
@@ -31,9 +31,8 @@ fun ScrollListenerDirection(
     scrollState: ScrollState,
     isVertical: Boolean = false,
     backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    onScrollChangeListener: (scrollDirection: ScrollDirection, offset: Int) -> Unit
+    onScrollChangeListener: (scrollDirection: ScrollDirection, offset: Int) -> Unit,
 ) {
-
     LaunchedEffect(key1 = scrollState, block = {
         withContext(backgroundDispatcher) {
             val lastScrollPositionStateFlow = MutableStateFlow(scrollState.value)
@@ -42,9 +41,9 @@ fun ScrollListenerDirection(
                 flow2 = snapshotFlow {
                     Pair(
                         scrollState.isScrollInProgress,
-                        scrollState.value
+                        scrollState.value,
                     )
-                }.debounce(USER_SCROLL_DEBOUNCE_DELAY).filterNot { it.first }.distinctUntilChanged()
+                }.debounce(USER_SCROLL_DEBOUNCE_DELAY).filterNot { it.first }.distinctUntilChanged(),
             ) { lastScrollPosition, (_, currentScroll) ->
                 val offset = lastScrollPosition - currentScroll
                 computeDirectionForOffset(offset, isVertical)?.let {
@@ -52,8 +51,8 @@ fun ScrollListenerDirection(
                         ScrollRawData(
                             direction = it,
                             position = currentScroll,
-                            offset = abs(offset)
-                        )
+                            offset = abs(offset),
+                        ),
                     )
                 }
             }.distinctUntilChanged().flowOn(backgroundDispatcher).collectLatest {
@@ -66,7 +65,7 @@ fun ScrollListenerDirection(
 
 private fun computeDirectionForOffset(
     offset: Int,
-    isVertical: Boolean
+    isVertical: Boolean,
 ): ScrollDirection? = if (offset > 0) {
     if (isVertical) {
         BOTTOM_TO_TOP
@@ -86,14 +85,14 @@ private fun computeDirectionForOffset(
 private data class ScrollRawData(
     val direction: ScrollDirection,
     val position: Int,
-    val offset: Int
+    val offset: Int,
 )
 
 enum class ScrollDirection {
     START_TO_END,
     END_TO_START,
     TOP_TO_BOTTOM,
-    BOTTOM_TO_TOP
+    BOTTOM_TO_TOP,
 }
 
 const val USER_SCROLL_DEBOUNCE_DELAY = 50L

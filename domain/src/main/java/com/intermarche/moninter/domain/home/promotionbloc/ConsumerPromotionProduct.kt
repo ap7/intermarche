@@ -5,5 +5,5 @@ import com.intermarche.moninter.domain.product.Product
 
 @Keep
 data class ConsumerPromotionProduct(
-    val products: List<Product>
+    val products: List<Product>,
 )

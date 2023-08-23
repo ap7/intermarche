@@ -16,7 +16,7 @@ import androidx.recyclerview.widget.DefaultItemAnimator
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.ADD_TO_CART_FROM.AUTO_COMPLETE
+import com.intermarche.moninter.analytics.AddToCartFrom.AUTO_COMPLETE
 import com.intermarche.moninter.analytics.GalleriesFromCalled
 import com.intermarche.moninter.analytics.RetailMediaFromCalled
 import com.intermarche.moninter.analytics.TagManager.SearchProductData
@@ -92,7 +92,6 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import javax.inject.Inject
 import kotlinx.android.parcel.Parcelize
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
@@ -101,11 +100,12 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import javax.inject.Inject
 
 @Suppress("LargeClass", "TooManyFunctions")
 class SearchActivity :
     BaseActivity(
-        R.layout.search_activity
+        R.layout.search_activity,
     ),
     ProductListViewManager.Callbacks,
     OnDialogInteractionListener,
@@ -145,7 +145,7 @@ class SearchActivity :
     data class DeepLinkOptions(
         val keyword: String,
         val filters: List<Int>,
-        val isProductNotFound: Boolean
+        val isProductNotFound: Boolean,
     ) : Parcelable
 
     @Inject
@@ -199,7 +199,7 @@ class SearchActivity :
                 showFilterFragment(
                     fragmentManager = supportFragmentManager,
                     filterUseCase = viewModel,
-                    mode = viewModel.modeFilter
+                    mode = viewModel.modeFilter,
                 )
             }
         }
@@ -220,10 +220,10 @@ class SearchActivity :
             coroutineScope = lifecycleScope,
             luckyCartClickListener = { luckyCartAd ->
                 this@SearchActivity.handleLuckyCartClick(
-                    luckyCartAd
+                    luckyCartAd,
                 )
             },
-            lifecycle = lifecycle
+            lifecycle = lifecycle,
         ) { cellProductActions, cellProductModel ->
             when (cellProductActions) {
                 CellProductActions.PRODUCT -> {
@@ -231,14 +231,14 @@ class SearchActivity :
                         ProductDetailsActivity.createIntent(
                             this,
                             cellProductModel.product,
-                            null
-                        )
+                            null,
+                        ),
                     )
                 }
 
                 CellProductActions.SHOPPING_LIST -> {
                     addToShoppingCartList(
-                        product = cellProductModel.product
+                        product = cellProductModel.product,
                     )
                 }
 
@@ -248,11 +248,11 @@ class SearchActivity :
 
                 CellProductActions.ADD_CART_QUANTITY -> onShoppingCartQuantityClick(
                     cellProductModel,
-                    null
+                    null,
                 )
 
                 CellProductActions.ALTERNATIVES -> onRecommendationClick(
-                    cellProductModel.product
+                    cellProductModel.product,
                 )
 
                 CellProductActions.DELETE -> {
@@ -277,7 +277,7 @@ class SearchActivity :
                     this@SearchActivity.onGallerieSelected(
                         it,
                         from = GalleriesFromCalled.RAYON,
-                        tagManager
+                        tagManager,
                     )
                 }
             }
@@ -291,7 +291,7 @@ class SearchActivity :
             this,
             Observer {
                 goTo(ProductUniversesActivity.createIntent(this))
-            }
+            },
         )
 
         bindings.searchLastLayout.itemAnimator = DefaultItemAnimator()
@@ -325,14 +325,14 @@ class SearchActivity :
                     tagContext.updateSearchKeyword(it)
                     setResultsMode(it)
                 }
-            }
+            },
         )
         viewModel.luckyCartAd.observe(this) { luckyCartAd ->
             luckyCartAd?.let {
                 searchViewManager.productListViewManager.setLuckyCartBanner(
                     it,
                     BannerConfig.LUCKY_CART_BANNER_SEARCH_POSITION,
-                    30
+                    30,
                 )
             }
         }
@@ -357,7 +357,7 @@ class SearchActivity :
                     onOpenSearchInput = { searchViewManager.setSearchMode() },
                     onCartClickListener = {
                         goTo(ShoppingCartActivity.createIntent(this@SearchActivity))
-                    }
+                    },
                 )
             }
         }
@@ -407,7 +407,7 @@ class SearchActivity :
                 autocompleteViewModel.getSuggestionProductFlow().flowOn(Dispatchers.IO).collect {
                     tagManager.tagEcommerceAutoCompleteProductImpression(
                         products = it,
-                        shoppingCart = viewModelFactory.shoppingCart
+                        shoppingCart = viewModelFactory.shoppingCart,
                     )
                 }
             }
@@ -424,27 +424,27 @@ class SearchActivity :
                         viewModel.updateItemQuantity(model.product, quantity)
                     },
                     isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
-                        model.product
+                        model.product,
                     ),
                     from = AUTO_COMPLETE,
                     searchProductData = SearchProductData(
                         autocompleteViewModel.getCurrentKeyword(),
-                        autocompleteViewModel.getProductPosition(model.product)
+                        autocompleteViewModel.getProductPosition(model.product),
                     ),
-                    auctionId = auctionId
+                    auctionId = auctionId,
                 )
             }
 
             override fun onShoppingCartQuantityClick(
                 model: CellProductModel,
-                auctionId: String?
+                auctionId: String?,
             ) {
                 QuantityPickerDialog.show(
                     activity = this@SearchActivity,
                     product = model.product,
                     quantityIncrementCount = viewModel.getShoppingCartItemQuantity(model.product),
                     offerId = null,
-                    auctionId = auctionId
+                    auctionId = auctionId,
                 )
             }
 
@@ -457,33 +457,33 @@ class SearchActivity :
                     RecommendationActivity.createIntent(
                         this@SearchActivity,
                         product,
-                        screenName = RecommendationScreenTag.AUTOCOMPLET
-                    )
+                        screenName = RecommendationScreenTag.AUTOCOMPLET,
+                    ),
                 )
             }
 
             override fun onShowDetails(
-                productItemViewModel: ProductItemViewModel
+                productItemViewModel: ProductItemViewModel,
             ) {
                 tagManager.tagEvent(
                     getString(R.string.interaction_search_product_product_item),
-                    productItemViewModel.cellModel.product.idProduit
+                    productItemViewModel.cellModel.product.idProduit,
                 )
 
                 tagManager.sendSelectedProductSearchAutoCompleteECom(
                     product = productItemViewModel.cellModel.product,
                     searchProductData = SearchProductData(
                         autocompleteViewModel.getCurrentKeyword(),
-                        autocompleteViewModel.getProductPosition(productItemViewModel.cellModel.product)
-                    )
+                        autocompleteViewModel.getProductPosition(productItemViewModel.cellModel.product),
+                    ),
                 )
 
                 startActivity(
                     ProductDetailsActivity.createIntent(
                         this@SearchActivity,
                         productItemViewModel.cellModel.product,
-                        FROM_FAVOURITE
-                    )
+                        FROM_FAVOURITE,
+                    ),
                 )
             }
         }
@@ -492,10 +492,9 @@ class SearchActivity :
     private fun setUpDisplayMode(savedInstanceState: Bundle?) {
         if (savedInstanceState != null && !savedInstanceState.getBoolean(
                 ARG_IS_SEARCH_MODE,
-                true
+                true,
             )
         ) {
-
             val searchTerms = savedInstanceState.getString(ARG_CURRENT_TERMS) ?: ""
             searchViewManager.updateSearchState(false, searchTerms)
             setResultsMode(searchTerms)
@@ -517,7 +516,7 @@ class SearchActivity :
                 Timber.e(it)
                 CrashlyticsExceptionReporter.reportNotFatalException(
                     it,
-                    "${this::class.java.simpleName}.observeEcommerceAvailability()"
+                    "${this::class.java.simpleName}.observeEcommerceAvailability()",
                 )
             })
     }
@@ -530,7 +529,7 @@ class SearchActivity :
         if (options.filters.isEmpty()) {
             setResultsMode(
                 currentTerms = options.keyword,
-                showErrorMessage = options.isProductNotFound
+                showErrorMessage = options.isProductNotFound,
             )
         } else {
             disposables += viewModel.observeFiltersForQuery(options.keyword, options.filters)
@@ -539,7 +538,7 @@ class SearchActivity :
                     { filters ->
                         setResultsMode(options.keyword, filters)
                     },
-                    { startActivity(intentFor<SplashScreenActivity>()) }
+                    { startActivity(intentFor<SplashScreenActivity>()) },
                 )
         }
     }
@@ -561,7 +560,7 @@ class SearchActivity :
                             } ?: kotlin.run {
                                 tagContext.updateSearchResult(
                                     totalPageNumber = productList.totPageCount,
-                                    totalResult = productList.totalProductCount
+                                    totalResult = productList.totalProductCount,
                                 )
                                 val selectedFilters =
                                     viewModel.getCurrentSelectedFilters()
@@ -574,7 +573,7 @@ class SearchActivity :
                                     items = productList.products,
                                     containsAlcoholBanner = false,
                                     shouldResetRecyclerViewPosition = shouldResetRecyclerViewPosition,
-                                    forceUpdate = viewModel.forceUpdate
+                                    forceUpdate = viewModel.forceUpdate,
                                 )
                                 tagManager.tagScreenView(screenName)
                                 manageRetailMedia(selectedFilters)
@@ -593,7 +592,7 @@ class SearchActivity :
                     Timber.e(it)
                     CrashlyticsExceptionReporter.reportNotFatalException(
                         it,
-                        "${this::class.java.simpleName}.viewModel.searchResults()"
+                        "${this::class.java.simpleName}.viewModel.searchResults()",
                     )
                 })
         } else {
@@ -613,13 +612,13 @@ class SearchActivity :
                     duration = Snackbar.LENGTH_INDEFINITE,
                     action = { snackbar ->
                         snackbar.dismiss()
-                    }
+                    },
                 )
             }, {
                 Timber.e(it)
                 CrashlyticsExceptionReporter.reportNotFatalException(
                     it,
-                    "${this::class.java.simpleName}.observeNetworkInfo()"
+                    "${this::class.java.simpleName}.observeNetworkInfo()",
                 )
             })
         setupProductListDisposables()
@@ -651,23 +650,23 @@ class SearchActivity :
             ProductRegularListener {
             override fun onShoppingCartClick(
                 model: CellProductModel,
-                auctionId: String?
+                auctionId: String?,
             ) {
                 (this@SearchActivity).onShoppingCartClick(model, auctionId)
             }
 
             override fun onShoppingCartQuantityClick(
                 model: CellProductModel,
-                auctionId: String?
+                auctionId: String?,
             ) {
                 this@SearchActivity.onShoppingCartQuantityClick(
                     model,
-                    auctionId
+                    auctionId,
                 )
             }
 
             override fun onAddToFavouriteListClick(
-                product: Product
+                product: Product,
             ) {
                 this@SearchActivity.onAddToFavouriteListClick(product)
             }
@@ -677,10 +676,10 @@ class SearchActivity :
             }
 
             override fun onShowDetails(
-                productItemViewModel: ProductItemViewModel
+                productItemViewModel: ProductItemViewModel,
             ) {
                 this@SearchActivity.onShowDetails(
-                    productItemViewModel
+                    productItemViewModel,
                 )
             }
         }
@@ -708,12 +707,12 @@ class SearchActivity :
                                     }
                                 },
                                 tagManager = tagManager,
-                                fromCalled = retailMediaFromCalled
+                                fromCalled = retailMediaFromCalled,
                             ).also {
                                 searchViewManager.productListViewManager.setDiptyque(it)
                                 tagManager.sendRetailMediaImpression(
                                     it.retailMediaAdFormat.retailMediaAd,
-                                    from = retailMediaFromCalled
+                                    from = retailMediaFromCalled,
                                 )
                             }
                         }
@@ -721,11 +720,11 @@ class SearchActivity :
                         is DisplayFormat -> {
                             if (displayRetailFormat?.retailMediaAd != retailFormat.retailMediaAd) {
                                 searchViewManager.productListViewManager.setDisplay(
-                                    retailFormat
+                                    retailFormat,
                                 )
                                 tagManager.sendRetailMediaImpression(
                                     retailFormat.retailMediaAd,
-                                    from = retailMediaFromCalled
+                                    from = retailMediaFromCalled,
                                 )
                             }
                             displayRetailFormat = retailFormat
@@ -739,12 +738,12 @@ class SearchActivity :
                                 onlinePreferences = onlinePreferences,
                                 diptyqueV2 = retailFormat,
                                 productListener = retailMediaProductListener,
-                                tagManager = tagManager
+                                tagManager = tagManager,
                             ).also {
                                 searchViewManager.productListViewManager.setDiptyque(it)
                                 tagManager.sendRetailMediaImpression(
                                     retailFormat.retailMediaAd,
-                                    from = retailMediaFromCalled
+                                    from = retailMediaFromCalled,
                                 )
                             }
                         }
@@ -758,7 +757,7 @@ class SearchActivity :
                     if (it !is DiptyqueNoNeedForUpdate) {
                         searchViewManager.productListViewManager.setDiptyque(null)
                     }
-                }
+                },
             )
     }
 
@@ -791,8 +790,8 @@ class SearchActivity :
         viewModel.emptyResultText.set(
             resources.getString(
                 R.string.search_zero_results,
-                barCodeText
-            )
+                barCodeText,
+            ),
         )
     }
 
@@ -851,11 +850,14 @@ class SearchActivity :
             bindings.scanDivider.go()
             bindings.searchLastLayout.go()
         }
-        if (searchViewManager.shouldDisplayResultMode) setResultsMode(
-            searchViewManager.searchUiState.value.searchTerms,
-            forceReload = false
-        )
-        else super.onBackPressed()
+        if (searchViewManager.shouldDisplayResultMode) {
+            setResultsMode(
+                searchViewManager.searchUiState.value.searchTerms,
+                forceReload = false,
+            )
+        } else {
+            super.onBackPressed()
+        }
     }
 
     override fun onSupportNavigateUp(): Boolean {
@@ -892,7 +894,7 @@ class SearchActivity :
         }?.let {
             tagManager.tagEvent(
                 getString(R.string.interaction_search_product_shelf_item),
-                path.last().name
+                path.last().name,
             )
             goTo(it)
 
@@ -908,7 +910,7 @@ class SearchActivity :
         currentTerms: String,
         filters: List<Filter> = emptyList(),
         forceReload: Boolean = true,
-        showErrorMessage: Boolean = false
+        showErrorMessage: Boolean = false,
     ) {
         if (searchViewManager.shouldRunSearch(currentTerms, forceReload)) {
             searchViewManager.clearContent()
@@ -928,8 +930,8 @@ class SearchActivity :
         viewModel.emptyResultText.set(
             resources.getString(
                 R.string.search_zero_results,
-                currentTerms
-            )
+                currentTerms,
+            ),
         )
     }
 
@@ -942,13 +944,13 @@ class SearchActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?
+        auctionId: String?,
     ) {
         viewModel.updateItemQuantity(
             product,
             newQuantity,
             oldQuantity,
-            offerId = product.marketPlace?.offerId
+            offerId = product.marketPlace?.offerId,
         )
         tagManager.tagAddToCart(
             product,
@@ -957,9 +959,9 @@ class SearchActivity :
             AUTO_COMPLETE,
             searchProductData = SearchProductData(
                 autocompleteViewModel.getCurrentKeyword(),
-                autocompleteViewModel.getProductPosition(product)
+                autocompleteViewModel.getProductPosition(product),
             ),
-            auctionId = auctionId
+            auctionId = auctionId,
         )
     }
 
@@ -972,10 +974,10 @@ class SearchActivity :
                     product = product,
                     quantityIncrementCount = viewModel.getMKPCartItem(
                         idPdrouct = product.getIdProduct(offerId),
-                        offerId = offerId
+                        offerId = offerId,
                     )?.quantityIncrementCount,
                     offerId = it.offerId,
-                    auctionId = auctionId
+                    auctionId = auctionId,
                 )
             }
         } ?: kotlin.run {
@@ -984,7 +986,7 @@ class SearchActivity :
                 product = product,
                 quantityIncrementCount = viewModel.getShoppingCartItemQuantity(product),
                 offerId = null,
-                auctionId = auctionId
+                auctionId = auctionId,
             )
         }
     }
@@ -1008,8 +1010,8 @@ class SearchActivity :
             RecommendationActivity.createIntent(
                 this@SearchActivity,
                 product,
-                screenName = RecommendationScreenTag.SEARCH
-            )
+                screenName = RecommendationScreenTag.SEARCH,
+            ),
         )
     }
 
@@ -1022,18 +1024,18 @@ class SearchActivity :
                 viewModel.updateItemQuantity(
                     model.product,
                     quantity,
-                    offerId = model.product.marketPlace?.offerId
+                    offerId = model.product.marketPlace?.offerId,
                 )
             },
             isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
-                model.product
+                model.product,
             ),
             from = AUTO_COMPLETE,
             searchProductData = SearchProductData(
                 autocompleteViewModel.getCurrentKeyword(),
-                autocompleteViewModel.getProductPosition(model.product)
+                autocompleteViewModel.getProductPosition(model.product),
             ),
-            auctionId = auctionId
+            auctionId = auctionId,
         )
     }
 
@@ -1054,18 +1056,18 @@ class SearchActivity :
     }
 
     fun onShowDetails(
-        productItemViewModel: ProductItemViewModel
+        productItemViewModel: ProductItemViewModel,
     ) {
         tagManager.sendProductClickECom(
             productItemViewModel.cellModel.product,
-            productItemViewModel.cellModel.quantity
+            productItemViewModel.cellModel.quantity,
         )
         startActivity(
             ProductDetailsActivity.createIntent(
                 this,
                 productItemViewModel.cellModel.product,
-                FROM_SEARCH
-            )
+                FROM_SEARCH,
+            ),
         )
     }
 

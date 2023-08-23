@@ -6,7 +6,6 @@ import android.util.Log
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.LatLngBounds
 import com.google.android.gms.tasks.Task
-import com.google.android.libraries.places.api.model.AutocompletePrediction as GoogleApiModelAutocompletePrediction
 import com.google.android.libraries.places.api.model.AutocompleteSessionToken
 import com.google.android.libraries.places.api.model.RectangularBounds
 import com.google.android.libraries.places.api.model.TypeFilter
@@ -19,15 +18,16 @@ import com.intermarche.moninter.domain.store.LatLonBounds
 import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import io.reactivex.Observable
-import java.io.IOException
-import java.util.Locale
 import kotlinx.coroutines.tasks.await
 import timber.log.Timber
+import java.io.IOException
+import java.util.Locale
+import com.google.android.libraries.places.api.model.AutocompletePrediction as GoogleApiModelAutocompletePrediction
 
 class GooglePlaceSearch(
     private val token: AutocompleteSessionToken = AutocompleteSessionToken.newInstance(),
     private val geocoder: Geocoder,
-    private val client: PlacesClient
+    private val client: PlacesClient,
 ) : PlaceSearch {
 
     override fun geocode(locationName: String, bounds: LatLonBounds): PlaceSearch.Address? {
@@ -38,7 +38,7 @@ class GooglePlaceSearch(
                 bounds.southWest.latitude,
                 bounds.southWest.longitude,
                 bounds.northEast.latitude,
-                bounds.northEast.longitude
+                bounds.northEast.longitude,
             )
             ?.firstOrNull()?.toAddress()
     }
@@ -47,7 +47,7 @@ class GooglePlaceSearch(
         query: String,
         bounds: LatLonBounds,
         country: String?,
-        filter: TypeFilter?
+        filter: TypeFilter?,
     ): Task<FindAutocompletePredictionsResponse> {
         val request = FindAutocompletePredictionsRequest.builder()
             .setLocationBias(RectangularBounds.newInstance(bounds.toLatLngBounds()))
@@ -67,7 +67,7 @@ class GooglePlaceSearch(
         return geocoder.getFromLocation(
             latLong.latitude,
             latLong.longitude,
-            1
+            1,
         )?.firstOrNull()?.toAddress()
     }
 
@@ -105,7 +105,7 @@ class GooglePlaceSearch(
                 Log.e("bounds", it.toString())
                 toBounds(
                     LatLng(it.latitude, it.longitude),
-                    radiusInMeters = 5000.0
+                    radiusInMeters = 5000.0,
                 )
             }?.first()
     }
@@ -114,7 +114,7 @@ class GooglePlaceSearch(
         query: String,
         bounds: LatLonBounds,
         country: String?,
-        filter: PlaceSearch.TypeFilter?
+        filter: PlaceSearch.TypeFilter?,
     ): Observable<List<PlaceSearch.AutocompletePrediction>> {
         return Observable.create { emitter ->
             runCatching {
@@ -122,7 +122,7 @@ class GooglePlaceSearch(
                     query,
                     bounds,
                     country,
-                    filter?.toGooglePlaceFilter()
+                    filter?.toGooglePlaceFilter(),
                 ).addOnSuccessListener { it ->
                     emitter.onNext(it.autocompletePredictions.map { it.toAutoCompletePrediction() })
                 }.addOnFailureListener {
@@ -130,7 +130,7 @@ class GooglePlaceSearch(
                     Timber.e(it)
                     CrashlyticsExceptionReporter.reportNotFatalException(
                         it,
-                        "${this::class.java.simpleName}.autocomplete()"
+                        "${this::class.java.simpleName}.autocomplete()",
                     )
                 }
             }.onFailure { emitter.onError(it) }
@@ -141,13 +141,13 @@ class GooglePlaceSearch(
         query: String,
         bounds: LatLonBounds,
         country: String?,
-        filter: PlaceSearch.TypeFilter?
+        filter: PlaceSearch.TypeFilter?,
     ): List<PlaceSearch.AutocompletePrediction> {
         val task = autocompleteTask(
             query,
             bounds,
             country,
-            filter?.toGooglePlaceFilter()
+            filter?.toGooglePlaceFilter(),
         ).await()
         return task.autocompletePredictions.map { it.toAutoCompletePrediction() }
     }
@@ -157,7 +157,7 @@ class GooglePlaceSearch(
             placeId,
             getFullText(null),
             getPrimaryText(null),
-            getSecondaryText(null)
+            getSecondaryText(null),
         )
 
     private fun PlaceSearch.TypeFilter.toGooglePlaceFilter(): TypeFilter =
@@ -181,7 +181,7 @@ class GooglePlaceSearch(
             LatLon(latitude, longitude),
             countryCode = kotlin.runCatching {
                 Locale("", this.countryCode).isO3Country
-            }.getOrNull()
+            }.getOrNull(),
         )
     }
 }

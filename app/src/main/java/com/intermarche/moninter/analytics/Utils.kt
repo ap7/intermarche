@@ -11,10 +11,10 @@ import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.benefit
-import com.intermarche.moninter.domain.product.details.INNIT_ADDITIVE_RATING
-import com.intermarche.moninter.domain.product.details.INNIT_NUTRITION_RATING
+import com.intermarche.moninter.domain.product.details.InnitAdditiveRating
+import com.intermarche.moninter.domain.product.details.InnitNutritionRating
 import com.intermarche.moninter.domain.product.details.ProductNutrition
-import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE
+import com.intermarche.moninter.domain.product.details.ScoreInnitType
 import com.intermarche.moninter.domain.product.getProductLabelTracking
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.product.round
@@ -31,7 +31,7 @@ fun Product.toBundle(
     acceptSubstitution: Boolean? = null,
     productNutrition: ProductNutrition?,
     isInDetails: Boolean,
-    keyword: String? = null
+    keyword: String? = null,
 ): Bundle {
     val bundle = Bundle()
     bundle.putString(FirebaseAnalytics.Param.ITEM_ID, idProduit)
@@ -52,7 +52,7 @@ fun Product.toBundle(
     this.getScoreInnit()?.let { scoreInnit ->
         bundle.putString(PRODUCT_SCORE_INNIT_TYPE_DIMENSION, getScoreInnitType().typeTag)
         bundle.putInt(PRODUCT_SOCRE_INNIT_VALUE_DIMENSION, scoreInnit.score.roundToInt())
-        if (getScoreInnitType() == SCORE_INNIT_TYPE.STANDARD) {
+        if (getScoreInnitType() == ScoreInnitType.STANDARD) {
             if (scoreInnit.isBio) {
                 bundle.putString(PRODUCT_QUALIFICATION_INNIT, "1${GA_SEPARTOR}0")
             }
@@ -64,25 +64,25 @@ fun Product.toBundle(
             if (qualificationsCount > 0) {
                 bundle.putString(
                     PRODUCT_QUALIFICATION_INNIT,
-                    "$qualificationsCount$GA_SEPARTOR$avoidablesCount"
+                    "$qualificationsCount$GA_SEPARTOR$avoidablesCount",
                 )
             }
         }
         val countAvoidAdditives =
-            scoreInnit.additives.count { it.rating == INNIT_ADDITIVE_RATING.HIGH }
+            scoreInnit.additives.count { it.rating == InnitAdditiveRating.HIGH }
         val badLevelNutritionSectionCount =
             productNutrition?.sections?.flatMap { productNutritionSection ->
                 productNutritionSection.groups?.map { it } ?: emptyList()
-            }?.flatten()?.filter { it.InnitRating == INNIT_NUTRITION_RATING.BAD }?.count()
+            }?.flatten()?.filter { it.InnitRating == InnitNutritionRating.BAD }?.count()
         if (isInDetails) {
             bundle.putString(
                 PRODUCT_SCORE_INNIT_ADDITIVES_DIMENSION,
-                "${scoreInnit.additives.size}$GA_SEPARTOR$countAvoidAdditives"
+                "${scoreInnit.additives.size}$GA_SEPARTOR$countAvoidAdditives",
             )
             if (badLevelNutritionSectionCount != null) {
                 bundle.putString(
                     PRODUCT_SCORE_INNIT_BAD_LEVEL_NUTRITION_DIMENSION,
-                    "mauvais=$badLevelNutritionSectionCount"
+                    "mauvais=$badLevelNutritionSectionCount",
                 )
             }
         }
@@ -137,7 +137,7 @@ fun HomeShop.toBundle(from: GalleriesFromCalled): Bundle {
     bundle.putString(FirebaseAnalytics.Param.ITEM_ID, this.title.toSlugify())
     bundle.putString(
         FirebaseAnalytics.Param.ITEM_NAME,
-        from.tagValue
+        from.tagValue,
     )
     bundle.putString(FirebaseAnalytics.Param.CREATIVE_NAME, this.description?.toSlugify())
     return bundle
@@ -152,7 +152,7 @@ fun RetailMediaAd.toBundle(fromCalled: RetailMediaFromCalled): Bundle? {
     return bundleOf(
         FirebaseAnalytics.Param.ITEM_ID to "boutique$GA_SEPARTOR$shopId",
         FirebaseAnalytics.Param.ITEM_NAME to autoPromoName,
-        FirebaseAnalytics.Param.CREATIVE_NAME to autoPromoName
+        FirebaseAnalytics.Param.CREATIVE_NAME to autoPromoName,
     )
 }
 

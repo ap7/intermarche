@@ -18,7 +18,7 @@ fun Modifier.showMoreInfosOnClick(
     activated: Boolean,
     title: LabelHolder?,
     message: LabelHolder?,
-    bounded: Boolean = true
+    bounded: Boolean = true,
 ): Modifier {
     return if (activated) {
         var displayDialog by remember { mutableStateOf(false) }
@@ -35,5 +35,7 @@ fun Modifier.showMoreInfosOnClick(
             interactionSource = remember { MutableInteractionSource() },
             indication = rememberRipple(bounded = bounded),
         ) { displayDialog = true }
-    } else this
+    } else {
+        this
+    }
 }

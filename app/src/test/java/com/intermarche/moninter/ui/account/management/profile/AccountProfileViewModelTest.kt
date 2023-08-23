@@ -51,7 +51,7 @@ class AccountProfileViewModelTest {
 
         // Then
         verify(interactor, once()).doUpdate(
-            any(), any(), any(), any(), any(), any(), any(), any(), any(), any()
+            any(), any(), any(), any(), any(), any(), any(), any(), any(), any(),
         )
     }
 
@@ -106,14 +106,14 @@ class AccountProfileViewModelTest {
             Country(Country.FRANCE_CODE, "France"),
             null,
             null,
-            FLOOR_2
+            FLOOR_2,
         ),
         optins = null,
         corporation = null,
         storeId = null,
         isLoyaltyPending = false,
         loyaltyCard = null,
-        nif = null
+        nif = null,
     )
 
     fun proAccount(companyId: String = "012345678") = Account(
@@ -134,14 +134,14 @@ class AccountProfileViewModelTest {
             Country(Country.FRANCE_CODE, "France"),
             null,
             null,
-            FLOOR_2
+            FLOOR_2,
         ),
         optins = null,
         corporation = Corporation("CompanyName", companyId),
         storeId = null,
         isLoyaltyPending = false,
         loyaltyCard = null,
-        nif = null
+        nif = null,
     )
 
     fun getFormModelAccount(companyId: String = "012345678") = FormModel(
@@ -154,6 +154,6 @@ class AccountProfileViewModelTest {
         birthDate = null,
         companyName = "CompanyName",
         companyId = companyId,
-        country = Country("FRA", "France")
+        country = Country("FRA", "France"),
     )
 }

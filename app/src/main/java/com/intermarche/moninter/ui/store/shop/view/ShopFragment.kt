@@ -46,12 +46,12 @@ import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import javax.inject.Inject
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.parcelize.Parcelize
 import proguard.annotation.Keep
 import timber.log.Timber
+import javax.inject.Inject
 
 class ShopFragment :
     BaseShoppingCartToolbarFragment() {
@@ -63,7 +63,7 @@ class ShopFragment :
             shopImage: String?,
             auctionId: String?,
             showBackAsUp: Boolean,
-            expandToolbar: Boolean
+            expandToolbar: Boolean,
         ): ShopFragment {
             return ShopFragment().run {
                 arguments = Bundle().apply {
@@ -74,8 +74,8 @@ class ShopFragment :
                             shopImage,
                             auctionId,
                             showBackAsUp,
-                            expandToolbar
-                        )
+                            expandToolbar,
+                        ),
                     )
                 }
                 this
@@ -96,7 +96,7 @@ class ShopFragment :
             BundleCompat.getParcelable(
                 it,
                 ARG_SHOP_FRAGMENT_KEY,
-                ProductShopFragmentArguments::class.java
+                ProductShopFragmentArguments::class.java,
             )
         }
         if (productShopFragmentArguments == null) {
@@ -122,20 +122,20 @@ class ShopFragment :
         ShopViewManager(
             bindings.root,
             supportFragmentManager = childFragmentManager,
-            tagManager
+            tagManager,
         )
     }
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         bindings = DataBindingUtil.inflate<ProductShopFragmentBinding>(
             inflater,
             R.layout.product_shop_fragment,
             container,
-            false
+            false,
         )
         return bindings.root
     }
@@ -146,8 +146,8 @@ class ShopFragment :
                 goTo(
                     StoreLocatorActivityResultContract().createIntent(
                         it,
-                        StoreLocatorLauncherParams(StoreType.DRIVE)
-                    )
+                        StoreLocatorLauncherParams(StoreType.DRIVE),
+                    ),
                 )
             }
         }
@@ -173,7 +173,7 @@ class ShopFragment :
                         showFilterFragment(
                             filterUseCase = it,
                             fragmentManager = childFragmentManager,
-                            mode = it.modeFilter
+                            mode = it.modeFilter,
                         )
                     }
                 }
@@ -188,7 +188,7 @@ class ShopFragment :
                 activity?.apply {
                     openCustomTab(it)
                 }
-            }
+            },
         )
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
@@ -199,8 +199,8 @@ class ShopFragment :
                             FlutterProspectusActivity.createIntent(
                                 this,
                                 title = it.prospectusTitle,
-                                id = it.prospectusId
-                            )
+                                id = it.prospectusId,
+                            ),
                         )
                     }
                 }
@@ -230,7 +230,7 @@ class ShopFragment :
                 Timber.e(it)
                 CrashlyticsExceptionReporter.reportNotFatalException(
                     it,
-                    "${this::class.java.simpleName}.isEcommerceAvailable()"
+                    "${this::class.java.simpleName}.isEcommerceAvailable()",
                 )
             })
     }
@@ -259,7 +259,7 @@ class ShopFragment :
                 Timber.Forest.e(it)
                 CrashlyticsExceptionReporter.reportNotFatalException(
                     it,
-                    "${this::class.java.simpleName}.observeShop()"
+                    "${this::class.java.simpleName}.observeShop()",
                 )
             })
     }
@@ -272,7 +272,7 @@ class ShopFragment :
                 if (throwable is ServiceNotFoundException) {
                     EmptyStateViewModel(
                         imageRes = R.drawable.img_no_product,
-                        titleRes = R.string.shop_no_product
+                        titleRes = R.string.shop_no_product,
                     )
                 } else {
                     EmptyStateViewModel(
@@ -280,9 +280,9 @@ class ShopFragment :
                         actions = listOf(
                             ActionViewModel(
                                 actionRes = R.string.retry,
-                                onClick = { viewModel.retry() }
-                            )
-                        )
+                                onClick = { viewModel.retry() },
+                            ),
+                        ),
                     )
                 }
             bindings.emptyStateViewModel = emptyStateViewModel
@@ -304,7 +304,7 @@ class ShopFragment :
             if (shop.defaultCategoryProducts.isNullOrEmpty()) {
                 bindings.emptyStateViewModel = EmptyStateViewModel(
                     imageRes = R.drawable.img_no_product,
-                    titleRes = R.string.shop_no_product
+                    titleRes = R.string.shop_no_product,
                 )
             } else {
                 if (!bindings.defaultList.isVisible) {
@@ -313,7 +313,7 @@ class ShopFragment :
                     childFragmentManager.beginTransaction()
                         .replace(
                             R.id.default_list,
-                            ShopProductDefaultListFragment()
+                            ShopProductDefaultListFragment(),
                         )
                         .commit()
                 }
@@ -322,7 +322,7 @@ class ShopFragment :
         viewModel.getBannerImage(
             shopId = shopId,
             imageUrl = shop.images.headerImageUrl
-                ?: shopImage
+                ?: shopImage,
         )
     }
 
@@ -339,5 +339,5 @@ data class ProductShopFragmentArguments(
     val shopImage: String?,
     val auctionId: String?,
     val showBackAsUp: Boolean,
-    val toolbarExpended: Boolean
+    val toolbarExpended: Boolean,
 ) : Parcelable

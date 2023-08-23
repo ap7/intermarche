@@ -19,7 +19,7 @@ data class StoreJson(
     @SerializedName("deliversCoordinates") val deliversCoordinates: Boolean?,
     @SerializedName("paymentModes") val paymentModes: List<StoreServiceJson>?,
     @SerializedName("gasStation") val gasStationInfo: GasStationInfoJson?,
-    @SerializedName("groupedServices") val groupedServices: List<ServiceGroupJson>?
+    @SerializedName("groupedServices") val groupedServices: List<ServiceGroupJson>?,
 ) {
 
     @Keep
@@ -30,20 +30,20 @@ data class StoreJson(
         @SerializedName("latitude") val latitude: Double,
         @SerializedName("postCode") val postCode: String?,
         @SerializedName("typeAddress") val typeAddress: Int?,
-        @SerializedName("townLabel") val townLabel: String
+        @SerializedName("townLabel") val townLabel: String,
     )
 
     @Keep
     data class ServiceJson(
         @SerializedName("code") val serviceCode: String,
-        @SerializedName("libelle") val serviceName: String
+        @SerializedName("libelle") val serviceName: String,
     )
 
     @Keep
     data class ContactJson(
         @SerializedName("idContactCode") val codeId: String,
         @SerializedName("contactCode") val code: String,
-        @SerializedName("contactValue") val value: String
+        @SerializedName("contactValue") val value: String,
     )
 
     @Keep
@@ -51,7 +51,7 @@ data class StoreJson(
         @SerializedName("regionLabel") val region: String,
         @SerializedName("departmentCode") val departmentCode: String,
         @SerializedName("departmentLabel") val department: String,
-        @SerializedName("countryCode") val countryCode: String
+        @SerializedName("countryCode") val countryCode: String,
     )
 
     @Keep
@@ -61,20 +61,20 @@ data class StoreJson(
         @SerializedName("estPrive") val isPrivate: Boolean?,
         @SerializedName("services") val services: List<ServiceJson>,
         @SerializedName("estSatellite") val isSatellite: Boolean?,
-        @SerializedName("configuration") val configurationStoreJson: ConfigurationStoreJson? = null
+        @SerializedName("configuration") val configurationStoreJson: ConfigurationStoreJson? = null,
     )
 
     @Keep
     data class CalendarJson(
         @SerializedName("openingHours") val openings: List<OpeningJson>?,
-        @SerializedName("exceptionDates") val exceptionalDates: List<ExceptionalDateJson>?
+        @SerializedName("exceptionDates") val exceptionalDates: List<ExceptionalDateJson>?,
     )
 
     @Keep
     data class OpeningJson(
         @SerializedName("days") val daysRepresentation: String,
         @SerializedName("startHours") val startHour: String?,
-        @SerializedName("endHours") val endHour: String?
+        @SerializedName("endHours") val endHour: String?,
     )
 
     @Keep
@@ -84,12 +84,12 @@ data class StoreJson(
         @SerializedName("highestPriority") val highestPriority: Boolean?,
         @SerializedName("isActive") val isActive: Boolean?,
         @SerializedName("news") val news: String?,
-        @SerializedName("weighting") val weighting: Int?
+        @SerializedName("weighting") val weighting: Int?,
     )
 
     @Keep
     data class ConfigurationStoreJson(
-        @SerializedName("newsMessages") val storeNewsJsons: List<StoreNewsJson> = emptyList()
+        @SerializedName("newsMessages") val storeNewsJsons: List<StoreNewsJson> = emptyList(),
     )
 
     @Keep
@@ -99,12 +99,12 @@ data class StoreJson(
         @SerializedName("exceptionType") val exceptionType: String,
         @SerializedName("startDate") val startDateISO8601: String?,
         @SerializedName("startHours") val startHour: String?,
-        @SerializedName("isRecurrent") val isRecurring: Boolean
+        @SerializedName("isRecurrent") val isRecurring: Boolean,
     )
 
     @Keep
     data class GasStationInfoJson(
-        @SerializedName("is24") val is24: Boolean
+        @SerializedName("is24") val is24: Boolean,
     )
 
     @Keep
@@ -112,12 +112,12 @@ data class StoreJson(
         @SerializedName("label") val label: String,
         @SerializedName("description") val description: String?,
         @SerializedName("pictoUrl") val pictoUrl: String,
-        @SerializedName("redirectionUrl") val redirectionUrl: String?
+        @SerializedName("redirectionUrl") val redirectionUrl: String?,
     )
 
     @Keep
     data class ServiceGroupJson(
         @SerializedName("title") val title: String,
-        @SerializedName("services") val serviceList: List<StoreServiceJson>?
+        @SerializedName("services") val serviceList: List<StoreServiceJson>?,
     )
 }

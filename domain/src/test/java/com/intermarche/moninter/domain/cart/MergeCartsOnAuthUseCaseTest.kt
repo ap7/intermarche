@@ -34,12 +34,16 @@ class MergeCartsOnAuthUseCaseTest {
 
     @Mock
     private lateinit var shoppingCartRepository: ShoppingCartRepository
+
     @Mock
     private lateinit var serverCartsRepository: ServerCartsRepository
+
     @Mock
     private lateinit var userStoresManager: UserStoresManager
+
     @Mock
     private lateinit var onlinePreferences: OnlinePreferences
+
     @Mock
     private lateinit var cartsSyncerJobsRepository: CartsSyncerJobsRepository
 
@@ -55,7 +59,7 @@ class MergeCartsOnAuthUseCaseTest {
             serverCartsRepository = serverCartsRepository,
             userStoreManager = userStoresManager,
             onlinePreferences = onlinePreferences,
-            cartsSyncerJobsRepository = cartsSyncerJobsRepository
+            cartsSyncerJobsRepository = cartsSyncerJobsRepository,
         )
     }
 
@@ -100,7 +104,7 @@ class MergeCartsOnAuthUseCaseTest {
             eq(emptyList()),
             eq(Data.filledSynchronizedItems),
             eq(Data.filledSynchronizedItems.cartId),
-            any()
+            any(),
         )
     }
 
@@ -142,7 +146,7 @@ class MergeCartsOnAuthUseCaseTest {
             eq(emptyList()),
             eq(Data.filledSynchronizedItems),
             eq(Data.filledSynchronizedItems.cartId),
-            any()
+            any(),
         )
     }
 
@@ -163,8 +167,8 @@ class MergeCartsOnAuthUseCaseTest {
                 storeId = eq(store.id),
                 rcId = eq(authProfile.accountId),
                 anonymousCartId = eq("anonymousCartId"),
-                keepAuthenticatedCarts = eq(true)
-            )
+                keepAuthenticatedCarts = eq(true),
+            ),
         ).willReturn(Result.success(Data.filledSynchronizedItems))
 
         // When
@@ -234,8 +238,8 @@ class MergeCartsOnAuthUseCaseTest {
                 storeId = eq(store.id),
                 rcId = eq(authProfile.accountId),
                 anonymousCartId = eq("anonymousCartId"),
-                keepAuthenticatedCarts = eq(true)
-            )
+                keepAuthenticatedCarts = eq(true),
+            ),
         ).willReturn(Result.success(Data.filledSynchronizedItems))
 
         // When
@@ -246,7 +250,7 @@ class MergeCartsOnAuthUseCaseTest {
             eq(emptyList()),
             eq(Data.filledSynchronizedItems),
             eq(Data.filledSynchronizedItems.cartId),
-            any()
+            any(),
         )
     }
 
@@ -265,7 +269,7 @@ class MergeCartsOnAuthUseCaseTest {
             storeId = eq(store.id),
             rcId = eq(authProfile.accountId),
             anonymousCartId = eq("anonymousCartId"),
-            keepAuthenticatedCarts = eq(false)
+            keepAuthenticatedCarts = eq(false),
         )
     }
 
@@ -284,7 +288,7 @@ class MergeCartsOnAuthUseCaseTest {
             storeId = eq(store.id),
             rcId = eq(authProfile.accountId),
             anonymousCartId = eq("anonymousCartId"),
-            keepAuthenticatedCarts = eq(true)
+            keepAuthenticatedCarts = eq(true),
         )
     }
 
@@ -312,8 +316,8 @@ class MergeCartsOnAuthUseCaseTest {
                 storeId = eq(store.id),
                 rcId = eq(authProfile.accountId),
                 anonymousCartId = any(),
-                cartSnapshot = any()
-            )
+                cartSnapshot = any(),
+            ),
         ).willReturn(Result.success(Data.filledSynchronizedItems))
 
         // When
@@ -324,7 +328,7 @@ class MergeCartsOnAuthUseCaseTest {
             eq(emptyList()),
             eq(Data.filledSynchronizedItems),
             eq(Data.filledSynchronizedItems.cartId),
-            any()
+            any(),
         )
     }
 }

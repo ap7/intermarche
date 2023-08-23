@@ -31,7 +31,7 @@ class StickersUseCase(
     private val stickersOperationsRepository: StickersOperationsRepository,
     private val loyaltyRepository: LoyaltyRepository,
     private val remoteBannersRepository: RemoteBannersRepository,
-    private val userLocalStoreRepository: UserLocalStoreRepository
+    private val userLocalStoreRepository: UserLocalStoreRepository,
 ) {
 
     fun getManualContent(): Single<List<MobileLandingItem>> {
@@ -39,8 +39,11 @@ class StickersUseCase(
             mobileLandingRepository.getMobileLanding()
                 .map {
                     it[
-                        if (isPilotPdv) MOBILE_LANDING_KEY_MANUAL_PDV_PILOTE
-                        else MOBILE_LANDING_KEY_MANUAL_PDV_NON_PILOTE
+                        if (isPilotPdv) {
+                            MOBILE_LANDING_KEY_MANUAL_PDV_PILOTE
+                        } else {
+                            MOBILE_LANDING_KEY_MANUAL_PDV_NON_PILOTE
+                        },
                     ]
                         ?: throw Exception("No content")
                 }
@@ -55,13 +58,13 @@ class StickersUseCase(
         operation: StickersOperation,
         recipientCardNumber: String,
         stickersQty: Int,
-        recipientOptIn: Boolean
+        recipientOptIn: Boolean,
     ): Completable {
         val senderCardNumber = onlinePreferences.getAccount()?.loyaltyCard?.cardNumber
             ?: return Completable.error(
                 IllegalStateException(
-                    "Loyalty identifiers should be present at this point !"
-                )
+                    "Loyalty identifiers should be present at this point !",
+                ),
             )
 
         return stickersOperationsRepository.shareStickers(
@@ -69,17 +72,17 @@ class StickersUseCase(
             senderCardNumber,
             recipientCardNumber,
             stickersQty,
-            recipientOptIn
+            recipientOptIn,
         )
             .onErrorResumeNext {
                 Completable.error(
                     if (it is BadRequestException) {
                         when (it.code) {
                             "RECIPIENT_CARD_UNKNOWN" -> RecipientCardUnknownException(
-                                recipientCardNumber
+                                recipientCardNumber,
                             )
                             "RECIPIENT_CARD_INVALID" -> RecipientCardInvalidException(
-                                recipientCardNumber
+                                recipientCardNumber,
                             )
                             "RECIPIENT_CARD_SENDER" -> RecipientCardIsSenderException()
                             "STICKER_QTY_EXCEEDED" -> StickerQuantityExceededException()
@@ -87,7 +90,7 @@ class StickersUseCase(
                         }
                     } else {
                         it
-                    }
+                    },
                 )
             }
     }
@@ -101,12 +104,13 @@ class StickersUseCase(
         val loyaltyIdentifiers = onlinePreferences.getAccount()?.toLoyaltyIdentifiers()
             ?: return Single.error(
                 IllegalStateException(
-                    "Loyalty identifiers should be present at this point !"
-                )
+                    "Loyalty identifiers should be present at this point !",
+                ),
             )
 
         return loyaltyRepository.getLoyaltyInfos(
-            loyaltyIdentifiers = loyaltyIdentifiers, forceLoad = forceLoad
+            loyaltyIdentifiers = loyaltyIdentifiers,
+            forceLoad = forceLoad,
         )
             .zipWith(
                 stickersOperationsRepository.getOperations(),
@@ -116,7 +120,7 @@ class StickersUseCase(
                             ?.find { it.code == operation.code }?.balance ?: 0
                     }
                     operations
-                }
+                },
             )
     }
 
@@ -124,11 +128,12 @@ class StickersUseCase(
         return pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key)
             .flatMap {
                 GetRemotePilotPdvUseCase.isPilotPdv(
-                    pdvPilotRepo, userLocalStoreRepository,
+                    pdvPilotRepo,
+                    userLocalStoreRepository,
                     RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key,
                     FeatureFlippingConfig.isFullInvestiEnabled(),
                     // No pilot FF for full investi, all pdv activated when list is empty.
-                    !it.isEmpty()
+                    !it.isEmpty(),
                 )
             }
     }

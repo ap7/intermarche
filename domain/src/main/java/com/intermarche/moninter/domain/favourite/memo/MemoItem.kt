@@ -10,5 +10,5 @@ data class MemoItem(
     val timeStamp: Long,
     val value: String,
     val done: Boolean,
-    val accountId: String
+    val accountId: String,
 ) : Parcelable

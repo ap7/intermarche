@@ -15,11 +15,11 @@ abstract class AccountLegalNoticeModule {
         @Provides
         fun provideAccountLegalNoticeViewModelFactory(
             userStoresManager: UserStoresManager,
-            mapper: LegalNoticeMapper
+            mapper: LegalNoticeMapper,
         ): AccountLegalNoticeViewModelFactory =
             AccountLegalNoticeViewModelFactory(
                 userStoresManager = userStoresManager,
-                mapper = mapper
+                mapper = mapper,
             )
     }
 

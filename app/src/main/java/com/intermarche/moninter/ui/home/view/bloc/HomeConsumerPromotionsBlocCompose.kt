@@ -62,7 +62,7 @@ private object HomeProspectusSliderUiConfig {
 fun HomePromotionProspectusSliderBlocCompose(
     modifier: Modifier = Modifier,
     promotionUiData: ConsumerPromotionProductUiData,
-    onItemClicked: (HomePromotionItemAction) -> Unit = { _ -> }
+    onItemClicked: (HomePromotionItemAction) -> Unit = { _ -> },
 ) {
     val tagManager = LocalTagManager.current
     Row(
@@ -73,11 +73,11 @@ fun HomePromotionProspectusSliderBlocCompose(
             .fillMaxWidth()
             .horizontalScroll(rememberScrollState())
             .padding(horizontal = HOME_HORIZONTAL_PADDING),
-        horizontalArrangement = Arrangement.spacedBy(DP_16)
+        horizontalArrangement = Arrangement.spacedBy(DP_16),
     ) {
         HomeConsumerPromotionProductItemCompose(
             promotionUiData = promotionUiData,
-            onItemClicked = onItemClicked
+            onItemClicked = onItemClicked,
         )
         HomeProspectusSliderItemCompose(onItemClicked = onItemClicked)
         HomeGameSliderItemCompose(onItemClicked = onItemClicked)
@@ -90,7 +90,7 @@ fun HomePromotionProspectusSliderBlocCompose(
 private fun HomeConsumerPromotionProductItemCompose(
     modifier: Modifier = Modifier,
     promotionUiData: ConsumerPromotionProductUiData,
-    onItemClicked: (HomePromotionItemAction) -> Unit = { _ -> }
+    onItemClicked: (HomePromotionItemAction) -> Unit = { _ -> },
 ) {
     val tagManager = LocalTagManager.current
     SliderItemCompose(
@@ -102,13 +102,13 @@ private fun HomeConsumerPromotionProductItemCompose(
             }
             tagManager?.tagScreenBlocView(
                 technicalLabel = BLOC_PROMO,
-                overrideTagName = "$BLOC_HOME_PROMO_IMPRESSION_PREFIX${promotionTypeLabel.value}"
+                overrideTagName = "$BLOC_HOME_PROMO_IMPRESSION_PREFIX${promotionTypeLabel.value}",
             )
         },
         containerColor = ItmColors.benefitColor,
         onClick = {
             onItemClicked.invoke(ConsumerPromotionItemAction(type = promotionUiData.blocType))
-        }
+        },
     ) {
         val iconSize = if (promotionUiData.blocType == WITHOUT_PROMOTION) {
             BigImageSize
@@ -119,21 +119,21 @@ private fun HomeConsumerPromotionProductItemCompose(
             modifier = Modifier.size(iconSize),
             painter = painterResource(id = R.drawable.ic_promotion_percent),
             contentDescription = null,
-            tint = ItmColors.defaultTextColor
+            tint = ItmColors.defaultTextColor,
         )
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f),
             verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             SubtitleB(
                 modifier = Modifier
                     .fillMaxWidth(),
                 labelResData = promotionUiData.title,
                 textAlign = TextAlign.Center,
-                color = ItmColors.defaultTextColor
+                color = ItmColors.defaultTextColor,
             )
             if (promotionUiData.description != null) {
                 SubtitleR(
@@ -141,7 +141,7 @@ private fun HomeConsumerPromotionProductItemCompose(
                         .fillMaxWidth(),
                     labelResData = promotionUiData.description,
                     textAlign = TextAlign.Center,
-                    color = ItmColors.defaultTextColor
+                    color = ItmColors.defaultTextColor,
                 )
             }
         }
@@ -155,21 +155,21 @@ private fun PreviewHomeConsumerPromotionProductItemCompose() {
         ConsumerPromotionProductUiData(
             title = StringData("Nos promotions"),
             description = StringData("sur une large sélection de produits"),
-            blocType = PROMOTION_PRODUCT
+            blocType = PROMOTION_PRODUCT,
         )
 
     val defaultPromotionUiData =
         ConsumerPromotionProductUiData(
             title = StringData("Toutes nos promotions"),
             description = null,
-            blocType = PromotionType.WITHOUT_PROMOTION
+            blocType = PromotionType.WITHOUT_PROMOTION,
         )
     MonInterTheme {
         ProvideImpressionState(rememberImpressionState()) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp)
+                    .padding(16.dp),
             ) {
                 HomeConsumerPromotionProductItemCompose(promotionUiData = consumerPromotionProductUiFakeData)
                 Spacer(modifier = Modifier.size(24.dp))
@@ -185,33 +185,33 @@ private fun PreviewHomeConsumerPromotionProductItemCompose() {
 @Composable
 private fun HomeGameSliderItemCompose(
     modifier: Modifier = Modifier,
-    onItemClicked: (HomePromotionItemAction) -> Unit = { _ -> }
+    onItemClicked: (HomePromotionItemAction) -> Unit = { _ -> },
 ) {
     SliderItemCompose(
         modifier = modifier,
         containerColor = ItmColors.purple400,
         onClick = {
             onItemClicked.invoke(GameItemAction)
-        }
+        },
     ) {
         Icon(
             modifier = Modifier.size(BigImageSize),
             painter = painterResource(id = R.drawable.ic_home_games),
             contentDescription = null,
-            tint = ItmColors.white
+            tint = ItmColors.white,
         )
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             SubtitleB(
                 modifier = Modifier
                     .fillMaxWidth(),
                 labelRes = R.string.home_games_bloc_item_title,
                 textAlign = TextAlign.Center,
-                color = ItmColors.white
+                color = ItmColors.white,
             )
         }
     }
@@ -222,21 +222,21 @@ private fun SliderItemCompose(
     modifier: Modifier = Modifier,
     containerColor: Color? = null,
     onClick: () -> Unit = {},
-    content: @Composable ColumnScope.() -> Unit
+    content: @Composable ColumnScope.() -> Unit,
 ) {
     ItmCard(
         modifier = modifier
             .size(homeSliderProspectusSize),
         onClick = onClick,
         withElevation = true,
-        containerColor = containerColor
+        containerColor = containerColor,
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(vertical = 12.dp, horizontal = 8.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             content()
         }
@@ -251,7 +251,7 @@ private fun PreviewForHomeGameSliderItemCompose() {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp)
+                .padding(16.dp),
         ) {
             HomeGameSliderItemCompose()
         }
@@ -263,33 +263,33 @@ private fun PreviewForHomeGameSliderItemCompose() {
 @Composable
 private fun HomeProspectusSliderItemCompose(
     modifier: Modifier = Modifier,
-    onItemClicked: (HomePromotionItemAction) -> Unit = { _ -> }
+    onItemClicked: (HomePromotionItemAction) -> Unit = { _ -> },
 ) {
     SliderItemCompose(
         modifier = modifier,
         containerColor = ItmColors.red400,
         onClick = {
             onItemClicked.invoke(ProspectusItemAction)
-        }
+        },
     ) {
         Image(
             modifier = Modifier
                 .height(BigImageSize),
             painter = painterResource(id = R.drawable.img_home_prospectus),
             contentDescription = null,
-            contentScale = ContentScale.Crop
+            contentScale = ContentScale.Crop,
         )
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             SubtitleB(
                 modifier = Modifier.fillMaxWidth(),
                 labelRes = R.string.home_prospectus_bloc_item_title,
                 textAlign = TextAlign.Center,
-                color = ItmColors.white
+                color = ItmColors.white,
             )
         }
     }
@@ -303,7 +303,7 @@ private fun PreviewForHomeProspectusSliderItemCompose() {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp)
+                .padding(16.dp),
         ) {
             HomeProspectusSliderItemCompose()
         }

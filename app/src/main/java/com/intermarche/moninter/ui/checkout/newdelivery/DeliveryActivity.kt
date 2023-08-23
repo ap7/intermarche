@@ -22,7 +22,7 @@ class DeliveryActivity : BaseActivity(R.layout.delivery_activity) {
     @Keep
     data class DeliveryError(
         val accessMode: Store.AccessMode,
-        val error: DeliveryMethod.Error
+        val error: DeliveryMethod.Error,
     ) : Parcelable
 
     override fun onCreate(savedInstanceState: Bundle?) {

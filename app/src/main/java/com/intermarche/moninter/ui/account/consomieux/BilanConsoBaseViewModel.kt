@@ -20,13 +20,13 @@ import com.intermarche.moninter.utils.safeGet
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.util.Calendar
 import timber.log.Timber
+import java.util.Calendar
 
 abstract class BilanConsoBaseViewModel(
     private val savingsUseCase: SavingsUseCase? = null,
     private val reportsUseCase: ReportsUseCase? = null,
-    private val storesManager: UserStoresManager? = null
+    private val storesManager: UserStoresManager? = null,
 ) : ViewModel(), DefaultLifecycleObserver {
 
     var disposable = CompositeDisposable()
@@ -59,9 +59,11 @@ abstract class BilanConsoBaseViewModel(
     }
 
     protected fun getDefaultDateSelected(): BilanConsoDateSelected {
-        return if (savingsUseCase?.canRequestYearSavings() == true)
+        return if (savingsUseCase?.canRequestYearSavings() == true) {
             BilanConsoDateSelected.CURRENT_YEAR
-        else BilanConsoDateSelected.LAST_THREE_MONTHS
+        } else {
+            BilanConsoDateSelected.LAST_THREE_MONTHS
+        }
     }
 
     fun getSavingsRequestForDate(date: BilanConsoDateSelected?): Single<BilanConsoSavings>? {

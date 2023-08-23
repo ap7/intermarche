@@ -9,7 +9,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.PARTNER_CHOICE
+import com.intermarche.moninter.analytics.trackers.google.CheckoutStep.PARTNER_CHOICE
 import com.intermarche.moninter.databinding.ActivityDeliverySevicesProvidersActivtiyBinding
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.cart.view.CheckoutFooter
@@ -23,8 +23,8 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import javax.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class DeliveryServicesProvidersActivity :
     CheckoutFlowActivity(R.layout.activity_delivery_sevices_providers_activtiy) {
@@ -66,7 +66,7 @@ class DeliveryServicesProvidersActivity :
 
                 CheckoutFooter(
                     state = state.value,
-                    bottomSheetBehaviour = bottomSheetBehaviour
+                    bottomSheetBehaviour = bottomSheetBehaviour,
                 )
             }
         }

@@ -35,8 +35,11 @@ class EditCityViewModelTest {
         viewModel = EditCityViewModel(repository, false)
     }
 
-    val zipCodeTest = if (BuildConfig.FLAVOR == "pt")
-        "1234-456" else "12345"
+    val zipCodeTest = if (BuildConfig.FLAVOR == "pt") {
+        "1234-456"
+    } else {
+        "12345"
+    }
     val zipCodeTest2 = if (BuildConfig.FLAVOR == "pt") "5678-999" else "56789"
 
     @Test
@@ -45,16 +48,16 @@ class EditCityViewModelTest {
         given(
             repository.getCityNamesForZipcode(
                 eq(
-                    zipCodeTest
-                )
-            )
+                    zipCodeTest,
+                ),
+            ),
         ).willReturn(
             Single.just(
                 listOf(
                     "City1",
-                    "City2"
-                )
-            )
+                    "City2",
+                ),
+            ),
         )
         viewModel.zipCode.set(zipCodeTest)
 
@@ -73,8 +76,8 @@ class EditCityViewModelTest {
         // Given
         given(repository.getCityNamesForZipcode(eq(zipCodeTest))).willReturn(
             Single.error(
-                ServiceNotFoundException(null, "Test error", RuntimeException())
-            )
+                ServiceNotFoundException(null, "Test error", RuntimeException()),
+            ),
         )
 
         // When
@@ -91,16 +94,16 @@ class EditCityViewModelTest {
         // Given
         given(repository.getCityNamesForZipcode(eq(zipCodeTest))).willReturn(
             Single.error(
-                RuntimeException("Test error")
-            )
+                RuntimeException("Test error"),
+            ),
         )
         given(repository.getCityNamesForZipcode(eq(zipCodeTest2))).willReturn(
             Single.just(
                 listOf(
                     "City1",
-                    "City2"
-                )
-            )
+                    "City2",
+                ),
+            ),
         )
 
         // When
@@ -120,7 +123,7 @@ class EditCityViewModelTest {
             "1234",
             "567890",
             "azert",
-            "12345PPZ"
+            "12345PPZ",
         )
         // When
         nonFrenchOrProtugalZipCodes.forEach { viewModel.zipCode.set(it) }
@@ -153,7 +156,7 @@ class EditCityViewModelTest {
         // Given
         given(repository.getCityNamesForZipcode(eq(zipCodeTest))).willReturn(
             Single.error(RuntimeException("Test error")),
-            Single.just(listOf("City1"))
+            Single.just(listOf("City1")),
         )
         viewModel.zipCode.set(zipCodeTest)
 
@@ -175,8 +178,8 @@ class EditCityViewModelTest {
         given(
             repository.isAvailableForCurrentStore(
                 eq("cityname"),
-                eq(zipCodeTest)
-            )
+                eq(zipCodeTest),
+            ),
         ).willReturn(Single.just(false))
         given(repository.getCityNamesForZipcode(eq(zipCodeTest))).willReturn(Single.just(listOf("cityname")))
         val viewModel = EditCityViewModel(repository, true)
@@ -198,8 +201,8 @@ class EditCityViewModelTest {
         given(
             repository.isAvailableForCurrentStore(
                 eq("cityname"),
-                eq(zipCodeTest)
-            )
+                eq(zipCodeTest),
+            ),
         ).willReturn(Single.just(true))
         given(repository.getCityNamesForZipcode(eq(zipCodeTest))).willReturn(Single.just(listOf("cityname")))
         val viewModel = EditCityViewModel(repository, true)
@@ -222,9 +225,9 @@ class EditCityViewModelTest {
             Single.just(
                 listOf(
                     "cityname1",
-                    "cityname2"
-                )
-            )
+                    "cityname2",
+                ),
+            ),
         )
         viewModel.city.set("cityname1")
 

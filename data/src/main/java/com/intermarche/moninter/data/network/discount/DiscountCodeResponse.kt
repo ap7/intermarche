@@ -16,19 +16,19 @@ data class DiscountCodeResponse(
     @SerializedName("libelle") val label: String?,
     @SerializedName("montantMinimumPanier") val minCartAmount: Double?,
     @SerializedName("montantRemise") val discountAmount: Double?,
-    @SerializedName("type") val type: String
+    @SerializedName("type") val type: String,
 ) {
 
     @Keep
     data class TermsOfUseJson(
         @SerializedName("montantMinimum") val minAmount: Double,
         @SerializedName("produits") val products: String?,
-        @SerializedName("typeLivraison") val accessMode: String
+        @SerializedName("typeLivraison") val accessMode: String,
     )
 }
 
 @Keep
 data class InvalidDiscountCodeJson(
     @SerializedName("Code") val code: String,
-    @SerializedName("Message") val message: String
+    @SerializedName("Message") val message: String,
 )

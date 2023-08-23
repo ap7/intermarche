@@ -12,21 +12,21 @@ data class ContactFormTheme(
     val url: String?,
     val pictogramName: SavContactFormThemeType?,
     val contactTypeList: List<ContactFormType>?,
-    val underThemesList: List<ContactFormTheme>?
+    val underThemesList: List<ContactFormTheme>?,
 ) : Parcelable
 
 @Parcelize
 @Keep
 data class ContactFormType(
     val name: String?,
-    val demandList: List<Demand>?
+    val demandList: List<Demand>?,
 ) : Parcelable
 
 @Parcelize
 @Keep
 data class Demand(
     val name: String?,
-    val type: Int?
+    val type: Int?,
 ) : Parcelable
 
 @Parcelize
@@ -44,5 +44,5 @@ enum class SavContactFormThemeType : Parcelable {
     Ticket,
     Receipts,
     Filters,
-    Camera
+    Camera,
 }

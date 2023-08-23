@@ -2,13 +2,13 @@ package com.intermarche.moninter.utils
 
 import com.google.gson.internal.ConstructorConstructor
 import com.google.gson.reflect.TypeToken
-import java.lang.reflect.Proxy.newProxyInstance
 import org.mockito.ArgumentCaptor
 import org.mockito.BDDMockito
 import org.mockito.InOrder
 import org.mockito.Mockito
 import org.mockito.invocation.InvocationOnMock
 import org.mockito.stubbing.Answer
+import java.lang.reflect.Proxy.newProxyInstance
 
 //region Mockito
 inline fun <reified T> ArgumentCaptor<T>.doCapture(): T = capture() ?: fakeInstance()
@@ -30,7 +30,7 @@ inline fun <reified T : Any> mock(crossinline defaultAnswer: (InvocationOnMock) 
         T::class.java,
         Answer {
             defaultAnswer.invoke(it)
-        }
+        },
     )
 
 inline fun <reified T> argThat(noinline predicate: (T) -> Boolean): T {
@@ -48,7 +48,10 @@ fun thenNoMoreInteractions(vararg mocks: Any) = BDDMockito.verifyNoMoreInteracti
 fun willThrow(toBeThrown: Throwable) = BDDMockito.willThrow(toBeThrown)
 fun willThrow(toBeThrown: Class<out Throwable>) = BDDMockito.willThrow(toBeThrown)
 fun willAnswer(answer: (InvocationOnMock) -> Unit) =
-    BDDMockito.willAnswer { answer.invoke(it); Unit }
+    BDDMockito.willAnswer {
+        answer.invoke(it)
+        Unit
+    }
 
 fun willDoNothing() = BDDMockito.willDoNothing()
 fun willReturn(toBeReturned: Any) = BDDMockito.willReturn(toBeReturned)
@@ -73,16 +76,20 @@ val constructorConstructor = ConstructorConstructor(hashMapOf())
 
 inline fun <reified T> fakeInstance(): T {
     val type = ofType<T>()
-    return if (type.rawType.isInterface) newProxyInstance(
-        type.rawType.classLoader,
-        arrayOf(type.rawType),
-        { p0, p1, p2 -> throw UnsupportedOperationException() }
-    ) as T
-    else if (type.rawType.isArray) java.lang.reflect.Array.newInstance(
-        type.rawType.componentType,
-        0
-    ) as T
-    else constructorConstructor.get(type).construct()
+    return if (type.rawType.isInterface) {
+        newProxyInstance(
+            type.rawType.classLoader,
+            arrayOf(type.rawType),
+            { p0, p1, p2 -> throw UnsupportedOperationException() },
+        ) as T
+    } else if (type.rawType.isArray) {
+        java.lang.reflect.Array.newInstance(
+            type.rawType.componentType,
+            0,
+        ) as T
+    } else {
+        constructorConstructor.get(type).construct()
+    }
 }
 
 inline fun <reified T> ofType(): TypeToken<T> {

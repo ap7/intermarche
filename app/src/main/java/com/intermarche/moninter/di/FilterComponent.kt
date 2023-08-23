@@ -15,7 +15,7 @@ interface FilterComponent {
     interface Builder {
         @BindsInstance
         fun bindFiltrableProductListUseCase(
-            filtrableProductListUseCase: FiltrableProductListUseCase
+            filtrableProductListUseCase: FiltrableProductListUseCase,
         ): Builder
 
         @BindsInstance

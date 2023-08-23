@@ -17,7 +17,7 @@ class ResetAppDataManagerImp(
     private val monInterDatabase: MonInterDatabase,
     private val smartConsoDatabase: SmartConsoPreferencesQuestionnaireDataBase,
     private val userLocalStoreRepository: UserLocalStoreRepository,
-    private val localNewsletterOptionsStorage: LocalNewsletterOptionsStorage
+    private val localNewsletterOptionsStorage: LocalNewsletterOptionsStorage,
 ) : ResetAppDataManager {
 
     override fun clearData(context: Context): Completable {

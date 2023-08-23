@@ -29,7 +29,7 @@ fun quantityStringResourceWithZero(
     @PluralsRes id: Int,
     quantity: Int,
     @StringRes zeroId: Int,
-    vararg formatArgs: Any
+    vararg formatArgs: Any,
 ): String {
     return if (quantity == 0) {
         LocalContext.current.resources.getString(zeroId)
@@ -42,7 +42,7 @@ fun quantityStringResourceWithZero(
 fun quantityStringResource(
     @PluralsRes id: Int,
     quantity: Int,
-    vararg formatArgs: Any
+    vararg formatArgs: Any,
 ): String {
     return LocalContext.current.resources.getQuantityString(id, quantity, *formatArgs)
 }
@@ -50,7 +50,7 @@ fun quantityStringResource(
 @Composable
 fun getContentDescriptionForAutomation(
     @StringRes id: Int,
-    isActiveForProd: Boolean = false
+    isActiveForProd: Boolean = false,
 ): String? = if (BuildConfig.DEBUG || isActiveForProd) {
     stringResource(id = id)
 } else {
@@ -64,7 +64,7 @@ fun quantityStringRes(@PluralsRes resId: Int, quantity: Int, vararg args: Any) =
     LabelHolder.QuantityStringResData(
         resId = resId,
         quantity = quantity,
-        formatArgs = args.asList()
+        formatArgs = args.asList(),
     )
 
 fun htmlRes(
@@ -79,13 +79,13 @@ sealed class LabelHolder {
     data class AnnotatedStringData(val annotatedString: AnnotatedString) : LabelHolder()
     data class StringResData(
         @StringRes val resId: Int,
-        val formatArgs: List<Any>
+        val formatArgs: List<Any>,
     ) : LabelHolder()
 
     data class QuantityStringResData(
         @PluralsRes val resId: Int,
         val quantity: Int,
-        val formatArgs: List<Any>
+        val formatArgs: List<Any>,
     ) : LabelHolder()
 
     data class HtmlStringResData(
@@ -101,7 +101,7 @@ fun toAnnotatedString(
     labelString: String? = null,
     @StringRes labelRes: Int? = null,
     labelAnnotatedString: AnnotatedString? = null,
-    labelResData: LabelHolder? = null
+    labelResData: LabelHolder? = null,
 ): AnnotatedString {
     return when {
         labelString != null -> AnnotatedString(labelString)
@@ -114,23 +114,24 @@ fun toAnnotatedString(
                 AnnotatedString(
                     stringResource(
                         labelResData.resId,
-                        *labelResData.formatArgs.toTypedArray()
-                    )
+                        *labelResData.formatArgs.toTypedArray(),
+                    ),
                 )
             is LabelHolder.QuantityStringResData ->
                 AnnotatedString(
                     quantityStringResource(
                         labelResData.resId,
                         labelResData.quantity,
-                        *labelResData.formatArgs.toTypedArray()
-                    )
+                        *labelResData.formatArgs.toTypedArray(),
+                    ),
                 )
             is LabelHolder.HtmlStringResData ->
                 htmlString(
                     htmlString = stringResource(
-                        labelResData.resId, *labelResData.formatArgs.toTypedArray()
+                        labelResData.resId,
+                        *labelResData.formatArgs.toTypedArray(),
                     ),
-                    boldFontWeight = labelResData.boldFontWeight
+                    boldFontWeight = labelResData.boldFontWeight,
                 )
         }
         else -> AnnotatedString("")
@@ -143,13 +144,17 @@ fun toNullableAnnotatedString(
     labelString: String? = null,
     @StringRes labelRes: Int? = null,
     labelAnnotatedString: AnnotatedString? = null,
-    labelResData: LabelHolder? = null
+    labelResData: LabelHolder? = null,
 ): AnnotatedString? {
     return if (labelString == null &&
         labelRes == null &&
         labelAnnotatedString == null &&
         labelResData == null
-    ) null else toAnnotatedString(labelString, labelRes, labelAnnotatedString, labelResData)
+    ) {
+        null
+    } else {
+        toAnnotatedString(labelString, labelRes, labelAnnotatedString, labelResData)
+    }
 }
 
 @Suppress("SpreadOperator")
@@ -158,7 +163,7 @@ fun toString(
     labelString: String? = null,
     @StringRes labelRes: Int? = null,
     labelAnnotatedString: AnnotatedString? = null,
-    labelResData: LabelHolder? = null
+    labelResData: LabelHolder? = null,
 ): String {
     return when {
         labelString != null -> labelString
@@ -170,13 +175,13 @@ fun toString(
             is LabelHolder.StringResData ->
                 stringResource(
                     labelResData.resId,
-                    *labelResData.formatArgs.toTypedArray()
+                    *labelResData.formatArgs.toTypedArray(),
                 )
             is LabelHolder.QuantityStringResData ->
                 quantityStringResource(
                     labelResData.resId,
                     labelResData.quantity,
-                    *labelResData.formatArgs.toTypedArray()
+                    *labelResData.formatArgs.toTypedArray(),
                 )
             is LabelHolder.HtmlStringResData ->
                 htmlStringResource(labelResData.resId, *labelResData.formatArgs.toTypedArray())
@@ -192,13 +197,17 @@ fun toNullableString(
     labelString: String? = null,
     @StringRes labelRes: Int? = null,
     labelAnnotatedString: AnnotatedString? = null,
-    labelResData: LabelHolder? = null
+    labelResData: LabelHolder? = null,
 ): String? {
     return if (labelString == null &&
         labelRes == null &&
         labelAnnotatedString == null &&
         labelResData == null
-    ) null else toString(labelString, labelRes, labelAnnotatedString, labelResData)
+    ) {
+        null
+    } else {
+        toString(labelString, labelRes, labelAnnotatedString, labelResData)
+    }
 }
 
 @Composable
@@ -207,7 +216,7 @@ fun PullRefreshBox(
     refreshing: Boolean,
     onRefresh: () -> Unit,
     content: @Composable () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val state = rememberPullRefreshState(refreshing, onRefresh)
     Box(modifier = modifier.pullRefresh(state)) {
@@ -215,7 +224,7 @@ fun PullRefreshBox(
         PullRefreshIndicator(
             modifier = Modifier.align(Alignment.TopCenter),
             refreshing = refreshing,
-            state = state
+            state = state,
         )
     }
 }

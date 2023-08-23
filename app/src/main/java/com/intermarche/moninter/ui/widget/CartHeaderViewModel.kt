@@ -19,7 +19,7 @@ data class CartHeaderViewModel(
     val cartsCount: Int,
     val productCount: Int,
     val price: Double,
-    private val clearCart: ((String, String) -> Unit)?
+    private val clearCart: ((String, String) -> Unit)?,
 ) : AutobindedViewModel {
     override val layout = R.layout.cart_header
     override val variable = BR.viewModel

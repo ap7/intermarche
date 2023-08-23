@@ -13,5 +13,5 @@ data class BilanConsoSavings(
     val loyaltyCardTotalAmount: Double,
     val loyaltyCardLimitedAmount: Double?,
     val loyaltyCardLimitedAmountEndDate: Long?,
-    val loyaltyCardAmountCalculDate: Long
+    val loyaltyCardAmountCalculDate: Long,
 ) : Parcelable

@@ -66,7 +66,7 @@ class AccountEditShippingAddressViewModelTest {
     private val countries = listOf(
         Country("FRA", "France"),
         Country("GER", "Deutschland"),
-        Country("UK", "England")
+        Country("UK", "England"),
     )
 
     @Before
@@ -75,8 +75,8 @@ class AccountEditShippingAddressViewModelTest {
         ItmSchedulers.initForTests()
         given(userAddressesRepository.getCityNamesForZipcode(any())).willReturn(
             Single.error(
-                RuntimeException("Not your business !")
-            )
+                RuntimeException("Not your business !"),
+            ),
         )
     }
 
@@ -87,7 +87,7 @@ class AccountEditShippingAddressViewModelTest {
         val viewModel = createViewModel(initialAddress)
         given(formValidator.validateForm()).willReturn(true)
         given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(
-            Result.success(Unit)
+            Result.success(Unit),
         )
 
         // When
@@ -110,11 +110,11 @@ class AccountEditShippingAddressViewModelTest {
 
         // Then
         assertThat(viewModel.advice.get()).isEqualTo(
-            initialAddress.addressInfo.adviceForDeliveryMan
+            initialAddress.addressInfo.adviceForDeliveryMan,
         )
         assertThat(viewModel.building.get()).isEqualTo(initialAddress.addressInfo.building)
         assertThat(viewModel.cityViewModel.city.get()).isEqualTo(
-            initialAddress.addressInfo.cityName
+            initialAddress.addressInfo.cityName,
         )
         assertThat(viewModel.countryText.get()).isEqualTo(initialAddress.addressInfo.country.label)
         assertThat(viewModel.digicode.get()).isEqualTo(initialAddress.addressInfo.digiCode)
@@ -126,7 +126,7 @@ class AccountEditShippingAddressViewModelTest {
         assertThat(viewModel.mainAddress.get()).isEqualTo(initialAddress.addressInfo.mainAddress)
         assertThat(viewModel.postBox.get()).isEqualTo(initialAddress.addressInfo.postBox)
         assertThat(viewModel.cityViewModel.zipCode.get()).isEqualTo(
-            initialAddress.addressInfo.zipCode
+            initialAddress.addressInfo.zipCode,
         )
     }
 
@@ -161,7 +161,7 @@ class AccountEditShippingAddressViewModelTest {
             val initialAddress = fullAddress.copy(id = 12345)
             given(formValidator.validateForm()).willReturn(true)
             given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(
-                Result.success(Unit)
+                Result.success(Unit),
             )
             val viewModel = createViewModel(initialAddress)
 
@@ -175,14 +175,14 @@ class AccountEditShippingAddressViewModelTest {
                     eq(12345),
                     eq(initialAddress.label),
                     eq(fullAddress.isMainAddress),
-                    any()
+                    any(),
                 )
             }
             viewModel.singleEvent.test {
                 advanceUntilIdle()
                 val item = awaitItem()
                 assertThat(
-                    item is AccountEditShippingAddressViewModel.SingleEvent.OnAddressSaveSuccess
+                    item is AccountEditShippingAddressViewModel.SingleEvent.OnAddressSaveSuccess,
                 )
             }
         }
@@ -208,7 +208,7 @@ class AccountEditShippingAddressViewModelTest {
             val viewModel = createViewModel()
             given(formValidator.validateForm()).willReturn(true)
             given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(
-                Result.success(Unit)
+                Result.success(Unit),
             )
 
             viewModel.label.set("Label")
@@ -227,7 +227,7 @@ class AccountEditShippingAddressViewModelTest {
                 advanceUntilIdle()
                 val item = awaitItem()
                 assertThat(
-                    item is AccountEditShippingAddressViewModel.SingleEvent.OnAddressSaveSuccess
+                    item is AccountEditShippingAddressViewModel.SingleEvent.OnAddressSaveSuccess,
                 )
             }
             verify(upsertShippingAddressInteractor).execute(
@@ -236,7 +236,7 @@ class AccountEditShippingAddressViewModelTest {
                 eq(true),
                 argThat {
                     it.cityName == "Paris" && it.mainAddress == "34 rue du chemin vert" && it.zipCode == "75011"
-                }
+                },
             )
         }
 
@@ -246,7 +246,7 @@ class AccountEditShippingAddressViewModelTest {
         val viewModel = createViewModel(fullAddress)
         given(formValidator.validateForm()).willReturn(true)
         given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(
-            Result.failure(RuntimeException("Test Error"))
+            Result.failure(RuntimeException("Test Error")),
         )
 
         // When
@@ -258,11 +258,11 @@ class AccountEditShippingAddressViewModelTest {
             advanceUntilIdle()
             val item = awaitItem()
             assertThat(
-                item is AccountEditShippingAddressViewModel.SingleEvent.OnAddressSaveFailure
+                item is AccountEditShippingAddressViewModel.SingleEvent.OnAddressSaveFailure,
             )
             assertThat(
                 (item as AccountEditShippingAddressViewModel.SingleEvent.OnAddressSaveFailure)
-                    .throwable is RuntimeException
+                    .throwable is RuntimeException,
             )
         }
     }
@@ -300,12 +300,12 @@ class AccountEditShippingAddressViewModelTest {
         null to "",
         Floor.GROUND to "RDC",
         Floor.FLOOR_1 to "Etage 1",
-        Floor.FLOOR_2 to "Etage 2"
+        Floor.FLOOR_2 to "Etage 2",
     )
 
     private fun createViewModel(
         initialAddress: UserAddress? = null,
-        forceFavorite: Boolean = false
+        forceFavorite: Boolean = false,
     ) =
         AccountEditShippingAddressViewModel(
             countries = countries,
@@ -320,6 +320,6 @@ class AccountEditShippingAddressViewModelTest {
             locationSource = mock(),
             floors = floors,
             application = getApplication(),
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
 }

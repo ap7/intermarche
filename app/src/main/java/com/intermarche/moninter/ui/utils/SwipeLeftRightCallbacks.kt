@@ -20,7 +20,7 @@ class SwipeLeftRightCallbacks(
     private val rightImageRes: Int,
     private val onLeftSwipe: (Int) -> Unit,
     private val onRightSwipe: (Int) -> Unit,
-    private val swipeRefreshLayout: SwipeRefreshLayout? = null
+    private val swipeRefreshLayout: SwipeRefreshLayout? = null,
 ) : Callback() {
     private val iconLeft = context.getDrawable(leftImageRes)
     private val iconRight = context.getDrawable(rightImageRes)
@@ -41,7 +41,7 @@ class SwipeLeftRightCallbacks(
     override fun onMove(
         recyclerView: RecyclerView,
         viewHolder: ViewHolder,
-        target: ViewHolder
+        target: ViewHolder,
     ): Boolean {
         return false
     }
@@ -64,7 +64,7 @@ class SwipeLeftRightCallbacks(
         dX: Float,
         dY: Float,
         actionState: Int,
-        isCurrentlyActive: Boolean
+        isCurrentlyActive: Boolean,
     ) {
         if (actionState != ItemTouchHelper.ACTION_STATE_SWIPE) return
 

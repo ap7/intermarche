@@ -17,7 +17,7 @@ fun wrapUpdateError(throwable: Throwable): Throwable {
             val gson = buildGson()
             return gson.fromJson(
                 errorBody,
-                AccountErrorJson::class.java
+                AccountErrorJson::class.java,
             ).message?.let { apiMessage ->
                 UpdateAccountException(apiMessage, "", throwable)
             } ?: manageUpdateAccountError(gson, throwable, errorBody)
@@ -31,7 +31,7 @@ fun wrapUpdateError(throwable: Throwable): Throwable {
 private fun manageUpdateAccountError(
     gson: Gson,
     throwable: ApiException,
-    errorBody: String
+    errorBody: String,
 ): Throwable {
     return gson.fromJson(errorBody, AccountErrorWrapperJson::class.java)?.errors?.let {
         it.firstOrNull()?.let { errorJson ->
@@ -48,7 +48,7 @@ private fun manageUpdateAccountError(
                 else -> UpdateAccountException(
                     apiErrorMessage = errorJson.message ?: "",
                     apiErrorCode = errorJson.code ?: "",
-                    cause = throwable
+                    cause = throwable,
                 )
             }
         } ?: throwable

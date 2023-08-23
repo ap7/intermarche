@@ -15,7 +15,7 @@ interface SavRepository {
     fun uploadContactForm(
         contactFormRequest: SavContactFormRequest,
         inputStream: InputStream?,
-        filename: String?
+        filename: String?,
     ): Completable
 
     fun getPdvForSav(request: String): Single<List<StoreAutocomplete>>

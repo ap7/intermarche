@@ -11,7 +11,7 @@ data class DynamicUiItem(
     val fontSize: Int,
     val textPosition: Position?,
     val backgroundImage: String?,
-    val gridImage: String?
+    val gridImage: String?,
 ) {
     @Keep
     enum class Position { TOP, BOTTOM, CENTER }

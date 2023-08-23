@@ -8,7 +8,7 @@ import com.intermarche.moninter.domain.games.GameSessions
 
 @Keep
 data class GameSessionsJson(
-    @SerializedName("sessions") val sessions: List<GameSessionJson>?
+    @SerializedName("sessions") val sessions: List<GameSessionJson>?,
 )
 
 @Keep
@@ -21,7 +21,7 @@ data class GameSessionJson(
 @Keep
 data class GameSessionChanceJson(
     @SerializedName("id") val chanceId: Int?,
-    @SerializedName("numberTry") val nbTries: Int?
+    @SerializedName("numberTry") val nbTries: Int?,
 )
 
 fun GameSessionsJson.toDomain(): GameSessions {
@@ -36,13 +36,17 @@ fun GameSessionJson.toDomain(): GameSession? {
         GameSession(
             date,
             sessionId,
-            chances
+            chances,
         )
-    } else null
+    } else {
+        null
+    }
 }
 
 fun GameSessionChanceJson.toDomain(): GameSessionChance? {
     return if (chanceId != null) {
         GameSessionChance(chanceId)
-    } else null
+    } else {
+        null
+    }
 }

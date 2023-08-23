@@ -10,12 +10,12 @@ data class ProductsSearchResponseJson(
     @SerializedName("searchResultsMetaData") val metadata: MetadataJson,
     @SerializedName(
         "produits",
-        alternate = ["results", "products"]
+        alternate = ["results", "products"],
     ) val products: List<ProductJson>,
     @SerializedName("filtres", alternate = ["filters"]) val filters: List<ProductSearchFilterJson>,
     @SerializedName("editorialTiles") val contributionTiles: List<ContributionTileJson>? = null,
     @SerializedName("isPresentAlcoholProduct") val isPresentAlcoholProduct: Boolean = false,
-    @SerializedName("redirectionShopId") val redirectionShopId: String?
+    @SerializedName("redirectionShopId") val redirectionShopId: String?,
 ) {
     @Keep
     data class MetadataJson(
@@ -23,12 +23,12 @@ data class ProductsSearchResponseJson(
         @SerializedName("resultNbrePerPage") val resultsPerPage: Int,
         @SerializedName("currentPage") val currentPage: Int,
         @SerializedName("totalPageNbre") val totalPages: Int,
-        @SerializedName("categories") val categories: List<MetadataSearchCategory>? = emptyList()
+        @SerializedName("categories") val categories: List<MetadataSearchCategory>? = emptyList(),
     )
 }
 
 @Keep
 data class MetadataSearchCategory(
     @SerializedName("categoryId") val categoryId: String?,
-    @SerializedName("productsCount") val productCount: Int?
+    @SerializedName("productsCount") val productCount: Int?,
 )

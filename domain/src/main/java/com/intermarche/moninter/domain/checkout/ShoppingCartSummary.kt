@@ -10,5 +10,5 @@ import kotlinx.parcelize.Parcelize
 data class ShoppingCartSummary(
     val price: Double,
     val itemCount: Int,
-    val valorization: PreOrderStatus? = null
+    val valorization: PreOrderStatus? = null,
 ) : Parcelable

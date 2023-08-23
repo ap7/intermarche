@@ -35,7 +35,7 @@ class AppVersionManagerTest {
         FeatureFlippingLocal.init(sharedPrefences)
         appVersionManager = AppVersionManager(
             repository = repository,
-            applicationInfo = fullMock()
+            applicationInfo = fullMock(),
         )
     }
 
@@ -48,7 +48,7 @@ class AppVersionManagerTest {
             val expected = AppVersionInfos(AppVersionInfos.Status.NOT_FOUND, "version", "url", null)
             given(repository.getVersionInfos(any())).willReturn(
 
-                Result.success(expected)
+                Result.success(expected),
             )
 
             // Then

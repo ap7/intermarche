@@ -9,13 +9,13 @@ import kotlinx.parcelize.Parcelize
 data class SmartConsoPreferencesAnsweredValue(
     val questionId: Int,
     var text: String? = null,
-    var answersChosen: List<Int>? = null
+    var answersChosen: List<Int>? = null,
 ) : Parcelable
 
 fun SmartConsoPreferencesQuestion.toAnsweredValues(): SmartConsoPreferencesAnsweredValue {
     return SmartConsoPreferencesAnsweredValue(
         questionId,
         answeredValue,
-        answers?.filter { it.selected }?.map { it.answerId }
+        answers?.filter { it.selected }?.map { it.answerId },
     )
 }

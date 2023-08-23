@@ -19,8 +19,8 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.account.isAccountIncomplete
-import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_HOME
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
+import com.intermarche.moninter.domain.advertisement.LuckyCartPageType.PAGE_HOME
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
@@ -51,10 +51,10 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.remoteActions.RemoteActionUseCase
 import com.intermarche.moninter.domain.remoteActions.RemoteActions
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
-import com.intermarche.moninter.domain.remoteconfig.FROM_GRAVITY_REMOTE
+import com.intermarche.moninter.domain.remoteconfig.FromGravityRemote
 import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
-import com.intermarche.moninter.domain.remoteconfig.TEMPLATE_HOME_ROW
+import com.intermarche.moninter.domain.remoteconfig.TemplateHomeRow
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
 import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
@@ -123,7 +123,6 @@ import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
-import java.util.Calendar
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -151,6 +150,7 @@ import kotlinx.coroutines.rx2.asFlow
 import kotlinx.coroutines.withContext
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
+import java.util.Calendar
 
 @Suppress("LongParameterList", "LargeClass", "TooManyFunctions")
 class HomeViewModel(
@@ -188,7 +188,7 @@ class HomeViewModel(
     val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
     val calendar: Calendar = Calendar.getInstance(),
     val uiDispatcher: CoroutineDispatcher = Dispatchers.Main,
-    val lifecycleOwner: LifecycleOwner = ProcessLifecycleOwner.get()
+    val lifecycleOwner: LifecycleOwner = ProcessLifecycleOwner.get(),
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext),
     DefaultLifecycleObserver,
     ProductRegularListener {
@@ -295,7 +295,7 @@ class HomeViewModel(
 
         disposables += Observable.combineLatest(
             shoppingCart.observeItems(CartType.ALL).distinctUntilChanged(),
-            onlinePreferences.observeAccount().distinctUntilChanged()
+            onlinePreferences.observeAccount().distinctUntilChanged(),
         ) { items, account ->
             Pair(items, account)
         }.subscribeOn(ItmSchedulers.io())
@@ -310,10 +310,10 @@ class HomeViewModel(
                             it.product.toCellModel(
                                 item = shoppingCartItem,
                                 locale = countryLocale,
-                                resources = androidResources
+                                resources = androidResources,
                             )
                         },
-                        isAddToShoListAllowed = account != null
+                        isAddToShoListAllowed = account != null,
                     )
                 }
                 viewModelScope.launch {
@@ -331,7 +331,7 @@ class HomeViewModel(
     private fun addBaseHomeBlocs() {
         viewModelScope.launch(backgroundDispatcher) {
             val localViewItems = mutableListOf<HomeItemViewModel>(
-                homeGalleries
+                homeGalleries,
             )
             gasPricesViewModel?.let {
                 localViewItems.add(it)
@@ -375,20 +375,20 @@ class HomeViewModel(
                     updateFidAndLastOrderUi(
                         lastOrder = lastOrder,
                         loyaltyState = loyaltyState,
-                        loyaltyPortugalUiState = null
+                        loyaltyPortugalUiState = null,
                     )
                 }, {
                     Timber.e(it.toString())
                     CrashlyticsExceptionReporter.reportNotFatalException(
                         it,
-                        "${HomeActivity::class.java.simpleName}OnResume"
+                        "${HomeActivity::class.java.simpleName}OnResume",
                     )
                 })
         }
         if (isPtFlavor()) {
             uiLifeCycleDisposable += Observable.zip(
                 lastOrderMaybe,
-                loyaltyMaybe
+                loyaltyMaybe,
             ) { uiPendingOrder: Optional<UiLastOrder>, loyaltyState: LoyaltyState ->
                 Triple(uiPendingOrder, loyaltyState, loyaltyState.infos?.mapToPortugalUiState())
             }.distinctUntilChanged()
@@ -398,13 +398,13 @@ class HomeViewModel(
                     updateFidAndLastOrderUi(
                         lastOrder = it.first,
                         loyaltyState = it.second,
-                        loyaltyPortugalUiState = it.third
+                        loyaltyPortugalUiState = it.third,
                     )
                 }, {
                     Timber.e(it.toString())
                     CrashlyticsExceptionReporter.reportNotFatalException(
                         it,
-                        "${HomeActivity::class.java.simpleName}OnResume"
+                        "${HomeActivity::class.java.simpleName}OnResume",
                     )
                 })
         }
@@ -418,7 +418,7 @@ class HomeViewModel(
                 {
                     updateUserWelcomeMessage()
                 },
-                { Timber.e(it, "Account sync failed") }
+                { Timber.e(it, "Account sync failed") },
             )
         updateUserWelcomeMessage()
     }
@@ -431,8 +431,8 @@ class HomeViewModel(
                 it.copy(
                     headerState = it.headerState.copy(
                         userName = userFirstName?.trim().orEmpty(),
-                        messagePrefixRes = welcomeMsgRes
-                    )
+                        messagePrefixRes = welcomeMsgRes,
+                    ),
                 )
             }
         }
@@ -472,7 +472,7 @@ class HomeViewModel(
                     withBillingAddress = false,
                     resultCount = 1,
                     storeId = userLocalStoreRepository.getLocalStore()?.id
-                        ?: ""
+                        ?: "",
                 ).map { orderList ->
                     _lastOrderFlow.tryEmit(orderList.firstOrNull())
                     orderList.firstOrNull {
@@ -485,8 +485,8 @@ class HomeViewModel(
                                 userProfile.getAccount()?.firstName,
                                 remoteOrderStatusConfig =
                                 remoteOrderStatusConfigUseCase
-                                    .remoteOrderStatusConfig
-                            )
+                                    .remoteOrderStatusConfig,
+                            ),
                         )
                     } ?: Optional()
                 }.subscribeOn(ItmSchedulers.io())
@@ -512,7 +512,7 @@ class HomeViewModel(
     private fun updateFidAndLastOrderUi(
         lastOrder: Optional<UiLastOrder>,
         loyaltyState: LoyaltyState?,
-        loyaltyPortugalUiState: LoyaltyPortugalUiState?
+        loyaltyPortugalUiState: LoyaltyPortugalUiState?,
     ) {
         loyaltyState?.infos?.stickersBalances?.let {
             _singleEvent.tryEmit(SingleEvent.TagStickersBalance(it))
@@ -523,7 +523,7 @@ class HomeViewModel(
         _state.update {
             it.copy(
                 orderInfo = lastOrder.value,
-                portugalLoyaltyUiData = portugalLoyaltyUiData
+                portugalLoyaltyUiData = portugalLoyaltyUiData,
             )
         }
     }
@@ -538,7 +538,7 @@ class HomeViewModel(
                     consumerPromotionProductUseCase.getConsumerPromotionProducts()
                 }
             },
-            flow2 = abTest.isAbTestShowHomeBlocProductNumberEnabled
+            flow2 = abTest.isAbTestShowHomeBlocProductNumberEnabled,
         ) { data, isShowProductNumberEnabled ->
             val promotionProducts = data.getOrNull()
             val nextPromotionUiState = promotionProducts?.takeUnless { it.products.isEmpty() }
@@ -547,7 +547,7 @@ class HomeViewModel(
                         PromotionType.PROMOTION_PRODUCT to quantityStringRes(
                             R.plurals.home_high_light_message_connected_user_product_number,
                             consumerPromotionProduct.products.size,
-                            consumerPromotionProduct.products.size
+                            consumerPromotionProduct.products.size,
                         )
                     } else {
                         PromotionType.NEUTRAL_PROMOTION_PRODUCT to stringRes(
@@ -557,15 +557,15 @@ class HomeViewModel(
                     ConsumerPromotionProductUiData(
                         title = label,
                         description = stringRes(R.string.home_secondary_message_connected_user),
-                        blocType = type
+                        blocType = type,
                     )
                 } ?: ConsumerPromotionProductUiData(
                 title = stringRes(R.string.home_high_light_message_disconnected_user),
-                blocType = PromotionType.WITHOUT_PROMOTION
+                blocType = PromotionType.WITHOUT_PROMOTION,
             )
             _state.update {
                 it.copy(
-                    consumerPromotionProductUiData = nextPromotionUiState
+                    consumerPromotionProductUiData = nextPromotionUiState,
                 )
             }
             _currentPromotionProducts.update {
@@ -586,7 +586,7 @@ class HomeViewModel(
                     },
                     ladTimeSlot = nextTimeSlots.firstOrNull {
                         it.accessMode == Store.AccessMode.SHIPPING
-                    }
+                    },
                 )
             }
         }
@@ -603,15 +603,15 @@ class HomeViewModel(
                         account.get().loyaltyCard == null -> Single.just(
                             LoyaltyState(
                                 null,
-                                NO_LOYALTY
-                            )
+                                NO_LOYALTY,
+                            ),
                         )
 
                         else -> account.get().toLoyaltyIdentifiers().let {
                             loyaltyRepository.getLoyaltyInfos(
                                 loyaltyIdentifiers = it!!,
                                 dateTime = ZonedDateTime.now(),
-                                forceLoad = force
+                                forceLoad = force,
                             )
                         }
                     }
@@ -638,7 +638,7 @@ class HomeViewModel(
                     Triple(
                         "",
                         DateFormatter.format(ZonedDateTime.now()),
-                        LoyaltyState.Status.NO_LOYALTY
+                        LoyaltyState.Status.NO_LOYALTY,
                     )
                 }
                 .subscribe { (loyaltyBalance, dateTime, status) ->
@@ -668,7 +668,7 @@ class HomeViewModel(
 
     private val loyaltyLastOrderZip = Observable.zip(
         lastOrderMaybe,
-        loyaltyMaybe
+        loyaltyMaybe,
     ) { uiPendingOrder: Optional<UiLastOrder>, loyaltyState: LoyaltyState? ->
         Pair(uiPendingOrder, loyaltyState)
     }.subscribeOn(ItmSchedulers.io())
@@ -683,7 +683,7 @@ class HomeViewModel(
                         if (storeStatus.store.eCommerceIsAvailable()) {
                             shopAnimationsRepository.getHomeShopAnimations(
                                 storeStatus.toStoreOrException().id,
-                                retry
+                                retry,
                             )
                                 .subscribeOn(ItmSchedulers.io())
                                 .toObservable()
@@ -731,7 +731,7 @@ class HomeViewModel(
                     luckyCartUseCase.getLuckyCartAd(
                         PAGE_HOME,
                         null,
-                        consentManager.checkVendor(Vendors.Lucky_cart)
+                        consentManager.checkVendor(Vendors.LUCKY_CART),
                     )
                 } else {
                     Single.error(Throwable("Feature off"))
@@ -754,7 +754,7 @@ class HomeViewModel(
         return remoteHomeRowRepo.fetchRemoteHomeRowModel(tagContext.userProperties).map { list ->
             list.mapNotNull {
                 when (it.template) {
-                    TEMPLATE_HOME_ROW.CARD.value -> {
+                    TemplateHomeRow.CARD.value -> {
                         HomeRemoteCardViewModel(it, remoteAssetsRepo, { uri ->
                             if (it.removeOnClick) {
                                 viewModelItems.removeAll { viewModel ->
@@ -767,7 +767,7 @@ class HomeViewModel(
                         })
                     }
 
-                    TEMPLATE_HOME_ROW.BANNER.value -> {
+                    TemplateHomeRow.BANNER.value -> {
                         HomeRemoteBannerViewModel(it, onCtaClicked = { uri ->
                             goToUrl.value = Pair(uri, null)
                         })
@@ -800,7 +800,7 @@ class HomeViewModel(
                             remoteActions,
                             it.fullStoreName,
                             userProfile.getAuthProfile()?.let { true }
-                                ?: false
+                                ?: false,
                         )
                     }
             }
@@ -861,8 +861,8 @@ class HomeViewModel(
                                 override fun onGotoShop(shopId: String) {
                                     goToShop.value = shopId
                                 }
-                            }
-                        )
+                            },
+                        ),
                     )
                 }
             }, {
@@ -883,7 +883,7 @@ class HomeViewModel(
                         if (storeStatus != null && storeStatus.store.eCommerceIsAvailable()) {
                             val quadriptique = retailMediaUseCase.fetchAdsQuadriptiqueHome(
                                 RetailMediaRequest(placementID = BannerConfig.getHomePlacementId()),
-                                storeStatus.store.id
+                                storeStatus.store.id,
                             )
                             quadriptique?.let {
                                 quadriptiqueViewModel = QuadriptiqueViewModel(
@@ -898,7 +898,7 @@ class HomeViewModel(
                                         override fun onRedirectionClicked(shopId: String) {
                                             goToShop.value = shopId
                                         }
-                                    }
+                                    },
                                 )
                                 viewModelItems.removeAll { viewModel ->
                                     viewModel is QuadriptiqueViewModel
@@ -906,7 +906,7 @@ class HomeViewModel(
                                 if (viewModelItems.size >= QUADRIPTIQUE_HOME_POSITION + 1) {
                                     viewModelItems.add(
                                         QUADRIPTIQUE_HOME_POSITION,
-                                        quadriptiqueViewModel
+                                        quadriptiqueViewModel,
                                     )
                                 } else {
                                     viewModelItems.add(quadriptiqueViewModel)
@@ -935,7 +935,7 @@ class HomeViewModel(
                     val currentSize = viewModelItems.size
 
                     when (gravity) {
-                        FROM_GRAVITY_REMOTE.FROM_BOTTOM.key -> {
+                        FromGravityRemote.FROM_BOTTOM.key -> {
                             if (currentSize - index > 0) {
                                 viewModelItems.add(index = currentSize - index, it)
                             } else {
@@ -943,7 +943,7 @@ class HomeViewModel(
                             }
                         }
 
-                        FROM_GRAVITY_REMOTE.FROM_TOP.key -> {
+                        FromGravityRemote.FROM_TOP.key -> {
                             if (index < currentSize) {
                                 viewModelItems.add(index = index, it)
                             } else {
@@ -978,7 +978,7 @@ class HomeViewModel(
                                 selectedHomeShopId = homeShops.firstOrNull()?.shopId,
                                 productList = emptyList(),
                                 loading = true,
-                                error = null
+                                error = null,
                             )
                         }
                     } else {
@@ -1018,12 +1018,12 @@ class HomeViewModel(
                                             product.toCellModel(
                                                 item = shoppingCartItem,
                                                 locale = countryLocale,
-                                                resources = androidResources
+                                                resources = androidResources,
                                             )
                                         },
                                     loading = false,
                                     isAddToShoListAllowed = isAddToShoppingCartAllowed,
-                                    error = null
+                                    error = null,
                                 )
                             }
                         }
@@ -1033,7 +1033,7 @@ class HomeViewModel(
                                 it.copy(
                                     loading = false,
                                     productList = emptyList(),
-                                    error = throwable.takeIf { it !is ServiceNotFoundException }
+                                    error = throwable.takeIf { it !is ServiceNotFoundException },
                                 )
                             }
                         }
@@ -1060,12 +1060,12 @@ class HomeViewModel(
 
     fun tagEcommerceConsumerPromotionProductImpression(
         products: List<CellProductModel>,
-        shoppingCart: ShoppingCart
+        shoppingCart: ShoppingCart,
     ) {
         viewModelScope.launch(backgroundDispatcher) {
             tagManager.tagEcommerceConsumerPromotionProductImpression(
                 products = products.map { it.product },
-                shoppingCart = shoppingCart
+                shoppingCart = shoppingCart,
             )
         }
     }
@@ -1101,14 +1101,14 @@ class HomeViewModel(
     }
 
     override fun onShowDetails(
-        productItemViewModel: ProductItemViewModel
+        productItemViewModel: ProductItemViewModel,
     ) {
         onShowProductDetails.value = productItemViewModel.cellModel.product
     }
 }
 
 private fun LoyaltyState?.computeLoyaltyPortugalUiState(
-    loyaltyPortugalUiState: LoyaltyPortugalUiState?
+    loyaltyPortugalUiState: LoyaltyPortugalUiState?,
 ): HomePortugalLoyaltyUiData {
     return if (isPtFlavor() && this != null) {
         when (status) {

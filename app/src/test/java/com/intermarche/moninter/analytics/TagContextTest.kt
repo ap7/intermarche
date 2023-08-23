@@ -60,13 +60,13 @@ class TagContextTest {
             address = "address",
             latLon = LatLon(0.0, 0.0),
             townLabel = "townLabel",
-            postCode = "12345"
+            postCode = "12345",
         ),
         services = emptyList(),
         eCommerceServices = emptyList(),
         openingDays = emptyList(),
         distance = null,
-        exceptionalDates = emptyList()
+        exceptionalDates = emptyList(),
     )
     val partAccount = Account(
         isPro = false,
@@ -85,7 +85,7 @@ class TagContextTest {
         phone = "0100000000",
         storeId = "StoreId",
         optOuts = Account.OptOuts(),
-        nif = null
+        nif = null,
     )
 
     lateinit var tagContext: TagContext
@@ -122,7 +122,7 @@ class TagContextTest {
                 userStoresManager,
                 fetchDataLayerUseCase,
                 testDispatcher,
-                testLifecycle
+                testLifecycle,
             )
     }
 

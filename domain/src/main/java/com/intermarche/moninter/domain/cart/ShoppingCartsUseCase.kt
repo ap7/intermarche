@@ -19,7 +19,7 @@ class ShoppingCartsUseCase(
     private val onlinePreferences: OnlinePreferences,
     private val serverCartsRepository: ServerCartsRepository,
     private val productCategoryRepository: ProductCategoryRepository,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) {
     fun popExceededQuantities(): List<ShoppingCart.Item> =
         shoppingCartRepository.popExceededQuantities()
@@ -47,7 +47,9 @@ class ShoppingCartsUseCase(
             shoppingCartRepository.anonymousCartId?.let {
                 serverCartsRepository.deleteAnonymousCarts(it, sellerId)
             } ?: Result.success(Unit)
-        } else Result.success(Unit)
+        } else {
+            Result.success(Unit)
+        }
 
         return res.mapCatching {
             shoppingCartRepository.clearSellerCart(sellerId)
@@ -83,7 +85,7 @@ class ShoppingCartsUseCase(
     }
 
     private fun sortItems(
-        filledCart: SynchronizedItems.FilledSynchronizedItems
+        filledCart: SynchronizedItems.FilledSynchronizedItems,
     ): SynchronizedItems.FilledSynchronizedItems {
         return if (!FeatureFlippingConfig.isAnonymousCartEnabled()) {
             val localItemsOrderBySellerId = shoppingCartRepository.getAllCartItems().entries.map {
@@ -105,11 +107,13 @@ class ShoppingCartsUseCase(
                                 index1 == -1 -> -1
                                 else -> index0 - index1
                             }
-                        }
+                        },
                     )
-                }
+                },
             )
-        } else filledCart
+        } else {
+            filledCart
+        }
     }
 
     suspend fun synchronizeCartBeforeCheckout() {

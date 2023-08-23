@@ -14,7 +14,7 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 class StickersItemViewModel(
     private val model: StickersOperation,
     private val parentViewModel: StickersViewModel,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) : AutobindedViewModel {
 
     // /////////////////////////////////////////////////////
@@ -30,8 +30,11 @@ class StickersItemViewModel(
     val logoUrl = model.logoUrl
 
     val count: String = model.balance.toString()
-    val countLabelRes = if (model.balance <= 1) R.string.stickers_item_counter_label_one
-    else R.string.stickers_item_counter_label
+    val countLabelRes = if (model.balance <= 1) {
+        R.string.stickers_item_counter_label_one
+    } else {
+        R.string.stickers_item_counter_label
+    }
 
     val digital = model.type == StickersOperation.Type.DIGITAL
     val hasAssociatedProducts = !model.associatedStoreId.isNullOrBlank()
@@ -52,10 +55,14 @@ class StickersItemViewModel(
     val countDownLabelRes = when (model.status) {
         EARN, END_OF_EARN -> if (countDownDaysValue <= 1) {
             R.string.stickers_item_countdown_earn_one
-        } else R.string.stickers_item_countdown_earn
+        } else {
+            R.string.stickers_item_countdown_earn
+        }
         BURN_ONLY -> if (countDownDaysValue <= 1) {
             R.string.stickers_item_countdown_burn_one
-        } else R.string.stickers_item_countdown_burn
+        } else {
+            R.string.stickers_item_countdown_burn
+        }
     }
 
     val isModalityActive = model.modalityUrl != null
@@ -67,7 +74,7 @@ class StickersItemViewModel(
         view?.context?.let {
             tagManager.tagEvent(
                 it.getString(R.string.interaction_stickers_open_details),
-                model.shortName
+                model.shortName,
             )
         }
         parentViewModel.openUrl(model.landingUrl)
@@ -77,7 +84,7 @@ class StickersItemViewModel(
         view?.context?.let {
             tagManager.tagEvent(
                 it.getString(R.string.interaction_stickers_open_shop),
-                model.shortName
+                model.shortName,
             )
         }
         if (isShopActive) {
@@ -89,7 +96,7 @@ class StickersItemViewModel(
         view?.context?.let {
             tagManager.tagEvent(
                 it.getString(R.string.interaction_stickers_open_share),
-                model.shortName
+                model.shortName,
             )
         }
         if (isShareActive) {
@@ -103,7 +110,7 @@ class StickersItemViewModel(
         view?.context?.let {
             tagManager.tagEvent(
                 it.getString(R.string.interaction_stickers_open_modalities),
-                model.shortName
+                model.shortName,
             )
         }
         if (isModalityActive) {

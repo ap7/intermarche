@@ -12,18 +12,18 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.runSuspendCatching
-import java.nio.channels.NotYetConnectedException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.rx2.await
+import java.nio.channels.NotYetConnectedException
 
 class TensionCartUseCase(
     private val repository: LuckyCartRepository,
     private val productSearchRepository: ProductSearchRepository,
     private val onlinePreferences: OnlinePreferences,
     private val userStoreManager: UserStoresManager,
-    private val localShoppingCartRepository: ShoppingCartRepository
+    private val localShoppingCartRepository: ShoppingCartRepository,
 ) {
 
     companion object {
@@ -36,13 +36,15 @@ class TensionCartUseCase(
 
     suspend fun updateBanner(
         carts: SynchronizedItems.FilledSynchronizedItems,
-        consent: Boolean
+        consent: Boolean,
     ): Result<Flow<AdvertisementProducts>> = runSuspendCatching {
         if (
             !FeatureFlippingConfig.isLuckycartCartsEnabled() ||
             !consent ||
             carts.getITMCart() == null
-        ) throw DisabledException()
+        ) {
+            throw DisabledException()
+        }
 
         val userId = onlinePreferences.getAuthProfile()?.accountId
             ?: throw NotYetConnectedException()
@@ -57,7 +59,7 @@ class TensionCartUseCase(
         mapProductsToCartQuantityDelegate.toItems(products).map {
             banner.copy(
                 suggestedItems = it,
-                isUserConnected = onlinePreferences.getAuthProfile() != null
+                isUserConnected = onlinePreferences.getAuthProfile() != null,
             )
         }
     }
@@ -77,7 +79,7 @@ class TensionCartUseCase(
 
         return productSearchRepository.getProductsByIds(
             storeId = store.id,
-            ids = productIds
+            ids = productIds,
         ).getOrDefault(emptyList()).filter { it.isAvailable }
     }
 }

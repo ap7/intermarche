@@ -30,39 +30,39 @@ interface OrdersPlacedApi {
         @Query("nombre") resultsNumber: Int,
         @Query("numeroPDV") pdvId: String,
         @Query("nbMois") numberOfMonths: Int?,
-        @Query("annee") year: Int?
+        @Query("annee") year: Int?,
     ): Single<OrdersPlacedResponse>
 
     @DELETE("/commandes/v2/consommateurs/{idConsommateur}/commandes/{numeroCommande}")
     fun cancelOrder(
         @Path("idConsommateur") accountId: String,
-        @Path("numeroCommande") orderNumber: String
+        @Path("numeroCommande") orderNumber: String,
     ): Completable
 
     @POST("commandes/v1/customers/{customerId}/orders/fetch")
     fun fetchPlacedOrderPage(
         @Path("customerId") accountId: String,
-        @Body request: OrderPlacedPageRequest
+        @Body request: OrderPlacedPageRequest,
     ): Single<OrderPlacedPageResponseJson>
 
     @GET("commandes/v1/customers/{customerId}/sub_orders/{subOrderId}")
     suspend fun fetchMkpOrderDetailsOrderPage(
         @Path("customerId") accountId: String,
-        @Path("subOrderId") subOrderId: String
+        @Path("subOrderId") subOrderId: String,
     ): OrderPlacedV2Json
 
     @PUT("commandes/v1/customers/{customerId}/sub_orders/{subOrderId}/cancel")
     suspend fun cancelMkpOrder(
         @Path("customerId") accountId: String,
         @Path("subOrderId") subOrderId: String,
-        @Body request: CancelMkpOrderRequest
+        @Body request: CancelMkpOrderRequest,
     ): Response<Unit>
 
     @GET("commandes/v1/consommateurs/{customerId}/commandes/{orderId}")
     suspend fun getItmOrderDetail(
         @Path("customerId") accountId: String,
         @Path("orderId") orderId: String,
-        @Query("numeroPDV") pdvId: String
+        @Query("numeroPDV") pdvId: String,
     ): OrdersPlacedResponse.OrderPlacedJson
 
     @Headers("accept:application/pdf")
@@ -71,19 +71,19 @@ interface OrdersPlacedApi {
     suspend fun downloadMkpInvoice(
         @Path("customerId") accountId: String,
         @Path("subOrderId") subOrderId: String,
-        @Path("invoiceId") invoiceId: String
+        @Path("invoiceId") invoiceId: String,
     ): Response<ResponseBody>
 
     @Headers("accept:application/pdf")
     @Streaming
     @GET
     suspend fun downloadItmInvoice(
-        @Url invoiceUrl: String
+        @Url invoiceUrl: String,
     ): Response<ResponseBody>
 
     @PUT("commandes/v1/customers/{customerId}/sub_orders/{subOrderId}/receive")
     suspend fun confirmOrderReception(
         @Path("customerId") accountId: String,
-        @Path("subOrderId") orderId: String
+        @Path("subOrderId") orderId: String,
     )
 }

@@ -43,11 +43,11 @@ class AndroidLocationSourceTest {
     fun before() {
         ItmSchedulers.init(
             computation = Schedulers.trampoline(),
-            io = Schedulers.trampoline()
+            io = Schedulers.trampoline(),
         )
         locationSource = AndroidLocationSource(
             context = mockedContext,
-            locationProvider = locationProvider
+            locationProvider = locationProvider,
         )
     }
 
@@ -59,8 +59,8 @@ class AndroidLocationSourceTest {
                 mockedContext.checkPermission(
                     Mockito.anyString(),
                     Mockito.anyInt(),
-                    Mockito.anyInt()
-                )
+                    Mockito.anyInt(),
+                ),
             )
             .willReturn(PackageManager.PERMISSION_DENIED)
 
@@ -72,8 +72,8 @@ class AndroidLocationSourceTest {
                         latitude = 2.54
                         longitude = 48.28
                         time = System.currentTimeMillis()
-                    }
-                )
+                    },
+                ),
             )
 
         val testObserver = TestObserver<Any>()
@@ -90,8 +90,8 @@ class AndroidLocationSourceTest {
             mockedContext.checkPermission(
                 Mockito.anyString(),
                 Mockito.anyInt(),
-                Mockito.anyInt()
-            )
+                Mockito.anyInt(),
+            ),
         )
             .willReturn(PackageManager.PERMISSION_GRANTED)
 
@@ -102,8 +102,8 @@ class AndroidLocationSourceTest {
                         latitude = 2.54
                         longitude = 48.28
                         time = System.currentTimeMillis()
-                    }
-                )
+                    },
+                ),
             )
 
         val testObserver = TestObserver<LatLon>()
@@ -119,8 +119,8 @@ class AndroidLocationSourceTest {
             mockedContext.checkPermission(
                 Mockito.anyString(),
                 Mockito.anyInt(),
-                Mockito.anyInt()
-            )
+                Mockito.anyInt(),
+            ),
         )
             .willReturn(PackageManager.PERMISSION_GRANTED)
 

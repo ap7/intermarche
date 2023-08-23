@@ -35,7 +35,7 @@ class AccountFAQViewModel(private val faqRepository: FAQRepository) : ViewModel(
                 faqEntriesList.addAll(
                     response.faq.map {
                         AccountFAQEntryViewModel(it, ::onFAQClicked)
-                    }
+                    },
                 )
             }
         }, {

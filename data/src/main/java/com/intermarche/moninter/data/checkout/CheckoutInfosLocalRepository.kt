@@ -9,14 +9,14 @@ import io.reactivex.subjects.BehaviorSubject
 
 class CheckoutInfosLocalRepository(
     deliveries: Deliveries,
-    commercialGameIds: List<Int>
+    commercialGameIds: List<Int>,
 ) : CheckoutInfosRepository {
     private val data: BehaviorSubject<CheckoutData> =
         BehaviorSubject.createDefault(
             CheckoutData(
                 deliveries = deliveries,
-                commercialGameIds = commercialGameIds
-            )
+                commercialGameIds = commercialGameIds,
+            ),
         )
 
     override val checkoutDataObservable: Observable<CheckoutData> = data
@@ -39,8 +39,8 @@ class CheckoutInfosLocalRepository(
         data.onNext(
             CheckoutData(
                 deliveries = checkoutData.deliveries,
-                commercialGameIds = checkoutData.commercialGameIds
-            )
+                commercialGameIds = checkoutData.commercialGameIds,
+            ),
         )
     }
 }

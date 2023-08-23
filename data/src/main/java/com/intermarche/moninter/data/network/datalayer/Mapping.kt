@@ -40,6 +40,6 @@ fun DataLayerJson.toDomain(store: Store, account: Account?): DataLayer {
         userLastPaymentService = userLastPaymentService,
         userFidPromoLevel = userFidPromoLevel,
         userOrderChannels = userOrderChannels,
-        userCommunities = userCommunities
+        userCommunities = userCommunities,
     )
 }

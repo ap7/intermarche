@@ -16,9 +16,9 @@ import com.intermarche.moninter.domain.product.Product.LotType
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
-import java.util.UUID
 import kotlinx.parcelize.Parcelize
 import org.threeten.bp.ZonedDateTime
+import java.util.UUID
 
 @Keep
 sealed class SynchronizedItems {
@@ -58,7 +58,7 @@ sealed class SynchronizedItems {
     @Parcelize
     data class DetailsPaniers(
         val markertPlaceCart: CartInfo?,
-        val pdvCar: CartInfo?
+        val pdvCar: CartInfo?,
     ) : Parcelable
 
     @Keep
@@ -66,7 +66,7 @@ sealed class SynchronizedItems {
     data class LotProductItem(
         val quantity: Int,
         val productId: String,
-        val lotType: LotType
+        val lotType: LotType,
     ) : Parcelable
 
     @Keep
@@ -74,7 +74,7 @@ sealed class SynchronizedItems {
     data class CartInfo(
         val montantTotalPanier: Double?,
         val nombreArticles: Int?,
-        val valorisation: CartValorization?
+        val valorisation: CartValorization?,
     ) : Parcelable
 
     @Keep
@@ -85,7 +85,7 @@ sealed class SynchronizedItems {
         val montantTotalFID: Double?,
         val statutCalculBRI: String?,
         val statutCalculCollectors: String?,
-        val statutCalculFID: String?
+        val statutCalculFID: String?,
     ) : Parcelable
 
     @Keep
@@ -103,7 +103,7 @@ sealed class SynchronizedItems {
         val seller: CartSeller,
         val conflict: CheckoutConflicts? = null,
         val delivery: Delivery? = null,
-        val volume: Double
+        val volume: Double,
     ) : Parcelable {
         val mkpStandardFreeDeliveryThresholdAmount: Double?
             get() = items.firstOrNull()?.product?.marketPlace?.delivery?.modes?.find {
@@ -116,7 +116,7 @@ sealed class SynchronizedItems {
     data class Valorization(
         val totalDiscount: Double?,
         val totalLoyaltyCardBenefit: Double?,
-        val collectors: List<Collector>
+        val collectors: List<Collector>,
     ) : Parcelable
 
     @Keep
@@ -124,7 +124,7 @@ sealed class SynchronizedItems {
     data class CartSeller(
         val id: String,
         val name: String?,
-        val amount: Double? = null
+        val amount: Double? = null,
     ) : Parcelable
 
     @Keep
@@ -137,7 +137,7 @@ sealed class SynchronizedItems {
     data class Delivery(
         val catalog: CartType?,
         val timeSlots: DeliveryMethods?,
-        val packages: List<Package>?
+        val packages: List<Package>?,
     ) : Parcelable {
         @Parcelize
         @Keep
@@ -147,7 +147,7 @@ sealed class SynchronizedItems {
             val totalDeliveryTime: Int? = null,
             val allowedShippingTypes: List<ShippingType>?,
             val pickedShippingType: ShippingType? = null,
-            val items: List<PackageItem>
+            val items: List<PackageItem>,
         ) : Parcelable {
             @Parcelize
             @Keep
@@ -155,7 +155,7 @@ sealed class SynchronizedItems {
                 val type: ShippingTypeEnum?,
                 val name: String?,
                 val price: Double?,
-                val totalDeliveryTime: Int? = null
+                val totalDeliveryTime: Int? = null,
             ) : Parcelable
 
             @Parcelize
@@ -165,7 +165,7 @@ sealed class SynchronizedItems {
                 val catalog: CartType?,
                 val unitPrice: String?,
                 val amount: Double?,
-                val quantity: Int
+                val quantity: Int,
             ) : Parcelable
         }
     }
@@ -181,7 +181,7 @@ fun FilledSynchronizedItems.getMkpDeliveries(): List<Deliveries.MkpDelivery>? {
         cart.delivery?.packages?.let { packages ->
             Deliveries.MkpDelivery(
                 cart = cart,
-                packages = packages
+                packages = packages,
             )
         }
     }
@@ -202,5 +202,5 @@ enum class ShippingTypeEnum(type: String) {
     ETG("4"),
 
     // Standard
-    STD("5");
+    STD("5"),
 }

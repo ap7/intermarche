@@ -55,7 +55,7 @@ class BilanConsoReportsActivity : BaseActivity(R.layout.bilan_reports_activity) 
                         SavingsRedirection.FID -> Unit
                     }
                 }
-            }
+            },
         )
         viewModel.tabsToDisplay.observe(
             this,
@@ -63,7 +63,7 @@ class BilanConsoReportsActivity : BaseActivity(R.layout.bilan_reports_activity) 
                 val previousTab = viewModel.tabsToDisplay.value?.indexOf(viewModel.currentTab) ?: 0
                 initViewPager(it)
                 bindings.pager.setCurrentItem(previousTab, false)
-            }
+            },
         )
         viewModel.centerPieClicked.observe(
             this,
@@ -72,7 +72,7 @@ class BilanConsoReportsActivity : BaseActivity(R.layout.bilan_reports_activity) 
                     .apply {
                         this.show(supportFragmentManager, "InnitExplanationDialogFragment")
                     }
-            }
+            },
         )
         viewModel.gaugeClicked.observe(
             this,
@@ -80,23 +80,23 @@ class BilanConsoReportsActivity : BaseActivity(R.layout.bilan_reports_activity) 
                 GaugeExplanationDialogFragment.newInstance(it).apply {
                     this.show(supportFragmentManager, "GaugeExplanationDialogFragment")
                 }
-            }
+            },
         )
         viewModel.trackingScreen.observe(
             this,
             Observer {
                 tagContext.updateConsumptionTypeKey(getString(viewModel.currentTab.readableNameID).toSlugify())
                 tagManager.tagScreenView(it)
-            }
+            },
         )
         viewModel.trackingInteraction.observe(
             this,
             Observer {
                 tagManager.tagEvent(
                     getString(it.first),
-                    if (it.second.isNotEmpty()) it.second else null
+                    if (it.second.isNotEmpty()) it.second else null,
                 )
-            }
+            },
         )
         viewModel.dateSelected.observe(
             this,
@@ -104,14 +104,14 @@ class BilanConsoReportsActivity : BaseActivity(R.layout.bilan_reports_activity) 
                 if (viewModel.hasDateChanged()) {
                     tagManager.tagEvent(
                         getString(R.string.interaction_details_conso_date),
-                        getString(it.wording).toSlugify()
+                        getString(it.wording).toSlugify(),
                     )
                     bindings.spinnerEmptyState.setSelection(
-                        BilanConsoDateSelected.values().indexOf(it)
+                        BilanConsoDateSelected.values().indexOf(it),
                     )
                     viewModel.loadInfos()
                 }
-            }
+            },
         )
         initViewPager()
         lifecycle.addObserver(viewModel)
@@ -137,7 +137,7 @@ class BilanConsoReportsActivity : BaseActivity(R.layout.bilan_reports_activity) 
                 val navTab = tab?.tag as? ReportsNavigationTabs
                 viewModel.tabChanged(
                     navTab,
-                    getString(navTab?.readableNameID ?: R.string.conso_mieux_reports_tab_score)
+                    getString(navTab?.readableNameID ?: R.string.conso_mieux_reports_tab_score),
                 )
             }
         })
@@ -156,7 +156,7 @@ const val TAB_OBJECT = "report_tab_value"
 
 class BilanConsoReportAdapter(
     activity: BaseActivity,
-    private var listTabs: List<ReportsNavigationTabs>
+    private var listTabs: List<ReportsNavigationTabs>,
 ) : FragmentStateAdapter(activity) {
     override fun getItemCount(): Int = listTabs.size
 

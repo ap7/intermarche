@@ -28,7 +28,7 @@ class CommunityBudgetActivity : CommunityBaseActivity() {
         fun createIntent(
             source: Context,
             status: CommunityStatus,
-            type: CommunityStatusType
+            type: CommunityStatusType,
         ) = source.intentFor<CommunityBudgetActivity>().apply {
             putExtra(KEY_TYPE_SUBSCRIPTION, type)
             putExtra(KEY_STATUS_SUBSCRIPTION, status)
@@ -71,8 +71,9 @@ class CommunityBudgetActivity : CommunityBaseActivity() {
     }
 
     override fun onBackPressed() {
-        if (viewModel.goToPreviousStepOrBack()) super.onBackPressed()
-        else {
+        if (viewModel.goToPreviousStepOrBack()) {
+            super.onBackPressed()
+        } else {
             setTitle(R.string.communities_budget_title)
         }
     }
@@ -83,7 +84,7 @@ class CommunityBudgetActivity : CommunityBaseActivity() {
             CommunityBudgetAction.SubscribeBudget -> {
                 tagManager.tagEvent(
                     getString(R.string.interaction_communities_subscription_final),
-                    getTrackingCommunityType()
+                    getTrackingCommunityType(),
                 )
                 goToNextStep()
             }

@@ -97,7 +97,7 @@ class OrderPlacedExtensionsTest {
 
         Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
             .isEqualTo(
-                androidResources.getColor(com.intermarche.moninter.design_system.R.color.warning_color)
+                androidResources.getColor(com.intermarche.moninter.design_system.R.color.warning_color),
             )
     }
 
@@ -107,7 +107,7 @@ class OrderPlacedExtensionsTest {
 
         Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
             .isEqualTo(
-                androidResources.getColor(com.intermarche.moninter.design_system.R.color.warning_color)
+                androidResources.getColor(com.intermarche.moninter.design_system.R.color.warning_color),
             )
     }
 
@@ -117,7 +117,7 @@ class OrderPlacedExtensionsTest {
 
         Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
             .isEqualTo(
-                androidResources.getColor(com.intermarche.moninter.design_system.R.color.warning_color)
+                androidResources.getColor(com.intermarche.moninter.design_system.R.color.warning_color),
             )
     }
 
@@ -127,7 +127,7 @@ class OrderPlacedExtensionsTest {
 
         Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
             .isEqualTo(
-                androidResources.getColor(com.intermarche.moninter.design_system.R.color.positive_color)
+                androidResources.getColor(com.intermarche.moninter.design_system.R.color.positive_color),
             )
     }
 
@@ -137,7 +137,7 @@ class OrderPlacedExtensionsTest {
 
         Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
             .isEqualTo(
-                androidResources.getColor(com.intermarche.moninter.design_system.R.color.warning_color)
+                androidResources.getColor(com.intermarche.moninter.design_system.R.color.warning_color),
             )
     }
 
@@ -147,7 +147,7 @@ class OrderPlacedExtensionsTest {
 
         Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
             .isEqualTo(
-                androidResources.getColor(com.intermarche.moninter.design_system.R.color.positive_color)
+                androidResources.getColor(com.intermarche.moninter.design_system.R.color.positive_color),
             )
     }
 
@@ -157,7 +157,7 @@ class OrderPlacedExtensionsTest {
 
         Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
             .isEqualTo(
-                androidResources.getColor(com.intermarche.moninter.design_system.R.color.grey400)
+                androidResources.getColor(com.intermarche.moninter.design_system.R.color.grey400),
             )
     }
 
@@ -167,7 +167,7 @@ class OrderPlacedExtensionsTest {
 
         Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
             .isEqualTo(
-                androidResources.getColor(com.intermarche.moninter.design_system.R.color.grey400)
+                androidResources.getColor(com.intermarche.moninter.design_system.R.color.grey400),
             )
     }
 
@@ -177,7 +177,7 @@ class OrderPlacedExtensionsTest {
 
         Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
             .isEqualTo(
-                androidResources.getColor(com.intermarche.moninter.design_system.R.color.primary)
+                androidResources.getColor(com.intermarche.moninter.design_system.R.color.primary),
             )
     }
 }

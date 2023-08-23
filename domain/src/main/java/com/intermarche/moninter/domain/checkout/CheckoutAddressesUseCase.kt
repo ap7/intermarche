@@ -20,7 +20,7 @@ class CheckoutAddressesUseCase(
     private val checkoutInfosRepository: CheckoutInfosRepository,
     private val userAddressesRepository: UserAddressesRepository,
     private val userLocalStoreRepository: UserLocalStoreRepository,
-    private val deliveryRepository: DeliveryRepository
+    private val deliveryRepository: DeliveryRepository,
 ) {
 
     private val data get() = checkoutInfosRepository.checkoutData
@@ -64,7 +64,7 @@ class CheckoutAddressesUseCase(
         data class ActiveAddress(val userAddress: UserAddress) : CandidateShippingAddress()
         data class OtherShippingAddress(
             val activeAddress: UserAddress?,
-            val shippingAddressesToDeliverable: List<Pair<UserAddress, Boolean>>
+            val shippingAddressesToDeliverable: List<Pair<UserAddress, Boolean>>,
         ) : CandidateShippingAddress()
 
         data class BillingAddress(val billingAddress: UserAddress) : CandidateShippingAddress()
@@ -76,7 +76,7 @@ class CheckoutAddressesUseCase(
         otherShippingAddress = null
 
         val storeId = getStore()?.id ?: return Result.failure(
-            IllegalStateException("A store id should be set at that point")
+            IllegalStateException("A store id should be set at that point"),
         )
 
         val shippingAddresses: List<UserAddress> = kotlin.runCatching {
@@ -85,7 +85,7 @@ class CheckoutAddressesUseCase(
 
         shippingAddresses.find { it.isMainAddress }?.let {
             if (!it.addressInfo.isValid || data.getMethod(Store.AccessMode.SHIPPING)
-                ?.serviceStatus == DeliveryMethod.ServiceStatus.ACTIVE
+                    ?.serviceStatus == DeliveryMethod.ServiceStatus.ACTIVE
             ) {
                 return Result.success(CandidateShippingAddress.ActiveAddress(it))
             }
@@ -109,11 +109,11 @@ class CheckoutAddressesUseCase(
         addresses: MutableList<UserAddress>,
         storeId: String,
         shippingAddresses: List<UserAddress>,
-        billingAddress: UserAddress
+        billingAddress: UserAddress,
     ): Result<CandidateShippingAddress> {
         val citiesEligibility = deliveryRepository.getAddressesEligibility(
             storeId,
-            addresses.filter { it.addressInfo.latitude != null && it.addressInfo.longitude != null }
+            addresses.filter { it.addressInfo.latitude != null && it.addressInfo.longitude != null },
         ).getOrElse { return Result.failure(it) }
         return Result.success(
             when {
@@ -123,7 +123,7 @@ class CheckoutAddressesUseCase(
                 } -> CandidateShippingAddress.BillingAddress(billingAddress)
 
                 else -> buildCourbeIsoOtherShippingAddress(shippingAddresses, citiesEligibility)
-            }
+            },
         )
     }
 
@@ -131,7 +131,7 @@ class CheckoutAddressesUseCase(
         addresses: MutableList<UserAddress>,
         storeId: String,
         shippingAddresses: List<UserAddress>,
-        billingAddress: UserAddress
+        billingAddress: UserAddress,
     ): Result<CandidateShippingAddress> {
         val cities = userAddressesRepository.getShippedCities(storeId, addresses)
             .getOrElse { return Result.failure(it) }
@@ -144,7 +144,7 @@ class CheckoutAddressesUseCase(
                     CandidateShippingAddress.BillingAddress(billingAddress)
 
                 else -> CandidateShippingAddress.None
-            }
+            },
         )
     }
 
@@ -157,11 +157,11 @@ class CheckoutAddressesUseCase(
 
     private fun buildOtherShippingAddress(
         shippingAddresses: List<UserAddress>,
-        cities: List<City>
+        cities: List<City>,
     ): CandidateShippingAddress.OtherShippingAddress {
         val addresses = CandidateShippingAddress.OtherShippingAddress(
             shippingAddresses.find { it.isMainAddress },
-            shippingAddresses.map { it to isInCities(it, cities) }
+            shippingAddresses.map { it to isInCities(it, cities) },
         )
 
         otherShippingAddress = addresses
@@ -170,7 +170,7 @@ class CheckoutAddressesUseCase(
 
     private fun buildCourbeIsoOtherShippingAddress(
         shippingAddresses: List<UserAddress>,
-        citiesEligibility: List<CityEligibility>
+        citiesEligibility: List<CityEligibility>,
     ): CandidateShippingAddress.OtherShippingAddress {
         val addresses = CandidateShippingAddress.OtherShippingAddress(
             activeAddress = shippingAddresses.find { it.isMainAddress },
@@ -178,7 +178,7 @@ class CheckoutAddressesUseCase(
                 address to (
                     citiesEligibility.firstOrNull { it.id == address.id }?.isEligible ?: false
                     )
-            }
+            },
         )
         otherShippingAddress = addresses
         return addresses
@@ -191,7 +191,7 @@ class CheckoutAddressesUseCase(
     @Suppress("ReturnCount")
     private suspend fun fetchOtherShippingAddress(): Result<CandidateShippingAddress.OtherShippingAddress> {
         val storeId = getStore()?.id ?: return Result.failure(
-            IllegalStateException("A store id should be set at that point")
+            IllegalStateException("A store id should be set at that point"),
         )
 
         val shippingAddresses: List<UserAddress> = kotlin.runCatching {
@@ -201,7 +201,7 @@ class CheckoutAddressesUseCase(
         return if (FeatureFlippingConfig.isCourbeIsoEnabled()) {
             val citiesEligibility = deliveryRepository.getAddressesEligibility(
                 storeId,
-                shippingAddresses.filter { it.addressInfo.latitude != null && it.addressInfo.longitude != null }
+                shippingAddresses.filter { it.addressInfo.latitude != null && it.addressInfo.longitude != null },
             )
                 .getOrElse { return Result.failure(it) }
             Result.success(buildCourbeIsoOtherShippingAddress(shippingAddresses, citiesEligibility))

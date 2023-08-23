@@ -9,6 +9,7 @@ val OrderPlaced.isActive: Boolean
     get() = when (status) {
         OrderPlaced.Status.CANCELED,
         OrderPlaced.Status.DENIED,
-        OrderPlaced.Status.DELIVERED -> false
+        OrderPlaced.Status.DELIVERED,
+        -> false
         else -> true
     }

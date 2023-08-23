@@ -12,16 +12,15 @@ import com.intermarche.moninter.domain.store.storeLocator.data.StoreAutoComplete
 
 class DqePlaceSearchRepository(
     private val geolocationRepository: GeolocationRepository,
-    private val fallbackRepository: StoreSearchAddressRepository
+    private val fallbackRepository: StoreSearchAddressRepository,
 ) : StoreSearchAddressRepository {
 
     private var isDqeInError = false
 
     override suspend fun enhanceAddress(
         baseAddress: StoreAutoCompleteAddress,
-        scope: SupplementScope
-    ):
-        Result<StoreAutoCompleteAddress> = if (isDqeInError) {
+        scope: SupplementScope,
+    ): Result<StoreAutoCompleteAddress> = if (isDqeInError) {
         fallbackRepository.enhanceAddress(baseAddress, scope)
     } else {
         geolocationRepository.getLocationForAddress(baseAddress, scope).recoverCatching { error ->
@@ -34,13 +33,13 @@ class DqePlaceSearchRepository(
         }
     }
 
-    override suspend fun reverseAddressForLocation(position: LatLon):
-        Result<StoreAutoCompleteAddress?> =
+    override suspend fun reverseAddressForLocation(position: LatLon): Result<StoreAutoCompleteAddress?> =
         fallbackRepository.reverseAddressForLocation(position = position)
 }
 
 internal fun Throwable.isDqeServiceInError() = when (this) {
     is BusinessException, is UnavailableServiceException,
-    is BadRequestException, is ServiceNotFoundException -> true
+    is BadRequestException, is ServiceNotFoundException,
+    -> true
     else -> false
 }

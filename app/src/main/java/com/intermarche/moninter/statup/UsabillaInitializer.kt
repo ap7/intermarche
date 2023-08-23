@@ -24,7 +24,7 @@ class UsabillaInitializer : Initializer<StartAppWorker> {
                                 (context.applicationContext as? MonInterApplication)?.isUsabillaInitialized =
                                     true
                             }
-                        }
+                        },
                     )
                     Usabilla.debugEnabled = BuildConfig.DEBUG
                 }

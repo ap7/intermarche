@@ -33,7 +33,7 @@ class AccountCouponsFragment : BaseFragment(), TitledFragment {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         binding =
             DataBindingUtil.inflate(inflater, R.layout.account_coupons_fragment, container, false)

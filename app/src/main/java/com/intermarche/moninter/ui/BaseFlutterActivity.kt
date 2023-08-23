@@ -12,8 +12,8 @@ import com.intermarche.moninter.utils.HighlightUtils
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
-import javax.inject.Inject
 import timber.log.Timber
+import javax.inject.Inject
 
 abstract class BaseFlutterActivity : FlutterFragmentActivity() {
     @Inject
@@ -55,7 +55,7 @@ abstract class BaseFlutterActivity : FlutterFragmentActivity() {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,
-            CHANNEL_ANALYTICS
+            CHANNEL_ANALYTICS,
         ).setMethodCallHandler { call, result ->
             if (call.method == SET_SCREEN_METHOD) {
                 call.argument<String>(SCREEN_NAME_KEY)?.let {

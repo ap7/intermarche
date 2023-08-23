@@ -21,7 +21,7 @@ data class UserQuery(
     @PrimaryKey(autoGenerate = true) @ColumnInfo(name = "id") val id: Long = 0,
     val query: String,
     val accountId: String,
-    val timestamp: Long
+    val timestamp: Long,
 )
 
 @Dao

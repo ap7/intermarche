@@ -26,20 +26,20 @@ class ShippingExtraCostViewModelTest {
         locationExtraCostAmount: Double = 0.0,
         floorType: Int = 0,
         volumeExtraCostAmount: Double = 0.0,
-        volumeExtraCost: Int = 0
+        volumeExtraCost: Int = 0,
     ): ShippingExtraCostViewModel {
         return ShippingExtraCostViewModel(
             deliveryMethodFixture
                 .volumeExtraCostsFixture(
                     hasVolumeExtraCost = hasVolumeExtraCost,
                     volumeExtraCostAmount = volumeExtraCostAmount,
-                    volumeExtraCost = volumeExtraCost
+                    volumeExtraCost = volumeExtraCost,
                 )
                 .housingExtraCostsFixture(
                     hasLocationExtraCost = hasLocationExtraCost,
                     locationExtraCostAmount = locationExtraCostAmount,
-                    floorType = floorType
-                )
+                    floorType = floorType,
+                ),
         )
     }
 
@@ -48,14 +48,18 @@ class ShippingExtraCostViewModelTest {
     fun getLabel_one_criteria_when_no_extra_cost() {
         val viewModel = buildViewModel(
             hasLocationExtraCost = false,
-            hasVolumeExtraCost = false
+            hasVolumeExtraCost = false,
         )
 
         assertEquals(
             viewModel.getLabel(resources),
-            if (BuildConfig.FLAVOR == "fr") """Les frais de livraison varieront en fonction du/des critère(s) suivant(s) :
-• le prix établi par le livreur""" else """A taxa de entrega varia em função do(s) critério(s) seguinte(s):
+            if (BuildConfig.FLAVOR == "fr") {
+                """Les frais de livraison varieront en fonction du/des critère(s) suivant(s) :
+• le prix établi par le livreur"""
+            } else {
+                """A taxa de entrega varia em função do(s) critério(s) seguinte(s):
 • o preço definido pela transportadora"""
+            },
         )
     }
 
@@ -66,16 +70,19 @@ class ShippingExtraCostViewModelTest {
             hasLocationExtraCost = true,
             locationExtraCostAmount = 2.0,
             floorType = 4,
-            hasVolumeExtraCost = false
+            hasVolumeExtraCost = false,
         )
         Truth.assertThat(viewModel.getLabel(resources))
             .isEqualTo(
-                if (BuildConfig.FLAVOR == "fr") """Les frais de livraison varieront en fonction du/des critère(s) suivant(s) :
+                if (BuildConfig.FLAVOR == "fr") {
+                    """Les frais de livraison varieront en fonction du/des critère(s) suivant(s) :
 • le nombre d’étages (plus de 4 étages = +2,00 €)
 • le prix établi par le livreur"""
-                else """A taxa de entrega varia em função do(s) critério(s) seguinte(s):
+                } else {
+                    """A taxa de entrega varia em função do(s) critério(s) seguinte(s):
 • o número de andares (mais de 4 andares = +2,00 €)
 • o preço definido pela transportadora"""
+                },
             )
     }
 
@@ -86,16 +93,20 @@ class ShippingExtraCostViewModelTest {
             hasLocationExtraCost = false,
             hasVolumeExtraCost = true,
             volumeExtraCost = 10,
-            volumeExtraCostAmount = 3.0
+            volumeExtraCostAmount = 3.0,
         )
 
         assertEquals(
             viewModel.getLabel(resources),
-            if (BuildConfig.FLAVOR == "fr") """Les frais de livraison varieront en fonction du/des critère(s) suivant(s) :
+            if (BuildConfig.FLAVOR == "fr") {
+                """Les frais de livraison varieront en fonction du/des critère(s) suivant(s) :
 • la quantité de liquides lourds (+3,00 € tous les 10 litres)
-• le prix établi par le livreur""" else """A taxa de entrega varia em função do(s) critério(s) seguinte(s):
+• le prix établi par le livreur"""
+            } else {
+                """A taxa de entrega varia em função do(s) critério(s) seguinte(s):
 • a quantidade de líquidos pesados (+3,00 € por cada 10 litros)
 • o preço definido pela transportadora"""
+            },
         )
     }
 
@@ -108,18 +119,22 @@ class ShippingExtraCostViewModelTest {
             floorType = 3,
             hasVolumeExtraCost = true,
             volumeExtraCost = 20,
-            volumeExtraCostAmount = 2.0
+            volumeExtraCostAmount = 2.0,
         )
 
         assertEquals(
             viewModel.getLabel(resources),
-            if (BuildConfig.FLAVOR == "fr") """Les frais de livraison varieront en fonction du/des critère(s) suivant(s) :
+            if (BuildConfig.FLAVOR == "fr") {
+                """Les frais de livraison varieront en fonction du/des critère(s) suivant(s) :
 • le nombre d’étages (plus de 3 étages = +5,00 €)
 • la quantité de liquides lourds (+2,00 € tous les 20 litres)
-• le prix établi par le livreur""" else """A taxa de entrega varia em função do(s) critério(s) seguinte(s):
+• le prix établi par le livreur"""
+            } else {
+                """A taxa de entrega varia em função do(s) critério(s) seguinte(s):
 • o número de andares (mais de 3 andares = +5,00 €)
 • a quantidade de líquidos pesados (+2,00 € por cada 20 litros)
 • o preço definido pela transportadora"""
+            },
         )
     }
 }

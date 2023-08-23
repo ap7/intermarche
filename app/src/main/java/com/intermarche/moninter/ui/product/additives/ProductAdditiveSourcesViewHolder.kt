@@ -8,7 +8,7 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 class ProductAdditiveSourcesViewHolder(
     val additiveSource: AdditiveDetailSource,
     override val layout: Int = R.layout.product_additive_explanation_sources,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     fun hasTitle() = additiveSource.title.isNotBlank()

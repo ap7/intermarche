@@ -39,13 +39,13 @@ class FiltersFragment : DialogFragment() {
         } catch (e: DaggerComponentInjector.UninitializedComponent) {
             CrashlyticsExceptionReporter.reportNotFatalException(
                 e,
-                FiltersFragment::class.simpleName
+                FiltersFragment::class.simpleName,
             )
             dismiss()
         } catch (e: Exception) {
             CrashlyticsExceptionReporter.reportNotFatalException(
                 e,
-                FiltersFragment::class.simpleName
+                FiltersFragment::class.simpleName,
             )
             dismiss()
         }
@@ -65,7 +65,7 @@ class FiltersFragment : DialogFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         return ComposeView(requireContext()).apply {
             setContent {
@@ -117,11 +117,11 @@ interface FiltersFragmentListener {
 fun Context.showFilterFragment(
     fragmentManager: FragmentManager,
     filterUseCase: FiltrableProductListUseCase,
-    mode: Mode
+    mode: Mode,
 ) {
     DaggerComponentInjector.initializeFilterComponent(
         filterUseCase,
-        mode
+        mode,
     )
     FiltersFragment().apply {
         show(fragmentManager, FiltersFragment.FRAGMENT_TAG)

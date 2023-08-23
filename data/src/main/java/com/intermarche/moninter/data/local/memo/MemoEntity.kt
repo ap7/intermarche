@@ -10,5 +10,5 @@ data class MemoEntity(
     val value: String,
     val accountId: String,
     val done: Boolean,
-    @PrimaryKey() val timeStamp: Long
+    @PrimaryKey() val timeStamp: Long,
 )

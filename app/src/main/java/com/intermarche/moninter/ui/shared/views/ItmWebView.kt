@@ -18,7 +18,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 fun ItmWebview(
     url: String,
     overrideUrl: String? = null,
-    actionAfterOverride: (String) -> Unit = {}
+    actionAfterOverride: (String) -> Unit = {},
 ) {
     var backEnabled by remember { mutableStateOf(false) }
     var webView: WebView? = null
@@ -28,7 +28,7 @@ fun ItmWebview(
             WebView(it).apply {
                 layoutParams = ViewGroup.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.MATCH_PARENT
+                    ViewGroup.LayoutParams.MATCH_PARENT,
                 )
                 webViewClient = WebViewClient()
                 settings.javaScriptEnabled = true
@@ -49,9 +49,10 @@ fun ItmWebview(
                 loadUrl(url)
                 webView = this
             }
-        }, update = {
-        webView = it
-    }
+        },
+        update = {
+            webView = it
+        },
     )
     BackHandler(enabled = backEnabled) {
         webView?.goBack()

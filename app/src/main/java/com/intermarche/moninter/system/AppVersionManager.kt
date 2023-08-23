@@ -6,7 +6,7 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 
 class AppVersionManager(
     private val repository: AppVersioningRepository,
-    private val applicationInfo: ApplicationInfo
+    private val applicationInfo: ApplicationInfo,
 ) {
 
     suspend fun observeAppVersionInfo(): Result<AppVersionInfos> =
@@ -15,7 +15,7 @@ class AppVersionManager(
                 if (it.status == AppVersionInfos.Status.NOT_FOUND) {
                     CrashlyticsExceptionReporter.reportNotFatalException(
                         Throwable(),
-                        "AppVersionNotFound"
+                        "AppVersionNotFound",
                     )
                 }
             }

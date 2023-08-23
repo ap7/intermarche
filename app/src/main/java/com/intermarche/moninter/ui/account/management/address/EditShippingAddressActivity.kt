@@ -24,8 +24,8 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import javax.inject.Inject
 import kotlinx.coroutines.flow.mapNotNull
+import javax.inject.Inject
 
 class EditShippingAddressActivity : BaseActivity(layoutId = R.layout.generic_compose_view) {
 
@@ -49,17 +49,20 @@ class EditShippingAddressActivity : BaseActivity(layoutId = R.layout.generic_com
                     putExtra(MAIN_ADDRESS_EXTRA, isMainAddress)
                     putExtra(IS_FROM_CHECKOUT, isFromCheckout)
                 }
-            } else AccountEditShippingAddressActivity.createIntent(
-                source,
-                address,
-                isMainAddress ?: false,
-                restrictToCurrentStore
-            )
+            } else {
+                AccountEditShippingAddressActivity.createIntent(
+                    source,
+                    address,
+                    isMainAddress ?: false,
+                    restrictToCurrentStore,
+                )
+            }
         }
     }
 
     @Inject
     lateinit var editShippingAddressViewModelAssets: EditShippingAddressViewModelAsset
+
     @Inject
     lateinit var urlEnvConfig: UrlEnvConfig
 
@@ -68,7 +71,9 @@ class EditShippingAddressActivity : BaseActivity(layoutId = R.layout.generic_com
             editShippingAddressViewModelAssets,
             if (intent.getBooleanExtra(IS_FROM_CHECKOUT, false)) {
                 AddressFreeEntryScope.CHECKOUT
-            } else AddressFreeEntryScope.ACCOUNT
+            } else {
+                AddressFreeEntryScope.ACCOUNT
+            },
         )
     }
 
@@ -83,7 +88,7 @@ class EditShippingAddressActivity : BaseActivity(layoutId = R.layout.generic_com
             } else {
                 viewModel.addressFreeEntryViewModel.onLocationRetrieved(
                     it.getQueryParameter(LATITUDE_QUERY_PARAM).orEmpty(),
-                    it.getQueryParameter(LONGITUDE_QUERY_PARAM).orEmpty()
+                    it.getQueryParameter(LONGITUDE_QUERY_PARAM).orEmpty(),
                 )
             }
         }
@@ -94,7 +99,7 @@ class EditShippingAddressActivity : BaseActivity(layoutId = R.layout.generic_com
 
         viewModel.setInitialState(
             initialAddress = intent.getParcelableExtra(INITIAL_ADDRESS_EXTRA),
-            isActiveAddress = intent.getBooleanExtra(MAIN_ADDRESS_EXTRA, false)
+            isActiveAddress = intent.getBooleanExtra(MAIN_ADDRESS_EXTRA, false),
         )
 
         lifecycleScope.launchWhenStarted {
@@ -116,9 +121,11 @@ class EditShippingAddressActivity : BaseActivity(layoutId = R.layout.generic_com
             if (it is EditShippingAddressViewModel.SingleEvent.ShowError) {
                 SnackBarComposeDataHolder(
                     it.throwable.toCommonErrorString(resources, isWriteOperation = true),
-                    SnackbarDuration.Long
+                    SnackbarDuration.Long,
                 )
-            } else null
+            } else {
+                null
+            }
         }
 
         findViewById<ComposeView>(R.id.compose_view).setContent {
@@ -144,7 +151,7 @@ class EditShippingAddressActivity : BaseActivity(layoutId = R.layout.generic_com
                         onClickAddressInput = ::onClickAddressInput,
                         onClickCloseSuggestions = ::onClickCloseSuggestions,
                         addressFreeEntryViewModel = viewModel.addressFreeEntryViewModel,
-                        onDismissRetrieveLocation = { onDismissRetrieveLocation() }
+                        onDismissRetrieveLocation = { onDismissRetrieveLocation() },
                     )
                 }
             }
@@ -165,12 +172,12 @@ class EditShippingAddressActivity : BaseActivity(layoutId = R.layout.generic_com
             DeliveryMethodsActivity.createIntent(this@EditShippingAddressActivity)
                 .apply {
                     addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
-                }
+                },
         )
     }
 
     private fun handleCourbeIsoRedirection(
-        event: EditShippingAddressViewModel.SingleEvent.RetrieveLocation
+        event: EditShippingAddressViewModel.SingleEvent.RetrieveLocation,
     ) {
         if ((getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager).isNetworkAvailable()) {
             startCourbeIsoGeolocation(event)
@@ -180,15 +187,15 @@ class EditShippingAddressActivity : BaseActivity(layoutId = R.layout.generic_com
     }
 
     private fun startCourbeIsoGeolocation(
-        locationEvent: EditShippingAddressViewModel.SingleEvent.RetrieveLocation
+        locationEvent: EditShippingAddressViewModel.SingleEvent.RetrieveLocation,
     ) {
         openCustomTab(
             url = CourbeIsoHelper.buildCourbeIsoGeolocationMapUri(
                 path = urlEnvConfig.courbeIsoCoordinatesUrl,
                 address = locationEvent.address,
                 zipCode = locationEvent.zipCode,
-                city = locationEvent.city
-            )
+                city = locationEvent.city,
+            ),
         )
     }
 }

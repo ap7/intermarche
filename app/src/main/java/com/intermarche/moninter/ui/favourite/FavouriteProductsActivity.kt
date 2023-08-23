@@ -7,7 +7,7 @@ import android.view.MenuItem
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.ADD_TO_CART_FROM
+import com.intermarche.moninter.analytics.AddToCartFrom
 import com.intermarche.moninter.databinding.FavouriteProductsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.user.StoreStatus
@@ -104,7 +104,7 @@ class FavouriteProductsActivity :
             this,
             product,
             viewModel.getShoppingCartItemQuantity(product),
-            offerId = null
+            offerId = null,
         )
     }
 
@@ -113,7 +113,7 @@ class FavouriteProductsActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?
+        auctionId: String?,
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
         tagManager.tagAddToCart(product, newQuantity, oldQuantity)
@@ -133,7 +133,7 @@ class FavouriteProductsActivity :
         retrieveSignInFragment?.dismiss()
         displaySnackbar(
             messageRes = R.string.signin_email_error_dialog_unknown_msg,
-            duration = Snackbar.LENGTH_LONG
+            duration = Snackbar.LENGTH_LONG,
         )
     }
 
@@ -152,8 +152,8 @@ class FavouriteProductsActivity :
                 RecommendationActivity.createIntent(
                     this@FavouriteProductsActivity,
                     product,
-                    screenName = RecommendationScreenTag.SHOPPING_LIST
-                )
+                    screenName = RecommendationScreenTag.SHOPPING_LIST,
+                ),
             )
         }
 
@@ -162,7 +162,7 @@ class FavouriteProductsActivity :
                 messageRes = R.string.ws_error_delete_usual_product,
                 actionLabelRes = R.string.retry,
                 duration = Snackbar.LENGTH_LONG,
-                snackbarType = SnackbarType.ERROR
+                snackbarType = SnackbarType.ERROR,
             ) { viewModel.headerListViewModel.get()?.onRemoveClicked() }
         }
 
@@ -194,9 +194,9 @@ class FavouriteProductsActivity :
                     viewModel.updateItemQuantity(model.product, quantity)
                 },
                 isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
-                    model.product
+                    model.product,
                 ),
-                from = ADD_TO_CART_FROM.REGULAR_PRODUCTS
+                from = AddToCartFrom.REGULAR_PRODUCTS,
             )
         }
 
@@ -208,13 +208,13 @@ class FavouriteProductsActivity :
             goTo(
                 StoreLocatorActivityResultContract().createIntent(
                     this@FavouriteProductsActivity,
-                    StoreLocatorLauncherParams(StoreType.DRIVE)
-                )
+                    StoreLocatorLauncherParams(StoreType.DRIVE),
+                ),
             )
         }
 
         override fun onShowDetails(
-            productItemViewModel: ProductItemViewModel
+            productItemViewModel: ProductItemViewModel,
         ) {
             startActivity(
                 ProductDetailsActivity.createIntent(
@@ -223,8 +223,10 @@ class FavouriteProductsActivity :
                     FROM_FAVOURITE,
                     quantityTextInitial = if (productItemViewModel.isProductInCart.get()) {
                         productItemViewModel.quantityLabel.get() ?: ""
-                    } else ""
-                )
+                    } else {
+                        ""
+                    },
+                ),
             )
         }
 

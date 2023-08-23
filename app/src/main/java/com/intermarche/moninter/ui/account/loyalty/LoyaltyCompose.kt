@@ -47,52 +47,52 @@ fun VisitLoyaltyItem(selected: Boolean, index: Int) {
             color = ItmColors.loyaltyColor,
             modifier = Modifier
                 .width(43.dp)
-                .height(43.dp)
+                .height(43.dp),
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(4.dp, 0.dp)
+                modifier = Modifier.padding(4.dp, 0.dp),
             ) {
                 Text(
                     text = "$index.",
                     color = ItmColors.white,
                     fontFamily = intermarcheFont,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
                 )
                 Image(
                     painter = painterResource(id = R.drawable.ic_cadis),
                     contentDescription = "",
                     colorFilter = ColorFilter.tint(
                         ItmColors.white,
-                        BlendMode.SrcAtop
+                        BlendMode.SrcAtop,
                     ),
                     modifier = Modifier
                         .width(27.dp)
-                        .height(27.dp)
+                        .height(27.dp),
                 )
             }
         }
     } else {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(4.dp, 0.dp)
+            modifier = Modifier.padding(4.dp, 0.dp),
         ) {
             Text(
                 text = "$index.",
                 color = ItmColors.defaultTextColor,
                 fontFamily = intermarcheFont,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
             )
             Image(
                 painter = painterResource(id = R.drawable.ic_cadis),
                 contentDescription = "",
                 colorFilter = ColorFilter.tint(
                     ItmColors.defaultTextColor,
-                    BlendMode.SrcAtop
+                    BlendMode.SrcAtop,
                 ),
                 modifier = Modifier
                     .width(27.dp)
-                    .height(27.dp)
+                    .height(27.dp),
             )
         }
     }
@@ -104,7 +104,7 @@ fun VisitLoyaltyCounter(visitInProgress: Int, totalVisitToBonus: Int) {
         modifier = Modifier
             .fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(16.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
 
     ) {
         items(totalVisitToBonus) { index ->
@@ -121,7 +121,7 @@ fun DiscountLoyalty(discount: Int, onClick: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth(),
         elevation = 0.dp,
-        onClick = onClick
+        onClick = onClick,
     ) {
         ConstraintLayout(Modifier.fillMaxWidth().wrapContentHeight()) {
             val (row, image) = createRefs()
@@ -134,14 +134,14 @@ fun DiscountLoyalty(discount: Int, onClick: () -> Unit) {
                     start.linkTo(row.start)
                     bottom.linkTo(row.bottom)
                 },
-                contentScale = ContentScale.FillWidth
+                contentScale = ContentScale.FillWidth,
             )
             Row(
                 modifier = Modifier
                     .constrainAs(row) {
                         parent
                     }
-                    .padding(16.dp)
+                    .padding(16.dp),
             ) {
                 Row(modifier = Modifier.align(Alignment.CenterVertically)) {
                     Text(
@@ -149,7 +149,7 @@ fun DiscountLoyalty(discount: Int, onClick: () -> Unit) {
                         fontFamily = intermarcheFont,
                         fontWeight = FontWeight.Bold,
                         fontSize = 55.sp,
-                        color = ItmColors.defaultTextColor
+                        color = ItmColors.defaultTextColor,
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
@@ -158,7 +158,7 @@ fun DiscountLoyalty(discount: Int, onClick: () -> Unit) {
                         fontWeight = FontWeight.Bold,
                         fontSize = 13.sp,
                         color = ItmColors.defaultTextColor,
-                        modifier = Modifier.align(Alignment.CenterVertically)
+                        modifier = Modifier.align(Alignment.CenterVertically),
                     )
                 }
                 Spacer(modifier = Modifier.width(16.dp))
@@ -166,17 +166,17 @@ fun DiscountLoyalty(discount: Int, onClick: () -> Unit) {
                     Text(
                         text = stringResource(id = R.string.loyalty_discounts_contents_optim_fid),
                         color = ItmColors.defaultTextColor,
-                        fontSize = 13.sp
+                        fontSize = 13.sp,
                     )
                     Text(
                         text = stringResource(
-                            id = R.string.loyalty_discounts_contents_optim_fid_desc
+                            id = R.string.loyalty_discounts_contents_optim_fid_desc,
                         ),
                         fontFamily = opensansFont,
                         fontWeight = FontWeight.Normal,
                         color = ItmColors.defaultTextColor,
                         fontSize = 10.sp,
-                        fontStyle = FontStyle.Italic
+                        fontStyle = FontStyle.Italic,
                     )
                     Text(
                         text = stringResource(id = R.string.loyalty_visits_show_more),
@@ -186,7 +186,7 @@ fun DiscountLoyalty(discount: Int, onClick: () -> Unit) {
                         fontSize = 12.sp,
                         modifier = Modifier
                             .align(Alignment.End)
-                            .padding(top = 10.dp)
+                            .padding(top = 10.dp),
                     )
                 }
             }
@@ -205,10 +205,10 @@ fun getLoyaltyMessageByVisitRemaining(remainingVisit: Int, color: Color): Annota
                     SpanStyle(
                         color = color,
                         fontFamily = opensansFont,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
                     ),
                     start = 8,
-                    end = 54
+                    end = 54,
                 )
             }
         }
@@ -221,17 +221,17 @@ fun getLoyaltyMessageByVisitRemaining(remainingVisit: Int, color: Color): Annota
                     SpanStyle(
                         color = color,
                         fontFamily = opensansFont,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
                     ),
                     start = 14,
-                    end = 78
+                    end = 78,
                 )
             }
         }
         else -> {
             val text = stringResource(
                 R.string.home_loyalty_desc_remaining_more_then_one_visit_optim_fid_compose,
-                remainingVisit
+                remainingVisit,
             )
             buildAnnotatedString {
                 append(text)
@@ -239,10 +239,10 @@ fun getLoyaltyMessageByVisitRemaining(remainingVisit: Int, color: Color): Annota
                     SpanStyle(
                         color = color,
                         fontFamily = opensansFont,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
                     ),
                     start = 0,
-                    end = 27
+                    end = 27,
                 )
             }
         }

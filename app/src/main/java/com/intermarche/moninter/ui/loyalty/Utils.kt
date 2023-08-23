@@ -22,9 +22,9 @@ fun LoyaltyState.LoyaltyBalance.mapToUiState(): LoyaltyBalanceUiState {
             LoyaltyBalanceUiState(
                 description = getStringI18N(
                     R.string.available_balance_channel,
-                    this.loyaltyChannel.getLoyaltyChanelString()
+                    this.loyaltyChannel.getLoyaltyChanelString(),
                 ),
-                balance = this.value.formatPriceFromDecimals()
+                balance = this.value.formatPriceFromDecimals(),
             )
         }
         is LoyaltyState.LoyaltyBalance.Deferred -> {
@@ -34,8 +34,8 @@ fun LoyaltyState.LoyaltyBalance.mapToUiState(): LoyaltyBalanceUiState {
                     R.string.deffred_loyalty_balance,
                     this.loyaltyChannel.getLoyaltyChanelString(),
                     DateFormatter.format(this.startDate),
-                    DateFormatter.format(this.endDate)
-                )
+                    DateFormatter.format(this.endDate),
+                ),
             )
         }
         is LoyaltyState.LoyaltyBalance.Pending -> LoyaltyBalanceUiState(
@@ -44,7 +44,7 @@ fun LoyaltyState.LoyaltyBalance.mapToUiState(): LoyaltyBalanceUiState {
                 R.string.pending_loyalty_balance,
                 this.loyaltyChannel.getLoyaltyChanelString(),
                 DateFormatter.format(this.startDate),
-            )
+            ),
         )
     }
 }
@@ -52,7 +52,7 @@ fun LoyaltyState.LoyaltyBalance.mapToUiState(): LoyaltyBalanceUiState {
 fun LoyaltyState.Infos.mapToPortugalUiState(): LoyaltyPortugalUiState {
     val mainBalanceUiState = LoyaltyBalanceUiState(
         getStringI18N(R.string.available_balance_loyalty),
-        this.balance.formatPriceFromDecimals()
+        this.balance.formatPriceFromDecimals(),
     )
     val loyaltyBalancesUiState = this.balanceList.map {
         it.mapToUiState()

@@ -26,7 +26,7 @@ open class BenefitView : LinearLayout {
     constructor(context: Context, attrs: AttributeSet?, defStyleAttr: Int) : super(
         context,
         attrs,
-        defStyleAttr
+        defStyleAttr,
     )
 
     private val leftView by bindView<TextView>(R.id.benefit_left)
@@ -76,7 +76,7 @@ open class BenefitView : LinearLayout {
 class BindableBenefitView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
-    defStyleAttr: Int = 0
+    defStyleAttr: Int = 0,
 ) : BenefitView(context, attrs, defStyleAttr) {
 
     init {
@@ -95,7 +95,7 @@ class BindableBenefitView @JvmOverloads constructor(
             rightText = resources.getString(R.string.benefit_immediate_reduction_text)
                 .toSpannable(),
             leftTextWidth = resources.getDimension(R.dimen.benefit_text_left_width_immediate_reduction)
-                .toInt()
+                .toInt(),
         )
         bindBenefit(discountBenefit)
     }

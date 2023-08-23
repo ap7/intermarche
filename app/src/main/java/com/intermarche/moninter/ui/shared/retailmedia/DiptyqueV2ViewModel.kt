@@ -23,7 +23,7 @@ class DiptyqueV2ViewModel(
     tagManager: TagManager,
     productListener: FavouriteProductsViewModel.ProductRegularListener?,
     override val layout: Int = R.layout.diptyque_v2_layout,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel, DiptyqueViewModel,
     SliderProductsRetailMedia(
         format = diptyqueV2,
@@ -33,7 +33,7 @@ class DiptyqueV2ViewModel(
         productListener = productListener,
         tagManager = tagManager,
         fromCalled = RetailMediaFromCalled.HOME,
-        androidResources = androidResources
+        androidResources = androidResources,
     ) {
 
     val pageChangeListener = object : ViewPager2.OnPageChangeCallback() {
@@ -41,7 +41,7 @@ class DiptyqueV2ViewModel(
         override fun onPageScrolled(
             position: Int,
             positionOffset: Float,
-            positionOffsetPixels: Int
+            positionOffsetPixels: Int,
         ) {
             // Nothing to DO
         }

@@ -46,7 +46,7 @@ fun MapViewContainer(
     longitude: Double,
     content: StoreMapUiContent,
     onZoneSearchRequest: (StoreLocatorQuery.ZonedSearch) -> Unit,
-    onPinClickListener: (StoreMapPin) -> Unit
+    onPinClickListener: (StoreMapPin) -> Unit,
 ) {
     val cameraPosition = remember(latitude, longitude) {
         LatLng(latitude, longitude)
@@ -80,7 +80,7 @@ fun MapViewContainer(
             googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(cameraPosition, DEFAULT_ZOOM))
         } else {
             googleMap.moveCamera(
-                CameraUpdateFactory.newLatLngBounds(content.preferredMapBounds, mapBoundsPadding)
+                CameraUpdateFactory.newLatLngBounds(content.preferredMapBounds, mapBoundsPadding),
             )
         }
         if (clusterManager == null) {
@@ -99,7 +99,7 @@ fun MapViewContainer(
         if (shouldShowZoneSearchButton) {
             MapZoneSearchCompose(
                 Modifier.defaultMinSize(32.dp)
-                    .align(Alignment.TopCenter)
+                    .align(Alignment.TopCenter),
             ) {
                 clusterManager?.getCurrentZonedSearch()?.let {
                     onZoneSearchRequest.invoke(it)
@@ -126,17 +126,17 @@ private fun MapZoneSearchCompose(modifier: Modifier, onClick: () -> Unit) {
         onClick = onClick,
         colors = ButtonDefaults.outlinedButtonColors(
             containerColor = ItmColors.white,
-            contentColor = ItmColors.defaultTextColor
+            contentColor = ItmColors.defaultTextColor,
         ),
         border = BorderStroke(1.dp, ItmColors.defaultTextColor),
-        shape = RoundedCornerShape(8.dp)
+        shape = RoundedCornerShape(8.dp),
     ) {
         Text(
             style = ItmTextStyles.contentSB,
             text = toAnnotatedString(
-                labelRes = R.string.store_locator_map_zone_search_button_label
+                labelRes = R.string.store_locator_map_zone_search_button_label,
             ),
-            color = ItmColors.defaultTextColor
+            color = ItmColors.defaultTextColor,
         )
     }
 }

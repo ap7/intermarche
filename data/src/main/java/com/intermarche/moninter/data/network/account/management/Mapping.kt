@@ -35,7 +35,7 @@ import timber.log.Timber
 
 internal fun NewAccountJson.toDomain(
     genders: List<Account.Gender>,
-    countries: List<Country>
+    countries: List<Country>,
 ): Account {
     val corporationLocal = companyName?.let { name ->
         val id = nif ?: siren
@@ -58,7 +58,7 @@ internal fun NewAccountJson.toDomain(
                 country!!,
                 address.building,
                 address.sublocality,
-                address.floorNumber?.toFloor()
+                address.floorNumber?.toFloor(),
             )
         } else {
             null
@@ -93,7 +93,7 @@ internal fun NewAccountJson.toDomain(
         },
         nif = nif,
         type = profileType,
-        verifiedClient = verifiedClient ?: false
+        verifiedClient = verifiedClient ?: false,
     )
 }
 
@@ -102,7 +102,7 @@ private fun isAccountAddressValid(address: NewAccountJson.NewAddressJson, countr
         country != null
 
 internal fun AccountRequest.toNewAccountJson(
-    localStoreId: String? = null
+    localStoreId: String? = null,
 ) = NewAccountJson(
     storeId = localStoreId ?: storeId,
     profileType = isPro?.let { if (it) Account.ProfileType.LEGAL else Account.ProfileType.NATURAL },
@@ -119,7 +119,7 @@ internal fun AccountRequest.toNewAccountJson(
     loyaltyCard = prepareLoyaltyCardJson(),
     optins = prepareOptinsJson(),
     optouts = prepareOptoutsJson(),
-    accountAddress = prepareNewAddressJson()
+    accountAddress = prepareNewAddressJson(),
 )
 
 internal fun AccountRequest.prepareLoyaltyCardJson() =
@@ -127,7 +127,7 @@ internal fun AccountRequest.prepareLoyaltyCardJson() =
         NewAccountJson.LoyaltyCardJson(
             cardNumber = loyaltyCardNumber,
             type = null,
-            status = loyaltyCardStatus
+            status = loyaltyCardStatus,
         )
     } else {
         null
@@ -149,7 +149,7 @@ internal fun AccountRequest.prepareOptinsJson() =
             smsPartners = optins?.smsPartner,
             emailPartners = optins?.emailPartner,
             prefSES = optins?.smartConso,
-            mail = optins?.mail
+            mail = optins?.mail,
         )
     } else {
         null
@@ -165,7 +165,7 @@ internal fun AccountRequest.prepareOptoutsJson() =
         NewAccountJson.OptoutsJson(
             commercialRequest = optouts?.communications,
             webNavigation = optouts?.navigation,
-            digitalCrm = optouts?.cibling
+            digitalCrm = optouts?.cibling,
         )
     } else {
         null
@@ -192,7 +192,7 @@ internal fun AccountRequest.prepareNewAddressJson() =
             city = city,
             country = country?.code,
             postalCode = postCode,
-            floorNumber = floor?.serverValueInt
+            floorNumber = floor?.serverValueInt,
         )
     } else {
         null
@@ -227,26 +227,26 @@ internal fun AccountRequest.toJson() = AccountJson(
             smsItm?.let { AccountJson.OptinJson(OPTIN_SMS_ITM, it) },
             emailPartner?.let { AccountJson.OptinJson(OPTIN_EMAIL_PARTNER, it) },
             smsPartner?.let { AccountJson.OptinJson(OPTIN_SMS_PARTNER, it) },
-            smartConso?.let { AccountJson.OptinJson(OPTIN_SMART_CONSO, it) }
+            smartConso?.let { AccountJson.OptinJson(OPTIN_SMART_CONSO, it) },
         )
     },
     optOuts = optouts?.run {
         listOfNotNull(
             communications?.let { AccountJson.OptoutJson(OPTOUT_COMMUNICATIONS, it) },
             navigation?.let { AccountJson.OptoutJson(OPTOUT_NAVIGATION, it) },
-            cibling?.let { AccountJson.OptoutJson(OPTOUT_CIBLING, it) }
+            cibling?.let { AccountJson.OptoutJson(OPTOUT_CIBLING, it) },
         )
     },
     corporation = corporation?.let {
         if (BuildConfig.FLAVOR == "pt") {
             AccountJson.CorporationJson(
                 companyName = it.companyName,
-                nif = it.companyId
+                nif = it.companyId,
             )
         } else {
             AccountJson.CorporationJson(
                 companyName = it.companyName,
-                siren = it.companyId
+                siren = it.companyId,
             )
         }
     },
@@ -263,7 +263,7 @@ internal fun AccountRequest.toJson() = AccountJson(
     activateCard = activeCard,
     cgus = listOfTos?.map { it.toJson() } ?: emptyList(),
     nif = nif,
-    addressValidationStatus = 4
+    addressValidationStatus = 4,
 )
 
 internal fun AccountRequest.toAccountCreationRequestJson() = AccountCreationRequestJson(
@@ -280,11 +280,11 @@ internal fun AccountRequest.toAccountCreationRequestJson() = AccountCreationRequ
         businessName = corporation?.companyName,
         loyaltyCardId = loyaltyCardNumber,
         createLoyaltyCard = isCreatingLoyaltyCard,
-        nif = if (isPtFlavor()) corporation?.companyId ?: nif else null
+        nif = if (isPtFlavor()) corporation?.companyId ?: nif else null,
     ),
     credentials = CredentialsJson(
         email = email,
-        password = password
+        password = password,
     ),
     contact = ContactJson(
         phoneNumber = phone,
@@ -296,8 +296,8 @@ internal fun AccountRequest.toAccountCreationRequestJson() = AccountCreationRequ
             sublocality = sublocality,
             city = city,
             country = country?.code,
-            postalCode = postCode
-        )
+            postalCode = postCode,
+        ),
     ),
     optins = NewAccountJson.OptinsJson(
         smsItm = optins?.smsItm,
@@ -305,13 +305,13 @@ internal fun AccountRequest.toAccountCreationRequestJson() = AccountCreationRequ
         smsPartners = optins?.smsPartner,
         emailPartners = optins?.emailPartner,
         prefSES = optins?.smartConso,
-        mail = optins?.mail
+        mail = optins?.mail,
     ),
     optouts = NewAccountJson.OptoutsJson(
         commercialRequest = optouts?.communications,
         webNavigation = optouts?.navigation,
-        digitalCrm = optouts?.cibling
-    )
+        digitalCrm = optouts?.cibling,
+    ),
 )
 
 private val Floor.serverValue: String
@@ -388,7 +388,7 @@ internal fun List<NewAccountJson.NewAddressJson>.toUserAddresses(countries: List
         billingAddresses = filter { it.type == NewAccountJson.AddressType.BILLING }
             .map { it.toUserAddress(countryPerCode) },
         shippingAddresses = filter { it.type == NewAccountJson.AddressType.DELIVERY }
-            .map { it.toUserAddress(countryPerCode) }
+            .map { it.toUserAddress(countryPerCode) },
     )
 }
 
@@ -412,9 +412,9 @@ fun NewAccountJson.NewAddressJson.toUserAddress(countries: Map<String, Country>)
             adviceForDeliveryMan = deliveryNote,
             isValid = validity?.let { it.valid || it.ignore } ?: false,
             latitude = validity?.coordinates?.latitude,
-            longitude = validity?.coordinates?.longitude
+            longitude = validity?.coordinates?.longitude,
         ),
-        userInfo = UserInfo(firstName.orEmpty(), lastName.orEmpty(), mobilePhoneNumber, phoneNumber)
+        userInfo = UserInfo(firstName.orEmpty(), lastName.orEmpty(), mobilePhoneNumber, phoneNumber),
     )
 
 internal fun UserAddressJson.asUserAddress(countries: Map<String, Country>): UserAddress =
@@ -437,9 +437,9 @@ internal fun UserAddressJson.asUserAddress(countries: Map<String, Country>): Use
             hasElevator = hasElevator ?: false,
             digiCode = digiCode,
             adviceForDeliveryMan = adviceForDeliveryMan,
-            isValid = validity?.let { it.valid || it.ignore } ?: false
+            isValid = validity?.let { it.valid || it.ignore } ?: false,
         ),
-        userInfo = UserInfo(firstName ?: "", lastName ?: "", mobilePhoneNumber, homePhoneNumber)
+        userInfo = UserInfo(firstName ?: "", lastName ?: "", mobilePhoneNumber, homePhoneNumber),
     )
 
 internal fun UserAddressJson.toBillingAddress(countries: Map<String, Country>) = BillingAddress(
@@ -450,7 +450,7 @@ internal fun UserAddressJson.toBillingAddress(countries: Map<String, Country>) =
     country = countryCode.toCountry(countries),
     building = address2,
     sublocality = address4,
-    floor = address1?.toFloor()
+    floor = address1?.toFloor(),
 )
 
 internal fun UserAddress.toAddressJson(isUpdate: Boolean = false) = NewAccountJson.NewAddressJson(
@@ -477,7 +477,7 @@ internal fun UserAddress.toAddressJson(isUpdate: Boolean = false) = NewAccountJs
         NewAccountJson.AddressCoordinatesJson(addressInfo.latitude, addressInfo.longitude)
     } else {
         null
-    }
+    },
 )
 
 internal fun BillingAddress.toAddressJson() = NewAccountJson.NewAddressJson(
@@ -489,14 +489,14 @@ internal fun BillingAddress.toAddressJson() = NewAccountJson.NewAddressJson(
     building = building,
     sublocality = sublocality,
     city = city,
-    country = country.code
+    country = country.code,
 )
 
 private fun String?.toCountry(countries: Map<String, Country>): Country =
     countries[this]
         ?: Country(
             this.orEmpty(),
-            this.orEmpty()
+            this.orEmpty(),
         ).also { Timber.w("Unknown country with code $this") }
 
 internal fun NewAccountJson.OptinsJson.toOptIns() =
@@ -510,13 +510,13 @@ internal fun NewAccountJson.OptinsJson.toOptIns() =
         smsItm = smsItm,
         emailPartner = emailPartners,
         smsPartner = smsPartners,
-        smartConso = prefSES
+        smartConso = prefSES,
     )
 
 internal fun NewAccountJson.OptoutsJson.toOptouts() = Account.OptOuts(
     communications = commercialRequest,
     navigation = webNavigation,
-    cibling = digitalCrm
+    cibling = digitalCrm,
 )
 
 private const val STATUS_CARD_ON_GOING = 1

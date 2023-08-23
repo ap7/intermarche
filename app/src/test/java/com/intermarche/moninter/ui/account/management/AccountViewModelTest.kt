@@ -49,7 +49,7 @@ class AccountViewModelTest {
             mock(),
             mock(),
             adsFactory,
-            mock()
+            mock(),
         )
     }
 
@@ -59,8 +59,8 @@ class AccountViewModelTest {
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
                 storeStatusNotPresent,
-                storeStatusPresent
-            )
+                storeStatusPresent,
+            ),
         )
 
         // When

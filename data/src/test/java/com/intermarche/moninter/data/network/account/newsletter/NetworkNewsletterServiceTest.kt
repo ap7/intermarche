@@ -47,12 +47,12 @@ class NetworkNewsletterServiceTest {
     fun should_get_empty_optins_when_service_answers_empty_and_local_has_nothing() {
         // Given
         given(onlinePreferences.getAuthProfile()).willReturn(
-            AuthProfile("accountId")
+            AuthProfile("accountId"),
         )
         given(accountApi.getNewsletterOptions(eq("accountId"))).willReturn(
             Single.just(
-                NewsletterOptionsJson(emptyList())
-            )
+                NewsletterOptionsJson(emptyList()),
+            ),
         )
 
         // When
@@ -104,31 +104,31 @@ class NetworkNewsletterServiceTest {
                         NewsletterSubscriptionJson(
                             false,
                             "promo",
-                            "1"
+                            "1",
                         ), // Actualités et promotions Intermarché
                         NewsletterSubscriptionJson(
                             true,
                             "driveInfo",
-                            "3"
+                            "3",
                         ), // Actualités et offres de votre Drive Intermarché
                         NewsletterSubscriptionJson(
                             true,
                             "code 9",
-                            "9"
+                            "9",
                         ), // Actualités de votre magasin
                         NewsletterSubscriptionJson(
                             false,
                             "code 10",
-                            "10"
+                            "10",
                         ), // Actualité Intermarché Shopping
                         NewsletterSubscriptionJson(
                             false,
                             "fid",
-                            "2"
-                        ) // Actualités de la carte de Fidelité Intermarché
-                    )
-                )
-            )
+                            "2",
+                        ), // Actualités de la carte de Fidelité Intermarché
+                    ),
+                ),
+            ),
         )
 
         // When
@@ -143,7 +143,7 @@ class NetworkNewsletterServiceTest {
             driveInfo = driveInfo,
             promo = promo,
             fid = voucher,
-            storeNews = storeNews
+            storeNews = storeNews,
         )
 
         test.assertValueCount(1)
@@ -167,8 +167,8 @@ class NetworkNewsletterServiceTest {
         given(
             accountApi.updateNewsletterOptions(
                 eq("accountId"),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(Completable.complete())
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
@@ -187,7 +187,7 @@ class NetworkNewsletterServiceTest {
                 opt.subscriptions.any { it.optionCode == "1" && it.isActive == true } &&
                     opt.subscriptions.any { it.optionCode == "2" && it.isActive == true } &&
                     opt.subscriptions.any { it.optionCode == "3" && it.isActive == true }
-            }
+            },
         )
 
         verify(localStorage).localOptions = eq(options)
@@ -200,8 +200,8 @@ class NetworkNewsletterServiceTest {
         given(
             accountApi.updateNewsletterOptions(
                 eq("accountId"),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(Completable.error(RuntimeException("Test error")))
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)

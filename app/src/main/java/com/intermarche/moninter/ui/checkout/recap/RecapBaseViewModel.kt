@@ -16,7 +16,7 @@ import kotlinx.coroutines.withContext
 
 abstract class RecapBaseViewModel(
     protected val totalCommandUseCase: TotalCommandUseCase,
-    protected val backgroundDispatcher: CoroutineDispatcher
+    protected val backgroundDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
     protected val stateMutable = MutableStateFlow(
         CheckoutFooterUiState(
@@ -24,8 +24,8 @@ abstract class RecapBaseViewModel(
             onClick = {
                 saveRecap()
                 actionNext.pushEvent(Unit)
-            }
-        )
+            },
+        ),
     )
     val state: StateFlow<CheckoutFooterUiState> = stateMutable
 

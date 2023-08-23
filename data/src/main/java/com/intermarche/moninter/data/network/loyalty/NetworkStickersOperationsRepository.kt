@@ -9,7 +9,7 @@ import io.reactivex.Single
 
 class NetworkStickersOperationsRepository(
     private val loyaltyApi: LoyaltyApi,
-    private val cache: Cache<List<StickersOperation>>
+    private val cache: Cache<List<StickersOperation>>,
 ) : StickersOperationsRepository {
 
     companion object {
@@ -34,14 +34,16 @@ class NetworkStickersOperationsRepository(
         senderCardNumber: String,
         recipientCardNumber: String,
         stickersQty: Int,
-        recipientOptIn: Boolean
+        recipientOptIn: Boolean,
     ): Completable {
         return loyaltyApi.shareStickers(
             operationCode,
             createShareStickersRequest(
                 senderCardNumber,
-                recipientCardNumber, stickersQty, recipientOptIn
-            )
+                recipientCardNumber,
+                stickersQty,
+                recipientOptIn,
+            ),
         )
     }
 }

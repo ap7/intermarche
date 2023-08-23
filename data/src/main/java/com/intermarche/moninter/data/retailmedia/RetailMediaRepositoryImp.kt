@@ -16,7 +16,7 @@ class RetailMediaRepositoryImp(
     private val xanderApi: XanderApi,
     private val gson: Gson,
     private val okHttpClient: OkHttpClient,
-    private val uniqueIdGenerator: UniqueIdGenerator
+    private val uniqueIdGenerator: UniqueIdGenerator,
 ) : RetailMediaRepository {
     companion object {
         const val TAG_SRC_DEBUG = "11442321"
@@ -66,7 +66,7 @@ class RetailMediaRepositoryImp(
                                         null
                                     } else {
                                         clickTrackerLinks.toList()
-                                    }
+                                    },
                                 )
                             }
                     }
@@ -83,24 +83,24 @@ class RetailMediaRepositoryImp(
         orderId: String,
         orderAmount: Double,
         items: List<ShoppingCart.Item>,
-        userAdId: String
+        userAdId: String,
     ): Completable {
         val request = Request.Builder().url(
             "https://ad.doubleclick.net/ddm/activity/src=${if (isDebug) TAG_SRC_DEBUG else TAG_SRC_RELEASE};type=consu0;cat=itmap0;qty=1;cost=$orderAmount;u1=${
-            items.joinToString(
-                SEPARATOR_TAG
-            ) { it.product.idProduit }
+                items.joinToString(
+                    SEPARATOR_TAG,
+                ) { it.product.idProduit }
             };u2=${
-            items.map { it.quantityIncrementCount }.joinToString(SEPARATOR_TAG)
+                items.map { it.quantityIncrementCount }.joinToString(SEPARATOR_TAG)
             };u3=${items.joinToString(SEPARATOR_TAG) { it.product.price.toString() }};u4=${
-            items.map { it.product.brand }.joinToString(SEPARATOR_TAG)
+                items.map { it.product.brand }.joinToString(SEPARATOR_TAG)
             };u5=${
-            items.joinToString(SEPARATOR_TAG) { it.product.label }
+                items.joinToString(SEPARATOR_TAG) { it.product.label }
             };u6=${
-            items.sumOf { it.price }
+                items.sumOf { it.price }
             };u7=${
-            items.sumOf { it.quantityIncrementCount }
-            };dc_lat=0;dc_rdid=$userAdId;tag_for_child_directed_treatment=0;tfua=;npa=;gdpr=;gdpr_consent=;ord=$orderId"
+                items.sumOf { it.quantityIncrementCount }
+            };dc_lat=0;dc_rdid=$userAdId;tag_for_child_directed_treatment=0;tfua=;npa=;gdpr=;gdpr_consent=;ord=$orderId",
         ).build()
         return Completable.fromCallable {
             okHttpClient.newCall(request).execute()
@@ -113,8 +113,8 @@ class RetailMediaRepositoryImp(
                 url.replace("dc_lat=;", "dc_lat=0;")
                     .replace(
                         "tag_for_child_directed_treatment=;",
-                        "tag_for_child_directed_treatment=0;"
-                    )
+                        "tag_for_child_directed_treatment=0;",
+                    ),
             ).build()
             okHttpClient.newCall(request).execute()
         }

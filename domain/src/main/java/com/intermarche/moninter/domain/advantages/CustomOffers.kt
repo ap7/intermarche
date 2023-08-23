@@ -19,7 +19,7 @@ data class CustomOfferResponse(
     val currentPage: Long,
     val numberOfElements: Long,
     val totalPages: Long,
-    val offers: List<CustomOffer>
+    val offers: List<CustomOffer>,
 ) : Parcelable
 
 @Parcelize
@@ -34,7 +34,7 @@ data class CustomOffer(
     val discount: CustomOfferDiscount,
     val products: List<CustomOfferProduct>,
     val image: String,
-    var favorite: Boolean
+    var favorite: Boolean,
 ) : Parcelable
 
 @Parcelize
@@ -43,7 +43,7 @@ data class CustomOfferDiscount(
     val type: CustomOfferType,
     val unit: CustomOfferUnit,
     val value: Double,
-    val minimumNumberProduct: Long
+    val minimumNumberProduct: Long,
 ) : Parcelable
 
 @Parcelize
@@ -52,19 +52,19 @@ data class CustomOfferProduct(
     val ean: String,
     val category: String?,
     val brand: String?,
-    val department: String?
+    val department: String?,
 ) : Parcelable
 
 @Keep
 enum class CustomOfferType {
     IMMEDIATE,
-    LOYALTY
+    LOYALTY,
 }
 
 @Keep
 enum class CustomOfferUnit {
     PERCENT,
-    CURRENCY
+    CURRENCY,
 }
 
 fun CustomOfferDiscount.isFreeBundle() = getFreeBundleQty() > 0.0
@@ -86,7 +86,7 @@ fun CustomOfferDiscount.toBenefit(): Benefit {
                 value = value,
                 amount = 0.0,
                 maxAllowedCount = null,
-                expirationDate = null
+                expirationDate = null,
             )
         } else {
             LoyaltyCardBenefit(
@@ -94,7 +94,7 @@ fun CustomOfferDiscount.toBenefit(): Benefit {
                 value = value,
                 amount = 0.0,
                 maxAllowedCount = null,
-                expirationDate = null
+                expirationDate = null,
             )
         }
     } else {
@@ -105,7 +105,7 @@ fun CustomOfferDiscount.toBenefit(): Benefit {
                 amount = getFreeBundleQty(),
                 bundleSize = minimumNumberProduct.toInt(),
                 maxAllowedCount = null,
-                expirationDate = null
+                expirationDate = null,
             )
         } else {
             BundleDiscount(
@@ -114,7 +114,7 @@ fun CustomOfferDiscount.toBenefit(): Benefit {
                 amount = 0.0,
                 bundleSize = minimumNumberProduct.toInt(),
                 maxAllowedCount = null,
-                expirationDate = null
+                expirationDate = null,
             )
         }
     }
@@ -125,6 +125,9 @@ fun CustomOfferUnit.toBenefitType(): BenefitType {
 }
 
 fun CustomOfferUnit.toBenefitBundleType(): BundleDiscount.Type {
-    return if (this == CustomOfferUnit.PERCENT) BundleDiscount.Type.PERCENTAGE
-    else BundleDiscount.Type.AMOUNT
+    return if (this == CustomOfferUnit.PERCENT) {
+        BundleDiscount.Type.PERCENTAGE
+    } else {
+        BundleDiscount.Type.AMOUNT
+    }
 }

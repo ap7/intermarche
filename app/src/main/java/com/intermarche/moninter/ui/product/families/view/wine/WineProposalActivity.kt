@@ -17,11 +17,11 @@ import com.intermarche.moninter.ui.wine.WinePartnerProvider
 import com.intermarche.moninter.ui.wine.WineShelfItem
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class WineProposalActivity :
     BaseShoppingCartToolbarActivity(layoutId = R.layout.product_wine_proposal_activity) {
@@ -50,7 +50,7 @@ class WineProposalActivity :
             IntentCompat.getParcelableExtra(
                 intent,
                 WINE_CONFIG_NAME_EXTRA_KEY,
-                WineShelfItem::class.java
+                WineShelfItem::class.java,
             )
         } else {
             null
@@ -67,7 +67,7 @@ class WineProposalActivity :
                 override fun handleOnBackPressed() {
                     handleBackPressed()
                 }
-            }
+            },
         )
 
         lifecycleScope.launch(Dispatchers.IO) {

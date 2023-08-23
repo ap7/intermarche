@@ -11,7 +11,7 @@ class FilterModule {
     @Provides
     fun provideFiltersViewModelFactory(
         mode: Mode,
-        filtrableProductListUseCase: FiltrableProductListUseCase
+        filtrableProductListUseCase: FiltrableProductListUseCase,
     ): FiltersViewModelFactory {
         return FiltersViewModelFactory(filtrableProductListUseCase, mode)
     }

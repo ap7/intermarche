@@ -10,12 +10,12 @@ val userAddressFixture = UserAddress(
         mainAddress = "Adress",
         country = Account.Country("FRA", "France"),
         cityName = "Paris",
-        zipCode = "75001"
+        zipCode = "75001",
     ),
     userInfo = UserInfo(
         firstName = "Marcel",
-        lastName = "Michu"
-    )
+        lastName = "Michu",
+    ),
 )
 
 fun UserAddress.fixtureInvalid() = copy(addressInfo = addressInfo.copy(isValid = false))

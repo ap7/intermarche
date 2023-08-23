@@ -23,10 +23,10 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.showDatePicker
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.util.Locale
-import javax.inject.Inject
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import java.util.Locale
+import javax.inject.Inject
 
 class AccountProfileActivity : BaseActivity(R.layout.account_profile_activity) {
 
@@ -87,11 +87,13 @@ class AccountProfileActivity : BaseActivity(R.layout.account_profile_activity) {
     }
 
     private fun initDisplay() {
-
         val rootView = findViewById<View>(R.id.account_profil_container).apply {
             inflateStub<View>(
-                if (viewModel.form.isProfessionnal) R.id.account_profil_pro_stub
-                else R.id.account_profil_individual_stub
+                if (viewModel.form.isProfessionnal) {
+                    R.id.account_profil_pro_stub
+                } else {
+                    R.id.account_profil_individual_stub
+                },
             )
         }
 
@@ -102,7 +104,7 @@ class AccountProfileActivity : BaseActivity(R.layout.account_profile_activity) {
                 rootView,
                 viewModel.form,
                 viewModel.genders,
-                ::submitForm
+                ::submitForm,
             )
         } else {
             IndividualFormViewManager(
@@ -110,7 +112,7 @@ class AccountProfileActivity : BaseActivity(R.layout.account_profile_activity) {
                 viewModel.form,
                 viewModel.genders,
                 { date, listener -> showDatePicker(listener, date) },
-                ::submitForm
+                ::submitForm,
             )
         }
         submitButton.viewTreeObserver.addOnGlobalLayoutListener {
@@ -180,13 +182,13 @@ class AccountProfileActivity : BaseActivity(R.layout.account_profile_activity) {
                                 setIcon(R.drawable.img_warning)
                                 setMessage(R.string.account_profile_loyalty_warning_dialog_msg)
                                 setPositiveButton(
-                                    R.string.account_profile_loyalty_warning_dialog_cancel
+                                    R.string.account_profile_loyalty_warning_dialog_cancel,
                                 ) { dialog, _ -> dialog.dismiss() }
                                 setNegativeButton(
-                                    R.string.account_profile_loyalty_warning_dialog_confirm
+                                    R.string.account_profile_loyalty_warning_dialog_confirm,
                                 ) { _, _ ->
                                     updateUserAccount(
-                                        deleteLoyaltyOnConflict = true
+                                        deleteLoyaltyOnConflict = true,
                                     )
                                 }
                             }
@@ -203,7 +205,7 @@ class AccountProfileActivity : BaseActivity(R.layout.account_profile_activity) {
                             }
                         }
                     }
-                }
+                },
             )
     }
 

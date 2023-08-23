@@ -5,15 +5,15 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.utils.capitalize
 import com.intermarche.moninter.utils.countryLocale
-import java.util.Locale
 import org.threeten.bp.format.DateTimeFormatter
+import java.util.Locale
 
 private fun dateFormatter(at: String) = DateTimeFormatter.ofPattern("EEEE dd/MM '$at' HH:mm")
 
 data class TimeSlotInfo(
     val method: Store.AccessMode,
     val timeSlot: DeliveryMethod.TimeSlot,
-    var fees: List<UiFee>
+    var fees: List<UiFee>,
 )
 
 fun TimeSlotInfo.toLabel(locale: Locale = countryLocale, at: String): String {

@@ -23,7 +23,7 @@ import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
 
 @Composable
 fun DeliverySlotsShippingView(
-    viewModel: DeliverySlotsShippingViewModel
+    viewModel: DeliverySlotsShippingViewModel,
 ) {
     val state = viewModel.state.collectAsStateWithLifecycle().value
 
@@ -33,12 +33,12 @@ fun DeliverySlotsShippingView(
         DeliverySlotsShippingUiState.Type.EMPTY_STATE ->
             EmptyStateFromModel(
                 emptyStateModel = state.emptyStateModel ?: EmptyStateModel(),
-                modifier = Modifier.padding(bottom = 48.dp)
+                modifier = Modifier.padding(bottom = 48.dp),
             )
         DeliverySlotsShippingUiState.Type.SHOULD_VERIFY ->
             ShouldRectifyAddress(
                 state = state,
-                onClickVerifyAddress = viewModel::onClickVerifyAddress
+                onClickVerifyAddress = viewModel::onClickVerifyAddress,
             )
         DeliverySlotsShippingUiState.Type.VERIFY ->
             RectifyAddress(viewModel = viewModel.rectifyAddressViewModel)
@@ -49,18 +49,18 @@ fun DeliverySlotsShippingView(
 @Composable
 private fun ShouldRectifyAddress(
     state: DeliverySlotsShippingUiState,
-    onClickVerifyAddress: () -> Unit
+    onClickVerifyAddress: () -> Unit,
 ) {
     state.apply {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.padding(horizontal = 24.dp)
+            modifier = Modifier.padding(horizontal = 24.dp),
         ) {
             TextTitle2(
                 labelRes = R.string.delivery_shipping_address_should_rectify_title,
                 color = ItmColors.defaultTextColor,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = 32.dp)
+                modifier = Modifier.padding(top = 32.dp),
             )
 
             OneLineInfoCard(
@@ -71,12 +71,12 @@ private fun ShouldRectifyAddress(
             ItmFilledButton(
                 labelRes = R.string.delivery_shipping_address_should_rectify_cta,
                 onClick = onClickVerifyAddress,
-                modifier = Modifier.padding(top = 24.dp)
+                modifier = Modifier.padding(top = 24.dp),
             )
 
             TextContentSR(
                 labelRes = R.string.delivery_shipping_address_should_rectify_subtitle,
-                color = ItmColors.grey400
+                color = ItmColors.grey400,
             )
         }
     }

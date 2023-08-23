@@ -25,7 +25,7 @@ data class OrderResponse(
     val shippingAddress: UserAddress?,
     val smsInfos: SmsInfos?,
     val valuations: Valorization?,
-    val paymentType: DeliveryMethod.PaymentOption.Type
+    val paymentType: DeliveryMethod.PaymentOption.Type,
 ) {
     @Parcelize
     @Keep
@@ -63,6 +63,6 @@ data class OrderResponse(
         DELIVERED,
         REFUSED,
         CANCELED,
-        CONTACT_STORE
+        CONTACT_STORE,
     }
 }

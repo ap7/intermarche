@@ -32,7 +32,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 @Composable
 fun ShopListItem(
     shop: HomeShop,
-    onItemClick: (HomeShop) -> Unit
+    onItemClick: (HomeShop) -> Unit,
 ) {
     ItmCard(
         modifier = Modifier
@@ -41,12 +41,12 @@ fun ShopListItem(
         onClick = {
             onItemClick(shop)
         },
-        withElevation = true
+        withElevation = true,
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxSize(),
         ) {
             LoadImage(
                 imageUrl = shop.images.mainImageUrl,
@@ -56,20 +56,20 @@ fun ShopListItem(
                     error = R.drawable.ic_product_error,
                 ),
                 imageAnimation = ImageLoadingAnimation.CircularReveal(),
-                modifier = Modifier.size(120.dp)
+                modifier = Modifier.size(120.dp),
             )
 
             ItmDivider(
                 modifier = Modifier
                     .fillMaxHeight()
-                    .width(1.dp)
+                    .width(1.dp),
             )
             Text(
                 modifier = Modifier
                     .padding(16.dp)
                     .weight(1f),
                 text = shop.title,
-                style = MaterialTheme.typography.displaySmall
+                style = MaterialTheme.typography.displaySmall,
             )
         }
     }
@@ -84,7 +84,7 @@ fun ShopListItemPreview() {
         "7",
         "ON RECOMMENCE A ZERO",
         "",
-        shopImg
+        shopImg,
     )
     MonInterTheme {
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {

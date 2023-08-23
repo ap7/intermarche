@@ -67,7 +67,7 @@ class OrderRecapActivity :
             this,
             Observer { url ->
                 openCustomTab(url)
-            }
+            },
         )
         recapViewModel.orderStatus.observe(
             this,
@@ -77,7 +77,7 @@ class OrderRecapActivity :
                     else -> string.order_recap_page_title_success
                 }
                 setTitle(titleRes)
-            }
+            },
         )
 
         findViewById<ComposeView>(R.id.benefits_container)?.setContent {
@@ -100,7 +100,7 @@ class OrderRecapActivity :
         goTo(
             ShoppingCartActivity.createIntent(this).apply {
                 addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
-            }
+            },
         )
     }
 
@@ -134,7 +134,7 @@ class OrderRecapActivity :
             orderType = recapViewModel.orderRecapUseCase.getOrderType(),
             itmOrderValue = recapViewModel.orderRecapUseCase.itmOrderTotalAmount,
             itmOrderId = recapViewModel.orderRecapUseCase.getItmOrderId() ?: "",
-            items = recapViewModel.orderRecapUseCase.getItmSellerItems()
+            items = recapViewModel.orderRecapUseCase.getItmSellerItems(),
         )
     }
 
@@ -154,7 +154,7 @@ class OrderRecapActivity :
                     orderId = itmOrderId,
                     productIds = recapViewModel.orderRecapUseCase.getItmSellerItems().map { item ->
                         item.product.ean13.orEmpty()
-                    }
+                    },
                 )
             }
         }
@@ -167,10 +167,10 @@ class OrderRecapActivity :
                 orderCoupon = PriceFormatter.format(
                     countryLocale,
                     currency,
-                    recapViewModel.itmReductionsUseCase.vouchersAmount
+                    recapViewModel.itmReductionsUseCase.vouchersAmount,
                 ),
-                shoppingCartItems = recapViewModel.orderRecapUseCase.getItmSellerItems()
-            )
+                shoppingCartItems = recapViewModel.orderRecapUseCase.getItmSellerItems(),
+            ),
         )
 
         tagManager.sendOrderPurchaseTag(
@@ -193,8 +193,8 @@ class OrderRecapActivity :
                     .sumOf { it.quantityIncrementCount },
                 pickedDeliveryPartner = recapViewModel.chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas()?.label,
                 shoppingCartItems = recapViewModel.orderRecapUseCase.getItmSellerItems(),
-                hasEarnedStickers = recapViewModel.hasEarnedStickers
-            )
+                hasEarnedStickers = recapViewModel.hasEarnedStickers,
+            ),
         )
     }
 
@@ -221,7 +221,7 @@ class OrderRecapActivity :
                         formatDeliveryDatePackages(
                             it,
                             true,
-                            days = resources.getString(R.string.days)
+                            days = resources.getString(R.string.days),
                         )
                     },
                     orderServiceType = order.mkpShippingType?.name,
@@ -230,9 +230,9 @@ class OrderRecapActivity :
                         .sumOf { it.quantityIncrementCount },
                     pickedDeliveryPartner = "",
                     shoppingCartItems = recapViewModel.orderRecapUseCase.getMkpSellerItems(order.seller.id),
-                    hasEarnedStickers = recapViewModel.hasEarnedStickers
+                    hasEarnedStickers = recapViewModel.hasEarnedStickers,
                 ),
-                true
+                true,
             )
         }
     }

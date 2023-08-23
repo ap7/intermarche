@@ -9,18 +9,18 @@ import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase
-import java.io.InputStream
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.io.InputStream
 
 open class CommunityBaseViewModel(
     private val useCase: CommunityFamilyUseCase,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
     companion object {
         const val B_TO_KB = 1000
@@ -59,7 +59,7 @@ open class CommunityBaseViewModel(
                 listFiles.any { it.third == fileInfos.first } -> {
                     protectedAttachmentFiles.update {
                         it.copy(
-                            errorWording = R.string.community_family_attachment_upload_error_already_added
+                            errorWording = R.string.community_family_attachment_upload_error_already_added,
                         )
                     }
                 }
@@ -71,7 +71,7 @@ open class CommunityBaseViewModel(
                         it.copy(
                             attachmentsInfos = newList,
                             errorWording = null,
-                            validateEnabled = true
+                            validateEnabled = true,
                         )
                     }
                 }
@@ -91,7 +91,9 @@ open class CommunityBaseViewModel(
                     var sizeInt: Int = it.getString(sizeIndex).toIntOrNull() ?: 1
                     sizeInt /= B_TO_KB
                     sizeInt
-                } else 0
+                } else {
+                    0
+                }
                 return Pair(name, size)
             }
         }
@@ -110,7 +112,7 @@ open class CommunityBaseViewModel(
             it.copy(
                 attachmentsInfos = newList,
                 validateEnabled = listFiles.isNotEmpty(),
-                errorWording = null
+                errorWording = null,
             )
         }
     }
@@ -148,5 +150,5 @@ data class CommunityAttachmentState(
     val errorWording: Int? = null,
     val validateEnabled: Boolean = false,
     val conditionsExtended: Boolean = false,
-    val loading: Boolean = false
+    val loading: Boolean = false,
 )

@@ -4,9 +4,9 @@ import android.os.Build
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
-import com.intermarche.moninter.domain.order.ORDER_STATUS
 import com.intermarche.moninter.domain.order.OrderPlacedPageResult
 import com.intermarche.moninter.domain.order.OrderPlacedV2MinimInfo
+import com.intermarche.moninter.domain.order.OrderStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.ui.State
@@ -46,10 +46,13 @@ class MkpHistoryViewModelTest {
 
     private val emptyResult = OrderPlacedPageResult(0, 1, 2, "", emptyList())
 
-    private val order = OrderPlacedV2MinimInfo("", ORDER_STATUS.CANCELED)
+    private val order = OrderPlacedV2MinimInfo("", OrderStatus.CANCELED)
     private val result = OrderPlacedPageResult(
-        3, 1, 2, "",
-        listOf(order, order)
+        3,
+        1,
+        2,
+        "",
+        listOf(order, order),
     )
 
     @Before
@@ -70,12 +73,12 @@ class MkpHistoryViewModelTest {
         // Then
         assertEquals(
             viewModel.ordersHistory.value.currentPage,
-            1
+            1,
         )
         val stateOrders = viewModel.ordersHistory.value.listOrders
         assertTrue(stateOrders.success)
         assertTrue(
-            (stateOrders as State.Success<List<MkpHistoryOrderSegmentUIData>>).data.isEmpty()
+            (stateOrders as State.Success<List<MkpHistoryOrderSegmentUIData>>).data.isEmpty(),
         )
     }
 

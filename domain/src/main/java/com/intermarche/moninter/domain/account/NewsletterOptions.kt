@@ -7,7 +7,7 @@ data class NewsletterOptions(
     val driveInfo: NewsletterOption?,
     val promo: NewsletterOption?,
     val fid: NewsletterOption?,
-    val storeNews: NewsletterOption?
+    val storeNews: NewsletterOption?,
 )
 
 data class NewsletterOption(val title: String, val isActive: Boolean)

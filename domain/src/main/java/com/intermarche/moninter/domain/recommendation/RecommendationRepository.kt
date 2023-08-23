@@ -9,6 +9,6 @@ interface RecommendationRepository {
         scope: RecommendationScope,
         storeId: String,
         userConsent: Boolean,
-        excludeFromResponse: List<String>?
+        excludeFromResponse: List<String>?,
     ): Single<List<Product>>
 }

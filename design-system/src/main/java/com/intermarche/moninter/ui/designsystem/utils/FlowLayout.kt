@@ -27,7 +27,7 @@ fun FlowLayout(
     modifier: Modifier = Modifier,
     verticalSpacing: Dp = 0.dp,
     horizontalSpacing: Dp = 0.dp,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     Layout(modifier = modifier, content = content) { measurables, constraints ->
         val placeables = measurables.map { measurable ->
@@ -37,7 +37,7 @@ fun FlowLayout(
         data class FlowContent(
             val placeable: Placeable,
             val x: Int,
-            val y: Int
+            val y: Int,
         )
 
         var y = 0

@@ -18,7 +18,7 @@ data class MatchaShelfItemJson(
     @SerializedName("shelfId")
     val shelfId: String?,
     @SerializedName("type")
-    val type: BeverageWorldJson?
+    val type: BeverageWorldJson?,
 )
 
 @Keep
@@ -30,7 +30,7 @@ enum class BeverageWorldJson {
     SPIRIT,
 
     @SerializedName("wine")
-    WINE
+    WINE,
 }
 
 fun BeverageWorldJson.toBeverageWorld() = when (this) {

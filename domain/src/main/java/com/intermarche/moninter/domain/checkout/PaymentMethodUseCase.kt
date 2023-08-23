@@ -5,7 +5,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOpti
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
 
 class PaymentMethodUseCase(
-    private val checkoutInfosRepository: CheckoutInfosRepository
+    private val checkoutInfosRepository: CheckoutInfosRepository,
 ) {
     val hasItmDeliveries get() = checkoutInfosRepository.checkoutData.deliveries.itmDeliveryMethods != null
 

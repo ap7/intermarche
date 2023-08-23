@@ -12,7 +12,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.MKP_PACKAGE_CHOICE
+import com.intermarche.moninter.analytics.trackers.google.CheckoutStep.MKP_PACKAGE_CHOICE
 import com.intermarche.moninter.databinding.ActivityPackagesBinding
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.tools.databinding.bind
@@ -24,8 +24,8 @@ import com.intermarche.moninter.ui.checkout.recap.RecapDeliveryDetailsActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import javax.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) {
     companion object {
@@ -67,7 +67,7 @@ class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) 
                     RecapAddress -> goTo(RecapAddressActivity.createIntent(this), 1)
                     Finish -> finish()
                 }
-            }
+            },
         )
 
         lifecycleScope.launch {
@@ -83,7 +83,7 @@ class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) 
 
                 CheckoutFooter(
                     state = state.value,
-                    bottomSheetBehaviour = bottomSheetBehaviour
+                    bottomSheetBehaviour = bottomSheetBehaviour,
                 )
             }
         }
@@ -115,13 +115,17 @@ class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) 
 
     private fun navigateToNextSeller(cartSeller: CartSeller, isFirst: Boolean) {
         supportFragmentManager.commit {
-            if (isFirst) add(
-                R.id.root_packages,
-                PackagesSellerFragment.newInstance(cartSeller = cartSeller)
-            ) else replace(
-                R.id.root_packages,
-                PackagesSellerFragment.newInstance(cartSeller = cartSeller)
-            )
+            if (isFirst) {
+                add(
+                    R.id.root_packages,
+                    PackagesSellerFragment.newInstance(cartSeller = cartSeller),
+                )
+            } else {
+                replace(
+                    R.id.root_packages,
+                    PackagesSellerFragment.newInstance(cartSeller = cartSeller),
+                )
+            }
             setReorderingAllowed(true)
             if (!isFirst) addToBackStack(cartSeller.id)
         }

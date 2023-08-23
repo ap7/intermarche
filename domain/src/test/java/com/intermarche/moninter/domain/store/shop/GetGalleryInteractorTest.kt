@@ -34,7 +34,7 @@ class GetGalleryInteractorTest {
     private val useCase by lazy {
         GetGalleryInteractor(
             shopRepository = shopRepository,
-            storesManager = storesManager
+            storesManager = storesManager,
         )
     }
 
@@ -45,14 +45,14 @@ class GetGalleryInteractorTest {
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
                 StorePresent(
-                    eCommerceStore
-                )
-            )
+                    eCommerceStore,
+                ),
+            ),
         )
         given(shopRepository.getShopGallery(eq("storeId"), any(), any())).willReturn(
             Single.just(
-                gallery
-            )
+                gallery,
+            ),
         )
 
         // When
@@ -71,9 +71,9 @@ class GetGalleryInteractorTest {
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
                 StoreStatusUnknown(
-                    Throwable()
-                )
-            )
+                    Throwable(),
+                ),
+            ),
         )
 
         // When
@@ -86,8 +86,11 @@ class GetGalleryInteractorTest {
     }
 
     val gallery = Gallery(
-        id = "1234", title = "title", text = "text", imageUrl = "imageURL",
-        shops = emptyList()
+        id = "1234",
+        title = "title",
+        text = "text",
+        imageUrl = "imageURL",
+        shops = emptyList(),
     )
 
     private val eCommerceStore = Store(
@@ -97,16 +100,17 @@ class GetGalleryInteractorTest {
         modelLabel = "modelLabel",
         contact = Contact("tel", "mail", "fax", "mobile"),
         address = Address(
-            "address", null,
+            "address",
+            null,
             LatLon(0.0, 0.0),
             "postCode",
             "townLabel",
-            "region"
+            "region",
         ),
         services = listOf(Service("serviceCode", "serviceName")),
         eCommerceServices = listOf(ECommerceService(DRIVE), ECommerceService(DRIVE24)),
         openingDays = emptyList(),
         distance = 1,
-        exceptionalDates = emptyList()
+        exceptionalDates = emptyList(),
     )
 }

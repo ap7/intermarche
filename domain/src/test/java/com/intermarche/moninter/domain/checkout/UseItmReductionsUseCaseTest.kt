@@ -214,17 +214,16 @@ class UseItmReductionsUseCaseTest {
         accountId: String,
         accessMode: Store.AccessMode,
         storeId: String,
-        couponsResponse: List<StoreCoupons>
+        couponsResponse: List<StoreCoupons>,
     ) {
-
         given(checkoutInfosRepository.checkoutData).willReturn(
             Data.checkoutData.copy(
-                chosenAccessMode = accessMode
-            )
+                chosenAccessMode = accessMode,
+            ),
         )
         given(userProfile.getAuthProfile()).willReturn(AuthProfile(accountId))
         given(userProfile.getAccount()).willReturn(
-            com.intermarche.moninter.domain.account.accountFixture.copy(storeId = storeId)
+            com.intermarche.moninter.domain.account.accountFixture.copy(storeId = storeId),
         )
         given(couponRepository.getCoupons(accountId)).willReturn(Single.just(couponsResponse))
     }
@@ -236,7 +235,7 @@ class UseItmReductionsUseCaseTest {
             accountId = "accountId",
             accessMode = Store.AccessMode.DRIVE,
             storeId = "MyStoreId",
-            couponsResponse = emptyList()
+            couponsResponse = emptyList(),
         )
 
         // When
@@ -256,9 +255,9 @@ class UseItmReductionsUseCaseTest {
             couponsResponse = listOf(
                 Data.storeCoupon.copy(
                     storeId = "MyStoreId",
-                    coupons = listOf(Data.coupon.copy(amount = 12.0))
-                )
-            )
+                    coupons = listOf(Data.coupon.copy(amount = 12.0)),
+                ),
+            ),
         )
 
         // When
@@ -283,12 +282,12 @@ class UseItmReductionsUseCaseTest {
                             amount = 12.0,
                             deliveryModes = listOf(
                                 Store.AccessMode.DRIVE24,
-                                Store.AccessMode.SHIPPING
-                            )
-                        )
-                    )
-                )
-            )
+                                Store.AccessMode.SHIPPING,
+                            ),
+                        ),
+                    ),
+                ),
+            ),
         )
 
         // When
@@ -308,9 +307,9 @@ class UseItmReductionsUseCaseTest {
             couponsResponse = listOf(
                 Data.storeCoupon.copy(
                     storeId = "SomeOtherStoreId",
-                    coupons = listOf(Data.coupon.copy(amount = 12.0))
-                )
-            )
+                    coupons = listOf(Data.coupon.copy(amount = 12.0)),
+                ),
+            ),
         )
 
         // When
@@ -349,14 +348,14 @@ class UseItmReductionsUseCaseTest {
         // Given
         given(userProfile.getAccount()).willReturn(
             com.intermarche.moninter.domain.account.accountFixture.copy(
-                loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard.copy()
-            )
+                loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard.copy(),
+            ),
         )
         given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any()))
             .willReturn(
                 Single.just(
-                    Data.loyaltyState.copy(infos = Data.loyaltyState.infos!!.copy(balance = 900))
-                )
+                    Data.loyaltyState.copy(infos = Data.loyaltyState.infos!!.copy(balance = 900)),
+                ),
             )
 
         // When

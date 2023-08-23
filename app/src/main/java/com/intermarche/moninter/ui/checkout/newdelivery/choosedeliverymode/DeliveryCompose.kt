@@ -38,7 +38,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.design_system.R as DSR
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ui.cart.MessageWithMoreInfoUiState
 import com.intermarche.moninter.ui.checkout.delivery.rectifyaddress.RectifyAddressDialog
@@ -70,6 +69,7 @@ import com.intermarche.moninter.ui.utils.ItmSnackbarHost
 import com.intermarche.moninter.ui.utils.SnackBarComposeDataHolder
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
+import com.intermarche.moninter.design_system.R as DSR
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -81,16 +81,16 @@ fun ChooseDeliveryModeScreen(
         topBar = {
             TopAppBarBack(
                 onBack = viewModel::onClickBack,
-                titleRes = R.string.delivery_mode_screen_title
+                titleRes = R.string.delivery_mode_screen_title,
             )
         },
         snackbarHost = { ItmSnackbarHost(snackbarData) },
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier.fillMaxSize(),
 
     ) { paddingValues ->
         ChooseDeliveryModeContent(
             viewModel = viewModel,
-            modifier = Modifier.padding(paddingValues = paddingValues)
+            modifier = Modifier.padding(paddingValues = paddingValues),
         )
     }
 }
@@ -98,7 +98,7 @@ fun ChooseDeliveryModeScreen(
 @Composable
 fun ChooseDeliveryModeContent(
     viewModel: ChooseDeliveryModeViewModel,
-    modifier: Modifier
+    modifier: Modifier,
 ) {
     val uiState = viewModel.state.collectAsStateWithLifecycle().value
     when {
@@ -113,20 +113,20 @@ fun ChooseDeliveryModeContent(
                     .background(color = ItmColors.blueGrey)
                     .verticalScroll(rememberScrollState())
                     .padding(16.dp),
-                verticalArrangement = spacedBy(16.dp)
+                verticalArrangement = spacedBy(16.dp),
             ) {
                 TextTitle1(
                     labelRes = R.string.delivery_mode_title,
                     textAlign = TextAlign.Center,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 16.dp)
+                        .padding(vertical = 16.dp),
                 )
 
                 viewModel.deliveryModes.forEach { viewModel ->
                     DeliveryModeCard(
                         viewModel = viewModel,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
                     )
                 }
             }
@@ -153,7 +153,7 @@ fun DeliveryModeCard(viewModel: DeliveryModeViewModel, modifier: Modifier = Modi
         onClickChangeUserAddress = shippingModeViewModel?.let {
             it::onClickChangeUserAddress
         },
-        modifier = modifier
+        modifier = modifier,
     )
 }
 
@@ -166,7 +166,7 @@ private fun DeliveryModeCard(
     state: DeliveryModeUiState,
     onClickSelect: () -> Unit,
     onClickChangeUserAddress: (() -> Unit)?,
-    modifier: Modifier
+    modifier: Modifier,
 ) {
     val scope = rememberCoroutineScope()
     val autoScroller = remember { BringIntoViewRequester() }
@@ -175,18 +175,20 @@ private fun DeliveryModeCard(
     ItmCard(
         modifier = modifier.bringIntoViewRequester(autoScroller),
         withElevation = !(state.error?.isBlocking == true),
-        containerColor = if (state.error?.isBlocking == true) ItmColors.grey100 else ItmColors.white
+        containerColor = if (state.error?.isBlocking == true) ItmColors.grey100 else ItmColors.white,
     ) {
         BoxWithConstraints(modifier = Modifier.padding(16.dp)) {
             val showIcon = maxWidth > DELIVERY_MODE_CART_INNER_WIDTH_BREAKPOINT.dp
             Column(
                 modifier = Modifier.animateContentSize(
                     finishedListener = { initialValue, targetValue ->
-                        if (initialValue.height < targetValue.height) scope.launch {
-                            autoScroller.bringIntoView()
+                        if (initialValue.height < targetValue.height) {
+                            scope.launch {
+                                autoScroller.bringIntoView()
+                            }
                         }
-                    }
-                )
+                    },
+                ),
             ) {
                 Row(horizontalArrangement = spacedBy(12.dp)) {
                     if (showIcon) {
@@ -194,7 +196,7 @@ private fun DeliveryModeCard(
                             painterResource(state.iconRes),
                             contentDescription = "",
                             modifier = Modifier.size(40.dp),
-                            tint = ItmColors.defaultTextColor
+                            tint = ItmColors.defaultTextColor,
                         )
                     }
                     DeliveryModeContent(
@@ -202,7 +204,7 @@ private fun DeliveryModeCard(
                         expanded = expanded,
                         onClickExpand = { expanded = !expanded },
                         onClickSelect = onClickSelect,
-                        onClickChangeUserAddress = onClickChangeUserAddress
+                        onClickChangeUserAddress = onClickChangeUserAddress,
                     )
                 }
 
@@ -221,7 +223,7 @@ private fun DeliveryModeContent(
     expanded: Boolean,
     onClickExpand: () -> Unit,
     onClickSelect: () -> Unit,
-    onClickChangeUserAddress: (() -> Unit)?
+    onClickChangeUserAddress: (() -> Unit)?,
 ) {
     Column {
         ResponsiveLeftRightContentLayout(
@@ -236,25 +238,25 @@ private fun DeliveryModeContent(
                         modifier = Modifier.showMoreInfosOnClick(
                             activated = true,
                             title = it.moreInfosTitle,
-                            message = it.moreInfosMessage
-                        )
+                            message = it.moreInfosMessage,
+                        ),
                     )
                 }
-            }
+            },
         )
 
         when {
             state.error == null ->
                 DeliveryModeMainContent(
                     state = state,
-                    onClickChangeUserAddress = onClickChangeUserAddress
+                    onClickChangeUserAddress = onClickChangeUserAddress,
                 )
             state.error.isAddressError ->
                 DeliveryModeAddressErrorContent(
                     state = state.error,
                     modifier = Modifier.let {
                         if (state.freeLabel != null) it.padding(top = 8.dp) else it
-                    }
+                    },
                 )
             else ->
                 DeliveryModeErrorContent(state = state.error)
@@ -270,10 +272,11 @@ private fun DeliveryModeContent(
                         onClick = onClickExpand,
                         labelRes = R.string.delivery_card_more_info_cta,
                         noMargins = true,
-                        drawableEndRes = if (expanded)
+                        drawableEndRes = if (expanded) {
                             DSR.drawable.ic_chevron_up
-                        else
+                        } else {
                             DSR.drawable.ic_chevron_down
+                        },
                     )
                 },
                 alternateLeftContents = listOf(
@@ -282,19 +285,20 @@ private fun DeliveryModeContent(
                             onClick = onClickExpand,
                             labelRes = R.string.delivery_card_more_info_cta_narrow,
                             noMargins = true,
-                            drawableEndRes = if (expanded)
+                            drawableEndRes = if (expanded) {
                                 DSR.drawable.ic_chevron_up
-                            else
+                            } else {
                                 DSR.drawable.ic_chevron_down
+                            },
                         )
                     },
-                    { Spacer(Modifier) }
+                    { Spacer(Modifier) },
                 ),
                 rightContent = {
                     state.error?.let {
                         SecondaryOutlinedButtonBlack(
                             label = com.intermarche.moninter.ui.designsystem.utils.toString(
-                                labelRes = it.cta
+                                labelRes = it.cta,
                             ),
                             onClick = onClickSelect,
                         )
@@ -304,7 +308,7 @@ private fun DeliveryModeContent(
                             onClick = onClickSelect,
                         )
                     }
-                }
+                },
             )
         }
     }
@@ -313,7 +317,7 @@ private fun DeliveryModeContent(
 @Composable
 private fun DeliveryModeMainContent(
     state: DeliveryModeUiState,
-    onClickChangeUserAddress: (() -> Unit)?
+    onClickChangeUserAddress: (() -> Unit)?,
 ) {
     with(state) {
         Row(verticalAlignment = CenterVertically) {
@@ -321,12 +325,12 @@ private fun DeliveryModeMainContent(
                 labelString = deliveryAddress,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             )
             onClickChangeUserAddress?.let {
                 TextButtonS(
                     labelRes = R.string.checkout_change_address_cta,
-                    onClick = it
+                    onClick = it,
                 )
             }
         }
@@ -339,7 +343,7 @@ private fun DeliveryModeMainContent(
 
 @Composable
 private fun DeliveryModeErrorContent(
-    state: DeliveryModeErrorUiState
+    state: DeliveryModeErrorUiState,
 ) {
     Column(modifier = Modifier.padding(top = 8.dp)) {
         Row(horizontalArrangement = spacedBy(4.dp)) {
@@ -347,11 +351,11 @@ private fun DeliveryModeErrorContent(
                 painterResource(id = DSR.drawable.ic_information_system),
                 contentDescription = null,
                 tint = ItmColors.warningColor,
-                modifier = Modifier.padding(top = 2.dp).size(16.dp)
+                modifier = Modifier.padding(top = 2.dp).size(16.dp),
             )
             TextContentMSB(
                 labelResData = state.title,
-                color = ItmColors.warningColor
+                color = ItmColors.warningColor,
             )
         }
         TextContentMR(labelResData = state.message)
@@ -361,18 +365,18 @@ private fun DeliveryModeErrorContent(
 @Composable
 private fun DeliveryModeAddressErrorContent(
     state: DeliveryModeErrorUiState,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Row(
         modifier = modifier,
-        horizontalArrangement = spacedBy(2.dp)
+        horizontalArrangement = spacedBy(2.dp),
     ) {
         if (!state.isAddressRectificationError) {
             Icon(
                 painterResource(id = R.drawable.ic_location_warning),
                 contentDescription = null,
                 tint = ItmColors.warningColor,
-                modifier = Modifier.size(16.dp)
+                modifier = Modifier.size(16.dp),
             )
         }
 
@@ -380,7 +384,7 @@ private fun DeliveryModeAddressErrorContent(
             labelResData = state.title,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.warningUnderline()
+            modifier = Modifier.warningUnderline(),
         )
     }
     Spacer(Modifier.height(12.dp))
@@ -398,48 +402,50 @@ private fun ResponsiveLeftRightContentLayout(
     verticalSpacing: Dp = 0.dp,
     leftContent: @Composable () -> Unit,
     alternateLeftContents: List<(@Composable () -> Unit)> = emptyList(),
-    rightContent: (@Composable () -> Unit)?
+    rightContent: (@Composable () -> Unit)?,
 ) {
     if (rightContent == null) {
         leftContent()
-    } else Layout(
-        modifier = modifier,
-        content = {
-            leftContent()
-            rightContent()
-            alternateLeftContents.forEach { it() }
-        }
-    ) { measurables, constraints ->
-        val placeableLeft = measurables.first().measure(constraints)
-        val placeableRight = measurables[1].measure(constraints)
+    } else {
+        Layout(
+            modifier = modifier,
+            content = {
+                leftContent()
+                rightContent()
+                alternateLeftContents.forEach { it() }
+            },
+        ) { measurables, constraints ->
+            val placeableLeft = measurables.first().measure(constraints)
+            val placeableRight = measurables[1].measure(constraints)
 
-        val placeableLefts = mutableListOf(placeableLeft)
-        placeableLefts.addAll(
-            measurables.subList(fromIndex = 2, toIndex = measurables.size)
-                .map { it.measure(constraints) }
-        )
+            val placeableLefts = mutableListOf(placeableLeft)
+            placeableLefts.addAll(
+                measurables.subList(fromIndex = 2, toIndex = measurables.size)
+                    .map { it.measure(constraints) },
+            )
 
-        placeableLefts.firstOrNull { placeableLeft ->
-            (
-                placeableLeft.width + placeableRight.width + minHorizontalSpacing.roundToPx()
-                ) < constraints.maxWidth
-        }?.let { placeableLeft ->
-            val containerHeight = kotlin.math.max(placeableLeft.height, placeableRight.height)
-            layout(constraints.maxWidth, containerHeight) {
-                placeableLeft.place(0, (containerHeight - placeableLeft.height) / 2)
-                placeableRight.place(
-                    x = constraints.maxWidth - placeableRight.width,
-                    y = (containerHeight - placeableRight.height) / 2
-                )
-            }
-        } ?: run {
-            val containerHeight = (
-                placeableLeft.height + placeableRight.height +
-                    verticalSpacing.roundToPx()
-                )
-            layout(constraints.maxWidth, containerHeight) {
-                placeableLeft.place(0, 0)
-                placeableRight.place(0, placeableLeft.height + verticalSpacing.roundToPx())
+            placeableLefts.firstOrNull { placeableLeft ->
+                (
+                    placeableLeft.width + placeableRight.width + minHorizontalSpacing.roundToPx()
+                    ) < constraints.maxWidth
+            }?.let { placeableLeft ->
+                val containerHeight = kotlin.math.max(placeableLeft.height, placeableRight.height)
+                layout(constraints.maxWidth, containerHeight) {
+                    placeableLeft.place(0, (containerHeight - placeableLeft.height) / 2)
+                    placeableRight.place(
+                        x = constraints.maxWidth - placeableRight.width,
+                        y = (containerHeight - placeableRight.height) / 2,
+                    )
+                }
+            } ?: run {
+                val containerHeight = (
+                    placeableLeft.height + placeableRight.height +
+                        verticalSpacing.roundToPx()
+                    )
+                layout(constraints.maxWidth, containerHeight) {
+                    placeableLeft.place(0, 0)
+                    placeableRight.place(0, placeableLeft.height + verticalSpacing.roundToPx())
+                }
             }
         }
     }
@@ -457,10 +463,10 @@ val driveDeliveryModeFixture = DeliveryModeUiState(
     MessageWithMoreInfoUiState(
         message = LabelHolder.StringData("Offerte dès 150 € d'achats"),
         moreInfosTitle = stringRes(R.string.delivery_card_shipping_offered_more_info_title),
-        moreInfosMessage = stringRes(R.string.delivery_card_shipping_offered_more_info_message)
+        moreInfosMessage = stringRes(R.string.delivery_card_shipping_offered_more_info_message),
     ),
     infos = mockDeliveryInfoShipping,
-    error = null
+    error = null,
 )
 
 @Composable
@@ -472,19 +478,19 @@ fun DeliveryModeCardPreview() {
                 state = driveDeliveryModeFixture,
                 onClickSelect = { /*TODO*/ },
                 onClickChangeUserAddress = { },
-                modifier = Modifier.width(360.dp)
+                modifier = Modifier.width(360.dp),
             )
             DeliveryModeCard(
                 state = driveDeliveryModeFixture,
                 onClickSelect = { /*TODO*/ },
                 onClickChangeUserAddress = { },
-                modifier = Modifier.width(328.dp)
+                modifier = Modifier.width(328.dp),
             )
             DeliveryModeCard(
                 state = driveDeliveryModeFixture,
                 onClickSelect = { /*TODO*/ },
                 onClickChangeUserAddress = { },
-                modifier = Modifier.width(300.dp)
+                modifier = Modifier.width(300.dp),
             )
         }
     }
@@ -501,15 +507,15 @@ fun DeliveryModeCardErrorPreview() {
                         title = LabelHolder.StringData("Minimum de commande 40 €"),
                         message = LabelHolder.StringData(
                             "Plus que X,XX € d’achats de produits Intermarché pour" +
-                                " profiter du Drive Piéton."
+                                " profiter du Drive Piéton.",
                         ),
                         cta = R.string.delivery_card_error_cta_continue_shopping,
                         isBlocking = false,
-                    )
+                    ),
                 ),
                 onClickSelect = { /*TODO*/ },
                 onClickChangeUserAddress = { },
-                modifier = Modifier.width(360.dp)
+                modifier = Modifier.width(360.dp),
             )
 
             DeliveryModeCard(
@@ -518,15 +524,15 @@ fun DeliveryModeCardErrorPreview() {
                         title = LabelHolder.StringData("Minimum de commande 40 €"),
                         message = LabelHolder.StringData(
                             "Plus que X,XX € d’achats de produits Intermarché pour " +
-                                "profiter du Drive Piéton."
+                                "profiter du Drive Piéton.",
                         ),
                         cta = R.string.delivery_card_error_cta_continue_shopping,
                         isBlocking = false,
-                    )
+                    ),
                 ),
                 onClickSelect = { /*TODO*/ },
                 onClickChangeUserAddress = { },
-                modifier = Modifier.width(328.dp)
+                modifier = Modifier.width(328.dp),
             )
             DeliveryModeCard(
                 state = driveDeliveryModeFixture.copy(
@@ -535,11 +541,11 @@ fun DeliveryModeCardErrorPreview() {
                         message = LabelHolder.StringData("Veuillez utiliser un autre mode de livraison."),
                         cta = R.string.delivery_card_cta,
                         isBlocking = true,
-                    )
+                    ),
                 ),
                 onClickSelect = { /*TODO*/ },
                 onClickChangeUserAddress = { },
-                modifier = Modifier.width(328.dp)
+                modifier = Modifier.width(328.dp),
             )
         }
     }

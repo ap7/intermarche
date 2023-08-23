@@ -46,19 +46,19 @@ import kotlinx.coroutines.flow.StateFlow
 fun AccountInfoCompose(
     actionListener: (AccountInfoEntries) -> Unit,
     loading: StateFlow<Boolean>,
-    accountInfoEntries: List<AccountInfoEntries>
+    accountInfoEntries: List<AccountInfoEntries>,
 ) {
     val isLoading = loading.collectAsStateWithLifecycle().value
     MonInterTheme {
         Column(
             modifier = Modifier
                 .background(ItmColors.blueGrey)
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(rememberScrollState()),
         ) {
             LazyVerticalGrid(
                 columns = GridCells.Fixed(2),
                 modifier = Modifier.weight(1F, true),
-                contentPadding = PaddingValues(16.dp)
+                contentPadding = PaddingValues(16.dp),
             ) {
                 items(accountInfoEntries) { entry ->
                     AccountInfoItem(imageRes = entry.imageRes, textRes = entry.textRes) {
@@ -77,34 +77,34 @@ enum class AccountInfoEntries(
     val imageRes: Int,
     val textRes: Int,
     val isVisible: Boolean = true,
-    val interactionLabel: String
+    val interactionLabel: String,
 ) {
     PROFILE(
         R.drawable.ic_compte_client,
         R.string.account_info_item_profile,
-        interactionLabel = "mes_informations::mon_profil"
+        interactionLabel = "mes_informations::mon_profil",
     ),
     ADDRESS(
         R.drawable.ic_address,
         R.string.account_info_item_address,
-        interactionLabel = "mes_informations::mes_adresses"
+        interactionLabel = "mes_informations::mes_adresses",
     ),
     PAYMENT(
         R.drawable.ic_wallet_black,
         R.string.account_info_item_means_of_payment,
         FeatureFlippingConfig.isPelWalletEnabled(),
-        interactionLabel = "mes_informations::mes_moyens_de_paiement"
+        interactionLabel = "mes_informations::mes_moyens_de_paiement",
     ),
     CREDENTIALS(
         R.drawable.ic_lock_black,
         R.string.account_info_item_credentials,
-        interactionLabel = "mes_informations::mes_identifiants"
+        interactionLabel = "mes_informations::mes_identifiants",
     ),
     CONSENT(
         R.drawable.ic_user_prefs,
         R.string.account_info_item_preferences,
-        interactionLabel = "mes_informations::mes_préférences"
-    )
+        interactionLabel = "mes_informations::mes_préférences",
+    ),
 }
 
 @Composable
@@ -115,30 +115,30 @@ fun AccountInfoItem(imageRes: Int, textRes: Int, onClick: (() -> Unit)) {
             .height(160.dp)
             .padding(8.dp),
         withElevation = true,
-        onClick = onClick
+        onClick = onClick,
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
+            verticalArrangement = Arrangement.Center,
         ) {
             Box(
                 modifier = Modifier
                     .size(40.dp)
-                    .background(color = ItmColors.grey50, shape = CircleShape)
+                    .background(color = ItmColors.grey50, shape = CircleShape),
             ) {
                 Image(
                     painter = painterResource(id = imageRes),
                     contentDescription = stringResource(id = textRes),
-                    modifier = Modifier.align(Alignment.Center)
+                    modifier = Modifier.align(Alignment.Center),
                 )
             }
             Spacer(Modifier.height(8.dp))
             Text(
                 modifier = Modifier.sizeIn(
-                    minHeight = 42.dp
+                    minHeight = 42.dp,
                 ),
                 text = stringResource(id = textRes),
                 textAlign = TextAlign.Center,
@@ -147,7 +147,7 @@ fun AccountInfoItem(imageRes: Int, textRes: Int, onClick: (() -> Unit)) {
                 fontWeight = FontWeight.Bold,
                 fontSize = 18.sp,
                 maxLines = 2,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
             )
         }
     }
@@ -159,7 +159,7 @@ fun PreviewAccountInfoItem() {
     MonInterTheme {
         AccountInfoItem(
             imageRes = R.drawable.ic_compte_client,
-            textRes = R.string.account_info_item_profile
+            textRes = R.string.account_info_item_profile,
         ) {}
     }
 }
@@ -171,7 +171,7 @@ fun PreviewAccountInfoCompose() {
         AccountInfoCompose(
             {},
             MutableStateFlow(false),
-            accountInfoEntries = AccountInfoEntries.values().toList()
+            accountInfoEntries = AccountInfoEntries.values().toList(),
         )
     }
 }

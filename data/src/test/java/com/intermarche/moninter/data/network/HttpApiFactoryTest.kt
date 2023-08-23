@@ -77,7 +77,7 @@ class HttpApiFactoryTest {
                   },
                   "resultats" : []
                 }
-            """
+            """,
             )
         }
         val observer = TestObserver<String>()
@@ -120,7 +120,7 @@ class HttpApiFactoryTest {
                   },
                   "resultats" : []
                 }
-            """
+            """,
             )
         }
         val observer = TestObserver<String>()

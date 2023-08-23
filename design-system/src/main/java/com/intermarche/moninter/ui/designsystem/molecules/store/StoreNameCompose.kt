@@ -16,12 +16,12 @@ fun StoreNameCompose(storeName: String, storeVocation: String, modifier: Modifie
             addStyle(
                 SpanStyle(color = ItmColors.primary),
                 start = storeName.indexOf(storeVocation),
-                end = storeName.indexOf(storeVocation) + storeVocation.length
+                end = storeName.indexOf(storeVocation) + storeVocation.length,
             )
         },
         modifier = modifier,
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,
-        color = ItmColors.defaultTextColor
+        color = ItmColors.defaultTextColor,
     )
 }

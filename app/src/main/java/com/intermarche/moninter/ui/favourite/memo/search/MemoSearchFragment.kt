@@ -83,7 +83,7 @@ class MemoSearchListViewModelFactory(
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     val tagManager: TagManager,
     private val getShopUseCase: GetShopUseCase,
-    private val consentManager: ConsentManager
+    private val consentManager: ConsentManager,
 ) : ProductListViewModelFactory {
     override fun supply(): BaseViewModelProductList {
         return BaseViewModelProductList(
@@ -101,7 +101,7 @@ class MemoSearchListViewModelFactory(
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,
             getShopUseCase = getShopUseCase,
-            consentManager = consentManager
+            consentManager = consentManager,
         )
     }
 }

@@ -25,8 +25,8 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.launchSignInFragment
-import javax.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class OfflineScreenActivity :
     BaseActivity(R.layout.generic_activity_nocart_compose),
@@ -41,7 +41,7 @@ class OfflineScreenActivity :
                 intentAfterAuthentication?.let {
                     putExtra(
                         AuthenticationActivity.INTENT_AFTER_AUTHENTICATION,
-                        intentAfterAuthentication
+                        intentAfterAuthentication,
                     )
                 }
             }
@@ -53,7 +53,7 @@ class OfflineScreenActivity :
                 this@OfflineScreenActivity,
                 OfflineScreenActions.CreateAccount,
                 isFreshVisitor = true,
-                tagManager = tagManager
+                tagManager = tagManager,
             )
         }
     }
@@ -72,7 +72,7 @@ class OfflineScreenActivity :
                     providers = listOf(
                         LoginProvider.Google(),
                         LoginProvider.Apple(),
-                        LoginProvider.ITM()
+                        LoginProvider.ITM(),
                     ).filter { it.isActivated },
                     onUserAction = { action ->
                         if (action is OfflineScreenActions.CreateAccount) {
@@ -82,14 +82,14 @@ class OfflineScreenActivity :
                                     storeLocLauncher.launch(
                                         StoreLocatorLauncherParams(
                                             StoreType.DRIVE,
-                                            flowType = StoreLocFlowType.ACCOUNT_CREATION
-                                        )
+                                            flowType = StoreLocFlowType.ACCOUNT_CREATION,
+                                        ),
                                     )
                                 } else {
                                     handleActions(
                                         this@OfflineScreenActivity,
                                         action,
-                                        tagManager = tagManager
+                                        tagManager = tagManager,
                                     )
                                 }
                             }
@@ -97,10 +97,10 @@ class OfflineScreenActivity :
                             handleActions(
                                 this@OfflineScreenActivity,
                                 action,
-                                tagManager = tagManager
+                                tagManager = tagManager,
                             )
                         }
-                    }
+                    },
                 )
             }
         }
@@ -118,7 +118,7 @@ class OfflineScreenActivity :
             RESULT_OK,
             Intent().apply {
                 putExtra(LOGIN_PROVIDER_KEY, loginProvider)
-            }
+            },
         )
         finish()
     }
@@ -128,8 +128,8 @@ class OfflineScreenActivity :
             RESULT_CANCELED,
             Intent().putExtra(
                 LOGIN_FAILURE_KEY,
-                LOGIN_FAILURE_KEY
-            )
+                LOGIN_FAILURE_KEY,
+            ),
         )
         finish()
     }
@@ -141,7 +141,7 @@ interface OfflineScreenActionDelegate {
         offlineScreenAction: OfflineScreenActions,
         isFromCart: Boolean = false,
         isFreshVisitor: Boolean = false,
-        tagManager: TagManager
+        tagManager: TagManager,
     )
 }
 
@@ -151,7 +151,7 @@ class OfflineScreenActionDelegateImpl : OfflineScreenActionDelegate {
         offlineScreenAction: OfflineScreenActions,
         isFromCart: Boolean,
         isFreshVisitor: Boolean,
-        tagManager: TagManager
+        tagManager: TagManager,
     ) {
         when (offlineScreenAction) {
             OfflineScreenActions.ConnectWithEmail -> {
@@ -167,14 +167,14 @@ class OfflineScreenActionDelegateImpl : OfflineScreenActionDelegate {
             OfflineScreenActions.CreateAccount -> {
                 if (isFromCart) {
                     activity.goTo(
-                        CheckoutSignUpCredentialsActivity.createIntent(activity)
+                        CheckoutSignUpCredentialsActivity.createIntent(activity),
                     )
                 } else {
                     activity.goTo(
                         SignUpCredentialsActivity.createIntent(
                             activity,
-                            isFirstStartup = isFreshVisitor
-                        )
+                            isFirstStartup = isFreshVisitor,
+                        ),
                     )
                 }
             }

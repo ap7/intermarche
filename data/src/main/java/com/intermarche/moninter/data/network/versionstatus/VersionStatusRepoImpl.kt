@@ -9,7 +9,7 @@ import io.reactivex.Single
 
 class VersionStatusRepoImpl(
     private val versionStatusApi: VersionStatusApi,
-    private val remoteConfigContract: RemoteConfigContract
+    private val remoteConfigContract: RemoteConfigContract,
 ) : VersionStatusRepo {
 
     companion object {

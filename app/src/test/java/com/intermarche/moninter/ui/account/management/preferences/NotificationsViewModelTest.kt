@@ -64,12 +64,12 @@ class NotificationsViewModelTest {
                         emailPartner = false,
                         smsItm = true,
                         smsPartner = false,
-                        shareDetails = true
+                        shareDetails = true,
                     ),
                     newsletterOptions = options,
-                    accountOptOuts = OptOuts()
-                )
-            )
+                    accountOptOuts = OptOuts(),
+                ),
+            ),
         )
         viewModel.initialize()
         // Then
@@ -106,12 +106,12 @@ class NotificationsViewModelTest {
                         emailPartner = false,
                         smsItm = false,
                         smsPartner = false,
-                        shareDetails = true
+                        shareDetails = true,
                     ),
                     newsletterOptions = options,
-                    accountOptOuts = OptOuts()
-                )
-            )
+                    accountOptOuts = OptOuts(),
+                ),
+            ),
         )
         given(updateUseCase.updateUserOptins(any())).willReturn(Completable.complete())
 
@@ -123,7 +123,7 @@ class NotificationsViewModelTest {
         // Then
         verify(
             updateUseCase,
-            once()
+            once(),
         ).updateUserOptins(argThat { it.accountOptins.shareDetails == false })
         assertThat(viewModel.isLoading.get()).isFalse()
     }
@@ -148,15 +148,15 @@ class NotificationsViewModelTest {
                         emailPartner = false,
                         smsItm = false,
                         smsPartner = false,
-                        shareDetails = true
+                        shareDetails = true,
                     ),
                     newsletterOptions = options,
-                    accountOptOuts = OptOuts()
-                )
-            )
+                    accountOptOuts = OptOuts(),
+                ),
+            ),
         )
         given(updateUseCase.updateUserOptins(any())).willReturn(
-            Completable.create { /* Infinite loading */ }
+            Completable.create { /* Infinite loading */ },
         )
         viewModel.initialize()
         viewModel.form.optinShareDetails = false
@@ -182,17 +182,17 @@ class NotificationsViewModelTest {
                         emailItm = false,
                         emailPartner = false,
                         smsItm = false,
-                        smsPartner = false
+                        smsPartner = false,
                     ),
                     newsletterOptions = NewsletterOptions(null, null, null, storeNews = null),
-                    accountOptOuts = OptOuts()
-                )
-            )
+                    accountOptOuts = OptOuts(),
+                ),
+            ),
         )
         given(updateUseCase.updateUserOptins(any())).willReturn(
             Completable.error(
-                NoMobilePhoneNumberException()
-            )
+                NoMobilePhoneNumberException(),
+            ),
         )
 
         // When
@@ -220,12 +220,12 @@ class NotificationsViewModelTest {
                         emailItm = false,
                         emailPartner = false,
                         smsItm = false,
-                        smsPartner = false
+                        smsPartner = false,
                     ),
                     newsletterOptions = NewsletterOptions(null, null, null, storeNews = null),
-                    accountOptOuts = OptOuts()
-                )
-            )
+                    accountOptOuts = OptOuts(),
+                ),
+            ),
         )
         given(notificationManager.isSystemNotificationEnabled()).willReturn(false)
 
@@ -251,12 +251,12 @@ class NotificationsViewModelTest {
                         emailItm = false,
                         emailPartner = false,
                         smsItm = false,
-                        smsPartner = false
+                        smsPartner = false,
                     ),
                     newsletterOptions = NewsletterOptions(null, null, null, storeNews = null),
-                    accountOptOuts = OptOuts()
-                )
-            )
+                    accountOptOuts = OptOuts(),
+                ),
+            ),
         )
         given(notificationManager.isSystemNotificationEnabled()).willReturn(true)
 

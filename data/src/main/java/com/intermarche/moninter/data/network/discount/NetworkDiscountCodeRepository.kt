@@ -15,7 +15,7 @@ class NetworkDiscountCodeRepository(private val discountCodeApi: DiscountCodeApi
     override fun validateDiscountCode(
         accountId: String,
         discountCode: String,
-        deliveryType: DeliveryType?
+        deliveryType: DeliveryType?,
     ): Single<BenefitCode> {
         return discountCodeApi.validateDiscountCode(accountId, discountCode, deliveryType)
             .map { it.toDiscountCode() }

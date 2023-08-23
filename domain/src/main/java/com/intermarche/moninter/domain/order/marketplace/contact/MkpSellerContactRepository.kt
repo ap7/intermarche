@@ -4,7 +4,7 @@ interface MkpSellerContactRepository {
 
     suspend fun fetchUserDiscussionForCommand(
         customerId: String,
-        orderId: String
+        orderId: String,
     ): Result<List<Discussion>>
 
     suspend fun sendMessage(
@@ -14,6 +14,6 @@ interface MkpSellerContactRepository {
         subject: String,
         message: String,
         threadId: String? = null,
-        isReply: Boolean = false
+        isReply: Boolean = false,
     ): Result<String>
 }

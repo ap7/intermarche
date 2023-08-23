@@ -10,9 +10,9 @@ import com.intermarche.moninter.domain.account.address.UserAddressInfo
 import com.intermarche.moninter.domain.account.address.UserInfo
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.cart.SynchronizedItems
-import com.intermarche.moninter.domain.order.ORDER_STATUS
 import com.intermarche.moninter.domain.order.OrderPlacedPageResult
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
+import com.intermarche.moninter.domain.order.OrderStatus
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.threeten.bp.ZonedDateTime
 
@@ -33,14 +33,14 @@ object Data {
             building = "Bat G1",
             country = Country("FRA", "France"),
             mainAddress = "33 rue du chemin vert",
-            postBox = "BP 467"
+            postBox = "BP 467",
         ),
         userInfo = UserInfo(
             firstName = "Marcèle",
             lastName = "Michu",
             mobilePhoneNumber = "0600000000",
-            homePhoneNumber = "0100000000"
-        )
+            homePhoneNumber = "0100000000",
+        ),
     )
     val billingAddress = BillingAddress(
         7,
@@ -50,7 +50,7 @@ object Data {
         Country(Country.FRANCE_CODE, "France"),
         null,
         null,
-        Floor.FLOOR_2
+        Floor.FLOOR_2,
     )
 
     val proAccount = Account(
@@ -69,7 +69,7 @@ object Data {
         optins = null,
         phone = "0100000000",
         storeId = "StoreId",
-        nif = null
+        nif = null,
     )
 
     val loyaltyCard = LoyaltyCard("123456789", "65787")
@@ -82,7 +82,7 @@ object Data {
         0,
         0,
         0,
-        ZONE_ID_PARIS
+        ZONE_ID_PARIS,
     )
     val orderPlacedPageResultFixture by lazy {
         OrderPlacedPageResult(
@@ -90,13 +90,13 @@ object Data {
             page = 1,
             size = 10,
             customerId = "customerId",
-            emptyList()
+            emptyList(),
         )
     }
     val orderPlacedV2CreatedFixture by lazy {
         OrderPlacedV2Created(
             id = "id",
-            status = ORDER_STATUS.PENDING,
+            status = OrderStatus.PENDING,
             amount = 50.00,
             createdDate = testDate,
             seller = SynchronizedItems.CartSeller(id = "CartSellerId", name = "CartSellerName"),
@@ -105,7 +105,7 @@ object Data {
             billingAddress = null,
             itemCount = 1,
             items = listOf(orderItem),
-            invoices = emptyList()
+            invoices = emptyList(),
         )
     }
 
@@ -119,6 +119,6 @@ object Data {
         picture = null,
         brandName = null,
         amount = 50.00,
-        status = "itemStatus"
+        status = "itemStatus",
     )
 }

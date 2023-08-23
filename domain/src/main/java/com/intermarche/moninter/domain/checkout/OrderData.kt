@@ -23,7 +23,7 @@ data class OrderData(
     val shippingAddress: UserAddress?,
     val smsInfos: SmsInfos?,
     val valuations: Valorization?,
-    val paymentOption: DeliveryMethod.PaymentOption
+    val paymentOption: DeliveryMethod.PaymentOption,
 ) : Parcelable {
     val hasMkpCart: Boolean get() = orders?.any { it.seller.id != ITM_SELLER_ID } == true
 

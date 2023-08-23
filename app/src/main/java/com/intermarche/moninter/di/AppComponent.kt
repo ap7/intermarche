@@ -185,8 +185,8 @@ import javax.inject.Singleton
         NetworkModule::class,
         DomainModule::class,
         MkpSellerContactModule::class,
-        BarCodeScannerModule::class
-    ]
+        BarCodeScannerModule::class,
+    ],
 )
 @Suppress("TooManyFunctions")
 interface AppComponent {
@@ -365,7 +365,7 @@ interface AppComponent {
     fun inject(uniqueIdGeneratorStartup: UniqueIdGeneratorInitializer)
     fun inject(productCategoryRefreshStrategyStartUp: ProductCategoryRefreshStrategyInitializer)
     fun inject(
-        shoppingCartSyncerStartUpWorkerInitializer: ShoppingCartSyncerStartUpWorkerInitializer
+        shoppingCartSyncerStartUpWorkerInitializer: ShoppingCartSyncerStartUpWorkerInitializer,
     )
 
     fun inject(smartConsoRefreshStrategyInitializer: SmartConsoRefreshStrategyInitializer)

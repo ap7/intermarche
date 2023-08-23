@@ -42,12 +42,12 @@ class AccountSavThemesActivity : BaseActivity(R.layout.account_sav_themes_activi
                 if (savTheme.commande) {
                     goTo(
                         OrdersListSavActivity.createIntent(this, savTheme),
-                        OrdersListSavActivity.REQUEST_SEND_SAV_ORDER
+                        OrdersListSavActivity.REQUEST_SEND_SAV_ORDER,
                     )
                 } else {
                     goTo(
                         SendMessageSavActivity.createIntent(this, savTheme = savTheme),
-                        SendMessageSavActivity.REQUEST_SEND_MESSAGE_SAV_WITHOUT_ORDER
+                        SendMessageSavActivity.REQUEST_SEND_MESSAGE_SAV_WITHOUT_ORDER,
                     )
                 }
             })

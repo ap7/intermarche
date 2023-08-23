@@ -7,5 +7,5 @@ import com.intermarche.moninter.data.network.product.ProductJson
 @Keep
 data class EndCapProductJson(
     @SerializedName("title") val title: String?,
-    @SerializedName("blockProduct") val blockProduct: ProductJson
+    @SerializedName("blockProduct") val blockProduct: ProductJson,
 )

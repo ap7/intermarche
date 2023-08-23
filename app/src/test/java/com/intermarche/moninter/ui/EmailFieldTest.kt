@@ -28,7 +28,7 @@ class EmailFieldTest {
         "email@example.name",
         "email@example.museum",
         "email@example.co.jp",
-        "firstname-lastname@example.com"
+        "firstname-lastname@example.com",
     )
 
     private val invalidEmails = listOf(
@@ -45,7 +45,7 @@ class EmailFieldTest {
         "email@-example.com",
         "email@example..com",
         "Abc..123@example.com",
-        "just”not”right@example.com"
+        "just”not”right@example.com",
     )
 
     @Test

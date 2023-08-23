@@ -58,7 +58,7 @@ class WineProviderMatcha(
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
     private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main,
-    private val scope: CoroutineScope = ProcessLifecycleOwner.get().lifecycle.coroutineScope
+    private val scope: CoroutineScope = ProcessLifecycleOwner.get().lifecycle.coroutineScope,
 ) : WinePartnerProvider {
     companion object {
         @SuppressWarnings("MaxLineLength")
@@ -81,23 +81,23 @@ class WineProviderMatcha(
     init {
         ProcessLifecycleOwner.get().lifecycleScope.launch {
             ProcessLifecycleOwner.get().lifecycle.repeatOnLifecycle(
-                state = Lifecycle.State.STARTED
+                state = Lifecycle.State.STARTED,
             ) {
                 FeatureFlippingLocal.observeFeatureFlippingState(
-                    FeatureFlippingConfig.getMatchaWineId()
+                    FeatureFlippingConfig.getMatchaWineId(),
                 )
                     ?.combine(
                         userStoresManager.observeStoreStatusSafe().filter {
                             it.isPresent && it.get().store.eCommerceIsAvailable()
                         }.map {
                             it.get().store.id
-                        }.asFlow().filterNotNull().distinctUntilChanged()
+                        }.asFlow().filterNotNull().distinctUntilChanged(),
                     ) { isWineProviderEnabled: Boolean, storeId: String ->
                         this@WineProviderMatcha.isWineProviderEnabled = isWineProviderEnabled
                         isWineProviderEnabled to storeId
                     }?.flowOn(backgroundDispatcher)?.catch {
                         CrashlyticsExceptionReporter.reportNotFatalException(
-                            MatchaSetUpError(cause = it)
+                            MatchaSetUpError(cause = it),
                         )
                     }?.collectLatest { (isWineProviderEnabled, storeId) ->
                         if (!isInitialized && isWineProviderEnabled) {
@@ -129,7 +129,7 @@ class WineProviderMatcha(
                             } else {
                                 AddProductRequest(
                                     productId = productEan,
-                                    quantity = quantity
+                                    quantity = quantity,
                                 )
                             }
                         }
@@ -148,7 +148,7 @@ class WineProviderMatcha(
                 runSuspendCatching {
                     productSearchRepository.getProductsByEans(
                         storeId = storeId,
-                        eanList = productToAddList.map { it.productId }
+                        eanList = productToAddList.map { it.productId },
                     ).await()
                 }.getOrNull()?.let { products ->
                     val addProducts = products.filter { it.isAvailable }.mapNotNull { product ->
@@ -164,7 +164,7 @@ class WineProviderMatcha(
                 }
             }.onFailure {
                 CrashlyticsExceptionReporter.reportNotFatalException(
-                    MatchaAddToCartError(cause = it)
+                    MatchaAddToCartError(cause = it),
                 )
             }
         }
@@ -184,7 +184,7 @@ class WineProviderMatcha(
     override fun fetchWineProposal(
         idCategory: String?,
         idFamille: String?,
-        idShop: String?
+        idShop: String?,
     ): WineShelfItem? = runCatching {
         if (isWineProviderEnabled) {
             val matchaConfigItem = configRepository.matchaSelfConfiguration.selfList.find {
@@ -199,8 +199,8 @@ class WineProviderMatcha(
         CrashlyticsExceptionReporter.reportNotFatalException(
             MatchaUnhandledError(
                 message = this@WineProviderMatcha::fetchWineProposal.name,
-                cause = it
-            )
+                cause = it,
+            ),
         )
     }.getOrNull()
 
@@ -211,8 +211,8 @@ class WineProviderMatcha(
             CrashlyticsExceptionReporter.reportNotFatalException(
                 MatchaUnhandledError(
                     message = this@WineProviderMatcha::trackWineProposalImpression.name,
-                    cause = it
-                )
+                    cause = it,
+                ),
             )
         }
     }
@@ -229,7 +229,7 @@ class WineProviderMatcha(
                         }
                 }.onFailure {
                     CrashlyticsExceptionReporter.reportNotFatalException(
-                        MatchaTrackShoppingCartError(cause = it)
+                        MatchaTrackShoppingCartError(cause = it),
                     )
                 }
             }
@@ -251,8 +251,8 @@ class WineProviderMatcha(
             CrashlyticsExceptionReporter.reportNotFatalException(
                 MatchaUnhandledError(
                     message = this@WineProviderMatcha::updateCurrentItem.name,
-                    cause = it
-                )
+                    cause = it,
+                ),
             )
         }
     }
@@ -266,8 +266,8 @@ class WineProviderMatcha(
             CrashlyticsExceptionReporter.reportNotFatalException(
                 MatchaUnhandledError(
                     message = this@WineProviderMatcha::navigateBack.name,
-                    cause = it
-                )
+                    cause = it,
+                ),
             )
         }
     }
@@ -293,7 +293,7 @@ private fun OrderPurchaseTagInfos.toClientKartData(): ClientKartData {
                 price = it.price.toFloat(),
                 count = it.quantityIncrementCount,
                 name = it.product.label,
-                category = it.product.category.orEmpty()
+                category = it.product.category.orEmpty(),
             )
         }.getOrNull()
     }

@@ -23,7 +23,7 @@ class AccountSavContactFormThemeViewModel(
     private val contactFormTheme: ContactFormTheme,
     private val onItemClick: ((ContactFormTheme) -> Unit)? = null,
     override val layout: Int = R.layout.account_sav_contact_form_theme_item_layout,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     val label = contactFormTheme.name

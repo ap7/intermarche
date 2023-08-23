@@ -39,7 +39,7 @@ class NetworkAccountService(
     private val genders: List<Gender>,
     private val countries: List<Country>,
     private val gson: Gson,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : AccountService {
 
     companion object {
@@ -66,9 +66,9 @@ class NetworkAccountService(
                         errorBody.findAnyOf(
                             strings = listOf(
                                 ACCOUNT_PROFILE_NOT_FOUND_ERROR_CODE,
-                                ACCOUNT_PROFILE_NOT_FOUND_ERROR_CODE_LEGACY
+                                ACCOUNT_PROFILE_NOT_FOUND_ERROR_CODE_LEGACY,
                             ),
-                            ignoreCase = true
+                            ignoreCase = true,
                         ) != null
                     } ?: false
 
@@ -77,14 +77,14 @@ class NetworkAccountService(
                         AccountNotFoundException(throwable)
                     } else {
                         throwable
-                    }
+                    },
                 )
             }
     }
 
     override suspend fun createAccount(
         account: AccountRequest,
-        captchaToken: String?
+        captchaToken: String?,
     ): Result<Unit> {
         return runSuspendCatching {
             accountApi.createAccount(
@@ -94,7 +94,7 @@ class NetworkAccountService(
                     CaptchaVersion.V3E.name
                 } else {
                     CaptchaVersion.V2.name
-                }
+                },
             )
         }.mapCatching {
             if (it.isSuccessful) {
@@ -115,12 +115,12 @@ class NetworkAccountService(
 
     override suspend fun updateAccountNew(
         accountId: String,
-        accountRequest: AccountRequest
+        accountRequest: AccountRequest,
     ): Result<Unit> {
         return executeSafeApiCall {
             accountApi.updateAccountNew(
                 accountId,
-                accountRequest.toNewAccountJson()
+                accountRequest.toNewAccountJson(),
             )
         }.mapCatching {
             val account = it.toDomain(genders, countries)
@@ -134,14 +134,14 @@ class NetworkAccountService(
     override suspend fun updateSocialAccount(
         accountId: String,
         storeId: String,
-        accountRequest: AccountRequest
+        accountRequest: AccountRequest,
     ): Result<Unit> {
         return executeSafeApiCall {
             accountApi.updateSocialAccount(
                 accountId,
                 accountRequest.toNewAccountJson(
-                    storeId
-                )
+                    storeId,
+                ),
             )
         }.mapCatching {
             val account = it.toDomain(genders, countries)
@@ -155,7 +155,7 @@ class NetworkAccountService(
     override suspend fun validateCredentials(
         email: String,
         password: String?,
-        recaptchaToken: String?
+        recaptchaToken: String?,
     ): Result<Unit> {
         return withContext(backgroundDispatcher) {
             executeNoBodyApiResponse {
@@ -173,7 +173,7 @@ class NetworkAccountService(
                             CaptchaVersion.V3E.name
                         } else {
                             CaptchaVersion.V2.name
-                        }
+                        },
                     )
                 }
             }.recoverCatching {
@@ -218,23 +218,22 @@ class NetworkAccountService(
         firstName: String,
         lastName: String,
         accountId: String,
-        storeId: String
-    ):
-        Result<String> {
+        storeId: String,
+    ): Result<String> {
         return executeSafeApiCall {
             accountApi.getPELWalletUrl(
                 meansOfPaymentRequestJson = MeansOfPaymentRequestJson(
                     lastName = lastName,
                     firstName = firstName,
                     walletId = accountId,
-                    storeId = storeId
-                )
+                    storeId = storeId,
+                ),
             )
         }.recoverCatching {
             val exception = if (it is BadRequestException) {
                 Gson().fromJson(
                     it.errorBody,
-                    ErrorJson::class.java
+                    ErrorJson::class.java,
                 )?.errors?.firstOrNull()?.code?.let { code ->
                     if (code == PEL_NOT_CONFIGURED_ERROR_CODE) {
                         PaylineNotConfiguredException(null, it)

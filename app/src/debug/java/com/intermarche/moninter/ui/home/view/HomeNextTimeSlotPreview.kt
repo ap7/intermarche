@@ -31,29 +31,29 @@ val storeFixtureMin by lazy {
             latLon = LatLon(48.886161, 2.334435),
             postCode = "75018",
             townLabel = "Paris",
-            region = null
+            region = null,
         ),
         services = emptyList(),
         eCommerceServices = emptyList(),
         openingDays = emptyList(),
         exceptionalDates = null,
-        distance = null
+        distance = null,
     )
 }
 
 fun Store.fixtureLabel(modelLabel: String, townLabel: String) = copy(
     modelLabel = modelLabel,
-    address = address.copy(townLabel = townLabel)
+    address = address.copy(townLabel = townLabel),
 )
 
 fun Store.fixtureNotECommerce() = copy(
-    eCommerceServices = emptyList()
+    eCommerceServices = emptyList(),
 )
 
 fun Store.fixtureECommerce() = copy(
     eCommerceServices = eCommerceServices.toMutableList().apply {
         add(Store.ECommerceService(accessMode = Store.AccessMode.DRIVE))
-    }
+    },
 )
 
 fun Store.fixtureStoreState(storeState: StoreState = StoreState.OPEN): Store {
@@ -73,11 +73,11 @@ fun Store.fixtureStoreState(storeState: StoreState = StoreState.OPEN): Store {
                 slots = listOf(
                     Store.TimeSlot(
                         from = open.minusHours(1).toLocalTime(),
-                        to = open.plusHours(1).toLocalTime()
-                    )
-                )
-            )
-        )
+                        to = open.plusHours(1).toLocalTime(),
+                    ),
+                ),
+            ),
+        ),
     )
 }
 
@@ -86,13 +86,16 @@ fun Store.fixtureExceptionalDate(open: Boolean = true): Store {
     return copy(
         exceptionalDates = listOf(
             Store.ExceptionalDate(
-                type = if (open) Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING
-                else Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_CLOSING,
+                type = if (open) {
+                    Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING
+                } else {
+                    Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_CLOSING
+                },
                 date = Store.DateSlot(from = exceptionnal.toLocalDate(), to = exceptionnal.toLocalDate()),
                 slots = listOf(),
-                isRecurring = false
-            )
-        )
+                isRecurring = false,
+            ),
+        ),
     )
 }
 
@@ -107,24 +110,24 @@ val timeSlotFixture by lazy {
         type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
         status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
         rayonTimeSlots = emptyList(),
-        freeShipping = false
+        freeShipping = false,
     )
 }
 
 val nextTimeSlotFixtureMin by lazy {
     NextTimeSlot(
         timeSlot = timeSlotFixture,
-        accessMode = Store.AccessMode.DRIVE
+        accessMode = Store.AccessMode.DRIVE,
     )
 }
 
 fun NextTimeSlot.fixtureLAD() = copy(
-    accessMode = Store.AccessMode.SHIPPING
+    accessMode = Store.AccessMode.SHIPPING,
 )
 
 fun NextTimeSlot.fixture1stFreeShipping() = copy(
     freeDeliveryThresholdAmount = 150.0,
-    firstOrderFreeDelivery = true
+    firstOrderFreeDelivery = true,
 )
 
 fun NextTimeSlot.fixtureFreeShipping(
@@ -134,7 +137,7 @@ fun NextTimeSlot.fixtureFreeShipping(
     freeDeliveryThresholdAmount = 150.0,
     firstOrderFreeDelivery = false,
     existExtraCost = existExtraCost,
-    existIncreasedPricing = existIncreasedPricing
+    existIncreasedPricing = existIncreasedPricing,
 )
 
 // NextTimeSlot fixture.
@@ -146,7 +149,7 @@ private fun PreviewNextTimeSlot() {
     MonInterTheme {
         Column(
             verticalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             // Not ecommerce
             StoreInformationView(
@@ -154,7 +157,7 @@ private fun PreviewNextTimeSlot() {
                 ladTimeSlot = null,
                 onClick = { },
                 onClickChangeStore = { },
-                onClickTimeSlots = {}
+                onClickTimeSlots = {},
             )
 
             // ecomm + Err
@@ -164,7 +167,7 @@ private fun PreviewNextTimeSlot() {
                 ladTimeSlot = null,
                 onClick = { },
                 onClickChangeStore = { },
-                onClickTimeSlots = {}
+                onClickTimeSlots = {},
             )
             // ecom drive
             StoreInformationView(
@@ -173,7 +176,7 @@ private fun PreviewNextTimeSlot() {
                 ladTimeSlot = null,
                 onClick = { },
                 onClickChangeStore = { },
-                onClickTimeSlots = {}
+                onClickTimeSlots = {},
             )
             // ecom drive + lad
             StoreInformationView(
@@ -182,7 +185,7 @@ private fun PreviewNextTimeSlot() {
                 ladTimeSlot = nextTimeSlotFixtureMin.fixtureLAD(),
                 onClick = { },
                 onClickChangeStore = { },
-                onClickTimeSlots = {}
+                onClickTimeSlots = {},
             )
 
             // ecom lad
@@ -192,7 +195,7 @@ private fun PreviewNextTimeSlot() {
                 ladTimeSlot = nextTimeSlotFixtureMin.fixtureLAD(),
                 onClick = { },
                 onClickChangeStore = { },
-                onClickTimeSlots = {}
+                onClickTimeSlots = {},
             )
         }
     }
@@ -205,9 +208,8 @@ private fun PreviewNextTimeSlotFreeShip() {
     MonInterTheme {
         Column(
             verticalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
-
             // Free Shipping (drive + lad)
             // No
             // 1st command
@@ -218,7 +220,7 @@ private fun PreviewNextTimeSlotFreeShip() {
                 ladTimeSlot = nextTimeSlotFixtureMin.fixtureLAD().fixture1stFreeShipping(),
                 onClick = { },
                 onClickChangeStore = { },
-                onClickTimeSlots = {}
+                onClickTimeSlots = {},
             )
 
             // other
@@ -227,11 +229,11 @@ private fun PreviewNextTimeSlotFreeShip() {
                     .fixtureLabel("Free shipping", "si commande > 150e"),
                 ladTimeSlot = nextTimeSlotFixtureMin.fixtureLAD().fixtureFreeShipping(
                     existExtraCost = false,
-                    existIncreasedPricing = false
+                    existIncreasedPricing = false,
                 ),
                 onClick = { },
                 onClickChangeStore = { },
-                onClickTimeSlots = {}
+                onClickTimeSlots = {},
             )
             // other extra
             StoreInformationView(
@@ -239,11 +241,11 @@ private fun PreviewNextTimeSlotFreeShip() {
                     .fixtureLabel("Free shipping", "+ extra cost"),
                 ladTimeSlot = nextTimeSlotFixtureMin.fixtureLAD().fixtureFreeShipping(
                     existExtraCost = true,
-                    existIncreasedPricing = false
+                    existIncreasedPricing = false,
                 ),
                 onClick = { },
                 onClickChangeStore = { },
-                onClickTimeSlots = {}
+                onClickTimeSlots = {},
             )
 
             // other check timelsout
@@ -252,11 +254,11 @@ private fun PreviewNextTimeSlotFreeShip() {
                     .fixtureLabel("Free shipping", "+ condition selon TS"),
                 ladTimeSlot = nextTimeSlotFixtureMin.fixtureLAD().fixtureFreeShipping(
                     existExtraCost = false,
-                    existIncreasedPricing = true
+                    existIncreasedPricing = true,
                 ),
                 onClick = { },
                 onClickChangeStore = { },
-                onClickTimeSlots = {}
+                onClickTimeSlots = {},
             )
             // other extra, timeslot
             StoreInformationView(
@@ -264,11 +266,11 @@ private fun PreviewNextTimeSlotFreeShip() {
                     .fixtureLabel("Free shipping", "+ extra cost et selon TS"),
                 ladTimeSlot = nextTimeSlotFixtureMin.fixtureLAD().fixtureFreeShipping(
                     existExtraCost = true,
-                    existIncreasedPricing = true
+                    existIncreasedPricing = true,
                 ),
                 onClick = { },
                 onClickChangeStore = { },
-                onClickTimeSlots = {}
+                onClickTimeSlots = {},
             )
         }
     }
@@ -281,7 +283,7 @@ private fun PreviewNextTimeSlotStoreState() {
     MonInterTheme {
         Column(
             verticalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             // Cas
 
@@ -292,7 +294,7 @@ private fun PreviewNextTimeSlotStoreState() {
                 ladTimeSlot = null,
                 onClick = { },
                 onClickChangeStore = { },
-                onClickTimeSlots = {}
+                onClickTimeSlots = {},
             )
 
             // Store state
@@ -303,7 +305,7 @@ private fun PreviewNextTimeSlotStoreState() {
                 ladTimeSlot = null,
                 onClick = { },
                 onClickChangeStore = { },
-                onClickTimeSlots = {}
+                onClickTimeSlots = {},
             )
 
             // Store state
@@ -314,7 +316,7 @@ private fun PreviewNextTimeSlotStoreState() {
                 ladTimeSlot = null,
                 onClick = { },
                 onClickChangeStore = { },
-                onClickTimeSlots = {}
+                onClickTimeSlots = {},
             )
 
             // Store state
@@ -324,7 +326,7 @@ private fun PreviewNextTimeSlotStoreState() {
                 ladTimeSlot = null,
                 onClick = { },
                 onClickChangeStore = { },
-                onClickTimeSlots = {}
+                onClickTimeSlots = {},
             )
         }
     }
@@ -337,7 +339,7 @@ private fun PreviewNextTimeSlotExceptionalDate() {
     MonInterTheme {
         Column(
             verticalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             // Store exceptional open date
             StoreInformationView(
@@ -348,7 +350,7 @@ private fun PreviewNextTimeSlotExceptionalDate() {
                 ladTimeSlot = null,
                 onClick = { },
                 onClickChangeStore = { },
-                onClickTimeSlots = {}
+                onClickTimeSlots = {},
             )
 
             // Store exceptional close date
@@ -360,7 +362,7 @@ private fun PreviewNextTimeSlotExceptionalDate() {
                 ladTimeSlot = null,
                 onClick = { },
                 onClickChangeStore = { },
-                onClickTimeSlots = {}
+                onClickTimeSlots = {},
             )
 
 // exceptionnal openning, closing

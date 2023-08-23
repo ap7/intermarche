@@ -34,7 +34,7 @@ import timber.log.Timber
 class ConsoMieuxPrefsViewModelFactory(
     val smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase,
     val tagManager: TagManager,
-    val now: Now
+    val now: Now,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return ConsoMieuxPrefsViewModel(smartConsoPreferencesUseCase, tagManager, now) as T
@@ -46,7 +46,7 @@ class ConsoMieuxPrefsViewModel(
     private val smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase,
     private val tagManager: TagManager,
     private val now: Now,
-    @BackgroundDispatcher private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    @BackgroundDispatcher private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : BaseBetaSmartConsoViewModel(), LifecycleObserver {
 
     val compositeDisposable = CompositeDisposable()
@@ -65,7 +65,8 @@ class ConsoMieuxPrefsViewModel(
                 formResponse.getOrNull()?.let { questionnaire ->
                     _formUiState.update {
                         it.copy(
-                            totalSteps = questionnaire.steps.size, questionnaire = questionnaire
+                            totalSteps = questionnaire.steps.size,
+                            questionnaire = questionnaire,
                         )
                     }
                     setQuestionsSelection(smartConsoPreferences, questionnaire)
@@ -78,7 +79,7 @@ class ConsoMieuxPrefsViewModel(
 
     private fun setQuestionsSelection(
         smartConsoPreferences: SmartConsoPreferences?,
-        questionnaire: ConsoMieuxForm
+        questionnaire: ConsoMieuxForm,
     ) {
         val previousAnswers = arrayListOf<Pair<Int, Any>>()
         smartConsoPreferences?.let {
@@ -95,8 +96,9 @@ class ConsoMieuxPrefsViewModel(
             questionnaire.steps.forEachIndexed { index, consoMieuxFormStep ->
                 if (consoMieuxFormStep.isStepAnswered(smartConsoPreferences)) newIndex = index
             }
-            if (newIndex + 1 == questionnaire.steps.size) newIndex = 0
-            else if (newIndex + 1 < questionnaire.steps.size) newIndex++
+            if (newIndex + 1 == questionnaire.steps.size) {
+                newIndex = 0
+            } else if (newIndex + 1 < questionnaire.steps.size) newIndex++
             _formUiState.update { uiState ->
                 uiState.copy(
                     answers = previousAnswers,
@@ -110,7 +112,7 @@ class ConsoMieuxPrefsViewModel(
 
     private fun restoreDateIfFound(
         answers: List<SmartConsoPreferencesAnsweredValue>,
-        questionnaire: ConsoMieuxForm
+        questionnaire: ConsoMieuxForm,
     ) {
         questionnaire.steps.firstNotNullOfOrNull {
             it.questions.firstOrNull { it.style == SmartConsoPreferencesQuestionStyleType.DATEPICKER }
@@ -134,7 +136,7 @@ class ConsoMieuxPrefsViewModel(
                 smartConsoPreferencesUseCase.storeSmartConsoPreferencesResponse(answersToSend)
                     .await()
                 smartConsoPreferencesUseCase.sendStoredSmartConsoPreferencesResponse(
-                    _formUiState.value.questionnaire?.questionnaireId ?: 0
+                    _formUiState.value.questionnaire?.questionnaireId ?: 0,
                 ).await()
             }.onFailure {
                 Timber.e(it)
@@ -149,14 +151,14 @@ class ConsoMieuxPrefsViewModel(
                     it.copy(
                         currentPosition = it.currentPosition + 1,
                         stepProgression = (it.currentPosition + 1) * (1f / (it.totalSteps - 1f)),
-                        bottomsheetData = null
+                        bottomsheetData = null,
                     )
                 }
             } else {
                 sendAnswers()
                 _formUiState.update {
                     it.copy(
-                        showEnd = true
+                        showEnd = true,
                     )
                 }
             }
@@ -168,7 +170,7 @@ class ConsoMieuxPrefsViewModel(
             if (_formUiState.value.showEnd) {
                 _formUiState.update {
                     it.copy(
-                        showEnd = false
+                        showEnd = false,
                     )
                 }
             } else {
@@ -176,7 +178,7 @@ class ConsoMieuxPrefsViewModel(
                     it.copy(
                         currentPosition = it.currentPosition - 1,
                         stepProgression = (it.currentPosition - 1) * (1f / (it.totalSteps - 1f)),
-                        bottomsheetData = null
+                        bottomsheetData = null,
                     )
                 }
             }
@@ -225,7 +227,7 @@ class ConsoMieuxPrefsViewModel(
                 it.copy(
                     answers = newAnswers.toList(),
                     nextAllowed = isNextStepAllowed(newAnswers),
-                    bottomsheetData = null
+                    bottomsheetData = null,
                 )
             }
         }
@@ -238,7 +240,8 @@ class ConsoMieuxPrefsViewModel(
             answers.add(Pair(question.questionId, value))
             _formUiState.update {
                 it.copy(
-                    answers = answers.toList(), nextAllowed = isNextStepAllowed(answers)
+                    answers = answers.toList(),
+                    nextAllowed = isNextStepAllowed(answers),
                 )
             }
             value.toIntOrNull()?.let {
@@ -249,7 +252,9 @@ class ConsoMieuxPrefsViewModel(
 
     private fun updateDateInfos(defaultDate: Int = YEAR_DEFAULT): Triple<Int, Int, Int> {
         return Triple(
-            now.localDate().year - YEAR_SUB_MINI, now.localDate().year - MIN_AGE, defaultDate
+            now.localDate().year - YEAR_SUB_MINI,
+            now.localDate().year - MIN_AGE,
+            defaultDate,
         )
     }
 
@@ -266,8 +271,8 @@ class ConsoMieuxPrefsViewModel(
             it.copy(
                 bottomsheetData = Pair(
                     answer.explanationTitle ?: "",
-                    answer.explanationMessage ?: ""
-                )
+                    answer.explanationMessage ?: "",
+                ),
             )
         }
     }
@@ -275,7 +280,7 @@ class ConsoMieuxPrefsViewModel(
     fun tagFormStats(finished: Boolean) {
         tagManager.updateConsoMieuxInfos(
             formUiState.value.answers.distinctBy { it.first }.size,
-            finished
+            finished,
         )
     }
 }
@@ -288,10 +293,10 @@ data class SmartConsoQuestionnaireUiState(
     val stepProgression: Float = 0.0f,
     val nextAllowed: Boolean = false,
     val showEnd: Boolean = false,
-    val bottomsheetData: Pair<String, String>? = null
+    val bottomsheetData: Pair<String, String>? = null,
 )
 
 enum class ConsoMieuxFormNavigation {
     FINISH,
-    WARNING
+    WARNING,
 }

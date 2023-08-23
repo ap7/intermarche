@@ -17,7 +17,7 @@ fun PreviewProductDetailsComposable() {
         benefitRiDevise,
         benefitRiDevise,
         benefitRiDevise,
-        benefitRiDevise
+        benefitRiDevise,
     )
 
     MonInterTheme {
@@ -25,7 +25,7 @@ fun PreviewProductDetailsComposable() {
             ProductDetailFooterBenefitPriceBlocCompose(
                 benefits,
                 state = null,
-                listener = { _, _ -> }
+                listener = { _, _ -> },
             )
         }
     }
@@ -41,7 +41,7 @@ fun PreviewSingleProductDetailsComposable() {
             ProductDetailFooterBenefitPriceBlocCompose(
                 twoBenifit,
                 state = null,
-                listener = { _, _ -> }
+                listener = { _, _ -> },
             )
         }
     }

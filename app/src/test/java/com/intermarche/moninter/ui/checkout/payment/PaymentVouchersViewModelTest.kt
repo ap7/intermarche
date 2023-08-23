@@ -25,7 +25,6 @@ import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P], qualifiers = "fr-rFR")
-
 class PaymentVouchersViewModelTest {
     lateinit var androidResources: AndroidResources
     lateinit var reductionsUseCase: UseItmReductionsUseCase
@@ -65,13 +64,13 @@ class PaymentVouchersViewModelTest {
         assertThat(viewModel.isShown).isTrue()
         assertThat(viewModel.isMinimumWarningShown.get()).isFalse()
         assertThat(
-            viewModel.text.get().toString()
+            viewModel.text.get().toString(),
         ).isIn(
             listOf(
                 "Utiliser mes bons d'achat\n1 € disponibles",
                 "Utilizar os meus vales de compras\n" +
-                    "1 € disponíveis"
-            )
+                    "1 € disponíveis",
+            ),
         )
         assertThat(viewModel.isSwitchEnabled.get()).isTrue()
     }
@@ -89,13 +88,13 @@ class PaymentVouchersViewModelTest {
         assertThat(viewModel.isShown).isTrue()
         assertThat(viewModel.isMinimumWarningShown.get()).isFalse()
         assertThat(
-            viewModel.text.get().toString()
+            viewModel.text.get().toString(),
         ).isIn(
             listOf(
                 "Utiliser mes bons d'achat\n1 € disponibles",
                 "Utilizar os meus vales de compras\n" +
-                    "1 € disponíveis"
-            )
+                    "1 € disponíveis",
+            ),
         )
         assertThat(viewModel.isSwitchEnabled.get()).isTrue()
 
@@ -114,8 +113,8 @@ class PaymentVouchersViewModelTest {
         given(
             reductionsUseCase.setUseVouchers(
                 19.0,
-                true
-            )
+                true,
+            ),
         ).willThrow(UseItmReductionsUseCase.PaymentTotalMustBePositiveException::class.java)
 
         // When
@@ -127,13 +126,13 @@ class PaymentVouchersViewModelTest {
         assertThat(viewModel.isMinimumWarningShown.get()).isTrue()
         assertThat(viewModel.isSwitchEnabled.get()).isFalse()
         assertThat(
-            viewModel.text.get().toString()
+            viewModel.text.get().toString(),
         ).isIn(
             listOf(
                 "Utiliser mes bons d'achat\n19 € disponibles",
                 "Utilizar os meus vales de compras\n" +
-                    "19 € disponíveis"
-            )
+                    "19 € disponíveis",
+            ),
         )
     }
 

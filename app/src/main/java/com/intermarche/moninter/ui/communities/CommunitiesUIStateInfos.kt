@@ -8,7 +8,7 @@ enum class CommunitiesUIStateInfos(
     val titleID: Int,
     val descID: Int,
     val conditionsID: List<Int>,
-    val explanationID: Int?
+    val explanationID: Int?,
 ) {
 
     BABY(
@@ -18,7 +18,7 @@ enum class CommunitiesUIStateInfos(
         arrayListOf(
             R.string.communities_baby_conditions_1,
         ),
-        R.string.communities_baby_explanation
+        R.string.communities_baby_explanation,
     ),
     FAMILY(
         R.drawable.ic_community_family,
@@ -29,7 +29,7 @@ enum class CommunitiesUIStateInfos(
             R.string.communities_family_conditions_2,
             R.string.communities_family_conditions_3,
         ),
-        R.string.communities_family_explanation
+        R.string.communities_family_explanation,
     ),
     BUDGET(
         R.drawable.ic_community_budget,
@@ -40,6 +40,6 @@ enum class CommunitiesUIStateInfos(
             R.string.communities_budget_title_check_condition_2,
             R.string.communities_budget_title_check_condition_3,
         ),
-        null
-    )
+        null,
+    ),
 }

@@ -9,5 +9,5 @@ import kotlinx.parcelize.Parcelize
 data class SavTheme(
     val type: String,
     val label: String,
-    val commande: Boolean
+    val commande: Boolean,
 ) : Parcelable

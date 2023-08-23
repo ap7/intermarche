@@ -14,7 +14,7 @@ data class LuckyCartExperiencesJson(
     @SerializedName("operationId") var operationId: String? = null,
     @SerializedName("payload") var payload: PayloadJson? = null,
     @SerializedName("shopperId") var shopperId: String? = null,
-    @SerializedName("siteKey") var siteKey: String? = null
+    @SerializedName("siteKey") var siteKey: String? = null,
 ) {
     @Keep
     data class PayloadJson(
@@ -27,7 +27,7 @@ data class LuckyCartExperiencesJson(
         @SerializedName("priority") var priority: Double? = null,
         @SerializedName("threshold") var threshold: Int? = null,
         @SerializedName("webmobileUrl") var webmobileUrl: String? = null,
-        @SerializedName("color") var color: String? = null
+        @SerializedName("color") var color: String? = null,
     )
 }
 
@@ -37,7 +37,7 @@ fun List<LuckyCartExperiencesJson>.toDomain(): AdvertisementProducts? {
             AdvertisementProducts(
                 backgroundUrl = json.payload!!.mobileUrl!!,
                 backgroundColor = json.payload!!.color!!,
-                sourceProductIds = json.payload!!.eligibleProducts!!
+                sourceProductIds = json.payload!!.eligibleProducts!!,
             )
         }
     }.getOrNull()

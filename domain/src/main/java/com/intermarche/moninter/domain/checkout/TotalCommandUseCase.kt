@@ -27,12 +27,12 @@ data class TotalCommand(
     val discount: Double? = null,
     val cashback: Double? = null,
 
-    val shippingCostItm: Double? = null
+    val shippingCostItm: Double? = null,
 )
 
 class TotalCommandUseCase(
     private val checkoutInfosRepository: CheckoutInfosRepository,
-    private val userProfile: UserProfile
+    private val userProfile: UserProfile,
 ) {
     private val deliveries get() = checkoutInfosRepository.checkoutData.deliveries
     val totalCommand = checkoutInfosRepository.checkoutDataObservable.asFlow()
@@ -43,7 +43,7 @@ class TotalCommandUseCase(
         if (deliveries.itmDeliveryMethods != null) {
             count++
         }
-        deliveries.mkpDeliveries?.size?.let { count = + it }
+        deliveries.mkpDeliveries?.size?.let { count = +it }
         return count
     }
 
@@ -72,12 +72,12 @@ class TotalCommandUseCase(
         val savings = checkoutData.deliveries.valuations?.totalDiscount ?: 0.0
         val total = checkoutData.deliveries.amount + savings
 
-        val cashback = - checkoutData.usedLoyalty
-        val discount = - (
+        val cashback = -checkoutData.usedLoyalty
+        val discount = -(
             checkoutData.usedDiscount?.computeImmediateAmount(getCartPrice(ITM_SELLER_ID))
                 ?: 0.0
             )
-        val vouchers = - checkoutData.getVouchersAmount()
+        val vouchers = -checkoutData.getVouchersAmount()
 
         val shippingCostMKP = checkoutData.pickedPackages.values.flatten().sumOf {
             it.pickedShippingType?.price ?: 0.0
@@ -121,11 +121,13 @@ class TotalCommandUseCase(
             balance = balance,
             itemsCount = checkoutData.deliveries.itemsCount,
             total = total,
-            savings = - savings,
+            savings = -savings,
 
             preparationCost = preparationCostItm,
             shippingCost = computeShippingCostVisibility(
-                shippingCostItm, shippingCostMKP, checkoutData
+                shippingCostItm,
+                shippingCostMKP,
+                checkoutData,
             ),
             housingCost = housingCost.nullIfEqualsZero(),
             volumeCost = volumeCost.nullIfEqualsZero(),
@@ -136,14 +138,14 @@ class TotalCommandUseCase(
 
             shippingCostItm = shippingCostItm.takeIf {
                 checkoutData.chosenAccessMode == Store.AccessMode.SHIPPING
-            }
+            },
         )
     }
 
     private fun computeShippingCostVisibility(
         shippingCostItm: Double,
         shippingCostMKP: Double,
-        checkoutData: CheckoutData
+        checkoutData: CheckoutData,
     ): Double? {
         return (shippingCostItm + shippingCostMKP).let {
             if (it == 0.0 &&
@@ -151,20 +153,26 @@ class TotalCommandUseCase(
                 checkoutData.chosenAccessMode != Store.AccessMode.SHIPPING
             ) {
                 null
-            } else it
+            } else {
+                it
+            }
         }
     }
 
     private fun computeCashbackVisibility(
         cashback: Double,
-        checkoutData: CheckoutData
+        checkoutData: CheckoutData,
     ): Double? {
         return if (cashback == 0.0 &&
             (
                 checkoutData.deliveries.itmDeliveryMethods == null ||
                     userProfile.getAccount()?.isPro == true
                 )
-        ) null else cashback
+        ) {
+            null
+        } else {
+            cashback
+        }
     }
 }
 

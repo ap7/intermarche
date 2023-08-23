@@ -21,7 +21,7 @@ class ScanHistoryDao(context: Context) {
     private fun saveEansScanned(list: List<String>) {
         sharedPref.edit().putString(
             LAST_EAN_SCANNED,
-            gson.toJson(list.takeLast(MAX_SIZE)).toString()
+            gson.toJson(list.takeLast(MAX_SIZE)).toString(),
         ).apply()
     }
 

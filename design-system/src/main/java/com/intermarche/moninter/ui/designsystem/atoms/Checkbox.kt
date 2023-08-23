@@ -33,7 +33,7 @@ fun ItmCheckBox(
     labelString: String? = null,
     @StringRes labelRes: Int? = null,
     labelAnnotatedString: AnnotatedString? = null,
-    labelResData: LabelHolder? = null
+    labelResData: LabelHolder? = null,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -43,12 +43,12 @@ fun ItmCheckBox(
                 Modifier.selectable(
                     selected = true,
                     role = Role.Checkbox,
-                    onClick = onCheckedChange
+                    onClick = onCheckedChange,
                 )
             } else {
                 Modifier
-            }
-        )
+            },
+        ),
     ) {
         Checkbox(
             checked = checked,
@@ -58,9 +58,9 @@ fun ItmCheckBox(
                 uncheckedColor = ItmColors.defaultTextColor,
                 disabledCheckedColor = ItmColors.grey300,
                 disabledUncheckedColor = ItmColors.grey300,
-                checkmarkColor = ItmColors.white
+                checkmarkColor = ItmColors.white,
             ),
-            onCheckedChange = null
+            onCheckedChange = null,
         )
         TextContentLR(
             labelString,
@@ -68,7 +68,7 @@ fun ItmCheckBox(
             labelAnnotatedString,
             labelResData,
             color = ItmColors.defaultTextColor,
-            modifier = Modifier.padding(bottom = 4.dp)
+            modifier = Modifier.padding(bottom = 4.dp),
         )
     }
 }
@@ -83,12 +83,12 @@ fun ItmCheckBoxWithClickableText(
     labelString: String? = null,
     @StringRes labelRes: Int? = null,
     labelAnnotatedString: AnnotatedString? = null,
-    labelResData: LabelHolder? = null
+    labelResData: LabelHolder? = null,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Absolute.spacedBy(16.dp),
-        modifier = modifier
+        modifier = modifier,
     ) {
         Checkbox(
             checked = checked,
@@ -98,9 +98,9 @@ fun ItmCheckBoxWithClickableText(
                 uncheckedColor = ItmColors.defaultTextColor,
                 disabledCheckedColor = ItmColors.grey300,
                 disabledUncheckedColor = ItmColors.grey300,
-                checkmarkColor = ItmColors.white
+                checkmarkColor = ItmColors.white,
             ),
-            onCheckedChange = onCheckedChange
+            onCheckedChange = onCheckedChange,
         )
         TextContentMR(
             labelString,
@@ -111,7 +111,7 @@ fun ItmCheckBoxWithClickableText(
             modifier = Modifier.padding(bottom = 4.dp)
                 .clickable {
                     onTextClick()
-                }
+                },
         )
     }
 }

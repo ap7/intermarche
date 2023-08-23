@@ -32,10 +32,10 @@ import com.intermarche.moninter.ui.store.shop.ShopViewModel
 import com.intermarche.moninter.ui.store.shop.ShopViewModelFactory
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import javax.inject.Inject
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import javax.inject.Inject
 
 class ShopProductDefaultListFragment : BaseFragment() {
     @Inject
@@ -54,7 +54,7 @@ class ShopProductDefaultListFragment : BaseFragment() {
                     activityViewModel.defaultList,
                     application = requireActivity().application,
                     userSession = userSession,
-                    shoppingCart = shoppingCart
+                    shoppingCart = shoppingCart,
                 ) as T
             }
         }
@@ -79,7 +79,7 @@ class ShopProductDefaultListFragment : BaseFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         return inflater.inflate(R.layout.generic_compose_view, container, false)
     }
@@ -92,13 +92,13 @@ class ShopProductDefaultListFragment : BaseFragment() {
                         ProductDetailsActivity.createIntent(
                             context = requireActivity(),
                             product = productCell.product,
-                            null
-                        )
+                            null,
+                        ),
                     )
                 }
                 CellProductActions.SHOPPING_LIST -> {
                     (activity as? BaseActivity)?.addToShoppingCartList(
-                        product = productCell.product
+                        product = productCell.product,
                     )
                 }
                 CellProductActions.ADD_CART -> {
@@ -108,16 +108,16 @@ class ShopProductDefaultListFragment : BaseFragment() {
                         action = { quantity ->
                             activityViewModel.updateItemQuantity(
                                 productCell.product,
-                                quantity
+                                quantity,
                             )
-                        }
+                        },
                     )
                 }
                 CellProductActions.ADD_CART_QUANTITY -> {
                     delegate?.showQuantityPicker(
                         productCell.product,
                         productCell.offerId,
-                        null
+                        null,
                     )
                 }
                 CellProductActions.ALTERNATIVES -> {
@@ -125,8 +125,8 @@ class ShopProductDefaultListFragment : BaseFragment() {
                         RecommendationActivity.createIntent(
                             requireActivity(),
                             productCell.product,
-                            screenName = RecommendationScreenTag.SHOP
-                        )
+                            screenName = RecommendationScreenTag.SHOP,
+                        ),
                     )
                 }
                 CellProductActions.DELETE -> {
@@ -151,7 +151,7 @@ class ShopProductDefaultListFragment : BaseFragment() {
                         list = list,
                         shoppingListAllowed = listProductCell.value?.isUserSignIn ?: false,
                         listener = cellListener,
-                        listState = lazyListState
+                        listState = lazyListState,
                     )
                 }
 

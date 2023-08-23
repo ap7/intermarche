@@ -30,15 +30,16 @@ private val store = Store(
     modelLabel = "modelLabel",
     contact = Store.Contact("tel", "mail", "fax", "mobile"),
     address = Store.Address(
-        "address", null,
+        "address",
+        null,
         LatLon(0.0, 0.0),
         "postCode",
         "townLabel",
-        "region"
+        "region",
     ),
     services = listOf(Store.Service("serviceCode", "serviceName")),
     eCommerceServices = emptyList(),
     openingDays = emptyList(),
     distance = 1,
-    exceptionalDates = emptyList()
+    exceptionalDates = emptyList(),
 )

@@ -75,9 +75,8 @@ fun ItmBasicTextField(
     maxLines: Int = Int.MAX_VALUE,
     cursorBrush: Brush = SolidColor(Color.Black),
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
-    onTextLayout: (TextLayoutResult) -> Unit = {}
+    onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
-
     BasicTextField(
         value = value,
         onValueChange = onValueChange,
@@ -98,8 +97,8 @@ fun ItmBasicTextField(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center,
                 modifier = Modifier.defaultMinSize(
-                    minHeight = 40.dp
-                )
+                    minHeight = 40.dp,
+                ),
 
             ) {
                 if (leadingIcon != null) {
@@ -109,7 +108,7 @@ fun ItmBasicTextField(
                     modifier = Modifier
                         .weight(1f)
                         .defaultMinSize(minWidth = TextFieldDefaults.MinWidth),
-                    contentAlignment = Alignment.CenterStart
+                    contentAlignment = Alignment.CenterStart,
                 ) {
                     if (placeholder != null && value.text.isEmpty()) {
                         placeholder()
@@ -120,7 +119,7 @@ fun ItmBasicTextField(
                     trailingIcon()
                 }
             }
-        }
+        },
     )
 }
 
@@ -136,7 +135,7 @@ fun SearchTextField(
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     singleLine: Boolean = true,
-    maxLines: Int = Int.MAX_VALUE
+    maxLines: Int = Int.MAX_VALUE,
 ) {
     val focusRequester = remember { FocusRequester() }
     val text = rememberSaveable(stateSaver = TextFieldValue.Saver) {
@@ -164,18 +163,19 @@ fun SearchTextField(
                     .size(32.dp)
                     .combinedClickable(
                         enabled = enabled,
-                        onClick = { onQuerySubmit(text.value.text) }
+                        onClick = { onQuerySubmit(text.value.text) },
                     ),
-                enabled = enabled, onClick = {
+                enabled = enabled,
+                onClick = {
                     if (enabled) {
                         onQuerySubmit(text.value.text)
                     }
-                }
+                },
             ) {
                 Icon(
                     painter = painterResource(R.drawable.ic_search_filled),
                     contentDescription = null,
-                    modifier = Modifier.size(16.dp)
+                    modifier = Modifier.size(16.dp),
                 )
             }
         },
@@ -183,7 +183,7 @@ fun SearchTextField(
             AnimatedVisibility(
                 visible = text.value.text.isNotEmpty() && enabled,
                 enter = fadeIn(),
-                exit = fadeOut()
+                exit = fadeOut(),
             ) {
                 IconButton(onClick = {
                     text.value = TextFieldValue("")
@@ -201,7 +201,7 @@ fun SearchTextField(
             Text(
                 text = hintText,
                 style = MaterialTheme.typography.bodyMedium,
-                color = ItmColors.grey600
+                color = ItmColors.grey600,
             )
         },
         cursorBrush = SolidColor(MaterialTheme.colorScheme.inverseSurface),
@@ -221,13 +221,14 @@ fun SearchViewPreviewTest() {
                     .height(TOP_APPBAR_HEIGHT_SIZE)
                     .background(MaterialTheme.colorScheme.background)
                     .padding(4.dp),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Column(
-                    modifier = Modifier.padding(4.dp)
+                    modifier = Modifier.padding(4.dp),
                 ) {
                     SearchTextField(
-                        hintText = searchHint, modifier = Modifier.padding(4.dp)
+                        hintText = searchHint,
+                        modifier = Modifier.padding(4.dp),
                     )
                 }
             }
@@ -238,13 +239,15 @@ fun SearchViewPreviewTest() {
                     .height(TOP_APPBAR_HEIGHT_SIZE)
                     .background(MaterialTheme.colorScheme.background)
                     .padding(4.dp),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Column(
-                    modifier = Modifier.padding(4.dp)
+                    modifier = Modifier.padding(4.dp),
                 ) {
                     SearchTextField(
-                        hintText = searchHint, modifier = Modifier.padding(4.dp), enabled = false
+                        hintText = searchHint,
+                        modifier = Modifier.padding(4.dp),
+                        enabled = false,
                     )
                 }
             }
@@ -255,16 +258,16 @@ fun SearchViewPreviewTest() {
                     .height(TOP_APPBAR_HEIGHT_SIZE)
                     .background(MaterialTheme.colorScheme.background)
                     .padding(4.dp),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Column(
-                    modifier = Modifier.padding(4.dp)
+                    modifier = Modifier.padding(4.dp),
                 ) {
                     SearchTextField(
                         value = "Search Value",
                         hintText = searchHint,
                         modifier = Modifier.padding(4.dp),
-                        enabled = false
+                        enabled = false,
                     )
                 }
             }

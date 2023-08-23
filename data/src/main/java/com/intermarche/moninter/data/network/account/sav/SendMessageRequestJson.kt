@@ -8,7 +8,7 @@ import com.intermarche.moninter.domain.sav.SendMessageRequest
 data class SendMessageRequestJson(
     @SerializedName("thematique") val objet: String,
     @SerializedName("contenu") val message: String,
-    @SerializedName("numeroCommande") val commandNumber: String?
+    @SerializedName("numeroCommande") val commandNumber: String?,
 )
 
 fun SendMessageRequest.toSendMessageRequestJson(): SendMessageRequestJson {

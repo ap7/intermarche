@@ -37,7 +37,7 @@ class NetworkAppVersioningRepositoryTest {
         runTest {
             // Given
             given(
-                api.getInfos(any())
+                api.getInfos(any()),
             ).willReturn(VersionResponseJson(data.json.optionalUpdate))
 
             // Then

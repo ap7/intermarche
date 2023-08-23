@@ -11,7 +11,7 @@ class TicketsRepositoryImpl(val api: TicketsApi) : TicketsRepository {
     override suspend fun getTickets(
         userId: String,
         page: Int,
-        size: Int
+        size: Int,
     ): Result<StoreTicketResponse> {
         return executeSafeApiResponse {
             api.getTickets(userId, TicketsRequestJson(page, size))
@@ -22,7 +22,7 @@ class TicketsRepositoryImpl(val api: TicketsApi) : TicketsRepository {
 
     override suspend fun getTicketDetail(
         userId: String,
-        transactionId: String
+        transactionId: String,
     ): Result<TicketDetailResponse> {
         return executeSafeApiResponse {
             api.getTicketDetails(userId, transactionId)
@@ -33,7 +33,7 @@ class TicketsRepositoryImpl(val api: TicketsApi) : TicketsRepository {
 
     override suspend fun getReceiptUrl(
         userId: String,
-        transactionId: String
+        transactionId: String,
     ): Result<InputStream> {
         return executeSafeApiResponse {
             api.getReceiptUrl(userId, transactionId)

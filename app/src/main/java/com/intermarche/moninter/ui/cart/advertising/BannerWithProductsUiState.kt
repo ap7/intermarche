@@ -6,5 +6,5 @@ import com.intermarche.moninter.ui.product.productcell.ProductCellViewModel
 data class BannerWithProductsUiState(
     val backgroundUrl: String,
     @ColorInt val backgroundColor: Int,
-    val items: List<ProductCellViewModel>
+    val items: List<ProductCellViewModel>,
 )

@@ -32,7 +32,7 @@ class Data {
                 thumbnailUrl = "https://intermarche.webalogues.fr/uploads/catalog/3255/images/3/0.jpg",
                 pageCount = 86,
                 lastModified = "2018-01-15T10:36:03+01:00",
-                campaignDesignation = "050727062023-PfTm5nRF"
+                campaignDesignation = "050727062023-PfTm5nRF",
             )
         }
 
@@ -43,7 +43,7 @@ class Data {
                 endDate = "2018-01-21T23:55:06+01:00",
                 startDate = "2018-01-16T00:00:06+01:00",
                 id = "3255",
-                url = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01"
+                url = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
             )
         }
 
@@ -59,7 +59,7 @@ class Data {
                 thumbnailUrl = "https://intermarche.webalogues.fr/uploads/catalog/3257/images/3/0.jpg",
                 pageCount = 20,
                 lastModified = "2018-01-04T09:06:45+01:00",
-                campaignDesignation = "050727062023-PfTm5nRF"
+                campaignDesignation = "050727062023-PfTm5nRF",
             )
         }
 
@@ -75,7 +75,7 @@ class Data {
                 thumbnailUrl = "https://intermarche.webalogues.fr/uploads/catalog/3290/images/3/0.jpg",
                 pageCount = 24,
                 lastModified = "2018-01-11T16:56:22+01:00",
-                campaignDesignation = "050727062023-PfTAp7m5nRF"
+                campaignDesignation = "050727062023-PfTAp7m5nRF",
             )
         }
 
@@ -86,9 +86,9 @@ class Data {
                     listOf(
                         prospectusDoublePage1,
                         prospectusDoublePage2,
-                        prospectusDoublePage3
-                    )
-                )
+                        prospectusDoublePage3,
+                    ),
+                ),
             )
         }
 
@@ -97,8 +97,8 @@ class Data {
                 listOf(
                     prospectusDoublePage1,
                     prospectusDoublePage2,
-                    prospectusDoublePage3
-                )
+                    prospectusDoublePage3,
+                ),
             )
         }
 
@@ -107,12 +107,12 @@ class Data {
                 pageNumber = "00",
                 doublepage = listOf(
                     ProspectusResponseJson.ProspectusJson.ProspectusDoublePageJson.ProspectusPageJson(
-                        prospectusPageUrl = "page0.jpg"
+                        prospectusPageUrl = "page0.jpg",
                     ),
                     ProspectusResponseJson.ProspectusJson.ProspectusDoublePageJson.ProspectusPageJson(
-                        prospectusPageUrl = "page0.jpg"
-                    )
-                )
+                        prospectusPageUrl = "page0.jpg",
+                    ),
+                ),
             )
         }
 
@@ -121,12 +121,12 @@ class Data {
                 pageNumber = "02",
                 doublepage = listOf(
                     ProspectusResponseJson.ProspectusJson.ProspectusDoublePageJson.ProspectusPageJson(
-                        prospectusPageUrl = "page1.jpg"
+                        prospectusPageUrl = "page1.jpg",
                     ),
                     ProspectusResponseJson.ProspectusJson.ProspectusDoublePageJson.ProspectusPageJson(
-                        prospectusPageUrl = "page2.jpg"
-                    )
-                )
+                        prospectusPageUrl = "page2.jpg",
+                    ),
+                ),
             )
         }
 
@@ -135,12 +135,12 @@ class Data {
                 pageNumber = "04",
                 doublepage = listOf(
                     ProspectusResponseJson.ProspectusJson.ProspectusDoublePageJson.ProspectusPageJson(
-                        prospectusPageUrl = "page3.jpg"
+                        prospectusPageUrl = "page3.jpg",
                     ),
                     ProspectusResponseJson.ProspectusJson.ProspectusDoublePageJson.ProspectusPageJson(
-                        prospectusPageUrl = "page4.jpg"
-                    )
-                )
+                        prospectusPageUrl = "page4.jpg",
+                    ),
+                ),
             )
         }
 
@@ -148,14 +148,14 @@ class Data {
             ProspectusProductListResponseJson(
                 products = listOf(prospectusProduct1),
                 universes = listOf(ProspectusUniverseJson(53, "Saumon fumé")),
-                marks = listOf("Labeyrie")
+                marks = listOf("Labeyrie"),
             )
         }
         val prospectusProductListResponseFFOn by lazy {
             ProspectusProductListResponseJson(
                 products = listOf(prospectusProduct1FFON),
                 universes = listOf(ProspectusUniverseJson(53, "Saumon fumé")),
-                marks = listOf("Labeyrie")
+                marks = listOf("Labeyrie"),
             )
         }
 
@@ -180,8 +180,8 @@ class Data {
                     ProspectusImageJson(
                         "http://zoom.url",
                         "http://middle.url",
-                        "http://thumb.url"
-                    )
+                        "http://thumb.url",
+                    ),
                 ),
                 benefits = listOf(
                     BenefitJson(
@@ -191,8 +191,8 @@ class Data {
                         0.0,
                         "20201203T101530+0100",
                         null,
-                        4
-                    )
+                        4,
+                    ),
                 ),
                 mentions = "*Dans les magasins équipés d’un rayon traiteur traditionnel. (3)Espèces et origines des Saint- Jacques : Zygochlamys (Argentine, USA), Chlamys opercularis (Royaume-Uni).",
                 prosperctusPageId = 200,
@@ -201,7 +201,7 @@ class Data {
                 type = ProductTypeJson(code = "PU", value = "PU"),
                 maxAmount = 10,
                 minWeight = 0,
-                pviIncrement = 1
+                pviIncrement = 1,
             )
         }
         val prospectusProduct1FFON by lazy {
@@ -226,8 +226,8 @@ class Data {
                     ProspectusImageJson(
                         "http://zoom.url",
                         "http://middle.url",
-                        "http://thumb.url"
-                    )
+                        "http://thumb.url",
+                    ),
                 ),
                 benefits = listOf(
                     BenefitJson(
@@ -237,8 +237,8 @@ class Data {
                         0.0,
                         "2020-12-03T10:15:30+01:00",
                         null,
-                        4
-                    )
+                        4,
+                    ),
                 ),
                 mentions = "*Dans les magasins équipés d’un rayon traiteur traditionnel. (3)Espèces et origines des Saint- Jacques : Zygochlamys (Argentine, USA), Chlamys opercularis (Royaume-Uni).",
                 prosperctusPageId = 200,
@@ -247,7 +247,7 @@ class Data {
                 type = ProductTypeJson(code = "PU", value = "PU"),
                 minWeight = 1,
                 pviIncrement = 1,
-                unitSalesPriceType = UnitSalesPriceTypeJson(value = "Kg")
+                unitSalesPriceType = UnitSalesPriceTypeJson(value = "Kg"),
             )
         }
     }
@@ -261,7 +261,7 @@ class Data {
                 validityEndDate = ZonedDateTime.of(2018, 1, 21, 23, 55, 6, 0, ZoneId.of("+01:00")),
                 catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
                 catalogId = 3255,
-                campaignDesignation = "050727062023-PfTm5nRF"
+                campaignDesignation = "050727062023-PfTm5nRF",
             )
         }
 
@@ -272,7 +272,7 @@ class Data {
                 validityStartDate = ZonedDateTime.of(2018, 1, 16, 0, 0, 6, 0, ZoneId.of("+01:00")),
                 validityEndDate = ZonedDateTime.of(2018, 1, 21, 23, 55, 6, 0, ZoneId.of("+01:00")),
                 catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
-                catalogId = 3255
+                catalogId = 3255,
             )
         }
 
@@ -284,7 +284,7 @@ class Data {
                 validityEndDate = ZonedDateTime.of(2018, 1, 21, 23, 55, 23, 0, ZoneId.of("+01:00")),
                 catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118MGGros_Volume?v=v01",
                 catalogId = 3257,
-                campaignDesignation = "050727062023-PfTm5nRF"
+                campaignDesignation = "050727062023-PfTm5nRF",
             )
         }
 
@@ -296,7 +296,7 @@ class Data {
                 validityEndDate = ZonedDateTime.of(2018, 1, 28, 23, 55, 14, 0, ZoneId.of("+01:00")),
                 catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118MGPetit_Dejeuner?v=v01",
                 catalogId = 3290,
-                campaignDesignation = "050727062023-PfTAp7m5nRF"
+                campaignDesignation = "050727062023-PfTAp7m5nRF",
             )
         }
 
@@ -307,8 +307,8 @@ class Data {
                     ProspectusPage(pageImageUrl = "page1.jpg", position = 1),
                     ProspectusPage(pageImageUrl = "page2.jpg", position = 2),
                     ProspectusPage(pageImageUrl = "page3.jpg", position = 3),
-                    ProspectusPage(pageImageUrl = "page4.jpg", position = 4)
-                )
+                    ProspectusPage(pageImageUrl = "page4.jpg", position = 4),
+                ),
             )
         }
 
@@ -330,14 +330,14 @@ class Data {
             advantage = CurrentlyBenefit(
                 4,
                 startDate = null,
-                expirationDate = "2020-12-03T10:15:30+01:00".toZonedDateTime()
+                expirationDate = "2020-12-03T10:15:30+01:00".toZonedDateTime(),
             ),
             mentions = "*Dans les magasins équipés d’un rayon traiteur traditionnel. (3)Espèces et origines des Saint- Jacques : Zygochlamys (Argentine, USA), Chlamys opercularis (Royaume-Uni).",
             type = PU,
             pricePerUnitLabel = "Kg",
             firstQuantityIncrement = 1,
             maxQuantityIncrementCount = 10,
-            quantityIncrement = 1
+            quantityIncrement = 1,
         )
     }
 }

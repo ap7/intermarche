@@ -1,14 +1,12 @@
 package com.intermarche.moninter.domain.checkout
 
 import android.content.SharedPreferences
-import com.intermarche.moninter.domain.account.Data as AccountData
 import com.intermarche.moninter.domain.account.address.UserAddresses
 import com.intermarche.moninter.domain.account.address.UserAddressesRepository
 import com.intermarche.moninter.domain.account.address.toUserAddressTemplate
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.store.City
-import com.intermarche.moninter.domain.store.Data as StoreData
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryRepository
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
@@ -28,6 +26,8 @@ import org.junit.runner.RunWith
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
+import com.intermarche.moninter.domain.account.Data as AccountData
+import com.intermarche.moninter.domain.store.Data as StoreData
 
 @RunWith(MockitoJUnitRunner::class)
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -64,7 +64,7 @@ class CheckoutAddressesUseCaseTest {
             checkoutInfosRepository,
             userAddressesRepository,
             userLocalStoreRepository,
-            deliveryRepository
+            deliveryRepository,
         )
     }
 
@@ -74,8 +74,8 @@ class CheckoutAddressesUseCaseTest {
         given(checkoutInfosRepository.checkoutData).willReturn(
             Data.checkoutData.copy(
                 chosenAccessMode = Store.AccessMode.DRIVE,
-                pickedPackages = mutableMapOf()
-            )
+                pickedPackages = mutableMapOf(),
+            ),
         )
 
         // When
@@ -97,12 +97,12 @@ class CheckoutAddressesUseCaseTest {
                             pickedShippingType = SynchronizedItems.Delivery.Package.ShippingType(
                                 ShippingTypeEnum.RETPDV,
                                 null,
-                                null
-                            )
-                        )
-                    )
-                )
-            )
+                                null,
+                            ),
+                        ),
+                    ),
+                ),
+            ),
         )
 
         // When
@@ -124,12 +124,12 @@ class CheckoutAddressesUseCaseTest {
                             pickedShippingType = SynchronizedItems.Delivery.Package.ShippingType(
                                 ShippingTypeEnum.RETPDV,
                                 null,
-                                null
-                            )
-                        )
-                    )
-                )
-            )
+                                null,
+                            ),
+                        ),
+                    ),
+                ),
+            ),
         )
 
         // When
@@ -151,12 +151,12 @@ class CheckoutAddressesUseCaseTest {
                             pickedShippingType = SynchronizedItems.Delivery.Package.ShippingType(
                                 ShippingTypeEnum.PDOM,
                                 null,
-                                null
-                            )
-                        )
-                    )
-                )
-            )
+                                null,
+                            ),
+                        ),
+                    ),
+                ),
+            ),
         )
 
         // When
@@ -172,8 +172,8 @@ class CheckoutAddressesUseCaseTest {
         given(checkoutInfosRepository.checkoutData).willReturn(
             Data.checkoutData.copy(
                 chosenAccessMode = Store.AccessMode.SHIPPING,
-                pickedPackages = mutableMapOf()
-            )
+                pickedPackages = mutableMapOf(),
+            ),
         )
 
         // When
@@ -195,12 +195,12 @@ class CheckoutAddressesUseCaseTest {
                             pickedShippingType = SynchronizedItems.Delivery.Package.ShippingType(
                                 ShippingTypeEnum.PDOM,
                                 null,
-                                null
-                            )
-                        )
-                    )
-                )
-            )
+                                null,
+                            ),
+                        ),
+                    ),
+                ),
+            ),
         )
 
         // When
@@ -222,12 +222,12 @@ class CheckoutAddressesUseCaseTest {
                             pickedShippingType = SynchronizedItems.Delivery.Package.ShippingType(
                                 ShippingTypeEnum.RETPDV,
                                 null,
-                                null
-                            )
-                        )
-                    )
-                )
-            )
+                                null,
+                            ),
+                        ),
+                    ),
+                ),
+            ),
         )
 
         // When
@@ -248,9 +248,9 @@ class CheckoutAddressesUseCaseTest {
             Single.just(
                 UserAddresses(
                     billingAddresses = emptyList(),
-                    shippingAddresses = listOf(AccountData.address)
-                )
-            )
+                    shippingAddresses = listOf(AccountData.address),
+                ),
+            ),
         )
 
         // When
@@ -263,7 +263,7 @@ class CheckoutAddressesUseCaseTest {
         assertEquals(
             AccountData.address,
             (res.getOrNull() as CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress)
-                .userAddress
+                .userAddress,
         )
     }
 
@@ -282,16 +282,16 @@ class CheckoutAddressesUseCaseTest {
             Single.just(
                 UserAddresses(
                     billingAddresses = emptyList(),
-                    shippingAddresses = emptyList()
-                )
-            )
+                    shippingAddresses = emptyList(),
+                ),
+            ),
         )
 
         given(
             userAddressesRepository.getShippedCities(
                 eq(storeId),
-                eq(listOf(billingAddress))
-            )
+                eq(listOf(billingAddress)),
+            ),
         )
             .willReturn(Result.success(cities))
 
@@ -303,7 +303,7 @@ class CheckoutAddressesUseCaseTest {
         assertTrue(res.getOrNull() is CheckoutAddressesUseCase.CandidateShippingAddress.BillingAddress)
         assertEquals(
             billingAddress,
-            (res.getOrNull() as CheckoutAddressesUseCase.CandidateShippingAddress.BillingAddress).billingAddress
+            (res.getOrNull() as CheckoutAddressesUseCase.CandidateShippingAddress.BillingAddress).billingAddress,
         )
     }
 
@@ -318,9 +318,9 @@ class CheckoutAddressesUseCaseTest {
             AccountData.address.let {
                 it.copy(
                     addressInfo = it.addressInfo.copy(zipCode = "75016"),
-                    isMainAddress = false
+                    isMainAddress = false,
                 )
-            }
+            },
         )
 
         val billingAddress = AccountData.billingAddress.toUserAddressTemplate()
@@ -332,16 +332,16 @@ class CheckoutAddressesUseCaseTest {
             Single.just(
                 UserAddresses(
                     billingAddresses = emptyList(),
-                    shippingAddresses = shippingAddresses
-                )
-            )
+                    shippingAddresses = shippingAddresses,
+                ),
+            ),
         )
 
         given(
             userAddressesRepository.getShippedCities(
                 eq(storeId),
-                eq(shippingAddresses + billingAddress)
-            )
+                eq(shippingAddresses + billingAddress),
+            ),
         )
             .willReturn(Result.success(cities))
 
@@ -354,7 +354,7 @@ class CheckoutAddressesUseCaseTest {
         assertTrue(res.getOrNull() is CheckoutAddressesUseCase.CandidateShippingAddress.OtherShippingAddress)
         assertEquals(
             shippingAddresses[0],
-            (res.getOrNull() as CheckoutAddressesUseCase.CandidateShippingAddress.OtherShippingAddress).activeAddress
+            (res.getOrNull() as CheckoutAddressesUseCase.CandidateShippingAddress.OtherShippingAddress).activeAddress,
         )
     }
 
@@ -369,9 +369,9 @@ class CheckoutAddressesUseCaseTest {
             AccountData.address.let {
                 it.copy(
                     addressInfo = it.addressInfo.copy(zipCode = "75016"),
-                    isMainAddress = false
+                    isMainAddress = false,
                 )
-            }
+            },
         )
 
         val billingAddress = AccountData.billingAddress.toUserAddressTemplate()
@@ -383,16 +383,16 @@ class CheckoutAddressesUseCaseTest {
             Single.just(
                 UserAddresses(
                     billingAddresses = emptyList(),
-                    shippingAddresses = shippingAddresses
-                )
-            )
+                    shippingAddresses = shippingAddresses,
+                ),
+            ),
         )
 
         given(
             userAddressesRepository.getShippedCities(
                 eq(storeId),
-                eq(shippingAddresses + billingAddress)
-            )
+                eq(shippingAddresses + billingAddress),
+            ),
         )
             .willReturn(Result.success(cities))
 

@@ -34,7 +34,7 @@ fun ReceiptHomePageBlocCompose(
         modifier = modifier,
         onClick = onClick,
         withElevation = true,
-        containerColor = ItmColors.white
+        containerColor = ItmColors.white,
     ) {
         Column(
             modifier = Modifier
@@ -42,19 +42,19 @@ fun ReceiptHomePageBlocCompose(
                 .defaultMinSize(minHeight = 80.dp)
                 .padding(vertical = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
+            verticalArrangement = Arrangement.Center,
         ) {
             Icon(
                 painter = painterResource(R.drawable.ic_contact_receipts),
                 contentDescription = null,
                 modifier = Modifier.size(32.dp),
-                tint = ItmColors.primary
+                tint = ItmColors.primary,
             )
             Spacer(modifier = Modifier.size(4.dp))
             TextSubtitle(
                 labelRes = R.string.home_receipt_bloc_item_title,
                 textAlign = TextAlign.Center,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
             )
         }
     }
@@ -68,7 +68,7 @@ private fun ReceiptHomePageBlocComposePreview() {
             modifier = Modifier
                 .fillMaxSize()
                 .background(ItmColors.blueGrey)
-                .padding(16.dp)
+                .padding(16.dp),
         ) {
             ReceiptHomePageBlocCompose(Modifier.fillMaxWidth())
         }

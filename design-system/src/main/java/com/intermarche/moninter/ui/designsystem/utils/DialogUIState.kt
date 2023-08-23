@@ -26,7 +26,7 @@ data class DialogUIState(
     val secondaryActionLabelAnnotatedString: AnnotatedString? = null,
     val secondaryActionLabelResData: LabelHolder? = null,
     val secondaryAction: (() -> Unit)? = null,
-    val onDismissRequest: () -> Unit = {}
+    val onDismissRequest: () -> Unit = {},
 ) {
     fun formatSupportErrorCode() = when {
         supportCode != null && traceId != null -> "$supportCode-$traceId"

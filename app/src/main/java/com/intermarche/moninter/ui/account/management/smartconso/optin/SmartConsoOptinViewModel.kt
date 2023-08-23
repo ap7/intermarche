@@ -16,9 +16,12 @@ class SmartConsoOptinViewModel(
     userProfile: UserProfile,
     onlinePreferences: OnlinePreferences,
     private val tagManager: TagManager,
-    updateAccountInformationsUseCase: UpdateAccountInformationsUseCase
+    updateAccountInformationsUseCase: UpdateAccountInformationsUseCase,
 ) : BaseSmartConsoOptinViewModel(
-    accountService, userProfile, onlinePreferences, updateAccountInformationsUseCase
+    accountService,
+    userProfile,
+    onlinePreferences,
+    updateAccountInformationsUseCase,
 ) {
 
     init {
@@ -29,7 +32,7 @@ class SmartConsoOptinViewModel(
         view?.context?.let {
             tagManager.tagEvent(
                 it.getString(R.string.interaction_my_score_optin),
-                it.getString(R.string.event_label_accept)
+                it.getString(R.string.event_label_accept),
             )
         }
         loading.set(true)
@@ -40,7 +43,7 @@ class SmartConsoOptinViewModel(
         view?.context?.let {
             tagManager.tagEvent(
                 it.getString(R.string.interaction_my_score_optin),
-                it.getString(R.string.event_label_decline)
+                it.getString(R.string.event_label_decline),
             )
         }
         onOptinUpdateComplete(false)
@@ -49,8 +52,11 @@ class SmartConsoOptinViewModel(
     override fun onOptinUpdateComplete(optin: Boolean) {
         super.onOptinUpdateComplete(optin)
         val redirection = if (optin) {
-            if (!onlinePreferences.isSmartConsoQuestionnaireOnBoardingShowed()) ONBORDING
-            else QUESTIONNAIRE
+            if (!onlinePreferences.isSmartConsoQuestionnaireOnBoardingShowed()) {
+                ONBORDING
+            } else {
+                QUESTIONNAIRE
+            }
         } else {
             RECAP
         }

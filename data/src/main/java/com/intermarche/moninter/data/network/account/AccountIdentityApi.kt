@@ -13,13 +13,13 @@ interface AccountIdentityApi {
     @PUT("registration/v2/users/{userId}/email_update")
     suspend fun updateAccountEmail(
         @Path("userId") userId: String,
-        @Body updateEmailRequest: UpdateEmailRequest
+        @Body updateEmailRequest: UpdateEmailRequest,
     ): Response<Unit>
 
     @PUT("/auth/v2/identity/{userId}/password")
     suspend fun updateAccountPassword(
         @Path("userId") userId: String,
-        @Body updatePasswordRequest: UpdatePasswordRequest
+        @Body updatePasswordRequest: UpdatePasswordRequest,
     ): Response<Unit>
 
     @GET("/auth/v2/identity/{userId}/password/status")

@@ -31,7 +31,7 @@ class OrderDetailViewModelTest {
             itmOrdersUseCase,
             userStoresManager,
             quantityUpdateUseCase,
-            localStorageDelegate
+            localStorageDelegate,
         )
     }
 
@@ -52,8 +52,8 @@ class OrderDetailViewModelTest {
         // given
         given(itmOrdersUseCase.cancelOrder(any())).willReturn(
             Completable.error(
-                Throwable()
-            )
+                Throwable(),
+            ),
         )
         // when
         viewModel.cancelOrder("orderNumber")

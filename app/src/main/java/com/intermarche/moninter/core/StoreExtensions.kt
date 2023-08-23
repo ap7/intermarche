@@ -31,8 +31,6 @@ import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.getLabel
 import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.toEpochMilli
-import javax.annotation.concurrent.Immutable
-import kotlin.math.abs
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
@@ -41,6 +39,8 @@ import org.threeten.bp.format.DateTimeFormatter
 import org.threeten.bp.format.TextStyle
 import org.threeten.bp.temporal.ChronoUnit.DAYS
 import org.threeten.bp.temporal.WeekFields
+import javax.annotation.concurrent.Immutable
+import kotlin.math.abs
 
 private const val TIME_VALUE_BEFORE_WARNING = 30L
 val Store.postCodeCity
@@ -84,7 +84,7 @@ val Store.decorateStoreNameWithBold: Spannable
                 StyleSpan(Typeface.BOLD),
                 0,
                 modelLabel.length,
-                Spannable.SPAN_INCLUSIVE_EXCLUSIVE
+                Spannable.SPAN_INCLUSIVE_EXCLUSIVE,
             )
         }
 
@@ -100,7 +100,7 @@ private fun ItmOpeningsData.openTimeSlot(): TimeSlot? {
         if (currentTime.toLocalDate() in dateFrom..dateTo) {
             timeSlotResult = exceptionalOpening.slots?.find {
                 it != null && it.from.isBefore(currentTime.toLocalTime()) && it.to.isAfter(
-                    currentTime.toLocalTime()
+                    currentTime.toLocalTime(),
                 )
             }
             if (timeSlotResult != null) return timeSlotResult
@@ -131,7 +131,7 @@ private fun ItmOpeningsData.openTimeSlot(): TimeSlot? {
 }
 
 fun ItmOpeningsData.getNextOpeningDayAndDiff(
-    diffDaysArg: Long
+    diffDaysArg: Long,
 ): Pair<Store.OpeningDay?, Long> {
     var nextOpeningDay: Store.OpeningDay? = null
     var diffDays = diffDaysArg + 1
@@ -150,7 +150,7 @@ data class Quadruple(
     val localDate: LocalDate,
     val timeSlot: TimeSlot?,
     val wording: String,
-    val diffDays: Long
+    val diffDays: Long,
 )
 
 fun ItmOpeningsData.getNextSlot(diffDaysArg: Long): Quadruple {
@@ -236,12 +236,16 @@ private fun ItmOpeningsData.nextOpenTimeSlot(): Pair<TimeSlot?, String> {
                 val nextOpeningDay =
                     Store.OpeningDay(
                         opening.dayOfWeek,
-                        exceptionalOpening.slots?.filterNotNull() ?: emptyList()
+                        exceptionalOpening.slots?.filterNotNull() ?: emptyList(),
                     )
                 wordingResult = if (currentTime.plusDays(1)
-                    .toLocalDate() == opening
-                ) resources.getString(R.string.tomorrow)
-                    .lowercase() else nextOpeningDay.dayOfWeek.getLabel()
+                        .toLocalDate() == opening
+                ) {
+                    resources.getString(R.string.tomorrow)
+                        .lowercase()
+                } else {
+                    nextOpeningDay.dayOfWeek.getLabel()
+                }
                 nextOpeningDay.slots.minByOrNull { it.from.toSecondOfDay() }
                     ?.let { nextTimeSlotResult = it }
             }
@@ -265,20 +269,20 @@ fun ItmOpeningsData.computeOpenTillMessage(context: Context, withFont: Boolean =
     return when (state.first) {
         StoreState.OPEN -> context.getString(
             if (withFont) R.string.store_locator_cell_open_till_msg_with_font else R.string.store_locator_cell_open_till_msg,
-            TimeFormatter.format(timeSlotCloseDate(state.second))
+            TimeFormatter.format(timeSlotCloseDate(state.second)),
         )
         StoreState.CLOSING_SOON -> context.getString(
             if (withFont) R.string.store_locator_cell_open_till_msg_with_font else R.string.store_locator_cell_open_till_msg,
-            TimeFormatter.format(timeSlotCloseDate(state.second))
+            TimeFormatter.format(timeSlotCloseDate(state.second)),
         )
         StoreState.CLOSED_WILL_OPEN_SAME_DAY -> context.getString(
             if (withFont) R.string.store_locator_cell_closed_will_open_same_day_msg_with_font else R.string.store_locator_cell_closed_will_open_same_day_msg,
-            TimeFormatter.format(timeSlotOpenDate(state.second))
+            TimeFormatter.format(timeSlotOpenDate(state.second)),
         )
         StoreState.CLOSED_WILL_OPEN_NEXT_DAYS -> context.getString(
             if (withFont) R.string.store_locator_cell_closed_will_open_next_days_msg_with_font else R.string.store_locator_cell_closed_will_open_next_days_msg,
             state.third,
-            TimeFormatter.format(timeSlotOpenDate(state.second))
+            TimeFormatter.format(timeSlotOpenDate(state.second)),
         )
         StoreState.UNDEFINED -> context.getString(R.string.home_next_timeslot_error_message)
     }
@@ -292,19 +296,19 @@ fun ItmOpeningsData.computeOpenTillMessage(context: Context, now: Now): StoreOpe
             StoreOpenTillMessageUi.StoreState.OPEN,
             context.getString(
                 R.string.store_locator_list_item_store_opened_until,
-                TimeFormatter.format(timeSlotCloseDate(state.second, now.zonedDateTime()))
-            )
+                TimeFormatter.format(timeSlotCloseDate(state.second, now.zonedDateTime())),
+            ),
         )
         StoreState.CLOSING_SOON -> StoreOpenTillMessageUi(
             StoreOpenTillMessageUi.StoreState.CLOSING_SOON,
-            ""
+            "",
         )
         StoreState.CLOSED_WILL_OPEN_SAME_DAY -> StoreOpenTillMessageUi(
             StoreOpenTillMessageUi.StoreState.CLOSED_WILL_OPEN_SAME_DAY,
             context.getString(
                 R.string.store_locator_list_item_store_state_will_open,
-                TimeFormatter.format(timeSlotOpenDate(state.second, now.zonedDateTime()))
-            )
+                TimeFormatter.format(timeSlotOpenDate(state.second, now.zonedDateTime())),
+            ),
         )
 
         StoreState.CLOSED_WILL_OPEN_NEXT_DAYS -> StoreOpenTillMessageUi(
@@ -312,8 +316,8 @@ fun ItmOpeningsData.computeOpenTillMessage(context: Context, now: Now): StoreOpe
             context.getString(
                 R.string.store_locator_list_item_store_state_will_open_next_date,
                 state.third,
-                TimeFormatter.format(timeSlotOpenDate(state.second, now.zonedDateTime()))
-            )
+                TimeFormatter.format(timeSlotOpenDate(state.second, now.zonedDateTime())),
+            ),
         )
         StoreState.UNDEFINED -> null
     }
@@ -322,20 +326,20 @@ fun ItmOpeningsData.computeOpenTillMessage(context: Context, now: Now): StoreOpe
 @Immutable
 data class StoreOpenTillMessageUi(
     val state: StoreState,
-    val hourMessage: String
+    val hourMessage: String,
 ) {
     @Immutable
     enum class StoreState(val state: Int, @ColorRes val colorRes: Color) {
         CLOSED_WILL_OPEN_NEXT_DAY(
             R.string.store_locator_list_item_store_closed,
-            ItmColors.warningColor
+            ItmColors.warningColor,
         ),
         CLOSED_WILL_OPEN_SAME_DAY(
             R.string.store_locator_list_item_store_closed,
-            ItmColors.warningColor
+            ItmColors.warningColor,
         ),
         CLOSING_SOON(R.string.store_locator_list_item_store_closing_soon, ItmColors.warningColor),
-        OPEN(R.string.store_locator_list_item_store_opened, ItmColors.positiveColor)
+        OPEN(R.string.store_locator_list_item_store_opened, ItmColors.positiveColor),
     }
 }
 
@@ -344,19 +348,26 @@ fun ItmOpeningsData.computeState(): Triple<StoreState, TimeSlot, String> {
     openTimeSlot()?.let {
         return Triple(
             if (currentTime.plusMinutes(TIME_VALUE_BEFORE_WARNING).toLocalTime()
-                .isAfter(it.to)
-            ) StoreState.CLOSING_SOON else StoreState.OPEN,
-            it, ""
+                    .isAfter(it.to)
+            ) {
+                StoreState.CLOSING_SOON
+            } else {
+                StoreState.OPEN
+            },
+            it, "",
         )
     } ?: nextOpenTimeSlot().let { pair ->
         val slotWording = pair.second
         pair.first?.let {
-            return if (slotWording == "") Triple(
-                StoreState.CLOSED_WILL_OPEN_SAME_DAY,
-                it,
-                slotWording
-            )
-            else Triple(StoreState.CLOSED_WILL_OPEN_NEXT_DAYS, it, slotWording)
+            return if (slotWording == "") {
+                Triple(
+                    StoreState.CLOSED_WILL_OPEN_SAME_DAY,
+                    it,
+                    slotWording,
+                )
+            } else {
+                Triple(StoreState.CLOSED_WILL_OPEN_NEXT_DAYS, it, slotWording)
+            }
         }
     }
         ?: return Triple(StoreState.UNDEFINED, TimeSlot(LocalTime.MIDNIGHT, LocalTime.MIDNIGHT), "")
@@ -375,8 +386,8 @@ fun Store.getNextExceptionalDate(): Store.ExceptionalDate? {
         it.date!!.from.isAfter(now().toLocalDate()) && abs(
             DAYS.between(
                 it.date?.from,
-                now()
-            )
+                now(),
+            ),
         ) in 1..30
     }
 }
@@ -403,32 +414,38 @@ fun Store.OpeningDay.getLabel() =
 fun Store.DateSlot.getLabelFrom(
     showMonth: Boolean,
     canShowYear: Boolean,
-    forceShowYear: Boolean = false
+    forceShowYear: Boolean = false,
 ): String {
     var monthLabel = ""
-    if (showMonth) monthLabel =
-        this.from.month.getDisplayName(TextStyle.SHORT_STANDALONE, countryLocale)
+    if (showMonth) {
+        monthLabel =
+            this.from.month.getDisplayName(TextStyle.SHORT_STANDALONE, countryLocale)
+    }
 
     var yearLabel = ""
-    if ((canShowYear && this.from.year > ZonedDateTime.now().year) || forceShowYear) yearLabel =
-        this.from.year.toString()
+    if ((canShowYear && this.from.year > ZonedDateTime.now().year) || forceShowYear) {
+        yearLabel =
+            this.from.year.toString()
+    }
 
     return "${
-    this.from.dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, countryLocale).capitalize()
+        this.from.dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, countryLocale).capitalize()
     } ${this.from.dayOfMonth} $monthLabel $yearLabel"
 }
 
 fun Store.DateSlot.getLabelTo(canShowYear: Boolean, forceShowYear: Boolean = false): String {
     var yearLabel = ""
-    if ((canShowYear && this.to.year > ZonedDateTime.now().year) || forceShowYear) yearLabel =
-        this.to.year.toString()
+    if ((canShowYear && this.to.year > ZonedDateTime.now().year) || forceShowYear) {
+        yearLabel =
+            this.to.year.toString()
+    }
     return "${
-    this.to.dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, countryLocale).capitalize()
+        this.to.dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, countryLocale).capitalize()
     } ${this.to.dayOfMonth} ${
-    this.to.month.getDisplayName(
-        TextStyle.SHORT_STANDALONE,
-        countryLocale
-    )
+        this.to.month.getDisplayName(
+            TextStyle.SHORT_STANDALONE,
+            countryLocale,
+        )
     } $yearLabel"
 }
 
@@ -440,9 +457,9 @@ fun Store.DateSlot.getLabel(forceShowYear: Boolean = false): String {
     if (forceShowYear) fromLabel = fromLabel.lowercase()
 
     return "$fromLabel ${
-    this.getLabelFrom(showMonthForFromDate, false).lowercase()
+        this.getLabelFrom(showMonthForFromDate, false).lowercase()
     } ${resources.getString(R.string.to2)} ${
-    this.getLabelTo(true, forceShowYear).lowercase()
+        this.getLabelTo(true, forceShowYear).lowercase()
     }".replace("\\s+".toRegex(), " ")
 }
 
@@ -453,12 +470,20 @@ fun Store.getExceptionalClosings() = this.nextExceptionalDates()
     ?.filter { it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_CLOSING }
 
 fun Store.getNextExceptionalOpening() =
-    if (this.getExceptionalOpenings()?.size == 0) null else this.getExceptionalOpenings()
-        ?.subList(0, 1)
+    if (this.getExceptionalOpenings()?.size == 0) {
+        null
+    } else {
+        this.getExceptionalOpenings()
+            ?.subList(0, 1)
+    }
 
 fun Store.getNextExceptionalClosing() =
-    if (this.getExceptionalClosings()?.size == 0) null else this.getExceptionalClosings()
-        ?.subList(0, 1)
+    if (this.getExceptionalClosings()?.size == 0) {
+        null
+    } else {
+        this.getExceptionalClosings()
+            ?.subList(0, 1)
+    }
 
 fun Store.hasExceptionalDates() = !this.nextExceptionalDates().isNullOrEmpty()
 
@@ -485,7 +510,7 @@ fun List<Store.ExceptionalDate>.currentWeekDaysList(): MutableList<CurrentWeekEx
                 val currentWeek = LocalDate.now().get(weekFields.weekOfWeekBasedYear())
                 if (localDateWeek == currentWeek) {
                     exceptionalDayOfWeekList.add(
-                        CurrentWeekExceptionalDate(it, localDate.dayOfWeek)
+                        CurrentWeekExceptionalDate(it, localDate.dayOfWeek),
                     )
                 }
             }
@@ -499,7 +524,7 @@ fun List<Store.ExceptionalDate>.currentWeekDaysList(): MutableList<CurrentWeekEx
 @Keep
 data class CurrentWeekExceptionalDate(
     val exceptionalDate: Store.ExceptionalDate,
-    val dayOfWeek: DayOfWeek
+    val dayOfWeek: DayOfWeek,
 )
 
 fun ShippingTypeEnum.toImageResource(): Int {

@@ -20,13 +20,13 @@ abstract class ObservableViewModel : ViewModel(), Observable {
     }
 
     override fun addOnPropertyChangedCallback(
-        @NonNull callback: Observable.OnPropertyChangedCallback
+        @NonNull callback: Observable.OnPropertyChangedCallback,
     ) {
         mCallbacks.add(callback)
     }
 
     override fun removeOnPropertyChangedCallback(
-        @NonNull callback: Observable.OnPropertyChangedCallback
+        @NonNull callback: Observable.OnPropertyChangedCallback,
     ) {
         mCallbacks.remove(callback)
     }
@@ -44,7 +44,7 @@ class BindableProperty<T>(
     initialValue: T,
     private val notifyPropertyChanged: (Int) -> Unit,
     private val propertyId: Int,
-    private val onChange: ((T) -> Unit)? = null
+    private val onChange: ((T) -> Unit)? = null,
 ) : ObservableProperty<T>(initialValue) {
 
     override fun beforeChange(property: KProperty<*>, oldValue: T, newValue: T) =
@@ -61,16 +61,16 @@ fun <T> BaseObservable.bindable(initialValue: T, propertyId: Int, onChange: ((T)
         initialValue = initialValue,
         notifyPropertyChanged = this::notifyPropertyChanged,
         propertyId = propertyId,
-        onChange = onChange
+        onChange = onChange,
     )
 
 fun <T> ObservableViewModel.bindable(
     initialValue: T,
     propertyId: Int,
-    onChange: ((T) -> Unit)? = null
+    onChange: ((T) -> Unit)? = null,
 ) = BindableProperty(
     initialValue = initialValue,
     notifyPropertyChanged = this::notifyPropertyChanged,
     propertyId = propertyId,
-    onChange = onChange
+    onChange = onChange,
 )

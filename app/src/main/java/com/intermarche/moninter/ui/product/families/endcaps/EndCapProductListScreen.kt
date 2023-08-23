@@ -50,13 +50,13 @@ import kotlinx.coroutines.launch
 fun RoundModalBottomSheetCompose(
     sheetOpeningState: Flow<Boolean>,
     onContentVisible: () -> Unit = {},
-    content: @Composable ColumnScope.() -> Unit
+    content: @Composable ColumnScope.() -> Unit,
 ) {
     val coroutineScope = rememberCoroutineScope()
     val modalSheetState = rememberModalBottomSheetState(
         initialValue = Hidden,
         confirmValueChange = { it != ModalBottomSheetValue.HalfExpanded },
-        skipHalfExpanded = true
+        skipHalfExpanded = true,
     )
     BackHandler(enabled = modalSheetState.isVisible) {
         coroutineScope.launch {
@@ -72,7 +72,7 @@ fun RoundModalBottomSheetCompose(
                     coroutineScope.launch { modalSheetState.hide() }
                 }
             },
-            visible = modalSheetState.targetValue != Hidden
+            visible = modalSheetState.targetValue != Hidden,
         )
 
         ModalBottomSheetLayout(
@@ -83,7 +83,7 @@ fun RoundModalBottomSheetCompose(
             // can not use default scrim because we need a padding on top of the BottomSheet.
             scrimColor = Color.Unspecified,
             sheetContent = content,
-            content = {}
+            content = {},
         )
     }
     LaunchedEffect(key1 = Unit) {
@@ -107,19 +107,19 @@ fun RoundModalBottomSheetCompose(
 @Composable
 fun EndCapBottomSheetContent(
     data: ProductListData,
-    listener: (CellProductActions, CellProductModel) -> Unit = { _, _ -> }
+    listener: (CellProductActions, CellProductModel) -> Unit = { _, _ -> },
 ) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(ItmColors.blueGrey)
+            .background(ItmColors.blueGrey),
     ) {
         Box(
             Modifier
                 .padding(vertical = 16.dp)
                 .align(Alignment.CenterHorizontally)
                 .requiredSize(width = 32.dp, height = 4.dp)
-                .background(color = ItmColors.outline, shape = CircleShape)
+                .background(color = ItmColors.outline, shape = CircleShape),
         )
 
         SubtitleB(
@@ -127,7 +127,7 @@ fun EndCapBottomSheetContent(
                 .fillMaxWidth()
                 .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
             labelRes = R.string.product_list_shelves_endcap_bloc_title,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
         )
         ItmDivider()
         DefaultProductListScreen(
@@ -136,7 +136,7 @@ fun EndCapBottomSheetContent(
             list = data.list,
             shoppingListAllowed = data.isUserSignIn,
             listener = listener,
-            cellRenderingMode = CellProductCartRendering.END_CAPS_LIST
+            cellRenderingMode = CellProductCartRendering.END_CAPS_LIST,
         )
     }
 }
@@ -145,11 +145,11 @@ fun EndCapBottomSheetContent(
 private fun Scrim(
     color: Color,
     onDismiss: () -> Unit,
-    visible: Boolean
+    visible: Boolean,
 ) {
     val alpha by animateFloatAsState(
         targetValue = if (visible) 1f else 0f,
-        animationSpec = TweenSpec()
+        animationSpec = TweenSpec(),
     )
     val dismissModifier = if (visible) {
         Modifier.pointerInput(Unit) { detectTapGestures { onDismiss() } }
@@ -159,7 +159,7 @@ private fun Scrim(
     Canvas(
         Modifier
             .fillMaxSize()
-            .then(dismissModifier)
+            .then(dismissModifier),
     ) {
         drawRect(color = color, alpha = alpha)
     }

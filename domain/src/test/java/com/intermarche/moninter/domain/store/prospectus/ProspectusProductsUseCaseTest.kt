@@ -37,13 +37,13 @@ class ProspectusProductsUseCaseTest {
             .willReturn(
                 com.intermarche.moninter.domain.store.Data.store.copy(
                     id = storeId,
-                    storeCode = null
-                )
+                    storeCode = null,
+                ),
             )
 
         useCase = ProspectusProductsUseCase(
             userLocalStoreRepository,
-            prospectusRepository
+            prospectusRepository,
         )
     }
 
@@ -51,7 +51,7 @@ class ProspectusProductsUseCaseTest {
     fun should_fetchProspectus_and_init_filters() {
         // Given
         given(prospectusRepository.getProspectus(prospectusId, false, storeId)).willReturn(
-            Single.just(Data.prospectus)
+            Single.just(Data.prospectus),
         )
 
         given(
@@ -60,8 +60,8 @@ class ProspectusProductsUseCaseTest {
                 storeId = storeId,
                 universes = emptyList(),
                 brands = emptyList(),
-                forceLoad = false
-            )
+                forceLoad = false,
+            ),
         )
             .willReturn(Single.just(Data.prospectusProducts))
 
@@ -72,8 +72,8 @@ class ProspectusProductsUseCaseTest {
         res.assertValue(
             Data.prospectus.copy(
                 hasFilter = true,
-                prospectusProducts = Data.prospectusProducts
-            )
+                prospectusProducts = Data.prospectusProducts,
+            ),
         )
         assertEquals(Data.prospectusProducts.filters, useCase.filters)
         useCase.state.test().assertValue(RequestState.Success(Data.prospectusProducts))
@@ -81,9 +81,9 @@ class ProspectusProductsUseCaseTest {
             RequestState.Success(
                 ProductsFilters(
                     filters = Data.prospectusProducts.filters,
-                    totalProductCount = 2
-                )
-            )
+                    totalProductCount = 2,
+                ),
+            ),
         )
     }
 
@@ -112,15 +112,15 @@ class ProspectusProductsUseCaseTest {
                 storeId = storeId,
                 universes = emptyList(),
                 brands = listOf("Monique Ranou"),
-                forceLoad = true
-            )
+                forceLoad = true,
+            ),
         ).willReturn(
             Single.just(
                 ProspectusProducts(
                     products = Data.prospectusProducts.products,
-                    filters = listOf(filter1, filter2)
-                )
-            )
+                    filters = listOf(filter1, filter2),
+                ),
+            ),
         )
 
         given(
@@ -129,15 +129,15 @@ class ProspectusProductsUseCaseTest {
                 storeId = storeId,
                 universes = listOf(1),
                 brands = listOf("Monique Ranou"),
-                forceLoad = true
-            )
+                forceLoad = true,
+            ),
         ).willReturn(
             Single.just(
                 ProspectusProducts(
                     products = Data.prospectusProducts.products,
-                    filters = listOf(filter1, filter2)
-                )
-            )
+                    filters = listOf(filter1, filter2),
+                ),
+            ),
         )
 
         // When
@@ -150,9 +150,9 @@ class ProspectusProductsUseCaseTest {
             RequestState.Success(
                 ProductsFilters(
                     filters = listOf(filter1, filter2),
-                    totalProductCount = 2
-                )
-            )
+                    totalProductCount = 2,
+                ),
+            ),
         )
         assertEquals(listOf(filter1, filter2), useCase.filters)
 
@@ -160,9 +160,9 @@ class ProspectusProductsUseCaseTest {
             RequestState.Success(
                 ProspectusProducts(
                     products = Data.prospectusProducts.products,
-                    filters = listOf(filter1, filter2)
-                )
-            )
+                    filters = listOf(filter1, filter2),
+                ),
+            ),
         )
     }
 
@@ -173,8 +173,8 @@ class ProspectusProductsUseCaseTest {
             .willReturn(
                 com.intermarche.moninter.domain.store.Data.store.copy(
                     id = storeId,
-                    storeCode = null
-                )
+                    storeCode = null,
+                ),
             )
 
         // Then
@@ -191,8 +191,8 @@ class ProspectusProductsUseCaseTest {
             .willReturn(
                 com.intermarche.moninter.domain.store.Data.store.copy(
                     id = "",
-                    storeCode = fakeStoreCode
-                )
+                    storeCode = fakeStoreCode,
+                ),
             )
 
         // Then

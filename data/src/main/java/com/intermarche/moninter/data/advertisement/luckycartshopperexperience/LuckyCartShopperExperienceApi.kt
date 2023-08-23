@@ -7,6 +7,6 @@ interface LuckyCartShopperExperienceApi {
     @GET("/v1/experiences?experienceType=lastCall")
     suspend fun getLastCallExperiences(
         @Query("siteKey") siteKey: String,
-        @Query("shopperId") userId: String
+        @Query("shopperId") userId: String,
     ): List<LuckyCartExperiencesJson>
 }

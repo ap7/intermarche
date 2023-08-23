@@ -6,9 +6,9 @@ import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.utils.HighlightUtils
-import javax.inject.Inject
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import javax.inject.Inject
 
 abstract class BaseFragment : Fragment() {
 

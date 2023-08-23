@@ -8,7 +8,7 @@ import io.reactivex.Observable
 class InvalidateCacheAfterOrderUseCase(
     private val onlinePreferences: OnlinePreferences,
     private val storesManager: UserStoresManager,
-    private val usualProductsRepository: ProductSearchRepository
+    private val usualProductsRepository: ProductSearchRepository,
 ) {
     fun invalidateCacheAfterOrder(): Observable<Unit> {
         return (
@@ -18,7 +18,7 @@ class InvalidateCacheAfterOrderUseCase(
                     .flatMap { store ->
                         usualProductsRepository.invalidateCacheUsualProducts(
                             accountId = it,
-                            store = store
+                            store = store,
                         )
                     }
             } ?: Observable.error(Throwable())

@@ -7,5 +7,5 @@ class FlashSaleViewModel(
     val isFlashSale: ObservableBoolean = ObservableBoolean(false),
     val flashSaleChronoText: ObservableField<String> = ObservableField<String>(),
     val flashSaleStockText: ObservableField<String> = ObservableField<String>(),
-    val isInCell: Boolean = false
+    val isInCell: Boolean = false,
 )

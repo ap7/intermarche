@@ -41,7 +41,7 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 @Composable
 fun EmptyStateFromModel(
     emptyStateModel: EmptyStateModel,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val title = if (emptyStateModel.errorThrowable != null) {
         AnnotatedString(stringResource(emptyStateModel.errorThrowable.toCommonErrorStringRes()))
@@ -50,7 +50,7 @@ fun EmptyStateFromModel(
             emptyStateModel.titleString,
             emptyStateModel.titleRes,
             emptyStateModel.titleAnnotatedString,
-            emptyStateModel.titleResData
+            emptyStateModel.titleResData,
         ) ?: AnnotatedString(stringResource(R.string.error_unexpected))
     }
 
@@ -71,7 +71,7 @@ fun EmptyStateFromModel(
         secondaryActionLabelAnnotatedString = emptyStateModel.secondaryActionLabelAnnotatedString,
         secondaryActionLabelResData = emptyStateModel.secondaryActionLabelResData,
         secondaryAction = emptyStateModel.secondaryAction,
-        modifier = modifier
+        modifier = modifier,
     )
 }
 
@@ -96,7 +96,7 @@ fun EmptyState(
     secondaryActionLabelAnnotatedString: AnnotatedString? = null,
     secondaryActionLabelResData: LabelHolder? = null,
     secondaryAction: (() -> Unit)? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     EmptyStateView(
         title = toAnnotatedString(titleString, titleRes, titleAnnotatedString, titleResData),
@@ -107,17 +107,17 @@ fun EmptyState(
             primaryActionLabelString,
             primaryActionLabelRes,
             primaryActionLabelAnnotatedString,
-            primaryActionLabelResData
+            primaryActionLabelResData,
         ),
         onClickPrimaryAction = primaryAction,
         secondaryActionLabel = toNullableAnnotatedString(
             secondaryActionLabelString,
             secondaryActionLabelRes,
             secondaryActionLabelAnnotatedString,
-            secondaryActionLabelResData
+            secondaryActionLabelResData,
         ),
         onClickSecondaryAction = secondaryAction,
-        modifier = modifier
+        modifier = modifier,
     )
 }
 
@@ -130,7 +130,7 @@ private fun EmptyStateView(
     onClickPrimaryAction: (() -> Unit)?,
     secondaryActionLabel: AnnotatedString?,
     onClickSecondaryAction: (() -> Unit)?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
         Column(
@@ -138,7 +138,7 @@ private fun EmptyStateView(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = modifier
                 .fillMaxSize()
-                .padding(24.dp)
+                .padding(24.dp),
         ) {
             if (this@BoxWithConstraints.minHeight > 350.dp) {
                 imageRef?.let {
@@ -150,14 +150,14 @@ private fun EmptyStateView(
                 text = title,
                 style = MaterialTheme.typography.displaySmall,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = 16.dp)
+                modifier = Modifier.padding(top = 16.dp),
             )
             desc?.let {
                 Text(
                     text = it,
                     style = MaterialTheme.typography.bodyLarge,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(top = 16.dp)
+                    modifier = Modifier.padding(top = 16.dp),
                 )
             }
             primaryActionLabel?.let { label ->
@@ -168,7 +168,7 @@ private fun EmptyStateView(
                         modifier = Modifier
                             .fillMaxWidth()
                             .defaultMinSize(48.dp)
-                            .padding(top = 24.dp)
+                            .padding(top = 24.dp),
                     )
                 }
             }
@@ -178,7 +178,7 @@ private fun EmptyStateView(
                     onClick = onClickSecondaryAction ?: {},
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 24.dp)
+                        .padding(top = 24.dp),
                 )
             }
         }
@@ -193,7 +193,7 @@ fun ErrorState(
     primaryActionLabelRef: Int = R.string.retry,
     onClickPrimaryAction: (() -> Unit),
     throwable: Throwable? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     EmptyStateFromModel(
         EmptyStateModel(
@@ -202,9 +202,9 @@ fun ErrorState(
             primaryActionLabelRes = primaryActionLabelRef,
             imageRef = imageRef,
             primaryAction = onClickPrimaryAction,
-            errorThrowable = throwable
+            errorThrowable = throwable,
         ),
-        modifier
+        modifier,
     )
 }
 
@@ -213,11 +213,11 @@ fun HorizontalLoadingBar() {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(2.dp)
+            .height(2.dp),
     ) {
         LinearProgressIndicator(
             color = ItmColors.primary,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         )
     }
 }
@@ -242,7 +242,7 @@ data class EmptyStateModel(
     val secondaryActionLabelAnnotatedString: AnnotatedString? = null,
     val secondaryActionLabelResData: LabelHolder? = null,
     val secondaryAction: (() -> Unit)? = null,
-    val errorThrowable: Throwable? = null
+    val errorThrowable: Throwable? = null,
 )
 
 @Preview
@@ -270,7 +270,7 @@ private fun displayError() {
             ErrorState(
                 descRef = null,
                 onClickPrimaryAction = {},
-                throwable = NetworkUnavailableException("")
+                throwable = NetworkUnavailableException(""),
             )
         }
     }
@@ -283,7 +283,7 @@ private fun displaySmallError() {
         Column(modifier = Modifier.height(340.dp)) {
             ErrorState(
                 onClickPrimaryAction = {},
-                throwable = NetworkUnavailableException("")
+                throwable = NetworkUnavailableException(""),
             )
         }
     }
@@ -298,7 +298,7 @@ fun PresentEmptyStates() {
             ErrorState(
                 descRef = null,
                 onClickPrimaryAction = {},
-                throwable = NetworkUnavailableException("")
+                throwable = NetworkUnavailableException(""),
             )
         }
     }

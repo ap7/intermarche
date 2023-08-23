@@ -45,14 +45,14 @@ class ShoppingCartAnimationViewModelTest {
                 ShopAnimationAction(
                     text = "Do something",
                     value = "shopId",
-                    type = SHOP
-                )
+                    type = SHOP,
+                ),
             ),
             images = listOf(
                 ShopAnimationImage("linkToBackgroundImage", BACKGROUND),
-                ShopAnimationImage("linkToForegroundImage", FOREGROUND)
+                ShopAnimationImage("linkToForegroundImage", FOREGROUND),
             ),
-            id = 1
+            id = 1,
         )
 
         // When
@@ -85,10 +85,11 @@ class ShoppingCartAnimationViewModelTest {
                 ShopAnimationAction(
                     text = "Do something",
                     value = "http://my.itm.url",
-                    type = URL
-                )
+                    type = URL,
+                ),
             ),
-            images = emptyList(), id = 2
+            images = emptyList(),
+            id = 2,
         )
 
         // When

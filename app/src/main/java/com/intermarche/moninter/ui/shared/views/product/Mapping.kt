@@ -27,7 +27,7 @@ import com.intermarche.moninter.domain.product.Mode
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.Pictogram.CategoryType.FIFTY_YEARS
 import com.intermarche.moninter.domain.product.benefit
-import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
+import com.intermarche.moninter.domain.product.details.FlashSaleType.PLUSIEURS_JOURS
 import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.product.productcell.HighlightBenefit
@@ -42,17 +42,17 @@ import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.now
 import io.reactivex.Observable
 import io.reactivex.rxkotlin.Observables
-import java.util.Locale
 import org.threeten.bp.Duration
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
+import java.util.Locale
 
 const val STORE_MKP_CODE_PDV_DELIVERY_MODE = "RETPDV"
 fun List<Product>.combineWithShoppingCart(
     shoppingCart: ShoppingCart,
     locale: Locale,
-    resources: AndroidResources
+    resources: AndroidResources,
 ): Observable<List<CellProductModel>> {
     val shoppingCartObservable =
         shoppingCart.observeItems(ALL).doOnNext { Timber.i("New ShoppingCart ") }.map {
@@ -72,7 +72,7 @@ fun List<Product>.combineWithShoppingCart(
                     item,
                     locale = locale,
                     resources = resources,
-                    lotListProducts = shoppingCart.lotListProducts
+                    lotListProducts = shoppingCart.lotListProducts,
                 )
             }
             models
@@ -85,16 +85,16 @@ fun Benefit.toDescription(locale: Locale): String = when (this) {
             getStringI18N(
                 R.string.benefit_immediate_reduction_percentage_description,
                 PriceFormatter.format(locale, currency, unitAmount),
-                DateFormatter.format(it)
+                DateFormatter.format(it),
             )
         } ?: getStringI18N(
             R.string.benefit_immediate_reduction_percentage_description_without_end_date,
-            PriceFormatter.format(locale, currency, unitAmount)
+            PriceFormatter.format(locale, currency, unitAmount),
         )
         BenefitType.AMOUNT -> expirationDate?.let {
             getStringI18N(
                 R.string.benefit_immediate_reduction_amount_description,
-                DateFormatter.format(it)
+                DateFormatter.format(it),
             )
         } ?: ""
     }
@@ -103,7 +103,7 @@ fun Benefit.toDescription(locale: Locale): String = when (this) {
         getStringI18N(
             R.string.benefit_loyalty_card_description,
             PriceFormatter.format(locale, currency, amount),
-            DateFormatter.format(it)
+            DateFormatter.format(it),
         )
     } ?: ""
     is BundleDiscount -> expirationDate?.let {
@@ -112,18 +112,18 @@ fun Benefit.toDescription(locale: Locale): String = when (this) {
                 R.string.benefit_bundle_discount_percentage_description,
                 PriceFormatter.format(locale, currency, amount),
                 bundleSize,
-                DateFormatter.format(it)
+                DateFormatter.format(it),
             )
             BundleDiscount.Type.AMOUNT -> getStringI18N(
                 R.string.benefit_bundle_discount_amount_description,
                 bundleSize,
-                DateFormatter.format(it)
+                DateFormatter.format(it),
             )
             BundleDiscount.Type.UNIT -> getStringI18N(
                 R.string.benefit_bundle_discount_unit_description,
                 PriceFormatter.format(locale, currency, amount),
                 bundleSize,
-                DateFormatter.format(it)
+                DateFormatter.format(it),
             )
         }
     } ?: ""
@@ -145,7 +145,7 @@ fun Product.toCellModel(
     item: ShoppingCart.Item? = null,
     locale: Locale = countryLocale,
     resources: AndroidResources,
-    lotListProducts: List<LotProductItem>? = null
+    lotListProducts: List<LotProductItem>? = null,
 ): CellProductModel {
     return CellProductModel(
         this,
@@ -156,11 +156,15 @@ fun Product.toCellModel(
             ?: "",
         description = label,
         price = decoratePrice(resources, locale),
-        priceOrigin = if (hasUnitDiscount) decoratePriceBeforeDiscount(
-            locale,
-            currency,
-            1
-        ) else null,
+        priceOrigin = if (hasUnitDiscount) {
+            decoratePriceBeforeDiscount(
+                locale,
+                currency,
+                1,
+            )
+        } else {
+            null
+        },
         pricePerUnit = toPricePerUnitLabel(locale),
         benefit = benefit?.toUiBenefit(resources, locale, currency),
         benefitDescription = benefit?.toDescription(locale),
@@ -170,14 +174,14 @@ fun Product.toCellModel(
         marketPlaceSeller = marketPlace?.seller?.name,
         offerId = marketPlace?.offerId,
         marketPlaceDelivery = getDeliveryLabel(),
-        highlightBenefit = benefit?.mapHighlightBenefit(resources)
+        highlightBenefit = benefit?.mapHighlightBenefit(resources),
     )
 }
 
 fun Product.toHistoryCellModel(
     quantityOrdered: Int,
     locale: Locale,
-    resources: AndroidResources
+    resources: AndroidResources,
 ): CellProductModel {
     return CellProductModel(
         this,
@@ -185,11 +189,15 @@ fun Product.toHistoryCellModel(
         quantityLabel = formatQuantity(quantityOrdered, locale),
         description = decorateLabel,
         price = decoratePrice(resources, locale),
-        priceOrigin = if (hasUnitDiscount) decoratePriceBeforeDiscount(
-            locale,
-            currency,
-            1
-        ) else null,
+        priceOrigin = if (hasUnitDiscount) {
+            decoratePriceBeforeDiscount(
+                locale,
+                currency,
+                1,
+            )
+        } else {
+            null
+        },
         pricePerUnit = toPricePerUnitLabel(locale),
         benefit = benefit?.toUiBenefit(resources, locale, currency),
         benefitDescription = benefit?.toDescription(locale),
@@ -198,7 +206,7 @@ fun Product.toHistoryCellModel(
         productOrigin = productOrigin.formatOrigin(),
         marketPlaceSeller = marketPlace?.seller?.name,
         offerId = marketPlace?.offerId,
-        marketPlaceDelivery = getDeliveryLabel()
+        marketPlaceDelivery = getDeliveryLabel(),
     )
 }
 
@@ -215,7 +223,7 @@ fun String?.formatOrigin(defaultLabel: String = ""): String {
 fun lotProductToCellModel(
     product: Product,
     locale: Locale,
-    resources: AndroidResources
+    resources: AndroidResources,
 ): CellProductModel {
     return CellProductModel(
         product,
@@ -223,14 +231,18 @@ fun lotProductToCellModel(
         quantityLabel = quantityLabel(
             product,
             locale = locale,
-            quantityIncrementCount = product.lotItemQuantity ?: 1
+            quantityIncrementCount = product.lotItemQuantity ?: 1,
         ),
         price = product.decoratePrice(resources, locale),
-        priceOrigin = if (product.hasUnitDiscount) product.decoratePriceBeforeDiscount(
-            locale,
-            currency,
-            1
-        ) else null,
+        priceOrigin = if (product.hasUnitDiscount) {
+            product.decoratePriceBeforeDiscount(
+                locale,
+                currency,
+                1,
+            )
+        } else {
+            null
+        },
         pricePerUnit = product.toPricePerUnitLabel(locale),
         benefit = product.benefit?.toUiBenefit(resources, locale, currency),
         benefitDescription = product.benefit?.toDescription(locale),
@@ -240,20 +252,26 @@ fun lotProductToCellModel(
         marketPlaceSeller = null,
         offerId = null,
         marketPlaceDelivery = null,
-        description = product.decorateLabel
+        description = product.decorateLabel,
     )
 }
 
 fun Delivery.getLabel(): String? {
     return shippingPrice?.let {
-        return if (it == 0.0) getStringI18N(
-            if (this.shippingMode == STORE_MKP_CODE_PDV_DELIVERY_MODE) R.string.market_place_free_delivery_store
-            else R.string.market_place_free_delivery_house
-        )
-        else getStringI18N(
-            R.string.market_place_delivery,
-            PriceFormatter.format(countryLocale, currency, it)
-        )
+        return if (it == 0.0) {
+            getStringI18N(
+                if (this.shippingMode == STORE_MKP_CODE_PDV_DELIVERY_MODE) {
+                    R.string.market_place_free_delivery_store
+                } else {
+                    R.string.market_place_free_delivery_house
+                },
+            )
+        } else {
+            getStringI18N(
+                R.string.market_place_delivery,
+                PriceFormatter.format(countryLocale, currency, it),
+            )
+        }
     }
 }
 
@@ -283,7 +301,7 @@ fun Mode.formattedStandardDeliveryDate(deliveryDays: Int): String? {
 }
 
 fun Product.getDeliveryLabel(
-    offerId: String? = marketPlace?.offerId
+    offerId: String? = marketPlace?.offerId,
 ): String? {
     return marketPlace?.offers?.firstOrNull { it.offerId == offerId }?.delivery?.getLabel()
         ?: marketPlace?.delivery?.getLabel()
@@ -307,8 +325,11 @@ fun Benefit.mapHighlightBenefit(resources: AndroidResources): HighlightBenefit? 
         HighlightBenefit(label = text, isFlashSale = false)
     } else if (this.flashSale?.isValid(expirationDate) == true) {
         val needDays = this.flashSale?.type == PLUSIEURS_JOURS
-        val expirationTime = if (this.flashSale?.type == PLUSIEURS_JOURS) expirationDate
-        else this.flashSale?.endCalendar
+        val expirationTime = if (this.flashSale?.type == PLUSIEURS_JOURS) {
+            expirationDate
+        } else {
+            this.flashSale?.endCalendar
+        }
         expirationTime?.let {
             val remainingDuration = formatFlashSaleRemainingTime(it, needDays, resources)
             val label = "${resources.getString(R.string.flash_sale)} $remainingDuration"
@@ -325,7 +346,7 @@ private const val SECONDS_IN_MINUTE = 60
 fun formatFlashSaleRemainingTime(
     expirationTime: ZonedDateTime,
     needDays: Boolean,
-    resources: AndroidResources
+    resources: AndroidResources,
 ): String {
     val duration = Duration.between(now(), expirationTime)
 

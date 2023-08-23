@@ -3,12 +3,12 @@ package com.intermarche.moninter.ui.shared.logic
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.ui.store.Data as storeData
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import org.junit.Before
 import org.junit.Test
+import com.intermarche.moninter.ui.store.Data as storeData
 
 class SearchAvailabilityObservableTest {
 
@@ -29,10 +29,10 @@ class SearchAvailabilityObservableTest {
             Observable.just(
                 StorePresent(
                     store.copy(
-                        eCommerceServices = listOf(mock())
-                    )
-                )
-            )
+                        eCommerceServices = listOf(mock()),
+                    ),
+                ),
+            ),
         )
         // Then
         observeSearchTextAvailability(storesManager).test()
@@ -49,10 +49,10 @@ class SearchAvailabilityObservableTest {
             Observable.just(
                 StorePresent(
                     store.copy(
-                        eCommerceServices = emptyList()
-                    )
-                )
-            )
+                        eCommerceServices = emptyList(),
+                    ),
+                ),
+            ),
         )
         // Then
         observeSearchTextAvailability(storesManager).test()

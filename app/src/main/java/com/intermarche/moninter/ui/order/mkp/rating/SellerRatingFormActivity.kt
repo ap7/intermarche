@@ -18,8 +18,8 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import javax.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class SellerRatingFormActivity : BaseActivity(layoutId = R.layout.generic_activity_nocart_compose) {
 
@@ -58,12 +58,12 @@ class SellerRatingFormActivity : BaseActivity(layoutId = R.layout.generic_activi
                             }
                             SellerRatingFormActions.SendRatings -> {
                                 tagManager.tagSellerRatingFormValidation(
-                                    viewModel.formUiState.value.globalRating.toString()
+                                    viewModel.formUiState.value.globalRating.toString(),
                                 )
                                 viewModel.sendRating()
                             }
                         }
-                    }
+                    },
                 )
             }
         }
@@ -86,7 +86,7 @@ class SellerRatingFormActivity : BaseActivity(layoutId = R.layout.generic_activi
                     displaySnackbar(
                         messageString = TechnicalException()
                             .toCommonErrorString(resources),
-                        duration = Snackbar.LENGTH_LONG
+                        duration = Snackbar.LENGTH_LONG,
                     )
                 }
             }

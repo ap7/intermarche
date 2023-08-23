@@ -43,7 +43,7 @@ data class ProspectusProduct(
     val pictograms: List<String>? = emptyList(),
     val pricePerUnitLabel: String?,
     val type: ProductType?,
-    val quantityIncrement: Int
+    val quantityIncrement: Int,
 ) : Parcelable
 
 fun ProspectusProduct.toProduct(): Product {
@@ -81,7 +81,7 @@ fun ProspectusProduct.toProduct(): Product {
         shelveId = null,
         addToCartRules = addToCartRules,
         description = this.fullDescription,
-        strikethroughPrice = oldPrice
+        strikethroughPrice = oldPrice,
     )
 }
 
@@ -95,7 +95,7 @@ fun ProspectusProduct.toProductDetails(): ProductDetails {
         informations = ProductInformations(
             label = label,
             pictoUrl = images.getOrNull(0),
-            sections = null
+            sections = null,
         ),
         nutrition = null,
         nutriscore = null,
@@ -104,7 +104,7 @@ fun ProspectusProduct.toProductDetails(): ProductDetails {
         ecoparticipationDeee = null,
         productBrandImage = null,
         idTypeStockage = null,
-        standardProductScoreInnit = null
+        standardProductScoreInnit = null,
     )
 }
 
@@ -121,7 +121,7 @@ data class ProspectusUniverse(val id: Int, val name: String) : Parcelable
 @Keep
 data class ProspectusProducts(
     val products: List<ProspectusProduct>,
-    val filters: List<Query.Filter>
+    val filters: List<Query.Filter>,
 ) : Parcelable
 
 @Parcelize
@@ -129,7 +129,7 @@ data class ProspectusProducts(
 data class BenefitUiFlutterLegacy(
     val leftText: List<FlutterMultiFontColor>?,
     val rightText: List<FlutterMultiFontColor>,
-    val background: String?
+    val background: String?,
 ) : Parcelable
 
 @Parcelize
@@ -138,7 +138,7 @@ data class BenefitUiFulter(
     val leftText: String,
     val rightText: String,
     val background: String,
-    val textColor: String
+    val textColor: String,
 ) : Parcelable
 
 @Parcelize
@@ -149,5 +149,5 @@ data class FlutterMultiFontColor(val text: String, val textColor: String, val te
 @Keep
 data class FlutterProspectusProductUpdateData(
     val products: List<ProspectusProduct>,
-    val filterSelected: List<String>
+    val filterSelected: List<String>,
 )

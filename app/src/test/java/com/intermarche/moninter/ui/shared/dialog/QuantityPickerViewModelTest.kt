@@ -19,7 +19,7 @@ class QuantityPickerViewModelTest {
         QuantityUpdateViewModel(
             quantityUpdateUseCase = quantityUpdateUseCase,
             tagContext = mock(),
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
     }
     private lateinit var quantityUpdateUseCase: QuantityUpdateUseCase
@@ -43,7 +43,7 @@ class QuantityPickerViewModelTest {
         verify(quantityUpdateUseCase).addToCart(
             eq(product),
             eq(expectedQuantity),
-            offerId = ArgumentMatchers.isNull()
+            offerId = ArgumentMatchers.isNull(),
         )
     }
 
@@ -60,7 +60,7 @@ class QuantityPickerViewModelTest {
             verify(quantityUpdateUseCase).addToCart(
                 eq(product),
                 eq(expectedQuantity),
-                offerId = ArgumentMatchers.isNull()
+                offerId = ArgumentMatchers.isNull(),
             )
         }
 }

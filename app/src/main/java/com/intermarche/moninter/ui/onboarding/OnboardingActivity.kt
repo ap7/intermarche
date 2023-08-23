@@ -24,8 +24,8 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.toJavaArrayList
-import javax.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class OnboardingActivity : PagerViewBaseActivity(R.layout.onboarding_activity) {
     override var id: Int? = R.id.onboarding_pager
@@ -101,13 +101,13 @@ class OnboardingActivity : PagerViewBaseActivity(R.layout.onboarding_activity) {
                         // No thing to do
                     }
                 }
-            }
+            },
         )
     }
 
     private fun setupViewPager(
         templates: ArrayList<OnboardingTemplates.PageTemplate>,
-        isUpdate: Boolean
+        isUpdate: Boolean,
     ) {
         pagerView?.apply {
             lifecycleScope.launch {
@@ -116,7 +116,7 @@ class OnboardingActivity : PagerViewBaseActivity(R.layout.onboarding_activity) {
                 adapter = OnboardingFragmentPagerAdapter(
                     this@OnboardingActivity,
                     supportFragmentManager,
-                    dataset
+                    dataset,
                 )
 
                 addOnPageChangeListener(object : OnPageChangeListener {
@@ -124,7 +124,7 @@ class OnboardingActivity : PagerViewBaseActivity(R.layout.onboarding_activity) {
                     override fun onPageScrolled(
                         position: Int,
                         positionOffset: Float,
-                        positionOffsetPixels: Int
+                        positionOffsetPixels: Int,
                     ) {
                     }
 
@@ -141,7 +141,7 @@ class OnboardingActivity : PagerViewBaseActivity(R.layout.onboarding_activity) {
 class OnboardingFragmentPagerAdapter(
     val context: Context,
     fragmentManager: FragmentManager,
-    private val steps: List<OnBoardingFragmentViewHolder>
+    private val steps: List<OnBoardingFragmentViewHolder>,
 ) : BaseFragmentPagerAdapter(fragmentManager) {
 
     override fun getItem(position: Int): Fragment = OnboardingFragment.newInstance(steps[position])

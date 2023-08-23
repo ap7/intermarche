@@ -5,5 +5,5 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
 class AlcoholBannerViewModel(
     override val layout: Int,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel

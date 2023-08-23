@@ -13,7 +13,7 @@ import com.intermarche.moninter.utils.go
 class HighlightFeatureView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
-    defStyleAttr: Int = 0
+    defStyleAttr: Int = 0,
 ) : ConstraintLayout(context, attrs, defStyleAttr), View.OnClickListener {
 
     private var listener: HighlightFeatureListener? = null
@@ -34,9 +34,9 @@ class HighlightFeatureView @JvmOverloads constructor(
                 OrientationArrowFeature.values()[
                     attributes.getInt(
                         R.styleable.HighlightFeature_orientationArrowFeature,
-                        0
-                    )
-                ]
+                        0,
+                    ),
+                ],
             )
             attributes.recycle()
         }
@@ -76,5 +76,5 @@ enum class OrientationArrowFeature(val refId: Int) {
     BOTTOM_LEFT(R.id.arrow_bottom_left),
     BOTTOM_RIGHT(R.id.arrow_bottom_right),
     TOP_CENTER(R.id.arrow_top_center),
-    BOTTOM_CENTER(R.id.arrow_bottom_center)
+    BOTTOM_CENTER(R.id.arrow_bottom_center),
 }

@@ -21,7 +21,7 @@ import kotlinx.coroutines.launch
 class TimeSlotItemView(
     override val view: View,
     private val onTimeSlotSelected: ((UiTimeSlotItem) -> Unit)? = null,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) : ViewHolderDelegate<UiTimeSlotItem> {
 
     private val timeSlotView = view.findViewById<TextView>(R.id.delivery_slot_picker_time)
@@ -46,17 +46,21 @@ class TimeSlotItemView(
                     if (item.slot.serviceProviders.size > 1) {
                         timeSlotFeesView.wording = view.context.getString(
                             R.string.delivery_shipping_slots_from_price,
-                            fees
+                            fees,
                         )
                     } else {
                         timeSlotFeesView.wording = fees
                     }
-                } else timeSlotFeesView.go()
+                } else {
+                    timeSlotFeesView.go()
+                }
             } ?: run {
                 if (item.slot.fees > 0) {
                     timeSlotFeesView.show()
                     timeSlotFeesView.wording = item.fees
-                } else timeSlotFeesView.go()
+                } else {
+                    timeSlotFeesView.go()
+                }
             }
         }
         onTimeSlotSelected?.let {
@@ -64,7 +68,7 @@ class TimeSlotItemView(
                 ProcessLifecycleOwner.get().lifecycleScope.launch(Dispatchers.IO) {
                     tagManager.tagEvent(
                         appellant = it.getString(R.string.interaction_checkout_choose_time_slot),
-                        DateFormatter.formatSlotTag(item.slot.start)
+                        DateFormatter.formatSlotTag(item.slot.start),
                     )
                 }
             }

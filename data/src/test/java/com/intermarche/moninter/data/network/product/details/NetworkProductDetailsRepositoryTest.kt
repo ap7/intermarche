@@ -54,7 +54,7 @@ class NetworkProductDetailsRepositoryTest {
         repository = NetworkProductDetailsRepository(
             productSearchApi = api,
             itmInterceptor = mock(),
-            trackingContextCollector = trackingProvider
+            trackingContextCollector = trackingProvider,
         )
     }
 
@@ -69,7 +69,8 @@ class NetworkProductDetailsRepositoryTest {
         val detailsJson = Data.productDetailsJson
         given(
             api.productDetails(
-                eq("storeId"), eq("productId"),
+                eq("storeId"),
+                eq("productId"),
                 eq(
                     listOf(
                         CATEGORISATION.toString(),
@@ -78,12 +79,12 @@ class NetworkProductDetailsRepositoryTest {
                         NUTRITION.toString(),
                         PRIX.toString(),
                         ORIGINE.toString(),
-                        FEATURES.toString()
-                    )
+                        FEATURES.toString(),
+                    ),
                 ),
                 ArgumentMatchers.isNull(),
-                ArgumentMatchers.isNull()
-            )
+                ArgumentMatchers.isNull(),
+            ),
         )
             .willReturn(Single.just(detailsJson))
 
@@ -102,18 +103,18 @@ class NetworkProductDetailsRepositoryTest {
                     it.get().nutriscore!!.id == detailsJson.extension!!.nutriscore!!.id &&
                     it.get().nutriscore!!.label == detailsJson.extension!!.nutriscore!!.label &&
                     it.get().nutriscore!!.details!!.referenceUnit == detailsJson.extension!!
-                    .nutriscore!!.details!!.referenceUnit &&
+                        .nutriscore!!.details!!.referenceUnit &&
                     it.get().nutriscore!!.details!!.label == detailsJson.extension!!.nutriscore!!
-                    .details!!.label &&
+                        .details!!.label &&
                     it.get().nutriscore!!.details!!.percentage == detailsJson.extension!!
-                    .nutriscore!!.details!!.percentage &&
+                        .nutriscore!!.details!!.percentage &&
                     // origin values assert
                     it.get().origin!! == mutableMapOf(
-                    "raisedAt" to "Melun",
-                    "killedAt" to "Fleury Merogis",
-                    "specie" to "Sauvage",
-                    "bornAt" to "France"
-                )
+                        "raisedAt" to "Melun",
+                        "killedAt" to "Fleury Merogis",
+                        "specie" to "Sauvage",
+                        "bornAt" to "France",
+                    )
                 // nutrition values assert
                 it.get().nutrition!!.label == detailsJson.extension!!.nutrition!!.label &&
                     it.get().nutrition!!.pictoUrl == detailsJson.extension!!.nutrition!!.pictoUrl &&
@@ -136,15 +137,16 @@ class NetworkProductDetailsRepositoryTest {
             origin = mutableMapOf(
                 "fishingSubZone" to null,
                 "fishingZone" to "Mer",
-                "origin" to "France"
-            )
+                "origin" to "France",
+            ),
         )
         val detailsJson = Data.productDetailsJson.copy(
             categories = productCategoriesJsonCopy,
         )
         given(
             api.productDetails(
-                eq("storeId"), eq("productId"),
+                eq("storeId"),
+                eq("productId"),
                 eq(
                     listOf(
                         CATEGORISATION.toString(),
@@ -153,12 +155,12 @@ class NetworkProductDetailsRepositoryTest {
                         NUTRITION.toString(),
                         PRIX.toString(),
                         ORIGINE.toString(),
-                        FEATURES.toString()
-                    )
+                        FEATURES.toString(),
+                    ),
                 ),
                 ArgumentMatchers.isNull(),
-                ArgumentMatchers.isNull()
-            )
+                ArgumentMatchers.isNull(),
+            ),
         )
             .willReturn(Single.just(detailsJson))
         val test = repository.getProductDetails("storeId", "productId").test()
@@ -169,7 +171,7 @@ class NetworkProductDetailsRepositoryTest {
                 it.get().origin != null
                 it.get().origin == mutableMapOf(
                     "fishingZone" to "Mer",
-                    "origin" to "France"
+                    "origin" to "France",
                 )
             }
         verify(trackingProvider).generateTrackingData(originType = OriginType.Product)
@@ -185,17 +187,18 @@ class NetworkProductDetailsRepositoryTest {
                         id = "taxe_copie_privee",
                         type = "double",
                         label = "copie privé",
-                        value = "1"
-                    )
-                )
-            )
+                        value = "1",
+                    ),
+                ),
+            ),
         )
         val detailsJson = Data.productDetailsJson.copy(
-            extension = productExtensionJsonCopy
+            extension = productExtensionJsonCopy,
         )
         given(
             api.productDetails(
-                eq("storeId"), eq("productId"),
+                eq("storeId"),
+                eq("productId"),
                 eq(
                     listOf(
                         CATEGORISATION.toString(),
@@ -204,12 +207,12 @@ class NetworkProductDetailsRepositoryTest {
                         NUTRITION.toString(),
                         PRIX.toString(),
                         ORIGINE.toString(),
-                        FEATURES.toString()
-                    )
+                        FEATURES.toString(),
+                    ),
                 ),
                 ArgumentMatchers.isNull(),
-                ArgumentMatchers.isNull()
-            )
+                ArgumentMatchers.isNull(),
+            ),
         )
             .willReturn(Single.just(detailsJson))
 
@@ -233,27 +236,28 @@ class NetworkProductDetailsRepositoryTest {
                         id = "taxe_copie_privee",
                         type = "double",
                         label = "copie privé",
-                        value = "1"
-                    )
-                )
-            )
+                        value = "1",
+                    ),
+                ),
+            ),
         )
         val detailsJson = Data.productDetailsJson.copy(
             extension = productExtensionJsonCopy,
             marketPlace = ProductMarketPlaceJson(
                 offers = listOf(
-                    Data.offerWithPrivateCopyTax
+                    Data.offerWithPrivateCopyTax,
                 ),
                 delivery = null,
                 offerId = "1",
                 benefits = emptyList(),
                 seller = Seller(id = "1", name = "test", ratings = null, detailSeller = null),
-                state = "Neuf"
-            )
+                state = "Neuf",
+            ),
         )
         given(
             api.productDetails(
-                eq("storeId"), eq("productId"),
+                eq("storeId"),
+                eq("productId"),
                 eq(
                     listOf(
                         CATEGORISATION.toString(),
@@ -262,12 +266,12 @@ class NetworkProductDetailsRepositoryTest {
                         NUTRITION.toString(),
                         PRIX.toString(),
                         ORIGINE.toString(),
-                        FEATURES.toString()
-                    )
+                        FEATURES.toString(),
+                    ),
                 ),
                 ArgumentMatchers.isNull(),
-                ArgumentMatchers.isNull()
-            )
+                ArgumentMatchers.isNull(),
+            ),
         )
             .willReturn(Single.just(detailsJson))
 
@@ -287,8 +291,8 @@ class NetworkProductDetailsRepositoryTest {
         // Given
         given(api.productDetails(any(), any(), any(), any(), any())).willReturn(
             Single.error(
-                RuntimeException("Test error.")
-            )
+                RuntimeException("Test error."),
+            ),
         )
 
         // When

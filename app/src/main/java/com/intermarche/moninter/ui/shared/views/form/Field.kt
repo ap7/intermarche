@@ -25,7 +25,7 @@ sealed class Field<T> {
     protected inline fun validateRequired(
         value: T?,
         required: Boolean,
-        f: (T) -> Either<Boolean, Int>
+        f: (T) -> Either<Boolean, Int>,
     ): Either<Boolean, Int> {
         return when (value) {
             is String? -> {
@@ -40,10 +40,14 @@ sealed class Field<T> {
             }
             else -> {
                 value?.let { f(it) }
-                    ?: if (required) Either(
-                        false,
-                        R.string.signup_error_field_required
-                    ) else Either.OK
+                    ?: if (required) {
+                        Either(
+                            false,
+                            R.string.signup_error_field_required,
+                        )
+                    } else {
+                        Either.OK
+                    }
             }
         }
     }
@@ -51,12 +55,15 @@ sealed class Field<T> {
     class CompositeField<T>(
         private val field: Field<T>,
         private val validate: (T?) -> Boolean,
-        private val errorMessage: Int
+        private val errorMessage: Int,
     ) : Field<T>() {
         override fun validate(value: T?, required: Boolean): Either<Boolean, Int> {
             field.validate(value, required).apply { if (!isOk) return this }
-            return if (validate(value)) Either.OK
-            else Either(false, errorMessage)
+            return if (validate(value)) {
+                Either.OK
+            } else {
+                Either(false, errorMessage)
+            }
         }
     }
 
@@ -82,7 +89,7 @@ sealed class Field<T> {
                     it.length > 64 -> Either(false, R.string.signup_error_password_too_long)
                     !Pattern.matches("^[a-zA-Z0-9]*\$", it) -> Either(
                         false,
-                        R.string.signup_error_invalid_password
+                        R.string.signup_error_invalid_password,
                     )
                     else -> Either.OK
                 }
@@ -95,7 +102,8 @@ sealed class Field<T> {
         UPPERCASE(Pattern.compile(".*[A-Z].*")),
         LOWERCASE(Pattern.compile(".*[a-z].*")),
         NUMERIC(Pattern.compile(".*[0-9].*")),
-        SPECIALCHAR(Pattern.compile(".*[\\W_]+.*"));
+        SPECIALCHAR(Pattern.compile(".*[\\W_]+.*")),
+        ;
 
         fun isValid(password: String): Boolean = pattern.matcher(password).matches()
     }
@@ -106,23 +114,23 @@ sealed class Field<T> {
                 when {
                     !StrongPasswordConditions.LENGTH.isValid(it) -> Either(
                         false,
-                        R.string.signup_error_password_too_short
+                        R.string.signup_error_password_too_short,
                     )
                     !StrongPasswordConditions.UPPERCASE.isValid(it) -> Either(
                         false,
-                        R.string.signup_error_invalid_password
+                        R.string.signup_error_invalid_password,
                     )
                     !StrongPasswordConditions.LOWERCASE.isValid(it) -> Either(
                         false,
-                        R.string.signup_error_invalid_password
+                        R.string.signup_error_invalid_password,
                     )
                     !StrongPasswordConditions.NUMERIC.isValid(it) -> Either(
                         false,
-                        R.string.signup_error_invalid_password
+                        R.string.signup_error_invalid_password,
                     )
                     !StrongPasswordConditions.SPECIALCHAR.isValid(it) -> Either(
                         false,
-                        R.string.signup_error_invalid_password
+                        R.string.signup_error_invalid_password,
                     )
                     else -> Either.OK
                 }
@@ -133,7 +141,8 @@ sealed class Field<T> {
     enum class PhoneType(private val pattern: Pattern) {
         MOBILE(Pattern.compile("^0[67][0-9]{8}\$")),
         HOME(Pattern.compile("^0[123459][0-9]{8}\$")),
-        ANY(Pattern.compile("^0[12345679][0-9]{8}\$"));
+        ANY(Pattern.compile("^0[12345679][0-9]{8}\$")),
+        ;
 
         fun isValid(phoneNumber: String): Boolean = pattern.matcher(phoneNumber).matches()
     }
@@ -263,7 +272,7 @@ sealed class Field<T> {
         private val minLength: Int = 0,
         @StringRes private val minLengthMessage: Int = R.string.signup_error_field_required,
         private val maxLength: Int = Int.MAX_VALUE,
-        @StringRes private val maxLengthMessage: Int = R.string.validation_error_too_long
+        @StringRes private val maxLengthMessage: Int = R.string.validation_error_too_long,
     ) : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> =
             validateRequired(value, required) {
@@ -319,7 +328,9 @@ sealed class Field<T> {
                     Either(false, R.string.loyalty_form_error_card_format)
                 } else if (!validateWithLhunAlgorithm(it)) {
                     Either(false, R.string.signup_loyalty_invalid_card_number_warning)
-                } else Either.OK
+                } else {
+                    Either.OK
+                }
             }
         }
     }
@@ -331,7 +342,7 @@ sealed class Field<T> {
                     defaultCountry.code -> {
                         if (!Pattern.matches(
                                 AppVariantConfig.defaultPostalCode,
-                                it
+                                it,
                             )
                         ) {
                             Either(false, R.string.signup_error_postcode_default_country)
@@ -356,7 +367,7 @@ sealed class Field<T> {
 
     class SmsOptinField(
         private val getCountry: () -> Country?,
-        private val getPhone: () -> String?
+        private val getPhone: () -> String?,
     ) : Field<Boolean?>() {
         override fun validate(value: Boolean?, required: Boolean): Either<Boolean, Int> {
             return when {
@@ -369,10 +380,14 @@ sealed class Field<T> {
 
     object MailOptinField : Field<Boolean?>() {
         override fun validate(value: Boolean?, required: Boolean): Either<Boolean, Int> {
-            return if (value == null) Either(
-                false,
-                R.string.signup_error_field_required
-            ) else Either.OK
+            return if (value == null) {
+                Either(
+                    false,
+                    R.string.signup_error_field_required,
+                )
+            } else {
+                Either.OK
+            }
         }
     }
 

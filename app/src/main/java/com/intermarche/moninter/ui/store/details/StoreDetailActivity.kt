@@ -30,9 +30,9 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.launchProspectus
+import kotlinx.coroutines.launch
 import java.util.Locale
 import javax.inject.Inject
-import kotlinx.coroutines.launch
 
 class StoreDetailActivity :
     BaseActivity(R.layout.generic_compose_view),
@@ -68,7 +68,7 @@ class StoreDetailActivity :
             is StoreDetailActions.ChangeStore -> {
                 tagManager.tagEvent(
                     getString(R.string.interaction_store_locator_detail_choose),
-                    "${viewModel.storeId}::${action.store.fullStoreName}"
+                    "${viewModel.storeId}::${action.store.fullStoreName}",
                 )
                 viewModel.changeStore(false)
             }
@@ -82,7 +82,7 @@ class StoreDetailActivity :
 
             StoreDetailActions.GoToShop -> {
                 goTo(
-                    ProductUniversesActivity.createIntent(this@StoreDetailActivity)
+                    ProductUniversesActivity.createIntent(this@StoreDetailActivity),
                 )
             }
 
@@ -94,7 +94,7 @@ class StoreDetailActivity :
             is StoreDetailActions.ChangeBottomSheetState -> {
                 viewModel.changeBottomSheetState(
                     isExpanded = action.isExpanded,
-                    owner = action.content
+                    owner = action.content,
                 )
             }
 
@@ -120,16 +120,16 @@ class StoreDetailActivity :
         layoutInflater.inflate(
             R.layout.compose_view_container,
             findViewById(R.id.generic_compose_view_container),
-            true
+            true,
         )
         findViewById<ComposeView>(R.id.compose_view_container).setContent {
             MonInterTheme {
                 val state = viewModel.state.collectAsStateWithLifecycle()
                 val contentType = viewModel.bottomSheetContent.collectAsStateWithLifecycle(
-                    initialValue = null
+                    initialValue = null,
                 )
                 RoundModalBottomSheetCompose(
-                    sheetOpeningState = viewModel.bottomSheetState
+                    sheetOpeningState = viewModel.bottomSheetState,
                 ) {
                     when (contentType.value) {
                         BottomSheetContentType.OPENING_DAYS -> {
@@ -138,7 +138,7 @@ class StoreDetailActivity :
                                     state.value,
                                     onAction = { action ->
                                         manageAction(action)
-                                    }
+                                    },
                                 )
                             }
                         }
@@ -148,14 +148,14 @@ class StoreDetailActivity :
                                 state.value.gasStationDetailsUi,
                                 onAction = { action ->
                                     manageAction(action)
-                                }
+                                },
                             )
                         }
 
                         BottomSheetContentType.STORE_SERVICES -> {
                             state.value.store?.storeGroupedServices?.let {
                                 StoreServicesCompose(
-                                    it
+                                    it,
                                 ) {
                                     manageAction(it)
                                 }
@@ -218,13 +218,13 @@ class StoreDetailActivity :
 
             is PrivateStoreException -> {
                 PrivateStorePasswordDialogFragment.newInstance(
-                    throwable.store
+                    throwable.store,
                 ).show(supportFragmentManager, "TAG_PRIVATE_STORE")
             }
 
             else -> displaySnackbar(
                 messageRes = R.string.error_operation_failed,
-                duration = Snackbar.LENGTH_LONG
+                duration = Snackbar.LENGTH_LONG,
             )
         }
     }
@@ -238,7 +238,7 @@ class StoreDetailActivity :
                 lastKnownLocation.longitude,
                 address.latLon.latitude,
                 address.latLon.longitude,
-                address.address
+                address.address,
             )
         } else {
             String.format(
@@ -246,7 +246,7 @@ class StoreDetailActivity :
                 "http://maps.google.com/maps?daddr=%f,%f (%s)",
                 address.latLon.latitude,
                 address.latLon.longitude,
-                address.address
+                address.address,
             )
         }
         startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(uri)))
@@ -258,9 +258,9 @@ class StoreDetailActivity :
             Intent().apply {
                 putExtra(
                     StoreLocatorNavConstant.EXTRA_STORE,
-                    store
+                    store,
                 )
-            }
+            },
         )
         finish()
     }

@@ -17,7 +17,7 @@ import com.intermarche.moninter.utils.convertDpToPixel
 class SmartConsoRadioButton @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
-    defStyleAttr: Int = 0
+    defStyleAttr: Int = 0,
 ) : FrameLayout(context, attrs, defStyleAttr) {
 
     private val background: View
@@ -75,7 +75,7 @@ class SmartConsoRadioButton @JvmOverloads constructor(
     private fun setTint() {
         val colorStateList = ColorStateList(
             arrayOf(intArrayOf(android.R.attr.state_enabled)),
-            intArrayOf(defaultSelectedColorTint)
+            intArrayOf(defaultSelectedColorTint),
         )
         val backgroundImage = image.background
         if (backgroundImage is GradientDrawable) {

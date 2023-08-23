@@ -10,7 +10,7 @@ import kotlinx.coroutines.rx2.await
 
 class GetGalleryInteractor(
     private val shopRepository: ShopRepository,
-    private val storesManager: UserStoresManager
+    private val storesManager: UserStoresManager,
 ) {
     fun execute(type: GalleryType, force: Boolean = false): Observable<Gallery> {
         return storesManager.observeStoreStatus()
@@ -25,13 +25,13 @@ class GetGalleryInteractor(
     @Keep
     enum class GalleryType(val idName: String) {
         PROMOTIONS("PROMOTIONS"),
-        HOME("HOME")
+        HOME("HOME"),
     }
 }
 
 class GetHomeGalleriesInteractor(
     private val shopRepository: ShopRepository,
-    private val storesManager: UserStoresManager
+    private val storesManager: UserStoresManager,
 ) {
     fun execute(force: Boolean = false): Observable<HomeGalleries> {
         return storesManager.observeStoreStatusSafe()
@@ -52,9 +52,11 @@ class GetHomeGalleriesInteractor(
     suspend fun getHomeShopByShopId(shopId: String): Result<Shop> {
         val storeResult = storesManager.getStoreOrError().map { Result.success(it) }
             .onErrorReturn { Result.failure(it) }.await()
-        if (storeResult.isFailure) return Result.failure(
-            storeResult.exceptionOrNull()!!
-        )
+        if (storeResult.isFailure) {
+            return Result.failure(
+                storeResult.exceptionOrNull()!!,
+            )
+        }
         return storeResult.getOrNull()!!.let {
             shopRepository.getShop(it.id, shopId).map { Result.success(it) }
                 .onErrorReturn { Result.failure(it) }.await()

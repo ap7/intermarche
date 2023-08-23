@@ -8,7 +8,7 @@ import org.threeten.bp.LocalDateTime
 data class ItmOpeningsData(
     val openingDays: List<Store.OpeningDay>,
     val exceptionalDates: List<Store.ExceptionalDate>?,
-    val currentTime: LocalDateTime
+    val currentTime: LocalDateTime,
 )
 
 fun Store.toOpenings(currentTime: LocalDateTime) =
@@ -18,5 +18,5 @@ fun Store.toOpenings(timestamp: Long) =
     ItmOpeningsData(
         openingDays,
         exceptionalDates,
-        LocalDateTime.ofInstant(Instant.ofEpochMilli(timestamp), localZone)
+        LocalDateTime.ofInstant(Instant.ofEpochMilli(timestamp), localZone),
     )

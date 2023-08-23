@@ -30,14 +30,14 @@ import com.intermarche.moninter.ui.splash.view.LoginProvider
 @Composable
 fun OfflineScreenCompose(
     providers: List<LoginProvider>,
-    onUserAction: (OfflineScreenActions) -> Unit
+    onUserAction: (OfflineScreenActions) -> Unit,
 ) {
     MonInterTheme {
         Column(Modifier.fillMaxSize()) {
             WaysOfLoginSectionCompose(
                 providers,
                 modifier = Modifier.weight(1f)
-                    .padding(horizontal = 24.dp, vertical = 0.dp)
+                    .padding(horizontal = 24.dp, vertical = 0.dp),
             ) {
                 onUserAction(it)
             }
@@ -52,29 +52,29 @@ fun OfflineScreenCompose(
 fun WaysOfLoginSectionCompose(
     providers: List<LoginProvider>,
     modifier: Modifier = Modifier,
-    onClick: (OfflineScreenActions) -> Unit
+    onClick: (OfflineScreenActions) -> Unit,
 ) {
     Column(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth(),
     ) {
         TextTitle2(
-            labelRes = R.string.offline_screen_connect_with_social_account_title
+            labelRes = R.string.offline_screen_connect_with_social_account_title,
         )
         Spacer(modifier = Modifier.height(48.dp))
         providers.forEach {
             when (it) {
                 is LoginProvider.Google -> {
                     LoginWithGoogleButton(
-                        onClick = { onClick(OfflineScreenActions.ConnectWithGoogle) }
+                        onClick = { onClick(OfflineScreenActions.ConnectWithGoogle) },
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                 }
 
                 is LoginProvider.Apple -> {
                     LoginWithAppleButton(
-                        onClick = { onClick(OfflineScreenActions.ConnectWithApple) }
+                        onClick = { onClick(OfflineScreenActions.ConnectWithApple) },
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                 }
@@ -93,21 +93,21 @@ fun WaysOfLoginSectionCompose(
 @Composable
 fun LoginWithEmailButton(
     modifier: Modifier = Modifier,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     SecondaryOutlinedButtonBlack(
         label = stringResource(id = R.string.offline_screen_connect_with_email),
         iconRes = R.drawable.ic_mail,
         ignoreDrawableTint = true,
         onClick = onClick,
-        modifier = modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth(),
     )
 }
 
 @Composable
 fun CreateAccountSectionCompose(
     modifier: Modifier = Modifier,
-    onClick: (OfflineScreenActions) -> Unit
+    onClick: (OfflineScreenActions) -> Unit,
 ) {
     Column(
         verticalArrangement = Arrangement.Center,
@@ -116,17 +116,17 @@ fun CreateAccountSectionCompose(
             .fillMaxWidth()
             .wrapContentHeight()
             .background(ItmColors.grey900)
-            .padding(horizontal = 24.dp, vertical = 40.dp)
+            .padding(horizontal = 24.dp, vertical = 40.dp),
     ) {
         SubtitleB(
             labelRes = R.string.offline_screen_signup_title,
-            color = ItmColors.white
+            color = ItmColors.white,
         )
         Spacer(modifier = Modifier.height(16.dp))
         TextContentMR(
             labelRes = R.string.offline_screen_signup_description,
             color = ItmColors.white,
-            modifier = Modifier.align(CenterHorizontally)
+            modifier = Modifier.align(CenterHorizontally),
         )
         Spacer(modifier = Modifier.height(32.dp))
         SecondaryOutlinedButtonBlack(
@@ -136,7 +136,7 @@ fun CreateAccountSectionCompose(
             modifier = Modifier.fillMaxWidth(),
             onClick = {
                 onClick(OfflineScreenActions.CreateAccount)
-            }
+            },
         )
     }
 }
@@ -155,8 +155,8 @@ private fun OfflineScreenComposePreview() {
         providers = listOf(
             LoginProvider.Google(isActivated = true),
             LoginProvider.Apple(isActivated = true),
-            LoginProvider.ITM()
+            LoginProvider.ITM(),
         ),
-        {}
+        {},
     )
 }

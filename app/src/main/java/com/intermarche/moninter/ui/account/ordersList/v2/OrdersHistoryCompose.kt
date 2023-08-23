@@ -33,7 +33,7 @@ fun OrdersHistoryComposeScreen(
     itmViewModel: OrdersHistoryViewModel,
     mkpViewModel: MkpHistoryViewModel,
     ticketsViewModel: TicketsHistoryViewModel,
-    listener: (action: OrdersHistoryActions) -> Unit
+    listener: (action: OrdersHistoryActions) -> Unit,
 ) {
     val itmUiState = itmViewModel.ordersHistory.collectAsStateWithLifecycle().value
     val mkpUiState = mkpViewModel.ordersHistory.collectAsStateWithLifecycle().value
@@ -53,14 +53,14 @@ fun OrdersHistoryComposeScreen(
             backgroundColor = ItmColors.white,
             indicator = { tabPositions ->
                 TabRowDefaults.Indicator(
-                    Modifier.pagerTabIndicatorOffset(pagerState, tabPositions)
+                    Modifier.pagerTabIndicatorOffset(pagerState, tabPositions),
                 )
             },
             // Mandatory +1 zIndex to draw the TabRow above the PullRefreshIndicator
             // otherwise the indicator is always visible
             modifier = Modifier
                 .fillMaxWidth()
-                .zIndex(1f)
+                .zIndex(1f),
         ) {
             pages.forEachIndexed { index, title ->
                 ItmTab(
@@ -70,13 +70,13 @@ fun OrdersHistoryComposeScreen(
                         scope.launch {
                             pagerState.animateScrollToPage(index)
                         }
-                    }
+                    },
                 )
             }
         }
         HorizontalPager(
             count = pages.size,
-            state = pagerState
+            state = pagerState,
         ) { page ->
             when (page) {
                 0 -> {
@@ -109,7 +109,7 @@ fun OrdersHistoryComposeScreen(
 @Composable
 fun ItmOrdersHistoryOnlyScreen(
     itmViewModel: OrdersHistoryViewModel,
-    listener: (action: OrdersHistoryActions) -> Unit
+    listener: (action: OrdersHistoryActions) -> Unit,
 ) {
     val itmUiState = itmViewModel.ordersHistory.collectAsStateWithLifecycle().value
     OrdersHistoryItm(itmUiState, listener)

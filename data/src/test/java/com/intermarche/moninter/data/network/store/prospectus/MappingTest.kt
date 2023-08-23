@@ -82,7 +82,7 @@ class MappingTest {
     @Test
     fun should_drop_ipaper_prospectus_when_start_date_missing() {
         Truth.assertThat(
-            data.json.prospectusIpaperItemJson.copy(startDate = null).toDomain()
+            data.json.prospectusIpaperItemJson.copy(startDate = null).toDomain(),
         )
             .isNull()
     }
@@ -90,7 +90,7 @@ class MappingTest {
     @Test
     fun should_drop_ipaper_prospectus_when_start_date_blank() {
         Truth.assertThat(
-            data.json.prospectusIpaperItemJson.copy(startDate = "").toDomain()
+            data.json.prospectusIpaperItemJson.copy(startDate = "").toDomain(),
         )
             .isNull()
     }

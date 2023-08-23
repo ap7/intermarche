@@ -35,7 +35,7 @@ class AppVersionStatusManager(private val appVersionStatusRepo: VersionStatusRep
 
     fun checkConfig(
         currentVersion: String,
-        versionStatusModel: VersionStatusModel
+        versionStatusModel: VersionStatusModel,
     ): ApplicationVersionStatusEnum {
         return when {
             versionStatusModel.maintenance == "1" -> IN_MAINTENANCE
@@ -57,6 +57,6 @@ class AppVersionStatusManager(private val appVersionStatusRepo: VersionStatusRep
         IN_MAINTENANCE,
         DEPRECATED,
         BLOCKED,
-        NONE
+        NONE,
     }
 }

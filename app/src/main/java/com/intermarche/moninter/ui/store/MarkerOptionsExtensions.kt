@@ -16,17 +16,17 @@ fun MarkerOptions.icon(icon: Icon, context: Context) = icon(icon.toBitmapDescrip
 fun MarkerOptions.icon(
     store: StoreClusterItem,
     selected: Boolean = false,
-    context: Context
+    context: Context,
 ) = icon(store.getIcon(selected), context)
 
 class Icon(
     val drawable: Int,
     val anchor: Anchor = Anchor.CENTER,
-    val isVectorDrawable: Boolean = false
+    val isVectorDrawable: Boolean = false,
 ) {
     class Anchor(
         val u: Float,
-        val v: Float
+        val v: Float,
     ) {
         companion object {
             val TOP_LEFT = Anchor(0.0f, 0.0f)
@@ -43,14 +43,17 @@ class Icon(
 }
 
 internal fun Icon.toBitmapDescriptor(context: Context) =
-    if (isVectorDrawable) VectorDrawableBitmapDescriptorFactory.get(drawable, context)
-    else drawable.toBitmapDescriptor()
+    if (isVectorDrawable) {
+        VectorDrawableBitmapDescriptorFactory.get(drawable, context)
+    } else {
+        drawable.toBitmapDescriptor()
+    }
 
 private object VectorDrawableBitmapDescriptorFactory {
     private val cache = SparseArray<BitmapDescriptor>()
     fun get(
         vectorDrawable: Int,
-        context: Context
+        context: Context,
     ): BitmapDescriptor {
         return cache[vectorDrawable]
             ?: BitmapDescriptorFactory.fromBitmap(context.loadVectorDrawable(vectorDrawable))
@@ -65,7 +68,7 @@ internal fun Context.loadVectorDrawable(resId: Int, color: Int? = null): Bitmap 
     val bitmap = Bitmap.createBitmap(
         vectorDrawable.intrinsicWidth,
         vectorDrawable.intrinsicHeight,
-        Bitmap.Config.ARGB_8888
+        Bitmap.Config.ARGB_8888,
     )
     val canvas = Canvas(bitmap)
     vectorDrawable.setBounds(0, 0, canvas.width, canvas.height)

@@ -25,19 +25,19 @@ import timber.log.Timber
 
 class GroceryMemoViewModelViewModelFactory(
     private val userProfile: UserProfile,
-    private val userMemoCrudUseCase: UserMemoCrudUseCase
+    private val userMemoCrudUseCase: UserMemoCrudUseCase,
 ) : Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return GroceryMemoViewModel(
             userProfile = userProfile,
-            userMemoCrudUseCase = userMemoCrudUseCase
+            userMemoCrudUseCase = userMemoCrudUseCase,
         ) as T
     }
 }
 
 class GroceryMemoViewModel(
     private val userProfile: UserProfile,
-    private val userMemoCrudUseCase: UserMemoCrudUseCase
+    private val userMemoCrudUseCase: UserMemoCrudUseCase,
 ) : ViewModel() {
 
     private val _state = MutableLiveData<State>()
@@ -54,7 +54,7 @@ class GroceryMemoViewModel(
                 ?.let {
                     setDrawable(it)
                 }
-        }
+        },
     )
 
     fun getLayoutManager(context: Context): LinearLayoutManager {
@@ -78,7 +78,7 @@ class GroceryMemoViewModel(
                             onSelectedItemChanged = {
                                 _state.value?.handelItemsSelectionChange()
                             },
-                            isAlreadySelected = isAlreadySelected
+                            isAlreadySelected = isAlreadySelected,
                         )
                     }
                 }
@@ -158,17 +158,17 @@ class GroceryMemoViewModel(
         when (userIntent) {
             is UserIntent.InsertNewMemo -> {
                 if (!(
-                    _state.value?.items
-                        ?: emptyList()
-                    ).map { it.memoItem }
-                    .any { memoItem ->
-                        memoItem.value == userIntent.memo
-                    }
+                        _state.value?.items
+                            ?: emptyList()
+                        ).map { it.memoItem }
+                        .any { memoItem ->
+                            memoItem.value == userIntent.memo
+                        }
                 ) {
                     accountId?.let { safeAccountId ->
                         compositeDisposable += userMemoCrudUseCase.insertUserMemo(
                             safeAccountId,
-                            userIntent.memo
+                            userIntent.memo,
                         )
                             .observeOn(AndroidSchedulers.mainThread())
                             .subscribe({

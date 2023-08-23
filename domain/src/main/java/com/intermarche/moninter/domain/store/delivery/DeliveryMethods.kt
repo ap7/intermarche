@@ -23,7 +23,7 @@ data class DeliveryMethods(
     val deliveryMethods: Map<AccessMode, DeliveryMethod> = mapOf(),
     val shoppingCart: FilledSynchronizedItems? = null,
     val cart: SynchronizedItems.Cart,
-    val conflict: CheckoutConflicts? = null
+    val conflict: CheckoutConflicts? = null,
 ) : Parcelable
 
 @Parcelize
@@ -64,7 +64,7 @@ data class DeliveryMethod(
     val serviceProvidersMetaData: List<ServiceProviderMetaData>? = null,
     val pickupAddress: Store.Address?,
     val shippingAddress: UserAddress?,
-    val error: Error? = null
+    val error: Error? = null,
 ) : Parcelable {
     fun availableTimeslots(): List<TimeSlot> {
         return daysList.flatMap { it.timeSlots }
@@ -92,7 +92,7 @@ data class DeliveryMethod(
         val type: Type,
         val methods: List<Method>,
         val isExceptional: Boolean = false,
-        val acceptedPaymentCards: List<PaymentCard>? = null
+        val acceptedPaymentCards: List<PaymentCard>? = null,
     ) : Parcelable {
         @Keep
         enum class Type { TERMINAL, ONLINE, PICKUP, DELIVERY }
@@ -131,7 +131,7 @@ data class DeliveryMethod(
         val type: PeriodType,
         val status: Status,
         val rayonTimeSlots: List<RayonTimeSlot> = emptyList(),
-        val freeShipping: Boolean
+        val freeShipping: Boolean,
     ) : Parcelable {
         @Keep
         enum class PeriodType { NORMAL, INCREASED, PROMO }
@@ -146,7 +146,7 @@ data class DeliveryMethod(
         val id: String,
         val minFees: Double?,
         val privateData: String?,
-        val deliveryCost: DeliveryCost
+        val deliveryCost: DeliveryCost,
     ) : Parcelable
 
     @Keep
@@ -156,7 +156,7 @@ data class DeliveryMethod(
         val image: String?,
         val label: String?,
         val description: String?,
-        val partnerType: PartnerType?
+        val partnerType: PartnerType?,
     ) : Parcelable
 
     @Keep
@@ -165,7 +165,7 @@ data class DeliveryMethod(
         val id: Int,
         val labelRayon: String?,
         val productsIds: List<String>?,
-        val open: Boolean?
+        val open: Boolean?,
     ) : Parcelable
 
     @Keep
@@ -174,7 +174,7 @@ data class DeliveryMethod(
         val locationFees: Double,
         val volumeFees: Double,
         val totalCost: Double,
-        val cost: Double
+        val cost: Double,
     ) : Parcelable
 
     @Keep
@@ -226,7 +226,7 @@ data class NextTimeSlot(
     val firstOrderFreeDelivery: Boolean = false,
     val freeDeliveryThresholdAmount: Double? = null,
     val existExtraCost: Boolean = true,
-    val existIncreasedPricing: Boolean = true
+    val existIncreasedPricing: Boolean = true,
 ) : Parcelable
 
 @Keep

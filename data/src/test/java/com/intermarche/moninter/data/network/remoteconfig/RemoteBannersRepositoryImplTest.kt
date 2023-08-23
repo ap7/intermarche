@@ -50,8 +50,8 @@ class RemoteBannersRepositoryImplTest {
                           "endDate": "2021-09-12"
                         }
                      ]
-                """.trimIndent()
-            )
+                """.trimIndent(),
+            ),
         )
 
         // When
@@ -67,9 +67,9 @@ class RemoteBannersRepositoryImplTest {
                     url = "fullinvesti_stickers_digital_album.png",
                     target = "PYR",
                     startDate = LocalDate.of(2021, 4, 1),
-                    endDate = LocalDate.of(2021, 9, 12)
-                )
-            )
+                    endDate = LocalDate.of(2021, 9, 12),
+                ),
+            ),
         )
     }
 
@@ -88,8 +88,8 @@ class RemoteBannersRepositoryImplTest {
                         },
                         {}
                      ]
-                """.trimIndent()
-            )
+                """.trimIndent(),
+            ),
         )
 
         // When
@@ -104,8 +104,8 @@ class RemoteBannersRepositoryImplTest {
                 url = "fullinvesti_stickers_digital_album.png",
                 target = "PYR",
                 startDate = null,
-                endDate = null
-            )
+                endDate = null,
+            ),
         )
     }
 
@@ -113,7 +113,7 @@ class RemoteBannersRepositoryImplTest {
     fun should_error_when_banner_with_id_unavailable() {
         // Given
         given(remoteConfigContract.getRemoteConfigString(BANNER_REMOTE_KEY)).willReturn(
-            Observable.just("[]")
+            Observable.just("[]"),
         )
 
         // When
@@ -151,8 +151,8 @@ class RemoteBannersRepositoryImplTest {
                         }
                         
                      ]
-                """.trimIndent()
-            )
+                """.trimIndent(),
+            ),
         )
 
         // When
@@ -168,9 +168,9 @@ class RemoteBannersRepositoryImplTest {
                     url = "fullinvesti_stickers_digital_album.png",
                     target = "PYR",
                     startDate = null,
-                    endDate = LocalDate.of(2021, 9, 12)
-                )
-            )
+                    endDate = LocalDate.of(2021, 9, 12),
+                ),
+            ),
         )
     }
 }

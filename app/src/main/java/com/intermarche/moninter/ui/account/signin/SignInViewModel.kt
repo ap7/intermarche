@@ -8,7 +8,7 @@ import io.reactivex.Completable
 class SignInViewModel(
     private val userSession: UserSession,
     private val userProfile: UserProfile,
-    private val appLifecycleSyncer: AppLifecycleSyncer
+    private val appLifecycleSyncer: AppLifecycleSyncer,
 ) {
 
     fun signIn(email: String, password: String): Completable {

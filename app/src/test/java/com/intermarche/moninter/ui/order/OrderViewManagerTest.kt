@@ -11,13 +11,13 @@ import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.ui.order.itm.UiOrderDetailsRecap
 import com.intermarche.moninter.ui.order.itm.toUiOrderDetailsRecap
 import com.intermarche.moninter.utils.mock
-import java.util.Locale
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -41,22 +41,31 @@ class OrderViewManagerTest {
             orderNumber = "orderNumber",
             statusLabel = if (BuildConfig.FLAVOR == "fr") "Confirmée" else "Confirmada",
             statusColorRes = resources.getColor(com.intermarche.moninter.design_system.R.color.warning_color),
-            pickUpDateTime = if (BuildConfig.FLAVOR == "fr")
-                "Lundi 06/03/2017 à 10:00" else "Lundi 06/03/2017 às 10:00",
+            pickUpDateTime = if (BuildConfig.FLAVOR == "fr") {
+                "Lundi 06/03/2017 à 10:00"
+            } else {
+                "Lundi 06/03/2017 às 10:00"
+            },
             accessModeLabel = "Drive",
             accessModeImageRes = R.drawable.ic_drive,
             storeLabel = "Express Bastille",
             storeAddress = "34 rue du chemin pourpre, 75011 Bastille",
-            paymentLabel = if (BuildConfig.FLAVOR == "fr")
-                "Paiement à la borne" else "Pagamento no terminal",
-            cartDetails = if (BuildConfig.FLAVOR == "fr")
-                "10 produits - 35,95 €" else "10 produtos - 35,95 €",
+            paymentLabel = if (BuildConfig.FLAVOR == "fr") {
+                "Paiement à la borne"
+            } else {
+                "Pagamento no terminal"
+            },
+            cartDetails = if (BuildConfig.FLAVOR == "fr") {
+                "10 produits - 35,95 €"
+            } else {
+                "10 produtos - 35,95 €"
+            },
             shouldShowCancellationStatus = true,
             isCancelable = false,
             canHaveEventReminder = true,
             canDisplayInvoice = false,
             canDisplayBarcode = false,
-            invoiceUrl = null
+            invoiceUrl = null,
         )
 
         Truth.assertThat(order.toUiOrderDetailsRecap(resources, defaultLocale)).isEqualTo(expected)

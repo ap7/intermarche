@@ -41,6 +41,6 @@ fun ImageLoadingOptions.convertToLandcapistOptions(): ImageOptions {
         contentScale = contentScale,
         alignment = alignment,
         colorFilter = colorFilter,
-        requestSize = IntSize(resizeData.first, resizeData.second)
+        requestSize = IntSize(resizeData.first, resizeData.second),
     )
 }

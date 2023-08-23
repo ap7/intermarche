@@ -34,7 +34,7 @@ const val TYPE_ACCEPTED_ALL = "*/*"
 fun chooseAndOpenDocument(
     launcher: ActivityResultLauncher<Intent>,
     typeAccepted: String? = null,
-    mimeAccepted: Array<String>? = null
+    mimeAccepted: Array<String>? = null,
 ) {
     val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
         addCategory(Intent.CATEGORY_OPENABLE)

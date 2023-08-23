@@ -29,7 +29,7 @@ class DebugToolsActivity : AppCompatActivity() {
                 RestartApplicationActivity.restartApplication(
                     context = context,
                     applicationPackageName = applicationContext.packageName,
-                    killProcessPid = Process.myPid()
+                    killProcessPid = Process.myPid(),
                 )
             }
         }

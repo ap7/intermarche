@@ -30,7 +30,6 @@ import com.intermarche.moninter.utils.times
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.schedulers.Schedulers
-import java.util.Locale
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Before
@@ -46,6 +45,7 @@ import org.threeten.bp.DayOfWeek.MONDAY
 import org.threeten.bp.DayOfWeek.TUESDAY
 import org.threeten.bp.DayOfWeek.WEDNESDAY
 import org.threeten.bp.LocalTime
+import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -70,7 +70,7 @@ class ProductListViewModelTest {
         ItmSchedulers.init(
             computation = Schedulers.trampoline(),
             io = Schedulers.trampoline(),
-            mainThread = Schedulers.trampoline()
+            mainThread = Schedulers.trampoline(),
         )
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
         given(shoppingCart.getItems()).willReturn(emptyList())
@@ -94,7 +94,7 @@ class ProductListViewModelTest {
             tagManager = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase,
             getShopUseCase = getShopUseCase,
-            consentManager = mock()
+            consentManager = mock(),
         )
     }
 
@@ -103,8 +103,8 @@ class ProductListViewModelTest {
         // Given
         given(repository.getProductByQuery(any(), any(), any())).willReturn(
             Single.just(
-                monoProductList
-            )
+                monoProductList,
+            ),
         )
 
         // When
@@ -126,8 +126,8 @@ class ProductListViewModelTest {
             repository.getProductByQuery(
                 any(),
                 any(),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(Single.error(Exception()))
         val observer = viewModel.productList.test()
         // When
@@ -151,9 +151,9 @@ class ProductListViewModelTest {
                     totalPageCount = 1,
                     lastPageIndex = 2,
                     products = listOf(product),
-                    containsAlcohol = false
-                )
-            )
+                    containsAlcohol = false,
+                ),
+            ),
         )
         val observer = viewModel.productList.test()
         // When
@@ -184,8 +184,8 @@ class ProductListViewModelTest {
                                 monoProductList
                             }
                         }
-                    }
-                )
+                    },
+                ),
             )
         val observer = viewModel.productList.test()
         // When
@@ -206,8 +206,8 @@ class ProductListViewModelTest {
         // Given
         given(repository.getProductByQuery(any(), any(), any())).willReturn(
             Single.fromObservable(
-                Observable.just(monoProductList)
-            )
+                Observable.just(monoProductList),
+            ),
         )
         val observer = viewModel.productList.test()
         // When
@@ -224,8 +224,8 @@ class ProductListViewModelTest {
         // Given
         given(repository.getProductByQuery(any(), any(), any())).willReturn(
             Single.fromObservable(
-                Observable.just(monoProductList)
-            )
+                Observable.just(monoProductList),
+            ),
         )
         val observer = viewModel.productList.test()
         // When
@@ -251,7 +251,7 @@ class ProductListViewModelTest {
         verify(quantityUpdateUseCase).addToCart(
             eq(product),
             eq(2),
-            offerId = ArgumentMatchers.isNull()
+            offerId = ArgumentMatchers.isNull(),
         )
     }
 
@@ -269,9 +269,9 @@ class ProductListViewModelTest {
                     totalPageCount = 3,
                     products = listOf(product1),
                     filters = emptyList(),
-                    containsAlcohol = false
-                )
-            )
+                    containsAlcohol = false,
+                ),
+            ),
         )
         given(repository.getProductByQuery(any(), argThat { it.pageIndex == 2 }, any())).willReturn(
             Single.just(
@@ -281,9 +281,9 @@ class ProductListViewModelTest {
                     totalPageCount = 3,
                     products = listOf(product2),
                     filters = emptyList(),
-                    containsAlcohol = false
-                )
-            )
+                    containsAlcohol = false,
+                ),
+            ),
         )
         given(repository.getProductByQuery(any(), argThat { it.pageIndex == 3 }, any())).willReturn(
             Single.just(
@@ -293,9 +293,9 @@ class ProductListViewModelTest {
                     totalPageCount = 3,
                     products = listOf(product3),
                     filters = emptyList(),
-                    containsAlcohol = false
-                )
-            )
+                    containsAlcohol = false,
+                ),
+            ),
         )
 
         val observer = viewModel.productList.test()
@@ -313,7 +313,7 @@ class ProductListViewModelTest {
             .assertValueAt(3) {
                 it.asSuccess().data.products.map { it.product } == listOf(
                     product1,
-                    product2
+                    product2,
                 )
             }
             .assertValueAt(4) { it.loading }
@@ -321,7 +321,7 @@ class ProductListViewModelTest {
                 it.asSuccess().data.products.map { it.product } == listOf(
                     product1,
                     product2,
-                    product3
+                    product3,
                 )
             }
     }
@@ -336,8 +336,8 @@ class ProductListViewModelTest {
             repository.getProductByQuery(
                 any(),
                 argThat { it.pageIndex == 1 && it.filters.isEmpty() },
-                any()
-            )
+                any(),
+            ),
         ).willReturn(
             Single.just(
                 ProductList(
@@ -346,16 +346,16 @@ class ProductListViewModelTest {
                     totalPageCount = 2,
                     products = listOf(product1),
                     filters = emptyList(),
-                    containsAlcohol = false
-                )
-            )
+                    containsAlcohol = false,
+                ),
+            ),
         )
         given(
             repository.getProductByQuery(
                 any(),
                 argThat { it.pageIndex == 2 && it.filters.isEmpty() },
-                any()
-            )
+                any(),
+            ),
         ).willReturn(
             Single.just(
                 ProductList(
@@ -364,9 +364,9 @@ class ProductListViewModelTest {
                     totalPageCount = 2,
                     products = listOf(product2),
                     filters = emptyList(),
-                    containsAlcohol = false
-                )
-            )
+                    containsAlcohol = false,
+                ),
+            ),
         )
         val observer1 = viewModel.productList.test()
 
@@ -384,7 +384,7 @@ class ProductListViewModelTest {
             .assertValueAt(3) {
                 it.asSuccess().data.products.map { it.product } == listOf(
                     product1,
-                    product2
+                    product2,
                 )
             }
 
@@ -392,7 +392,7 @@ class ProductListViewModelTest {
             .assertValueAt(0) {
                 it.asSuccess().data.products.map { it.product } == listOf(
                     product1,
-                    product2
+                    product2,
                 )
             }
 
@@ -409,8 +409,8 @@ class ProductListViewModelTest {
             repository.getProductByQuery(
                 any(),
                 argThat { it.pageIndex == 1 && it.filters.isEmpty() },
-                any()
-            )
+                any(),
+            ),
         )
             .willReturn(
                 Single.just(
@@ -420,16 +420,16 @@ class ProductListViewModelTest {
                         totalPageCount = 2,
                         products = listOf(product1),
                         filters = emptyList(),
-                        containsAlcohol = false
-                    )
-                )
+                        containsAlcohol = false,
+                    ),
+                ),
             )
         given(
             repository.getProductByQuery(
                 any(),
                 argThat { it.pageIndex == 2 && it.filters.isEmpty() },
-                any()
-            )
+                any(),
+            ),
         )
             .willReturn(Single.error<ProductList>(NetworkUnavailableException("For testing")))
             .willReturn(
@@ -440,9 +440,9 @@ class ProductListViewModelTest {
                         totalPageCount = 2,
                         products = listOf(product2),
                         filters = emptyList(),
-                        containsAlcohol = false
-                    )
-                )
+                        containsAlcohol = false,
+                    ),
+                ),
             )
         given(repository.getProductByQuery(any(), argThat { it.pageIndex > 2 }, any()))
             .willThrow(IllegalStateException("Should never ask for page > 2 in this test"))
@@ -463,7 +463,7 @@ class ProductListViewModelTest {
             .assertValueAt(5) {
                 it.asSuccess().data.products.map { it.product } == listOf(
                     product1,
-                    product2
+                    product2,
                 )
             }
 
@@ -483,31 +483,31 @@ private val store = Store(
         additionalAddress = "Le reperoux",
         postCode = "87290",
         latLon = LatLon(46.13396, 1.27541),
-        townLabel = "Chateauponsac"
+        townLabel = "Chateauponsac",
     ),
     services = listOf(
         Store.Service("bou", "Boucherie"),
         Store.Service("ess24", "Station service 24/24"),
         Store.Service("D", "Drive"),
-        Store.Service("D24", "Drive 24")
+        Store.Service("D24", "Drive 24"),
     ),
     contact = Store.Contact(
         tel = "0555765758",
         mail = "PDV50302@MOUSQUETAIRES.COM",
         fax = "0555765900",
-        web = null
+        web = null,
     ),
     distance = 22834,
     eCommerceServices = listOf(
         Store.ECommerceService(Store.AccessMode.DRIVE),
-        Store.ECommerceService(Store.AccessMode.DRIVE24)
+        Store.ECommerceService(Store.AccessMode.DRIVE24),
     ),
     openingDays = listOf(
         OpeningDay(MONDAY, mutableListOf(timeSlot("09:00", "20:00"))),
         OpeningDay(TUESDAY, mutableListOf(timeSlot("09:00", "20:00"))),
-        OpeningDay(WEDNESDAY, mutableListOf(timeSlot("09:00", "20:00")))
+        OpeningDay(WEDNESDAY, mutableListOf(timeSlot("09:00", "20:00"))),
     ),
-    exceptionalDates = null
+    exceptionalDates = null,
 )
 
 private val product = com.intermarche.moninter.ui.product.Data().domain.product
@@ -518,7 +518,7 @@ private val monoProductList: ProductList =
         totalPageCount = 1,
         products = listOf(product),
         filters = emptyList(),
-        containsAlcohol = false
+        containsAlcohol = false,
     )
 
 private fun timeSlot(start: String, end: String) =

@@ -18,12 +18,12 @@ import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
-import java.util.concurrent.TimeUnit
 import timber.log.Timber
+import java.util.concurrent.TimeUnit
 
 class MemoInputViewModelFactory(
     private val autoCompleteUseCase: AutoCompleteUseCase,
-    private val storesManager: UserStoresManager
+    private val storesManager: UserStoresManager,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return MemoInputViewModel(autoCompleteUseCase, storesManager) as T
@@ -32,7 +32,7 @@ class MemoInputViewModelFactory(
 
 class MemoInputViewModel(
     private val autoCompleteUseCase: AutoCompleteUseCase,
-    private val storesManager: UserStoresManager
+    private val storesManager: UserStoresManager,
 ) : ViewModel() {
     private var currentStoreId: String? = null
 
@@ -52,14 +52,14 @@ class MemoInputViewModel(
                 ?.let {
                     setDrawable(it)
                 }
-        }
+        },
     )
 
     init {
         compositeDisposable += currentTermsBehavior
             .debounce(
                 ProductSearchAutocompleteViewModel.debounceAutoComplete,
-                TimeUnit.MILLISECONDS
+                TimeUnit.MILLISECONDS,
             )
             .subscribe({ keyWord ->
                 if (keyWord.length > 2) {
@@ -72,7 +72,7 @@ class MemoInputViewModel(
                                 SearchSuggestionPropositionsViewHolder(
                                     suggestion = it,
                                     searchTerm = keyWord,
-                                    onChoose = ::onChooseProposition
+                                    onChoose = ::onChooseProposition,
                                 )
                             }
                         }
@@ -82,8 +82,8 @@ class MemoInputViewModel(
                             _state.postValue(
                                 State.Loading(
                                     _state.value?.suggestionsLoaded
-                                        ?: emptyList()
-                                )
+                                        ?: emptyList(),
+                                ),
                             )
                         }.subscribe({
                             _state.value = State.SuggestionsState(it)
@@ -91,7 +91,7 @@ class MemoInputViewModel(
                             Timber.e(it.toString())
                             _state.value = State.SuggestionsState(
                                 _state.value?.suggestionsLoaded
-                                    ?: emptyList()
+                                    ?: emptyList(),
                             )
                         })
                 }
@@ -134,15 +134,15 @@ class MemoInputViewModel(
 
     sealed class State(
         val isLoading: Boolean,
-        open val suggestionsLoaded: List<SearchSuggestionPropositionsViewHolder>
+        open val suggestionsLoaded: List<SearchSuggestionPropositionsViewHolder>,
     ) {
         data class Loading(
-            override val suggestionsLoaded: List<SearchSuggestionPropositionsViewHolder>
+            override val suggestionsLoaded: List<SearchSuggestionPropositionsViewHolder>,
         ) :
             State(isLoading = true, suggestionsLoaded = suggestionsLoaded)
 
         data class SuggestionsState(
-            override val suggestionsLoaded: List<SearchSuggestionPropositionsViewHolder>
+            override val suggestionsLoaded: List<SearchSuggestionPropositionsViewHolder>,
         ) :
             State(isLoading = false, suggestionsLoaded = suggestionsLoaded)
 

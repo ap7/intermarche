@@ -22,7 +22,7 @@ import timber.log.Timber
 
 class BilanConsoReportsFragmentViewModelFactory(
     private val reportsUseCase: ReportsUseCase,
-    private val storesManager: UserStoresManager
+    private val storesManager: UserStoresManager,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return BilanConsoReportsFragmentViewModel(reportsUseCase, storesManager) as T
@@ -31,7 +31,7 @@ class BilanConsoReportsFragmentViewModelFactory(
 
 class BilanConsoReportsFragmentViewModel(
     private val reportsUseCase: ReportsUseCase,
-    storesManager: UserStoresManager
+    storesManager: UserStoresManager,
 ) : BilanConsoBaseViewModel(reportsUseCase = reportsUseCase, storesManager = storesManager) {
 
     val ordersSorted = MutableLiveData<List<Pair<ScoreLevel, BilanConsoReportEntry>>>()
@@ -79,7 +79,7 @@ class BilanConsoReportsFragmentViewModel(
                             }
                         }, {
                             Timber.e(it)
-                        })
+                        }),
                 )
             } else {
                 prepareDetailList()
@@ -97,8 +97,8 @@ class BilanConsoReportsFragmentViewModel(
                     BilanConsoProductsScoreViewHolder(
                         it.second.totalQuantity,
                         it.first,
-                        false
-                    )
+                        false,
+                    ),
                 )
             }
         } else {

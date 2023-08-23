@@ -7,7 +7,6 @@ import com.intermarche.moninter.domain.product.Tracking
 import com.intermarche.moninter.domain.tools.analytics.partner.PartnerTrackingContextCollector
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
-import java.net.HttpURLConnection
 import okhttp3.Headers
 import okhttp3.HttpUrl
 import okhttp3.Interceptor
@@ -19,6 +18,7 @@ import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
+import java.net.HttpURLConnection
 
 @SuppressWarnings("LongParameterList")
 class ItmInterceptor(
@@ -28,7 +28,7 @@ class ItmInterceptor(
     private val onlinePreferences: OnlinePreferences,
     private val uniqueIdGenerator: UniqueIdGenerator,
     private val authorizationDomain: String,
-    private val partnerTrackingProvider: PartnerTrackingContextCollector
+    private val partnerTrackingProvider: PartnerTrackingContextCollector,
 ) : Interceptor {
 
     companion object {
@@ -53,7 +53,7 @@ class ItmInterceptor(
         // Get a first token from token provider
         val isApiAuthNotRequired = !baseRequest.url.toString().contains(
             authorizationDomain,
-            true
+            true,
         )
         if (isApiAuthNotRequired || !(tokenProvider.isAuthorized() || onlinePreferences.containsAccount())) {
             return chain.proceed(addHeaders(baseRequest, null))
@@ -61,15 +61,15 @@ class ItmInterceptor(
 
         val firstToken = tokenProvider.getRefreshToken(
             forceRefresh = false,
-            rcId = onlinePreferences.getAuthProfile()?.accountId
+            rcId = onlinePreferences.getAuthProfile()?.accountId,
         )
         if (firstToken == null) {
             reporter.reportException(
                 ITMConnectAccessTokenIsNull(
                     "rcId:${
-                    onlinePreferences.getAuthProfile()?.accountId
-                    } api:${chain.request().url}"
-                )
+                        onlinePreferences.getAuthProfile()?.accountId
+                    } api:${chain.request().url}",
+                ),
             )
             if (tokenProvider.hasInvalidTokens()) {
                 tokenProvider.signOut()
@@ -99,12 +99,12 @@ class ItmInterceptor(
             firstToken,
             ongoingRequest.url,
             firstResponse.code,
-            firstResponse.headers
+            firstResponse.headers,
         )
         val newToken = tokenProvider.getRefreshToken(
             forceRefresh = true,
             traceId = traceId,
-            rcId = onlinePreferences.getAuthProfile()?.accountId
+            rcId = onlinePreferences.getAuthProfile()?.accountId,
         )
         return newToken?.let {
             val newRequest = addHeaders(baseRequest, newToken)
@@ -117,7 +117,7 @@ class ItmInterceptor(
         firstToken: String,
         url: HttpUrl,
         code: Int,
-        headers: Headers
+        headers: Headers,
     ) {
         runCatching {
             val eventTime =
@@ -132,10 +132,12 @@ class ItmInterceptor(
     private fun addHeaders(request: Request, accessToken: String?): Request =
         request.newBuilder()
             .apply {
-                if (request.header(PLATFORM_HEADER) == null) addHeader(
-                    PLATFORM_HEADER,
-                    config.platformId
-                )
+                if (request.header(PLATFORM_HEADER) == null) {
+                    addHeader(
+                        PLATFORM_HEADER,
+                        config.platformId,
+                    )
+                }
                 addHeader(VERSION_HEADER, config.appVersion)
                 uniqueIdGenerator.getSessionId()?.let {
                     addHeader(SESSION_ID_HEADER, it)
@@ -167,7 +169,7 @@ class ItmInterceptor(
         abstract fun getRefreshToken(
             forceRefresh: Boolean,
             traceId: String? = null,
-            rcId: String? = null
+            rcId: String? = null,
         ): String?
 
         abstract fun isAuthorized(): Boolean

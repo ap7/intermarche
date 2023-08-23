@@ -21,7 +21,7 @@ import kotlinx.coroutines.withContext
 class MatchaRemoteConfigRepository(
     private val remoteConfigContract: RemoteConfigContract,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    private val scope: CoroutineScope = ProcessLifecycleOwner.get().lifecycle.coroutineScope
+    private val scope: CoroutineScope = ProcessLifecycleOwner.get().lifecycle.coroutineScope,
 ) {
     companion object {
         private const val MATCHA_REMOTE_CONFIG_KEY = "matcha"
@@ -43,7 +43,7 @@ class MatchaRemoteConfigRepository(
             .mapCatching { jsonString ->
                 GsonBuilder().create().fromJson<List<MatchaShelfItemJson>>(
                     jsonString,
-                    object : TypeToken<List<MatchaShelfItemJson>>() {}.type
+                    object : TypeToken<List<MatchaShelfItemJson>>() {}.type,
                 ).mapNotNull { it.mapItem() }
             }.getOrDefault(emptyList())
         matchaSelfConfiguration = MatchaShelfConfiguration(shelfList)

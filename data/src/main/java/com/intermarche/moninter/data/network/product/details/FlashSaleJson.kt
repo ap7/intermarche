@@ -4,7 +4,7 @@ import android.os.Parcelable
 import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.product.details.FlashSale
-import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE
+import com.intermarche.moninter.domain.product.details.FlashSaleType
 import com.intermarche.moninter.utils.now
 import kotlinx.parcelize.Parcelize
 import org.threeten.bp.ZoneId
@@ -18,7 +18,7 @@ data class FlashSaleJson(
     @SerializedName("heureFin", alternate = ["endTime"])
     val heureFin: String?,
     @SerializedName("type")
-    val type: TYPE_FLASH_SALE?
+    val type: FlashSaleType?,
 ) : Parcelable
 
 private fun timeToCalender(time: String): ZonedDateTime? {
@@ -37,7 +37,7 @@ private fun timeToCalender(time: String): ZonedDateTime? {
             mins,
             seconds,
             0,
-            ZoneId.systemDefault()
+            ZoneId.systemDefault(),
         )
     } catch (e: Throwable) {
         null
@@ -49,7 +49,7 @@ fun FlashSaleJson.toDomain(): FlashSale {
         FlashSale(
             startCalendar = ZonedDateTime.from(timeToCalender(heureDebut)),
             endCalendar = timeToCalender(heureFin),
-            type = type
+            type = type,
         )
     } else {
         FlashSale(startCalendar = now(), endCalendar = now().plusYears(200), type = type)

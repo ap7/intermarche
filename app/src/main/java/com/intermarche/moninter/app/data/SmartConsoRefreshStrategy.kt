@@ -12,7 +12,7 @@ import timber.log.Timber
 class SmartConsoRefreshStrategy(
     private val scPreferencesRepository: SmartConsoPreferencesRepository,
     private val scPreferencesQuestionnaireRepository: SmartConsoPreferencesQuestionnaireRepository,
-    val userProfile: UserProfile
+    val userProfile: UserProfile,
 ) : RxStartAppWorker() {
 
     override fun startupWork() {
@@ -25,7 +25,7 @@ class SmartConsoRefreshStrategy(
                         scPreferencesRepository.sendSmartConsoPreferencesResponse(
                             accountId = accountId,
                             questionnaireId = it.questionnaireId,
-                            questionnaireAnsweredValue = emptyList()
+                            questionnaireAnsweredValue = emptyList(),
                         )
                     }
                 }.subscribeOn(Schedulers.io())
@@ -33,7 +33,7 @@ class SmartConsoRefreshStrategy(
                         Timber.e(it.toString())
                     }, {
                         Timber.e(it)
-                    })
+                    }),
             )
         }
     }

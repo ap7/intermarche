@@ -11,17 +11,18 @@ object Data {
         product = productData.puProduct,
         quantityIncrementCount = 2,
         acceptsSubstitution = true,
-        isSynced = true
+        isSynced = true,
     )
 
     val cartSnapshot = CartSnapshot(
         lastSyncDate = now(),
         syncedItems = listOf(
             SnapshotItem("ean1", "privateData", true, 2, 100.0, comment = ""),
-            SnapshotItem("ean2", "privateData", true, 1, 75.0, comment = "")
+            SnapshotItem("ean2", "privateData", true, 1, 75.0, comment = ""),
         ),
-        price = 175.0, detailsPaniers = null,
-        acceptSubstitution = true
+        price = 175.0,
+        detailsPaniers = null,
+        acceptSubstitution = true,
     )
 
     val item = com.intermarche.moninter.domain.product.Data().puProduct.copy(idProduit = "ean3")
@@ -37,7 +38,7 @@ object Data {
         itemsCount = 1,
         animations = emptyList(),
         collectors = emptyList(),
-        conflict = mock()
+        conflict = mock(),
     )
 
     val cartEvent = with(productData.puProduct) {
@@ -57,7 +58,7 @@ object Data {
             itemParentId = itemParentId,
             catalog = CatalogType.PDV,
             sellerId = ITM_SELLER_ID,
-            lastQuantity = 1
+            lastQuantity = 1,
         )
     }
 }

@@ -5,11 +5,11 @@ import io.reactivex.Single
 interface DynamicUiRepository {
     fun getCategoryDynamicUi(
         categoryId: String,
-        dynamicUiType: DYNAMIC_UI_TYPE
+        dynamicUiType: DynamicUiType,
     ): Single<DynamicUiItem>
 }
 
-enum class DYNAMIC_UI_TYPE {
+enum class DynamicUiType {
     HOME, RAYON
 }
 

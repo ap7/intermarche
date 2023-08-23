@@ -38,7 +38,7 @@ class TagDebugActivity : BaseActivity(layoutId = R.layout.activity_tag_debug) {
                 it?.let {
                     setTitleInToolbar(it)
                 } ?: run { setTitleInToolbar(getString(R.string.analytics_debug_title)) }
-            }
+            },
         )
 
         setTitleInToolbar(getString(R.string.analytics_debug_title))

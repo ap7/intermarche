@@ -6,7 +6,7 @@ interface ShopAnimationsRepository {
 
     fun getHomeShopAnimations(
         idStore: String,
-        forceLoad: Boolean = false
+        forceLoad: Boolean = false,
     ): Single<List<ShopAnimation>>
 
     fun getOrderRecapAnimations(orderId: String): Single<List<ShopAnimation>>

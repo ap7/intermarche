@@ -16,8 +16,8 @@ fun LocalDate.formatTodayTomorrowDate(resources: AndroidResources): String {
             today + 1 -> resources.getString(R.string.delivery_card_timeslots_date_tomorrow)
             else -> format(
                 DateTimeFormatter.ofPattern(
-                    resources.getString(R.string.delivery_card_timeslots_date_formatter)
-                )
+                    resources.getString(R.string.delivery_card_timeslots_date_formatter),
+                ),
             )
         }
     } catch (e: Exception) {
@@ -30,8 +30,8 @@ fun ZonedDateTime.formatTime(resources: AndroidResources): String {
     return try {
         format(
             DateTimeFormatter.ofPattern(
-                resources.getString(R.string.delivery_card_timeslots_time_formatter)
-            )
+                resources.getString(R.string.delivery_card_timeslots_time_formatter),
+            ),
         )
     } catch (e: Exception) {
         toLocalTime().toString()
@@ -43,8 +43,8 @@ fun ZonedDateTime.formatTimeStandalone(resources: AndroidResources): String {
     return try {
         format(
             DateTimeFormatter.ofPattern(
-                resources.getString(R.string.time_standalone_formatter)
-            )
+                resources.getString(R.string.time_standalone_formatter),
+            ),
         )
     } catch (e: Exception) {
         toLocalTime().toString()
@@ -56,8 +56,8 @@ fun ZonedDateTime.formatDateTimeWeekDay(resources: AndroidResources): String {
     return try {
         format(
             DateTimeFormatter.ofPattern(
-                resources.getString(R.string.timeslots_drive24_datetime_formatter)
-            )
+                resources.getString(R.string.timeslots_drive24_datetime_formatter),
+            ),
         )
     } catch (e: Exception) {
         toString()

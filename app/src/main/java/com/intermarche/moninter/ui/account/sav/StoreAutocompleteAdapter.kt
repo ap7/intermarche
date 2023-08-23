@@ -10,7 +10,7 @@ import android.widget.TextView
 
 class StoreAutocompleteAdapter(
     context: Context,
-    private val viewResourceId: Int
+    private val viewResourceId: Int,
 ) :
     ArrayAdapter<String>(context, viewResourceId, arrayListOf()) {
 

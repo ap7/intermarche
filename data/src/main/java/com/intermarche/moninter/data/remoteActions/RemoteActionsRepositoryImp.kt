@@ -23,8 +23,8 @@ class RemoteActionsRepositoryImp(val remoteConfigContract: RemoteConfigContract)
                     Optional(
                         RemoteActions(
                             restData = actionJson.restData,
-                            logout = actionJson.logout
-                        )
+                            logout = actionJson.logout,
+                        ),
                     )
                 } else {
                     empty()

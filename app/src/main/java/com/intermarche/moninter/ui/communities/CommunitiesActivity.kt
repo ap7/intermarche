@@ -46,7 +46,7 @@ class CommunitiesActivity :
 
         fun createIntent(
             source: Context,
-            budget: Boolean
+            budget: Boolean,
         ) = source.intentFor<CommunitiesActivity>().apply {
             putExtra(BUDGET_ONLY_COMMUNITY, budget)
         }
@@ -57,7 +57,7 @@ class CommunitiesActivity :
     private val viewModel by viewModels<CommunitiesViewModel> { viewModelFactory }
 
     private val startForResult = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
+        ActivityResultContracts.StartActivityForResult(),
     ) { result: ActivityResult ->
         if (result.resultCode == COMMUNITIES_CANCELLATION_SUCCESS_CODE) {
             val wording = when (result.data?.getStringExtra(KEY_TYPE_SUBSCRIPTION)) {
@@ -107,7 +107,8 @@ class CommunitiesActivity :
                 goTo(LoyaltyTosActivity.createIntent(this, true))
             }
             is CommunitiesAction.Update,
-            is CommunitiesAction.Extend -> {
+            is CommunitiesAction.Extend,
+            -> {
                 val intent = when (it.type) {
                     CommunityType.BIG_FAMILY -> {
                         val status = viewModel.getCommunityStatus(CommunityType.BIG_FAMILY)
@@ -116,25 +117,28 @@ class CommunitiesActivity :
                             CommunityFamilyAttachmentActivity.createIntent(
                                 this,
                                 viewModel.getFamilyChildren(),
-                                viewModel.getApiTypeFromCommunityType(CommunityType.BIG_FAMILY)
+                                viewModel.getApiTypeFromCommunityType(CommunityType.BIG_FAMILY),
                             )
                         } else {
                             CommunityFamilyActivity.createIntent(
                                 this,
                                 viewModel.getCommunityStatus(CommunityType.BIG_FAMILY),
                                 viewModel.getApiTypeFromCommunityType(CommunityType.BIG_FAMILY),
-                                viewModel.getFamilyChildren()
+                                viewModel.getFamilyChildren(),
                             )
                         }
                     }
                     CommunityType.BABY -> {
-                        val babyInfos = if (it is CommunitiesAction.Update)
-                            viewModel.getBabyInfos() else null
+                        val babyInfos = if (it is CommunitiesAction.Update) {
+                            viewModel.getBabyInfos()
+                        } else {
+                            null
+                        }
                         CommunityBabyActivity.createIntent(
                             this,
                             viewModel.getCommunityStatus(CommunityType.BABY),
                             viewModel.getApiTypeFromCommunityType(CommunityType.BABY),
-                            babyInfos
+                            babyInfos,
                         )
                     }
                     CommunityType.LIMITED_BUDGET -> {
@@ -163,13 +167,13 @@ class CommunitiesActivity :
                 }
                 tagManager.tagEvent(
                     getString(R.string.interaction_communities_products),
-                    trackingInteraction
+                    trackingInteraction,
                 )
                 goTo(
                     ShopActivity.createIntent(
                         this,
-                        idShop
-                    )
+                        idShop,
+                    ),
                 )
             }
             is CommunitiesAction.Subscribe -> {
@@ -178,34 +182,34 @@ class CommunitiesActivity :
                     CommunityType.BIG_FAMILY -> {
                         tagManager.tagEvent(
                             getString(R.string.interaction_communities_subscribe),
-                            COMMUNITIES_INTERACTION_FAMILY
+                            COMMUNITIES_INTERACTION_FAMILY,
                         )
                         CommunityFamilyActivity.createIntent(
                             this,
                             CommunityStatus.INCONNU,
-                            CommunityStatusType.REGISTRATION
+                            CommunityStatusType.REGISTRATION,
                         )
                     }
                     CommunityType.BABY -> {
                         tagManager.tagEvent(
                             getString(R.string.interaction_communities_subscribe),
-                            COMMUNITIES_INTERACTION_BABY
+                            COMMUNITIES_INTERACTION_BABY,
                         )
                         CommunityBabyActivity.createIntent(
                             this,
                             CommunityStatus.INCONNU,
-                            CommunityStatusType.REGISTRATION
+                            CommunityStatusType.REGISTRATION,
                         )
                     }
                     CommunityType.LIMITED_BUDGET -> {
                         tagManager.tagEvent(
                             getString(R.string.interaction_communities_subscribe),
-                            COMMUNITIES_INTERACTION_BUDGET
+                            COMMUNITIES_INTERACTION_BUDGET,
                         )
                         CommunityBudgetActivity.createIntent(
                             this,
                             CommunityStatus.INCONNU,
-                            CommunityStatusType.REGISTRATION
+                            CommunityStatusType.REGISTRATION,
                         )
                     }
                 }
@@ -226,14 +230,14 @@ class CommunitiesActivity :
     private fun trackStartOver(action: CommunitiesAction) {
         tagManager.tagEvent(
             getString(R.string.interaction_communities_restart),
-            getTrackingValueFromType(action)
+            getTrackingValueFromType(action),
         )
     }
 
     private fun trackUpdateAttachment(action: CommunitiesAction) {
         tagManager.tagEvent(
             getString(R.string.interaction_communities_renew),
-            getTrackingValueFromType(action)
+            getTrackingValueFromType(action),
         )
     }
 }

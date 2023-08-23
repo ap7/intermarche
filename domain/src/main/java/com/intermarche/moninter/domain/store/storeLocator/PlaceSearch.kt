@@ -18,7 +18,7 @@ interface PlaceSearch {
         CITIES,
         ESTABLISHMENT,
         GEOCODE,
-        REGIONS
+        REGIONS,
     }
 
     @Keep
@@ -26,7 +26,7 @@ interface PlaceSearch {
         val placeId: String,
         val fullText: CharSequence,
         val primaryText: CharSequence,
-        val secondaryText: CharSequence
+        val secondaryText: CharSequence,
     )
 
     @Keep
@@ -36,7 +36,7 @@ interface PlaceSearch {
         val zipCode: String? = null,
         val city: String? = null,
         val latLon: LatLon?,
-        val countryCode: String? = null
+        val countryCode: String? = null,
     ) {
         fun hasValidZipCodeAndCity(): Boolean = !(zipCode.isNullOrBlank() || city.isNullOrBlank())
     }
@@ -50,14 +50,14 @@ interface PlaceSearch {
         query: String,
         bounds: LatLonBounds,
         country: String?,
-        filter: TypeFilter? = null
+        filter: TypeFilter? = null,
     ): Observable<List<AutocompletePrediction>>
 
     suspend fun autocomplete(
         query: String,
         bounds: LatLonBounds,
         country: String?,
-        filter: TypeFilter? = null
+        filter: TypeFilter? = null,
     ): List<AutocompletePrediction>
 
     fun getPlaceByTextMaybe(text: String): Maybe<Address> = Maybe.fromCallable {

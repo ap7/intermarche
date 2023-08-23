@@ -40,7 +40,7 @@ class OrderDetailActivityResultContract :
                 intent.hasExtra(EXTRA_SYNC_CART_RESULT) -> SynchroniseCart
                 intent.hasExtra(EXTRA_ORDER_CANCELED_RESULT) ->
                     intent.parcelable<OrderType>(
-                        EXTRA_ORDER_CANCELED_RESULT
+                        EXTRA_ORDER_CANCELED_RESULT,
                     )?.let {
                         ActionFromOrderDetailResult.OrderCanceled(it)
                     }

@@ -37,9 +37,9 @@ class RestPasswordRepositoryImpTest {
                         "\t\t\"code\": \"EMAIL_NOT_FOUND\"\n" +
                         "\t}]\n" +
                         "}",
-                    throwable = Throwable()
-                )
-            )
+                    throwable = Throwable(),
+                ),
+            ),
         )
         restPasswordRepositoryImp.resetPasswordRequest("email").test()
             .assertNoErrors()
@@ -56,9 +56,9 @@ class RestPasswordRepositoryImpTest {
                         "\t\t\"code\": \"USER_NOT_ACTIVATED\"\n" +
                         "\t}]\n" +
                         "}",
-                    throwable = Throwable()
-                )
-            )
+                    throwable = Throwable(),
+                ),
+            ),
         )
         restPasswordRepositoryImp.resetPasswordRequest("email").test()
             .assertError {
@@ -72,9 +72,9 @@ class RestPasswordRepositoryImpTest {
             api.requestNewPassword(
                 NewPasswordRequestJson(
                     password = "password",
-                    token = "token"
-                )
-            )
+                    token = "token",
+                ),
+            ),
         ).willReturn(
             Completable.error(
                 BadRequestException(
@@ -84,9 +84,9 @@ class RestPasswordRepositoryImpTest {
                         "\t\t\"code\": \"TOKEN_NOT_VALID\"\n" +
                         "\t}]\n" +
                         "}",
-                    throwable = Throwable()
-                )
-            )
+                    throwable = Throwable(),
+                ),
+            ),
         )
         restPasswordRepositoryImp.setNewPassword("token", password = "password").test()
             .assertError {

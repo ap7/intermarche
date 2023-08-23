@@ -10,7 +10,7 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.firebase.crashlytics.FirebaseCrashlytics
-import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
+import com.intermarche.moninter.analytics.trackers.google.CheckoutStep
 import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -41,8 +41,6 @@ import com.intermarche.moninter.utils.ZONE_ID_UTC
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.nullIfEmpty
 import com.intermarche.moninter.utils.toDate
-import java.security.MessageDigest
-import java.util.Collections
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -59,6 +57,8 @@ import kotlinx.coroutines.rx2.asFlow
 import kotlinx.coroutines.withContext
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
+import java.security.MessageDigest
+import java.util.Collections
 
 class TagContext(
     private val productCategoryRepository: ProductCategoryRepository,
@@ -68,7 +68,7 @@ class TagContext(
     private val userStoresManager: UserStoresManager,
     private val fetchDataLayerUseCase: FetchDataLayerUseCase,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    private val lifecycleOwner: LifecycleOwner = ProcessLifecycleOwner.get()
+    private val lifecycleOwner: LifecycleOwner = ProcessLifecycleOwner.get(),
 ) : DefaultLifecycleObserver {
 
     private var isDataLayerFetchingOngoing = false
@@ -109,7 +109,7 @@ class TagContext(
                     .combine(
                         userStoresManager.observeStoreStatus().asFlow()
                             .map { if (it is StorePresent) it.store else null }
-                            .filterNotNull().distinctUntilChanged()
+                            .filterNotNull().distinctUntilChanged(),
                     ) { accountId, store ->
                         dataLayer = null
                         isDataLayerFetchingOngoing = true
@@ -118,7 +118,7 @@ class TagContext(
                         fetchDataLayerUseCase.execute(
                             store,
                             accountId,
-                            account
+                            account,
                         )
                     }.flowOn(backgroundDispatcher)
                     .collectLatest {
@@ -214,7 +214,7 @@ class TagContext(
         screensVariables[PRODUCT_NAME_KEY] = product.label.toSlugify()
         screensVariables[PRODUCT_BRAND_KEY] = product.brand?.toSlugify() ?: ""
         screensVariables[PRODUCT_TYPE_KEY] =
-            if (product.marketPlace != null) MARKETPLACE else ADD_TO_CART_FROM.CLASSIC
+            if (product.marketPlace != null) MARKETPLACE else AddToCartFrom.CLASSIC
         screensVariables[PRODUCT_CATEGORY_KEY] = product.universeId.toString().toSlugify()
         screensVariables[PRODUCT_sub_CATEGORY_KEY] = product.shelveId.toString().toSlugify()
         screensVariables[PRODUCT_sub_sub_CATEGORY_KEY] = product.familyId.toString().toSlugify()
@@ -274,7 +274,7 @@ class TagContext(
         screensVariables[BASKET_TYPE_KEY] = basketType.value
     }
 
-    fun updateCheckoutStep(step: CHECKOUT_STEP) {
+    fun updateCheckoutStep(step: CheckoutStep) {
         screensVariables[CHECKOUT_STEP_KEY] = step.step
     }
 
@@ -365,7 +365,7 @@ class TagContext(
 
     fun updateStoreSelectedSlotDeliveryPartners(
         deliveryPartners: List<ServiceProviderMetaData>? = null,
-        deliveryPartnersInTimeslot: List<ServiceProvider>? = null
+        deliveryPartnersInTimeslot: List<ServiceProvider>? = null,
     ) {
         val partnersInSlot = deliveryPartnersInTimeslot?.map { it.id }
         screensVariables[STORE_TIMESLOT_DELIVERY_PARTNER_KEY] = deliveryPartners?.filter {
@@ -400,14 +400,14 @@ class TagContext(
             pageFilterValue.add(
                 "marques$GA_SEPARTOR" + brands.joinToString(GA_SEPARTOR) { brand ->
                     brand.toSlugify()
-                }
+                },
             )
         }
         if (universes.isNotEmpty()) {
             pageFilterValue.add(
                 "rayons$GA_SEPARTOR" + universes.joinToString(GA_SEPARTOR) { universe ->
                     universe.name.toSlugify()
-                }
+                },
             )
         }
 
@@ -433,21 +433,31 @@ class TagContext(
     }
 
     fun updateBoutiquePageName(pageName: String?) {
-        if (pageName != null) screensVariables[PAGE_BOUTIQUE_NAME_KEY] = pageName else {
+        if (pageName != null) {
+            screensVariables[PAGE_BOUTIQUE_NAME_KEY] = pageName
+        } else {
             screensVariables.remove(PAGE_BOUTIQUE_NAME_KEY)
         }
     }
 
     fun updateBoutiquePageCategory(categoryName: String?) {
-        if (categoryName != null) screensVariables[PAGE_BOUTIQUE_CATEGORY_NAME_KEY] =
-            categoryName else screensVariables.remove(PAGE_BOUTIQUE_CATEGORY_NAME_KEY)
+        if (categoryName != null) {
+            screensVariables[PAGE_BOUTIQUE_CATEGORY_NAME_KEY] =
+                categoryName
+        } else {
+            screensVariables.remove(PAGE_BOUTIQUE_CATEGORY_NAME_KEY)
+        }
     }
 
     fun updateBoutiquePageId(id: String?) {
-        if (id != null) screensVariables[PAGE_BOUTIQUE_ID_KEY] =
-            id else screensVariables.remove(
-            PAGE_BOUTIQUE_ID_KEY
-        )
+        if (id != null) {
+            screensVariables[PAGE_BOUTIQUE_ID_KEY] =
+                id
+        } else {
+            screensVariables.remove(
+                PAGE_BOUTIQUE_ID_KEY,
+            )
+        }
     }
 
     fun getUniversName() = screensVariables[PAGE_CATEGORY_KEY]

@@ -60,31 +60,31 @@ fun InstantGameContainer(
     uiState: InstantGameThemeUiState,
     gameUiState: InstantGameUiState,
     listener: (InstantGameAction) -> Unit,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     val color = if (uiState.error) gamesError else uiState.colorCode
     Box(
         modifier = Modifier
             .background(color)
-            .fillMaxSize()
+            .fillMaxSize(),
     ) {
         uiState.backgroundUrl?.let {
             LoadImage(
                 imageUrl = it,
                 imageOptions = ImageLoadingOptions(contentScale = ContentScale.Crop),
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
             )
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(gamesBackgroundShade)
+                    .background(gamesBackgroundShade),
             )
         } ?: kotlin.run {
             Image(
                 painterResource(id = R.drawable.img_bg_games),
                 null,
                 contentScale = ContentScale.FillBounds,
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
             )
         }
         when {
@@ -96,7 +96,7 @@ fun InstantGameContainer(
                 InstantGameErrorCard(
                     Modifier
                         .align(Alignment.Center)
-                        .padding(16.dp)
+                        .padding(16.dp),
                 )
             }
 
@@ -107,21 +107,25 @@ fun InstantGameContainer(
                     bottomBar = {
                         when (gameUiState.type) {
                             InstantGameType.CARD,
-                            InstantGameType.INPUT -> InstantGameRules(listener)
+                            InstantGameType.INPUT,
+                            -> InstantGameRules(listener)
 
                             InstantGameType.REWARD ->
-                                if (gameUiState.hasCard) InstantGameHowToPlay(listener)
-                                else InstantGamePlayAgain(listener)
+                                if (gameUiState.hasCard) {
+                                    InstantGameHowToPlay(listener)
+                                } else {
+                                    InstantGamePlayAgain(listener)
+                                }
 
                             InstantGameType.CARD_CREATED -> {}
                         }
                     },
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.fillMaxSize(),
                 ) {
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            .padding(it)
+                            .padding(it),
                     ) {
                         content()
                     }
@@ -135,14 +139,14 @@ fun InstantGameContainer(
 fun InstantGameRewardContainer(
     uiState: InstantGameThemeUiState,
     listener: (InstantGameAction) -> Unit = {},
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     Column(
         verticalArrangement = Arrangement.SpaceEvenly,
         modifier = Modifier
             .fillMaxSize()
             .padding(horizontal = 24.dp)
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(rememberScrollState()),
     ) {
         InstantGameRewardText(uiState)
         uiState.logoUrl?.let {
@@ -150,20 +154,20 @@ fun InstantGameRewardContainer(
                 imageUrl = it,
                 modifier = Modifier
                     .size(80.dp)
-                    .align(Alignment.CenterHorizontally)
+                    .align(Alignment.CenterHorizontally),
             )
         } ?: kotlin.run {
             Image(
                 painterResource(id = R.drawable.img_games_stars),
                 null,
-                modifier = Modifier.align(Alignment.CenterHorizontally)
+                modifier = Modifier.align(Alignment.CenterHorizontally),
             )
         }
         TextSubtitle(
             uiState.dateFormatted,
             textAlign = TextAlign.Center,
             color = ItmColors.white,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         )
         Spacer(modifier = Modifier.height(4.dp))
         InstantGameHowToPlay(listener)
@@ -179,7 +183,7 @@ fun InstantGameHowToPlay(listener: (InstantGameAction) -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 8.dp)
-            .clickable { listener.invoke(InstantGameAction.HowToPlay) }
+            .clickable { listener.invoke(InstantGameAction.HowToPlay) },
     ) {
         Icon(
             painterResource(id = R.drawable.ic_community_infos),
@@ -187,7 +191,7 @@ fun InstantGameHowToPlay(listener: (InstantGameAction) -> Unit) {
             tint = ItmColors.white,
             modifier = Modifier
                 .size(32.dp)
-                .padding(end = 16.dp)
+                .padding(end = 16.dp),
         )
         TextSubtitle(
             labelRes = R.string.games_instant_how_to_play,
@@ -205,7 +209,7 @@ fun InstantGameRules(listener: (InstantGameAction) -> Unit, modifier: Modifier =
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 8.dp)
-            .clickable { listener.invoke(InstantGameAction.Rules) }
+            .clickable { listener.invoke(InstantGameAction.Rules) },
     ) {
         TextContentSR(
             labelRes = R.string.games_instant_how_to_play_rules,
@@ -226,7 +230,7 @@ fun InstantGamePlayAgain(listener: (InstantGameAction) -> Unit) {
             .fillMaxWidth()
             .clickable {
                 listener.invoke(InstantGameAction.ResetStep)
-            }
+            },
     )
 }
 
@@ -235,7 +239,7 @@ fun InstantGameRewardText(uiState: InstantGameThemeUiState) {
     Column(
         verticalArrangement = Arrangement.spacedBy(4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
     ) {
         Spacer(modifier = Modifier.height(8.dp))
         uiState.prefix?.takeIf { it.isNotBlank() }?.let { GameTextSubtitle(it) }
@@ -248,28 +252,28 @@ fun InstantGameRewardText(uiState: InstantGameThemeUiState) {
 fun InstantGameErrorCard(modifier: Modifier = Modifier) {
     ItmCard(
         modifier = modifier.padding(8.dp),
-        withElevation = true
+        withElevation = true,
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(24.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 40.dp)
+                .padding(horizontal = 16.dp, vertical = 40.dp),
         ) {
             Icon(
                 painterResource(id = R.drawable.ic_warning_games),
                 contentDescription = null,
                 tint = ItmColors.grey700,
-                modifier = Modifier.size(48.dp)
+                modifier = Modifier.size(48.dp),
             )
             TextContentMB(
                 labelRes = R.string.games_instant_error_title,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
             TextContentMR(
                 labelRes = R.string.games_instant_error_desc,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
         }
     }
@@ -282,23 +286,23 @@ fun InstantGameErrorNoCard(modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.spacedBy(24.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 24.dp, vertical = 48.dp)
+            .padding(horizontal = 24.dp, vertical = 48.dp),
     ) {
         Icon(
             painterResource(id = R.drawable.ic_warning_games),
             contentDescription = null,
             tint = ItmColors.white,
-            modifier = Modifier.size(48.dp)
+            modifier = Modifier.size(48.dp),
         )
         TextContentLB(
             labelRes = R.string.games_instant_error_title,
             textAlign = TextAlign.Center,
-            color = ItmColors.white
+            color = ItmColors.white,
         )
         TextContentMSB(
             labelRes = R.string.games_instant_error_desc,
             textAlign = TextAlign.Center,
-            color = ItmColors.white
+            color = ItmColors.white,
         )
     }
 }
@@ -317,23 +321,26 @@ fun InstantGameButtonPlay(
         Box(
             modifier = Modifier.clickable {
                 if (enabled) listener.invoke()
-            }
+            },
         ) {
             Image(
                 painterResource(id = R.drawable.img_games_button_play_bg),
                 contentScale = ContentScale.FillWidth,
                 contentDescription = null,
                 colorFilter = ColorFilter.tint(if (enabled) uiState.colorCode else ItmColors.grey300),
-                modifier = modifier
+                modifier = modifier,
             )
             Image(
                 painterResource(
-                    id = if (enabled) R.drawable.img_games_button_play
-                    else R.drawable.img_games_button_play_disabled
+                    id = if (enabled) {
+                        R.drawable.img_games_button_play
+                    } else {
+                        R.drawable.img_games_button_play_disabled
+                    },
                 ),
                 contentScale = ContentScale.FillWidth,
                 contentDescription = null,
-                modifier = modifier
+                modifier = modifier,
             )
         }
     }
@@ -356,14 +363,14 @@ fun InstantGameRegularButton(
         colors = ButtonDefaults.buttonColors(
             containerColor = uiState.colorCode,
             disabledContainerColor = ItmColors.outline,
-            disabledContentColor = ItmColors.grey700
+            disabledContentColor = ItmColors.grey700,
         ),
-        modifier = modifier
+        modifier = modifier,
     ) {
         TextContentLB(
             labelRes = wordingRes,
             color = ItmColors.white,
-            modifier = Modifier
+            modifier = Modifier,
         )
     }
 }

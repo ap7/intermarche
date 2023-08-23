@@ -23,7 +23,7 @@ class AccountCredentialInfosViewModel(
     private val userProfile: UserProfile,
     private val accountIdentityUseCases: AccountIdentityUseCases,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     companion object {
@@ -63,20 +63,20 @@ class AccountCredentialInfosViewModel(
                 title = R.string.account_creadential_infos_email_title,
                 description = email,
                 actionLabel = R.string.account_creadential_infos_email_cta_label,
-                actionType = AccountCredentialInfosAction.NavigateToChangeMail
+                actionType = AccountCredentialInfosAction.NavigateToChangeMail,
             ),
             if (showPassword) {
                 AccountCredentialItem(
                     title = R.string.account_creadential_infos_password_title,
                     description = PASSWORD_MASK_CHAR.repeat(
-                        PASSWORD_HINT_SIZE
+                        PASSWORD_HINT_SIZE,
                     ),
                     actionLabel = R.string.account_creadential_infos_password_cta_label,
-                    actionType = AccountCredentialInfosAction.NavigateToChangePassword
+                    actionType = AccountCredentialInfosAction.NavigateToChangePassword,
                 )
             } else {
                 null
-            }
+            },
         ).toState()
         _uiState.value = state
     }
@@ -85,13 +85,13 @@ class AccountCredentialInfosViewModel(
 @Suppress("UNCHECKED_CAST")
 class AccountCredentialInfosViewModelFactory(
     private val userProfile: UserProfile,
-    private val accountIdentityUseCases: AccountIdentityUseCases
+    private val accountIdentityUseCases: AccountIdentityUseCases,
 ) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return AccountCredentialInfosViewModel(
             userProfile,
-            accountIdentityUseCases
+            accountIdentityUseCases,
         ) as T
     }
 }

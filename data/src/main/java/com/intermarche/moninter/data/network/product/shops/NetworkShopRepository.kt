@@ -21,7 +21,7 @@ class NetworkShopRepository(
     private val homeShopsCache: Cache<HomeShops>,
     private val shopCache: Cache<Shop>,
     private val galleryCache: Cache<Gallery>,
-    private val scoreLevelsRepository: ScoreLevelsRepository
+    private val scoreLevelsRepository: ScoreLevelsRepository,
 ) : ShopRepository {
 
     override fun getHomeShops(storeId: String, forceLoad: Boolean): Single<HomeShops> {
@@ -47,7 +47,7 @@ class NetworkShopRepository(
         shopId: String,
         imageUrl: String?,
         forceLoad: Boolean,
-        catalogType: List<CatalogType>
+        catalogType: List<CatalogType>,
     ): Single<Shop> {
         val cacheKey = "$storeId:$shopId"
 
@@ -60,7 +60,7 @@ class NetworkShopRepository(
             productApi.shop(
                 storeId = storeId,
                 shopId = shopId,
-                body = Query(catalogType = catalogType).toJson()
+                body = Query(catalogType = catalogType).toJson(),
             )
                 .map { it.toShop(imageUrl, scoreLevels = scoreLevels) }
                 .doOnSuccess { shopCache.put(cacheKey, it) }
@@ -70,7 +70,7 @@ class NetworkShopRepository(
     override fun getProductByQuery(
         storeId: String,
         query: Query,
-        withCache: Boolean
+        withCache: Boolean,
     ): Single<ProductList> {
         return scoreLevelsRepository.getScoreLevels()
             .flatMap { scoreLevels ->
@@ -78,27 +78,30 @@ class NetworkShopRepository(
                     storeId = storeId,
                     shopId = query.shopCategory!!.shopId,
                     categoryId = query.shopCategory!!.categoryId,
-                    body = query.toJson()
+                    body = query.toJson(),
                 )
                     .map { category ->
                         // Si un/des filtre/s brand est/sont selectionné/s on ne prend pour total que la somme des productcounts du/des filtre/s selectionné/s
-                        if (query.filters.isNotEmpty() && query.filters.any { filter -> filter.type.toJson() == FILTER_TYPE_BRAND })
+                        if (query.filters.isNotEmpty() && query.filters.any { filter -> filter.type.toJson() == FILTER_TYPE_BRAND }) {
                             category.toProductList(
                                 newTotalCountProduct = category.filters?.filter { filter ->
                                     filter.type == FILTER_TYPE_BRAND && query.filters.map { it.toJson() }
                                         .any { it.isEqualsTo(filter) }
                                 }?.sumOf { filter -> filter.productCount }
                                     ?: 0,
-                                currentPage = query.pageIndex, scoreLevels = scoreLevels
+                                currentPage = query.pageIndex,
+                                scoreLevels = scoreLevels,
                             )
-                        else
-                        // Compute total count of product based on total of each filter product count in type "BRAND" (type ==1)
+                        } else {
+                            // Compute total count of product based on total of each filter product count in type "BRAND" (type ==1)
                             category.toProductList(
                                 newTotalCountProduct = category.filters?.filter { filter -> filter.type == FILTER_TYPE_BRAND }
                                     ?.sumOf { filter -> filter.productCount }
                                     ?: 0,
-                                currentPage = query.pageIndex, scoreLevels = scoreLevels
+                                currentPage = query.pageIndex,
+                                scoreLevels = scoreLevels,
                             )
+                        }
                     }
             }
     }
@@ -106,25 +109,30 @@ class NetworkShopRepository(
     override fun getShopGallery(
         storeId: String,
         galleryType: String,
-        forceLoad: Boolean
+        forceLoad: Boolean,
     ): Single<Gallery> {
         val cacheName = "$storeId$galleryType"
         val cache = if (forceLoad) null else galleryCache.get(cacheName)
 
-        return if (cache != null) Single.just(cache)
-        else productApi.shopGallery(storeId, galleryType)
-            .map { it.toGallery() }
-            .doOnSuccess { galleryCache.put(cacheName, it) }
-            .onErrorResumeNext { t ->
-                galleryCache.get(cacheName)?.let { cache -> Single.just(cache) }
-                    ?: Single.error(t)
-            }
+        return if (cache != null) {
+            Single.just(cache)
+        } else {
+            productApi.shopGallery(storeId, galleryType)
+                .map { it.toGallery() }
+                .doOnSuccess { galleryCache.put(cacheName, it) }
+                .onErrorResumeNext { t ->
+                    galleryCache.get(cacheName)?.let { cache -> Single.just(cache) }
+                        ?: Single.error(t)
+                }
+        }
     }
 
     override fun getShopGalleries(storeId: String, forceLoad: Boolean): Single<HomeGalleries> {
         val cachePromoName = "$storeId${PROMOTIONS.name}"
         val cacheHomeName = "$storeId${HOME.name}"
-        val cache = if (forceLoad) null else {
+        val cache = if (forceLoad) {
+            null
+        } else {
             val promoCache = galleryCache.get(cachePromoName)
             val homeCache = galleryCache.get(cacheHomeName)
             if (promoCache == null || homeCache == null) {
@@ -132,34 +140,37 @@ class NetworkShopRepository(
             } else {
                 HomeGalleries(
                     promoGallery = promoCache,
-                    homeGallery = homeCache
+                    homeGallery = homeCache,
                 )
             }
         }
 
-        return if (cache != null) Single.just(cache)
-        else productApi.shopGalleries(storeId)
-            .map { it.toGalleries() }
-            .doOnSuccess {
-                it.promoGallery?.let { galleryCache.put(cachePromoName, it) }
-                    ?: galleryCache.drop(cachePromoName)
-                it.homeGallery?.let { galleryCache.put(cacheHomeName, it) }
-                    ?: galleryCache.drop(cacheHomeName)
-            }
-            .onErrorResumeNext { t ->
-                val promoCache = galleryCache.get(cachePromoName)
-                val homeCache = galleryCache.get(cacheHomeName)
-                if (promoCache == null && homeCache == null) {
-                    Single.error(t)
-                } else {
-                    Single.just(
-                        HomeGalleries(
-                            promoGallery = promoCache,
-                            homeGallery = homeCache
-                        )
-                    )
+        return if (cache != null) {
+            Single.just(cache)
+        } else {
+            productApi.shopGalleries(storeId)
+                .map { it.toGalleries() }
+                .doOnSuccess {
+                    it.promoGallery?.let { galleryCache.put(cachePromoName, it) }
+                        ?: galleryCache.drop(cachePromoName)
+                    it.homeGallery?.let { galleryCache.put(cacheHomeName, it) }
+                        ?: galleryCache.drop(cacheHomeName)
                 }
-            }
+                .onErrorResumeNext { t ->
+                    val promoCache = galleryCache.get(cachePromoName)
+                    val homeCache = galleryCache.get(cacheHomeName)
+                    if (promoCache == null && homeCache == null) {
+                        Single.error(t)
+                    } else {
+                        Single.just(
+                            HomeGalleries(
+                                promoGallery = promoCache,
+                                homeGallery = homeCache,
+                            ),
+                        )
+                    }
+                }
+        }
     }
 }
 

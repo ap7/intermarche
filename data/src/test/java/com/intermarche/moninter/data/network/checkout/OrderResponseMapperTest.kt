@@ -15,7 +15,8 @@ class OrderResponseMapperTest {
         paidAmount = null,
         catalog = null,
         seller = SynchronizeCartResponseJson.ShoppingCartJson.CartSellerJson(
-            id = ITM_SELLER_ID, name = ITM_SELLER_NAME
+            id = ITM_SELLER_ID,
+            name = ITM_SELLER_NAME,
         ),
         status = null,
         itemsNumber = null,
@@ -47,7 +48,7 @@ class OrderResponseMapperTest {
         // Given
         val json = orderJson.copy(
             usedLoyaltyAmount = 2.0,
-            paidAmount = 10.0
+            paidAmount = 10.0,
         )
 
         // When
@@ -100,8 +101,8 @@ class OrderResponseMapperTest {
                 totalLoyaltyCardBenefit = 0.0,
                 discountStatus = null,
                 loyaltyStatus = null,
-                collectors = null
-            )
+                collectors = null,
+            ),
         )
 
         // When
@@ -122,8 +123,8 @@ class OrderResponseMapperTest {
                 totalLoyaltyCardBenefit = 0.0,
                 discountStatus = null,
                 loyaltyStatus = null,
-                collectors = null
-            )
+                collectors = null,
+            ),
         )
 
         // When

@@ -22,7 +22,7 @@ class Data {
             product = Data().domain.puProduct,
             quantityIncrementCount = 1,
             acceptsSubstitution = true,
-            isSynced = false
+            isSynced = false,
         )
         val cartFilled = SynchronizedItems.FilledSynchronizedItems(
             lastSynchronizedDateTime = "2017-08-31T15:00:53+01:00".toDate(),
@@ -34,7 +34,7 @@ class Data {
             itemsCount = 1,
             animations = emptyList(),
             collectors = emptyList(),
-            conflict = mock()
+            conflict = mock(),
         )
     }
 
@@ -49,13 +49,13 @@ class Data {
                     totalDiscountStatus = "SUCCESS",
                     totalLoyaltyCardBenefit = 1.01,
                     totalLoyaltyCardBenefitStatus = "SUCCESS",
-                    collectors = emptyList()
+                    collectors = emptyList(),
                 ),
                 acceptsSubstitution = null,
                 totalPrice = 349.55,
                 animations = emptyList(),
                 metaData = null,
-                detailPaniers = null
+                detailPaniers = null,
             )
         }
 
@@ -90,8 +90,8 @@ class Data {
                             "",
                             "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11835.jpg",
                             1,
-                            "produit Bio"
-                        )
+                            "produit Bio",
+                        ),
                     ),
                     shelveId = 15,
                     familyId = 18,
@@ -101,12 +101,12 @@ class Data {
                     marketPlace = null,
                     catalog = PDV,
                     collectorPoint = 0,
-                    lotListProductsJson = null
+                    lotListProductsJson = null,
                 ),
                 quantity = 4,
                 acceptsSubstitution = true,
                 price = 3.16,
-                comment = ""
+                comment = "",
             )
         }
 
@@ -141,8 +141,8 @@ class Data {
                             "",
                             "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11835.jpg",
                             1,
-                            "produit Bio"
-                        )
+                            "produit Bio",
+                        ),
                     ),
                     shelveId = 15,
                     familyId = 18,
@@ -152,12 +152,12 @@ class Data {
                     collectorPoint = 0,
                     marketPlace = null,
                     catalog = PDV,
-                    lotListProductsJson = null
+                    lotListProductsJson = null,
                 ),
                 quantity = 1,
                 acceptsSubstitution = true,
                 price = 2.0,
-                comment = ""
+                comment = "",
             )
         }
 

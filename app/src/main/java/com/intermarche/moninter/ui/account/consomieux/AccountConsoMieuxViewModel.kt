@@ -17,7 +17,7 @@ import kotlinx.coroutines.launch
 
 class AccountConsoMieuxViewModelFactory(
     private val reportsUseCase: ReportsUseCase,
-    private val consoMieuxUseCase: SmartConsoPreferencesUseCase
+    private val consoMieuxUseCase: SmartConsoPreferencesUseCase,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return AccountConsoMieuxViewModel(reportsUseCase, consoMieuxUseCase) as T
@@ -27,7 +27,7 @@ class AccountConsoMieuxViewModelFactory(
 class AccountConsoMieuxViewModel(
     private val reportsUseCase: ReportsUseCase,
     private val consoMieuxUseCase: SmartConsoPreferencesUseCase,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     private val _hubUiState = MutableStateFlow(ConsoMieuxRecapUiState())
@@ -51,7 +51,7 @@ class AccountConsoMieuxViewModel(
                         questionsAnswered = safeForm.steps.count { !it.isStepAnswered(answers) },
                         questionsMax = maxSteps,
                         currentStep = stateForm,
-                        stepProgression = stepProgression
+                        stepProgression = stepProgression,
                     )
                 }
             }

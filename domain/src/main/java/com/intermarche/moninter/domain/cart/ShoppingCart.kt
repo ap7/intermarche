@@ -40,7 +40,7 @@ class ShoppingCart(
     private val syncer: ShoppingCartSyncer,
     private val userSession: UserSession,
     private val cartsSyncerJobsRepository: CartsSyncerJobsRepository,
-    private val cartsSyncerUseCase: CartsSyncerUseCase
+    private val cartsSyncerUseCase: CartsSyncerUseCase,
 ) : Iterable<Item> {
 
     /**
@@ -72,10 +72,10 @@ class ShoppingCart(
 
     private fun computeCartPrice(
         currentItems: List<Item>,
-        syncedItems: List<SnapshotItem>?
+        syncedItems: List<SnapshotItem>?,
     ): Double {
         return if (!userSession.isSignedIn() || syncedItems == null || !currentItems.containsSnapshot(
-                syncedItems.filter { it.itemId != null }.associate { it.itemId!! to it.quantity }
+                syncedItems.filter { it.itemId != null }.associate { it.itemId!! to it.quantity },
             )
         ) {
             currentItems.sumOf { it.price }
@@ -87,7 +87,7 @@ class ShoppingCart(
 
     fun verifiedPriceWithSnapshot(
         syncedItems: List<SnapshotItem>,
-        currentItems: List<Item>
+        currentItems: List<Item>,
     ): Double {
         val syncedPrice = syncedItems.sumOf { it.price }
         val filteredPrice = currentItems.sumOf { item: Item ->
@@ -185,11 +185,12 @@ class ShoppingCart(
         product: Product,
         withSync: Boolean = true,
         offerId: String?,
-        onSuccess: (() -> Unit)? = null
+        onSuccess: (() -> Unit)? = null,
     ) {
         shoppingCartRepository.delete(product.getIdProduct(offerId), offerId, onSuccess)
-        if (withSync)
+        if (withSync) {
             syncCart()
+        }
     }
 
     fun delete(items: List<Item>, observer: CompletableObserver? = null) {
@@ -224,7 +225,7 @@ class ShoppingCart(
                                 Timber.e(e)
                             }
                         }
-                    }
+                    },
                 )
         } else {
             cartsSyncerJobsRepository.notifyChange()
@@ -236,14 +237,16 @@ class ShoppingCart(
             syncedItems.totalLoyaltyCardBenefit,
             syncedItems.totalDiscount,
             syncedItems.animations,
-            syncedItems.collectors
+            syncedItems.collectors,
         )
         val cartsValorizations = mutableMapOf<String, PreOrderStatus>()
         syncedItems.carts?.map { cart ->
             val valorization = cart.valorization
             val sellerId = if (cart.cartType == PDV) {
                 ITM_SELLER_ID
-            } else cart.seller?.id
+            } else {
+                cart.seller?.id
+            }
             sellerId?.let { id ->
                 valorization?.let {
                     cartsValorizations[id] = PreOrderStatus(
@@ -251,7 +254,7 @@ class ShoppingCart(
                         valorization.totalDiscount,
                         cart.animations,
                         valorization.collectors
-                            ?: emptyList()
+                            ?: emptyList(),
                     )
                 }
             }
@@ -294,7 +297,7 @@ class ShoppingCart(
         val comment: String? = "",
         val offerId: String? = null,
         val seller: CartSeller? = null,
-        val modificationDate: ZonedDateTime? = null
+        val modificationDate: ZonedDateTime? = null,
     ) : Parcelable
 
     @Parcelize
@@ -303,7 +306,7 @@ class ShoppingCart(
         val collectorId: Int,
         val collectorLibelle: String,
         val collectorNumber: Int,
-        val collectorPictoUrl: String?
+        val collectorPictoUrl: String?,
     ) : Parcelable
 }
 
@@ -358,8 +361,12 @@ val Collection<Item>.substitutables: List<Item>
 // FIXME
 val Collection<Item>.isSubstituteAll: Boolean
     get() = substitutables.let { list ->
-        if (list.isEmpty()) false else !list.filter { it.product.isAvailable }
-            .any { !it.acceptsSubstitution }
+        if (list.isEmpty()) {
+            false
+        } else {
+            !list.filter { it.product.isAvailable }
+                .any { !it.acceptsSubstitution }
+        }
     }
 
 enum class CartType {

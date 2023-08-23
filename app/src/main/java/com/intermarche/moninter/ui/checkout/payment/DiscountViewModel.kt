@@ -20,7 +20,7 @@ import io.reactivex.rxkotlin.plusAssign
 
 class DiscountViewModel(
     private val reductionsUseCase: UseItmReductionsUseCase,
-    private val resources: AndroidResources
+    private val resources: AndroidResources,
 ) : AutobindedViewModel {
     override val layout: Int = R.layout.payment_discount_view
     override val variable: Int = BR.model
@@ -137,8 +137,8 @@ class DiscountViewModel(
                 is BenefitCode.DiscountBenefit -> validBenefitMessage.set(
                     resources.getString(
                         toDescriptionRes(),
-                        format()
-                    )
+                        format(),
+                    ),
                 )
                 is BenefitCode.GiftBenefit -> validBenefitMessage.set(description)
             }

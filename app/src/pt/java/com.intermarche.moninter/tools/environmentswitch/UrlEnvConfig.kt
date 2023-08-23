@@ -17,7 +17,7 @@ class UrlEnvConfig private constructor(
     val remoteIncidentDataBaseUrl: String,
     val baseAuthorizationDomain: String = "intermarche.pt",
     val itmConnectWithSocialLoginBaseUrl: String,
-    val courbeIsoCoordinatesUrl: String = STUB_URL
+    val courbeIsoCoordinatesUrl: String = STUB_URL,
 ) {
 
     companion object {
@@ -33,7 +33,7 @@ class UrlEnvConfig private constructor(
                 "realms/$REALM_ITM_CONNECT_POST_PROD",
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
-            remoteIncidentDataBaseUrl = "https://intermarche-pt-dev-default-rtdb.europe-west1.firebasedatabase.app"
+            remoteIncidentDataBaseUrl = "https://intermarche-pt-dev-default-rtdb.europe-west1.firebasedatabase.app",
         )
 
         val INTEG = wsConfig(
@@ -43,7 +43,7 @@ class UrlEnvConfig private constructor(
                 "realms/$REALM_ITM_CONNECT_DEFAULT",
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
-            remoteIncidentDataBaseUrl = "https://intermarche-pt-dev-default-rtdb.europe-west1.firebasedatabase.app"
+            remoteIncidentDataBaseUrl = "https://intermarche-pt-dev-default-rtdb.europe-west1.firebasedatabase.app",
         )
 
         val PREPROD = wsConfig(
@@ -53,7 +53,7 @@ class UrlEnvConfig private constructor(
                 "realms/$REALM_ITM_CONNECT_DEFAULT",
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
-            remoteIncidentDataBaseUrl = "https://intermarche-pt-recette-default-rtdb.europe-west1.firebasedatabase.app"
+            remoteIncidentDataBaseUrl = "https://intermarche-pt-recette-default-rtdb.europe-west1.firebasedatabase.app",
         )
 
         val HOMOLOGATION = wsConfig(
@@ -63,7 +63,7 @@ class UrlEnvConfig private constructor(
                 "realms/$REALM_ITM_CONNECT_HOMOLOGATION",
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
-            remoteIncidentDataBaseUrl = "https://intermarche-pt-recette-default-rtdb.europe-west1.firebasedatabase.app"
+            remoteIncidentDataBaseUrl = "https://intermarche-pt-recette-default-rtdb.europe-west1.firebasedatabase.app",
         )
 
         // For partners whitelisted (hml-api.internal only accessible by vpn)
@@ -74,7 +74,7 @@ class UrlEnvConfig private constructor(
                 "realms/$REALM_ITM_CONNECT_HOMOLOGATION",
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
-            remoteIncidentDataBaseUrl = "https://intermarche-pt-recette-default-rtdb.europe-west1.firebasedatabase.app"
+            remoteIncidentDataBaseUrl = "https://intermarche-pt-recette-default-rtdb.europe-west1.firebasedatabase.app",
         )
         val POSTPROD = wsConfig(
             baseUrl = "https://postprod-api.dev.intermarche.pt",
@@ -83,7 +83,7 @@ class UrlEnvConfig private constructor(
                 "realms/$REALM_ITM_CONNECT_DEFAULT",
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
-            remoteIncidentDataBaseUrl = "https://intermarche-pt-prod-default-rtdb.europe-west1.firebasedatabase.app"
+            remoteIncidentDataBaseUrl = "https://intermarche-pt-prod-default-rtdb.europe-west1.firebasedatabase.app",
         )
 
         val PROD = wsConfig(
@@ -93,7 +93,7 @@ class UrlEnvConfig private constructor(
                 "realms/$REALM_ITM_CONNECT_DEFAULT",
             catalinaUrl = "https://www.bons.intermarche.com",
             catalinaKey = catalinaKey,
-            remoteIncidentDataBaseUrl = "https://intermarche-pt-prod-default-rtdb.europe-west1.firebasedatabase.app"
+            remoteIncidentDataBaseUrl = "https://intermarche-pt-prod-default-rtdb.europe-west1.firebasedatabase.app",
         )
 
         private fun wsConfig(
@@ -102,7 +102,7 @@ class UrlEnvConfig private constructor(
             itmConnectBaseUrl: String,
             catalinaUrl: String,
             catalinaKey: String,
-            remoteIncidentDataBaseUrl: String
+            remoteIncidentDataBaseUrl: String,
         ) = UrlEnvConfig(
             baseUrl = baseUrl,
             appVersionApiBaseUrl = appVersionApiBaseUrl,
@@ -113,7 +113,7 @@ class UrlEnvConfig private constructor(
             catalinaKey = catalinaKey,
             xanderApiBaseUrl = STUB_URL,
             remoteIncidentDataBaseUrl = remoteIncidentDataBaseUrl,
-            itmConnectWithSocialLoginBaseUrl = itmConnectBaseUrl
+            itmConnectWithSocialLoginBaseUrl = itmConnectBaseUrl,
         )
     }
 }

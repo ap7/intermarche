@@ -25,23 +25,23 @@ data class StoreClusterItem(val store: StoreCellLayout.Model) : ClusterItem {
 val ICON_STORE = Icon(
     drawable = R.drawable.ic_marker_store,
     anchor = Icon.Anchor.BOTTOM_CENTER,
-    isVectorDrawable = true
+    isVectorDrawable = true,
 )
 
 val ICON_STORE_SELECTED = Icon(
     drawable = R.drawable.ic_marker_store_selected,
     anchor = Icon.Anchor.BOTTOM_CENTER,
-    isVectorDrawable = true
+    isVectorDrawable = true,
 )
 
 val ICON_ECOMMERCE_ONLY = Icon(
     drawable = R.drawable.ic_marker_store_ecommerce_only,
     anchor = Icon.Anchor.BOTTOM_CENTER,
-    isVectorDrawable = true
+    isVectorDrawable = true,
 )
 
 val ICON_ECOMMERCE_ONLY_SELECTED = Icon(
     drawable = R.drawable.ic_marker_store_ecommerce_only_selected,
     anchor = Icon.Anchor.BOTTOM_CENTER,
-    isVectorDrawable = true
+    isVectorDrawable = true,
 )

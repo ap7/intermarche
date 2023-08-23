@@ -20,7 +20,7 @@ class Data {
             filter12,
             filter22,
             filter32,
-            filter42
+            filter42,
         )
     }
 }

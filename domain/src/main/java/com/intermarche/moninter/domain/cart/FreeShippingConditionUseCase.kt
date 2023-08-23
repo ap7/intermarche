@@ -14,7 +14,7 @@ class FreeShippingConditionUseCase(
     private val shoppingCart: ShoppingCart,
     private val storeRepository: StoreRepository,
     private val storesManager: UserStoresManager,
-    private val remoteParamsRepository: RemoteParamsRepository
+    private val remoteParamsRepository: RemoteParamsRepository,
 ) {
     companion object {
         private const val REMAINING_AMOUNT_MAX_DIFF = 30.0
@@ -24,7 +24,7 @@ class FreeShippingConditionUseCase(
         val threshold: Double,
         val isFristDeliveryOffered: Boolean,
         val showRemainingAmount: Boolean,
-        val isAboveThreshold: Boolean
+        val isAboveThreshold: Boolean,
     )
 
     private suspend fun getNextLADTimeSlot(): NextTimeSlot? {
@@ -63,7 +63,7 @@ class FreeShippingConditionUseCase(
 
     @Suppress("ComplexCondition", "NestedBlockDepth")
     suspend fun getThresholdForFreeShipping(
-        shippingDeliveryMethod: DeliveryMethod
+        shippingDeliveryMethod: DeliveryMethod,
     ): ThresholdForFreeShipping? {
         return getNextLADTimeSlot()?.let { nextTimeSlot ->
             nextTimeSlot.freeDeliveryThresholdAmount?.let { threshold ->
@@ -73,7 +73,7 @@ class FreeShippingConditionUseCase(
                     threshold = threshold,
                     isFristDeliveryOffered = nextTimeSlot.firstOrderFreeDelivery,
                     showRemainingAmount = (diff > 0.0),
-                    isAboveThreshold = diff <= 0.0
+                    isAboveThreshold = diff <= 0.0,
                 )
             }
         } ?: if (allTimeslotsFree(shippingDeliveryMethod)) {
@@ -81,9 +81,11 @@ class FreeShippingConditionUseCase(
                 threshold = 0.0,
                 isFristDeliveryOffered = false,
                 showRemainingAmount = false,
-                isAboveThreshold = true
+                isAboveThreshold = true,
             )
-        } else null
+        } else {
+            null
+        }
     }
 
     private fun allTimeslotsFree(shippingDeliveryMethod: DeliveryMethod): Boolean {

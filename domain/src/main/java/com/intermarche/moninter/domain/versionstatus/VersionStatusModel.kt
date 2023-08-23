@@ -6,5 +6,5 @@ import androidx.annotation.Keep
 data class VersionStatusModel(
     val blockedVersions: List<String?>?,
     val deprecatedVersions: List<String?>?,
-    val maintenance: String?
+    val maintenance: String?,
 )

@@ -31,7 +31,7 @@ class EditShippingAddressViewModel(
     private val tagManager: TagManager,
     scope: AddressFreeEntryScope,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
     companion object {
         val dummyAddressNotFound = AddressAutoComplete(
@@ -58,7 +58,7 @@ class EditShippingAddressViewModel(
         done = ::onSelectSuggestion,
         viewModelScope = viewModelScope,
         scope = scope,
-        retrieveLocation = ::retrieveLocation
+        retrieveLocation = ::retrieveLocation,
     )
 
     private val floorOptions = listOf(
@@ -80,7 +80,7 @@ class EditShippingAddressViewModel(
         EditShippingAddressUiState(
             country = editShippingAddressUseCase.country.label,
             floorOptions = floorOptions,
-        )
+        ),
     )
     val state: StateFlow<EditShippingAddressUiState> = _state
 
@@ -96,7 +96,7 @@ class EditShippingAddressViewModel(
 
     fun setInitialState(
         initialAddress: UserAddress?,
-        isActiveAddress: Boolean
+        isActiveAddress: Boolean,
     ) {
         initialAddress?.apply {
             _state.update {
@@ -104,17 +104,21 @@ class EditShippingAddressViewModel(
                     id = id,
                     isActiveAddress = isActiveAddress || initialAddress.isMainAddress,
                     label = label,
-                    selectedAddress = if (addressInfo.isValid) AddressAutoComplete(
-                        postalCode = addressInfo.zipCode,
-                        city = addressInfo.cityName,
-                        streetNumber = "",
-                        streetName = addressInfo.mainAddress ?: "",
-                        country = addressInfo.country.code,
-                        streetId = "",
-                        longitude = null,
-                        latitude = null,
-                        checksum = "",
-                    ) else null,
+                    selectedAddress = if (addressInfo.isValid) {
+                        AddressAutoComplete(
+                            postalCode = addressInfo.zipCode,
+                            city = addressInfo.cityName,
+                            streetNumber = "",
+                            streetName = addressInfo.mainAddress ?: "",
+                            country = addressInfo.country.code,
+                            streetId = "",
+                            longitude = null,
+                            latitude = null,
+                            checksum = "",
+                        )
+                    } else {
+                        null
+                    },
                     address = asTwoLines(),
                     addressInput = asOneLine(),
                     supplement = addressInfo.postBox,
@@ -125,15 +129,18 @@ class EditShippingAddressViewModel(
                     comment = addressInfo.adviceForDeliveryMan,
                     needRectification = !addressInfo.isValid,
                     isMainAddress = isActiveAddress || initialAddress.isMainAddress,
-                    addressMainErrorMessage = if (!addressInfo.isValid)
-                        R.string.account_address_edit_need_rectification else null
+                    addressMainErrorMessage = if (!addressInfo.isValid) {
+                        R.string.account_address_edit_need_rectification
+                    } else {
+                        null
+                    },
                 )
             }
         } ?: run {
             _state.update {
                 it.copy(
                     isActiveAddress = isActiveAddress,
-                    isMainAddress = isActiveAddress
+                    isMainAddress = isActiveAddress,
                 )
             }
         }
@@ -147,7 +154,7 @@ class EditShippingAddressViewModel(
         _state.update {
             it.copy(
                 label = input,
-                labelError = it.labelError && input.isBlank()
+                labelError = it.labelError && input.isBlank(),
             )
         }
     }
@@ -164,7 +171,7 @@ class EditShippingAddressViewModel(
 
             launch {
                 isLoadingFlow.collect(
-                    FlowCollector { isLoading -> _state.update { it.copy(isLoadingSuggestions = isLoading) } }
+                    FlowCollector { isLoading -> _state.update { it.copy(isLoadingSuggestions = isLoading) } },
                 )
             }
 
@@ -217,8 +224,8 @@ class EditShippingAddressViewModel(
                 SingleEvent.RetrieveLocation(
                     suggestion.streetName,
                     suggestion.postalCode,
-                    suggestion.city
-                )
+                    suggestion.city,
+                ),
             )
         }
 
@@ -235,7 +242,7 @@ class EditShippingAddressViewModel(
                             secondaryActionLabelRes = R.string.cancel,
                             secondaryAction = ::onDismissAddressNotFoundPopup,
                             onDismissRequest = ::onDismissAddressNotFoundPopup,
-                        )
+                        ),
                     )
                 }
             } else if (suggestion.hasManyStreetNumbers()) {
@@ -249,7 +256,7 @@ class EditShippingAddressViewModel(
                         addressInput = suggestion.asOneLine(),
                         selectedAddress = suggestion,
                         suggestions = null,
-                        needRectification = false
+                        needRectification = false,
                     )
                 }
 
@@ -287,7 +294,7 @@ class EditShippingAddressViewModel(
             it.copy(
                 isFlat = isFlat,
                 isFlatError = false,
-                floorSelectedOption = if (isFlat) it.floorSelectedOption else null
+                floorSelectedOption = if (isFlat) it.floorSelectedOption else null,
             )
         }
     }
@@ -300,7 +307,7 @@ class EditShippingAddressViewModel(
         _state.update {
             it.copy(
                 floorSelectedOption = option,
-                floorError = it.floorError && option == null && it.isFlat == true
+                floorError = it.floorError && option == null && it.isFlat == true,
             )
         }
     }
@@ -335,7 +342,7 @@ class EditShippingAddressViewModel(
                     floor = floorSelectedOption,
                     digiCode = digiCode,
                     adviceForDeliveryMan = comment,
-                    isMainAddress = isActiveAddress || isMainAddress
+                    isMainAddress = isActiveAddress || isMainAddress,
                 ).onFailure {
                     _singleEvent.emit(SingleEvent.ShowError(it))
                     _state.update { it.copy(isLoading = false) }
@@ -393,18 +400,18 @@ private fun AddressAutoComplete.asSuggestionTwoLines() =
 
 data class EditShippingAddressViewModelAsset(
     val editShippingAddressUseCase: EditShippingAddressUseCase,
-    val tagManager: TagManager
+    val tagManager: TagManager,
 )
 
 class EditShippingAddressViewModelFactory(
     private val asset: EditShippingAddressViewModelAsset,
-    private val scope: AddressFreeEntryScope
+    private val scope: AddressFreeEntryScope,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return EditShippingAddressViewModel(
             asset.editShippingAddressUseCase,
             asset.tagManager,
-            scope
+            scope,
         ) as T
     }
 }

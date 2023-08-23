@@ -41,7 +41,7 @@ class TicketDetailActivity : BaseActivity(R.layout.generic_activity_nocart_compo
             MonInterTheme {
                 TicketDetailScreen(
                     uiState.value,
-                    ordersAction
+                    ordersAction,
                 )
             }
         }

@@ -37,43 +37,43 @@ data class AccountJson(
     @SerializedName("attachCard") val attachCard: Boolean? = null,
     @SerializedName("activateCard") val activateCard: Boolean? = null,
     @SerializedName("cgus") val cgus: List<TosDataJson> = emptyList(),
-    @SerializedName("nif") val nif: String? = null
+    @SerializedName("nif") val nif: String? = null,
 ) {
     @Keep
     data class OptinJson(
         @SerializedName("nom") val name: String,
-        @SerializedName("valeur") val value: Boolean
+        @SerializedName("valeur") val value: Boolean,
     )
 
     @Keep
     data class OptoutJson(
         @SerializedName("nom") val name: String,
-        @SerializedName("valeur") val value: Boolean?
+        @SerializedName("valeur") val value: Boolean?,
     )
 
     @Keep
     data class CorporationJson(
         @SerializedName("raisonSociale") val companyName: String?,
         @SerializedName("siren") val siren: String? = null,
-        @SerializedName("nif") val nif: String? = null
+        @SerializedName("nif") val nif: String? = null,
     )
 }
 
 @Keep
 data class AccountErrorJson(
     @SerializedName("code") val code: String?,
-    @SerializedName("message") val message: String?
+    @SerializedName("message") val message: String?,
 )
 
 @Keep
 data class AccountErrorWrapperJson(
     @SerializedName(value = "err", alternate = ["errors"])
-    val errors: List<AccountErrorJson>?
+    val errors: List<AccountErrorJson>?,
 )
 
 @Keep
 data class TosDataJson(
     @SerializedName("codeCgu") val code: String?,
     @SerializedName("dateAcceptation") val dateAcceptation: String?,
-    @SerializedName("idVerCgu") val version: String?
+    @SerializedName("idVerCgu") val version: String?,
 )

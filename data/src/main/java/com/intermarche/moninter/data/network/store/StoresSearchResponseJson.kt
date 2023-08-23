@@ -9,18 +9,18 @@ data class StoresSearchResponseJson(
     @SerializedName("latitude") val latitude: Double,
     @SerializedName("zone") val zone: ZoneJson,
     @SerializedName("nombreResult") val nbResult: Int,
-    @SerializedName("resultats") val results: List<StoreJson>
+    @SerializedName("resultats") val results: List<StoreJson>,
 ) {
 
     @Keep
     data class ZoneJson(
         @SerializedName("nw") val northWest: LatLonJson,
-        @SerializedName("se") val southEast: LatLonJson
+        @SerializedName("se") val southEast: LatLonJson,
     )
 
     @Keep
     data class LatLonJson(
         @SerializedName("latitude") val latitude: Double,
-        @SerializedName("longitude") val longitude: Double
+        @SerializedName("longitude") val longitude: Double,
     )
 }

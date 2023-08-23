@@ -6,11 +6,11 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.utils.mock
-import java.util.Locale
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.junit.MockitoJUnitRunner
+import java.util.Locale
 
 @RunWith(MockitoJUnitRunner::class)
 class AccountStoreCouponsViewModelTest {
@@ -27,8 +27,8 @@ class AccountStoreCouponsViewModelTest {
         val coupons = storeCoupons(
             currentStore = store,
             coupons = listOf(
-                coupon(amount = 1.20, status = ACTIVE)
-            )
+                coupon(amount = 1.20, status = ACTIVE),
+            ),
         )
 
         // When
@@ -48,8 +48,8 @@ class AccountStoreCouponsViewModelTest {
             currentStore = store.copy(id = "anotherId"),
             coupons = listOf(
                 coupon(amount = 1.20, status = ACTIVE),
-                coupon(amount = 2.80, status = ACTIVE)
-            )
+                coupon(amount = 2.80, status = ACTIVE),
+            ),
         )
 
         // When

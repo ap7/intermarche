@@ -49,14 +49,14 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         val themedInflater = LayoutInflater.from(ContextThemeWrapper(context, R.style.AppTheme))
         binding = DataBindingUtil.inflate(
             themedInflater,
             R.layout.store_status_choose_between,
             container,
-            false
+            false,
         )
         return binding.root
     }
@@ -89,8 +89,8 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
     }
 
     /* ****************************************
-         * Handling viewModel callbacks
-         * ****************************************/
+     * Handling viewModel callbacks
+     * ****************************************/
     override fun onStoreChosen(remoteStore: Store?) {
         val baseActivity = activity
         if (baseActivity is BaseActivity) {
@@ -98,7 +98,7 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
                 Toast.makeText(
                     activity,
                     resources.getString(R.string.selected_store_information, it.fullStoreName),
-                    Toast.LENGTH_LONG
+                    Toast.LENGTH_LONG,
                 ).show()
             }
             if (shouldShowLoyaltyCanceled) {

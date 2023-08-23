@@ -37,7 +37,7 @@ class MapManager(private val mapFragment: TouchableMapFragment) {
         mapFragment.setOnTouchListener { view, motionEvent ->
             onTouchMapListener?.invoke(
                 view,
-                motionEvent
+                motionEvent,
             )
         }
     }
@@ -52,8 +52,8 @@ class MapManager(private val mapFragment: TouchableMapFragment) {
                 mapChangeRelay.accept(
                     MapUpdate(
                         map.cameraPosition,
-                        map.projection.visibleRegion.latLngBounds.toLatLonBounds()
-                    )
+                        map.projection.visibleRegion.latLngBounds.toLatLonBounds(),
+                    ),
                 )
             }
             onClusterItemSelectedListener = {

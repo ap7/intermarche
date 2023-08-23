@@ -10,5 +10,5 @@ data class ClientIdentificationJson(
     @SerializedName("firstName") val firstName: String,
     @SerializedName("dateN") val birthDate: String?,
     @SerializedName("countryCode") val countryCode: String,
-    @SerializedName("cens") val cens: String
+    @SerializedName("cens") val cens: String,
 ) : ClientIdentificationContract

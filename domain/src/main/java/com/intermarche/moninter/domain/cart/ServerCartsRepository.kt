@@ -7,7 +7,7 @@ interface ServerCartsRepository {
         storeId: String,
         rcId: String?,
         anonymousCartId: String?,
-        cartSnapshot: CartSnapshot?
+        cartSnapshot: CartSnapshot?,
     ): Result<SynchronizedItems.FilledSynchronizedItems>
 
     suspend fun synchronizeCarts(
@@ -16,24 +16,24 @@ interface ServerCartsRepository {
         anonymousCartId: String?,
         valuationNeeded: Boolean,
         events: List<CartEvent>,
-        cartSnapshot: CartSnapshot?
+        cartSnapshot: CartSnapshot?,
     ): Result<SynchronizedItems.FilledSynchronizedItems>
 
     suspend fun merge(
         storeId: String,
         rcId: String,
         anonymousCartId: String,
-        keepAuthenticatedCarts: Boolean
+        keepAuthenticatedCarts: Boolean,
     ): Result<SynchronizedItems.FilledSynchronizedItems>
 
     suspend fun deleteCarts(
         rcId: String,
-        sellerId: String? = null
+        sellerId: String? = null,
     ): Result<Unit>
 
     suspend fun deleteAnonymousCarts(
         anonymousCartId: String,
-        sellerId: String? = null
+        sellerId: String? = null,
     ): Result<Unit>
 }
 
@@ -41,5 +41,5 @@ class UnknownCartIdException(throwable: ServiceNotFoundException) : ServiceNotFo
     errorCode = throwable.errorCode,
     errorBody = throwable.errorBody,
     throwable = throwable.cause ?: throwable,
-    message = throwable.message ?: ""
+    message = throwable.message ?: "",
 )

@@ -16,7 +16,7 @@ import com.intermarche.moninter.featureflipping.QUESTIONNAIRE_REMOTE_KEY
 import io.reactivex.Single
 
 class SmartConsoPreferencesQuestionnaireRepositoryImp(
-    private val remoteConfigContract: RemoteConfigContract
+    private val remoteConfigContract: RemoteConfigContract,
 ) :
     SmartConsoPreferencesQuestionnaireRepository {
     override fun getQuestionnaire(): Single<SmartConsoPreferencesQuestionnaire> {
@@ -32,8 +32,11 @@ class SmartConsoPreferencesQuestionnaireRepositoryImp(
     }
 
     override fun getForm(): Single<ConsoMieuxForm> {
-        val firebaseKey = if (FeatureFlippingConfig.isConsomieuxDataLegacyEnabled()) FORM_REMOTE_KEY_LEGACY
-        else FORM_REMOTE_KEY
+        val firebaseKey = if (FeatureFlippingConfig.isConsomieuxDataLegacyEnabled()) {
+            FORM_REMOTE_KEY_LEGACY
+        } else {
+            FORM_REMOTE_KEY
+        }
         return remoteConfigContract.getRemoteConfigString(firebaseKey)
             .first("")
             .map {

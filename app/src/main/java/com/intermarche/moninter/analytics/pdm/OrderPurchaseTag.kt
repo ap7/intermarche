@@ -29,11 +29,11 @@ import kotlinx.coroutines.withContext
 
 class OrderPurchaseMapper(
     val tagContext: TagContext,
-    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : BaseTagMapper(tagContext) {
     suspend fun map(
         orderPurchaseTag: OrderPurchaseTagInfos,
-        eventEventTagJson: TagAnalyticsResponseJson.EventTagJson
+        eventEventTagJson: TagAnalyticsResponseJson.EventTagJson,
     ): OrderPurchaseTag {
         return withContext(backgroundDispatcher) {
             val orderBundle = orderPurchaseTag.toBundlePurchase()
@@ -93,5 +93,5 @@ data class OrderPurchaseTagInfos(
     val orderItemQuantity: Int,
     val pickedDeliveryPartner: String? = null,
     val shoppingCartItems: List<ShoppingCart.Item> = emptyList(),
-    val hasEarnedStickers: Boolean = false
+    val hasEarnedStickers: Boolean = false,
 )

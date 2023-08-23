@@ -12,7 +12,7 @@ import kotlinx.coroutines.withContext
 
 class CartsSyncerJobsRepositoryImpl(
     private val appScope: CoroutineScope,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : CartsSyncerJobsRepository {
 
     override var syncer: CartsSyncerUseCase? = null

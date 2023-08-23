@@ -7,7 +7,7 @@ import io.reactivex.Single
 
 class TimeSlotsViewModel(
     private val storeRepository: StoreRepository,
-    private val storesManager: UserStoresManager
+    private val storesManager: UserStoresManager,
 ) {
 
     fun observeTimeSlots(storeId: String? = null): Single<DeliveryMethods> {

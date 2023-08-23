@@ -77,9 +77,11 @@ class LinkDispatcherActivity :
                 R.string.app_version_debug,
                 BuildConfig.BUILD_TYPE,
                 BuildConfig.HEADER_VERSION,
-                BuildConfig.VERSION_CODE
+                BuildConfig.VERSION_CODE,
             )
-        } else resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
+        } else {
+            resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
+        }
         lifecycleScope.launch {
             viewModel.doSplashScreen()
         }

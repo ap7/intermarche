@@ -8,7 +8,7 @@ import org.threeten.bp.ZonedDateTime
 @Keep
 data class ElementsForSync(
     val snapshot: CartSnapshot?,
-    val events: List<CartEvent>
+    val events: List<CartEvent>,
 )
 
 @Keep
@@ -17,7 +17,7 @@ data class CartSnapshot(
     val syncedItems: List<SnapshotItem>,
     val acceptSubstitution: Boolean? = true,
     val price: Double,
-    val detailsPaniers: DetailsPaniers?
+    val detailsPaniers: DetailsPaniers?,
 )
 
 @Keep
@@ -35,5 +35,5 @@ data class SnapshotItem(
     val sellerId: String? = null,
     val sellerName: String? = null,
     val productJson: String? = null,
-    val modificationDate: ZonedDateTime? = null
+    val modificationDate: ZonedDateTime? = null,
 )

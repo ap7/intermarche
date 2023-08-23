@@ -25,7 +25,7 @@ class SlotInfoView(
     accessMode: AccessMode,
     timeSlot: TimeSlot,
     val pickedPartner: DeliveryMethod.ServiceProviderMetaData?,
-    private val showPartnerDescDialog: (() -> Unit)
+    private val showPartnerDescDialog: (() -> Unit),
 ) {
 
     private val pickedSlotView by unsafeLazy { view.findViewById<TextView>(R.id.delivery_picked_slot) }
@@ -42,7 +42,7 @@ class SlotInfoView(
         pickedSlotView.wording = pickedSlotView.context.getString(
             R.string.checkout_recap_slots_picked_slot,
             timeSlot.start.formatDay(),
-            timeSlot.formattedSlot
+            timeSlot.formattedSlot,
         )
         managePartnerSection()
     }

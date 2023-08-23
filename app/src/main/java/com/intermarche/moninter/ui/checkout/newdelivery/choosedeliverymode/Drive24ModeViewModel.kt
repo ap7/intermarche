@@ -25,7 +25,7 @@ class Drive24ModeViewModel(
 ) : DeliveryModeViewModel(deliveryMethod, chooseDeliveryUseCase, resources, viewModelScope) {
     val cumbersomeProductsDialogViewModel = CumbersomeProductsDialogViewModel(
         quantityUpdateUseCase = quantityUpdateUseCase,
-        viewModelScope = viewModelScope
+        viewModelScope = viewModelScope,
     )
 
     init {
@@ -33,13 +33,13 @@ class Drive24ModeViewModel(
             val error = deliveryMethod.error?.let {
                 DeliveryActivity.DeliveryError(
                     accessMode = Store.AccessMode.DRIVE24,
-                    error = it
+                    error = it,
                 )
             }
 
             when (event) {
                 is CumbersomeProductsDialogViewModel.SingleEvent.Done -> singleEventMutable.emit(
-                    ChooseDeliveryModeViewModel.SingleEvent.ReloadDeliveries(error)
+                    ChooseDeliveryModeViewModel.SingleEvent.ReloadDeliveries(error),
                 )
                 is CumbersomeProductsDialogViewModel.SingleEvent.ShowError ->
                     ChooseDeliveryModeViewModel.SingleEvent.ToastError(event.throwable)
@@ -68,18 +68,21 @@ class Drive24ModeViewModel(
     }
 
     private fun buildCumbersomeProductsError(
-        error: DeliveryMethod.Error.CumbersomeProducts
+        error: DeliveryMethod.Error.CumbersomeProducts,
     ): DeliveryModeErrorUiState {
         val items = error.items
         return DeliveryModeErrorUiState(
             title = quantityStringRes(
                 R.plurals.delivery_card_drive24_error_cumbersome_title,
                 items.size,
-                items.size
+                items.size,
             ),
             message = stringRes(R.string.delivery_card_drive24_error_cumbersome_message),
-            cta = if (items.size == 1) R.string.delivery_card_drive24_error_cumbersome_cta
-            else R.string.delivery_card_drive24_error_cumbersomes_cta,
+            cta = if (items.size == 1) {
+                R.string.delivery_card_drive24_error_cumbersome_cta
+            } else {
+                R.string.delivery_card_drive24_error_cumbersomes_cta
+            },
             isBlocking = false,
         )
     }

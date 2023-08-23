@@ -65,7 +65,7 @@ class LocalShoppingCartRepositoryTest {
             productConverter = converter,
             isUserConnectedInit = true,
             onlinePreferences = mock(),
-            exceptionReporter = exceptionReporter
+            exceptionReporter = exceptionReporter,
         )
     }
 
@@ -91,7 +91,7 @@ class LocalShoppingCartRepositoryTest {
         id = null,
         name = "Boutique de test",
         ratings = Ratings(rate = 0.toFloat(), reviewsCount = 0),
-        detailSeller = "https://int-mkt.mousquetaires.com/op/shops/Boutique de test-2000"
+        detailSeller = "https://int-mkt.mousquetaires.com/op/shops/Boutique de test-2000",
     )
 
     private val malformedOffer = SimilarOffer(
@@ -108,38 +108,38 @@ class LocalShoppingCartRepositoryTest {
                     label = "Express",
                     code = "2",
                     freeDeliveryThresholdAmount = null,
-                    price = null
+                    price = null,
                 ),
                 Mode(
                     isPriceFixed = null,
                     label = "Livraison au pied du domicile",
                     code = "3",
                     freeDeliveryThresholdAmount = null,
-                    price = null
+                    price = null,
                 ),
                 Mode(
                     isPriceFixed = null,
                     label = "Livraison dans la pièce de votre choix",
                     code = "4",
                     freeDeliveryThresholdAmount = null,
-                    price = null
+                    price = null,
                 ),
                 Mode(
                     isPriceFixed = null,
                     label = "Standard",
                     code = "5",
                     freeDeliveryThresholdAmount = null,
-                    price = null
+                    price = null,
                 ),
                 Mode(
                     isPriceFixed = null,
                     label = "En magasin",
                     code = "RETPDV",
                     freeDeliveryThresholdAmount = null,
-                    price = null
-                )
+                    price = null,
+                ),
             ),
-            type = null
+            type = null,
         ),
         offerId = "91156",
         unitPrice = 0.0,
@@ -150,7 +150,7 @@ class LocalShoppingCartRepositoryTest {
         quantity = 0,
         stock = 5555,
         benefits = emptyList(),
-        ecoparticipationDeee = null
+        ecoparticipationDeee = null,
     )
 
     @Before
@@ -168,8 +168,8 @@ class LocalShoppingCartRepositoryTest {
                 any(),
                 any(),
                 any(),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(Completable.complete())
         given(dao.insert(any())).willReturn(Completable.complete())
         given(dao.getSellerQuantityEvents(any())).willReturn(Single.just(emptyList()))
@@ -188,7 +188,7 @@ class LocalShoppingCartRepositoryTest {
                 it.productId == defaultProduct.idProduit && it.quantityDiff == 1 && it.type == QUANTITY &&
                     it.itemId == defaultProduct.itemId && it.itemParentId == defaultProduct.itemParentId &&
                     it.sellerId == ITM_SELLER_ID
-            }
+            },
         )
     }
 
@@ -202,19 +202,19 @@ class LocalShoppingCartRepositoryTest {
             "91156",
             quantityDiff = 1,
             isUserConnected = false,
-            onSuccess = {}
+            onSuccess = {},
         )
 
         // Then
         assertThat(repository[defaultMkpProduct.itemId!!, "91156"]!!.product).isEqualTo(
-            defaultMkpProduct
+            defaultMkpProduct,
         )
         verify(dao).insert(
             argThat {
                 it.productId == defaultMkpProduct.idProduit && it.quantityDiff == 1 && it.type == QUANTITY &&
                     it.itemId == defaultMkpProduct.itemId && it.itemParentId == defaultMkpProduct.itemParentId &&
                     it.sellerId == "2000"
-            }
+            },
         )
     }
 
@@ -224,8 +224,8 @@ class LocalShoppingCartRepositoryTest {
         val fakeProduct = defaultMkpProduct.copy(
             marketPlace = defaultMkpProduct.marketPlace?.copy(
                 seller = malformedSeller,
-                offers = listOf(malformedOffer)
-            )
+                offers = listOf(malformedOffer),
+            ),
         )
         // When
         repository.addMkpProductToCart(
@@ -233,7 +233,7 @@ class LocalShoppingCartRepositoryTest {
             "91156",
             quantityDiff = 1,
             isUserConnected = false,
-            onSuccess = {}
+            onSuccess = {},
         )
 
         // Then
@@ -243,12 +243,12 @@ class LocalShoppingCartRepositoryTest {
                 it.productId == fakeProduct.idProduit && it.quantityDiff == 1 && it.type == QUANTITY &&
                     it.itemId == fakeProduct.itemId && it.itemParentId == fakeProduct.itemParentId &&
                     it.sellerId == null
-            }
+            },
         )
 
         verify(exceptionReporter).reportException(
             argThat { it is MkpMalFormedDataException },
-            isNull()
+            isNull(),
         )
     }
 
@@ -262,7 +262,7 @@ class LocalShoppingCartRepositoryTest {
                 it.productId == defaultProduct.idProduit && it.type == COMMENT && it.comment == "test" &&
                     it.itemId == defaultProduct.itemId && it.itemParentId == defaultProduct.itemParentId &&
                     it.sellerId == ITM_SELLER_ID
-            }
+            },
         )
     }
 
@@ -281,12 +281,12 @@ class LocalShoppingCartRepositoryTest {
             verify(dao).insert(
                 argThat {
                     it.productId == defaultProduct.idProduit && it.itemId == defaultProduct.itemId && it.quantityDiff == 1 && it.type == QUANTITY && it.sellerId == ITM_SELLER_ID
-                }
+                },
             )
             verify(dao).insert(
                 argThat {
                     it.productId == defaultProduct.idProduit && it.itemId == defaultProduct.itemId && it.quantityDiff == 2 && it.type == QUANTITY && it.sellerId == ITM_SELLER_ID
-                }
+                },
             )
         }
     }
@@ -306,10 +306,10 @@ class LocalShoppingCartRepositoryTest {
                         date = 34,
                         itemId = "1516",
                         sellerId = ITM_SELLER_ID,
-                        lastQuantity = 0
-                    )
-                )
-            )
+                        lastQuantity = 0,
+                    ),
+                ),
+            ),
         )
 
         // When
@@ -323,12 +323,12 @@ class LocalShoppingCartRepositoryTest {
             verify(dao).insert(
                 argThat {
                     it.productId == defaultProduct.idProduit && it.itemId == defaultProduct.itemId && it.quantityDiff == 1 && it.type == QUANTITY && it.sellerId == ITM_SELLER_ID && it.lastQuantity == 0
-                }
+                },
             )
             verify(dao).updateEvent(
                 argThat {
                     it.productId == defaultProduct.idProduit && it.itemId == defaultProduct.itemId && it.quantityDiff == 3 && it.type == QUANTITY && it.sellerId == ITM_SELLER_ID && it.lastQuantity == 0
-                }
+                },
             )
         }
     }
@@ -348,10 +348,10 @@ class LocalShoppingCartRepositoryTest {
                         date = 34,
                         itemId = "91156",
                         sellerId = "2000",
-                        lastQuantity = 0
-                    )
-                )
-            )
+                        lastQuantity = 0,
+                    ),
+                ),
+            ),
         )
 
         // When
@@ -360,14 +360,14 @@ class LocalShoppingCartRepositoryTest {
             "91156",
             quantityDiff = 1,
             isUserConnected = false,
-            onSuccess = {}
+            onSuccess = {},
         )
         repository.addMkpProductToCart(
             defaultMkpProduct,
             "91156",
             quantityDiff = 2,
             isUserConnected = false,
-            onSuccess = {}
+            onSuccess = {},
         )
 
         // Then
@@ -379,12 +379,12 @@ class LocalShoppingCartRepositoryTest {
             verify(dao).insert(
                 argThat {
                     it.productId == defaultMkpProduct.idProduit && it.itemId == defaultMkpProduct.itemId && it.quantityDiff == 1 && it.type == QUANTITY && it.sellerId == "2000" && it.lastQuantity == 0
-                }
+                },
             )
             verify(dao).updateEvent(
                 argThat {
                     it.productId == defaultMkpProduct.idProduit && it.itemId == defaultMkpProduct.itemId && it.quantityDiff == 3 && it.type == QUANTITY && it.sellerId == "2000" && it.lastQuantity == 0
-                }
+                },
             )
         }
     }
@@ -399,14 +399,14 @@ class LocalShoppingCartRepositoryTest {
             "91156",
             quantityDiff = 1,
             isUserConnected = false,
-            onSuccess = {}
+            onSuccess = {},
         )
         repository.addMkpProductToCart(
             defaultMkpProduct,
             "91156",
             quantityDiff = 2,
             isUserConnected = false,
-            onSuccess = {}
+            onSuccess = {},
         )
 
         // Then
@@ -418,12 +418,12 @@ class LocalShoppingCartRepositoryTest {
             verify(dao).insert(
                 argThat {
                     it.productId == defaultMkpProduct.idProduit && it.itemId == defaultMkpProduct.itemId && it.quantityDiff == 1 && it.type == QUANTITY && it.sellerId == "2000"
-                }
+                },
             )
             verify(dao).insert(
                 argThat {
                     it.productId == defaultMkpProduct.idProduit && it.itemId == defaultMkpProduct.itemId && it.quantityDiff == 2 && it.type == QUANTITY && it.sellerId == "2000"
-                }
+                },
             )
         }
     }
@@ -439,7 +439,7 @@ class LocalShoppingCartRepositoryTest {
             System.currentTimeMillis(),
             catalog = PDV,
             sellerId = ITM_SELLER_ID,
-            itemId = defaultProduct.itemId
+            itemId = defaultProduct.itemId,
         )
         given(dao.getAllEvents()).willReturn(Single.just(listOf(event)))
         given(converter.fromJson(eq(event.productJson))).willReturn(defaultProduct)
@@ -462,7 +462,7 @@ class LocalShoppingCartRepositoryTest {
             "________productGSON______",
             2,
             System.currentTimeMillis(),
-            itemId = defaultProduct.itemId
+            itemId = defaultProduct.itemId,
         )
         val event2 = quantityEvent(
             defaultProduct.idProduit,
@@ -470,7 +470,7 @@ class LocalShoppingCartRepositoryTest {
             "________productGSON______",
             -2,
             System.currentTimeMillis(),
-            itemId = defaultProduct.itemId
+            itemId = defaultProduct.itemId,
         )
         given(dao.getAllEvents()).willReturn(Single.just(listOf(event1, event2)))
 
@@ -515,7 +515,7 @@ class LocalShoppingCartRepositoryTest {
             true,
             12.7,
             System.currentTimeMillis(),
-            itemId = defaultProduct.itemId
+            itemId = defaultProduct.itemId,
         )
         val event2 = quantityEvent(
             "product2",
@@ -523,7 +523,7 @@ class LocalShoppingCartRepositoryTest {
             "________productGSON2______",
             1,
             System.currentTimeMillis(),
-            itemId = "product2"
+            itemId = "product2",
         )
         given(dao.getAllEvents()).willReturn(Single.just(listOf(event1, event2)))
         given(converter.fromJson(eq(event1.productJson))).willReturn(defaultProduct)
@@ -536,7 +536,7 @@ class LocalShoppingCartRepositoryTest {
                 it.type == QUANTITY &&
                     it.itemId == defaultProduct.itemId &&
                     it.quantityDiff == -currentQuantity
-            }
+            },
         )
         Truth.assertThat(repository[defaultProduct.getIdProduct()]).isNull()
     }
@@ -553,7 +553,7 @@ class LocalShoppingCartRepositoryTest {
             true,
             12.7,
             System.currentTimeMillis(),
-            itemId = defaultProduct.itemId
+            itemId = defaultProduct.itemId,
         )
         val event2 = quantityEvent(
             "product2",
@@ -561,7 +561,7 @@ class LocalShoppingCartRepositoryTest {
             "________productGSON2______",
             1,
             System.currentTimeMillis(),
-            itemId = "product2"
+            itemId = "product2",
         )
         given(dao.getAllEvents()).willReturn(Single.just(listOf(event1, event2)))
         given(dao.lastSnapshotDate).willReturn(lastSyncDate)
@@ -599,15 +599,15 @@ class LocalShoppingCartRepositoryTest {
             now(),
             CartEventType.QUANTITY,
             "",
-            itemId = "productId"
+            itemId = "productId",
         )
         val isUserConnected = true
         val isPresentAlcoholProduct = true
         val validatedItems = listOf(
-            validatedEvent
+            validatedEvent,
         )
         val items = listOf(
-            Item(defaultProduct, 1, acceptsSubstitution = true, isSynced = true)
+            Item(defaultProduct, 1, acceptsSubstitution = true, isSynced = true),
         )
         val synchronizedItems = FilledSynchronizedItems(
             lastSynchronizedDateTime,
@@ -632,16 +632,16 @@ class LocalShoppingCartRepositoryTest {
                     seller = SynchronizedItems.CartSeller(
                         ITM_SELLER_ID,
                         ITM_SELLER_NAME,
-                        null
+                        null,
                     ),
                     conflict = null,
                     valorization = null,
                     animations = null,
                     lotProductsList = null,
-                    volume = 0.0
-                )
+                    volume = 0.0,
+                ),
             ),
-            isPresentAlcoholProduct = isPresentAlcoholProduct
+            isPresentAlcoholProduct = isPresentAlcoholProduct,
         )
 
         // When
@@ -649,7 +649,7 @@ class LocalShoppingCartRepositoryTest {
             validatedItems,
             synchronizedItems,
             isUserConnected,
-            cartId = "CART_ID"
+            cartId = "CART_ID",
         ).test()
 
         // FIXME also verify that contents of repository are up to date, and change is notified
@@ -664,7 +664,7 @@ class LocalShoppingCartRepositoryTest {
             ArgumentMatchers.isNull(),
             eq(isUserConnected),
             eq("CART_ID"),
-            eq(isPresentAlcoholProduct)
+            eq(isPresentAlcoholProduct),
         )
     }
 
@@ -701,7 +701,7 @@ class LocalShoppingCartRepositoryTest {
             true,
             12.7,
             System.currentTimeMillis(),
-            itemId = defaultProduct.itemId
+            itemId = defaultProduct.itemId,
         )
         given(dao.getAllEvents()).willReturn(Single.just(listOf(event)))
         given(converter.fromJson(eq(event.productJson))).willReturn(defaultProduct)
@@ -738,12 +738,12 @@ class LocalShoppingCartRepositoryTest {
             true,
             12.7,
             System.currentTimeMillis(),
-            itemId = defaultProduct.itemId
+            itemId = defaultProduct.itemId,
         )
         val isUserConnected = true
         given(dao.getAllEvents()).willReturn(
             Single.just(listOf(event)), // Before
-            Single.just(emptyList()) // After
+            Single.just(emptyList()), // After
         )
         given(converter.fromJson(any())).willReturn(defaultProduct)
 
@@ -768,12 +768,12 @@ class LocalShoppingCartRepositoryTest {
             true,
             12.7,
             System.currentTimeMillis(),
-            itemId = defaultProduct.itemId
+            itemId = defaultProduct.itemId,
         )
         val isUserConnected = false
         given(dao.getAllEvents()).willReturn(
             Single.just(listOf(event)), // Before
-            Single.just(listOf(event)) // After
+            Single.just(listOf(event)), // After
         )
         given(converter.fromJson(any())).willReturn(defaultProduct)
 
@@ -821,7 +821,7 @@ class LocalShoppingCartRepositoryTest {
             true,
             12.7,
             System.currentTimeMillis(),
-            itemId = defaultProduct.itemId
+            itemId = defaultProduct.itemId,
         )
         given(dao.getAllEvents()).willReturn(Single.just(listOf(event)))
         given(converter.fromJson(eq(event.productJson))).willReturn(product)
@@ -841,7 +841,7 @@ class LocalShoppingCartRepositoryTest {
                         it.itemId == defaultProduct.itemId
                     ) &&
                     !it.acceptsSubstitution
-            }
+            },
         )
     }
 
@@ -857,7 +857,7 @@ class LocalShoppingCartRepositoryTest {
             12.7,
             System.currentTimeMillis(),
             catalog = PDV,
-            itemId = defaultProduct.itemId
+            itemId = defaultProduct.itemId,
         )
         val event2 = quantityEvent(
             "product2",
@@ -866,7 +866,7 @@ class LocalShoppingCartRepositoryTest {
             1,
             System.currentTimeMillis(),
             catalog = PDV,
-            itemId = "product2"
+            itemId = "product2",
         )
         val event3 = substitutionEvent(
             "product2",
@@ -875,7 +875,7 @@ class LocalShoppingCartRepositoryTest {
             false,
             System.currentTimeMillis(),
             catalog = PDV,
-            itemId = "product2"
+            itemId = "product2",
         )
 
         given(dao.getAllEvents()).willReturn(Single.just(listOf(event1, event2, event3)))
@@ -910,7 +910,7 @@ class LocalShoppingCartRepositoryTest {
             true,
             327.5,
             System.currentTimeMillis(),
-            itemId = defaultProduct.itemId
+            itemId = defaultProduct.itemId,
         )
         given(dao.getAllEvents()).willReturn(Single.just(listOf(event1)))
         given(converter.fromJson(eq(event1.productJson))).willReturn(defaultProduct)
@@ -935,7 +935,7 @@ class LocalShoppingCartRepositoryTest {
             327.5,
             System.currentTimeMillis(),
             catalog = PDV,
-            itemId = defaultProduct.itemId
+            itemId = defaultProduct.itemId,
         )
         val event2 = quantityEvent(
             defaultProduct.idProduit,
@@ -944,7 +944,7 @@ class LocalShoppingCartRepositoryTest {
             -1,
             System.currentTimeMillis(),
             catalog = PDV,
-            itemId = defaultProduct.itemId
+            itemId = defaultProduct.itemId,
         )
         given(dao.getAllEvents()).willReturn(Single.just(listOf(event1, event2)))
         given(converter.fromJson(eq(event1.productJson))).willReturn(defaultProduct)
@@ -970,7 +970,7 @@ class LocalShoppingCartRepositoryTest {
             true,
             327.5,
             System.currentTimeMillis(),
-            itemId = product1.itemId
+            itemId = product1.itemId,
         )
         val event2 = snapshotEvent(
             product2.idProduit,
@@ -980,7 +980,7 @@ class LocalShoppingCartRepositoryTest {
             true,
             12.5,
             System.currentTimeMillis(),
-            itemId = product2.itemId
+            itemId = product2.itemId,
         )
 
         given(converter.fromJson(eq(event1.productJson))).willReturn(product1)
@@ -1038,7 +1038,7 @@ class LocalShoppingCartRepositoryTest {
         verify(dao).insert(
             argThat {
                 it.itemId == defaultProduct.itemId && it.quantityDiff == 1 && it.type == QUANTITY
-            }
+            },
         )
     }
 
@@ -1055,12 +1055,12 @@ class LocalShoppingCartRepositoryTest {
             verify(dao).insert(
                 argThat {
                     it.itemId == defaultProduct.itemId && it.quantityDiff == 1 && it.type == QUANTITY
-                }
+                },
             )
             verify(dao).insert(
                 argThat {
                     it.itemId == defaultProduct.itemId && it.quantityDiff == 3 && it.type == QUANTITY
-                }
+                },
             )
         }
     }

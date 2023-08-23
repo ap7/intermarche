@@ -63,18 +63,18 @@ fun getDiscountUnit(discount: CustomOfferDiscount): Pair<String, Int> {
         return Pair(
             (discount.minimumNumberProduct - discount.getFreeBundleQty()).toInt().toString() +
                 "+" + discount.getFreeBundleQty().toInt(),
-            R.string.custom_offers_discount_value_currency
+            R.string.custom_offers_discount_value_currency,
         )
     }
     val prefix = if (discount.minimumNumberProduct > 1) "-" else ""
     return when (discount.unit) {
         CustomOfferUnit.PERCENT -> Pair(
             prefix + discount.value.toInt().toString(),
-            R.string.custom_offers_discount_value_percentage
+            R.string.custom_offers_discount_value_percentage,
         )
         CustomOfferUnit.CURRENCY -> Pair(
             prefix + PriceFormatter.format(price = discount.value),
-            R.string.custom_offers_discount_value_currency
+            R.string.custom_offers_discount_value_currency,
         )
     }
 }
@@ -97,7 +97,10 @@ fun getDiscountType(discount: CustomOfferDiscount): Int {
 fun CustomOfferUIData.getRemainingDaysUIInfos(): Pair<Color, Int> {
     val expiresSoon = daysRemaining <= DaysOffersThreshold
     val color = if (expiresSoon) ItmColors.warningColor else ItmColors.loyaltyColor
-    val icon = if (expiresSoon) R.drawable.ic_time_orange
-    else R.drawable.ic_time_green
+    val icon = if (expiresSoon) {
+        R.drawable.ic_time_orange
+    } else {
+        R.drawable.ic_time_green
+    }
     return Pair(color, icon)
 }

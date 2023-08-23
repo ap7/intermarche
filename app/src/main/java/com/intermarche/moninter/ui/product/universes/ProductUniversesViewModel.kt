@@ -7,7 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_PROMO_ID
-import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_TYPE
+import com.intermarche.moninter.domain.dynamicui.DynamicUiType
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult.NoEcommerceStoreResult
@@ -34,19 +34,19 @@ import kotlinx.coroutines.flow.update
 @Suppress("UNCHECKED_CAST")
 class ProductUniversesViewModelFactory(
     private val getUniverses: GetUniversesUseCase,
-    private val getDynamicUiUseCase: GetDynamicUiUseCase
+    private val getDynamicUiUseCase: GetDynamicUiUseCase,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return ProductUniversesViewModel(
             getUniverses,
-            getDynamicUiUseCase
+            getDynamicUiUseCase,
         ) as T
     }
 }
 
 class ProductUniversesViewModel(
     private val getUniverses: GetUniversesUseCase,
-    private val getDynamicUiUseCase: GetDynamicUiUseCase
+    private val getDynamicUiUseCase: GetDynamicUiUseCase,
 ) : ViewModel(), DefaultLifecycleObserver {
     companion object {
         const val NUMBER_OF_UNMISSABLE = 4
@@ -143,8 +143,8 @@ class ProductUniversesViewModel(
                             dynamicUiId = DYNAMIC_UI_PROMO_ID,
                             isBold = true,
                             textColor = ItmColors.defaultTextColor,
-                            showHighLightText = true
-                        )
+                            showHighLightText = true,
+                        ),
                     )
                 }
 
@@ -155,9 +155,9 @@ class ProductUniversesViewModel(
                             imageUrl = productCategory.imageSquareUrl,
                             productCategory = productCategory,
                             dynamicUiId = productCategory.id.toString(),
-                            isBold = productCategory.shopId in NEWS_SHOP_IDS
+                            isBold = productCategory.shopId in NEWS_SHOP_IDS,
                         )
-                    }
+                    },
                 )
                 Pair(mutableList.toList(), failedToRefresh)
             }
@@ -166,7 +166,7 @@ class ProductUniversesViewModel(
                     .concatMap { universeItemViewHolder ->
                         getDynamicUiUseCase.getCategoryDynamicUi(
                             universeItemViewHolder.dynamicUiId,
-                            DYNAMIC_UI_TYPE.RAYON
+                            DynamicUiType.RAYON,
                         )
                             .map { optional ->
                                 universeItemViewHolder.copy(dynamicUiItem = optional.safeGet())
@@ -212,7 +212,7 @@ class ProductUniversesViewModel(
                         }
                         else -> onFailedToRefresh.pushEvent()
                     }
-                }
+                },
             )
     }
 
@@ -224,5 +224,5 @@ class ProductUniversesViewModel(
 
 enum class UniversesItemType(@StringRes val title: Int) {
     Unmissable(title = R.string.universes_unmissables_items_header),
-    Universes(R.string.universes_items_header)
+    Universes(R.string.universes_items_header),
 }

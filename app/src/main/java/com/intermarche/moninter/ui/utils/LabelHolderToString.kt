@@ -15,12 +15,12 @@ fun LabelHolder.toCharSequence(context: Context): CharSequence {
             context.resources.getQuantityString(
                 resId,
                 quantity,
-                *formatArgs.toTypedArray()
+                *formatArgs.toTypedArray(),
             )
         is LabelHolder.HtmlStringResData ->
             HtmlCompat.fromHtml(
                 context.getString(resId, *formatArgs.toTypedArray()),
-                HtmlCompat.FROM_HTML_MODE_LEGACY
+                HtmlCompat.FROM_HTML_MODE_LEGACY,
             )
     }
 }

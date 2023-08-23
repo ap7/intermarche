@@ -66,7 +66,7 @@ class PaymentWebViewActivity :
 
             override fun shouldOverrideUrlLoading(
                 view: WebView,
-                request: WebResourceRequest
+                request: WebResourceRequest,
             ): Boolean {
                 return shouldOverrideUrl(request.url)
             }
@@ -81,9 +81,9 @@ class PaymentWebViewActivity :
                                 putExtra(PAYMENT_STATUS_PARAMETER, SUCCESS)
                                 putExtra(
                                     PAYMENT_ORDER_ID_PARAMETER,
-                                    url.getOrderIdFromUri()
+                                    url.getOrderIdFromUri(),
                                 )
-                            }
+                            },
                         )
                         finish()
                     }
@@ -96,7 +96,7 @@ class PaymentWebViewActivity :
                     url.isPaymentFailUrl() -> {
                         setResult(
                             RESULT_ERROR,
-                            Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, FAIL) }
+                            Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, FAIL) },
                         )
                         finish()
                     }
@@ -105,7 +105,7 @@ class PaymentWebViewActivity :
                         logPayBoxException()
                         setResult(
                             RESULT_ERROR,
-                            Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, FAIL_SECURITY) }
+                            Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, FAIL_SECURITY) },
                         )
                         finish()
                     }
@@ -114,7 +114,7 @@ class PaymentWebViewActivity :
                         logPayBoxException()
                         setResult(
                             RESULT_ERROR,
-                            Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, TIMEOUT) }
+                            Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, TIMEOUT) },
                         )
                         finish()
                     }
@@ -123,7 +123,7 @@ class PaymentWebViewActivity :
                         logPayBoxException()
                         setResult(
                             RESULT_ERROR,
-                            Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, ERROR) }
+                            Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, ERROR) },
                         )
                         finish()
                     }

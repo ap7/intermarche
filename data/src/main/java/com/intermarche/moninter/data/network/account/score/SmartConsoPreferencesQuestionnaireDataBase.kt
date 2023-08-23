@@ -6,7 +6,7 @@ import androidx.room.RoomDatabase
 @Database(
     entities = [SmartConsoPreferencesQuestionnaireAnsweredEvent::class],
     version = 1,
-    exportSchema = false
+    exportSchema = false,
 )
 abstract class SmartConsoPreferencesQuestionnaireDataBase : RoomDatabase() {
     abstract fun questionnaireDab(): SmartConsoPreferencesQuestionnaireDao

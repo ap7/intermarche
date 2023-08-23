@@ -52,7 +52,7 @@ class ItmInterceptorTest {
                 onlinePreferences = onlinePreferences,
                 uniqueIdGenerator = mock(),
                 authorizationDomain = mockServer.baseUrl,
-                partnerTrackingProvider = partnerTrackingProvider
+                partnerTrackingProvider = partnerTrackingProvider,
             )
         given(tokenProvider.isAuthorized()).willAnswer { true }
         given(onlinePreferences.containsAccount()).willAnswer { true }
@@ -127,7 +127,7 @@ class ItmInterceptorTest {
         val expectedKey = "KEY"
         val expectedValue = "VALUE"
         given(partnerTrackingProvider.retrieveTrackingValues()).willReturn(
-            mapOf(expectedKey to expectedValue)
+            mapOf(expectedKey to expectedValue),
         )
 
         // WHEN

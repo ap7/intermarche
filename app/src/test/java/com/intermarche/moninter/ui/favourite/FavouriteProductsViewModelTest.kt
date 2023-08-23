@@ -41,7 +41,6 @@ import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import io.reactivex.Single
-import java.util.Locale
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -63,6 +62,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.LooperMode
+import java.util.Locale
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
@@ -136,9 +136,9 @@ class FavouriteProductsViewModelTest {
                             "promotions",
                             "imageUrl2",
                             3,
-                            false
-                        )
-                    )
+                            false,
+                        ),
+                    ),
                 )
             }
 
@@ -165,7 +165,7 @@ class FavouriteProductsViewModelTest {
         assertThat(viewModel.productsViewModel).hasSize(2)
         assertThat(viewModel.productsViewModel[1]).isInstanceOf(ProductItemViewModel::class.java)
         assertThat((viewModel.productsViewModel[1] as ProductItemViewModel).cellModel).isEqualTo(
-            productCellModel
+            productCellModel,
         )
         assertThat(viewModel.emptyStateViewModel.get()).isNull()
     }
@@ -180,7 +180,7 @@ class FavouriteProductsViewModelTest {
         assertThat(viewModel.productsViewModel).hasSize(2)
         assertThat(viewModel.productsViewModel[0]).isInstanceOf(ProductHeaderViewModel::class.java)
         assertThat((viewModel.productsViewModel[0] as ProductHeaderViewModel).title).isEqualTo(
-            "promotions (1)"
+            "promotions (1)",
         )
     }
 
@@ -200,7 +200,7 @@ class FavouriteProductsViewModelTest {
         assertThat(emptyState.infoRes).isEqualTo(R.string.usual_products_empty_state_msg)
         assertThat(emptyState.actions.size).isEqualTo(1)
         assertThat(emptyState.actions[0].actionRes).isEqualTo(
-            R.string.usual_products_empty_state_action
+            R.string.usual_products_empty_state_action,
         )
     }
 
@@ -218,13 +218,13 @@ class FavouriteProductsViewModelTest {
         assertThat(emptyState.infoRes).isEqualTo(R.string.usual_products_not_signed_state_msg)
         assertThat(emptyState.actions.size).isEqualTo(2)
         assertThat(emptyState.actions[0].actionRes).isEqualTo(
-            R.string.usual_products_not_signed_state_sign_in
+            R.string.usual_products_not_signed_state_sign_in,
         )
         assertThat(emptyState.actions[1].actionRes).isEqualTo(
-            R.string.usual_products_not_signed_state_sign_up
+            R.string.usual_products_not_signed_state_sign_up,
         )
         assertThat(emptyState.actions[1].actionDescriptionRes).isEqualTo(
-            R.string.usual_products_not_signed_state_sign_up_desc
+            R.string.usual_products_not_signed_state_sign_up_desc,
         )
     }
 
@@ -254,10 +254,10 @@ class FavouriteProductsViewModelTest {
                 store.copy(
                     eCommerceServices = listOf(
                         Store.ECommerceService(Store.AccessMode.DRIVE),
-                        Store.ECommerceService(Store.AccessMode.DRIVE24)
-                    )
-                )
-            )
+                        Store.ECommerceService(Store.AccessMode.DRIVE24),
+                    ),
+                ),
+            ),
         )
         // when
         viewModel.initContent()
@@ -271,9 +271,9 @@ class FavouriteProductsViewModelTest {
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
                 storeStatusPresent.copy(
-                    store = store.copy(eCommerceServices = emptyList())
-                )
-            )
+                    store = store.copy(eCommerceServices = emptyList()),
+                ),
+            ),
         )
         // when
         viewModel.initContent()
@@ -293,7 +293,7 @@ class FavouriteProductsViewModelTest {
         verify(quantityUpdateUseCase).addToCart(
             eq(product),
             eq(2),
-            ArgumentMatchers.isNull()
+            ArgumentMatchers.isNull(),
         )
     }
 
@@ -310,7 +310,7 @@ class FavouriteProductsViewModelTest {
         // then
         Shadows.shadowOf(Looper.getMainLooper()).idle()
         assertThat((viewModel.productsViewModel[1] as ProductItemViewModel).quantityLabel).isNotEqualTo(
-            "6"
+            "6",
         )
     }
 
@@ -353,9 +353,9 @@ class FavouriteProductsViewModelTest {
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
                 storeStatusPresent.copy(
-                    store = noEcommerceStore
-                )
-            )
+                    store = noEcommerceStore,
+                ),
+            ),
         )
         given(storesManager.getStoreOrError()).willReturn(Single.just(noEcommerceStore))
         val listener = mock<FavouriteProductsListener>()
@@ -393,7 +393,7 @@ class FavouriteProductsViewModelTest {
             tagContext = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase,
             tagManager = mock(),
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
     }
 }

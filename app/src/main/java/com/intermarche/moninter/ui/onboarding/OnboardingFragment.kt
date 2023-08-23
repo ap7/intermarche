@@ -42,7 +42,7 @@ class OnboardingFragment : BaseFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         bindings = DataBindingUtil.inflate(inflater, R.layout.onboarding_step, container, false)
         bindings.model = viewModel

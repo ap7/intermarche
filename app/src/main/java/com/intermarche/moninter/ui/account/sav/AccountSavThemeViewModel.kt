@@ -18,7 +18,7 @@ class AccountSavThemeViewModel(
     val savTheme: SavTheme,
     private val onItemClick: ((SavTheme) -> Unit)? = null,
     override val layout: Int = R.layout.account_sav_theme_item_layout,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     val label = savTheme.label
@@ -49,5 +49,5 @@ enum class SavThemeType {
     LIVRAISON,
     APPLICATION,
     PROBLEME_TECHNIQUE,
-    AUTRE
+    AUTRE,
 }

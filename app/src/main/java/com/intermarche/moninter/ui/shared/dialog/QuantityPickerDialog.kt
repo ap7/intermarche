@@ -32,7 +32,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
             newQuantity: Int,
             oldQuantity: Int,
             offerId: String? = null,
-            auctionId: String? = null
+            auctionId: String? = null,
         )
     }
 
@@ -46,7 +46,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
     private val adapter by unsafeLazy {
         QuantityRecyclerViewAdapter(
             requireContext(),
-            selectedQuantityIncrementCount
+            selectedQuantityIncrementCount,
         ).apply {
             setOnQuantityPickListener(this@QuantityPickerDialog)
         }
@@ -72,7 +72,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
             quantityIncrementCount: Int?,
             isProductReplace: Boolean,
             offerId: String?,
-            auctionId: String?
+            auctionId: String?,
         ): QuantityPickerDialog {
             val fragment = QuantityPickerDialog()
 
@@ -96,7 +96,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
             quantityIncrementCount: Int?,
             isProductReplace: Boolean = false,
             offerId: String?,
-            auctionId: String? = null
+            auctionId: String? = null,
         ) {
             val ft = activity.supportFragmentManager.beginTransaction()
             val prev = activity.supportFragmentManager.findFragmentByTag(TAG)
@@ -110,7 +110,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
                 quantityIncrementCount,
                 isProductReplace,
                 offerId,
-                auctionId = auctionId
+                auctionId = auctionId,
             )
             newFragment.show(activity.supportFragmentManager, TAG)
         }
@@ -139,7 +139,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         val contextThemeWrapper =
             ContextThemeWrapper(activity, R.style.AppTheme)
@@ -162,7 +162,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
             val items = quantityContent.getItems(
                 product,
                 isProductReplace = isProductReplace,
-                offerId = offerId
+                offerId = offerId,
             )
             this@QuantityPickerDialog.adapter.setData(items)
 
@@ -173,8 +173,8 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
             addItemDecoration(
                 MaterialDividerItemDecoration(
                     context,
-                    MaterialDividerItemDecoration.VERTICAL
-                )
+                    MaterialDividerItemDecoration.VERTICAL,
+                ),
             )
             runCatching { smoothScrollToPosition(selectedQuantityIncrementCount) }
         }
@@ -186,7 +186,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
             item.units,
             selectedQuantityIncrementCount,
             offerId,
-            auctionId = auctionId
+            auctionId = auctionId,
         )
         dismiss()
     }
@@ -200,12 +200,12 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         recyclerView.layoutManager?.let {
             outState.putParcelable(
                 STATE_RECYCLERVIEW,
-                it.onSaveInstanceState()
+                it.onSaveInstanceState(),
             )
         }
         outState.putParcelableArrayList(
             STATE_ADAPTER,
-            adapter.onSaveInstanceState().toJavaArrayList()
+            adapter.onSaveInstanceState().toJavaArrayList(),
         )
     }
 
@@ -216,8 +216,8 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
                 ?.let { adapter.onRestoreInstanceState(it) }
             recyclerView.layoutManager?.onRestoreInstanceState(
                 savedInstanceState.getParcelable(
-                    STATE_RECYCLERVIEW
-                )
+                    STATE_RECYCLERVIEW,
+                ),
             )
         }
     }

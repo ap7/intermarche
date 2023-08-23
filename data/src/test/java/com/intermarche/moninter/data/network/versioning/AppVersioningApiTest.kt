@@ -50,7 +50,7 @@ class AppVersioningApiTest {
                 createDefaultMockResponse(
                     request = request,
                     fileName = "versioning.json",
-                    pathMatcher = "/mobileversions/"
+                    pathMatcher = "/mobileversions/",
                 )
             }
             // When

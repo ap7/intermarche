@@ -19,14 +19,14 @@ import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 fun ItmTab(
     text: String,
     selected: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     Column(
         Modifier
             .fillMaxWidth()
             .clickable { onClick.invoke() },
         verticalArrangement = Arrangement.SpaceBetween,
-        horizontalAlignment = Alignment.CenterHorizontally
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
             text = text,
@@ -34,7 +34,7 @@ fun ItmTab(
             fontWeight = FontWeight.Bold,
             fontSize = 14.sp,
             color = if (selected) ItmColors.primary else ItmColors.defaultTextColor,
-            modifier = Modifier.padding(12.dp)
+            modifier = Modifier.padding(12.dp),
 
         )
     }

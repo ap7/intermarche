@@ -60,7 +60,7 @@ fun ItmDialog(error: DialogUIState) {
         secondaryActionLabelRes = error.secondaryActionLabelRes,
         secondaryActionLabelAnnotatedString = error.secondaryActionLabelAnnotatedString,
         secondaryActionLabelResData = error.secondaryActionLabelResData,
-        secondaryAction = error.secondaryAction
+        secondaryAction = error.secondaryAction,
     )
 }
 
@@ -86,7 +86,7 @@ fun ItmDialog(
     @StringRes secondaryActionLabelRes: Int? = null,
     secondaryActionLabelAnnotatedString: AnnotatedString? = null,
     secondaryActionLabelResData: LabelHolder? = null,
-    secondaryAction: (() -> Unit)? = null
+    secondaryAction: (() -> Unit)? = null,
 ) {
     ItmDialogCustomContent(
         onDismissRequest = onDismissRequest,
@@ -104,7 +104,7 @@ fun ItmDialog(
         secondaryActionLabelRes = secondaryActionLabelRes,
         secondaryActionLabelAnnotatedString = secondaryActionLabelAnnotatedString,
         secondaryActionLabelResData = secondaryActionLabelResData,
-        secondaryAction = secondaryAction
+        secondaryAction = secondaryAction,
     ) {
         Column(modifier = Modifier.padding(horizontal = 24.dp)) {
             TextContentMR(
@@ -113,7 +113,7 @@ fun ItmDialog(
                 labelAnnotatedString = messageAnnotatedString,
                 labelResData = messageResData,
                 modifier = Modifier
-                    .padding(bottom = 16.dp)
+                    .padding(bottom = 16.dp),
             )
 
             supportErrorCode?.let {
@@ -123,7 +123,7 @@ fun ItmDialog(
                     fontWeight = FontWeight.Normal,
                     fontSize = 10.sp,
                     color = ItmColors.grey400,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 )
             }
         }
@@ -150,7 +150,7 @@ fun ItmDialogCustomContent(
     secondaryActionLabelResData: LabelHolder? = null,
     secondaryAction: (() -> Unit)? = null,
     horizontalPadding: Dp = 24.dp,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     // AlertDialog doesn't work with the Icon above title, so create a custom Dialog.
     Dialog(
@@ -161,17 +161,17 @@ fun ItmDialogCustomContent(
             securePolicy = SecureFlagPolicy.Inherit,
             // Default settings is buggy and may crop height of the content,
             // so deactivate it and fix width to 300dp.
-            usePlatformDefaultWidth = false
-        )
+            usePlatformDefaultWidth = false,
+        ),
     ) {
         Surface(
-            shape = MaterialTheme.shapes.medium
+            shape = MaterialTheme.shapes.medium,
         ) {
             Column(
                 modifier = Modifier
                     .width(300.dp)
                     .padding(top = 24.dp, bottom = 8.dp)
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(rememberScrollState()),
             ) {
                 iconRes?.let {
                     Image(
@@ -180,21 +180,21 @@ fun ItmDialogCustomContent(
                         modifier = Modifier
                             .align(Alignment.CenterHorizontally)
                             .padding(horizontal = horizontalPadding)
-                            .padding(bottom = 16.dp)
+                            .padding(bottom = 16.dp),
                     )
                 }
                 val title = toNullableAnnotatedString(
                     titleString,
                     titleRes,
                     titleAnnotatedString,
-                    titleResData
+                    titleResData,
                 )
                 title?.let {
                     TextTitle2(
                         labelAnnotatedString = title,
                         modifier = Modifier
                             .padding(horizontal = horizontalPadding)
-                            .padding(bottom = 16.dp)
+                            .padding(bottom = 16.dp),
                     )
                 }
 
@@ -204,18 +204,18 @@ fun ItmDialogCustomContent(
                     horizontalArrangement = Arrangement.End,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = horizontalPadding)
+                        .padding(horizontal = horizontalPadding),
                 ) {
                     val secondaryActionLabel = toNullableAnnotatedString(
                         secondaryActionLabelString,
                         secondaryActionLabelRes,
                         secondaryActionLabelAnnotatedString,
-                        secondaryActionLabelResData
+                        secondaryActionLabelResData,
                     )
                     if (secondaryActionLabel != null && secondaryAction != null) {
                         ItmTextButton(
                             labelAnnotatedString = secondaryActionLabel,
-                            onClick = secondaryAction
+                            onClick = secondaryAction,
                         )
                     }
 
@@ -223,13 +223,13 @@ fun ItmDialogCustomContent(
                         primaryActionLabelString,
                         primaryActionLabelRes,
                         primaryActionLabelAnnotatedString,
-                        primaryActionLabelResData
+                        primaryActionLabelResData,
                     )
 
                     if (primaryActionLabel != null && primaryAction != null) {
                         ItmTextButton(
                             labelAnnotatedString = primaryActionLabel,
-                            onClick = primaryAction
+                            onClick = primaryAction,
                         )
                     }
                 }

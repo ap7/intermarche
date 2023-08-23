@@ -54,35 +54,41 @@ class FiltrableProductListUseCaseTest {
         useCase.filters = listOf(
             data.filter11.copy(
                 type = FilterType.CATEGORY, id = "1",
-                state = Query.FilterState.ENABLED, productCount = 1
+                state = Query.FilterState.ENABLED, productCount = 1,
             ),
             data.filter11.copy(
                 type = FilterType.CATEGORY, id = "2",
-                state = Query.FilterState.SELECTED, productCount = 2
+                state = Query.FilterState.SELECTED, productCount = 2,
             ),
             data.filter11.copy(
                 type = FilterType.CATEGORY, id = "3",
-                state = Query.FilterState.DISABLED, productCount = null
+                state = Query.FilterState.DISABLED, productCount = null,
             ),
             data.filter11.copy(
                 type = FilterType.BRAND, id = "2",
-                state = Query.FilterState.SELECTED, productCount = 2
-            )
+                state = Query.FilterState.SELECTED, productCount = 2,
+            ),
         )
 
         val availableFilters = listOf(
             data.filter11.copy(
-                type = FilterType.CATEGORY, id = "1",
-                state = Query.FilterState.ENABLED, productCount = 11
+                type = FilterType.CATEGORY,
+                id = "1",
+                state = Query.FilterState.ENABLED,
+                productCount = 11,
             ),
             data.filter11.copy(
-                type = FilterType.CATEGORY, id = "3",
-                state = Query.FilterState.ENABLED, productCount = 13
+                type = FilterType.CATEGORY,
+                id = "3",
+                state = Query.FilterState.ENABLED,
+                productCount = 13,
             ),
             data.filter11.copy(
-                type = FilterType.BRAND, id = "2",
-                state = Query.FilterState.ENABLED, productCount = 12
-            )
+                type = FilterType.BRAND,
+                id = "2",
+                state = Query.FilterState.ENABLED,
+                productCount = 12,
+            ),
         )
 
         // When
@@ -93,22 +99,30 @@ class FiltrableProductListUseCaseTest {
             res,
             listOf(
                 data.filter11.copy(
-                    type = FilterType.CATEGORY, id = "1",
-                    state = Query.FilterState.ENABLED, productCount = 11
+                    type = FilterType.CATEGORY,
+                    id = "1",
+                    state = Query.FilterState.ENABLED,
+                    productCount = 11,
                 ),
                 data.filter11.copy(
-                    type = FilterType.CATEGORY, id = "2",
-                    state = Query.FilterState.DISABLED, productCount = null
+                    type = FilterType.CATEGORY,
+                    id = "2",
+                    state = Query.FilterState.DISABLED,
+                    productCount = null,
                 ),
                 data.filter11.copy(
-                    type = FilterType.CATEGORY, id = "3",
-                    state = Query.FilterState.ENABLED, productCount = 13
+                    type = FilterType.CATEGORY,
+                    id = "3",
+                    state = Query.FilterState.ENABLED,
+                    productCount = 13,
                 ),
                 data.filter11.copy(
-                    type = FilterType.BRAND, id = "2",
-                    state = Query.FilterState.SELECTED, productCount = 12
-                )
-            )
+                    type = FilterType.BRAND,
+                    id = "2",
+                    state = Query.FilterState.SELECTED,
+                    productCount = 12,
+                ),
+            ),
         )
     }
 
@@ -120,35 +134,41 @@ class FiltrableProductListUseCaseTest {
         useCase.filters = listOf(
             data.filter11.copy(
                 type = FilterType.CATEGORY, id = "1",
-                state = Query.FilterState.ENABLED, productCount = 1
+                state = Query.FilterState.ENABLED, productCount = 1,
             ),
             data.filter11.copy(
                 type = FilterType.CATEGORY, id = "2",
-                state = Query.FilterState.SELECTED, productCount = 2
+                state = Query.FilterState.SELECTED, productCount = 2,
             ),
             data.filter11.copy(
                 type = FilterType.CATEGORY, id = "3",
-                state = Query.FilterState.DISABLED, productCount = null
+                state = Query.FilterState.DISABLED, productCount = null,
             ),
             data.filter11.copy(
                 type = FilterType.BRAND, id = "2",
-                state = Query.FilterState.SELECTED, productCount = 2
-            )
+                state = Query.FilterState.SELECTED, productCount = 2,
+            ),
         )
 
         val availableFilters = listOf(
             data.filter11.copy(
-                type = FilterType.CATEGORY, id = "1",
-                state = Query.FilterState.ENABLED, productCount = 11
+                type = FilterType.CATEGORY,
+                id = "1",
+                state = Query.FilterState.ENABLED,
+                productCount = 11,
             ),
             data.filter11.copy(
-                type = FilterType.CATEGORY, id = "3",
-                state = Query.FilterState.ENABLED, productCount = 13
+                type = FilterType.CATEGORY,
+                id = "3",
+                state = Query.FilterState.ENABLED,
+                productCount = 13,
             ),
             data.filter11.copy(
-                type = FilterType.BRAND, id = "2",
-                state = Query.FilterState.ENABLED, productCount = 12
-            )
+                type = FilterType.BRAND,
+                id = "2",
+                state = Query.FilterState.ENABLED,
+                productCount = 12,
+            ),
         )
 
         // When
@@ -161,22 +181,30 @@ class FiltrableProductListUseCaseTest {
             res,
             listOf(
                 data.filter11.copy(
-                    type = FilterType.CATEGORY, id = "1",
-                    state = Query.FilterState.SELECTED, productCount = 11
+                    type = FilterType.CATEGORY,
+                    id = "1",
+                    state = Query.FilterState.SELECTED,
+                    productCount = 11,
                 ),
                 data.filter11.copy(
-                    type = FilterType.CATEGORY, id = "2",
-                    state = Query.FilterState.DISABLED, productCount = null
+                    type = FilterType.CATEGORY,
+                    id = "2",
+                    state = Query.FilterState.DISABLED,
+                    productCount = null,
                 ),
                 data.filter11.copy(
-                    type = FilterType.CATEGORY, id = "3",
-                    state = Query.FilterState.ENABLED, productCount = 13
+                    type = FilterType.CATEGORY,
+                    id = "3",
+                    state = Query.FilterState.ENABLED,
+                    productCount = 13,
                 ),
                 data.filter11.copy(
-                    type = FilterType.BRAND, id = "2",
-                    state = Query.FilterState.SELECTED, productCount = 12
-                )
-            )
+                    type = FilterType.BRAND,
+                    id = "2",
+                    state = Query.FilterState.SELECTED,
+                    productCount = 12,
+                ),
+            ),
         )
     }
 
@@ -187,25 +215,30 @@ class FiltrableProductListUseCaseTest {
 
         val filters = listOf(
             data.filter11.copy(
-                type = FilterType.CATEGORY, id = "1",
-                state = Query.FilterState.ENABLED
+                type = FilterType.CATEGORY,
+                id = "1",
+                state = Query.FilterState.ENABLED,
             ),
             data.filter11.copy(
-                type = FilterType.CATEGORY, id = "2",
-                state = Query.FilterState.SELECTED
+                type = FilterType.CATEGORY,
+                id = "2",
+                state = Query.FilterState.SELECTED,
             ),
             data.filter11.copy(
-                type = FilterType.CATEGORY, id = "3",
-                state = Query.FilterState.DISABLED
+                type = FilterType.CATEGORY,
+                id = "3",
+                state = Query.FilterState.DISABLED,
             ),
             data.filter11.copy(
-                type = FilterType.CATEGORY, id = "4",
-                state = Query.FilterState.SELECTED
+                type = FilterType.CATEGORY,
+                id = "4",
+                state = Query.FilterState.SELECTED,
             ),
             data.filter11.copy(
-                type = FilterType.BRAND, id = "2",
-                state = Query.FilterState.SELECTED
-            )
+                type = FilterType.BRAND,
+                id = "2",
+                state = Query.FilterState.SELECTED,
+            ),
         )
 
         useCase.filters = filters
@@ -213,10 +246,11 @@ class FiltrableProductListUseCaseTest {
         Truth.assertThat(useCase.userSelectedFilters.toList()).isEqualTo(
             listOf(
                 data.filter11.copy(
-                    type = FilterType.CATEGORY, id = "1",
-                    state = Query.FilterState.SELECTED
-                )
-            )
+                    type = FilterType.CATEGORY,
+                    id = "1",
+                    state = Query.FilterState.SELECTED,
+                ),
+            ),
         )
         useCase.toggleFilter(filter = filters[0].copy(state = Query.FilterState.SELECTED))
         Truth.assertThat(useCase.userSelectedFilters).isEmpty()
@@ -227,12 +261,14 @@ class FiltrableProductListUseCaseTest {
         // Given
         val data = com.intermarche.moninter.domain.product.search.Data()
         val filter1 = data.filter11.copy(
-            type = FilterType.CATEGORY, id = "1",
-            state = Query.FilterState.ENABLED
+            type = FilterType.CATEGORY,
+            id = "1",
+            state = Query.FilterState.ENABLED,
         )
         val filter2 = data.filter11.copy(
-            type = FilterType.CATEGORY, id = "2",
-            state = Query.FilterState.SELECTED
+            type = FilterType.CATEGORY,
+            id = "2",
+            state = Query.FilterState.SELECTED,
         )
         useCase.filters = listOf(filter1, filter2)
 
@@ -246,8 +282,8 @@ class FiltrableProductListUseCaseTest {
             useCase.filters,
             listOf(
                 filter1.copy(state = Query.FilterState.SELECTED),
-                filter2.copy(state = Query.FilterState.SELECTED)
-            )
+                filter2.copy(state = Query.FilterState.SELECTED),
+            ),
         )
     }
 
@@ -256,16 +292,19 @@ class FiltrableProductListUseCaseTest {
         // Given
         val data = com.intermarche.moninter.domain.product.search.Data()
         val filter1 = data.filter11.copy(
-            type = FilterType.CATEGORY, id = "1",
-            state = Query.FilterState.ENABLED
+            type = FilterType.CATEGORY,
+            id = "1",
+            state = Query.FilterState.ENABLED,
         )
         val filter2 = data.filter11.copy(
-            type = FilterType.CATEGORY, id = "2",
-            state = Query.FilterState.SELECTED
+            type = FilterType.CATEGORY,
+            id = "2",
+            state = Query.FilterState.SELECTED,
         )
         val filter3 = data.filter11.copy(
-            type = FilterType.CATEGORY, id = "3",
-            state = Query.FilterState.DISABLED
+            type = FilterType.CATEGORY,
+            id = "3",
+            state = Query.FilterState.DISABLED,
         )
 
         useCase.filters = listOf(filter1, filter2, filter3)
@@ -281,9 +320,9 @@ class FiltrableProductListUseCaseTest {
             listOf(
                 filter1.copy(state = Query.FilterState.ENABLED),
                 filter2.copy(state = Query.FilterState.ENABLED),
-                filter3.copy(state = Query.FilterState.ENABLED)
+                filter3.copy(state = Query.FilterState.ENABLED),
             ),
-            useCase.filters
+            useCase.filters,
         )
     }
 
@@ -292,16 +331,19 @@ class FiltrableProductListUseCaseTest {
         // Given
         val data = com.intermarche.moninter.domain.product.search.Data()
         val filter1 = data.filter11.copy(
-            type = FilterType.CATEGORY, id = "1",
-            state = Query.FilterState.ENABLED
+            type = FilterType.CATEGORY,
+            id = "1",
+            state = Query.FilterState.ENABLED,
         )
         val filter2 = data.filter11.copy(
-            type = FilterType.CATEGORY, id = "2",
-            state = Query.FilterState.ENABLED
+            type = FilterType.CATEGORY,
+            id = "2",
+            state = Query.FilterState.ENABLED,
         )
         val filter3 = data.filter11.copy(
-            type = FilterType.CATEGORY, id = "3",
-            state = Query.FilterState.ENABLED
+            type = FilterType.CATEGORY,
+            id = "3",
+            state = Query.FilterState.ENABLED,
         )
 
         useCase.filters = listOf(filter1, filter2, filter3)
@@ -317,12 +359,14 @@ class FiltrableProductListUseCaseTest {
         val data = com.intermarche.moninter.domain.product.search.Data()
 
         val filter1 = data.filter11.copy(
-            type = FilterType.CATEGORY, id = "1",
-            state = Query.FilterState.SELECTED
+            type = FilterType.CATEGORY,
+            id = "1",
+            state = Query.FilterState.SELECTED,
         )
         val filter2 = data.filter11.copy(
-            type = FilterType.CATEGORY, id = "2",
-            state = Query.FilterState.ENABLED
+            type = FilterType.CATEGORY,
+            id = "2",
+            state = Query.FilterState.ENABLED,
         )
         useCase.userSelectedFilters.clear()
         useCase.userSelectedFilters.add(filter1)

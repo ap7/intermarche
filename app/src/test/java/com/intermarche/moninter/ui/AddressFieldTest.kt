@@ -26,6 +26,7 @@ class AddressFieldTest {
         Truth.assertThat(AddressField.validate("12 AV. France", true))
             .isEqualTo(Either(true, 0))
     }
+
     @Test
     fun should_long_address_be_invalid() {
         Truth.assertThat(AddressField.validate("1".repeat(39), true))

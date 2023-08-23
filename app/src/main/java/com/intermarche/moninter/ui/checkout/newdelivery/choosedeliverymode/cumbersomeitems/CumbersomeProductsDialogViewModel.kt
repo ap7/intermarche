@@ -17,7 +17,7 @@ import kotlinx.coroutines.launch
 class CumbersomeProductsDialogViewModel(
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val viewModelScope: CoroutineScope,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) {
     private val _state = MutableStateFlow(CumbersomeProductsUiState())
     val state: StateFlow<CumbersomeProductsUiState> = _state
@@ -37,7 +37,7 @@ class CumbersomeProductsDialogViewModel(
                 title = quantityStringRes(
                     R.plurals.delivery_card_drive24_error_cumbersome_dialog_title,
                     error.items.size,
-                    error.items.size
+                    error.items.size,
                 ),
                 message = quantityStringRes(
                     R.plurals.delivery_card_drive24_error_cumbersome_dialog_message,
@@ -46,7 +46,7 @@ class CumbersomeProductsDialogViewModel(
                 ctaLabel = quantityStringRes(
                     R.plurals.delivery_card_drive24_error_cumbersome_dialog_cta,
                     error.items.size,
-                )
+                ),
             )
         }
     }
@@ -56,8 +56,7 @@ class CumbersomeProductsDialogViewModel(
     }
 
     fun onClickDeleteItems() = viewModelScope.launch(backgroundDispatcher) {
-
-        quantityUpdateUseCase.addAllToCart(state.value.items.map { it.product to - it.quantityIncrementCount })
+        quantityUpdateUseCase.addAllToCart(state.value.items.map { it.product to -it.quantityIncrementCount })
         _singleEvent.emit(SingleEvent.Done)
     }
 

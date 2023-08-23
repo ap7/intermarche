@@ -46,7 +46,7 @@ class ConsoMieuxPrefsActivity :
             }
         }
         viewModel.getQuestionnaireData(
-            (intent.getParcelableExtra(SMART_CONSO_PREFERENCES_KEY) as? SmartConsoPreferences)
+            (intent.getParcelableExtra(SMART_CONSO_PREFERENCES_KEY) as? SmartConsoPreferences),
         )
         viewModel.navigationReceived.observe(this) {
             when (it) {

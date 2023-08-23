@@ -35,31 +35,31 @@ fun InfoCard(
     labelAnnotatedString: AnnotatedString? = null,
     labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
-    iconRes: Int
+    iconRes: Int,
 ) {
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(8.dp),
         color = ItmColors.orange50,
-        border = BorderStroke(1.dp, ItmColors.warningColor)
+        border = BorderStroke(1.dp, ItmColors.warningColor),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
-                .padding(vertical = 8.dp, horizontal = 16.dp)
+                .padding(vertical = 8.dp, horizontal = 16.dp),
         ) {
             Icon(
                 painterResource(iconRes),
                 contentDescription = null,
                 tint = ItmColors.warningColor,
-                modifier = Modifier.padding(end = 16.dp)
+                modifier = Modifier.padding(end = 16.dp),
             )
             TextContentSR(
                 labelString = labelString,
                 labelRes = labelRes,
                 labelAnnotatedString = labelAnnotatedString,
                 labelResData = labelResData,
-                color = ItmColors.defaultTextColor
+                color = ItmColors.defaultTextColor,
             )
         }
     }
@@ -71,13 +71,13 @@ fun InfoHeader(
     @StringRes labelRes: Int? = null,
     labelAnnotatedString: AnnotatedString? = null,
     labelResData: LabelHolder? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Row(
         modifier = modifier
             .fillMaxWidth()
             .background(ItmColors.orange50)
-            .padding(16.dp)
+            .padding(16.dp),
     ) {
         Icon(
             painterResource(id = R.drawable.ic_info),
@@ -86,7 +86,7 @@ fun InfoHeader(
             modifier = Modifier
                 .height(16.dp)
                 .width(16.dp)
-                .padding(end = 8.dp)
+                .padding(end = 8.dp),
         )
         Text(
             toAnnotatedString(labelString, labelRes, labelAnnotatedString, labelResData),
@@ -94,7 +94,7 @@ fun InfoHeader(
             lineHeight = 18.sp,
             fontSize = 13.sp,
             fontFamily = opensansFont,
-            fontWeight = FontWeight.Normal
+            fontWeight = FontWeight.Normal,
         )
     }
 }

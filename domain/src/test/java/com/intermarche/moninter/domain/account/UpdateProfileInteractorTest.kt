@@ -41,7 +41,7 @@ class UpdateProfileInteractorTest {
         // Given
         given(userProfile.getAuthProfile()).willReturn(Data.authProfile)
         given(accountService.updateAccountNew(eq(Data.authProfile.accountId), any())).willReturn(
-            Result.success(Unit)
+            Result.success(Unit),
         )
         given(userProfile.getAccount()).willReturn(Data.proAccount)
 
@@ -55,7 +55,7 @@ class UpdateProfileInteractorTest {
             birthDate = LocalDate.of(2018, 1, 1),
             companyName = "myCompany",
             companyId = "mySiren",
-            nif = null
+            nif = null,
         ).test()
         test.awaitTerminalEvent()
 
@@ -68,7 +68,7 @@ class UpdateProfileInteractorTest {
             argThat {
                 it.phone == "PHONE" && it.cellPhone == "CELLPHONE" && it.birthDate == "01/01/2018" &&
                     it.corporation.let { it != null && it.companyName == "myCompany" && it.companyId == "mySiren" }
-            }
+            },
         )
     }
 
@@ -77,14 +77,14 @@ class UpdateProfileInteractorTest {
         // Given
         given(userProfile.getAuthProfile()).willReturn(Data.authProfile)
         given(accountService.updateAccountNew(eq(Data.authProfile.accountId), any())).willReturn(
-            Result.success(Unit)
+            Result.success(Unit),
         )
         given(userProfile.getAccount()).willReturn(
             accountFixture.copy(
                 firstName = "SomeFirstName",
                 isLoyaltyPending = false,
-                loyaltyCard = null
-            )
+                loyaltyCard = null,
+            ),
         )
 
         // When
@@ -97,7 +97,7 @@ class UpdateProfileInteractorTest {
             birthDate = LocalDate.of(2018, 1, 1),
             companyName = null,
             companyId = null,
-            nif = null
+            nif = null,
         ).test()
         test.awaitTerminalEvent()
 
@@ -110,7 +110,7 @@ class UpdateProfileInteractorTest {
             argThat {
                 it.phone == "PHONE" && it.cellPhone == "CELLPHONE" && it.birthDate == "01/01/2018" &&
                     it.corporation == null
-            }
+            },
         )
     }
 
@@ -123,10 +123,11 @@ class UpdateProfileInteractorTest {
                 birthDate = LocalDate.of(
                     2000,
                     1,
-                    1
+                    1,
                 ),
-                isLoyaltyPending = false, loyaltyCard = Data.loyaltyCard
-            )
+                isLoyaltyPending = false,
+                loyaltyCard = Data.loyaltyCard,
+            ),
         )
 
         // When
@@ -139,7 +140,7 @@ class UpdateProfileInteractorTest {
             birthDate = LocalDate.of(2018, 1, 1), // Different from account data
             companyName = null,
             companyId = null,
-            nif = null
+            nif = null,
         ).test()
 
         // Then
@@ -155,27 +156,27 @@ class UpdateProfileInteractorTest {
             given(
                 accountService.updateAccountNew(
                     eq(Data.authProfile.accountId),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn(
-                Result.success(Unit)
+                Result.success(Unit),
             )
             given(
                 loyaltyRepository.deleteLoyaltyCard(
                     eq(Data.authProfile.accountId),
                     any(),
                     any(),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn(
-                Result.success(Unit)
+                Result.success(Unit),
             )
             given(userProfile.getAccount()).willReturn(
                 accountFixture.copy(
                     firstName = "SomeFirstName",
                     isLoyaltyPending = false,
-                    loyaltyCard = Data.loyaltyCard
-                )
+                    loyaltyCard = Data.loyaltyCard,
+                ),
             )
 
             // When
@@ -189,7 +190,7 @@ class UpdateProfileInteractorTest {
                 companyName = null,
                 companyId = null,
                 removeLoyaltyOnConflict = true,
-                nif = null
+                nif = null,
             ).test()
             test.awaitTerminalEvent()
 
@@ -198,14 +199,14 @@ class UpdateProfileInteractorTest {
                 eq(Data.authProfile.accountId),
                 eq("SomeFirstName"),
                 eq(accountFixture.lastName),
-                eq(Data.loyaltyCard.cardNumber)
+                eq(Data.loyaltyCard.cardNumber),
             )
             verify(accountService).updateAccountNew(
                 eq(Data.authProfile.accountId),
                 argThat {
                     it.phone == "PHONE" && it.cellPhone == "CELLPHONE" && it.birthDate == "01/01/2018" &&
                         it.corporation == null && it.loyaltyCardNumber == null
-                }
+                },
             )
             test.assertComplete()
         }

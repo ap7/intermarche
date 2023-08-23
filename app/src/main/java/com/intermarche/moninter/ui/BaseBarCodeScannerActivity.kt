@@ -47,15 +47,15 @@ import io.reactivex.Scheduler
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.PublishSubject
-import java.util.concurrent.ExecutorService
-import java.util.concurrent.Executors
-import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
+import javax.inject.Inject
 
 abstract class BaseBarCodeScannerActivity(
-    private val layoutID: Int = R.layout.loyalty_association_barcode_activity
+    private val layoutID: Int = R.layout.loyalty_association_barcode_activity,
 ) :
     BaseActivity(layoutId = layoutID) {
     companion object {
@@ -104,13 +104,13 @@ abstract class BaseBarCodeScannerActivity(
         lifecycle.addObserver(scanner)
         if (ContextCompat.checkSelfPermission(
                 this@BaseBarCodeScannerActivity,
-                permission.CAMERA
+                permission.CAMERA,
             ) == PackageManager.PERMISSION_GRANTED
         ) {
             startCamera()
         } else if (ContextCompat.checkSelfPermission(
                 this@BaseBarCodeScannerActivity,
-                permission.CAMERA
+                permission.CAMERA,
             ) == PackageManager.PERMISSION_DENIED
         ) {
             requestPermissions()
@@ -156,7 +156,7 @@ abstract class BaseBarCodeScannerActivity(
                 this as LifecycleOwner,
                 cameraSelector,
                 preview,
-                imageAnalysis
+                imageAnalysis,
             )
             initButtons()
         } catch (illegalStateException: IllegalStateException) {
@@ -174,7 +174,7 @@ abstract class BaseBarCodeScannerActivity(
                 val inputImage =
                     InputImage.fromMediaImage(
                         image,
-                        imageProxy.imageInfo.rotationDegrees
+                        imageProxy.imageInfo.rotationDegrees,
                     )
 
                 if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
@@ -268,7 +268,7 @@ abstract class BaseBarCodeScannerActivity(
     override fun onRequestPermissionsResult(
         requestCode: Int,
         permissions: Array<out String>,
-        grantResults: IntArray
+        grantResults: IntArray,
     ) {
         if (requestCode == CAMERA_PERMISSION_REQUEST_CODE &&
             grantResults.isNotEmpty() &&
@@ -285,7 +285,7 @@ abstract class BaseBarCodeScannerActivity(
             ActivityCompat.requestPermissions(
                 this,
                 arrayOf(permission.CAMERA),
-                CAMERA_PERMISSION_REQUEST_CODE
+                CAMERA_PERMISSION_REQUEST_CODE,
             )
         }
     }
@@ -297,7 +297,7 @@ abstract class BaseBarCodeScannerActivity(
                 ActivityCompat.requestPermissions(
                     this@BaseBarCodeScannerActivity,
                     arrayOf(permission.CAMERA),
-                    CAMERA_PERMISSION_REQUEST_CODE
+                    CAMERA_PERMISSION_REQUEST_CODE,
                 )
             }
             setNegativeButton(R.string.cancel) { dialog, _ ->
@@ -326,14 +326,14 @@ class BarCodeViewModeSearchFactory(
     val getProductDetailsInteractor: GetProductDetailsInteractor,
     val tagContext: TagContext,
     val scanHistoryUseCase: ScanHistoryUseCase,
-    private val quantityUpdateUseCase: QuantityUpdateUseCase
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
 ) : Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return BarCodeViewModeSearch(
             getProductDetailsInteractor = getProductDetailsInteractor,
             tagContext = tagContext,
             scanHistoryUseCase = scanHistoryUseCase,
-            quantityUpdateUseCase = quantityUpdateUseCase
+            quantityUpdateUseCase = quantityUpdateUseCase,
         ) as T
     }
 }
@@ -342,7 +342,7 @@ class BarCodeViewModeSearch(
     val getProductDetailsInteractor: GetProductDetailsInteractor,
     override val tagContext: TagContext,
     val scanHistoryUseCase: ScanHistoryUseCase,
-    quantityUpdateUseCase: QuantityUpdateUseCase
+    quantityUpdateUseCase: QuantityUpdateUseCase,
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext) {
     val barcodeEmitter: PublishSubject<String> = PublishSubject.create()
     fun observeBarcode(scheduler: Scheduler = ItmSchedulers.io()): Observable<String> {

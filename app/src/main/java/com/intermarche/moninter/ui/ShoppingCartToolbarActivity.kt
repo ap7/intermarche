@@ -58,9 +58,9 @@ fun UpdateToolbarContent(shoppingCartToolbarViewModel: ShoppingCartToolbarViewMo
         onSearchRequest = { shoppingCartToolbarViewModel.onSearchClicked() },
         onCartClickListener = {
             localContext.startActivity(
-                ShoppingCartActivity.createIntent(source = localContext)
+                ShoppingCartActivity.createIntent(source = localContext),
             )
-        }
+        },
     )
 }
 
@@ -68,12 +68,12 @@ abstract class NavigableShoppingCartToolbarActivity(
     layoutId: Int,
     type: Type,
     isRootActivity: Boolean = false,
-    useNavigableCoordinatorLayout: Boolean = true
+    useNavigableCoordinatorLayout: Boolean = true,
 ) : NavigableActivity(
     layoutId,
     type,
     isRootActivity,
-    useNavigableCoordinatorLayout
+    useNavigableCoordinatorLayout,
 ) {
 
     @Inject

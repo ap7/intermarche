@@ -12,7 +12,6 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import com.intermarche.moninter.domain.product.details.FlashSale
 import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.ui.shared.dialog.QuantityContent.Item
-import java.util.Locale
 import kotlinx.android.parcel.Parcelize
 import org.junit.Before
 import org.junit.Test
@@ -22,6 +21,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
+import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -66,7 +66,7 @@ class QuantityContentTest {
             quantityIncrement = 500,
             priceUnitLabel = "€/Kilo",
             type = PVI,
-            benefits = emptyList()
+            benefits = emptyList(),
         )
         val list = quantityContent.getItems(product, locale, offerId = null)
         Truth.assertThat(list.size).isEqualTo(11)
@@ -82,7 +82,7 @@ class QuantityContentTest {
     fun should_display_stock_availability_msg_in_last_element() {
         val product = product.copy(
             stock = 12,
-            benefits = emptyList()
+            benefits = emptyList(),
         )
         val footerMsg =
             if (BuildConfig.FLAVOR == "pt") "Apenas 12 disponíveis" else "Plus que 12 disponibles"
@@ -99,7 +99,7 @@ class QuantityContentTest {
         val product = product.copy(
             maxQuantityIncrementCount = 100,
             stock = 10,
-            benefits = listOf(TestBenefit(12, null, null))
+            benefits = listOf(TestBenefit(12, null, null)),
         )
         // When
         val upperLimitType = quantityContent.getUpperLimitType(product, offerId = null)
@@ -114,7 +114,7 @@ class QuantityContentTest {
         val product = product.copy(
             maxQuantityIncrementCount = 100,
             stock = 20,
-            benefits = listOf(TestBenefit(12, null, null))
+            benefits = listOf(TestBenefit(12, null, null)),
         )
         // When
         val upperLimitType = quantityContent.getUpperLimitType(product, offerId = null)
@@ -129,7 +129,7 @@ class QuantityContentTest {
         val product = product.copy(
             maxQuantityIncrementCount = 100,
             stock = 99999,
-            benefits = emptyList()
+            benefits = emptyList(),
         )
         // When
         val upperLimitType = quantityContent.getUpperLimitType(product, offerId = null)
@@ -147,12 +147,12 @@ class QuantityContentTest {
             50.0,
             2.0,
             3,
-            ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00"))
+            ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")),
         )
         val product = product.copy(
             maxQuantityIncrementCount = 100,
             stock = 20,
-            benefits = listOf(discount)
+            benefits = listOf(discount),
         )
         // When
         val list = quantityContent.getItems(product, locale, offerId = null)
@@ -167,5 +167,5 @@ private class TestBenefit(
     override val flashSale: FlashSale? = null,
     override val expirationDate: ZonedDateTime?,
     override val notOutOfDate: Boolean? = null,
-    override val startDate: ZonedDateTime? = null
+    override val startDate: ZonedDateTime? = null,
 ) : Benefit

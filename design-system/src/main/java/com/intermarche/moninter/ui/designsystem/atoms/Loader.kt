@@ -17,21 +17,21 @@ internal fun Loader(
     loaderType: LoaderType,
     color: Color,
     modifier: Modifier,
-    withContainer: Boolean = true
+    withContainer: Boolean = true,
 ) {
     if (withContainer) {
         Box(
             contentAlignment = Alignment.Center,
             modifier = modifier
                 .fillMaxSize()
-                .then(modifier)
+                .then(modifier),
         ) {
             CircularProgressIndicator(
                 color = color,
                 strokeWidth = loaderStorkeWidth,
                 modifier = Modifier.size(
-                    loaderType.size
-                )
+                    loaderType.size,
+                ),
             )
         }
     } else {
@@ -39,9 +39,9 @@ internal fun Loader(
             color = color,
             strokeWidth = loaderStorkeWidth,
             modifier = modifier.size(
-                loaderType.size
+                loaderType.size,
 
-            )
+            ),
         )
     }
 }
@@ -49,7 +49,7 @@ internal fun Loader(
 @Composable
 fun ItmLoaderLarge(
     modifier: Modifier = Modifier,
-    withContaner: Boolean = true
+    withContaner: Boolean = true,
 ) {
     Loader(LoaderType.LARGE, ItmColors.primary, modifier, withContaner)
 }
@@ -57,7 +57,7 @@ fun ItmLoaderLarge(
 @Composable
 fun ItmLoaderSmall(
     modifier: Modifier = Modifier,
-    withContaner: Boolean = true
+    withContaner: Boolean = true,
 ) {
     Loader(LoaderType.SMALL, ItmColors.primary, modifier, withContaner)
 }
@@ -65,7 +65,7 @@ fun ItmLoaderSmall(
 @Composable
 fun ItmLoaderWhiteLarge(
     modifier: Modifier = Modifier,
-    withContaner: Boolean = true
+    withContaner: Boolean = true,
 ) {
     Loader(LoaderType.LARGE, ItmColors.white, modifier, withContaner)
 }
@@ -73,7 +73,7 @@ fun ItmLoaderWhiteLarge(
 @Composable
 fun ItmLoaderWhiteSmall(
     modifier: Modifier = Modifier,
-    withContaner: Boolean = true
+    withContaner: Boolean = true,
 ) {
     Loader(LoaderType.SMALL, ItmColors.white, modifier, withContaner)
 }
@@ -81,7 +81,7 @@ fun ItmLoaderWhiteSmall(
 @Composable
 fun ItmLoaderBlackLarge(
     modifier: Modifier = Modifier,
-    withContaner: Boolean = true
+    withContaner: Boolean = true,
 ) {
     Loader(LoaderType.LARGE, ItmColors.defaultTextColor, modifier, withContaner)
 }
@@ -89,7 +89,7 @@ fun ItmLoaderBlackLarge(
 @Composable
 fun ItmLoaderBlackSmall(
     modifier: Modifier = Modifier,
-    withContaner: Boolean = true
+    withContaner: Boolean = true,
 ) {
     Loader(LoaderType.SMALL, ItmColors.defaultTextColor, modifier, withContaner)
 }

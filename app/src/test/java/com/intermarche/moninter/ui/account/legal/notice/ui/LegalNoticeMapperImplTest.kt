@@ -24,15 +24,15 @@ class LegalNoticeMapperImplTest {
         Truth.assertThat(items.map { it.action }).containsExactly(
             LegalNoticeAction.NavigateToWebTab(
                 fakeItmCgvUrl,
-                LegalNoticeAction.WebLegalNoticeType.ITM
+                LegalNoticeAction.WebLegalNoticeType.ITM,
             ),
             LegalNoticeAction.NavigateToWebTab(
                 fakeMarketPlaceCguUrl,
-                LegalNoticeAction.WebLegalNoticeType.MKP
+                LegalNoticeAction.WebLegalNoticeType.MKP,
             ),
             LegalNoticeAction.NavigateToCguFid(
-                LegalNoticeAction.WebLegalNoticeType.FID
-            )
+                LegalNoticeAction.WebLegalNoticeType.FID,
+            ),
         )
     }
 }

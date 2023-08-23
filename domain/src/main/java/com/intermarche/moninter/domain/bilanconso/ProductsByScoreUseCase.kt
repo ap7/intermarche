@@ -11,7 +11,7 @@ class ProductsByScoreUseCase(
     val repository: BilanConsoReportsRepository,
     val userProfile: UserProfile,
     val scoreLevelsRepository: ScoreLevelsRepository,
-    val storesManager: UserStoresManager
+    val storesManager: UserStoresManager,
 ) {
 
     private fun getAccountId() = userProfile.getAuthProfile()?.accountId ?: ""
@@ -24,7 +24,7 @@ class ProductsByScoreUseCase(
                     store.id,
                     listScore,
                     scoreKey,
-                    previousMonths
+                    previousMonths,
                 )
             }
         }
@@ -40,7 +40,7 @@ class ProductsByScoreUseCase(
                     store.id,
                     listScore,
                     scoreKey,
-                    year
+                    year,
                 )
             }
         }

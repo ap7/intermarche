@@ -20,8 +20,8 @@ fun Modifier.warningUnderline(): Modifier = drawWithCache {
             color = ItmColors.warningColor,
             style = Stroke(
                 width = 1.dp.toPx(),
-                pathEffect = PathEffect.dashPathEffect(floatArrayOf(3.dp.toPx(), 3.dp.toPx()))
-            )
+                pathEffect = PathEffect.dashPathEffect(floatArrayOf(3.dp.toPx(), 3.dp.toPx())),
+            ),
         )
     }
 }

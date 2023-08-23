@@ -15,9 +15,8 @@ fun fixProgressBarBehavior(
     view: ProgressBar,
     fixProgress: Int?,
     fixSecondaryProgress: Int?,
-    fixMax: Int?
+    fixMax: Int?,
 ) {
-
     val progress = fixProgress ?: view.progress
     val secondaryProgress = fixSecondaryProgress ?: view.secondaryProgress
     val max = fixMax ?: view.max

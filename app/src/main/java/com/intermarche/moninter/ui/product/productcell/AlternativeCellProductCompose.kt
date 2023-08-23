@@ -30,18 +30,19 @@ fun SimilarProductCellBlocCompose(
     modifier: Modifier = Modifier,
     model: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
-    minButtonWidthShift: Dp = NEW_IMAGE_SIZE
+    minButtonWidthShift: Dp = NEW_IMAGE_SIZE,
 ) {
     when (model.renderingMode) {
         CellProductCartRendering.SHELF,
         CellProductCartRendering.SLIDER,
-        CellProductCartRendering.SCAN_HISTORY -> {
+        CellProductCartRendering.SCAN_HISTORY,
+        -> {
             if (!model.isAvailable && !model.isMarketPlace) {
                 SimilarProductButtonCompose(
                     modifier = modifier,
                     model = model,
                     listener = listener,
-                    minButtonWidthShift = minButtonWidthShift
+                    minButtonWidthShift = minButtonWidthShift,
                 )
             }
         }
@@ -55,7 +56,7 @@ private fun SimilarProductButtonCompose(
     modifier: Modifier = Modifier.fillMaxWidth(),
     model: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
-    minButtonWidthShift: Dp
+    minButtonWidthShift: Dp,
 ) {
     BoxWithConstraints(modifier = modifier) {
         val minButtonWidth = maxWidth - minButtonWidthShift
@@ -64,11 +65,11 @@ private fun SimilarProductButtonCompose(
                 .defaultMinSize(minWidth = minButtonWidth)
                 .align(Alignment.CenterEnd),
             icon = R.drawable.ic_substitution_product,
-            label = R.string.product_cell_similar_products
+            label = R.string.product_cell_similar_products,
         ) {
             listener.invoke(
                 CellProductActions.ALTERNATIVES,
-                model
+                model,
             )
         }
     }
@@ -79,24 +80,24 @@ private fun ProductCellLargePrimaryBtn(
     modifier: Modifier = Modifier,
     @StringRes label: Int,
     @DrawableRes icon: Int,
-    onClick: () -> Unit = { }
+    onClick: () -> Unit = { },
 ) {
     Button(
         modifier = modifier,
         onClick = onClick,
-        shape = buttonShape
+        shape = buttonShape,
     ) {
         Icon(
             painter = painterResource(id = icon),
             contentDescription = null,
             tint = ItmColors.white,
-            modifier = Modifier.size(ButtonDefaults.IconSize)
+            modifier = Modifier.size(ButtonDefaults.IconSize),
         )
         Spacer(Modifier.size(ButtonDefaults.IconSpacing))
         Text(
             stringResource(id = label),
             color = ItmColors.white,
-            style = actionButtonL
+            style = actionButtonL,
         )
     }
 }
@@ -106,7 +107,7 @@ private fun ProductCellLargePrimaryBtn(
 internal fun AlternativeHistoryOldBlocCompose(
     modifier: Modifier,
     model: CellProductUiState,
-    listener: (CellProductActions, CellProductUiState) -> Unit
+    listener: (CellProductActions, CellProductUiState) -> Unit,
 ) {
     Row(modifier = modifier, horizontalArrangement = Absolute.spacedBy(8.dp)) {
         QuantityOrdered(quantityLabel = model.quantityLabel)
@@ -119,12 +120,12 @@ internal fun AlternativeHistoryOldBlocCompose(
 internal fun AlternativeBtnOldCompose(
     model: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     ItemQuantityIcon(iconRes = R.drawable.ic_alternatives, {
         listener.invoke(
             CellProductActions.ALTERNATIVES,
-            model
+            model,
         )
     }, modifier = modifier)
 }
@@ -134,24 +135,24 @@ internal fun AlternativeBtnOldCompose(
 internal fun AlternativeHistoryBlocCompose(
     modifier: Modifier = Modifier,
     model: CellProductUiState,
-    listener: (CellProductActions, CellProductUiState) -> Unit
+    listener: (CellProductActions, CellProductUiState) -> Unit,
 ) {
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
         val minButtonWidth = maxWidth - NEW_IMAGE_SIZE
         Row(
             modifier = modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Absolute.spacedBy(8.dp, Alignment.End)
+            horizontalArrangement = Absolute.spacedBy(8.dp, Alignment.End),
         ) {
             QuantityOrdered(quantityLabel = model.quantityLabel)
             ProductCellLargePrimaryBtn(
                 modifier = Modifier.defaultMinSize(minWidth = minButtonWidth),
                 icon = R.drawable.ic_produits_alternatifs,
-                label = R.string.product_cell_alternatifs_products
+                label = R.string.product_cell_alternatifs_products,
             ) {
                 listener.invoke(
                     CellProductActions.ALTERNATIVES,
-                    model
+                    model,
                 )
             }
         }

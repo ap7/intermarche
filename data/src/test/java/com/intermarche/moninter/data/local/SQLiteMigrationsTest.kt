@@ -19,7 +19,7 @@ class SQLiteMigrationsTest {
             dbToUpgrade,
             MonInterDatabase.VERSION,
             true,
-            *provideSQLiteMigrations()
+            *provideSQLiteMigrations(),
         )
     }
 }

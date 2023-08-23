@@ -14,7 +14,7 @@ class HomeShopAnimationsItemViewModel(
     val animation: ShopAnimation,
     private val listener: HomeShopAnimationsListener,
     override val layout: Int = R.layout.home_shop_animations_item_horizontal,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     val backgroundUrl = animation.images.firstOrNull { it.type == BACKGROUND }?.url

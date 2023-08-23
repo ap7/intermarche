@@ -20,8 +20,8 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import javax.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class RecapDeliveryDetailsActivity :
     CheckoutFlowActivity(R.layout.activity_recap_delivery_details) {
@@ -39,7 +39,6 @@ class RecapDeliveryDetailsActivity :
     }
 
     override fun injectAndInit(savedInstanceState: Bundle?) {
-
         injector.checkoutComponent().inject(this)
 
         displayUpAsBack(true)
@@ -67,7 +66,7 @@ class RecapDeliveryDetailsActivity :
 
                 CheckoutFooter(
                     state = state.value,
-                    bottomSheetBehaviour = bottomSheetBehaviour
+                    bottomSheetBehaviour = bottomSheetBehaviour,
                 )
             }
         }
@@ -87,7 +86,7 @@ class RecapDeliveryDetailsActivity :
             this,
             EventObserver {
                 onNext()
-            }
+            },
         )
     }
 

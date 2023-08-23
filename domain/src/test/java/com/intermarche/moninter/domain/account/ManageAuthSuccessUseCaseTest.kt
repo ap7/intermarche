@@ -32,7 +32,7 @@ class ManageAuthSuccessUseCaseTest {
     fun setup() {
         useCase = ManageAuthSuccessUseCase(
             userLocalStoreRepository,
-            testDispatcher
+            testDispatcher,
         )
     }
 
@@ -55,7 +55,7 @@ class ManageAuthSuccessUseCaseTest {
 
         // then
         assertThat(res).isInstanceOf(
-            ManageAuthSuccessUseCase.Action.ShouldShowAccountIncompleteFlow::class.java
+            ManageAuthSuccessUseCase.Action.ShouldShowAccountIncompleteFlow::class.java,
         )
     }
 
@@ -67,7 +67,7 @@ class ManageAuthSuccessUseCaseTest {
 
         // then
         assertThat(res).isInstanceOf(
-            ManageAuthSuccessUseCase.Action.FinishWithSuccess::class.java
+            ManageAuthSuccessUseCase.Action.FinishWithSuccess::class.java,
         )
     }
 
@@ -80,7 +80,7 @@ class ManageAuthSuccessUseCaseTest {
 
             // then
             assertThat(res).isInstanceOf(
-                ManageAuthSuccessUseCase.Action.ShouldShowAccountIncompleteFlow::class.java
+                ManageAuthSuccessUseCase.Action.ShouldShowAccountIncompleteFlow::class.java,
             )
         }
 }

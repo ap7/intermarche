@@ -25,7 +25,7 @@ class ProductFamiliesViewManager(
     private val tagManager: TagManager,
     private val shelf: ProductCategory,
     private val universe: ProductCategory,
-    private val tagContext: TagContext
+    private val tagContext: TagContext,
 ) {
     companion object {
         const val SCREEN_NAME_FAMILIES = "ProductFamiliesActivity"
@@ -47,7 +47,7 @@ class ProductFamiliesViewManager(
                     override fun onPageScrolled(
                         position: Int,
                         positionOffset: Float,
-                        positionOffsetPixels: Int
+                        positionOffsetPixels: Int,
                     ) {
                     }
 
@@ -55,7 +55,7 @@ class ProductFamiliesViewManager(
                         val family = familiesAdapter.families[position]
                         tagContext.updatePageSubSubCategory(family.name)
                         tagManager.tagScreenView(
-                            appellant = SCREEN_NAME_FAMILIES
+                            appellant = SCREEN_NAME_FAMILIES,
                         )
                         tagManager.sendFamilyVisited(familiesAdapter.families[position].name)
                     }
@@ -111,7 +111,7 @@ class ProductFamiliesViewManager(
         fragmentManager: FragmentManager,
         val families: List<UiCategory> = emptyList(),
         private val shelf: ProductCategory,
-        private val universe: ProductCategory
+        private val universe: ProductCategory,
     ) : BaseFragmentPagerAdapter(fragmentManager) {
 
         var currentFragment: ProductFamilyFragment? = null
@@ -120,11 +120,11 @@ class ProductFamiliesViewManager(
         override fun getItem(position: Int): Fragment = ProductFamilyFragment.newInstance(
             SimplifiedProductCategory(
                 families[position].category.id,
-                families[position].category.name
+                families[position].category.name,
             ),
             SimplifiedProductCategory(shelf.id, shelf.name),
             universe.name,
-            universeId = universe.id
+            universeId = universe.id,
         )
 
         override fun getCount() = families.size

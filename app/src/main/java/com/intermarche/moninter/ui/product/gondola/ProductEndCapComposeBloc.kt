@@ -29,14 +29,14 @@ fun ProductEndCapComposeBloc(productModel: ProductItemViewModel, onClick: () -> 
             .fillMaxWidth()
             .background(ItmColors.purple50)
             .padding(horizontal = 8.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         SubtitleB(labelRes = R.string.product_list_shelves_endcap_bloc_title)
         ItmCard(modifier = Modifier.fillMaxWidth(), withElevation = true, onClick = onClick) {
             Column(Modifier.background(color = ItmColors.white)) {
                 ProductItemViewCompose(
                     productItemViewModel = productModel,
-                    cellProductCartRendering = END_CAPS_SUMMARY
+                    cellProductCartRendering = END_CAPS_SUMMARY,
                 )
                 Spacer(modifier = Modifier.size(16.dp))
                 Icon(
@@ -46,7 +46,7 @@ fun ProductEndCapComposeBloc(productModel: ProductItemViewModel, onClick: () -> 
                         .align(Alignment.CenterHorizontally),
                     painter = painterResource(id = R.drawable.ic_arrow_down),
                     contentDescription = null,
-                    tint = ItmColors.white
+                    tint = ItmColors.white,
                 )
                 Spacer(modifier = Modifier.size(8.dp))
             }

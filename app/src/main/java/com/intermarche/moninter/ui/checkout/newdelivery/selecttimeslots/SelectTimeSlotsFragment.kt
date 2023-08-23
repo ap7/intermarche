@@ -17,8 +17,8 @@ import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.utils.injector
-import javax.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class SelectTimeSlotsFragment : BaseFragment() {
 
@@ -33,7 +33,7 @@ class SelectTimeSlotsFragment : BaseFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         injector.checkoutComponent().inject(this)
         return inflater.inflate(R.layout.generic_compose_view, container, false)
@@ -62,15 +62,15 @@ class SelectTimeSlotsFragment : BaseFragment() {
                     refreshDeliveriesOnResultLauncher.launch(
                         SelectShippingAddressActivity.createIntent(
                             requireContext(),
-                            event.shippingAddress
-                        )
+                            event.shippingAddress,
+                        ),
                     )
             }
         }
     }
 
     private val refreshDeliveriesOnResultLauncher = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
+        ActivityResultContracts.StartActivityForResult(),
     ) {
         setFragmentResult(RELOAD_DELIVERIES, Bundle())
         findNavController().navigateUp()

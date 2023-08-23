@@ -24,7 +24,7 @@ class OwnBagsDialogFragment : DialogFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         val contextThemeWrapper =
             ContextThemeWrapper(activity, R.style.AppTheme)
@@ -32,7 +32,7 @@ class OwnBagsDialogFragment : DialogFragment() {
         bindings = DeliveryOwnBagsDialogBinding.inflate(
             inflater.cloneInContext(contextThemeWrapper),
             container,
-            false
+            false,
         )
         isCancelable = false
         bindings.model = viewModel

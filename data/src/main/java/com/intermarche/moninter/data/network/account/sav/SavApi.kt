@@ -18,7 +18,7 @@ interface SavApi {
     @POST("/relation-client/v1/client/{clientId}/messages")
     fun sendMessageToSav(
         @Path("clientId") clientId: String,
-        @Body sendMessageRequestJson: SendMessageRequestJson
+        @Body sendMessageRequestJson: SendMessageRequestJson,
     ): Completable
 
     @GET("/relation-client/v1/thematiques")
@@ -31,12 +31,12 @@ interface SavApi {
     @POST("/consommateur/v1/consommateurs/contact")
     fun uploadContactForm(
         @Part("demande") demand: RequestBody,
-        @Part file: MultipartBody.Part?
+        @Part file: MultipartBody.Part?,
     ): Completable
 
     @GET("/pdvs/v1/stores")
     fun getPdvsAutocomplete(
         @Query("scope") scope: String,
-        @Query("postalCodeOrCity") request: String
+        @Query("postalCodeOrCity") request: String,
     ): Single<StoreAutocompleteResponseJson>
 }

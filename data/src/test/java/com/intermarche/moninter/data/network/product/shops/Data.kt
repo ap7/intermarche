@@ -47,14 +47,15 @@ class Data {
             imageUrls = listOf("http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png"),
             benefits = listOf(
                 ProductJson.BenefitJson(
-                    "RI", "DEVISE",
+                    "RI",
+                    "DEVISE",
                     null,
                     1.1000,
                     "1577919599",
                     null,
                     3,
-                    startDate = "1451602800"
-                )
+                    startDate = "1451602800",
+                ),
             ),
             isDrive24Compatible = true,
             universeId = 159,
@@ -67,7 +68,7 @@ class Data {
                     "Qualité",
                     "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",
                     1,
-                    "100% Lait Français"
+                    "100% Lait Français",
                 ),
                 ProductJson.PictogramJson(
                     11377,
@@ -75,8 +76,8 @@ class Data {
                     "Capacité",
                     "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",
                     1,
-                    ""
-                )
+                    "",
+                ),
             ),
             isAvailableInStore = true,
             isCollectorPartners = false,
@@ -85,7 +86,7 @@ class Data {
             marketPlace = null,
             catalog = PDV,
             productIdNtf = "",
-            lotListProductsJson = null
+            lotListProductsJson = null,
         )
 
         val benefits = ShopLightJson(
@@ -94,8 +95,8 @@ class Data {
             description = "",
             imageUrls = ShopImages(
                 shopHeader = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header9725.png",
-                shopMain = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png"
-            )
+                shopMain = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png",
+            ),
         )
         val newProducts = ShopLightJson(
             shopId = "985",
@@ -103,8 +104,8 @@ class Data {
             description = "",
             imageUrls = ShopImages(
                 shopHeader = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header12552.png",
-                shopMain = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12552.png"
-            )
+                shopMain = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12552.png",
+            ),
         )
         val organic = ShopLightJson(
             shopId = "222",
@@ -112,8 +113,8 @@ class Data {
             description = "",
             imageUrls = ShopImages(
                 shopHeader = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header12477.png",
-                shopMain = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12477.png"
-            )
+                shopMain = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12477.png",
+            ),
         )
 
         val shopsLightResponse = ShopsLightJson(shops = listOf(benefits, newProducts, organic))
@@ -137,7 +138,7 @@ class Data {
             description = null,
             categories = categories,
             defaultCategoryProducts = listOf(product),
-            imageUrls = imgsShop
+            imageUrls = imgsShop,
         )
 
         val shopProductsByCategory = ShopJson.CategoryJson(
@@ -150,19 +151,25 @@ class Data {
                     id = 10,
                     type = 1,
                     name = "Marque Repère",
-                    productCount = 1
-                )
-            )
+                    productCount = 1,
+                ),
+            ),
         )
 
         val gallery = ShopGalleryJson(
-            id = "HOME", title = "title", text = "text", imageUrl = "imageURL",
-            shops = listOf(benefits, newProducts)
+            id = "HOME",
+            title = "title",
+            text = "text",
+            imageUrl = "imageURL",
+            shops = listOf(benefits, newProducts),
         )
 
         val promoGallery = ShopGalleryJson(
-            id = "PROMOTIONS", title = "title", text = "text", imageUrl = "imageURL",
-            shops = listOf(benefits)
+            id = "PROMOTIONS",
+            title = "title",
+            text = "text",
+            imageUrl = "imageURL",
+            shops = listOf(benefits),
         )
 
         val galleries = ShopGaleriesJson(listOf(promoGallery, gallery))
@@ -175,7 +182,7 @@ class Data {
             "Qualité",
             "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",
             1,
-            "100% Lait Français"
+            "100% Lait Français",
         )
         val pictogram = Product.Pictogram(
             11377,
@@ -183,7 +190,7 @@ class Data {
             "Capacité",
             "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",
             1,
-            ""
+            "",
         )
 
         private val expirationDate =
@@ -214,8 +221,8 @@ class Data {
                     1.1,
                     3,
                     expirationDate,
-                    startDate = startDate
-                )
+                    startDate = startDate,
+                ),
             ),
             benefitsJson = "{\"avantages\":[{\"categorie\":\"RI\",\"type\":\"DEVISE\",\"remise\":1.1,\"dateFin\":\"1577919599\",\"maxDeclenchement\":3,\"dateDebut\":\"1451602800\"}]}",
             isCumbersome = false,
@@ -228,7 +235,7 @@ class Data {
             isAvailableInStore = true,
             collector = null,
             imageUrls = listOf("http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png"),
-            idProduitNtf = ""
+            idProduitNtf = "",
         )
 
         val benefits = HomeShop(
@@ -237,8 +244,8 @@ class Data {
             description = null,
             images = HomeShop.ShopImages(
                 "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png",
-                "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header9725.png"
-            )
+                "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header9725.png",
+            ),
         )
         private val newProducts = HomeShop(
             shopId = "985",
@@ -246,8 +253,8 @@ class Data {
             description = null,
             images = HomeShop.ShopImages(
                 "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12552.png",
-                "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header12552.png"
-            )
+                "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header12552.png",
+            ),
         )
         private val organic = HomeShop(
             shopId = "222",
@@ -255,8 +262,8 @@ class Data {
             description = null,
             images = HomeShop.ShopImages(
                 "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12477.png",
-                "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header12477.png"
-            )
+                "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header12477.png",
+            ),
         )
 
         val homeShops = HomeShops(shops = listOf(benefits, newProducts, organic))
@@ -280,7 +287,7 @@ class Data {
             categories = categories,
             defaultCategoryProducts = listOf(product),
             imageUrl = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png",
-            images = imgsShop
+            images = imgsShop,
         )
 
         val productList = ProductList(
@@ -289,22 +296,28 @@ class Data {
             1,
             listOf(product),
             listOf(Filter(id = "10", type = BRAND, name = "Marque Repère", productCount = 1)),
-            containsAlcohol = false
+            containsAlcohol = false,
         )
 
         val gallery = Gallery(
-            id = "HOME", title = "title", text = "text", imageUrl = "imageURL",
-            shops = listOf(benefits, newProducts)
+            id = "HOME",
+            title = "title",
+            text = "text",
+            imageUrl = "imageURL",
+            shops = listOf(benefits, newProducts),
         )
 
         val promoGallery = Gallery(
-            id = "PROMOTIONS", title = "title", text = "text", imageUrl = "imageURL",
-            shops = listOf(benefits)
+            id = "PROMOTIONS",
+            title = "title",
+            text = "text",
+            imageUrl = "imageURL",
+            shops = listOf(benefits),
         )
 
         val galleries = HomeGalleries(
             promoGallery = promoGallery,
-            homeGallery = gallery
+            homeGallery = gallery,
 
         )
     }

@@ -8,6 +8,6 @@ interface DeliveryApi {
     @POST("delivery/v1/stores/{storeId}/addresses/eligibility")
     suspend fun pdvAddressesEligibility(
         @Path("storeId") storeId: String,
-        @Body request: PdvAddressesEligibilityRequestJson
+        @Body request: PdvAddressesEligibilityRequestJson,
     ): PdvAddressesEligibilityResponseJson
 }

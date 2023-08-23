@@ -28,7 +28,7 @@ import com.intermarche.moninter.utils.show
 
 class CheckoutConflictAdapter(
     var list: ArrayList<UiConflictCartHeaderItem>,
-    var callbacks: CheckOutConflictCallbacks
+    var callbacks: CheckOutConflictCallbacks,
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     companion object {
@@ -40,10 +40,11 @@ class CheckoutConflictAdapter(
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         val inflater = LayoutInflater.from(parent.context)
-        return if (viewType == TYPE_HEADER)
+        return if (viewType == TYPE_HEADER) {
             CheckoutConflictHeaderViewHolder(inflater, parent)
-        else
+        } else {
             CheckoutConflictViewHolder(inflater, parent)
+        }
     }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
@@ -63,10 +64,11 @@ class CheckoutConflictAdapter(
         // return 0 when it's header
         // and 1 when it's an item
         val item = list[position]
-        return if (item.isHeaderView)
+        return if (item.isHeaderView) {
             TYPE_HEADER
-        else
+        } else {
             ITEM_TYPE
+        }
     }
 
     fun updateData(newItems: ArrayList<UiConflictCartHeaderItem>) {
@@ -97,8 +99,8 @@ class CheckoutConflictViewHolder(inflater: LayoutInflater, parent: ViewGroup) :
         inflater.inflate(
             R.layout.checkout_conflict_cart_list_item,
             parent,
-            false
-        )
+            false,
+        ),
     ) {
 
     var isInvalidAdvantage = false
@@ -147,9 +149,8 @@ class CheckoutConflictViewHolder(inflater: LayoutInflater, parent: ViewGroup) :
     fun bind(
         item: UiConflictCartItem,
         callbacks: CheckOutConflictCallbacks,
-        nbrIndipoProducts: Int
+        nbrIndipoProducts: Int,
     ) {
-
         if (item.typeConflict.readOnly) {
             quantityReadOnlyView?.apply {
                 wording = item.quantity
@@ -165,7 +166,7 @@ class CheckoutConflictViewHolder(inflater: LayoutInflater, parent: ViewGroup) :
                 loadUrl(
                     item.imageUrl,
                     ImageOption.placeholder(R.drawable.bg_product_placeholder),
-                    ImageOption.error(R.drawable.ic_product_error)
+                    ImageOption.error(R.drawable.ic_product_error),
                 )
             }
 
@@ -183,7 +184,7 @@ class CheckoutConflictViewHolder(inflater: LayoutInflater, parent: ViewGroup) :
         } else {
             conflictLabel?.wording = context.resources.getString(
                 R.string.checkout_conflict_no_stock_header,
-                nbrIndipoProducts.toString()
+                nbrIndipoProducts.toString(),
             )
             quantityReadOnlyView?.apply {
                 wording = item.quantity
@@ -193,7 +194,7 @@ class CheckoutConflictViewHolder(inflater: LayoutInflater, parent: ViewGroup) :
                 loadUrl(
                     item.imageUrl,
                     ImageOption.placeholder(R.drawable.bg_product_placeholder),
-                    ImageOption.error(R.drawable.ic_product_error)
+                    ImageOption.error(R.drawable.ic_product_error),
                 )
             }
             isInvalidAdvantage = false
@@ -235,8 +236,8 @@ class CheckoutConflictHeaderViewHolder(inflater: LayoutInflater, parent: ViewGro
         inflater.inflate(
             R.layout.checkout_conflict_header_item,
             parent,
-            false
-        )
+            false,
+        ),
     ) {
 
     var context: Context
@@ -262,9 +263,8 @@ class CheckoutConflictHeaderViewHolder(inflater: LayoutInflater, parent: ViewGro
     fun bind(
         item: UiConflictCartHeaderItem,
         callbacks: CheckOutConflictCallbacks,
-        nbrIndipoProducts: Int
+        nbrIndipoProducts: Int,
     ) {
-
         if (item.typeConflict == INVALID_ADVANTAGE) {
             conflictLabel?.wording =
                 androidResources.getString(R.string.checkout_conflict_advantage_header)
@@ -277,7 +277,7 @@ class CheckoutConflictHeaderViewHolder(inflater: LayoutInflater, parent: ViewGro
         } else {
             conflictLabel?.wording = androidResources.getString(
                 R.string.checkout_conflict_no_stock_header,
-                nbrIndipoProducts.toString()
+                nbrIndipoProducts.toString(),
             )
             infoLabel?.wording =
                 androidResources.getString(R.string.checkout_conflict_no_stock_info)

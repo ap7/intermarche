@@ -15,7 +15,7 @@ fun setBorderColorDiptyque(view: View, borderColor: Color?) {
             setStroke(
                 view.context?.convertDpToPixel(2)
                     ?: 2,
-                borderColor
+                borderColor,
             )
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {

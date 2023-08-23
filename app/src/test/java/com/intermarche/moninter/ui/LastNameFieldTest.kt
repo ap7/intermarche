@@ -46,8 +46,8 @@ class LastNameFieldTest {
         Truth.assertThat(
             LastNameField.validate(
                 "azertyuiopqsdfghjklmwxcvbnazertyui",
-                true
-            )
+                true,
+            ),
         )
             .isEqualTo(Either(false, string.signup_error_lastname))
     }

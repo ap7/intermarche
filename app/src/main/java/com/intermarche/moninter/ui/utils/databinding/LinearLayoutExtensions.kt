@@ -25,7 +25,7 @@ import timber.log.Timber
 fun <VIEWMODEL> setViewAndModels(
     linearLayout: LinearLayout,
     @LayoutRes contentViewLayout: Int,
-    contentModels: List<VIEWMODEL>?
+    contentModels: List<VIEWMODEL>?,
 ) {
     linearLayout.apply {
         removeAllViews()
@@ -34,7 +34,7 @@ fun <VIEWMODEL> setViewAndModels(
                 LayoutInflater.from(context),
                 contentViewLayout,
                 this,
-                false
+                false,
             )
             bindings.setVariable(BR.model, model)
             addView(bindings.root)
@@ -71,7 +71,7 @@ fun bindBenefit(linearLayout: LinearLayout, uiBenefits: List<UiBenefit>?) {
                 LayoutInflater.from(linearLayout.context),
                 R.layout.benefit_view,
                 linearLayout,
-                false
+                false,
             )
             binding.setVariable(BR.benefitView, uiBenefit)
             binding.setVariable(BR.hasBenefit, true)

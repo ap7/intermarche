@@ -24,7 +24,7 @@ class DeliveryPartnerDescriptionDialogFragment : DialogFragment() {
         private const val DELIVERY_RULE_ARG = "DELIVERY_RULE_ARG"
         fun newInstance(
             pickedPartner: DeliveryMethod.ServiceProviderMetaData,
-            deliveryRule: String? = null
+            deliveryRule: String? = null,
         ) = DeliveryPartnerDescriptionDialogFragment().apply {
             arguments = Bundle().apply {
                 putParcelable(PARTNER_ARG, pickedPartner)
@@ -38,11 +38,11 @@ class DeliveryPartnerDescriptionDialogFragment : DialogFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         val contextThemeWrapper = ContextThemeWrapper(activity, R.style.AppTheme)
         bindings = PartnerDescriptionDialogLayoutBinding.inflate(
-            inflater.cloneInContext(contextThemeWrapper)
+            inflater.cloneInContext(contextThemeWrapper),
         )
         return bindings.root
     }

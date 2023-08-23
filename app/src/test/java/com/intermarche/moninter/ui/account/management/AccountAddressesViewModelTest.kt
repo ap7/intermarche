@@ -42,9 +42,9 @@ class AccountAddressesViewModelTest {
             Single.just(
                 UserAddresses(
                     emptyList(),
-                    emptyList()
-                )
-            )
+                    emptyList(),
+                ),
+            ),
         )
         viewModel = AccountAddressesViewModel(addressesRepository, onlinePreferences)
     }
@@ -67,7 +67,7 @@ class AccountAddressesViewModelTest {
 
         assertThat(viewModel.addressItems[1]).isInstanceOf(BillingUserAddressViewModel::class.java)
         assertThat((viewModel.addressItems[1] as BillingUserAddressViewModel).rawAddress).isEqualTo(
-            Data.onlineAccount.address
+            Data.onlineAccount.address,
         )
 
         assertThat(viewModel.addressItems[2]).isInstanceOf(ActionListHeaderViewModel::class.java)
@@ -97,7 +97,7 @@ class AccountAddressesViewModelTest {
 
         assertThat(viewModel.addressItems[1]).isInstanceOf(BillingUserAddressViewModel::class.java)
         assertThat((viewModel.addressItems[1] as BillingUserAddressViewModel).rawAddress).isEqualTo(
-            Data.onlineAccount.address
+            Data.onlineAccount.address,
         )
 
         assertThat(viewModel.addressItems[2]).isInstanceOf(ActionListHeaderViewModel::class.java)
@@ -105,12 +105,12 @@ class AccountAddressesViewModelTest {
 
         assertThat(viewModel.addressItems[3]).isInstanceOf(ShippingUserAddressViewModel::class.java)
         assertThat((viewModel.addressItems[3] as ShippingUserAddressViewModel).address.rawAddress).isEqualTo(
-            address2
+            address2,
         )
 
         assertThat(viewModel.addressItems[4]).isInstanceOf(ShippingUserAddressViewModel::class.java)
         assertThat((viewModel.addressItems[4] as ShippingUserAddressViewModel).address.rawAddress).isEqualTo(
-            address3
+            address3,
         )
     }
 
@@ -118,7 +118,11 @@ class AccountAddressesViewModelTest {
     fun should_be_loading_when_result_not_yield_already() {
         // Given
         given(addressesRepository.getUserAddresses(eq(false)))
-            .willReturn(Single.create { _ -> /* Never yield result */ })
+            .willReturn(
+                Single.create { _ ->
+                    /* Never yield result */
+                },
+            )
 
         // When
         viewModel.fetchData()
@@ -143,7 +147,11 @@ class AccountAddressesViewModelTest {
     @Test
     fun should_show_local_address_and_error_state_when_ws_call_failed() {
         // Given
-        given(addressesRepository.getUserAddresses(eq(false))).willReturn(Single.error(RuntimeException("Test error")))
+        given(addressesRepository.getUserAddresses(eq(false))).willReturn(
+            Single.error(
+                RuntimeException("Test error"),
+            ),
+        )
         given(onlinePreferences.getAccount()).willReturn(Data.onlineAccount)
 
         // When
@@ -159,7 +167,7 @@ class AccountAddressesViewModelTest {
 
         assertThat(viewModel.addressItems[1]).isInstanceOf(BillingUserAddressViewModel::class.java)
         assertThat((viewModel.addressItems[1] as BillingUserAddressViewModel).rawAddress).isEqualTo(
-            Data.onlineAccount.address
+            Data.onlineAccount.address,
         )
 
         assertThat(viewModel.addressItems[2]).isInstanceOf(ActionListHeaderViewModel::class.java)
@@ -190,7 +198,7 @@ class AccountAddressesViewModelTest {
 
         assertThat(viewModel.addressItems[1]).isInstanceOf(BillingUserAddressViewModel::class.java)
         assertThat((viewModel.addressItems[1] as BillingUserAddressViewModel).rawAddress).isEqualTo(
-            Data.onlineAccount.address
+            Data.onlineAccount.address,
         )
 
         assertThat(viewModel.addressItems[2]).isInstanceOf(ActionListHeaderViewModel::class.java)
@@ -198,12 +206,12 @@ class AccountAddressesViewModelTest {
 
         assertThat(viewModel.addressItems[3]).isInstanceOf(ShippingUserAddressViewModel::class.java)
         assertThat((viewModel.addressItems[3] as ShippingUserAddressViewModel).address.rawAddress).isEqualTo(
-            address2
+            address2,
         )
 
         assertThat(viewModel.addressItems[4]).isInstanceOf(ShippingUserAddressViewModel::class.java)
         assertThat((viewModel.addressItems[4] as ShippingUserAddressViewModel).address.rawAddress).isEqualTo(
-            address3
+            address3,
         )
     }
 }

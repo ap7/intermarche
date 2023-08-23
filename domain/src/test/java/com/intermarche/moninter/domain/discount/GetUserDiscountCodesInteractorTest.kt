@@ -61,10 +61,10 @@ class GetUserDiscountCodesInteractorTest {
                         true,
                         null,
                         1.0,
-                        Type.PERCENTAGE
-                    )
-                )
-            )
+                        Type.PERCENTAGE,
+                    ),
+                ),
+            ),
         )
 
         // When

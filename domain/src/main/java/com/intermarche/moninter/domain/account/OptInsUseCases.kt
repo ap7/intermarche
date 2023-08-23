@@ -12,11 +12,10 @@ import timber.log.Timber
 class GetOptInsUseCase(
     private val accountService: AccountService,
     private val newsletterService: NewsletterService,
-    private val onlinePreferences: OnlinePreferences
+    private val onlinePreferences: OnlinePreferences,
 ) {
 
     fun get(force: Boolean = false): Single<OptinStatus> {
-
         // Prepare "get account optins" from local data or remote WS, depending on context
         val account = onlinePreferences.getAccount()
 
@@ -42,7 +41,7 @@ class GetOptInsUseCase(
                 null,
                 null,
                 null,
-                null
+                null,
             )
             val optouts = it.optOuts ?: OptOuts(null, null, null)
             Pair(optins, optouts)
@@ -62,8 +61,8 @@ class GetOptInsUseCase(
                                 null,
                                 null,
                                 null,
-                                null
-                            )
+                                null,
+                            ),
                         )
                         else -> Single.error(it)
                     }
@@ -71,7 +70,7 @@ class GetOptInsUseCase(
                     OptinStatus(
                         accountOptins = accountOptinsOptouts.first,
                         accountOptOuts = accountOptinsOptouts.second,
-                        newsletterOptions = it
+                        newsletterOptions = it,
                     )
                 }
             }
@@ -81,7 +80,7 @@ class GetOptInsUseCase(
 class UpdateOptInsUseCase(
     private val accountService: AccountService,
     private val newsletterService: NewsletterService,
-    private val onlinePreferences: OnlinePreferences
+    private val onlinePreferences: OnlinePreferences,
 ) {
 
     @Suppress("ReturnCount")
@@ -144,5 +143,5 @@ class NoMobilePhoneNumberException :
 data class OptinStatus(
     val accountOptins: Optins,
     val accountOptOuts: OptOuts,
-    val newsletterOptions: NewsletterOptions
+    val newsletterOptions: NewsletterOptions,
 )

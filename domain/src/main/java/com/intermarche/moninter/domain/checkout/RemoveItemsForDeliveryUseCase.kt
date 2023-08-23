@@ -6,7 +6,7 @@ import com.intermarche.moninter.domain.store.Store
 
 class RemoveItemsForDeliveryUseCase(
     private val checkoutInfosRepository: CheckoutInfosRepository,
-    private val quantityUpdateUseCase: QuantityUpdateUseCase
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
 ) {
     fun getItmItems(): List<ShoppingCart.Item> {
         return checkoutInfosRepository.checkoutData.deliveries.itmDeliveryMethods?.cart?.items
@@ -27,7 +27,7 @@ class RemoveItemsForDeliveryUseCase(
         quantityUpdateUseCase.addAllToCartNoSync(
             getCumbersomeItems().map {
                 it.product to -it.quantityIncrementCount
-            }
+            },
         )
     }
 }

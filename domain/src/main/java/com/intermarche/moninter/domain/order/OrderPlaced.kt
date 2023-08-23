@@ -5,9 +5,9 @@ import androidx.annotation.Keep
 import com.intermarche.moninter.domain.order.OrderPlaced.Status
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.Store.AccessMode
-import java.util.Currency
 import kotlinx.parcelize.Parcelize
 import org.threeten.bp.ZonedDateTime
+import java.util.Currency
 
 @Parcelize
 @Keep
@@ -28,7 +28,7 @@ data class OrderPlaced(
     val items: List<Item>,
     val currency: Currency,
     val invoiceUrl: String?,
-    val cancellationDateTime: ZonedDateTime? = null
+    val cancellationDateTime: ZonedDateTime? = null,
 ) : Parcelable {
 
     @Parcelize
@@ -46,7 +46,7 @@ data class OrderPlaced(
         val firstQuantityIncrement: Int,
         val quantityIncrement: Int,
         val quantityIncrementCount: Int,
-        val amountPaid: Double
+        val amountPaid: Double,
     ) : Parcelable
 
     @Parcelize
@@ -81,7 +81,7 @@ data class OrderPlaced(
         val city: String?,
         val region: String?,
         val tradeName: String,
-        val model: String
+        val model: String,
     ) : Parcelable
 
     @Keep
@@ -94,7 +94,7 @@ data class OrderPlaced(
         DELIVERED,
         DENIED,
         CANCELED,
-        CONTACT_STORE
+        CONTACT_STORE,
     }
 }
 

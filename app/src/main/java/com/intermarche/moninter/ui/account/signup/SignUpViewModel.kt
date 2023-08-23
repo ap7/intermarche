@@ -42,7 +42,7 @@ class SignUpViewModel(
     private val createLoyaltyCardUseCase: CreateLoyaltyCardUseCase,
     private val tagManager: TagManager,
     val captchaKey: String,
-    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : FullFormViewModel(form, backgroundDispatcher),
     LoyaltyCardChoicesDelegate by LoyaltyCardChoicesDelegateImpl() {
 
@@ -73,7 +73,7 @@ class SignUpViewModel(
                 }.onFailure { throwable ->
                     val error = handleError(throwable)
                     _singleEvent.emit(
-                        SingleEvent.EmailValidationError(error)
+                        SingleEvent.EmailValidationError(error),
                     )
                 }
             } ?: _singleEvent.emit(SingleEvent.EmailValidationError(InvalidEmailException()))
@@ -215,14 +215,14 @@ class SignUpViewModel(
                 else -> {
                     isLoading.set(false)
                     _singleEvent.emit(
-                        SingleEvent.SocialLoginFinalisationSuccess
+                        SingleEvent.SocialLoginFinalisationSuccess,
                     )
                 }
             }
         } else {
             isLoading.set(false)
             _singleEvent.emit(
-                SingleEvent.SocialLoginFinalisationSuccess
+                SingleEvent.SocialLoginFinalisationSuccess,
             )
         }
     }
@@ -230,16 +230,16 @@ class SignUpViewModel(
     private suspend fun createCardForSocialAccount() {
         withContext(backgroundDispatcher) {
             createLoyaltyCardUseCase.createLoyaltyCard(
-                tos?.let { listOf(it) } ?: emptyList()
+                tos?.let { listOf(it) } ?: emptyList(),
             ).onSuccess {
                 isLoading.set(false)
                 _singleEvent.emit(
-                    SingleEvent.SocialLoginFinalisationSuccess
+                    SingleEvent.SocialLoginFinalisationSuccess,
                 )
             }.onFailure {
                 isLoading.set(false)
                 _singleEvent.emit(
-                    SingleEvent.SocialLoginCardCreationFailure(it)
+                    SingleEvent.SocialLoginCardCreationFailure(it),
                 )
             }
         }
@@ -249,16 +249,16 @@ class SignUpViewModel(
         withContext(backgroundDispatcher) {
             createLoyaltyCardUseCase.attachLoyaltyCard(
                 cardNumber = choice.cardNumber ?: "",
-                loyaltyTosData = tos?.let { listOf(it) } ?: emptyList()
+                loyaltyTosData = tos?.let { listOf(it) } ?: emptyList(),
             ).onSuccess {
                 isLoading.set(false)
                 _singleEvent.emit(
-                    SingleEvent.SocialLoginFinalisationSuccess
+                    SingleEvent.SocialLoginFinalisationSuccess,
                 )
             }.onFailure {
                 isLoading.set(false)
                 _singleEvent.emit(
-                    SingleEvent.SocialLoginCardLinkingFailure(it)
+                    SingleEvent.SocialLoginCardLinkingFailure(it),
                 )
             }
         }

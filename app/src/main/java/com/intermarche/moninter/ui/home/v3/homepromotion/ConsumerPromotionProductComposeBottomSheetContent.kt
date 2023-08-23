@@ -29,21 +29,21 @@ fun ConsumerPromotionProductBottomSheetContent(
     subTitle: LabelHolder,
     data: ProductListData,
     listener: (CellProductActions, CellProductModel) -> Unit = { _, _ -> },
-    onClickUsualProduct: () -> Unit = {}
+    onClickUsualProduct: () -> Unit = {},
 ) {
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(ItmColors.blueGrey),
         verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
             Modifier
                 .padding(vertical = 16.dp)
                 .align(Alignment.CenterHorizontally)
                 .requiredSize(width = 32.dp, height = 4.dp)
-                .background(color = ItmColors.outline, shape = CircleShape)
+                .background(color = ItmColors.outline, shape = CircleShape),
         )
 
         SubtitleB(
@@ -52,7 +52,7 @@ fun ConsumerPromotionProductBottomSheetContent(
 
         TextContentSR(
             modifier = Modifier.padding(bottom = 16.dp),
-            labelString = stringResource(id = R.string.home_secondary_message_connected_user)
+            labelString = stringResource(id = R.string.home_secondary_message_connected_user),
         )
 
         ItmDivider()
@@ -62,7 +62,7 @@ fun ConsumerPromotionProductBottomSheetContent(
             list = data.list,
             shoppingListAllowed = data.isUserSignIn,
             listener = listener,
-            onClickUsualProduct = onClickUsualProduct
+            onClickUsualProduct = onClickUsualProduct,
         )
     }
 }

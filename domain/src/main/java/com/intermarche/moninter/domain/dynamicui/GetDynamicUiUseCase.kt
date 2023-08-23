@@ -8,7 +8,7 @@ class GetDynamicUiUseCase(private val dynamicUiRepository: DynamicUiRepository) 
 
     fun getCategoryDynamicUi(
         categoryId: String,
-        dynamicUiType: DYNAMIC_UI_TYPE
+        dynamicUiType: DynamicUiType,
     ): Single<Optional<DynamicUiItem>> {
         return dynamicUiRepository.getCategoryDynamicUi(categoryId, dynamicUiType)
             .map { Optional(it) }

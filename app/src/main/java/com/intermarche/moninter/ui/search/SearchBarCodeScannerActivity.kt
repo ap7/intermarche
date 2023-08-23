@@ -64,9 +64,9 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.plusAssign
+import kotlinx.coroutines.launch
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
-import kotlinx.coroutines.launch
 
 class SearchBarCodeScannerActivity :
     BaseBarCodeScannerActivity(R.layout.scan_barcode_activity),
@@ -115,7 +115,7 @@ class SearchBarCodeScannerActivity :
                 onHistoryScanClickListener = {
                     goTo(ScanHistoryActivity.createIntent(this))
                 },
-                onCartClickListener = { goTo(ShoppingCartActivity.createIntent(source = this)) }
+                onCartClickListener = { goTo(ShoppingCartActivity.createIntent(source = this)) },
             )
         }
     }
@@ -132,8 +132,7 @@ class SearchBarCodeScannerActivity :
         return true
     }
 
-    private fun getProductDetailsFromEan():
-        Observable<Triple<String, Optional<ProductDetails?>, Throwable?>> {
+    private fun getProductDetailsFromEan(): Observable<Triple<String, Optional<ProductDetails?>, Throwable?>> {
         return barCodeviewModel.observeBarcode()
             .retry()
             .distinctUntilChanged()
@@ -148,7 +147,7 @@ class SearchBarCodeScannerActivity :
             .flatMapSingle { barCode ->
                 tagManager.tagEvent(
                     appellant = getString(R.string.interaction_search_scan_product),
-                    eventLabel = barCode
+                    eventLabel = barCode,
                 )
                 lastEanScanned = barCode
                 barCodeviewModel.getProductByEan(barCode)
@@ -188,8 +187,7 @@ class SearchBarCodeScannerActivity :
         }
     }
 
-    private fun getProductDetailsFromLastEan():
-        Observable<Triple<String, Optional<ProductDetails?>, Throwable?>> {
+    private fun getProductDetailsFromLastEan(): Observable<Triple<String, Optional<ProductDetails?>, Throwable?>> {
         return barCodeviewModel.getProductByEan(lastEanScanned)
             .map {
                 Triple<String, Optional<ProductDetails?>, Throwable?>(lastEanScanned, it, null)
@@ -200,7 +198,7 @@ class SearchBarCodeScannerActivity :
     }
 
     private fun processProductDetailFromResponse(
-        observable: Observable<Triple<String, Optional<ProductDetails?>, Throwable?>>
+        observable: Observable<Triple<String, Optional<ProductDetails?>, Throwable?>>,
     ): Disposable {
         return observable.subscribe({
             val productDetails = it.second.value
@@ -220,7 +218,7 @@ class SearchBarCodeScannerActivity :
                     }
                     CrashlyticsExceptionReporter.reportNotFatalException(
                         ScanFailedException(throwable),
-                        "${this::class.simpleName} onNext Scan"
+                        "${this::class.simpleName} onNext Scan",
                     )
                 }
             }
@@ -228,7 +226,7 @@ class SearchBarCodeScannerActivity :
             displayFragmentError()
             CrashlyticsExceptionReporter.reportNotFatalException(
                 ScanFailedException(it),
-                "${this::class.simpleName} onError Scan"
+                "${this::class.simpleName} onError Scan",
             )
         })
     }
@@ -281,7 +279,7 @@ class SearchBarCodeScannerActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?
+        auctionId: String?,
     ) {
         barCodeviewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
     }
@@ -326,7 +324,7 @@ class SearchBarCodeScannerActivity :
     @Composable
     private fun updateToolbarContent(
         onHistoryScanClickListener: () -> Unit = {},
-        onCartClickListener: () -> Unit = {}
+        onCartClickListener: () -> Unit = {},
     ) {
         MonInterTheme {
             val cartUiState = shoppingCartToolbarViewModel.cartSummaryUiState.collectAsStateWithLifecycle()
@@ -340,22 +338,22 @@ class SearchBarCodeScannerActivity :
                     modifier = Modifier
                         .fillMaxHeight(),
                     horizontalArrangement = Arrangement.End,
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     CompositionLocalProvider(LocalMinimumTouchTargetEnforcement provides false) {
                         IconButton(
-                            onClick = onHistoryScanClickListener
+                            onClick = onHistoryScanClickListener,
                         ) {
                             Icon(
                                 painter = painterResource(drawable.ic_scan_history),
                                 contentDescription = null,
-                                modifier = Modifier.size(24.dp)
+                                modifier = Modifier.size(24.dp),
                             )
                         }
                     }
                     CartComposeWithBadge(
                         cartState = cartUiState.value,
-                        onCartClickListener = onCartClickListener
+                        onCartClickListener = onCartClickListener,
                     )
                 }
             }

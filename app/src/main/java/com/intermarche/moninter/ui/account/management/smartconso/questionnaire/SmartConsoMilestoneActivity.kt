@@ -25,7 +25,7 @@ class SmartConsoMilestoneActivity : BaseActivity(R.layout.smartconso_milestone) 
         fun createIntent(
             source: Context,
             type: SmartConsoQuestionnaireMilestone,
-            questionnaire: SmartConsoPreferencesQuestionnaire?
+            questionnaire: SmartConsoPreferencesQuestionnaire?,
         ) = source.intentFor<SmartConsoMilestoneActivity>().apply {
             putExtra(QUESTIONNAIRE_KEY, questionnaire)
             putExtra(MILESTONE_TYPE_KEY, type)
@@ -57,7 +57,7 @@ class SmartConsoMilestoneActivity : BaseActivity(R.layout.smartconso_milestone) 
         if (viewModel.isFinished) {
             tagManager.tagEvent(
                 getString(R.string.interaction_my_score_complete),
-                questionnaire.smartConsoPreferencesQuestions.size.toString()
+                questionnaire.smartConsoPreferencesQuestions.size.toString(),
             )
         }
     }
@@ -77,7 +77,7 @@ class SmartConsoMilestoneActivity : BaseActivity(R.layout.smartconso_milestone) 
     private fun finishScreen() {
         setResult(
             SmartConsoPreferencesQuestionnaireActivity.SMART_CONSO_MILESTONE_REQUEST_CODE,
-            Intent()
+            Intent(),
         )
         finish()
     }
@@ -87,14 +87,14 @@ class SmartConsoMilestoneActivity : BaseActivity(R.layout.smartconso_milestone) 
             this,
             Observer {
                 finish()
-            }
+            },
         )
         viewModel.buttonGoShoppingClick.observe(
             this,
             Observer {
                 goTo(ProductUniversesActivity.createIntent(this))
                 finish()
-            }
+            },
         )
         viewModel.buttonBackClick.observe(this) { finishScreen() }
     }

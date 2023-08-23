@@ -57,12 +57,12 @@ data class HomeRemoteRowModel(
     @SerializedName("startDate")
     val startDate: String?,
     @SerializedName("endDate")
-    val endDate: String?
+    val endDate: String?,
 
 )
 
 fun HomeRemoteRowModel.resolveHomeRemoteCondition(
-    userProperties: MutableMap<String, Any?> = mutableMapOf()
+    userProperties: MutableMap<String, Any?> = mutableMapOf(),
 ): Boolean {
     if (endDate != null && startDate != null) {
         val startDateZonedDateTime = startDate.toZonedDateTime(ISO_OFFSET_DATE_TIME)
@@ -87,16 +87,16 @@ data class Position(
     @SerializedName("from")
     val from: String,
     @SerializedName("index")
-    val index: Int
+    val index: Int,
 
 )
 
 @Keep
-enum class FROM_GRAVITY_REMOTE(val key: String) {
+enum class FromGravityRemote(val key: String) {
     FROM_BOTTOM(key = "bottom"), FROM_TOP(key = "top")
 }
 
 @Keep
-enum class TEMPLATE_HOME_ROW(val value: String) {
+enum class TemplateHomeRow(val value: String) {
     CARD("default"), BANNER("banner")
 }

@@ -52,7 +52,7 @@ fun InstantGameCompose(
     loyaltyCardState: UiLoyaltyState,
     cardSessionsState: InstantGameCardState,
     listener: (InstantGameAction) -> Unit,
-    event: (LoyaltySingleEvent) -> Unit
+    event: (LoyaltySingleEvent) -> Unit,
 ) {
     InstantGameContainer(campaignState, gameState, listener) {
         when (gameState.type) {
@@ -79,7 +79,7 @@ fun InstantGameCompose(
                     cardSessionsState,
                     loyaltyCardState,
                     listener,
-                    event
+                    event,
                 ) {
                     if (gameState.winnerStatus) InstantGameRewardWin() else InstantGameRewardLose()
                 }
@@ -101,52 +101,52 @@ fun InstantGameCardCreation(
     uiState: InstantGameUiState,
     cardUiState: UiLoyaltyState,
     event: (LoyaltySingleEvent) -> Unit,
-    listener: (InstantGameAction) -> Unit
+    listener: (InstantGameAction) -> Unit,
 ) {
     Column(
         verticalArrangement = Arrangement.spacedBy(16.dp),
         modifier = Modifier
-            .fillMaxSize()
+            .fillMaxSize(),
     ) {
         ItmCard(
             modifier = Modifier.padding(vertical = 4.dp, horizontal = 24.dp),
-            withElevation = true
+            withElevation = true,
         ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(16.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 16.dp)
+                    .padding(horizontal = 8.dp, vertical = 16.dp),
             ) {
                 TextTitle1(
                     labelRes = R.string.games_instant_reward_no_card_cta,
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Image(
                     painter = painterResource(id = R.drawable.img_fid_card),
                     contentDescription = "",
-                    modifier = Modifier.width(96.dp)
+                    modifier = Modifier.width(96.dp),
                 )
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier
-                        .fillMaxWidth()
+                        .fillMaxWidth(),
                 ) {
                     LoyaltyAttachCardOptionCompose(
                         cardUiState.attachCardOption,
                         {
                             event.invoke(it)
                         },
-                        modifier = Modifier.padding(horizontal = 16.dp)
+                        modifier = Modifier.padding(horizontal = 16.dp),
                     )
                     LoyaltyCardCreationOptionCompose(
                         cardUiState.createCardOption,
                         {
                             event.invoke(it)
                         },
-                        modifier = Modifier.padding(horizontal = 16.dp)
+                        modifier = Modifier.padding(horizontal = 16.dp),
                     )
                 }
                 InstantGameRegularButton(
@@ -155,7 +155,7 @@ fun InstantGameCardCreation(
                     Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp),
-                    enabled = uiState.cardCreationValid
+                    enabled = uiState.cardCreationValid,
                 ) {
                     listener.invoke(InstantGameAction.AddCardToAccount)
                 }
@@ -166,26 +166,26 @@ fun InstantGameCardCreation(
 
 @Composable
 fun InstantGameCardCreated(
-    listener: (InstantGameAction) -> Unit
+    listener: (InstantGameAction) -> Unit,
 ) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(bottom = 24.dp)
+            .padding(bottom = 24.dp),
     ) {
         Column(
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
                 .fillMaxWidth()
-                .align(Alignment.Center)
+                .align(Alignment.Center),
         ) {
             GameTextTitle2(stringResource(id = R.string.games_instant_card_created_title))
             Spacer(modifier = Modifier.height(32.dp))
             TextDisplay(
                 labelRes = R.string.games_instant_card_created_subtitle,
                 color = ItmColors.white,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
         }
         Column(
@@ -193,15 +193,16 @@ fun InstantGameCardCreated(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
                 .fillMaxWidth()
-                .align(Alignment.BottomCenter)
+                .align(Alignment.BottomCenter),
         ) {
             SecondaryOutlinedButtonWhite(
-                stringResource(id = R.string.games_instant_card_created_account), {
+                stringResource(id = R.string.games_instant_card_created_account),
+                {
                     listener.invoke(InstantGameAction.GoAccount)
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 24.dp)
+                    .padding(horizontal = 24.dp),
             )
         }
     }
@@ -211,7 +212,7 @@ fun InstantGameCardCreated(
 fun InstantGameNoCard(
     campaignState: InstantGameThemeUiState,
     uiState: InstantGameUiState,
-    listener: (InstantGameAction) -> Unit
+    listener: (InstantGameAction) -> Unit,
 ) {
     ItmCard(modifier = Modifier, withElevation = true) {
         Column(
@@ -219,15 +220,15 @@ fun InstantGameNoCard(
             verticalArrangement = Arrangement.spacedBy(16.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(24.dp)
+                .padding(24.dp),
         ) {
             TextSubtitle(
                 labelRes = R.string.games_instant_no_card_title,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
             TextContentLR(
                 labelRes = R.string.games_instant_no_card_desc,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
             Box(modifier = Modifier.fillMaxWidth()) {
                 ItmOutlinedTextField(
@@ -250,9 +251,9 @@ fun InstantGameNoCard(
                             modifier = Modifier
                                 .clickable {
                                     listener.invoke(InstantGameAction.ScanReceipt)
-                                }
+                                },
                         )
-                    }
+                    },
                 )
             }
             InstantGameButtonPlay(
@@ -274,7 +275,10 @@ private fun InstantGameNoCardComposePreview() {
         InstantGameCompose(
             InstantGameThemeUiState(),
             InstantGameUiState(type = InstantGameType.INPUT),
-            UiLoyaltyState(), InstantGameCardState(), {}, {}
+            UiLoyaltyState(),
+            InstantGameCardState(),
+            {},
+            {},
         )
     }
 }
@@ -286,7 +290,10 @@ private fun InstantGameRewardLoseComposePreview() {
         InstantGameCompose(
             InstantGameThemeUiState(),
             InstantGameUiState(type = InstantGameType.REWARD),
-            UiLoyaltyState(), InstantGameCardState(), {}, {}
+            UiLoyaltyState(),
+            InstantGameCardState(),
+            {},
+            {},
         )
     }
 }
@@ -298,7 +305,10 @@ private fun InstantGameRewardWinComposePreview() {
         InstantGameCompose(
             InstantGameThemeUiState(),
             InstantGameUiState(type = InstantGameType.REWARD, winnerStatus = true),
-            UiLoyaltyState(), InstantGameCardState(), {}, {}
+            UiLoyaltyState(),
+            InstantGameCardState(),
+            {},
+            {},
         )
     }
 }
@@ -310,7 +320,10 @@ private fun InstantGameCardCreatedComposePreview() {
         InstantGameCompose(
             InstantGameThemeUiState(),
             InstantGameUiState(type = InstantGameType.CARD_CREATED),
-            UiLoyaltyState(), InstantGameCardState(), {}, {}
+            UiLoyaltyState(),
+            InstantGameCardState(),
+            {},
+            {},
         )
     }
 }
@@ -322,7 +335,10 @@ private fun InstantGameErrorCampaignPreview() {
         InstantGameCompose(
             InstantGameThemeUiState(error = true),
             InstantGameUiState(type = InstantGameType.CARD_CREATED),
-            UiLoyaltyState(), InstantGameCardState(), {}, {}
+            UiLoyaltyState(),
+            InstantGameCardState(),
+            {},
+            {},
         )
     }
 }
@@ -334,7 +350,10 @@ private fun InstantGameLoadingCampaignPreview() {
         InstantGameCompose(
             InstantGameThemeUiState(loading = true),
             InstantGameUiState(type = InstantGameType.CARD_CREATED),
-            UiLoyaltyState(), InstantGameCardState(), {}, {}
+            UiLoyaltyState(),
+            InstantGameCardState(),
+            {},
+            {},
         )
     }
 }

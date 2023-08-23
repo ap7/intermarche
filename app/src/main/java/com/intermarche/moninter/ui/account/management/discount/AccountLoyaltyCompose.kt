@@ -34,7 +34,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 fun LoyaltyAmount(
     status: LoyaltyStatus?,
     infos: LoyaltyInfosUIData?,
-    listenerFidelity: (FidelityActions) -> Unit
+    listenerFidelity: (FidelityActions) -> Unit,
 ) {
     Card(
         modifier = Modifier
@@ -47,7 +47,7 @@ fun LoyaltyAmount(
             }
             .fillMaxWidth(),
         shape = RoundedCornerShape(8.dp),
-        colors = CardDefaults.cardColors(ItmColors.white)
+        colors = CardDefaults.cardColors(ItmColors.white),
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             Column(
@@ -55,7 +55,7 @@ fun LoyaltyAmount(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(loyaltyColor)
-                    .padding(16.dp)
+                    .padding(16.dp),
             ) {
                 Box(modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.align(Alignment.CenterStart)) {
@@ -65,20 +65,20 @@ fun LoyaltyAmount(
                                 fontFamily = intermarcheFont,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 18.sp,
-                                color = white
+                                color = white,
                             )
                         }
                         infos?.computedDate?.takeIf { it.isNotBlank() }?.let {
                             Text(
                                 stringResource(
                                     id = R.string.loyalty_updated_date,
-                                    it
+                                    it,
                                 ),
                                 fontFamily = opensansFont,
                                 fontWeight = FontWeight.Normal,
                                 fontSize = 12.sp,
                                 color = white,
-                                modifier = Modifier.padding(top = 4.dp)
+                                modifier = Modifier.padding(top = 4.dp),
                             )
                         }
                     }
@@ -90,7 +90,7 @@ fun LoyaltyAmount(
                         fontWeight = FontWeight.Bold,
 
                         fontSize = 24.sp,
-                        modifier = Modifier.align(Alignment.CenterEnd)
+                        modifier = Modifier.align(Alignment.CenterEnd),
                     )
                 }
             }
@@ -107,7 +107,7 @@ private fun CreateLoyaltyRemainingAmount(infos: LoyaltyInfosUIData?) {
             modifier = Modifier
                 .fillMaxWidth()
                 .background(conifer100)
-                .padding(horizontal = 16.dp, vertical = 10.dp)
+                .padding(horizontal = 16.dp, vertical = 10.dp),
         ) {
             Box(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.align(Alignment.CenterStart)) {
@@ -115,11 +115,11 @@ private fun CreateLoyaltyRemainingAmount(infos: LoyaltyInfosUIData?) {
                         Text(
                             stringResource(
                                 id = R.string.loyalty_date_temp_amount,
-                                it
+                                it,
                             ),
                             fontFamily = opensansFont,
                             fontWeight = FontWeight.Normal,
-                            fontSize = 12.sp
+                            fontSize = 12.sp,
                         )
                     }
                 }
@@ -131,7 +131,7 @@ private fun CreateLoyaltyRemainingAmount(infos: LoyaltyInfosUIData?) {
                     textAlign = TextAlign.End,
                     modifier = Modifier
                         .align(Alignment.CenterEnd)
-                        .fillMaxWidth()
+                        .fillMaxWidth(),
                 )
             }
         }

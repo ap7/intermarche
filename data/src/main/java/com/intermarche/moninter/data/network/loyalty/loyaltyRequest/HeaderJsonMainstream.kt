@@ -10,5 +10,5 @@ data class HeaderJsonMainstream(
     @SerializedName("loyaltyCode") val loyaltyCode: String,
     @SerializedName("channel") val channel: String,
     @SerializedName("lang") val lang: String,
-    @SerializedName("processType") val processType: String
+    @SerializedName("processType") val processType: String,
 ) : HeaderJsonContract

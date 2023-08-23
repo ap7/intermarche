@@ -7,10 +7,10 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toStatusLabel
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
-import com.intermarche.moninter.domain.order.ORDER_STATUS
 import com.intermarche.moninter.domain.order.OrderPlacedV2
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.domain.order.OrderPlacedV2MinimInfo
+import com.intermarche.moninter.domain.order.OrderStatus
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.ordersList.v2.CellOrderDataUi
 import com.intermarche.moninter.ui.account.ordersList.v2.CellOrderStatusType
@@ -30,7 +30,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
 
 class MkpHistoryViewModelFactory(
-    val orderPlacedPageUseCase: OrderPlacedPageUseCase
+    val orderPlacedPageUseCase: OrderPlacedPageUseCase,
 ) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -41,7 +41,7 @@ class MkpHistoryViewModelFactory(
 class MkpHistoryViewModel(
     val useCase: OrderPlacedPageUseCase,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     private val _ordersHistory = MutableStateFlow(MkpHistoryUIData())
@@ -60,17 +60,17 @@ class MkpHistoryViewModel(
                     oldList.addAll(newList.ordersPlaced)
                     _ordersHistory.value = _ordersHistory.value.copy(
                         listOrders = State.Success(
-                            createOrderSections(oldList.map { prepareOrderUiData(it) })
+                            createOrderSections(oldList.map { prepareOrderUiData(it) }),
                         ),
-                        currentPage = newPage
+                        currentPage = newPage,
                     )
                     totalOrder = newList.total
                     totalOrderLoaded += newList.size
                 }.onFailure {
                     _ordersHistory.value = _ordersHistory.value.copy(
                         listOrders = State.Error(
-                            it
-                        )
+                            it,
+                        ),
                     )
                 }
             }
@@ -78,7 +78,7 @@ class MkpHistoryViewModel(
     }
 
     private fun createOrderSections(
-        listOrders: List<MkpHistoryOrderUIData>
+        listOrders: List<MkpHistoryOrderUIData>,
     ): List<MkpHistoryOrderSegmentUIData> {
         val list: ArrayList<MkpHistoryOrderSegmentUIData> = arrayListOf()
         val pair = listOrders.partition {
@@ -86,12 +86,12 @@ class MkpHistoryViewModel(
         }
         if (pair.first.isNotEmpty()) {
             list.add(
-                MkpHistoryOrderSegmentUIData(R.string.account_orders_ongoing, pair.first)
+                MkpHistoryOrderSegmentUIData(R.string.account_orders_ongoing, pair.first),
             )
         }
         if (pair.second.isNotEmpty()) {
             list.add(
-                MkpHistoryOrderSegmentUIData(R.string.account_orders_history, pair.second)
+                MkpHistoryOrderSegmentUIData(R.string.account_orders_history, pair.second),
             )
         }
         return list
@@ -104,34 +104,34 @@ class MkpHistoryViewModel(
                     CellOrderDataUi(
                         Pair(
                             getOrderStatusType(order.status),
-                            stringRes(order.status.toStatusLabel())
+                            stringRes(order.status.toStatusLabel()),
                         ),
                         order.seller.name ?: "",
                         order.createdDate.format(
                             DateFormatter.ticketsDateFormatter.withLocale(
-                                countryLocale
-                            )
+                                countryLocale,
+                            ),
                         ).capitalize(),
                         order.createdDate.format(
                             DateFormatter.ticketsTimeFormatter.withLocale(
-                                countryLocale
-                            )
+                                countryLocale,
+                            ),
                         ).capitalize(),
                         order.id,
                         order.itemCount,
                         PriceFormatter.format(price = order.amount),
                         true,
-                        null
+                        null,
                     ),
                     order,
-                    order.status.hasMoreDataToShow to order.id
+                    order.status.hasMoreDataToShow to order.id,
                 )
             }
             is OrderPlacedV2MinimInfo -> {
-                val wording = if (order.status == ORDER_STATUS.CREATION_IN_PROGRESS) {
+                val wording = if (order.status == OrderStatus.CREATION_IN_PROGRESS) {
                     LabelHolder.HtmlStringResData(
                         R.string.order_cretion_in_progress_info,
-                        emptyList()
+                        emptyList(),
                     )
                 } else {
                     stringRes(R.string.order_aborted_info)
@@ -140,28 +140,28 @@ class MkpHistoryViewModel(
                     CellOrderDataUi(
                         Pair(
                             getOrderStatusType(order.status),
-                            stringRes(order.status.toStatusLabel())
+                            stringRes(order.status.toStatusLabel()),
                         ),
-                        null, null, null, order.id, 0, null, true, null, wording
+                        null, null, null, order.id, 0, null, true, null, wording,
                     ),
                     order,
-                    false to ""
+                    false to "",
                 )
             }
         }
     }
 
-    private fun getOrderStatusType(status: ORDER_STATUS) = when (status) {
-        ORDER_STATUS.VALIDATED, ORDER_STATUS.DELIVERED, ORDER_STATUS.PREPARATION_IN_PROGRESS,
-        ORDER_STATUS.PREPARED, ORDER_STATUS.REFUNDED, ORDER_STATUS.CLOSED,
-        ORDER_STATUS.DELIVERY_IN_PROGRESS
+    private fun getOrderStatusType(status: OrderStatus) = when (status) {
+        OrderStatus.VALIDATED, OrderStatus.DELIVERED, OrderStatus.PREPARATION_IN_PROGRESS,
+        OrderStatus.PREPARED, OrderStatus.REFUNDED, OrderStatus.CLOSED,
+        OrderStatus.DELIVERY_IN_PROGRESS,
         -> CellOrderStatusType.POSITIVE
-        ORDER_STATUS.PENDING, ORDER_STATUS.UNKNOWN, ORDER_STATUS.ABORTED,
-        ORDER_STATUS.INCIDENT_OPEN, ORDER_STATUS.CONTACT_STORE, ORDER_STATUS.CREATION_IN_PROGRESS,
-        ORDER_STATUS.PENDING_DEBIT, ORDER_STATUS.PENDING_DEBIT_PAYMENT,
+        OrderStatus.PENDING, OrderStatus.UNKNOWN, OrderStatus.ABORTED,
+        OrderStatus.INCIDENT_OPEN, OrderStatus.CONTACT_STORE, OrderStatus.CREATION_IN_PROGRESS,
+        OrderStatus.PENDING_DEBIT, OrderStatus.PENDING_DEBIT_PAYMENT,
         -> CellOrderStatusType.WARNING
-        ORDER_STATUS.CANCELED -> CellOrderStatusType.DISABLED
-        ORDER_STATUS.REFUSED -> CellOrderStatusType.ERROR
+        OrderStatus.CANCELED -> CellOrderStatusType.DISABLED
+        OrderStatus.REFUSED -> CellOrderStatusType.ERROR
     }
 
     private fun getCurrentList(): List<OrderPlacedV2> =
@@ -172,15 +172,15 @@ class MkpHistoryViewModel(
 data class MkpHistoryOrderUIData(
     val uiData: CellOrderDataUi,
     val order: OrderPlacedV2,
-    val detailAllowed: Pair<Boolean, String> = false to ""
+    val detailAllowed: Pair<Boolean, String> = false to "",
 )
 
 data class MkpHistoryOrderSegmentUIData(
     val titleRes: Int,
-    val orderUi: List<MkpHistoryOrderUIData>
+    val orderUi: List<MkpHistoryOrderUIData>,
 )
 
 data class MkpHistoryUIData(
     val listOrders: State<List<MkpHistoryOrderSegmentUIData>> = loading(),
-    val currentPage: Int = 0
+    val currentPage: Int = 0,
 )

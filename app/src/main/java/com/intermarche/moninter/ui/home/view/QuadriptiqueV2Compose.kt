@@ -45,7 +45,7 @@ fun QuadriptiqueV2Compose(
     bannerBackgroundImage: String? = null,
     bannerBackgroundColor: Color? = null,
     onClick: (() -> Unit)? = null,
-    onScrollChangeListener: (scrollDirection: ScrollDirection, offset: Int) -> Unit = { _, _ -> }
+    onScrollChangeListener: (scrollDirection: ScrollDirection, offset: Int) -> Unit = { _, _ -> },
 ) {
     val modifier = bannerBackgroundColor?.takeIf { bannerBackgroundImage.isNullOrBlank() }?.let {
         Modifier.background(bannerBackgroundColor)
@@ -54,13 +54,13 @@ fun QuadriptiqueV2Compose(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .requiredHeight(QUADRIPTIQUE_BLOC_HEIGHT)
+            .requiredHeight(QUADRIPTIQUE_BLOC_HEIGHT),
     ) {
         bannerBackgroundImage?.let {
             LoadImage(
                 modifier = Modifier.fillMaxSize(),
                 imageUrl = it,
-                imageOptions = ImageLoadingOptions(contentScale = ContentScale.Crop)
+                imageOptions = ImageLoadingOptions(contentScale = ContentScale.Crop),
             )
         }
         val hasForeground = redirectionUiModel.foregroundImage.isNotBlank()
@@ -74,7 +74,9 @@ fun QuadriptiqueV2Compose(
                 .align(Alignment.Center),
             horizontalArrangement = if (productUiList.size == 1 && !hasForeground) {
                 Arrangement.Center
-            } else Arrangement.spacedBy(DP_8)
+            } else {
+                Arrangement.spacedBy(DP_8)
+            },
         ) {
             if (hasForeground) {
                 QuadriptiqueRedirectionBloc(uiData = redirectionUiModel, onClick = onClick)
@@ -83,14 +85,14 @@ fun QuadriptiqueV2Compose(
                 productUiList.forEach {
                     ProductItemViewCompose(
                         productItemViewModel = it,
-                        cellProductCartRendering = QUADRIPTIQUE_SLIDER
+                        cellProductCartRendering = QUADRIPTIQUE_SLIDER,
                     )
                 }
                 if (redirectionUiModel.isRedirectionEnabled) {
                     SliderSeeMoreProductBloc(
                         modifier = Modifier
                             .width(MORE_PRODUCT_CARD_WIDTH)
-                            .fillMaxHeight()
+                            .fillMaxHeight(),
                     ) {
                         onClick?.invoke()
                     }
@@ -99,7 +101,7 @@ fun QuadriptiqueV2Compose(
         }
         ScrollListenerDirection(
             scrollState = scrollState,
-            onScrollChangeListener = onScrollChangeListener
+            onScrollChangeListener = onScrollChangeListener,
         )
     }
 }
@@ -108,7 +110,7 @@ fun QuadriptiqueV2Compose(
 fun QuadriptiqueRedirectionBloc(
     modifier: Modifier = Modifier,
     uiData: QuadriptiqueRedirectionUiModel,
-    onClick: (() -> Unit)? = null
+    onClick: (() -> Unit)? = null,
 ) {
     ItmCard(
         modifier = modifier
@@ -116,7 +118,7 @@ fun QuadriptiqueRedirectionBloc(
             .requiredWidth(BRAND_CARD_BLOC_WIDTH),
         containerColor = Color.Transparent,
         withElevation = true,
-        onClick = onClick?.takeIf { uiData.isRedirectionEnabled }
+        onClick = onClick?.takeIf { uiData.isRedirectionEnabled },
     ) {
         Box(Modifier.fillMaxSize()) {
             LoadImage(
@@ -130,7 +132,7 @@ fun QuadriptiqueRedirectionBloc(
                 ) {
                     ButtonDefaults.buttonColors(
                         contentColor = uiData.redirectionTextColor,
-                        containerColor = uiData.redirectionBackground
+                        containerColor = uiData.redirectionBackground,
                     )
                 } else {
                     ButtonDefaults.buttonColors()
@@ -143,11 +145,11 @@ fun QuadriptiqueRedirectionBloc(
                     shape = buttonShape,
                     colors = colors,
                     elevation = null,
-                    onClick = { onClick?.invoke() }
+                    onClick = { onClick?.invoke() },
                 ) {
                     Text(
                         text = uiData.redirectionText,
-                        style = ItmTextStyles.buttonM
+                        style = ItmTextStyles.buttonM,
                     )
                 }
             }
@@ -166,5 +168,5 @@ data class QuadriptiqueRedirectionUiModel(
     val foregroundImage: String,
     val redirectionTextColor: Color? = null,
     val redirectionText: String,
-    val redirectionBackground: Color? = null
+    val redirectionBackground: Color? = null,
 )

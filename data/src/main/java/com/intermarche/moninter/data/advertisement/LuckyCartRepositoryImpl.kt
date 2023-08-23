@@ -10,13 +10,13 @@ import com.intermarche.moninter.domain.NoDataAvailableException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.advertisement.AdsEmplacements
 import com.intermarche.moninter.domain.advertisement.AdvertisementProducts
-import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE
-import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES
-import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_DISCOUNT
-import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_HOME
-import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_SHOP
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.advertisement.LuckyCartGameResponse
+import com.intermarche.moninter.domain.advertisement.LuckyCartPageType
+import com.intermarche.moninter.domain.advertisement.LuckyCartPageType.PAGE_CATEGORIES
+import com.intermarche.moninter.domain.advertisement.LuckyCartPageType.PAGE_DISCOUNT
+import com.intermarche.moninter.domain.advertisement.LuckyCartPageType.PAGE_HOME
+import com.intermarche.moninter.domain.advertisement.LuckyCartPageType.PAGE_SHOP
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import io.reactivex.Single
@@ -32,7 +32,7 @@ class LuckyCartRepositoryImpl(
     private val shopperEventsApi: LuckyCartShopperEventsApi,
     private val shopperExperienceApi: LuckyCartShopperExperienceApi,
     private val siteKey: String,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : LuckyCartRepository {
 
     companion object {
@@ -58,8 +58,8 @@ class LuckyCartRepositoryImpl(
 
     override fun getAd(
         pdvId: String,
-        pageType: LUCKY_CART_PAGE_TYPE,
-        categoryId: String?
+        pageType: LuckyCartPageType,
+        categoryId: String?,
     ): Single<LuckyCartAd> {
         return getEmplacements(pdvId)
             .map {
@@ -81,14 +81,18 @@ class LuckyCartRepositoryImpl(
     override fun trackClick(
         campaign: String?,
         space: String?,
-        pdvId: String
+        pdvId: String,
     ): Single<List<String>> {
-        return if (!campaign.isNullOrBlank() && !space.isNullOrBlank()) luckyCartApi.trackClick(
-            getUserId(),
-            campaign,
-            space,
-            pdvId
-        ) else Single.error<List<String>>(Throwable("Tracking error"))
+        return if (!campaign.isNullOrBlank() && !space.isNullOrBlank()) {
+            luckyCartApi.trackClick(
+                getUserId(),
+                campaign,
+                space,
+                pdvId,
+            )
+        } else {
+            Single.error<List<String>>(Throwable("Tracking error"))
+        }
     }
 
     override fun clear() {
@@ -105,21 +109,21 @@ class LuckyCartRepositoryImpl(
     override suspend fun sendCart(
         userId: String,
         storeId: String,
-        carts: SynchronizedItems.FilledSynchronizedItems
+        carts: SynchronizedItems.FilledSynchronizedItems,
     ): Result<Unit> = withContext(backgroundDispatcher) {
         executeNoBodyApiResponse {
             shopperEventsApi.sendCart(
                 carts.toLuckyCartEvent(
                     siteKey = siteKey,
                     userId = userId,
-                    storeId = storeId
-                )
+                    storeId = storeId,
+                ),
             )
         }
     }
 
     override suspend fun getLastCallExperience(
-        userId: String
+        userId: String,
     ): Result<AdvertisementProducts> = withContext(backgroundDispatcher) {
         executeSafeApiCall {
             shopperExperienceApi.getLastCallExperiences(siteKey, userId)

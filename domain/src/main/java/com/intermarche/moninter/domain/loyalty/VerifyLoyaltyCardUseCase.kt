@@ -9,14 +9,14 @@ import kotlinx.parcelize.Parcelize
 
 class VerifyLoyaltyCardUseCase(
     private val repository: LoyaltyRepository,
-    private val now: Now
+    private val now: Now,
 ) {
 
     fun execute(loyaltyIdentifiers: LoyaltyIdentifiers): Single<LoyaltyState> {
         return repository.getLoyaltyInfos(
             loyaltyIdentifiers,
             dateTime = now.zonedDateTime(),
-            forceLoad = true
+            forceLoad = true,
         )
     }
 }
@@ -35,7 +35,8 @@ fun LoyaltyException.shouldRedirectToSav() = if (isFrFlavor()) {
     when (type) {
         LoyaltyException.Type.CARD_RESILATED,
         LoyaltyException.Type.BAD_MATCHING,
-        LoyaltyException.Type.CARD_INVALID -> true
+        LoyaltyException.Type.CARD_INVALID,
+        -> true
 
         else -> false
     }

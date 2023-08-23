@@ -65,7 +65,7 @@ class GetProductDetailsInteractorTest {
         isAvailableInStore = true,
         collector = null,
         imageUrls = emptyList(),
-        idProduitNtf = ""
+        idProduitNtf = "",
     )
 
     @Before
@@ -81,9 +81,9 @@ class GetProductDetailsInteractorTest {
         given(storesManager.getStoreOrError()).willReturn(
             Single.error(
                 StoreStatusException(
-                    UserShouldChoose
-                )
-            )
+                    UserShouldChoose,
+                ),
+            ),
         )
         given(scoreLevelsRepository.getScoreLevels()).willAnswer { Single.just(emptyList<ScoreLevel>()) }
         // When
@@ -109,8 +109,8 @@ class GetProductDetailsInteractorTest {
                 any(),
                 any(),
                 any(),
-                any()
-            )
+                any(),
+            ),
         )
             .willReturn(Single.just(Optional(productDetails)))
 

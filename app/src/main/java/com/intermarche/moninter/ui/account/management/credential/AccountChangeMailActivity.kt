@@ -44,7 +44,7 @@ class AccountChangeMailActivity :
                 val snackbarHostState = remember { SnackbarHostState() }
                 Scaffold(
                     modifier = Modifier,
-                    snackbarHost = { ItmSnackbarHost(snackbarHostState) }
+                    snackbarHost = { ItmSnackbarHost(snackbarHostState) },
                 ) {
                     val uiDataState: State<AccountChangeMailForm> =
                         viewModel.uiState.collectAsStateWithLifecycle()
@@ -66,7 +66,7 @@ class AccountChangeMailActivity :
     private fun tagEMailChangeStatus(isSuccess: Boolean) {
         tagManager.tagEvent(
             getString(R.string.interaction_change_email),
-            getString(if (isSuccess) R.string.interaction_success else R.string.interaction_error)
+            getString(if (isSuccess) R.string.interaction_success else R.string.interaction_error),
         )
     }
 
@@ -80,7 +80,7 @@ class AccountChangeMailActivity :
                 },
                 titleRes = R.string.account_credentials_modify_email_title,
                 messageRes = R.string.account_credentials_modify_email_desc,
-                primaryActionLabelRes = R.string.understood
+                primaryActionLabelRes = R.string.understood,
             )
         }
     }
@@ -94,7 +94,7 @@ class AccountChangeMailActivity :
                 },
                 titleRes = R.string.account_credentials_used_email_error_title,
                 messageRes = R.string.account_credentials_used_email_error_desc,
-                primaryActionLabelRes = R.string.account_credentials_used_email_error_action
+                primaryActionLabelRes = R.string.account_credentials_used_email_error_action,
             )
         }
     }
@@ -102,7 +102,7 @@ class AccountChangeMailActivity :
     @Composable
     private fun ShowGlobalErrorSnackBar(
         uiData: AccountChangeMailForm,
-        scaffoldState: SnackbarHostState
+        scaffoldState: SnackbarHostState,
     ) {
         if (uiData.hasGlobalError) {
             tagEMailChangeStatus(false)
@@ -116,7 +116,7 @@ class AccountChangeMailActivity :
                 onRetry = {
                     viewModel.onErrorMessageDismissed()
                     viewModel.changeAccountEmail()
-                }
+                },
             )
         }
     }

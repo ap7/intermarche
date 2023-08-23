@@ -7,8 +7,8 @@ interface LuckyCartRepository : AdsRepository {
 
     fun getAd(
         pdvId: String,
-        pageType: LUCKY_CART_PAGE_TYPE,
-        categoryId: String?
+        pageType: LuckyCartPageType,
+        categoryId: String?,
     ): Single<LuckyCartAd>
 
     fun trackClick(campaign: String?, space: String?, pdvId: String): Single<List<String>>
@@ -18,7 +18,7 @@ interface LuckyCartRepository : AdsRepository {
     suspend fun sendCart(
         userId: String,
         storeId: String,
-        cart: SynchronizedItems.FilledSynchronizedItems
+        cart: SynchronizedItems.FilledSynchronizedItems,
     ): Result<Unit>
 
     suspend fun getLastCallExperience(userId: String): Result<AdvertisementProducts>

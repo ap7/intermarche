@@ -10,12 +10,12 @@ import io.reactivex.Single
 
 class BilanConsoReportsRepositoryImp(
     private val bilanConsoApi: BilanConsoApi,
-    private val dao: ProductsByScoreDao
+    private val dao: ProductsByScoreDao,
 ) : BilanConsoReportsRepository {
 
     override fun getReportsByMonths(
         accountId: String,
-        previousMonths: Int
+        previousMonths: Int,
     ): Single<BilanConsoReports> {
         return bilanConsoApi.getReports(accountId, previousMonths, null)
             .map { reportJson ->
@@ -35,20 +35,20 @@ class BilanConsoReportsRepositoryImp(
         pdvId: String,
         scoreLevels: List<ScoreLevel>,
         scoreKey: String,
-        previousMonths: Int
+        previousMonths: Int,
     ): Single<List<Product>> {
         return bilanConsoApi.getProductsByScore(
             accountId = accountId,
             pdvId = pdvId,
             scoreKey = scoreKey,
             previousMonths = previousMonths,
-            year = null
+            year = null,
         )
             .flatMap { products ->
                 Single.just(
                     products.map {
                         it.toProduct(scoreLevels)
-                    }
+                    },
                 )
             }
     }
@@ -58,20 +58,20 @@ class BilanConsoReportsRepositoryImp(
         pdvId: String,
         scoreLevels: List<ScoreLevel>,
         scoreKey: String,
-        year: Int
+        year: Int,
     ): Single<List<Product>> {
         return bilanConsoApi.getProductsByScore(
             accountId = accountId,
             pdvId = pdvId,
             scoreKey = scoreKey,
             previousMonths = null,
-            year = year
+            year = year,
         )
             .flatMap { products ->
                 Single.just(
                     products.map {
                         it.toProduct(scoreLevels)
-                    }
+                    },
                 )
             }
     }

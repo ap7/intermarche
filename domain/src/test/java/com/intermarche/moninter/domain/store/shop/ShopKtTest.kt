@@ -25,13 +25,13 @@ class ShopKtTest {
             "PROMOTIONS",
             "Les promotions du moment",
             null,
-            HomeShop.ShopImages("http://image.org", headerImageUrl = "header.png")
+            HomeShop.ShopImages("http://image.org", headerImageUrl = "header.png"),
         )
         val otherShop1 = HomeShop(
             "1234",
             "Shop2",
             null,
-            HomeShop.ShopImages("http://image2.org", headerImageUrl = "header2.png")
+            HomeShop.ShopImages("http://image2.org", headerImageUrl = "header2.png"),
         )
         val otherShop2 =
             HomeShop("4567", "Shop3", null, HomeShop.ShopImages("http://image3.org", "header3.png"))
@@ -57,7 +57,7 @@ class ShopKtTest {
             "1234",
             "PROMOTIONS",
             null,
-            HomeShop.ShopImages("http://image2.org", headerImageUrl = "header.png")
+            HomeShop.ShopImages("http://image2.org", headerImageUrl = "header.png"),
         )
         val otherShop2 =
             HomeShop("4567", "Shop3", null, HomeShop.ShopImages("http://image3.org", "header3.png"))
@@ -83,14 +83,14 @@ class ShopKtTest {
                     "PROMOTIONS",
                     "PROMOTIONS",
                     "C'est bon les pommes",
-                    HomeShop.ShopImages("http://image2.org", headerImageUrl = "header.png")
+                    HomeShop.ShopImages("http://image2.org", headerImageUrl = "header.png"),
                 ),
                 HomeShop(
                     "01",
                     "Mangez des pommes",
                     "C'est bon les pommes",
-                    HomeShop.ShopImages("http://image1.org", "header1.png")
-                )
-            )
+                    HomeShop.ShopImages("http://image1.org", "header1.png"),
+                ),
+            ),
         )
 }

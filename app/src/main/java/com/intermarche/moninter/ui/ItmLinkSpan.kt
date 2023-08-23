@@ -34,7 +34,7 @@ fun TextView.setTextUrlSpan(string: String) {
             ItmLinkSpan(),
             spannable.getSpanStart(urlSpan),
             spannable.getSpanEnd(urlSpan),
-            0
+            0,
         )
     }
     movementMethod = LinkMovementMethod.getInstance()

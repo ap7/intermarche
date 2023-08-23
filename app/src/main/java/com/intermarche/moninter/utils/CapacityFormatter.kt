@@ -21,14 +21,14 @@ object CapacityFormatter {
         quantity: Int,
         ratio: Int,
         baseUnit: String,
-        unit: String
+        unit: String,
     ): String {
-
         return synchronized(this) {
-            if (quantity >= ratio)
+            if (quantity >= ratio) {
                 "${CapacityFormatter.format(locale, quantity.toDouble() / ratio)}$unit"
-            else
+            } else {
                 "${CapacityFormatter.format(locale, quantity.toDouble())}$baseUnit"
+            }
         }
     }
 }

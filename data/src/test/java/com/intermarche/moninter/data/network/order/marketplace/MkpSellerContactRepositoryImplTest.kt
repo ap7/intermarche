@@ -41,10 +41,10 @@ class MkpSellerContactRepositoryImplTest {
     fun setUp() = runTest(testDispatcher) {
         repository = MkpSellerContactRepositoryImpl(
             mkpSellerContactApi = mkpSellerContactApi,
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
         given(mkpSellerContactApi.getMkpSellerContactMessages(any(), any(), any())).willReturn(
-            MessageResponse(emptyList())
+            MessageResponse(emptyList()),
         )
     }
 
@@ -57,7 +57,7 @@ class MkpSellerContactRepositoryImplTest {
     fun fetchUserDiscussionForCommandWhenApiSuccess() = runTest(testDispatcher) {
         val result = repository.fetchUserDiscussionForCommand(
             customerId = CUSTOMER_ID,
-            orderId = SUBORDER_ID
+            orderId = SUBORDER_ID,
         )
         assertThat(result.isSuccess).isTrue()
         assertThat(result.getOrNull()).isEmpty()
@@ -68,11 +68,11 @@ class MkpSellerContactRepositoryImplTest {
     fun fetchUserDiscussionForCommandWhenApiFail() = runTest(testDispatcher) {
         val responseError = Response.error<MessageResponse>(400, "".toResponseBody())
         given(mkpSellerContactApi.getMkpSellerContactMessages(any(), any(), any())).willThrow(
-            HttpException(responseError)
+            HttpException(responseError),
         )
         val result = repository.fetchUserDiscussionForCommand(
             customerId = CUSTOMER_ID,
-            orderId = SUBORDER_ID
+            orderId = SUBORDER_ID,
         )
         assertThat(result.isFailure).isTrue()
         assertThat(result.exceptionOrNull()).isInstanceOf(BadRequestException::class.java)

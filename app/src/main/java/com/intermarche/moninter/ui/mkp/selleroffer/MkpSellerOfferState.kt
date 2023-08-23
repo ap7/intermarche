@@ -10,7 +10,7 @@ import javax.annotation.concurrent.Immutable
 @Immutable
 @Keep
 data class MkpSellerOfferState(
-    val mkpSellerInfo: SellerOfferUiData? = null
+    val mkpSellerInfo: SellerOfferUiData? = null,
 )
 
 @Immutable
@@ -21,7 +21,7 @@ data class SellerOfferUiData(
     val formattedRate: String,
     val rate: Float?,
     val evaluationsCount: String,
-    val shippingCountry: String?
+    val shippingCountry: String?,
 )
 
 fun MkpSellerInfo.toSellerOfferUiData(): SellerOfferUiData {
@@ -31,7 +31,7 @@ fun MkpSellerInfo.toSellerOfferUiData(): SellerOfferUiData {
         formattedRate = formatRate(rate),
         rate = rate?.toFloat(),
         evaluationsCount.toString(),
-        shippingCountry
+        shippingCountry,
     )
 }
 

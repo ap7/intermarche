@@ -57,7 +57,7 @@ class ProspectusViewModel(
     private val userSession: UserSession,
     tagContext: TagContext,
     val prospectusProductsUseCase: ProspectusProductsUseCase,
-    quantityUpdateUseCase: QuantityUpdateUseCase
+    quantityUpdateUseCase: QuantityUpdateUseCase,
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext),
     LifecycleObserver {
 
@@ -134,7 +134,7 @@ class ProspectusViewModel(
                         itemId = it.product.itemId!!,
                         quantityLabel = it.getQuantityLabel(),
                         quantity = it.quantityIncrementCount,
-                        lastQuantity = it.quantityIncrementCount
+                        lastQuantity = it.quantityIncrementCount,
                     )
                 }
             }
@@ -167,7 +167,7 @@ class ProspectusViewModel(
                                 products = it.data.products,
                                 filterSelected = it.data.filters
                                     .filter { it.state == Query.FilterState.SELECTED }
-                                    .map { it.name }
+                                    .map { it.name },
                             )
                     }
                     is RequestState.Loading -> {
@@ -244,9 +244,9 @@ class ProspectusViewModel(
             prospectus.pages.map {
                 ProspectusThumbnailViewModel(
                     it,
-                    onItemClick = ::showSingleProspectusPage
+                    onItemClick = ::showSingleProspectusPage,
                 )
-            }
+            },
         )
 
         count = prospectus.pages.count()
@@ -272,10 +272,10 @@ class ProspectusViewModel(
                     ActionViewModel(
                         actionRes = R.string.retry,
                         onClick = ::refreshData,
-                        isPrimary = false
-                    )
-                )
-            )
+                        isPrimary = false,
+                    ),
+                ),
+            ),
         )
     }
 
@@ -289,7 +289,9 @@ class ProspectusViewModel(
     private fun updatePagePositionDisplay() {
         if (firstPageShown != lastPageShown) {
             pagePositionDisplay.set("${firstPageShown + 1}-${lastPageShown + 1}/$count")
-        } else pagePositionDisplay.set("${firstPageShown + 1}/$count")
+        } else {
+            pagePositionDisplay.set("${firstPageShown + 1}/$count")
+        }
     }
 
     // ================================================
@@ -329,7 +331,7 @@ class ProspectusViewModel(
 
     fun getFiltersViewModelFactory() = FiltersViewModelFactory(
         prospectusProductsUseCase,
-        com.intermarche.moninter.ui.shared.views.product.filter.Mode.Prospectus
+        com.intermarche.moninter.ui.shared.views.product.filter.Mode.Prospectus,
     )
 }
 
@@ -340,7 +342,7 @@ class ProspectusThumbnailViewModel(
     private val item: ProspectusPage,
     private val onItemClick: ((ProspectusPage) -> Unit),
     override val layout: Int = R.layout.prospectus_thumbnail_item,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
     val imageUrl = item.pageImageUrl
 
@@ -359,7 +361,7 @@ class ProspectusViewModelFactory(
     private val userSession: UserSession,
     private val tagContext: TagContext,
     private val prospectusProductsUseCase: ProspectusProductsUseCase,
-    private val quantityUpdateUseCase: QuantityUpdateUseCase
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
 ) {
     fun supply(prospectusTitle: String, prospectusId: Long) = ProspectusViewModel(
         id = prospectusId,
@@ -369,7 +371,7 @@ class ProspectusViewModelFactory(
         userSession = userSession,
         tagContext = tagContext,
         prospectusProductsUseCase = prospectusProductsUseCase,
-        quantityUpdateUseCase = quantityUpdateUseCase
+        quantityUpdateUseCase = quantityUpdateUseCase,
     )
 }
 
@@ -378,5 +380,5 @@ data class FlutterCartItem(
     val itemId: String,
     val quantityLabel: String,
     val quantity: Int,
-    val lastQuantity: Int
+    val lastQuantity: Int,
 )

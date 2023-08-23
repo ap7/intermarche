@@ -9,7 +9,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.ADD_TO_CART_FROM.END_CAP
+import com.intermarche.moninter.analytics.AddToCartFrom.END_CAP
 import com.intermarche.moninter.databinding.ProductFamiliesActivityBinding
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -37,10 +37,10 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import javax.inject.Inject
 
 class ProductFamiliesActivity :
     BaseProductFamiliesActivity(R.layout.product_families_activity),
@@ -55,7 +55,7 @@ class ProductFamiliesActivity :
             source: Activity,
             category: ProductCategory,
             universe: ProductCategory,
-            familyId: Int? = null
+            familyId: Int? = null,
         ) = source.intentFor<ProductFamiliesActivity>().apply {
             putExtra(ARG_SHELF_CATEGORY, category)
             putExtra(ARG_UNIVERSE_CATEGORY, universe)
@@ -86,14 +86,14 @@ class ProductFamiliesActivity :
                     goTo(
                         ProductDetailsActivity.createIntent(
                             context = this,
-                            product = productCell.product
-                        )
+                            product = productCell.product,
+                        ),
                     )
                 }
 
                 CellProductActions.SHOPPING_LIST -> {
                     addToShoppingCartList(
-                        product = productCell.product
+                        product = productCell.product,
                     )
                 }
 
@@ -105,9 +105,9 @@ class ProductFamiliesActivity :
                         action = { quantity ->
                             viewModel.updateItemQuantity(
                                 productCell.product,
-                                quantity
+                                quantity,
                             )
-                        }
+                        },
                     )
                 }
 
@@ -115,7 +115,7 @@ class ProductFamiliesActivity :
                     showQuantityPicker(
                         productCell.product,
                         productCell.offerId,
-                        null
+                        null,
                     )
                 }
 
@@ -124,8 +124,8 @@ class ProductFamiliesActivity :
                         RecommendationActivity.createIntent(
                             this,
                             productCell.product,
-                            screenName = RecommendationScreenTag.SHOP
-                        )
+                            screenName = RecommendationScreenTag.SHOP,
+                        ),
                     )
                 }
 
@@ -151,7 +151,7 @@ class ProductFamiliesActivity :
                     productList = viewModel.currentEndCapProducts,
                     application = application,
                     userSession = userSession,
-                    shoppingCart = viewModel.shoppingCart
+                    shoppingCart = viewModel.shoppingCart,
                 ) as T
             }
         }
@@ -166,7 +166,7 @@ class ProductFamiliesActivity :
             tagManager = tagManager,
             shelf = shelf,
             universe = universe,
-            tagContext = tagContext
+            tagContext = tagContext,
         )
     }
 
@@ -201,7 +201,7 @@ class ProductFamiliesActivity :
                 MonInterTheme {
                     val listProductCell =
                         endCapsListViewModel.productListData.collectAsStateWithLifecycle(
-                            initialValue = ProductListData(emptyList(), false)
+                            initialValue = ProductListData(emptyList(), false),
                         )
                     RoundModalBottomSheetCompose(
                         sheetOpeningState = viewModel.endcapsBottomSheetState,
@@ -210,15 +210,15 @@ class ProductFamiliesActivity :
                                 .takeUnless { it.isEmpty() }
                                 ?.let {
                                     tagManager.tagEcommerceEndCapProductImpression(
-                                        products = it, shoppingCart = viewModel.shoppingCart
+                                        products = it,
+                                        shoppingCart = viewModel.shoppingCart,
                                     )
                                 }
-                        }
+                        },
                     ) {
-
                         EndCapBottomSheetContent(
                             data = listProductCell.value,
-                            listener = endCapProductListListener
+                            listener = endCapProductListListener,
                         )
                     }
                 }
@@ -243,7 +243,7 @@ class ProductFamiliesActivity :
                 },
                 { t ->
                     Timber.e(t)
-                }
+                },
             )
     }
 
@@ -271,8 +271,8 @@ class ProductFamiliesActivity :
     override fun onSupportNavigateUp() = handelBack().let { true }
 
     /* ****************************************
-        * Details
-        * ****************************************/
+     * Details
+     * ****************************************/
 
     override fun onDismiss() {
         getCurrentFragment()?.initDisposables()

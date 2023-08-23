@@ -12,7 +12,7 @@ import timber.log.Timber
 
 class DynamicPositionsRepositoryImp(
     private val remoteConfigContract: RemoteConfigContract,
-    private val gson: Gson
+    private val gson: Gson,
 ) : DynamicPositionsRepository {
     companion object {
         const val INCENTIVE_SMART_CONSO_PRODUCT_DETAILS_ID = "incentive_smart_conso_product_details"
@@ -51,10 +51,10 @@ class DynamicPositionsRepositoryImp(
 @Keep
 data class BlockPositionJson(
     @SerializedName("id") val id: String,
-    @SerializedName("position") val position: Int
+    @SerializedName("position") val position: Int,
 )
 
 @Keep
 data class DynamicPositionJson(
-    @SerializedName("blocks") val blocks: List<BlockPositionJson>? = emptyList()
+    @SerializedName("blocks") val blocks: List<BlockPositionJson>? = emptyList(),
 )

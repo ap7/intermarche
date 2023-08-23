@@ -7,5 +7,5 @@ import com.intermarche.moninter.domain.remoteconfig.HomeRemoteRowModel
 @Keep
 data class EditoResponse(
     @SerializedName("home")
-    val home: List<HomeRemoteRowModel>
+    val home: List<HomeRemoteRowModel>,
 )

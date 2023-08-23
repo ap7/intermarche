@@ -14,6 +14,6 @@ fun ProspectusMentionCompose() {
         text = stringResource(string.mention_prospectus_product),
         color = ItmColors.grey500,
         style = ItmTextStyles.contentSR,
-        fontStyle = FontStyle.Italic
+        fontStyle = FontStyle.Italic,
     )
 }

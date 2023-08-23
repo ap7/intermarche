@@ -29,14 +29,14 @@ object Data {
             address = "address",
             latLon = LatLon(0.0, 0.0),
             townLabel = "townLabel",
-            postCode = "12345"
+            postCode = "12345",
         ),
         services = emptyList(),
         eCommerceServices = emptyList(),
         openingDays = emptyList(),
         distance = null,
         exceptionalDates = emptyList(),
-        gasStation = Store.GasStation(true)
+        gasStation = Store.GasStation(true),
     )
 
     private val date1 = LocalDate.parse("2017-11-22", DateTimeFormatter.ISO_LOCAL_DATE)
@@ -44,21 +44,21 @@ object Data {
     val fullSlotsDay1 by lazy {
         DeliveryMethod.Day(
             date = date1,
-            timeSlots = listOf(unavailableSlot1, fullSlot1, unavailableSlot2)
+            timeSlots = listOf(unavailableSlot1, fullSlot1, unavailableSlot2),
         )
     }
 
     val fullSlotsDay2 by lazy {
         DeliveryMethod.Day(
             date = date2,
-            timeSlots = listOf(fullSlot2, fullSlot3, fullSlot4, fullSlot5)
+            timeSlots = listOf(fullSlot2, fullSlot3, fullSlot4, fullSlot5),
         )
     }
 
     val availableSlotsDay by lazy {
         DeliveryMethod.Day(
             date = date3,
-            timeSlots = listOf(availableSlot1, availableSlot2, availableSlot3)
+            timeSlots = listOf(availableSlot1, availableSlot2, availableSlot3),
         )
     }
 
@@ -71,8 +71,8 @@ object Data {
                 availableSlot2,
                 fullSlot4,
                 fullSlot5,
-                availableSlot3
-            )
+                availableSlot3,
+            ),
         )
     }
 
@@ -86,7 +86,7 @@ object Data {
             status = DeliveryMethod.TimeSlot.Status.UNAVAILABLE,
             freeShipping = true,
             rayonTimeSlots = emptyList(),
-            minFees = null
+            minFees = null,
         )
     }
 
@@ -100,7 +100,7 @@ object Data {
             status = DeliveryMethod.TimeSlot.Status.FULL,
             freeShipping = true,
             rayonTimeSlots = emptyList(),
-            minFees = null
+            minFees = null,
         )
     }
 
@@ -114,7 +114,7 @@ object Data {
             status = DeliveryMethod.TimeSlot.Status.UNAVAILABLE,
             freeShipping = true,
             rayonTimeSlots = emptyList(),
-            minFees = null
+            minFees = null,
         )
     }
 
@@ -128,7 +128,7 @@ object Data {
             status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
             freeShipping = true,
             rayonTimeSlots = emptyList(),
-            minFees = null
+            minFees = null,
         )
     }
 
@@ -142,7 +142,7 @@ object Data {
             status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
             freeShipping = true,
             rayonTimeSlots = emptyList(),
-            minFees = null
+            minFees = null,
         )
     }
 
@@ -156,7 +156,7 @@ object Data {
             status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
             freeShipping = true,
             rayonTimeSlots = emptyList(),
-            minFees = null
+            minFees = null,
         )
     }
 
@@ -170,7 +170,7 @@ object Data {
             status = DeliveryMethod.TimeSlot.Status.UNAVAILABLE,
             freeShipping = false,
             rayonTimeSlots = emptyList(),
-            minFees = null
+            minFees = null,
         )
     }
     val fullSlot3 by lazy {
@@ -183,7 +183,7 @@ object Data {
             status = DeliveryMethod.TimeSlot.Status.FULL,
             freeShipping = false,
             rayonTimeSlots = emptyList(),
-            minFees = null
+            minFees = null,
         )
     }
     val fullSlot4 by lazy {
@@ -196,7 +196,7 @@ object Data {
             status = DeliveryMethod.TimeSlot.Status.FULL,
             freeShipping = false,
             rayonTimeSlots = emptyList(),
-            minFees = null
+            minFees = null,
         )
     }
 
@@ -210,7 +210,7 @@ object Data {
             status = DeliveryMethod.TimeSlot.Status.FULL,
             freeShipping = false,
             rayonTimeSlots = emptyList(),
-            minFees = null
+            minFees = null,
         )
     }
 
@@ -224,7 +224,7 @@ object Data {
             status = DeliveryMethod.TimeSlot.Status.FULL,
             freeShipping = false,
             rayonTimeSlots = emptyList(),
-            minFees = null
+            minFees = null,
         )
     }
 
@@ -235,8 +235,8 @@ object Data {
             Store.AccessMode.DRIVE24 to deliveryMethodFixture.deliveryTypeFixture(DeliveryType.DRIVE24),
             Store.AccessMode.SHIPPING to shippingMethodFixture,
             Store.AccessMode.DRIVE to deliveryMethodFixture.deliveryTypeFixture(DeliveryType.DRIVE),
-            Store.AccessMode.PICKUP to deliveryMethodFixture.deliveryTypeFixture(DeliveryType.DRIVEPIETON)
-        )
+            Store.AccessMode.PICKUP to deliveryMethodFixture.deliveryTypeFixture(DeliveryType.DRIVEPIETON),
+        ),
     )
 
     val serviceProvider = ServiceProvider(
@@ -247,8 +247,8 @@ object Data {
             locationFees = 0.0,
             volumeFees = 0.0,
             cost = 0.0,
-            totalCost = 0.0
-        )
+            totalCost = 0.0,
+        ),
     )
 
     val timeSlot = NextTimeSlot(
@@ -260,8 +260,8 @@ object Data {
             type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
             status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
             freeShipping = false, rayonTimeSlots = emptyList(),
-            minFees = null
+            minFees = null,
         ),
-        accessMode = Store.AccessMode.DRIVE
+        accessMode = Store.AccessMode.DRIVE,
     )
 }

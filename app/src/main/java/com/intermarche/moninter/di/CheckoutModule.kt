@@ -69,7 +69,7 @@ class CheckoutModule {
     @Provides
     fun provideCheckoutFlowViewModelFactory(
         removeItemsForDeliveryUseCase: RemoveItemsForDeliveryUseCase,
-        userProfile: UserProfile
+        userProfile: UserProfile,
     ): CheckoutFlowViewModelFactory {
         // TODO: 20211216 - start timer when entering tunnel.
         return CheckoutFlowViewModelFactory(removeItemsForDeliveryUseCase, userProfile)
@@ -79,7 +79,7 @@ class CheckoutModule {
     @CheckoutScope
     fun provideCheckoutAlcoholWarningViewModelFactory(
         totalCommandUseCase: TotalCommandUseCase,
-        tagManager: TagManager
+        tagManager: TagManager,
     ) = CheckoutAlcoholWarningViewModelFactory(totalCommandUseCase, tagManager)
 
     @Suppress("LongParameterList")
@@ -94,7 +94,7 @@ class CheckoutModule {
         quantityUpdateUseCase: QuantityUpdateUseCase,
         tagManager: TagManager,
         ownBagsUseCase: OwnBagsChoiceUseCase,
-        tagContext: TagContext
+        tagContext: TagContext,
     ) = DeliveryMethodsMainViewModelFactory(
         chooseDeliveryUseCase = chooseDeliveryUseCase,
         removeItemsForDeliveryUseCase = removeItemsForDeliveryUseCase,
@@ -104,18 +104,18 @@ class CheckoutModule {
         ownBagsUseCase = ownBagsUseCase,
         quantityUpdateUseCase = quantityUpdateUseCase,
         tagManager = tagManager,
-        tagContext = tagContext
+        tagContext = tagContext,
     )
 
     @Provides
     @CheckoutScope
     fun provideSelectShippingAddressesViewModelFactory(
         checkoutAddressesUseCase: CheckoutAddressesUseCase,
-        upsertShippingAddressInteractor: UpsertShippingAddressInteractor
+        upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
     ): SelectShippingAddressViewModelFactory {
         return SelectShippingAddressViewModelFactory(
             checkoutAddressesUseCase,
-            upsertShippingAddressInteractor
+            upsertShippingAddressInteractor,
         )
     }
 
@@ -124,11 +124,11 @@ class CheckoutModule {
     fun provideDeliveryServicesProvidersViewModelFactory(
         chooseDeliveryUseCase: ChooseDeliveryUseCase,
         totalCommandUseCase: TotalCommandUseCase,
-        tagManager: TagManager
+        tagManager: TagManager,
     ) = DeliveryServicesProvidersViewModelFactory(
         chooseDeliveryUseCase = chooseDeliveryUseCase,
         totalCommandUseCase = totalCommandUseCase,
-        tagManager = tagManager
+        tagManager = tagManager,
     )
 
     @Provides
@@ -136,11 +136,11 @@ class CheckoutModule {
     fun providePackagesSellerMainViewModelFactory(
         chooseDeliveryUseCase: ChooseDeliveryUseCase,
         totalCommandUseCase: TotalCommandUseCase,
-        tagManager: TagManager
+        tagManager: TagManager,
     ) = PackagesSellerMainViewModelFactory(
         chooseDeliveryUseCase = chooseDeliveryUseCase,
         totalCommandUseCase = totalCommandUseCase,
-        tagManager = tagManager
+        tagManager = tagManager,
     )
 
     @Provides
@@ -148,12 +148,12 @@ class CheckoutModule {
     fun provideRecapDeliveryFactory(
         chooseDeliveryUseCase: ChooseDeliveryUseCase,
         totalCommandUseCase: TotalCommandUseCase,
-        tagManager: TagManager
+        tagManager: TagManager,
     ): RecapDeliveryViewModelFactory {
         return RecapDeliveryViewModelFactory(
             chooseDeliveryUseCase = chooseDeliveryUseCase,
             totalCommandUseCase = totalCommandUseCase,
-            tagManager = tagManager
+            tagManager = tagManager,
         )
     }
 
@@ -163,9 +163,12 @@ class CheckoutModule {
         totalCommandUseCase: TotalCommandUseCase,
         checkoutAddressesUseCase: CheckoutAddressesUseCase,
         recapUseCase: RecapUseCase,
-        tagManager: TagManager
+        tagManager: TagManager,
     ) = RecapAddressViewModelFactory(
-        totalCommandUseCase, checkoutAddressesUseCase, recapUseCase, tagManager
+        totalCommandUseCase,
+        checkoutAddressesUseCase,
+        recapUseCase,
+        tagManager,
     )
 
     @Provides
@@ -175,14 +178,14 @@ class CheckoutModule {
         checkoutInfosRepository: CheckoutInfosRepository,
         orderRepository: OrderRepository,
         shoppingCartRepository: ShoppingCartRepository,
-        onlinePreferences: OnlinePreferences
+        onlinePreferences: OnlinePreferences,
     ): PaymentUseCase {
         return PaymentUseCase(
             userStoresManager,
             checkoutInfosRepository,
             orderRepository,
             shoppingCartRepository,
-            onlinePreferences
+            onlinePreferences,
         )
     }
 
@@ -193,11 +196,15 @@ class CheckoutModule {
         gson: Gson,
         countries: List<Country>,
         @OrderErrorQualifier orderErrorMapper: ErrorMapper,
-        @ValidationErrorQualifier validationErrorMapper: ErrorMapper
+        @ValidationErrorQualifier validationErrorMapper: ErrorMapper,
     ): OrderRepository {
         return OrderRepositoryImpl(
-            checkoutTunnelApi, gson, countries, orderErrorMapper, validationErrorMapper,
-            trackingContextCollector = PartnerTrackingContextCollector.defaultTrackingProvider
+            checkoutTunnelApi,
+            gson,
+            countries,
+            orderErrorMapper,
+            validationErrorMapper,
+            trackingContextCollector = PartnerTrackingContextCollector.defaultTrackingProvider,
         )
     }
 
@@ -216,7 +223,7 @@ class CheckoutModule {
         recapUseCase: RecapUseCase,
         orderRecapUseCase: OrderRecapUseCase,
         resources: AndroidResources,
-        incidentsUseCase: IncidentsUseCase
+        incidentsUseCase: IncidentsUseCase,
     ) = PaymentViewModelFactory(
         userProfile,
         itmReductionsUseCase,
@@ -229,13 +236,13 @@ class CheckoutModule {
         recapUseCase,
         orderRecapUseCase,
         resources,
-        incidentsUseCase
+        incidentsUseCase,
     )
 
     @Provides
     @CheckoutScope
     fun providePaymentValidationViewModelFactory(
-        paymentUseCase: PaymentUseCase
+        paymentUseCase: PaymentUseCase,
     ): PaymentValidationViewModelFactory {
         return PaymentValidationViewModelFactory(paymentUseCase)
     }
@@ -257,7 +264,7 @@ class CheckoutModule {
         userProfile: UserProfile,
         recommendationUseCase: RecommendationUseCase,
         tagManager: TagManager,
-        consentManager: ConsentManager
+        consentManager: ConsentManager,
     ) = OrderRecapViewModelFactory(
         invalidateCacheAfterOrderUseCase,
         luckyCartUseCase,
@@ -272,14 +279,14 @@ class CheckoutModule {
         userProfile,
         recommendationUseCase,
         tagManager,
-        consentManager
+        consentManager,
     )
 
     @Provides
     @CheckoutScope
     fun provideCheckoutInfosRepository(
         deliveries: Deliveries,
-        commercialGameIds: List<Int>
+        commercialGameIds: List<Int>,
     ): CheckoutInfosRepository {
         return CheckoutInfosLocalRepository(deliveries, commercialGameIds)
     }
@@ -295,9 +302,12 @@ class CheckoutModule {
         checkoutInfosRepository: CheckoutInfosRepository,
         userAddressesRepository: UserAddressesRepository,
         userLocalStoreRepository: UserLocalStoreRepository,
-        deliveryRepository: DeliveryRepository
+        deliveryRepository: DeliveryRepository,
     ) = CheckoutAddressesUseCase(
-        checkoutInfosRepository, userAddressesRepository, userLocalStoreRepository, deliveryRepository
+        checkoutInfosRepository,
+        userAddressesRepository,
+        userLocalStoreRepository,
+        deliveryRepository,
     )
 
     @Provides
@@ -314,8 +324,11 @@ class CheckoutModule {
         loyaltyRepository: LoyaltyRepository,
         userProfile: UserProfile,
     ) = UseItmReductionsUseCase(
-        checkoutInfosRepository, couponRepository,
-        discountCodeRepository, loyaltyRepository, userProfile
+        checkoutInfosRepository,
+        couponRepository,
+        discountCodeRepository,
+        loyaltyRepository,
+        userProfile,
     )
 
     @Provides
@@ -323,44 +336,44 @@ class CheckoutModule {
     fun provideChooseDeliveryUseCase(
         checkoutInfosRepository: CheckoutInfosRepository,
         localPreferences: LocalPreferences,
-        localStoreRepository: UserLocalStoreRepository
+        localStoreRepository: UserLocalStoreRepository,
     ) = ChooseDeliveryUseCase(
         checkoutInfosRepository = checkoutInfosRepository,
         localPreferences = localPreferences,
-        localStoreRepository = localStoreRepository
+        localStoreRepository = localStoreRepository,
     )
 
     @Provides
     @CheckoutScope
     fun provideRemoveItemsForDeliveryUseCase(
         checkoutInfosRepository: CheckoutInfosRepository,
-        quantityUpdateUseCase: QuantityUpdateUseCase
+        quantityUpdateUseCase: QuantityUpdateUseCase,
     ) = RemoveItemsForDeliveryUseCase(
         checkoutInfosRepository = checkoutInfosRepository,
-        quantityUpdateUseCase = quantityUpdateUseCase
+        quantityUpdateUseCase = quantityUpdateUseCase,
     )
 
     @Provides
     @CheckoutScope
     fun provideTotalCommandUseCase(
         checkoutInfosRepository: CheckoutInfosRepository,
-        userProfile: UserProfile
+        userProfile: UserProfile,
     ) = TotalCommandUseCase(
         checkoutInfosRepository = checkoutInfosRepository,
-        userProfile = userProfile
+        userProfile = userProfile,
     )
 
     @Provides
     @CheckoutScope
     fun provideRecapUseCase(
         checkoutInfosRepository: CheckoutInfosRepository,
-        userProfile: UserProfile
+        userProfile: UserProfile,
     ) = RecapUseCase(checkoutInfosRepository, userProfile)
 
     @Provides
     @CheckoutScope
     fun provideGetCheckoutStockChangedUseCase(
-        checkoutInfosRepository: CheckoutInfosRepository
+        checkoutInfosRepository: CheckoutInfosRepository,
     ): GetCheckoutStockChangedUseCase {
         return GetCheckoutStockChangedUseCase(checkoutInfosRepository)
     }
@@ -369,7 +382,7 @@ class CheckoutModule {
     @CheckoutScope
     fun provideOwnBagChoiceUseCase(
         checkoutInfosRepository: CheckoutInfosRepository,
-        localPreferences: LocalPreferences
+        localPreferences: LocalPreferences,
     ): OwnBagsChoiceUseCase {
         return OwnBagsChoiceUseCase(checkoutInfosRepository, localPreferences)
     }
@@ -379,11 +392,11 @@ class CheckoutModule {
     fun provideDeliverySlotsShippingViewModelFactory(
         checkoutAddressesUseCase: CheckoutAddressesUseCase,
         editShippingAddressesUseCase: EditShippingAddressUseCase,
-        tagManager: TagManager
+        tagManager: TagManager,
     ) = DeliverySlotsShippingViewModelFactory(
         checkoutAddressesUseCase = checkoutAddressesUseCase,
         editShippingAddressesUseCase = editShippingAddressesUseCase,
-        tagManager = tagManager
+        tagManager = tagManager,
     )
 
     @Suppress("LongParameterList")
@@ -395,7 +408,7 @@ class CheckoutModule {
         editShippingAddressUseCase: EditShippingAddressUseCase,
         quantityUpdateUseCase: QuantityUpdateUseCase,
         resources: AndroidResources,
-        tagManager: TagManager
+        tagManager: TagManager,
     ) = ChooseDeliveryModeViewModelFactory(
         chooseDeliveryUseCase = chooseDeliveryUseCase,
         freeShippingConditionUseCase = freeShippingConditionUseCase,
@@ -403,15 +416,15 @@ class CheckoutModule {
         editShippingAddressUseCase = editShippingAddressUseCase,
         quantityUpdateUseCase = quantityUpdateUseCase,
         resources = resources,
-        tagManager = tagManager
+        tagManager = tagManager,
     )
 
     @Provides
     fun provideSelectTimeSlotViewModelFactory(
         chooseDeliveryUseCase: ChooseDeliveryUseCase,
-        resources: AndroidResources
+        resources: AndroidResources,
     ) = SelectTimeSlotsViewModelFactory(
         chooseDeliveryUseCase = chooseDeliveryUseCase,
-        resources = resources
+        resources = resources,
     )
 }

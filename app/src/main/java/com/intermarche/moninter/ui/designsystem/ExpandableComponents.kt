@@ -31,13 +31,13 @@ fun ToggleSection(
     expanded: Boolean,
     onExpand: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
-    content: @Composable (Boolean) -> Unit
+    content: @Composable (Boolean) -> Unit,
 
 ) {
     Column(
         modifier = modifier
             .padding(bottom = DP_8)
-            .animateContentSize()
+            .animateContentSize(),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -49,8 +49,8 @@ fun ToggleSection(
                     onClick = { onExpand.invoke(!expanded) },
                     role = null,
                     indication = null, // rememberRipple(bounded = false),
-                    interactionSource = remember { MutableInteractionSource() }
-                )
+                    interactionSource = remember { MutableInteractionSource() },
+                ),
         ) {
             Text(
                 label,
@@ -58,18 +58,21 @@ fun ToggleSection(
                 fontWeight = FontWeight.Bold,
                 fontSize = 16.sp,
                 modifier = Modifier.weight(1f),
-                color = ItmColors.shadeBlack90
+                color = ItmColors.shadeBlack90,
             )
             Icon(
                 painterResource(
-                    if (expanded) R.drawable.ic_chevron_up
-                    else R.drawable.ic_chevron_down
+                    if (expanded) {
+                        R.drawable.ic_chevron_up
+                    } else {
+                        R.drawable.ic_chevron_down
+                    },
                 ),
                 contentDescription = null,
                 modifier = Modifier
                     .width(24.dp)
                     .height(24.dp)
-                    .padding(horizontal = 5.dp)
+                    .padding(horizontal = 5.dp),
 
             )
         }

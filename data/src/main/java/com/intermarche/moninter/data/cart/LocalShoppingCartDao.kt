@@ -51,7 +51,9 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
             val date = sharedPref.getLong(LAST_SNAPSHOT_DATE, -1)
             return if (date > 0) {
                 date.toZonedDateTime()
-            } else null
+            } else {
+                null
+            }
         }
 
     val substitutable: Boolean
@@ -123,7 +125,7 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
                     event2.type == SNAPSHOT -> 1
                     else -> event1.id.compareTo(event2.id)
                 }
-            }
+            },
         )
         emitter.onSuccess(sortedEvents)
     }
@@ -154,7 +156,7 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
         detailsPaniers: DetailsPaniers?,
         isPersistedCart: Boolean,
         cartId: String?,
-        isPresentAlcoholProduct: Boolean
+        isPresentAlcoholProduct: Boolean,
     ) = Completable.create { emitter ->
         wrappedDao.replaceSnapshot(validatedEventIds, newEvents, isPersistedCart)
         writeDetailsPaniers(detailsPaniers)
@@ -180,7 +182,7 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
         sharedPref.edit().putLong(
             LAST_SNAPSHOT_DATE,
             lastSnapshotDate?.toEpochMilli()
-                ?: -1
+                ?: -1,
         ).apply()
     }
 
@@ -229,7 +231,7 @@ abstract class ShoppingCartItemsDao {
     open fun replaceSnapshot(
         validatedEventIds: List<Long>,
         newEvents: List<DaoCartEvent>,
-        isPersistedCart: Boolean
+        isPersistedCart: Boolean,
     ) {
         if (isPersistedCart) {
             removeEntriesWithType(SNAPSHOT)
@@ -359,7 +361,7 @@ fun quantityEvent(
     sellerId: String? = null,
     lastQuantity: Int? = null,
     trackingCode: String? = null,
-    sponsorshipTag: String? = null
+    sponsorshipTag: String? = null,
 ) = DaoCartEvent(
     productId = productId,
     privateData = privateData,
@@ -375,7 +377,7 @@ fun quantityEvent(
     catalog = catalog,
     sellerId = sellerId,
     lastQuantity = lastQuantity,
-    sponsorshipTag = sponsorshipTag
+    sponsorshipTag = sponsorshipTag,
 )
 
 /**
@@ -390,7 +392,7 @@ fun commentEvent(
     comment: String = "",
     itemId: String? = null,
     itemParentId: String? = null,
-    catalog: CatalogType? = null
+    catalog: CatalogType? = null,
 ) = DaoCartEvent(
     productId = productId,
     privateData = privateData,
@@ -404,7 +406,7 @@ fun commentEvent(
     itemId = itemId,
     itemParentId = itemParentId,
     catalog = catalog,
-    sellerId = ITM_SELLER_ID
+    sellerId = ITM_SELLER_ID,
 )
 
 /**
@@ -422,7 +424,7 @@ fun snapshotEvent(
     itemId: String? = null,
     itemParentId: String? = null,
     catalog: CatalogType? = null,
-    sellerId: String? = null
+    sellerId: String? = null,
 ) = DaoCartEvent(
     productId = productId,
     privateData = privateData,
@@ -436,7 +438,7 @@ fun snapshotEvent(
     itemId = itemId,
     itemParentId = itemParentId,
     catalog = catalog,
-    sellerId = sellerId
+    sellerId = sellerId,
 )
 
 /**
@@ -451,7 +453,7 @@ fun substitutionEvent(
     comment: String = "",
     itemId: String? = null,
     itemParentId: String? = null,
-    catalog: CatalogType? = null
+    catalog: CatalogType? = null,
 ) = DaoCartEvent(
     productId = productId,
     privateData = privateData,
@@ -465,7 +467,7 @@ fun substitutionEvent(
     itemId = itemId,
     itemParentId = itemParentId,
     catalog = catalog,
-    sellerId = ITM_SELLER_ID
+    sellerId = ITM_SELLER_ID,
 )
 
 fun substitutionCartEvent(date: Long, acceptsSubstitution: Boolean) = DaoCartEvent(
@@ -481,7 +483,7 @@ fun substitutionCartEvent(date: Long, acceptsSubstitution: Boolean) = DaoCartEve
     itemId = "",
     itemParentId = null,
     catalog = CatalogType.PDV,
-    sellerId = ITM_SELLER_ID
+    sellerId = ITM_SELLER_ID,
 )
 
 enum class DaoCartEventType {
@@ -490,7 +492,7 @@ enum class DaoCartEventType {
     SUBSTITUTION,
     COMMENT,
     QUANTITY_MKP,
-    CART_SUBSTITUTION;
+    CART_SUBSTITUTION,
 }
 
 object DaoCartEventTypeConverters {

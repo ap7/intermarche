@@ -42,7 +42,7 @@ fun StoresMapScreenCompose(
     onFilterSelected: (UiStoreQuickFilter) -> Unit,
     onFabClicked: () -> Unit,
     onStorePinSelected: (StoreMapPin?) -> Unit,
-    onZoneSearchRequest: (StoreLocatorQuery.ZonedSearch) -> Unit
+    onZoneSearchRequest: (StoreLocatorQuery.ZonedSearch) -> Unit,
 ) {
     val storeListState = storeListSearchResultState.collectAsStateWithLifecycle()
     val showFab by remember {
@@ -61,12 +61,12 @@ fun StoresMapScreenCompose(
                 if (showFab) {
                     FabMiddleScreenButton(
                         label = stringResource(id = R.string.store_locator_change_view_mode_liste),
-                        icon = R.drawable.ic_liste_mode
+                        icon = R.drawable.ic_liste_mode,
                     ) {
                         onFabClicked()
                     }
                 }
-            }
+            },
         ) {
             StoresResultBaseContentCompose(storeListState.value, actions) { uiData ->
                 uiData.position?.let {
@@ -82,7 +82,7 @@ fun StoresMapScreenCompose(
                         longitude = it.longitude,
                         content = uiData.content,
                         onZoneSearchRequest = onZoneSearchRequest,
-                        onPinClickListener = onStorePinSelected
+                        onPinClickListener = onStorePinSelected,
                     )
                 }
             }
@@ -100,7 +100,7 @@ fun StoresMapScreenCompose(
 fun ShowSelectedStore(
     store: StoreMapPin?,
     action: (StoresResultUiActions) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
 ) {
     if (store != null) {
         Popup(
@@ -109,14 +109,14 @@ fun ShowSelectedStore(
             properties = PopupProperties(
                 focusable = false,
                 dismissOnBackPress = true,
-                dismissOnClickOutside = true
-            )
+                dismissOnClickOutside = true,
+            ),
         ) {
             StoreListItemCompose(
                 store.store,
                 action = {
                     action(it)
-                }
+                },
             )
         }
     }

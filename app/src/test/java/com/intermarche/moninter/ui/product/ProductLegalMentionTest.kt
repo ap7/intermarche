@@ -7,7 +7,6 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
-import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -20,6 +19,7 @@ import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
 import org.robolectric.annotation.Config
+import java.util.Locale
 
 @ExperimentalCoroutinesApi
 @RunWith(MockitoJUnitRunner::class)
@@ -52,7 +52,7 @@ class ProductLegalMentionTest {
         val cellModel = product.toCellModel(
             item = null,
             resources = androidResources,
-            locale = Locale.getDefault()
+            locale = Locale.getDefault(),
         )
         Truth.assertThat(cellModel.productOrigin).isEqualTo("AFRIQUE DU SUD")
     }
@@ -65,7 +65,7 @@ class ProductLegalMentionTest {
         val cellModel = product.toCellModel(
             item = null,
             resources = androidResources,
-            locale = Locale.getDefault()
+            locale = Locale.getDefault(),
         )
         Truth.assertThat(cellModel.productOrigin.isBlank()).isTrue()
     }

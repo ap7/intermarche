@@ -13,7 +13,7 @@ interface ProductSearchRepository : BaseProductListRepository {
     fun usualProducts(
         accountId: String,
         store: Optional<Store>,
-        noCache: Boolean = false
+        noCache: Boolean = false,
     ): Single<List<Product>>
 
     fun autocompleteV3(storeId: String, keyword: String): Single<SearchSuggestions>

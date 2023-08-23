@@ -21,7 +21,7 @@ class UiDeliverySlotDesc(
     isInSingleMode: Boolean = false,
     val resources: AndroidResources,
     val price: Double?,
-    val shippingExtraCostViewModel: ShippingExtraCostViewModel?
+    val shippingExtraCostViewModel: ShippingExtraCostViewModel?,
 ) : MixedDelegate.Item {
     override val viewType: Int
         get() = R.id.type_delivery_slot_desc
@@ -32,7 +32,7 @@ class UiDeliverySlotDesc(
         resources.getString(
             R.string.delivery_fragment_full_title,
             accessMode.toLabel(resources),
-            resources.getString(accessMode.toSubtitle())
+            resources.getString(accessMode.toSubtitle()),
         )
     }
 
@@ -45,8 +45,11 @@ class UiDeliverySlotDesc(
     }
 
     fun getShippingNewDescRes(hasPrice: Boolean): Int {
-        return if (hasPrice) R.string.delivery_shipping_fragment_desc
-        else R.string.delivery_shipping_fragment_desc_legacy
+        return if (hasPrice) {
+            R.string.delivery_shipping_fragment_desc
+        } else {
+            R.string.delivery_shipping_fragment_desc_legacy
+        }
     }
 
     @DrawableRes

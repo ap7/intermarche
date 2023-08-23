@@ -11,16 +11,16 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.order.itm.decorateTotalPrice
 import com.intermarche.moninter.ui.order.itm.getQuantityLabel
-import com.intermarche.moninter.ui.product.Data as ProductData
 import com.intermarche.moninter.utils.mock
-import java.util.Currency
-import java.util.Locale
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.util.Currency
+import java.util.Locale
+import com.intermarche.moninter.ui.product.Data as ProductData
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -56,7 +56,7 @@ class UiOrderDetailsProductTest {
         // given
         val item = orderProductItem.copy(
             product = productData.domain.product.copy(type = Product.ProductType.PU),
-            quantityIncrementCount = 5
+            quantityIncrementCount = 5,
         )
         // then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
@@ -67,7 +67,7 @@ class UiOrderDetailsProductTest {
         // given
         val item = orderProductItem.copy(
             product = productData.domain.product.copy(type = Product.ProductType.PUV),
-            quantityIncrementCount = 5
+            quantityIncrementCount = 5,
         )
         // then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
@@ -78,7 +78,7 @@ class UiOrderDetailsProductTest {
         // given
         val item = orderProductItem.copy(
             product = productData.domain.product.copy(type = Product.ProductType.PUP),
-            quantityIncrementCount = 5
+            quantityIncrementCount = 5,
         )
         // then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
@@ -89,7 +89,7 @@ class UiOrderDetailsProductTest {
         // given
         val item = orderProductItem.copy(
             product = productData.domain.product.copy(type = Product.ProductType.PPV),
-            quantityIncrementCount = 5
+            quantityIncrementCount = 5,
         )
         // then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
@@ -102,7 +102,7 @@ class UiOrderDetailsProductTest {
             type = Product.ProductType.PVI,
             firstQuantityIncrement = 500,
             quantityIncrement = 250,
-            quantityIncrementCount = 5
+            quantityIncrementCount = 5,
         )
         // then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1,5 kg")
@@ -115,7 +115,7 @@ class UiOrderDetailsProductTest {
             type = Product.ProductType.PVI,
             firstQuantityIncrement = 500,
             quantityIncrement = 250,
-            quantityIncrementCount = 1
+            quantityIncrementCount = 1,
         )
         // then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("500 g")
@@ -128,7 +128,7 @@ class UiOrderDetailsProductTest {
             type = Product.ProductType.PVI,
             firstQuantityIncrement = 500,
             quantityIncrement = 250,
-            quantityIncrementCount = 3
+            quantityIncrementCount = 3,
         )
         // then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1 kg")
@@ -177,7 +177,7 @@ class UiOrderDetailsProductTest {
         val styleSpan = decoratePrice.getSpans(
             decimalSeparatorIndex,
             decoratePrice.length,
-            RelativeSizeSpan::class.java
+            RelativeSizeSpan::class.java,
         )
         Truth.assertThat((styleSpan.size)).isEqualTo(0)
     }

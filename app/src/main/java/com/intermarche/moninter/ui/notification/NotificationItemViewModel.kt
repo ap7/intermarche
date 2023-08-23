@@ -21,7 +21,7 @@ class NotificationItemViewModel(
     override val variable: Int = BR.model,
     val clickAction: (NotificationItemViewModel) -> Unit,
     val deleteAction: (NotificationItemViewModel) -> Unit,
-    val markAsReadAction: (NotificationItemViewModel) -> Unit
+    val markAsReadAction: (NotificationItemViewModel) -> Unit,
 ) : AutobindedViewModel {
 
     var didShowIndicator = false

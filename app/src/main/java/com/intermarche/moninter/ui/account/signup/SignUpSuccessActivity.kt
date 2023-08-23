@@ -11,7 +11,7 @@ import com.intermarche.moninter.utils.intentFor
 
 class SignUpSuccessActivity : SignUpSuccessBaseActivity(
     signUpMessageRes = R.string.signup_success_loyalty_message,
-    actionLabel = R.string.signup_success_cta
+    actionLabel = R.string.signup_success_cta,
 ) {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -34,7 +34,7 @@ class SignUpSuccessActivity : SignUpSuccessBaseActivity(
         goTo(
             HomeActivity.createIntent(this).apply {
                 addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
-            }
+            },
         )
     }
 }

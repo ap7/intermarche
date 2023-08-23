@@ -19,7 +19,7 @@ class ProductNutritionFactsViewModel(
     private val productNutrition: ProductNutrition,
     private val scoreLevelsRepository: ScoreLevelsRepository,
     var innit: Boolean = false,
-    private val onInnitNutritionExplanationClicked: (() -> Unit)?
+    private val onInnitNutritionExplanationClicked: (() -> Unit)?,
 ) {
 
     companion object {
@@ -45,13 +45,13 @@ class ProductNutritionFactsViewModel(
                     if (!levels.isNullOrEmpty()) {
                         sections.add(
                             InnitNutritionExplanationViewModel(
-                                onInnitNutritionExplanationClicked = onInnitNutritionExplanationClicked
-                            )
+                                onInnitNutritionExplanationClicked = onInnitNutritionExplanationClicked,
+                            ),
                         )
                         sections.addAll(
                             productNutrition.sections?.map {
                                 NutritionGroup(it.label, generateNutritionList(it, levels))
-                            } ?: emptyList()
+                            } ?: emptyList(),
                         )
                     }
                 }, {
@@ -60,7 +60,7 @@ class ProductNutritionFactsViewModel(
             sections.addAll(
                 productNutrition.sections?.map {
                     NutritionGroup(it.label, generateNutritionList(it, null))
-                } ?: emptyList()
+                } ?: emptyList(),
             )
         }
     }
@@ -72,7 +72,7 @@ class ProductNutritionFactsViewModel(
 
     private fun generateNutritionList(
         it: ProductNutritionSection,
-        scoreNutritionLevels: List<ScoreNutritionLevel>?
+        scoreNutritionLevels: List<ScoreNutritionLevel>?,
     ): List<AutobindedViewModel> {
         val data = ArrayList<AutobindedViewModel>()
         val energyGroup =
@@ -88,8 +88,8 @@ class ProductNutritionFactsViewModel(
                     colorInit = energyKJ.getColorInit(scoreNutritionLevels)
                         ?: energyKCal.getColorInit(scoreNutritionLevels),
                     value = "${energyKJ.value}\n(${energyKCal.value})",
-                    layout = getLayoutLine()
-                )
+                    layout = getLayoutLine(),
+                ),
             )
         }
         it.groups?.filterNot {
@@ -105,7 +105,7 @@ class ProductNutritionFactsViewModel(
     private fun addLine(
         list: List<ProductNutritionSectionValue>,
         data: ArrayList<AutobindedViewModel>,
-        scoreNutritionLevels: List<ScoreNutritionLevel>?
+        scoreNutritionLevels: List<ScoreNutritionLevel>?,
     ) {
         list.map { item ->
             data.add(
@@ -114,8 +114,8 @@ class ProductNutritionFactsViewModel(
                     title = item.label,
                     colorInit = item.getColorInit(scoreNutritionLevels),
                     value = item.value,
-                    layout = getLayoutLine()
-                )
+                    layout = getLayoutLine(),
+                ),
             )
         }
     }
@@ -126,7 +126,7 @@ class ProductNutritionFactsViewModel(
     }
 
     private fun ProductNutritionSectionValue.getColorInit(
-        scoreNutritionLevels: List<ScoreNutritionLevel>?
+        scoreNutritionLevels: List<ScoreNutritionLevel>?,
     ): Int? {
         return scoreNutritionLevels?.filter { it.key != null }?.find {
             it.key == this.InnitRating?.key
@@ -142,20 +142,20 @@ class NutritionFact(
     val value: CharSequence,
     val colorInit: Int? = null,
     override val layout: Int,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel
 
 class NutritionGroup(
     val title: String,
     val list: List<AutobindedViewModel>,
     override val layout: Int = R.layout.product_details_nutrition,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel
 
 class InnitNutritionExplanationViewModel(
     override val layout: Int = R.layout.innit_nutrition_explanation_view,
     override val variable: Int = BR.model,
-    private val onInnitNutritionExplanationClicked: (() -> Unit)?
+    private val onInnitNutritionExplanationClicked: (() -> Unit)?,
 ) : AutobindedViewModel {
     fun onClick() {
         onInnitNutritionExplanationClicked?.invoke()

@@ -16,17 +16,17 @@ import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
 class ChooseBetweenShoppingListsDialogViewModelFactory(
-    var favouriteListsRepository: FavouriteListsRepository
+    var favouriteListsRepository: FavouriteListsRepository,
 ) {
     fun supply(product: Product) = ChooseBetweenShoppingListsDialogViewModel(
         favouriteListsRepository = favouriteListsRepository,
-        product = product
+        product = product,
     )
 }
 
 class ChooseBetweenShoppingListsDialogViewModel(
     private val favouriteListsRepository: FavouriteListsRepository,
-    val product: Product
+    val product: Product,
 ) : ViewModel(), DefaultLifecycleObserver {
 
     val isLoading = ObservableBoolean(false)
@@ -68,7 +68,7 @@ class ChooseBetweenShoppingListsDialogViewModel(
         shoppingList.addAll(
             list.map { shoppingListItem ->
                 ListItemViewModel(shoppingListItem)
-            }
+            },
         )
     }
 
@@ -98,7 +98,7 @@ class ChooseBetweenShoppingListsDialogViewModel(
             favouriteListsRepository.updateProductsInList(
                 listId = it.toString(),
                 productList = listOf(product),
-                isAddCall = true
+                isAddCall = true,
             )
                 .doOnSubscribe {
                     isButtonLoading.set(true)

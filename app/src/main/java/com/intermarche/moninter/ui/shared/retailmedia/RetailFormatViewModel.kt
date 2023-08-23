@@ -21,7 +21,7 @@ abstract class RetailFormatViewModel(
     var retailFormatInteractionListener: RetailFormatInteractionListener?,
     val tagManager: TagManager,
     var productListener: FavouriteProductsViewModel.ProductRegularListener?,
-    val fromCalled: RetailMediaFromCalled
+    val fromCalled: RetailMediaFromCalled,
 ) : AutobindedViewModel {
     val compositeDisposable = CompositeDisposable()
     val bannerBackground = retailMediaAdFormat.retailMediaAd.bannerImageUrl
@@ -29,7 +29,7 @@ abstract class RetailFormatViewModel(
     val redirectionText = retailMediaAdFormat.retailMediaAd.callToAction?.text
     val redirectionTextColor =
         retailMediaAdFormat.retailMediaAd.callToAction?.textColor.toColor(
-            android.graphics.Color.WHITE
+            android.graphics.Color.WHITE,
         )
     val redirectionBackground =
         retailMediaAdFormat.retailMediaAd.callToAction?.backgroundColor.toColor()
@@ -38,7 +38,7 @@ abstract class RetailFormatViewModel(
         retailMediaAdFormat.retailMediaAd.callToAction?.shopId?.let {
             tagManager.sendRetailMediaClick(
                 retailMediaAdFormat.retailMediaAd,
-                from = fromCalled
+                from = fromCalled,
             )
             retailFormatInteractionListener?.onRedirectionClicked(it)
         }
@@ -47,7 +47,7 @@ abstract class RetailFormatViewModel(
     fun mapWithSoppingCartAndAccount(): Observable<Pair<Collection<ShoppingCart.Item>, Boolean>> {
         return Observable.combineLatest(
             shoppingCart.observeItems(CartType.ALL).distinctUntilChanged(),
-            onlinePreferences.observeAccount().map { it.isPresent }.distinctUntilChanged()
+            onlinePreferences.observeAccount().map { it.isPresent }.distinctUntilChanged(),
         ) { items, isUserConnect ->
             Pair(items, isUserConnect)
         }.subscribeOn(ItmSchedulers.io())

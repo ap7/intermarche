@@ -34,13 +34,12 @@ import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 fun ItmBadge(
     modifier: Modifier = Modifier,
     labelResData: LabelHolder? = null,
-    textStyle: TextStyle = ItmTextStyles.dsBadgeTextStyle
+    textStyle: TextStyle = ItmTextStyles.dsBadgeTextStyle,
 ) {
     Box(
         modifier = Modifier.height(Min),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
-
         val texSize = with(LocalDensity.current) {
             textStyle.fontSize.toDp()
         }
@@ -51,7 +50,7 @@ fun ItmBadge(
                 .padding(horizontal = texSize / 2)
                 .background(ItmColors.purple500)
                 .padding(horizontal = 8.dp, vertical = 4.dp),
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
 
         )
         Image(
@@ -60,7 +59,7 @@ fun ItmBadge(
             modifier = Modifier
                 .fillMaxHeight()
                 .align(Alignment.CenterStart),
-            contentScale = ContentScale.FillHeight
+            contentScale = ContentScale.FillHeight,
         )
 
         Image(
@@ -69,7 +68,7 @@ fun ItmBadge(
             modifier = Modifier
                 .fillMaxHeight()
                 .align(Alignment.CenterEnd),
-            contentScale = ContentScale.FillHeight
+            contentScale = ContentScale.FillHeight,
         )
     }
 }
@@ -85,12 +84,12 @@ fun BadgePreview() {
             Spacer(modifier = Modifier.size(16.dp))
             ItmBadge(
                 labelResData = StringData("Test Label"),
-                textStyle = ItmTextStyles.contentMB
+                textStyle = ItmTextStyles.contentMB,
             )
             Spacer(modifier = Modifier.size(16.dp))
             ItmBadge(
                 labelResData = StringData("Large Test Label"),
-                textStyle = ItmTextStyles.contentSB
+                textStyle = ItmTextStyles.contentSB,
             )
         }
     }

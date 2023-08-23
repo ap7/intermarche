@@ -23,8 +23,8 @@ import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorLauncherParams
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import javax.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
 
@@ -68,8 +68,8 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
                         Intent()
                             .putExtra(
                                 FINISH_SOCIAL_ACCOUNT_COMPLETION_SUCCESS,
-                                FINISH_SOCIAL_ACCOUNT_COMPLETION_SUCCESS
-                            )
+                                FINISH_SOCIAL_ACCOUNT_COMPLETION_SUCCESS,
+                            ),
                     )
                     finish()
                 }
@@ -82,7 +82,7 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
         }
 
     private val customTabResultLauncher = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
+        ActivityResultContracts.StartActivityForResult(),
     ) {
         if (it.resultCode == Activity.RESULT_OK) {
             it.data?.let {
@@ -121,7 +121,7 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
                             showCustomTabSignOut(endSessionUrl = endSessionUrl)
                             setResult(RESULT_CANCELED)
                         }
-                    }
+                    },
                 )
             }
         }
@@ -153,7 +153,7 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
             is ItmConnectViewModel.SingleEvent.FinishWithSuccess -> {
                 tagManager.tagEvent(
                     appellant = getString(R.string.interaction_signin_sign_in),
-                    eventLabel = getString(R.string.event_label_succes)
+                    eventLabel = getString(R.string.event_label_succes),
                 )
                 setResult(RESULT_OK)
                 finish()
@@ -162,7 +162,7 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
             is ItmConnectViewModel.SingleEvent.FinishWithFailure -> {
                 tagManager.tagEvent(
                     appellant = getString(R.string.interaction_signin_sign_in),
-                    eventLabel = getString(R.string.event_label_fail)
+                    eventLabel = getString(R.string.event_label_fail),
                 )
                 finish()
             }
@@ -174,13 +174,13 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
 
             is ItmConnectViewModel.SingleEvent.GoToAccountIncompleteFlow -> {
                 accountIncompleteFlowResultLauncher.launch(
-                    SocialAccountCompletionActivity.createIntent(this)
+                    SocialAccountCompletionActivity.createIntent(this),
                 )
             }
 
             is ItmConnectViewModel.SingleEvent.GoToStoreLoc -> {
                 storeLocatorActivityResultLauncher.launch(
-                    StoreLocatorLauncherParams(StoreType.DRIVE)
+                    StoreLocatorLauncherParams(StoreType.DRIVE),
                 )
             }
         }

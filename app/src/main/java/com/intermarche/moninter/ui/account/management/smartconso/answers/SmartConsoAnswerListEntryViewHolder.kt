@@ -18,7 +18,7 @@ class SmartConsoAnswerListEntryViewHolder(
     private val onAnswerSelectedListener: ((SmartConsoPreferencesQuestionAnswer) -> Unit)? = null,
     val tintColor: Int,
     override val layout: Int = R.layout.smartconso_preferences_answer_list,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     val label = answer.label
@@ -40,7 +40,7 @@ class SmartConsoAnswerListEntryViewHolder(
             } else {
                 gradientDrawable.setStroke(
                     context.convertDpToPixel(1),
-                    ContextCompat.getColor(context, R.color.outline)
+                    ContextCompat.getColor(context, R.color.outline),
                 )
             }
         }

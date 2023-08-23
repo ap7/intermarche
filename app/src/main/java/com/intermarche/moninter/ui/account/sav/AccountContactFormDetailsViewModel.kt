@@ -30,10 +30,10 @@ import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Completable
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
-import java.io.InputStream
-import java.util.concurrent.TimeUnit
 import org.threeten.bp.LocalDate
 import timber.log.Timber
+import java.io.InputStream
+import java.util.concurrent.TimeUnit
 
 class AccountContactFormDetailsViewModelFactory(
     private val savRepository: SavRepository,
@@ -41,7 +41,7 @@ class AccountContactFormDetailsViewModelFactory(
     private val userProfile: UserProfile,
     private val googlePlaceSearch: PlaceSearch,
     private val locationSource: LocationSource,
-    private val application: Application
+    private val application: Application,
 ) {
     fun supply(contactFormTypesList: List<ContactFormType>, theme: SavContactFormThemeType) =
         AccountContactFormDetailsViewModel(
@@ -52,7 +52,7 @@ class AccountContactFormDetailsViewModelFactory(
             locationSource,
             contactFormTypesList,
             theme,
-            application = application
+            application = application,
         )
 }
 
@@ -65,7 +65,7 @@ class AccountContactFormDetailsViewModel(
     locationSource: LocationSource,
     private val contactFormTypesList: List<ContactFormType>,
     private val theme: SavContactFormThemeType,
-    application: Application
+    application: Application,
 ) : PlacesViewModel(placeSearch, locationSource, application = application), LifecycleObserver {
 
     companion object {
@@ -79,7 +79,7 @@ class AccountContactFormDetailsViewModel(
     var lastname = ObservableString(userProfile.getAccount()?.lastName ?: "")
     var email = ObservableString(userProfile.getAccount()?.email ?: "")
     var phone = ObservableString(
-        userProfile.getAccount()?.cellPhone ?: userProfile.getAccount()?.phone ?: ""
+        userProfile.getAccount()?.cellPhone ?: userProfile.getAccount()?.phone ?: "",
     )
     var cityStore = ObservableString(getStoreInformation(localStoreRepository.getLocalStore()))
     var orderNumber = ObservableString("")
@@ -164,7 +164,7 @@ class AccountContactFormDetailsViewModel(
                     lastname.get(),
                     firstname.get(),
                     email.get(),
-                    phone.get().checkNotEmpty()
+                    phone.get().checkNotEmpty(),
                 ),
                 SavContactFormInformations(
                     currentCitySelected,
@@ -175,11 +175,11 @@ class AccountContactFormDetailsViewModel(
                     productBarcode.get().checkNotEmpty(),
                     productBatchNumber.get().checkNotEmpty(),
                     currentStoreIdSelected,
-                    productExpirationDate.get()?.let { DateFormatter.format(it) }.checkNotEmpty()
-                )
+                    productExpirationDate.get()?.let { DateFormatter.format(it) }.checkNotEmpty(),
+                ),
             ),
             fileInputStream.get(),
-            filename.get()
+            filename.get(),
         )
     }
 

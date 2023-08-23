@@ -32,25 +32,24 @@ import com.intermarche.moninter.ui.designsystem.utils.stringRes
 fun BenefitsRecap(
     benefits: List<BenefitUiState>,
     onClickFidelityIncentive: (() -> Unit)? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
-
     if (benefits.size == 1) {
         BenefitItem(
             state = benefits.first(),
             onClick = onClickFidelityIncentive,
-            modifier = modifier
+            modifier = modifier,
         )
     } else if (benefits.size == 2) {
         Row(
             modifier = modifier,
-            horizontalArrangement = spacedBy(16.dp)
+            horizontalArrangement = spacedBy(16.dp),
         ) {
             benefits.forEach {
                 BenefitItem(
                     state = it,
                     onClick = onClickFidelityIncentive,
-                    modifier = Modifier.weight(weight = 1f, fill = true)
+                    modifier = Modifier.weight(weight = 1f, fill = true),
                 )
             }
         }
@@ -63,7 +62,7 @@ fun BenefitsRecap(
                 BenefitItem(
                     state = it,
                     onClick = onClickFidelityIncentive,
-                    modifier = Modifier.requiredWidthIn(min = 136.dp)
+                    modifier = Modifier.requiredWidthIn(min = 136.dp),
                 )
             }
         }
@@ -74,7 +73,7 @@ fun BenefitsRecap(
 fun BenefitItem(
     state: BenefitUiState,
     onClick: (() -> Unit)?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val onClickFidInfo = onClick.takeUnless { state.enabled }
     Column(
@@ -86,11 +85,11 @@ fun BenefitItem(
                     currentModifier.clickable(enabled = state.clickable) { onClick() }
                 } ?: currentModifier
             }
-            .padding(4.dp)
+            .padding(4.dp),
     ) {
         Row(
             horizontalArrangement = spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             val iconModifier = Modifier.size(24.dp)
             state.iconUrl?.let { iconUrl ->
@@ -100,7 +99,7 @@ fun BenefitItem(
                     painterResource(iconRes),
                     null,
                     tint = if (state.enabled) state.color else ItmColors.grey400,
-                    modifier = iconModifier
+                    modifier = iconModifier,
                 )
             }
 
@@ -115,7 +114,7 @@ fun BenefitItem(
                     null,
                     tint = ItmColors.primary,
                     modifier = Modifier
-                        .size(16.dp)
+                        .size(16.dp),
                 )
             }
         }
@@ -139,9 +138,9 @@ fun PreviewBenefitsRecap() {
                         value = "34 €",
                         label = stringRes(R.string.shopping_cart_benefit_discount_text),
                         enabled = true,
-                    )
+                    ),
                 ),
-                modifier = Modifier.fillMaxWidth().padding(8.dp)
+                modifier = Modifier.fillMaxWidth().padding(8.dp),
             )
 
             BenefitsRecap(
@@ -159,9 +158,9 @@ fun PreviewBenefitsRecap() {
                         value = "34 €",
                         label = stringRes(R.string.shopping_cart_benefit_discount_text),
                         enabled = true,
-                    )
+                    ),
                 ),
-                modifier = Modifier.fillMaxWidth().padding(8.dp)
+                modifier = Modifier.fillMaxWidth().padding(8.dp),
             )
 
             BenefitsRecap(
@@ -193,9 +192,9 @@ fun PreviewBenefitsRecap() {
                         value = "+3",
                         label = LabelHolder.StringData("vignette"),
                         enabled = true,
-                    )
+                    ),
                 ),
-                modifier = Modifier.fillMaxWidth().padding(8.dp)
+                modifier = Modifier.fillMaxWidth().padding(8.dp),
             )
         }
     }

@@ -55,13 +55,13 @@ import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
-import java.util.concurrent.TimeUnit.MILLISECONDS
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.update
 import timber.log.Timber
+import java.util.concurrent.TimeUnit.MILLISECONDS
 
 /**
  * A view model that will provide list of product autocompletions.
@@ -77,7 +77,7 @@ class ProductSearchAutocompleteViewModel(
     private val androidResources: AndroidResources,
     private val shoppingCart: ShoppingCart,
     private val userSession: UserSession,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) : ViewModel(), DefaultLifecycleObserver {
 
     companion object {
@@ -132,7 +132,7 @@ class ProductSearchAutocompleteViewModel(
                 Timber.e(it)
                 CrashlyticsExceptionReporter.reportNotFatalException(
                     it,
-                    "${this::class.java.simpleName}.observeStoreStatus()"
+                    "${this::class.java.simpleName}.observeStoreStatus()",
                 )
             })
 
@@ -169,8 +169,8 @@ class ProductSearchAutocompleteViewModel(
                         quantityLabel(
                             holder.cellModel.product,
                             it.quantityIncrementCount,
-                            countryLocale
-                        )
+                            countryLocale,
+                        ),
                     )
                 } ?: kotlin.run {
                 holder.quantityInCart.set(0)
@@ -226,8 +226,8 @@ class ProductSearchAutocompleteViewModel(
                                     allRemoveUserQueriesClicked = {
                                         lastUserSearchQueryViewModels.clear()
                                         lastSearchQueriesRepository.removeAllUserQueries(accountId)
-                                    }
-                                )
+                                    },
+                                ),
                             )
                         }
                         lastUserSearchQueryViewModels.add(
@@ -250,13 +250,13 @@ class ProductSearchAutocompleteViewModel(
                                         }
                                     }
                                 },
-                                tagManager = tagManager
-                            )
+                                tagManager = tagManager,
+                            ),
                         )
                     },
                     {
                         Timber.e(it.toString())
-                    }
+                    },
                 )
         }
     }
@@ -313,7 +313,7 @@ class ProductSearchAutocompleteViewModel(
                 isLoading.set(false)
                 CrashlyticsExceptionReporter.reportNotFatalException(
                     it,
-                    "${this::class.java.simpleName}.currentTermsBehavior()"
+                    "${this::class.java.simpleName}.currentTermsBehavior()",
                 )
             })
     }
@@ -340,7 +340,7 @@ class ProductSearchAutocompleteViewModel(
 
     private fun getSearchObserver(
         store: Store,
-        searchTerms: String
+        searchTerms: String,
     ): Single<List<AutobindedViewModel>> {
         if (categories.size == 0) {
             loadCategories()
@@ -360,7 +360,7 @@ class ProductSearchAutocompleteViewModel(
         suggestionsResult: SearchSuggestions,
         searchTerms: String,
         cachedCategories: List<ProductCategoryEntity>,
-        suggestionsConfig: List<SuggestionConfig>
+        suggestionsConfig: List<SuggestionConfig>,
     ): List<AutobindedViewModel> {
         val propositionsModels = getPropositionsModels(suggestionsResult.propositions, searchTerms)
 
@@ -372,7 +372,7 @@ class ProductSearchAutocompleteViewModel(
             suggestionsConfig,
             propositionsModels,
             productModels,
-            categoriesModels
+            categoriesModels,
         )
     }
 
@@ -382,18 +382,18 @@ class ProductSearchAutocompleteViewModel(
             ProductItemViewModel(
                 cellModel = product.toCellModel(
                     locale = countryLocale,
-                    resources = androidResources
+                    resources = androidResources,
                 ),
                 resources = androidResources,
                 listener = productCellListener,
-                isUserConnected = userSession.isSignedIn()
+                isUserConnected = userSession.isSignedIn(),
             )
         }
     }
 
     private fun getCategoriesModel(
         families: List<Family>?,
-        cachedCategories: List<ProductCategoryEntity>
+        cachedCategories: List<ProductCategoryEntity>,
     ): List<SearchSuggestionCategoriesViewHolder>? {
         return families?.map { family ->
             SearchSuggestionCategoriesViewHolder(family, cachedCategories, { categories ->
@@ -404,13 +404,13 @@ class ProductSearchAutocompleteViewModel(
 
     private fun getPropositionsModels(
         propositions: List<String>?,
-        searchTerms: String
+        searchTerms: String,
     ): List<SearchSuggestionPropositionsViewHolder>? {
         return propositions?.map {
             SearchSuggestionPropositionsViewHolder(
                 suggestion = it,
                 searchTerm = searchTerms,
-                onChoose = { onChooseProposition(it) }
+                onChoose = { onChooseProposition(it) },
             )
         }
     }
@@ -419,7 +419,7 @@ class ProductSearchAutocompleteViewModel(
         suggestionsConfig: List<SuggestionConfig>,
         propositionsModels: List<SearchSuggestionPropositionsViewHolder>?,
         productsModels: List<ProductItemViewModel>?,
-        categoriesModels: List<SearchSuggestionCategoriesViewHolder>?
+        categoriesModels: List<SearchSuggestionCategoriesViewHolder>?,
     ): List<AutobindedViewModel> {
         return mutableListOf<AutobindedViewModel>().apply {
             suggestionsConfig.forEach {
@@ -445,7 +445,7 @@ class ProductSearchAutocompleteViewModel(
         if (accountId != null) {
             compositeDisposable += lastSearchQueriesRepository.addToLastUserQueries(
                 accountId = accountId,
-                query = query
+                query = query,
             )
                 .subscribe({
                     Timber.e("data added to data base")
@@ -485,7 +485,7 @@ data class SearchSuggestionPropositionsViewHolder(
     @get:VisibleForTesting val suggestion: String,
     private val onChoose: (String) -> Unit,
     override val layout: Int = R.layout.search_suggestion_proposition,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     /**
@@ -504,7 +504,7 @@ data class SearchSuggestionPropositionsViewHolder(
                     span = boldSpan(context),
                     start = searchTerm.length,
                     end = suggestion.length,
-                    flags = Spannable.SPAN_INCLUSIVE_EXCLUSIVE
+                    flags = Spannable.SPAN_INCLUSIVE_EXCLUSIVE,
                 )
 
             // Bold everything but the searchTerm (beginning before the term + end after the term)
@@ -513,13 +513,13 @@ data class SearchSuggestionPropositionsViewHolder(
                     span = boldSpan(context),
                     start = 0,
                     end = firstOccurence,
-                    flags = Spannable.SPAN_INCLUSIVE_EXCLUSIVE
+                    flags = Spannable.SPAN_INCLUSIVE_EXCLUSIVE,
                 )
                 .withSpan(
                     span = boldSpan(context),
                     start = firstOccurence + searchTerm.length,
                     end = suggestion.length,
-                    flags = Spannable.SPAN_EXCLUSIVE_INCLUSIVE
+                    flags = Spannable.SPAN_EXCLUSIVE_INCLUSIVE,
                 )
         }
     }
@@ -540,7 +540,7 @@ data class SearchSuggestionCategoriesViewHolder(
     val categories: List<ProductCategoryEntity>,
     private val onChoose: (List<ProductCategory>) -> Unit,
     override val layout: Int = R.layout.search_suggestion_shelf,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     fun getPath(context: Context): SpannableStringBuilder {
@@ -576,7 +576,7 @@ fun getPath(categoryId: Int, categories: List<ProductCategoryEntity>): List<Prod
 
 private fun getPath(
     entity: ProductCategoryEntity,
-    entities: List<ProductCategoryEntity>
+    entities: List<ProductCategoryEntity>,
 ): List<ProductCategory> {
     return mutableListOf(entity.toCategory()).apply {
         var parent = entities.firstOrNull { it.categoryId == entity.parentCategoryId }
@@ -593,7 +593,7 @@ class LastQueryViewHolder(
     val accountId: String,
     private val queryClicked: (String) -> Unit,
     private val queryRemoveClicked: (Long) -> Unit,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) : AutobindedViewModel {
     override val layout: Int
         get() = R.layout.last_query_layout
@@ -604,7 +604,7 @@ class LastQueryViewHolder(
         view?.context?.let {
             tagManager.tagEvent(
                 it.getString(R.string.interaction_search_product_history),
-                lastSearchQuery.query
+                lastSearchQuery.query,
             )
         }
         queryClicked.invoke(lastSearchQuery.query)
@@ -641,7 +641,7 @@ class ProductSearchAutocompleteViewModelFactory(
     private val androidResources: AndroidResources,
     private val shoppingCart: ShoppingCart,
     private val userSession: UserSession,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) {
     fun supply() = ProductSearchAutocompleteViewModel(
         productSearchRepository,
@@ -653,6 +653,6 @@ class ProductSearchAutocompleteViewModelFactory(
         androidResources,
         shoppingCart,
         userSession,
-        tagManager = tagManager
+        tagManager = tagManager,
     )
 }

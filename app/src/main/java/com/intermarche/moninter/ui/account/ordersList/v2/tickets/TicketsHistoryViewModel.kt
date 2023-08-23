@@ -21,8 +21,6 @@ import com.intermarche.moninter.utils.DateFormatter.ticketsTimeFormatter
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.capitalize
 import com.intermarche.moninter.utils.runSuspendCatching
-import java.util.Locale
-import kotlin.math.absoluteValue
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,13 +28,15 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
+import java.util.Locale
+import kotlin.math.absoluteValue
 
 const val TICKETS_SIZE_REQUEST = 100
 
 class TicketsHistoryViewModelFactory(
     val useCase: TicketsUseCase,
     val advantagesUseCase: AccountAdvantagesUseCase,
-    val locale: Locale
+    val locale: Locale,
 ) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -49,7 +49,7 @@ class TicketsHistoryViewModel(
     val advantagesUseCase: AccountAdvantagesUseCase,
     val locale: Locale,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     private val _ticketsHistory = MutableStateFlow(TicketsHistoryUIData())
@@ -69,7 +69,7 @@ class TicketsHistoryViewModel(
                     _ticketsHistory.update {
                         it.copy(
                             cardStatus = loyaltyStatus,
-                            cardNumber = loyaltyStatus.account.loyaltyCard?.cardNumber ?: ""
+                            cardNumber = loyaltyStatus.account.loyaltyCard?.cardNumber ?: "",
                         )
                     }
                     requestTickets()
@@ -78,7 +78,7 @@ class TicketsHistoryViewModel(
                         it.copy(
                             listTickets = State.Success(emptyMap()),
                             cardStatus = loyaltyStatus,
-                            refreshing = false
+                            refreshing = false,
                         )
                     }
                 }
@@ -102,7 +102,7 @@ class TicketsHistoryViewModel(
                     _ticketsHistory.update {
                         it.copy(
                             listTickets = State.Success(newList.groupBy { it.monthSegment }),
-                            refreshing = false
+                            refreshing = false,
                         )
                     }
                 }
@@ -128,12 +128,19 @@ class TicketsHistoryViewModel(
 
     private fun convertsTickets(tickets: List<StoreTicket>): List<TicketDetailHistoryUIData> {
         return tickets.map { ticket ->
-            val status = if (ticket.priceTicket < 0) Pair(
-                CellOrderStatusType.WARNING,
-                stringRes(R.string.account_tickets_return)
-            ) else null
-            val optionnalDesc = if (ticket.storeCity.isBlank())
-                stringRes(R.string.account_ticket_download_entry_click_detail) else null
+            val status = if (ticket.priceTicket < 0) {
+                Pair(
+                    CellOrderStatusType.WARNING,
+                    stringRes(R.string.account_tickets_return),
+                )
+            } else {
+                null
+            }
+            val optionnalDesc = if (ticket.storeCity.isBlank()) {
+                stringRes(R.string.account_ticket_download_entry_click_detail)
+            } else {
+                null
+            }
             TicketDetailHistoryUIData(
                 CellOrderDataUi(
                     status,
@@ -145,10 +152,10 @@ class TicketsHistoryViewModel(
                     PriceFormatter.format(price = ticket.priceTicket.absoluteValue),
                     false,
                     ticket.storeLabel,
-                    optionnalDesc = optionnalDesc
+                    optionnalDesc = optionnalDesc,
                 ),
                 ticket.endDate.format(ticketsMonthFormatter.withLocale(locale)).capitalize(),
-                ticket
+                ticket,
             )
         }
     }
@@ -157,12 +164,12 @@ class TicketsHistoryViewModel(
 data class TicketDetailHistoryUIData(
     val uiData: CellOrderDataUi,
     val monthSegment: String,
-    val ticket: StoreTicket
+    val ticket: StoreTicket,
 )
 
 data class TicketsHistoryUIData(
     val listTickets: State<Map<String, List<TicketDetailHistoryUIData>>> = loading(),
     val cardStatus: LoyaltyStatus = LoyaltyStatus.None,
     val refreshing: Boolean = false,
-    val cardNumber: String = ""
+    val cardNumber: String = "",
 )

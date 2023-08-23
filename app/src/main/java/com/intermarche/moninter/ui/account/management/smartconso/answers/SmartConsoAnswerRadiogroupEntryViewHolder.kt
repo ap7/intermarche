@@ -12,7 +12,7 @@ class SmartConsoAnswerRadiogroupEntryViewHolder(
     val onRadioAnswerSelectedListener: ((Any) -> Unit)? = null,
     val tintColor: Int,
     override val layout: Int = R.layout.smartconso_preferences_answer_radiogroup,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     fun getListRadioButtonContainers() =

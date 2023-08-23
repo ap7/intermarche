@@ -40,7 +40,7 @@ class CheckoutAuthenticationViewUseCaseTest {
         ItmSchedulers.initForTests()
         checkoutAuthenticationUseCase = CheckoutAuthenticationUseCase(
             shoppingCart = shoppingCart,
-            storesManager = storesManager
+            storesManager = storesManager,
         )
 
         given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(emptyList()))
@@ -72,9 +72,9 @@ class CheckoutAuthenticationViewUseCaseTest {
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
                 UserShouldChooseBetween(
-                    listOf(store, store)
-                )
-            )
+                    listOf(store, store),
+                ),
+            ),
         )
 
         // When

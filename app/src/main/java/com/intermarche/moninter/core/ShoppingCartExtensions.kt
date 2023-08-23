@@ -27,7 +27,7 @@ fun Product.formatQuantity(quantity: Int, locale: Locale = countryLocale): Strin
 
 fun Product.formatQuantityWithUnitWeight(
     quantity: Int,
-    locale: Locale = countryLocale
+    locale: Locale = countryLocale,
 ): String {
     val formattedQuantity = formatQuantity(quantity, type, locale)
     val unitsPerWeight = this.getUnitsPerWeight(quantity)
@@ -37,19 +37,23 @@ fun Product.formatQuantityWithUnitWeight(
 }
 
 fun Product.getUnitsPerWeight(quantity: Int): String? {
-    return if (this.type == PVI) weightUnit?.let { weightUnit ->
-        if (weightUnit == 0 || quantity == 0) return null
-        val units = (quantity.toDouble() / weightUnit).roundToInt()
-        libelleGrammage?.let { libelle ->
-            "$units $libelle"
+    return if (this.type == PVI) {
+        weightUnit?.let { weightUnit ->
+            if (weightUnit == 0 || quantity == 0) return null
+            val units = (quantity.toDouble() / weightUnit).roundToInt()
+            libelleGrammage?.let { libelle ->
+                "$units $libelle"
+            }
         }
-    } else null
+    } else {
+        null
+    }
 }
 
 fun formatQuantity(
     quantity: Int,
     type: Product.ProductType?,
-    locale: Locale = countryLocale
+    locale: Locale = countryLocale,
 ): String = when (type) {
     PVI -> QuantityFormatter.format(locale, quantity, 1000, type.toMeasureUnit())
     PPV, PUV, PUP, PU, null -> quantity.toString()

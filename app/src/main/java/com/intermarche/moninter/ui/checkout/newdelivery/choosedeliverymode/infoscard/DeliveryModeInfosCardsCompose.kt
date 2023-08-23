@@ -15,7 +15,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.design_system.R as DSR
 import com.intermarche.moninter.ui.designsystem.PricingDetailRow
 import com.intermarche.moninter.ui.designsystem.PricingDetailRowUiState
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
@@ -30,20 +29,21 @@ import com.intermarche.moninter.ui.designsystem.showMoreInfosOnClick
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.designsystem.utils.toString
+import com.intermarche.moninter.design_system.R as DSR
 
 @Composable
 fun CardInfos(
     state: DeliveryModeInfosUiState,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     ItmCard(
         containerColor = ItmColors.grey50,
         modifier = modifier,
-        withElevation = false
+        withElevation = false,
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             state.timetableLabelRes?.let {
                 TextContentLB(labelRes = R.string.delivery_card_drive24_schedule_title)
@@ -60,7 +60,7 @@ fun CardInfos(
                 TextContentMR(
                     labelString = toString(labelResData = it).let { label ->
                         if (state.conditions.size > 1) "• $label" else label
-                    }
+                    },
                 )
             }
 
@@ -79,15 +79,15 @@ fun CardInfos(
                     modifier = Modifier.showMoreInfosOnClick(
                         activated = state.hasDeliveryPricingHelp,
                         title = stringRes(R.string.delivery_card_infos_pricing_dialog_title),
-                        message = stringRes(R.string.delivery_card_infos_pricing_dialog_message)
-                    )
+                        message = stringRes(R.string.delivery_card_infos_pricing_dialog_message),
+                    ),
                 ) {
                     TextContentSB(labelRes = it)
                     if (state.hasDeliveryPricingHelp) {
                         Icon(
                             painterResource(id = DSR.drawable.ic_question_filled),
                             null,
-                            modifier = Modifier.size(16.dp)
+                            modifier = Modifier.size(16.dp),
                         )
                     }
                 }
@@ -98,7 +98,7 @@ fun CardInfos(
                         state = it,
                         hasDeliveryPricingHelp = (
                             state.hasDeliveryPricingHelp && state.deliveryCostSubtitle == null
-                            )
+                            ),
                     )
                 }
                 if (state.deliveryCostsConditions) {
@@ -135,33 +135,33 @@ private fun PreviewShippingCardInfos() {
                 storeTimetable = null,
                 conditions = listOf(
                     stringRes(R.string.delivery_card_infos_conditions_min_amount, "40 €"),
-                    stringRes(R.string.delivery_card_shipping_conditions_max_volume, "60")
+                    stringRes(R.string.delivery_card_shipping_conditions_max_volume, "60"),
                 ),
                 paymentModes = listOf(
-                    stringRes(R.string.delivery_card_infos_payment_modes_delivery, "carte bancaire")
+                    stringRes(R.string.delivery_card_infos_payment_modes_delivery, "carte bancaire"),
                 ),
                 deliveryCostSubtitle = R.string.delivery_card_shipping_pricing_subtitle,
                 deliveryCost = listOf(
                     PricingDetailRowUiState(
                         label = stringRes(R.string.delivery_card_shipping_pricing_threshold_above, "150 €"),
                         amount = stringRes(R.string.delivery_card_shipping_pricing_first_offered),
-                        amountColor = ItmColors.positiveColor
+                        amountColor = ItmColors.positiveColor,
                     ),
                     PricingDetailRowUiState(
                         label = stringRes(R.string.delivery_card_shipping_pricing_threshold_segment, "80 €", "150 €"),
                         amount = LabelHolder.StringData("6,90 €"),
-                        amountColor = ItmColors.defaultTextColor
+                        amountColor = ItmColors.defaultTextColor,
                     ),
                     PricingDetailRowUiState(
                         label = stringRes(R.string.delivery_card_shipping_pricing_threshold_segment, "40 €", "80 €"),
                         amount = LabelHolder.StringData("9,90 €"),
-                        amountColor = ItmColors.defaultTextColor
-                    )
+                        amountColor = ItmColors.defaultTextColor,
+                    ),
                 ),
                 hasDeliveryPricingHelp = false,
                 deliveryCostsConditions = true,
-                deliveryOfferedPdvOnly = true
-            )
+                deliveryOfferedPdvOnly = true,
+            ),
         )
     }
 }
@@ -189,13 +189,13 @@ private fun PreviewDriveCardInfos() {
                     PricingDetailRowUiState(
                         label = stringRes(R.string.delivery_card_drives_pricing),
                         amount = stringRes(R.string.given_fee),
-                        amountColor = ItmColors.positiveColor
-                    )
+                        amountColor = ItmColors.positiveColor,
+                    ),
                 ),
                 hasDeliveryPricingHelp = true,
                 deliveryCostsConditions = false,
-                deliveryOfferedPdvOnly = false
-            )
+                deliveryOfferedPdvOnly = false,
+            ),
         )
     }
 }
@@ -205,19 +205,19 @@ internal val mockDeliveryInfoShipping = DeliveryModeInfosUiState(
     storeTimetable = null,
     conditions = listOf(stringRes(R.string.delivery_card_infos_conditions_no_min_amount)),
     paymentModes = listOf(
-        stringRes(R.string.delivery_card_infos_payment_modes_online)
+        stringRes(R.string.delivery_card_infos_payment_modes_online),
     ),
     deliveryCostSubtitle = null,
     deliveryCost = listOf(
         PricingDetailRowUiState(
             label = stringRes(R.string.delivery_card_drive24_pricing),
             amount = stringRes(R.string.given_fee),
-            amountColor = ItmColors.positiveColor
-        )
+            amountColor = ItmColors.positiveColor,
+        ),
     ),
     hasDeliveryPricingHelp = true,
     deliveryCostsConditions = true,
-    deliveryOfferedPdvOnly = false
+    deliveryOfferedPdvOnly = false,
 )
 
 @Preview

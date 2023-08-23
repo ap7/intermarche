@@ -4,7 +4,6 @@ import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult.NoEcommerceStoreResult
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult.StoreStatusExceptionResult
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult.SuccessResult
-import com.intermarche.moninter.domain.store.Data as StoreData
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatusException
@@ -24,6 +23,7 @@ import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
 import org.junit.Before
 import org.junit.Test
+import com.intermarche.moninter.domain.store.Data as StoreData
 
 class GetUniversesUseCaseTest {
 
@@ -52,9 +52,9 @@ class GetUniversesUseCaseTest {
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
                 StorePresent(
-                    eCommerceStore
-                )
-            )
+                    eCommerceStore,
+                ),
+            ),
         )
         val observer = useCase.execute().test()
         // When
@@ -72,8 +72,8 @@ class GetUniversesUseCaseTest {
         given(categoryRepository.observeUniverses()).willReturn(observable)
         given(shopRepository.getShopGalleries(any(), any())).willReturn(
             Single.error(
-                StoreStatusException(UserShouldChoose)
-            )
+                StoreStatusException(UserShouldChoose),
+            ),
         )
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(UserShouldChoose))
         val observer = useCase.execute().test()
@@ -94,9 +94,9 @@ class GetUniversesUseCaseTest {
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
                 StorePresent(
-                    eCommerceStore
-                )
-            )
+                    eCommerceStore,
+                ),
+            ),
         )
         val observer = useCase.execute().test()
         // When
@@ -119,9 +119,9 @@ class GetUniversesUseCaseTest {
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
                 StorePresent(
-                    eCommerceStore
-                )
-            )
+                    eCommerceStore,
+                ),
+            ),
         )
         val observer = useCase.execute().test()
         // When
@@ -143,9 +143,9 @@ class GetUniversesUseCaseTest {
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
                 StorePresent(
-                    eCommerceStore
-                )
-            )
+                    eCommerceStore,
+                ),
+            ),
         )
 
         // When
@@ -171,9 +171,9 @@ class GetUniversesUseCaseTest {
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
                 StorePresent(
-                    eCommerceStore
-                )
-            )
+                    eCommerceStore,
+                ),
+            ),
         )
 
         // When
@@ -197,9 +197,9 @@ class GetUniversesUseCaseTest {
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
                 StorePresent(
-                    notECommerceStore
-                )
-            )
+                    notECommerceStore,
+                ),
+            ),
         )
         given(categoryRepository.observeUniverses()).willReturn(observableUniverses)
         given(shopRepository.getHomeShops(any(), any())).willReturn(Single.just(mock()))
@@ -218,18 +218,18 @@ class GetUniversesUseCaseTest {
                     category,
                     category.copy(
                         id = 1332,
-                        shopId = PROMO_SHOP_ID
-                    )
-                )
-            )
+                        shopId = PROMO_SHOP_ID,
+                    ),
+                ),
+            ),
         )
         given(shopRepository.getShopGalleries(any(), any())).willReturn(Single.just(mock()))
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
                 StorePresent(
-                    eCommerceStore
-                )
-            )
+                    eCommerceStore,
+                ),
+            ),
         )
         useCase.execute().test()
             .assertValue {

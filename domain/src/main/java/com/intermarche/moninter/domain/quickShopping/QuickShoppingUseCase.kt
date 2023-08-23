@@ -20,7 +20,7 @@ class QuickShoppingUseCase(
     val shoppingListRepository: FavouriteListsRepository,
     val userLocalStoreRepository: UserLocalStoreRepository,
     val storesManager: UserStoresManager,
-    val userProfile: UserProfile
+    val userProfile: UserProfile,
 ) {
 
     fun getProductsFromLastOrder(): Single<List<Product>> {
@@ -33,7 +33,7 @@ class QuickShoppingUseCase(
             withBillingAddress = false,
             resultCount = 999,
             storeId = userLocalStoreRepository.getLocalStore()?.id
-                ?: ""
+                ?: "",
         )
             .map { orders ->
                 // We fetch the last order
@@ -46,7 +46,7 @@ class QuickShoppingUseCase(
                 productSearchRepository.getProductsByEans(
                     storeId = userLocalStoreRepository.getLocalStore()?.id
                         ?: "",
-                    listEans
+                    listEans,
                 )
             }.flatMap { it }
         return listProducts
@@ -54,7 +54,7 @@ class QuickShoppingUseCase(
 
     fun getAvailableProductsFromList(
         listProducts: List<Product>,
-        shoppingCart: ShoppingCart
+        shoppingCart: ShoppingCart,
     ): Single<List<Product>> {
         return Single.fromCallable {
             return@fromCallable listProducts.filter {
@@ -64,7 +64,7 @@ class QuickShoppingUseCase(
                 shoppingCart[product.getIdProduct()]?.let { item ->
                     item.quantityIncrementCount + 1 <= minOf(
                         product.maxQuantityIncrementCount,
-                        product.stock
+                        product.stock,
                     )
                 } ?: true
             }
@@ -75,7 +75,7 @@ class QuickShoppingUseCase(
         return productSearchRepository.usualProducts(
             accountId = userProfile.getAuthProfile()?.accountId ?: "",
             store = Optional(userLocalStoreRepository.getLocalStore()),
-            noCache = true
+            noCache = true,
         )
     }
 

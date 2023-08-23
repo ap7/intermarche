@@ -36,7 +36,7 @@ class ScanProductDetailsFragment : ProductDetailsFragment() {
                     productDetails = it,
                     tagManager = tagManager,
                     tagContext = tagContext,
-                    product = it.product
+                    product = it.product,
                 )
             }
         }

@@ -48,7 +48,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
     companion object {
         fun createIntent(
             source: Context,
-            flowExpress: Boolean = false
+            flowExpress: Boolean = false,
         ) = source.intentFor<LoyaltyFormActivity>().apply {
             putExtra(FLOW_EXPRESS, flowExpress)
         }
@@ -61,7 +61,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
 
     private val scrollView by bindView<ScrollView>(R.id.full_form_scrollview)
     private val genderView by bindView<MaterialAutoCompleteTextView>(
-        R.id.full_form_gender_autocomplete
+        R.id.full_form_gender_autocomplete,
     )
     private val lastNameInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_lastname)
     private val firstNameInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_firstname)
@@ -73,7 +73,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
     private val cityInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_city)
     private val postCodeInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_postcode)
     private val countryView by bindView<MaterialAutoCompleteTextView>(
-        R.id.full_form_country_autocomplete
+        R.id.full_form_country_autocomplete,
     )
     private val phoneInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_phone)
 
@@ -210,7 +210,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
             validator = { value, required ->
                 PhoneField(ANY, { viewModel.form.country }).validate(
                     value,
-                    required
+                    required,
                 )
             }
         }
@@ -287,7 +287,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
             getString(R.string.optin_account_creation_form_accept_message_partners).toHtmlSpanned()
         optinTitlePartners.setOnClickListener {
             openCustomTab(
-                getStringI18N(R.string.optin_account_creation_form_partners_link)
+                getStringI18N(R.string.optin_account_creation_form_partners_link),
             )
         }
     }
@@ -306,7 +306,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
             tagManager.sendAdjustFidCreationEvent()
             tagManager.tagEvent(
                 appellant = getString(R.string.interaction_loyalty_create_validate),
-                eventLabel = getString(R.string.event_label_succes)
+                eventLabel = getString(R.string.event_label_succes),
             )
             goTo(LoyaltyTosActivity.createIntent(this))
             if (isFlowExpress()) finish()

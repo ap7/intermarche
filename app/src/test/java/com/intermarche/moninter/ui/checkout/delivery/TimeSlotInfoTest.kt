@@ -10,11 +10,11 @@ import com.intermarche.moninter.ui.checkout.toLabel
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import java.util.Locale
 import org.junit.Before
 import org.junit.Test
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.ZonedDateTime
+import java.util.Locale
 
 class TimeSlotInfoTest {
 
@@ -32,7 +32,7 @@ class TimeSlotInfoTest {
         given(timeSlot.start).willAnswer {
             ZonedDateTime.of(
                 LocalDateTime.of(2018, 1, 18, 11, 0),
-                ZONE_ID_PARIS
+                ZONE_ID_PARIS,
             )
         }
         val timeSlotInfo = TimeSlotInfo(Store.AccessMode.PICKUP, timeSlot, mock())

@@ -15,12 +15,12 @@ class AlternativesProductUseCase(
     val productRepository: ProductDetailsRepository,
     val scoreLevelsRepository: ScoreLevelsRepository,
     val storesManager: UserStoresManager,
-    val userProfile: UserProfile
+    val userProfile: UserProfile,
 ) {
 
     fun getAlternatives(
         source: AlternativesProductSource?,
-        idProduct: String
+        idProduct: String,
     ): Single<List<Product>>? {
         return when (source) {
             AlternativesProductSource.INNIT -> {
@@ -44,7 +44,7 @@ class AlternativesProductUseCase(
                             storeId = store.id,
                             considerStock = true,
                             productId = handleEan8IfNeeded(ean),
-                            scoreLevels = scoreLevels
+                            scoreLevels = scoreLevels,
                         ).flatMap { productDetails ->
                             val listProducts =
                                 if (productDetails.isPresent) productDetails.get().alternativesProducts else arrayListOf()
@@ -57,5 +57,5 @@ class AlternativesProductUseCase(
 
 @Keep
 enum class AlternativesProductSource(val scope: RecommendationScope = RecommendationScope.PRODUCT) {
-    INNIT
+    INNIT,
 }

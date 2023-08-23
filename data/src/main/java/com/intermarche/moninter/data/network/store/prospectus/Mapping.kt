@@ -27,7 +27,7 @@ internal fun ProspectusSummaryResponseJson.ProspectusSummaryJson.toDomain() =
         validityEndDate = validityEndDate.toZonedDateTime(),
         catalogUrl = catalogUrl,
         campaignDesignation = campaignDesignation,
-        catalogId = catalogId
+        catalogId = catalogId,
     )
 
 @Suppress("ComplexCondition")
@@ -37,14 +37,16 @@ internal fun ProspectusIpaperItemJson.toDomain(): ProspectusSummary? {
         startDate.isNullOrBlank() ||
         url.isNullOrBlank() ||
         id.isNullOrBlank()
-    ) return null
+    ) {
+        return null
+    }
     return ProspectusSummary(
         name = title,
         thumbnailUrl = cover ?: "",
         validityEndDate = endDate.toZonedDateTime(),
         validityStartDate = startDate.toZonedDateTime(),
         catalogId = id.toLong(),
-        catalogUrl = url
+        catalogUrl = url,
     )
 }
 
@@ -58,9 +60,9 @@ internal fun ProspectusJson.toProspectus() = Prospectus(
             ProspectusPage(
                 prospectusPageJson.prospectusPageUrl,
                 index,
-                prospectusPageJson.zooms.map { it.toZoom() }
+                prospectusPageJson.zooms.map { it.toZoom() },
             )
-        }
+        },
 )
 
 internal fun ProspectusZoomJson.toZoom() = Zoom(
@@ -82,7 +84,7 @@ internal fun ProspectusZoomJson.toZoom() = Zoom(
     addToCartRules = addToCartRulesJson?.toDomain(),
     price = price,
     unitPrice = unitPrice,
-    itemId = itemId.toString()
+    itemId = itemId.toString(),
 )
 
 internal fun ProspectusProductListResponseJson.toProspectusProducts(): ProspectusProducts {
@@ -96,9 +98,9 @@ internal fun ProspectusProductListResponseJson.toProspectusProducts(): Prospectu
                 type = FilterType.BRAND,
                 name = name,
                 productCount = null,
-                Query.FilterState.ENABLED
+                Query.FilterState.ENABLED,
             )
-        }
+        },
     )
 
     filterList.addAll(
@@ -108,9 +110,9 @@ internal fun ProspectusProductListResponseJson.toProspectusProducts(): Prospectu
                 FilterType.UNIVERSE,
                 name = prospectusUniverseJson.name ?: "",
                 productCount = null,
-                state = Query.FilterState.ENABLED
+                state = Query.FilterState.ENABLED,
             )
-        }
+        },
     )
 
     return ProspectusProducts(products, filterList)
@@ -126,7 +128,7 @@ private fun ProspectusProductJson.toProspectusProduct(): ProspectusProduct {
         price = price ?: priceLegacy?.toDoubleSafe(),
         mentions = mentions.nullIfEmpty(),
         advantage = benefits?.first()?.toBenefit(
-            DateTimeFormatter.ISO_OFFSET_DATE_TIME
+            DateTimeFormatter.ISO_OFFSET_DATE_TIME,
         ),
         conditioning = packaging.nullIfEmpty(),
         origin = origin.nullIfEmpty(),
@@ -151,7 +153,7 @@ private fun ProspectusProductJson.toProspectusProduct(): ProspectusProduct {
         legalMention = legalNotice,
         pictograms = pictograms?.mapNotNull { it.middle },
         unitPrice = unitPrice,
-        pricePerUnitLabel = unitSalesPriceType?.value
+        pricePerUnitLabel = unitSalesPriceType?.value,
     )
 }
 

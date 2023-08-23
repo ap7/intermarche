@@ -9,7 +9,7 @@ import kotlinx.coroutines.rx2.await
 
 class ConsumerPromotionProductRepositoryImpl(
     private val api: ConsumerPromotionProductApi,
-    private val scoreLevelsRepository: ScoreLevelsRepository
+    private val scoreLevelsRepository: ScoreLevelsRepository,
 ) : ConsumerPromotionProductRepository {
     override suspend fun getConsumerPromotionProduct(customerId: String): Result<ConsumerPromotionProduct> {
         return executeSafeApiCall {
@@ -17,7 +17,7 @@ class ConsumerPromotionProductRepositoryImpl(
             val consumerPromotionProductList = api.fetchConsumerPromotionProduct(customerId)
             val productList = consumerPromotionProductList.map { consumerPromotionProductResponse ->
                 consumerPromotionProductResponse.toProduct(
-                    scoreLevel = listScoreLevel
+                    scoreLevel = listScoreLevel,
                 )
             }
             ConsumerPromotionProduct(productList)

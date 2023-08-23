@@ -10,9 +10,9 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import java.util.Locale
 import org.junit.Before
 import org.junit.Test
+import java.util.Locale
 
 class DeliveryMethodRulesTest {
 
@@ -31,7 +31,7 @@ class DeliveryMethodRulesTest {
         given(deliveryMethod.daysList).willAnswer {
             listOf(
                 data.fullSlotsDay1,
-                data.availableSlotsDay
+                data.availableSlotsDay,
             )
         }
         // When
@@ -57,7 +57,7 @@ class DeliveryMethodRulesTest {
         given(deliveryMethod.daysList).willAnswer {
             listOf(
                 data.mixedAvailabilitySlotsDay,
-                data.availableSlotsDay
+                data.availableSlotsDay,
             )
         }
         // When²
@@ -82,7 +82,7 @@ class DeliveryMethodRulesTest {
         given(deliveryMethod.daysList).willAnswer {
             listOf(
                 data.fullSlotsDay1,
-                data.availableSlotsDay
+                data.availableSlotsDay,
             )
         }
         // When
@@ -161,7 +161,7 @@ class DeliveryMethodRulesTest {
             deliveryMethods.deliveryMethods[DRIVE],
             deliveryMethods.deliveryMethods[PICKUP],
             deliveryMethods.deliveryMethods[DRIVE24],
-            deliveryMethods.deliveryMethods[SHIPPING]
+            deliveryMethods.deliveryMethods[SHIPPING],
         )
 
         // when
@@ -200,9 +200,9 @@ class DeliveryMethodRulesTest {
             data.deliveryMethods.copy(
                 deliveryMethods = mapOf(
                     DRIVE24 to deliveryMethodFixture.deliveryTypeFixture(
-                        DeliveryType.DRIVE24
-                    )
-                )
+                        DeliveryType.DRIVE24,
+                    ),
+                ),
             )
         val expected = -1
 

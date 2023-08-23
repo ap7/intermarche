@@ -12,7 +12,7 @@ import com.intermarche.moninter.utils.children
 class SmartConsoRadioGroup @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
-    defStyleAttr: Int = 0
+    defStyleAttr: Int = 0,
 ) : LinearLayout(context, attrs, defStyleAttr), OnSmartConsoRadioButtonChecked {
 
     var listener: OnSmartConsoRadioButtonChecked? = null
@@ -47,7 +47,7 @@ interface OnSmartConsoRadioButtonChecked {
 fun resolveThemesRadioButtons(
     view: SmartConsoRadioGroup,
     smartConsoPreferencesQuestionnaire: SmartConsoPreferencesQuestionnaire?,
-    themesSelected: ArrayList<Int>?
+    themesSelected: ArrayList<Int>?,
 ) {
     smartConsoPreferencesQuestionnaire?.themes?.forEach {
         val button = SmartConsoRadioButton(view.context)

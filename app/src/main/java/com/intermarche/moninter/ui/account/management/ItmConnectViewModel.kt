@@ -66,10 +66,10 @@ class ItmConnectViewModel(
     private val loginProvider: LoginProvider,
     private val onlinePreferences: OnlinePreferences,
     private val tagManager: TagManager,
-    @BackgroundDispatcher private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    @BackgroundDispatcher private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
     private val _state: MutableStateFlow<ItmConnectUiState> = MutableStateFlow(
-        ItmConnectUiState()
+        ItmConnectUiState(),
     )
 
     val state: StateFlow<ItmConnectUiState> = _state
@@ -103,17 +103,17 @@ class ItmConnectViewModel(
                     options = listOf(
                         ItmConnectUiState.MergeCartOption(
                             type = FUSION,
-                            label = R.string.delete_local_cart_before_auth_cta_fusion
+                            label = R.string.delete_local_cart_before_auth_cta_fusion,
                         ),
                         ItmConnectUiState.MergeCartOption(
                             type = KEEP_LOCAL,
-                            label = R.string.delete_local_cart_before_auth_cta_local
+                            label = R.string.delete_local_cart_before_auth_cta_local,
                         ),
                         ItmConnectUiState.MergeCartOption(
                             type = KEEP_REMOTE,
-                            label = R.string.delete_local_cart_before_auth_cta_remote
-                        )
-                    )
+                            label = R.string.delete_local_cart_before_auth_cta_remote,
+                        ),
+                    ),
                 )
             }
         }
@@ -134,7 +134,7 @@ class ItmConnectViewModel(
             _state.update {
                 it.copy(
                     checkLocalCart = false,
-                    isLoading = true
+                    isLoading = true,
                 )
             }
             when (_state.value.selectedLocalCartOption) {
@@ -164,7 +164,7 @@ class ItmConnectViewModel(
             _state.update { state ->
                 state.copy(
                     isLoading = false,
-                    error = null
+                    error = null,
                 )
             }
             _singleEvent.emit(SingleEvent.LaunchChromeCustomTabFromIntent(intent))
@@ -175,9 +175,9 @@ class ItmConnectViewModel(
                     isLoading = false,
                     error = prepareErrorDialogUiState(
                         message = throwable.toCommonErrorStringRes(
-                            specificMessageRes = R.string.error_tech_message
-                        )
-                    )
+                            specificMessageRes = R.string.error_tech_message,
+                        ),
+                    ),
                 )
             }
         }
@@ -195,8 +195,8 @@ class ItmConnectViewModel(
             kotlin.runCatching {
                 crashlyticsExceptionReporter.reportException(
                     ItmConnectAuthenticationException(
-                        authorizationException?.cause
-                    )
+                        authorizationException?.cause,
+                    ),
                 )
             }
             _state.update {
@@ -205,8 +205,8 @@ class ItmConnectViewModel(
                         message = (
                             authorizationException?.toItmError()
                                 ?: TechnicalException()
-                            ).toCommonErrorStringRes()
-                    )
+                            ).toCommonErrorStringRes(),
+                    ),
                 )
             }
         }
@@ -216,21 +216,21 @@ class ItmConnectViewModel(
         _state.update {
             it.copy(
                 isLoading = true,
-                error = null
+                error = null,
             )
         }
         authorizationService.performTokenRequest(
-            authorizationResponse.createTokenExchangeRequest()
+            authorizationResponse.createTokenExchangeRequest(),
         ) { tokenResponse, tokenAuthorizationException ->
             authStateManager.updateAfterTokenResponse(
                 tokenResponse,
-                tokenAuthorizationException
+                tokenAuthorizationException,
             )
             if (tokenResponse != null) {
                 _state.update {
                     it.copy(
                         isLoading = false,
-                        error = null
+                        error = null,
                     )
                 }
                 fetchAccount()
@@ -238,8 +238,8 @@ class ItmConnectViewModel(
                 kotlin.runCatching {
                     crashlyticsExceptionReporter.reportException(
                         ItmConnectFetchTokenAfterLoginException(
-                            tokenAuthorizationException?.cause
-                        )
+                            tokenAuthorizationException?.cause,
+                        ),
                     )
                 }
                 _state.update {
@@ -252,8 +252,8 @@ class ItmConnectViewModel(
                                 ).toCommonErrorStringRes(),
                             onRetry = {
                                 fetchFirstTokenAfterLogin(authorizationResponse)
-                            }
-                        )
+                            },
+                        ),
                     )
                 }
             }
@@ -265,7 +265,7 @@ class ItmConnectViewModel(
             _state.update {
                 it.copy(
                     isLoading = true,
-                    error = null
+                    error = null,
                 )
             }
 
@@ -283,7 +283,7 @@ class ItmConnectViewModel(
                 _state.update {
                     it.copy(
                         isLoading = false,
-                        error = null
+                        error = null,
                     )
                 }
             }.onFailure { throwable ->
@@ -294,7 +294,7 @@ class ItmConnectViewModel(
                         state.copy(
                             isLoading = false,
                             error = null,
-                            showAccountBlockedDialog = true
+                            showAccountBlockedDialog = true,
                         )
                     }
                 } else {
@@ -303,11 +303,11 @@ class ItmConnectViewModel(
                             isLoading = false,
                             error = prepareErrorDialogUiState(
                                 message = throwable.toCommonErrorStringRes(
-                                    specificMessageRes = R.string.error_tech_message
+                                    specificMessageRes = R.string.error_tech_message,
                                 ),
-                                onRetry = ::fetchAccount
+                                onRetry = ::fetchAccount,
                             ),
-                            showAccountBlockedDialog = false
+                            showAccountBlockedDialog = false,
                         )
                     }
                 }
@@ -335,7 +335,7 @@ class ItmConnectViewModel(
 
     private suspend fun tagAuthProvider() {
         tagManager.tagContext.updateUserProvider(
-            loginProvider.trackingLabel
+            loginProvider.trackingLabel,
         )
         onlinePreferences.saveAuthProvider(loginProvider.trackingLabel)
     }
@@ -355,8 +355,8 @@ class ItmConnectViewModel(
                                 R.plurals.merge_carts_on_auth_carts_details,
                                 mergeInfos.anonymousCartsItemsCount,
                                 mergeInfos.anonymousCartsItemsCount,
-                                PriceFormatter.format(price = mergeInfos.anonymousCartsAmount)
-                            )
+                                PriceFormatter.format(price = mergeInfos.anonymousCartsAmount),
+                            ),
                         ),
                         ItmConnectUiState.MergeCartOption(
                             type = KEEP_REMOTE,
@@ -365,14 +365,14 @@ class ItmConnectViewModel(
                                 R.plurals.merge_carts_on_auth_carts_details,
                                 mergeInfos.connectedCartsItemsCount,
                                 mergeInfos.connectedCartsItemsCount,
-                                PriceFormatter.format(price = mergeInfos.connectedCartsAmount)
-                            )
+                                PriceFormatter.format(price = mergeInfos.connectedCartsAmount),
+                            ),
                         ),
                         ItmConnectUiState.MergeCartOption(
                             type = FUSION,
-                            label = R.string.merge_carts_on_auth_cta_fusion
-                        )
-                    )
+                            label = R.string.merge_carts_on_auth_cta_fusion,
+                        ),
+                    ),
                 )
             }
         } ?: run { manageAuthSuccess() }
@@ -382,8 +382,8 @@ class ItmConnectViewModel(
         _state.update {
             it.copy(
                 error = prepareErrorDialogUiState(
-                    message = TechnicalException().toCommonErrorStringRes()
-                )
+                    message = TechnicalException().toCommonErrorStringRes(),
+                ),
             )
         }
     }
@@ -393,14 +393,14 @@ class ItmConnectViewModel(
     // ================================================
 
     private suspend fun getItmConnectIntent(
-        authServiceConfig: AuthorizationServiceConfiguration
+        authServiceConfig: AuthorizationServiceConfiguration,
     ): Intent {
         return withContext(Dispatchers.Main) {
             val authRequestBuilder = AuthorizationRequest.Builder(
                 authServiceConfig,
                 getClientId(),
                 ResponseTypeValues.CODE,
-                Uri.parse(ManageAuthUseCase.AUTH_REDIRECT_URI)
+                Uri.parse(ManageAuthUseCase.AUTH_REDIRECT_URI),
             ).apply {
                 setScope(ITM_CONNECT_SCOPE)
                 val providerParam = when (loginProvider) {
@@ -412,8 +412,8 @@ class ItmConnectViewModel(
                     setAdditionalParameters(
                         mapOf(
                             ManageAuthUseCase.CONNECT_WITH_PROVIDER_PARAM_KEY
-                                to it
-                        )
+                                to it,
+                        ),
                     )
                 }
             }
@@ -422,7 +422,7 @@ class ItmConnectViewModel(
 
             authorizationService.getAuthorizationRequestIntent(
                 authRequestBuilder.build(),
-                builder.build()
+                builder.build(),
             )
         }
     }
@@ -441,7 +441,7 @@ class ItmConnectViewModel(
 
     private fun prepareErrorDialogUiState(
         message: Int,
-        onRetry: (() -> Unit)? = null
+        onRetry: (() -> Unit)? = null,
     ): DialogUIState {
         return onRetry?.let {
             DialogUIState(
@@ -450,20 +450,20 @@ class ItmConnectViewModel(
                 primaryActionLabelRes = R.string.retry,
                 primaryAction = it,
                 secondaryActionLabelRes = R.string.quitter,
-                secondaryAction = ::finishWithFailure
+                secondaryAction = ::finishWithFailure,
             )
         } ?: DialogUIState(
             titleRes = R.string.error_title,
             messageRes = message,
             primaryActionLabelRes = R.string.quitter,
-            primaryAction = ::finishWithFailure
+            primaryAction = ::finishWithFailure,
         )
     }
 }
 
 fun AuthorizationException.toItmError(): Exception = when (this) {
     AuthorizationException.GeneralErrors.NETWORK_ERROR -> NetworkUnavailableException(
-        this.message ?: ""
+        this.message ?: "",
     )
 
     else -> TechnicalException()
@@ -476,12 +476,12 @@ data class ItmConnectUiState(
     val options: List<MergeCartOption> = emptyList(),
     val selectedLocalCartOption: MergeCartsOnAuthUseCase.MergeOptions = FUSION,
     val showAccountBlockedDialog: Boolean = false,
-    @Deprecated("Delete with FF isAnonymousCartEnabled") val isLegacyMergeCarts: Boolean = true
+    @Deprecated("Delete with FF isAnonymousCartEnabled") val isLegacyMergeCarts: Boolean = true,
 ) {
     data class MergeCartOption(
         val type: MergeCartsOnAuthUseCase.MergeOptions,
         val label: Int,
-        val details: LabelHolder? = null
+        val details: LabelHolder? = null,
     )
 }
 
@@ -494,7 +494,7 @@ class ItmConnectViewModelFactory(
     private val mergeCartsOnAuthUseCase: MergeCartsOnAuthUseCase,
     private val manageAuthSuccessUseCase: ManageAuthSuccessUseCase,
     private val onlinePreferences: OnlinePreferences,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) : Factory {
 
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
@@ -508,7 +508,7 @@ class ItmConnectViewModelFactory(
             onlinePreferences = onlinePreferences,
             loginProvider = extras[DEFAULT_ARGS_KEY]
                 ?.parcelable(LOGIN_PROVIDER_KEY) ?: LoginProvider.ITM(),
-            tagManager = tagManager
+            tagManager = tagManager,
         ) as T
     }
 }

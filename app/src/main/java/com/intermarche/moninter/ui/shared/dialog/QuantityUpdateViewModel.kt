@@ -12,13 +12,13 @@ import kotlinx.coroutines.launch
 open class QuantityUpdateViewModel(
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     open val tagContext: TagContext,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
     fun updateItemQuantity(
         product: Product,
         newQuantity: Int,
         oldQuantity: Int = 0,
-        offerId: String? = null
+        offerId: String? = null,
     ) = viewModelScope.launch(backgroundDispatcher) {
         tagContext.updateProductQuantity(newQuantity)
         quantityUpdateUseCase.addToCart(product, newQuantity - oldQuantity, offerId)

@@ -22,18 +22,17 @@ import org.threeten.bp.format.DateTimeFormatter
     Converters::class,
     DaoCartEventTypeConverters::class,
     DaoCatalogTypeConverters::class,
-    ContributionTileTypeConverter::class
+    ContributionTileTypeConverter::class,
 )
 @Database(
     entities = [
         ProductCategoryEntity::class,
         ConfigEntity::class,
         UserQuery::class,
-        DaoCartEvent::class
+        DaoCartEvent::class,
     ],
-    version = MonInterDatabase.VERSION
+    version = MonInterDatabase.VERSION,
 )
-
 abstract class MonInterDatabase : RoomDatabase(), DaoProvider {
     companion object {
         const val VERSION = 24

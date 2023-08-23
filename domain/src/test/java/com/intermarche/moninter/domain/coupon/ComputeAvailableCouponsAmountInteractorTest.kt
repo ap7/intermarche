@@ -59,10 +59,10 @@ class ComputeAvailableCouponsAmountInteractorTest {
                 cityName = "CityName",
                 vocation = "vocation",
                 coupons = listOf(
-                    coupon(amount = 12.00, endDate = now().plusDays(1), accessMode = listOf(DRIVE))
+                    coupon(amount = 12.00, endDate = now().plusDays(1), accessMode = listOf(DRIVE)),
                 ),
-                expiration = now().plusDays(1)
-            )
+                expiration = now().plusDays(1),
+            ),
         )
 
         // When
@@ -86,11 +86,11 @@ class ComputeAvailableCouponsAmountInteractorTest {
                     coupon(
                         amount = 12.00,
                         endDate = now().plusDays(1),
-                        accessMode = listOf(DRIVE24, SHIPPING)
-                    )
+                        accessMode = listOf(DRIVE24, SHIPPING),
+                    ),
                 ),
-                expiration = now().plusDays(1)
-            )
+                expiration = now().plusDays(1),
+            ),
         )
 
         // When
@@ -111,10 +111,10 @@ class ComputeAvailableCouponsAmountInteractorTest {
                 cityName = "CityName",
                 vocation = "vocation",
                 coupons = listOf(
-                    coupon(amount = 12.00, endDate = now().plusDays(1), accessMode = listOf(DRIVE))
+                    coupon(amount = 12.00, endDate = now().plusDays(1), accessMode = listOf(DRIVE)),
                 ),
-                expiration = now().plusDays(1)
-            )
+                expiration = now().plusDays(1),
+            ),
         )
 
         // When
@@ -135,10 +135,10 @@ class ComputeAvailableCouponsAmountInteractorTest {
                 cityName = "CityName",
                 vocation = "vocation",
                 coupons = listOf(
-                    coupon(amount = 12.00, endDate = now().minusDays(1), accessMode = listOf(DRIVE))
+                    coupon(amount = 12.00, endDate = now().minusDays(1), accessMode = listOf(DRIVE)),
                 ),
-                expiration = now().plusDays(1)
-            )
+                expiration = now().plusDays(1),
+            ),
         )
 
         // When
@@ -163,29 +163,29 @@ class ComputeAvailableCouponsAmountInteractorTest {
                         amount = 12.00,
                         endDate = now().plusDays(1),
                         accessMode = listOf(DRIVE),
-                        status = USED
+                        status = USED,
                     ),
                     coupon(
                         amount = 12.00,
                         endDate = now().plusDays(1),
                         accessMode = listOf(DRIVE),
-                        status = IN_CREATION
+                        status = IN_CREATION,
                     ),
                     coupon(
                         amount = 12.00,
                         endDate = now().plusDays(1),
                         accessMode = listOf(DRIVE),
-                        status = EXPIRED
+                        status = EXPIRED,
                     ),
                     coupon(
                         amount = 12.00,
                         endDate = now().plusDays(1),
                         accessMode = listOf(DRIVE),
-                        status = TECHNICAL_ERROR
-                    )
+                        status = TECHNICAL_ERROR,
+                    ),
                 ),
-                expiration = now().plusDays(1)
-            )
+                expiration = now().plusDays(1),
+            ),
         )
 
         // When
@@ -204,7 +204,7 @@ class ComputeAvailableCouponsAmountInteractorTest {
         endDate: ZonedDateTime,
         accessMode: List<AccessMode>,
         couponType: CouponType = DISCOUNT_CODE,
-        status: CouponStatus = ACTIVE
+        status: CouponStatus = ACTIVE,
     ): Coupon {
         return Coupon(
             id = 1,
@@ -218,7 +218,7 @@ class ComputeAvailableCouponsAmountInteractorTest {
             usageDate = null,
             endDate = endDate,
             motive = "motive",
-            status = status
+            status = status,
         )
     }
 }

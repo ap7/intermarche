@@ -70,20 +70,19 @@ class NetworkProspectusRepositoryTest {
 
     @Before
     fun before() {
-
         repository = NetworkProspectusRepository(
             apiItm,
             prospectusSummaryCache,
             prospectusCache,
-            prospectusListCache
+            prospectusListCache,
         )
         FeatureFlippingLocal.init(mockPrefs)
 
         given(
             mockPrefs.getBoolean(
                 FeatureFlippingConfig.getProspectusIpaperId(),
-                if (BuildConfig.FLAVOR == "fr") false else true
-            )
+                if (BuildConfig.FLAVOR == "fr") false else true,
+            ),
         ).willReturn(false)
     }
 
@@ -93,16 +92,16 @@ class NetworkProspectusRepositoryTest {
             given(
                 mockPrefs.getBoolean(
                     eq(FeatureFlippingConfig.getProspectusIpaperId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn(false)
             // Given
             given(apiItm.getProspectusesByStoreId("2")).willReturn(
                 listOf(
                     data.json.prospectus1,
                     data.json.prospectus2,
-                    data.json.prospectus3
-                )
+                    data.json.prospectus3,
+                ),
             )
             // Then
             Truth.assertThat(repository.getProspectusSummaryListByStore("2"))
@@ -111,9 +110,9 @@ class NetworkProspectusRepositoryTest {
                         listOf(
                             data.domain.prospectus1,
                             data.domain.prospectus2,
-                            data.domain.prospectus3
-                        )
-                    )
+                            data.domain.prospectus3,
+                        ),
+                    ),
                 )
             verify(prospectusSummaryCache).put(
                 eq("2"),
@@ -121,10 +120,10 @@ class NetworkProspectusRepositoryTest {
                     arrayOf(
                         data.domain.prospectus1,
                         data.domain.prospectus2,
-                        data.domain.prospectus3
-                    )
+                        data.domain.prospectus3,
+                    ),
                 ),
-                any()
+                any(),
             )
         }
     }
@@ -135,11 +134,11 @@ class NetworkProspectusRepositoryTest {
             given(
                 mockPrefs.getBoolean(
                     FeatureFlippingConfig.getProspectusIpaperId(),
-                    FeatureFlippingConfig.isProspectusIpaperEnabled()
-                )
+                    FeatureFlippingConfig.isProspectusIpaperEnabled(),
+                ),
             ).willReturn(false)
             given(apiItm.getProspectusesByStoreId(any())).willReturn(
-                listOf()
+                listOf(),
             )
 
             // Then
@@ -157,15 +156,15 @@ class NetworkProspectusRepositoryTest {
             given(
                 mockPrefs.getBoolean(
                     FeatureFlippingConfig.getProspectusIpaperId(),
-                    FeatureFlippingConfig.isProspectusIpaperEnabled()
-                )
+                    FeatureFlippingConfig.isProspectusIpaperEnabled(),
+                ),
             ).willReturn(false)
             given(prospectusSummaryCache.get(eq("12345"))).willReturn(
                 arrayOf(
                     data.domain.prospectus1,
                     data.domain.prospectus2,
-                    data.domain.prospectus3
-                )
+                    data.domain.prospectus3,
+                ),
             )
 
             // When
@@ -176,8 +175,8 @@ class NetworkProspectusRepositoryTest {
                 listOf(
                     data.domain.prospectus1,
                     data.domain.prospectus2,
-                    data.domain.prospectus3
-                )
+                    data.domain.prospectus3,
+                ),
             )
 
             verifyNoInteractions(apiItm)
@@ -190,8 +189,8 @@ class NetworkProspectusRepositoryTest {
             given(
                 mockPrefs.getBoolean(
                     FeatureFlippingConfig.getProspectusIpaperId(),
-                    FeatureFlippingConfig.isProspectusIpaperEnabled()
-                )
+                    FeatureFlippingConfig.isProspectusIpaperEnabled(),
+                ),
             ).willReturn(false)
             // Given
             FeatureFlippingLocal.isTesting = true
@@ -199,8 +198,8 @@ class NetworkProspectusRepositoryTest {
                 listOf(
                     data.json.prospectus1,
                     data.json.prospectus2,
-                    data.json.prospectus3
-                )
+                    data.json.prospectus3,
+                ),
             )
 
             // When
@@ -210,8 +209,8 @@ class NetworkProspectusRepositoryTest {
                 listOf(
                     data.domain.prospectus1,
                     data.domain.prospectus2,
-                    data.domain.prospectus3
-                )
+                    data.domain.prospectus3,
+                ),
             )
 
             verify(prospectusSummaryCache, never()).get(any())
@@ -221,10 +220,10 @@ class NetworkProspectusRepositoryTest {
                     arrayOf(
                         data.domain.prospectus1,
                         data.domain.prospectus2,
-                        data.domain.prospectus3
-                    )
+                        data.domain.prospectus3,
+                    ),
                 ),
-                any()
+                any(),
             )
         }
     }
@@ -235,8 +234,8 @@ class NetworkProspectusRepositoryTest {
             given(
                 mockPrefs.getBoolean(
                     eq(FeatureFlippingConfig.getProspectusIpaperId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn(false)
             // Given
             given(apiItm.getProspectusesByStoreId(any())).willThrow(RuntimeException())
@@ -244,8 +243,8 @@ class NetworkProspectusRepositoryTest {
                 arrayOf(
                     data.domain.prospectus1,
                     data.domain.prospectus2,
-                    data.domain.prospectus3
-                )
+                    data.domain.prospectus3,
+                ),
             )
 
             // When
@@ -255,8 +254,8 @@ class NetworkProspectusRepositoryTest {
                 listOf(
                     data.domain.prospectus1,
                     data.domain.prospectus2,
-                    data.domain.prospectus3
-                )
+                    data.domain.prospectus3,
+                ),
             )
 
             verify(prospectusSummaryCache, once()).get(any())
@@ -270,8 +269,8 @@ class NetworkProspectusRepositoryTest {
             given(
                 mockPrefs.getBoolean(
                     eq(FeatureFlippingConfig.getProspectusIpaperId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn(true)
             // Given
             given(apiItm.getProspectusesIpaper()).willThrow(RuntimeException())
@@ -279,8 +278,8 @@ class NetworkProspectusRepositoryTest {
                 arrayOf(
                     data.domain.prospectus1,
                     data.domain.prospectus2,
-                    data.domain.prospectus3
-                )
+                    data.domain.prospectus3,
+                ),
             )
 
             // When
@@ -290,8 +289,8 @@ class NetworkProspectusRepositoryTest {
                 listOf(
                     data.domain.prospectus1,
                     data.domain.prospectus2,
-                    data.domain.prospectus3
-                )
+                    data.domain.prospectus3,
+                ),
             )
 
             verify(prospectusSummaryCache, once()).get(any())
@@ -305,8 +304,8 @@ class NetworkProspectusRepositoryTest {
         val prospectusInCache = data.domain.prospectusDetail.copy(
             listOf(
                 ProspectusPage(pageImageUrl = "page0.jpg", position = 0),
-                ProspectusPage(pageImageUrl = "page1.jpg", position = 1)
-            )
+                ProspectusPage(pageImageUrl = "page1.jpg", position = 1),
+            ),
         )
         val prospectusFromAPI = data.domain.prospectusDetail
 //        given(prospectusCache.get(eq("17"))).willReturn(prospectusInCache)
@@ -314,8 +313,8 @@ class NetworkProspectusRepositoryTest {
         given(
             apiItm.getProspectus(
                 eq(17),
-                eq("01309")
-            )
+                eq("01309"),
+            ),
         ).willReturn(Single.just(data.json.prospectusDetail))
         // Then
         repository.getProspectus(17, true, storeId = "01309")
@@ -334,8 +333,8 @@ class NetworkProspectusRepositoryTest {
         val prospectusInCache = data.domain.prospectusDetail.copy(
             listOf(
                 ProspectusPage(pageImageUrl = "page0.jpg", position = 0),
-                ProspectusPage(pageImageUrl = "page1.jpg", position = 1)
-            )
+                ProspectusPage(pageImageUrl = "page1.jpg", position = 1),
+            ),
         )
         given(prospectusCache.get(eq("17"))).willReturn(prospectusInCache)
 
@@ -381,8 +380,8 @@ class NetworkProspectusRepositoryTest {
                 any(),
                 any(),
                 any(),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(Single.just(response))
 
         // When
@@ -419,7 +418,7 @@ class NetworkProspectusRepositoryTest {
                     name = "Labeyrie",
                     productCount = null,
                     state = Query.FilterState.ENABLED,
-                    lastUpdateTimeStamp = 0
+                    lastUpdateTimeStamp = 0,
                 ),
                 Query.Filter(
                     id = "53",
@@ -427,9 +426,9 @@ class NetworkProspectusRepositoryTest {
                     name = "Saumon fumé",
                     productCount = null,
                     state = Query.FilterState.ENABLED,
-                    lastUpdateTimeStamp = 0
-                )
-            )
+                    lastUpdateTimeStamp = 0,
+                ),
+            ),
         )
         given(prospectusListCache.get(any())).willReturn(Data.Json().prospectusProductListResponseFFOn)
 
@@ -458,8 +457,8 @@ class NetworkProspectusRepositoryTest {
                 any(),
                 any(),
                 any(),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(Single.just(response))
 
         // When
@@ -491,8 +490,8 @@ class NetworkProspectusRepositoryTest {
                 any(),
                 any(),
                 any(),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(Single.error(IllegalStateException("Test error")))
         // When
         repository.getProspectusProductsAndFilters(
@@ -501,7 +500,7 @@ class NetworkProspectusRepositoryTest {
             "query1",
             listOf(1, 2),
             listOf("1", "2"),
-            storeId = "01309"
+            storeId = "01309",
         ).test() // Same key
         repository.getProspectusProductsAndFilters(
             1,
@@ -509,7 +508,7 @@ class NetworkProspectusRepositoryTest {
             "query1",
             listOf(1, 2),
             listOf("1", "2"),
-            storeId = "01309"
+            storeId = "01309",
         ).test() // Same key
         repository.getProspectusProductsAndFilters(
             1,
@@ -517,7 +516,7 @@ class NetworkProspectusRepositoryTest {
             "query2",
             listOf(1, 2),
             listOf("1", "2"),
-            storeId = "01309"
+            storeId = "01309",
         ).test()
         repository.getProspectusProductsAndFilters(
             1,
@@ -525,7 +524,7 @@ class NetworkProspectusRepositoryTest {
             "query1",
             listOf(1),
             listOf("1", "2"),
-            storeId = "01309"
+            storeId = "01309",
         ).test()
         repository.getProspectusProductsAndFilters(
             1,
@@ -533,7 +532,7 @@ class NetworkProspectusRepositoryTest {
             "query1",
             listOf(1, 2),
             listOf("1"),
-            storeId = "01309"
+            storeId = "01309",
         ).test()
         repository.getProspectusProductsAndFilters(
             2,
@@ -541,7 +540,7 @@ class NetworkProspectusRepositoryTest {
             "query1",
             listOf(1, 2),
             listOf("1", "2"),
-            storeId = "01309"
+            storeId = "01309",
         ).test()
 
         // Then
@@ -557,5 +556,5 @@ private fun List<ProspectusProductJson>.toResponse(): ProspectusProductListRespo
         marks = this.mapNotNull { it.brand }.distinct(),
         universes = this.map {
             ProspectusUniverseJson(it.universeId, it.universe ?: "")
-        }.distinct()
+        }.distinct(),
     )

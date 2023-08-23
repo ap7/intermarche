@@ -16,7 +16,7 @@ class DeliveryModeItemViewModel(
     val androidResources: AndroidResources,
     override val layout: Int = R.layout.delivery_mode_item_layout,
 
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
     var picto =
         if (mode.code == STORE_MKP_CODE_PDV_DELIVERY_MODE) {
@@ -31,7 +31,7 @@ class DeliveryModeItemViewModel(
     val freeDeliveryThresholdAmountFormatted = mode.freeDeliveryThresholdAmount?.let {
         PriceFormatter.format(
             locale = countryLocale,
-            price = it
+            price = it,
         ).toHtmlSpanned()
     } ?: ""
 
@@ -48,7 +48,7 @@ class DeliveryModeItemViewModel(
         mode.price?.let {
             PriceFormatter.format(
                 locale = countryLocale,
-                price = it
+                price = it,
             )
         }
     }

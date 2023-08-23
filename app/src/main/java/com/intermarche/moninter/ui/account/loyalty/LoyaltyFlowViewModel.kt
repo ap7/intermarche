@@ -24,7 +24,7 @@ import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LsCardFlow
 import com.intermarche.moninter.ui.account.signup.FullFormModel
 import com.intermarche.moninter.ui.tos.TosViewModel
 import io.reactivex.Observable
@@ -46,7 +46,7 @@ class LoyaltyFlowViewModel(
     val form: FullFormModel,
     val storesManager: UserStoresManager,
     private val loyaltyRepository: LoyaltyRepository,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : TosViewModel(termsOfServiceApi = termsOfServiceApi, urlEnvConfig = urlEnvConfig) {
 
     sealed class FlowType(open val withAccountCreation: Boolean) {
@@ -56,9 +56,9 @@ class LoyaltyFlowViewModel(
         data class LINKING(override val withAccountCreation: Boolean = false) :
             FlowType(withAccountCreation)
 
-        data class LS_CARD_FLOW(
+        data class LsCardFlow(
             override val withAccountCreation: Boolean = false,
-            var isActivationOnly: Boolean = false
+            var isActivationOnly: Boolean = false,
         ) : FlowType(withAccountCreation)
     }
 
@@ -120,7 +120,7 @@ class LoyaltyFlowViewModel(
                     form.storeId = it
                 },
                 {
-                }
+                },
             )
     }
 
@@ -165,7 +165,7 @@ class LoyaltyFlowViewModel(
                     isCreatingLoyaltyCard = false
                     attachCard = true
                 }
-                is LS_CARD_FLOW -> {
+                is LsCardFlow -> {
                     isCreatingLoyaltyCard = false
                     if (localFlowType.withAccountCreation) {
                         attachCard = true
@@ -214,12 +214,12 @@ class LoyaltyFlowViewModel(
                     listOf(
                         LoyaltyTosData(
                             code = code,
-                            version = version
-                        )
+                            version = version,
+                        ),
                     )
                 }
             } ?: emptyList()
-            if (flowType is LINKING || flowType is LS_CARD_FLOW) {
+            if (flowType is LINKING || flowType is LsCardFlow) {
                 linkLoyaltyCardToAccount(tos)
             } else {
                 createLoyaltyCardForAccount(tos)
@@ -245,7 +245,7 @@ class LoyaltyFlowViewModel(
             form.loyaltyCardNumber?.let { cardNumber ->
                 createLoyaltyCardUseCase.attachLoyaltyCard(
                     cardNumber = cardNumber,
-                    loyaltyTosData = tos
+                    loyaltyTosData = tos,
                 ).onSuccess {
                     userProfile.removeLoyaltyStore()
                     _singleEvent.emit(SingleEvent.AttachCardSuccess)
@@ -310,7 +310,7 @@ class LoyaltyFlowViewModel(
                         accountId = accountId,
                         firstName = account.firstName,
                         lastName = account.lastName,
-                        oldCartNumber = account.loyaltyCard?.cardNumber
+                        oldCartNumber = account.loyaltyCard?.cardNumber,
                     ).onSuccess {
                         userProfile.removeLoyaltyStore()
                         _singleEvent.emit(SingleEvent.DetachCardSuccess)
@@ -350,7 +350,10 @@ private infix fun <T> T?.orAccountValue(accountCurrentValue: T?): T? = when {
 }
 
 internal fun formToQuadruplet(form: FullFormModel) = LoyaltyIdentifiers(
-    form.loyaltyCardNumber!!, form.firstName!!, form.lastName!!, form.birthDate!!
+    form.loyaltyCardNumber!!,
+    form.firstName!!,
+    form.lastName!!,
+    form.birthDate!!,
 )
 
 class UserNotConnectedException : Throwable("User not connected.")

@@ -36,7 +36,7 @@ class OrderDetailViewModel(
     val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val localStorageDelegate: LocalStorageDelegate,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     private val _state = MutableLiveData<State<OrderPlaced>>()
@@ -100,7 +100,9 @@ class OrderDetailViewModel(
             .map {
                 if (it is StorePresent) {
                     it.store.eCommerceIsAvailable()
-                } else false
+                } else {
+                    false
+                }
             }
             .observeOn(ItmSchedulers.mainThread())
             .subscribeOn(ItmSchedulers.io())

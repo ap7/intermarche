@@ -17,7 +17,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.google.accompanist.swiperefresh.SwipeRefresh
 import com.google.accompanist.swiperefresh.rememberSwipeRefreshState
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.State as UiState
 import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
@@ -28,6 +27,7 @@ import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 import com.intermarche.moninter.ui.loading
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import com.intermarche.moninter.ui.State as UiState
 
 @Composable
 fun MkpSellerContactCompose(
@@ -36,10 +36,10 @@ fun MkpSellerContactCompose(
     errorContent: @Composable () -> Unit = {
         ErrorState(
             titleRef = R.string.order_mkp_contact_seller_error_message,
-            onClickPrimaryAction = { retry() }
+            onClickPrimaryAction = { retry() },
         )
     },
-    content: @Composable (UiMkpSellerScreen) -> Unit = {}
+    content: @Composable (UiMkpSellerScreen) -> Unit = {},
 ) {
     val uiData: State<UiState<UiMkpSellerScreen>> = uiStateFlow.collectAsStateWithLifecycle()
     MonInterTheme {
@@ -57,7 +57,7 @@ fun MkpSellerContactCompose(
 fun SellerContactContent(
     data: UiMkpSellerScreen,
     actionEventListener: (MkpSellerContactActionEvent) -> Unit,
-    onRefresh: () -> Unit
+    onRefresh: () -> Unit,
 ) {
     when {
         data.discussions.isEmpty() -> {
@@ -68,8 +68,8 @@ fun SellerContactContent(
             actionEventListener(
                 MkpSellerContactActionEvent.GoToMessageList(
                     threadId = discussionId,
-                    isRoot = true
-                )
+                    isRoot = true,
+                ),
             )
         }
         else -> {
@@ -78,11 +78,11 @@ fun SellerContactContent(
                 discussionClickListener = { discussionId ->
                     actionEventListener(
                         MkpSellerContactActionEvent.GoToMessageList(
-                            threadId = discussionId
-                        )
+                            threadId = discussionId,
+                        ),
                     )
                 },
-                onRefresh = onRefresh
+                onRefresh = onRefresh,
             )
         }
     }
@@ -92,22 +92,22 @@ fun SellerContactContent(
 fun DiscussionsListContent(
     uiData: UiMkpSellerScreen,
     discussionClickListener: (discussionId: String) -> Unit = {},
-    onRefresh: () -> Unit = {}
+    onRefresh: () -> Unit = {},
 ) {
     SwipeRefresh(
         state = rememberSwipeRefreshState(uiData.isRefreshing),
-        onRefresh = { onRefresh() }
+        onRefresh = { onRefresh() },
     ) {
         LazyColumn(
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
         ) {
             items(
                 items = uiData.discussions,
-                key = { it.id }
+                key = { it.id },
             ) { discussion ->
                 DiscussionItemCompose(
                     discussion = discussion,
-                    discussionClickListener = discussionClickListener
+                    discussionClickListener = discussionClickListener,
                 )
                 ItmDivider()
             }
@@ -118,7 +118,7 @@ fun DiscussionsListContent(
 @Composable
 fun DiscussionItemCompose(
     discussion: UiDiscussion,
-    discussionClickListener: (discussionId: String) -> Unit = {}
+    discussionClickListener: (discussionId: String) -> Unit = {},
 ) {
     Column(
         modifier = Modifier
@@ -126,14 +126,14 @@ fun DiscussionItemCompose(
             .clickable {
                 discussionClickListener(discussion.id)
             }
-            .padding(16.dp)
+            .padding(16.dp),
     ) {
         TextContentMB(labelString = discussion.subject, color = ItmColors.defaultTextColor)
         TextContentSR(
             labelString =
             stringResource(R.string.order_mkp_contact_seller_discussion_date_prefix) +
                 " ${discussion.lastModificationDate}",
-            color = ItmColors.defaultTextColor
+            color = ItmColors.defaultTextColor,
         )
     }
 }
@@ -153,8 +153,8 @@ fun PreviewDiscussionItemCompose() {
                 id = "id",
                 subject = "Title Preview",
                 messages = emptyList(),
-                lastModificationDate = "23/02/2022"
-            )
+                lastModificationDate = "23/02/2022",
+            ),
         )
     }
 }
@@ -172,10 +172,10 @@ fun PreviewDiscussionListContentCompose() {
                         it.toString(),
                         "Sender",
                         "23/02/2022",
-                        "Message num $it"
-                    )
+                        "Message num $it",
+                    ),
                 ),
-                lastModificationDate = "23/02/2022"
+                lastModificationDate = "23/02/2022",
             )
         }.let {
             DiscussionsListContent(UiMkpSellerScreen(isRefreshing = false, discussions = it))

@@ -8,7 +8,7 @@ import com.intermarche.moninter.domain.store.Store
 
 class OwnBagsItemViewModel(
     private val accessMode: Store.AccessMode,
-    private val ownBagsChoiceUseCase: OwnBagsChoiceUseCase
+    private val ownBagsChoiceUseCase: OwnBagsChoiceUseCase,
 ) : BaseObservable() {
 
     val visible get() = ownBagsChoiceUseCase.userCanChangeChoice(accessMode)

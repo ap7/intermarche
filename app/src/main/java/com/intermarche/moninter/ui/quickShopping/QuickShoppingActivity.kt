@@ -62,7 +62,7 @@ class QuickShoppingActivity :
                 viewModel,
                 listenerQuickShopping,
                 listenerCellActions,
-                listenerTracking
+                listenerTracking,
             )
         }
         viewModel.getLastOrderProducts()
@@ -73,7 +73,7 @@ class QuickShoppingActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?
+        auctionId: String?,
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
     }
@@ -86,7 +86,7 @@ class QuickShoppingActivity :
             QuickShoppingActions.CreateShoppingList -> {
                 ShoppingListEditTextDialogFragment.newInstance(
                     fragmentManager = supportFragmentManager,
-                    popupContext = ShoppingListEditTextDialogFragment.PopupContext.CREATE_LIST
+                    popupContext = ShoppingListEditTextDialogFragment.PopupContext.CREATE_LIST,
                 )
             }
             is QuickShoppingActions.SeeShoppingListDetail -> {
@@ -96,8 +96,8 @@ class QuickShoppingActivity :
                             this,
                             shoppingListItem.listId,
                             shoppingListItem.libelle,
-                            shoppingListItem.nbProduct
-                        )
+                            shoppingListItem.nbProduct,
+                        ),
                     )
                 }
             }
@@ -113,7 +113,7 @@ class QuickShoppingActivity :
 
     private val listenerCellActions: (
         actions: CellProductActions,
-        cellProductModel: CellProductModel
+        cellProductModel: CellProductModel,
     ) -> Unit =
         { action, cellProductModel ->
             when (action) {
@@ -122,10 +122,12 @@ class QuickShoppingActivity :
                         ProductDetailsActivity.createIntent(
                             this,
                             cellProductModel.product,
-                            null, null,
-                            null, null,
-                            ""
-                        )
+                            null,
+                            null,
+                            null,
+                            null,
+                            "",
+                        ),
                     )
                 }
                 CellProductActions.SHOPPING_LIST -> {
@@ -137,7 +139,7 @@ class QuickShoppingActivity :
                         tagManager = tagManager,
                         action = { quantity ->
                             viewModel.updateItemQuantity(cellProductModel.product, quantity)
-                        }
+                        },
                     )
                 }
                 CellProductActions.ADD_CART_QUANTITY -> {
@@ -145,7 +147,7 @@ class QuickShoppingActivity :
                         activity = this@QuickShoppingActivity,
                         product = cellProductModel.product,
                         quantityIncrementCount = cellProductModel.quantity,
-                        offerId = null
+                        offerId = null,
                     )
                 }
                 CellProductActions.ALTERNATIVES -> {
@@ -154,8 +156,8 @@ class QuickShoppingActivity :
                             this@QuickShoppingActivity,
                             cellProductModel.product,
                             false,
-                            null
-                        )
+                            null,
+                        ),
                     )
                 }
                 else -> {
@@ -165,11 +167,11 @@ class QuickShoppingActivity :
         }
 
     private val listenerTracking: (
-        tracking: String
+        tracking: String,
     ) -> Unit = {
         tagManager.tagEvent(
             getString(R.string.interaction_shopping_minute_sections),
-            it
+            it,
         )
     }
 
@@ -178,7 +180,7 @@ class QuickShoppingActivity :
         message: String,
         positiveText: Int,
         negativeAction: Boolean = true,
-        positiveAction: () -> Unit = { viewModel.addAllProductsToCart() }
+        positiveAction: () -> Unit = { viewModel.addAllProductsToCart() },
     ) {
         dialog = showAlertDialog {
             setTitle(title)
@@ -203,14 +205,14 @@ class QuickShoppingActivity :
                     R.string.information,
                     getString(R.string.add_all_items_popup_no_products),
                     R.string.ok,
-                    false
+                    false,
                 ) { }
             }
             is QuickShoppingAddAllCases.NoneAvailable -> {
                 showAddDialog(
                     R.string.add_all_items_popup_title,
                     getString(R.string.add_all_items_popup_value_only_unavailable_products),
-                    positiveWording
+                    positiveWording,
                 )
             }
             is QuickShoppingAddAllCases.SomeAvailable, is QuickShoppingAddAllCases.AllAvailable -> {
@@ -224,8 +226,8 @@ class QuickShoppingActivity :
                     PriceFormatter.format(
                         locale = countryLocale,
                         currency = Currency.getInstance("EUR"),
-                        price = viewModel.lastOrderDataHolder.filteredAvailableProductsPrice
-                    )
+                        price = viewModel.lastOrderDataHolder.filteredAvailableProductsPrice,
+                    ),
                 )
                 showAddDialog(R.string.add_all_items_popup_title, wording, positiveWording)
             }
@@ -238,7 +240,7 @@ class QuickShoppingActivity :
     }
 
     override fun onSuccessfulListOperation(
-        popupContext: ShoppingListEditTextDialogFragment.PopupContext
+        popupContext: ShoppingListEditTextDialogFragment.PopupContext,
     ) {
         viewModel.getShoppingLists()
     }

@@ -14,7 +14,7 @@ class MergeCartsOnAuthUseCase(
     private val serverCartsRepository: ServerCartsRepository,
     private val userStoreManager: UserStoresManager,
     private val onlinePreferences: OnlinePreferences,
-    private val cartsSyncerJobsRepository: CartsSyncerJobsRepository
+    private val cartsSyncerJobsRepository: CartsSyncerJobsRepository,
 ) {
     enum class MergeOptions { FUSION, KEEP_LOCAL, KEEP_REMOTE }
 
@@ -42,7 +42,7 @@ class MergeCartsOnAuthUseCase(
         val anonymousCartsAmount: Double,
         val anonymousCartsItemsCount: Int,
         val connectedCartsAmount: Double,
-        val connectedCartsItemsCount: Int
+        val connectedCartsItemsCount: Int,
     )
 
     suspend fun shouldAskForMergeChoice(): MergeCartsInfos? {
@@ -62,7 +62,7 @@ class MergeCartsOnAuthUseCase(
                 anonymousCartsAmount = anonymousCartsAmount,
                 anonymousCartsItemsCount = shoppingCartRepository.getTotalItems(),
                 connectedCartsAmount = connectedCarts.amount,
-                connectedCartsItemsCount = connectedCarts.itemsCount
+                connectedCartsItemsCount = connectedCarts.itemsCount,
             )
         }
     }
@@ -77,7 +77,7 @@ class MergeCartsOnAuthUseCase(
                 storeId = store.id,
                 rcId = rcId,
                 anonymousCartId = shoppingCartRepository.anonymousCartId,
-                cartSnapshot = cartSnapshot
+                cartSnapshot = cartSnapshot,
             ).getOrNull()
         }.getOrNull()
     }
@@ -87,7 +87,7 @@ class MergeCartsOnAuthUseCase(
             validatedItems = emptyList(),
             synchronizedItems = carts,
             cartId = carts.cartId,
-            anonymousCartId = null
+            anonymousCartId = null,
         )
     }
 
@@ -123,13 +123,13 @@ class MergeCartsOnAuthUseCase(
                 storeId = store.id,
                 rcId = rcId,
                 anonymousCartId = anonymousCartId,
-                keepAuthenticatedCarts = keepAuthenticatedCarts
+                keepAuthenticatedCarts = keepAuthenticatedCarts,
             ).map {
                 shoppingCartRepository.updateCartsSnapshot(
                     validatedItems = emptyList(),
                     synchronizedItems = it,
                     cartId = it.cartId,
-                    anonymousCartId = null
+                    anonymousCartId = null,
                 )
             }
         }

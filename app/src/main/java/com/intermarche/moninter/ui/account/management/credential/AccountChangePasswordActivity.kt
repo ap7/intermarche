@@ -55,10 +55,10 @@ class AccountChangePasswordActivity :
 
     private val modifyPasswordButton by bindView<LoadingButton>(R.id.account_credentials_password_submit)
     private val currentPasswordLayout by bindView<FormTextInputLayout>(
-        R.id.account_credentials_current_password_input_layout
+        R.id.account_credentials_current_password_input_layout,
     )
     private val newPasswordParentLayout by bindView<FormPasswordLayout>(
-        R.id.account_credentials_new_password_parent_layout
+        R.id.account_credentials_new_password_parent_layout,
     )
     private val newPasswordLayout by bindView<TextInputLayout>(R.id.password_input_layout)
     private val scrollView by bindView<ScrollView>(R.id.account_credential_modify_password_scrollview)
@@ -96,7 +96,8 @@ class AccountChangePasswordActivity :
 
     private val passwordTextWatcher: (s: CharSequence?, start: Int, before: Int, count: Int) ->
     Unit by lazy {
-        { s: CharSequence?, _: Int, _: Int, _: Int ->
+        {
+                s: CharSequence?, _: Int, _: Int, _: Int ->
             currentPasswordLayout.editText?.setImeOption(EditorInfo.IME_ACTION_DONE)
             newPasswordLayout.editText?.setImeOption(EditorInfo.IME_ACTION_DONE)
             s.takeUnless { it.isNullOrBlank() }?.let {
@@ -131,7 +132,7 @@ class AccountChangePasswordActivity :
                             return@OnEditorActionListener true
                         }
                         false
-                    }
+                    },
                 )
             }
         }
@@ -151,14 +152,14 @@ class AccountChangePasswordActivity :
                         return@OnEditorActionListener true
                     }
                     false
-                }
+                },
             )
             setOnFocusChangeListener { _, hasFocus ->
                 if (hasFocus) {
                     Handler(mainLooper).postDelayed({
                         scrollView.smoothScrollTo(
                             0,
-                            obligatoryFieldsTextView.bottom + MIN_SCROLL_OVERFLOW
+                            obligatoryFieldsTextView.bottom + MIN_SCROLL_OVERFLOW,
                         )
                     }, SCROLL_THROTTLE_TIME)
                 }
@@ -180,7 +181,7 @@ class AccountChangePasswordActivity :
                     clearPasswordInputs()
                     displaySnackbar(
                         messageRes = R.string.account_credentials_password_success,
-                        duration = Snackbar.LENGTH_LONG
+                        duration = Snackbar.LENGTH_LONG,
                     )
                     setResult(Activity.RESULT_OK)
                     showAutoFillConfirmation()
@@ -193,8 +194,8 @@ class AccountChangePasswordActivity :
                             else -> setMessage(
                                 throwable.toCommonErrorString(
                                     resources,
-                                    true
-                                )
+                                    true,
+                                ),
                             )
                         }
                         setPositiveButton(getString(R.string.ok)) { dialog, _ -> dialog.dismiss() }
@@ -215,7 +216,7 @@ class AccountChangePasswordActivity :
     private fun tagPasswordChangeStatus(isSuccess: Boolean) {
         tagManager.tagEvent(
             getString(R.string.interaction_change_password),
-            getString(if (isSuccess) R.string.interaction_success else R.string.interaction_error)
+            getString(if (isSuccess) R.string.interaction_success else R.string.interaction_error),
         )
     }
 }

@@ -31,5 +31,5 @@ private val campaignResponse = GameCampaignResponseJson(
         "6500 euros à gager",
         "Allez les bleus",
         "tentez votre chance",
-    )
+    ),
 )

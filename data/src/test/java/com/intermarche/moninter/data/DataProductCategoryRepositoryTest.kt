@@ -34,17 +34,17 @@ class DataProductCategoryRepositoryTest {
             networkRepository.getCategories(
                 any(),
                 any(),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(
             Single.create { emitter ->
                 emitter.onSuccess(
                     RawProductCategories(
                         "",
-                        listOf()
-                    )
+                        listOf(),
+                    ),
                 )
-            }
+            },
         )
         given(localRepository.getLastHash()).willReturn("")
         // Then
@@ -59,8 +59,8 @@ class DataProductCategoryRepositoryTest {
         // Given
         given(networkRepository.getCategories(any(), any(), any())).willReturn(
             Single.error(
-                Exception()
-            )
+                Exception(),
+            ),
         )
         // Then
         repository.refresh("")
@@ -76,8 +76,8 @@ class DataProductCategoryRepositoryTest {
             networkRepository.getCategories(
                 any(),
                 any(),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(Single.create { emitter -> emitter.onSuccess(mock()) })
         given(localRepository.saveCategories(any(), any())).willThrow(Exception())
         // Then

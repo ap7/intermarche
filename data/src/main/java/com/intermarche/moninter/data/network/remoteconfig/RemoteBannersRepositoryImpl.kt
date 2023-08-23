@@ -14,7 +14,7 @@ import org.threeten.bp.LocalDate
 
 class RemoteBannersRepositoryImpl(
     private val remoteConfigContract: RemoteConfigContract,
-    private val gson: Gson
+    private val gson: Gson,
 ) : RemoteBannersRepository {
 
     override fun getBanners(): Single<List<Banner>> {
@@ -22,7 +22,7 @@ class RemoteBannersRepositoryImpl(
             .map { jsonStr ->
                 gson.fromJson<List<BannerJson>>(
                     jsonStr,
-                    object : TypeToken<List<BannerJson>>() {}.type
+                    object : TypeToken<List<BannerJson>>() {}.type,
                 )
                     .mapNotNull { it.toDomain() }
             }.firstOrError()
@@ -41,7 +41,7 @@ data class BannerJson(
     @SerializedName("url") val url: String?,
     @SerializedName("target") val target: String?,
     @SerializedName("startDate") val startDate: LocalDate?,
-    @SerializedName("endDate") val endDate: LocalDate?
+    @SerializedName("endDate") val endDate: LocalDate?,
 ) {
     fun toDomain(): Banner? {
         return if (id != null && screen != null && url != null) {
@@ -51,7 +51,7 @@ data class BannerJson(
                 url = url,
                 target = target,
                 startDate = startDate,
-                endDate = endDate
+                endDate = endDate,
             )
         } else {
             null

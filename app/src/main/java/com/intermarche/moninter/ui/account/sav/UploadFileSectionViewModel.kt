@@ -6,7 +6,7 @@ import com.intermarche.moninter.R
 
 class UploadFileSectionViewModel(
     var onCancelFileCLick: (() -> Unit),
-    var onUploadFileClick: (() -> Unit)
+    var onUploadFileClick: (() -> Unit),
 ) {
 
     var isFileUploaded = ObservableBoolean(false)

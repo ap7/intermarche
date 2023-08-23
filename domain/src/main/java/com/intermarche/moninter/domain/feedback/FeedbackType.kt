@@ -16,5 +16,5 @@ enum class FeedbackType {
     NO_ADD_TO_CART,
     FILTERS,
     APP_LAUNCH,
-    ORDER
+    ORDER,
 }

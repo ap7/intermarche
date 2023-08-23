@@ -14,12 +14,12 @@ import com.intermarche.moninter.ui.order.itm.getStoreLabel
 import com.intermarche.moninter.ui.order.itm.toPaymentLabel
 import com.intermarche.moninter.ui.order.itm.toPickUpDateTimeLabel
 import com.intermarche.moninter.ui.order.itm.toUiOrderInformations
-import java.util.Locale
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -46,8 +46,8 @@ class UiOrderDetailsRecapTest {
             store = data.domain.store.copy(
                 tradeName = "Intermarché",
                 model = "Express",
-                city = "Paris"
-            )
+                city = "Paris",
+            ),
         )
         // then
         Truth.assertThat(order.getStoreLabel(resources)).isEqualTo("Express Paris")

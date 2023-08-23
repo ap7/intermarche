@@ -31,7 +31,7 @@ import javax.inject.Inject
 
 class FavouriteShoppingListsActivity :
     BaseActivity(
-        R.layout.favourite_shopping_lists_activity
+        R.layout.favourite_shopping_lists_activity,
     ),
     FavouriteListsViewModelCallback,
     GeneralFormDialogFragmentListener {
@@ -42,7 +42,7 @@ class FavouriteShoppingListsActivity :
     private lateinit var favouriteListsViewModel: FavouriteListsViewModel
 
     val bindings by bind<com.intermarche.moninter.databinding.FavouriteShoppingListsActivityBinding>(
-        R.id.shopping_list_layout
+        R.id.shopping_list_layout,
     )
 
     private var alertDialog: AlertDialog? = null
@@ -60,8 +60,8 @@ class FavouriteShoppingListsActivity :
                 },
                 onRightSwipe = {
                     renameShoppingList(it)
-                }
-            )
+                },
+            ),
         )
     }
 
@@ -101,15 +101,19 @@ class FavouriteShoppingListsActivity :
     override fun onListItemClick(shoppingListItem: ShoppingListItem) {
         goTo(
             FavouriteShoppingListDetailsActivity.createIntent(
-                this, shoppingListItem.listId, shoppingListItem.libelle, shoppingListItem.nbProduct
-            )
+                this,
+                shoppingListItem.listId,
+                shoppingListItem.libelle,
+                shoppingListItem.nbProduct,
+            ),
         )
     }
 
     override fun onCreateListClick() {
         notifyAdapter()
         ShoppingListEditTextDialogFragment.newInstance(
-            fragmentManager = supportFragmentManager, popupContext = PopupContext.CREATE_LIST
+            fragmentManager = supportFragmentManager,
+            popupContext = PopupContext.CREATE_LIST,
         )
     }
 
@@ -117,14 +121,17 @@ class FavouriteShoppingListsActivity :
         if (popupContext == CREATE_LIST) {
             tagManager.tagEvent(
                 appellant = getString(R.string.interaction_create_shopping_list),
-                eventLabel = getString(R.string.event_label_succes)
+                eventLabel = getString(R.string.event_label_succes),
             )
         }
         displaySnackbar(
             view = bindings.shoppingListLayout,
-            messageRes = if (popupContext == CREATE_LIST) R.string.add_shopping_list_snackbar_success
-            else R.string.rename_shopping_list_snackbar_success,
-            duration = Snackbar.LENGTH_LONG
+            messageRes = if (popupContext == CREATE_LIST) {
+                R.string.add_shopping_list_snackbar_success
+            } else {
+                R.string.rename_shopping_list_snackbar_success
+            },
+            duration = Snackbar.LENGTH_LONG,
         )
         favouriteListsViewModel.reloadLists()
     }
@@ -133,7 +140,7 @@ class FavouriteShoppingListsActivity :
         ShoppingListEditTextDialogFragment.newInstance(
             fragmentManager = supportFragmentManager,
             popupContext = RENAME_LIST,
-            listId = (favouriteListsViewModel.shoppingList[adapterPosition] as FavouriteListItemViewModel).item.listId
+            listId = (favouriteListsViewModel.shoppingList[adapterPosition] as FavouriteListItemViewModel).item.listId,
         )
     }
 
@@ -144,7 +151,7 @@ class FavouriteShoppingListsActivity :
             setOnDismissListener(
                 DialogInterface.OnDismissListener {
                     notifyAdapter()
-                }
+                },
             )
             setPositiveButton(R.string.delete) { dialog, _ ->
                 dialog.dismiss()
@@ -164,7 +171,7 @@ class FavouriteShoppingListsActivity :
             messageString = it.toCommonErrorString(resources),
             actionLabelRes = R.string.retry,
             snackbarType = ERROR,
-            duration = Snackbar.LENGTH_LONG
+            duration = Snackbar.LENGTH_LONG,
         ) { favouriteListsViewModel.deleteShoppingList(listIdToDelete) }
     }
 
@@ -180,7 +187,7 @@ class FavouriteShoppingListsActivity :
         displaySnackbar(
             view = bindings.shoppingListLayout,
             messageRes = R.string.delete_shopping_list_snackbar_success,
-            duration = Snackbar.LENGTH_LONG
+            duration = Snackbar.LENGTH_LONG,
         )
     }
 

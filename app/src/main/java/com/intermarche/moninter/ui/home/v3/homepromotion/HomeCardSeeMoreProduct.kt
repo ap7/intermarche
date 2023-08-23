@@ -12,18 +12,22 @@ import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 @Composable
 fun HomeShopCardSeeMoreProduct(
     shopId: String,
-    onSeeMoreProductClick: (String) -> Unit
+    onSeeMoreProductClick: (String) -> Unit,
 ) {
     SliderSeeMoreProductBloc(
         modifier = Modifier
             .width(SHOP_CARD_WIDTH)
             .then(
-                if (!CellProductRenderChooser.isProductCellRedesignEnabled) Modifier.height(
-                    SHOP_CARD_HEIGHT
-                ) else Modifier.defaultMinSize(
-                    minHeight = SHOP_CARD_HEIGHT
-                )
-            )
+                if (!CellProductRenderChooser.isProductCellRedesignEnabled) {
+                    Modifier.height(
+                        SHOP_CARD_HEIGHT,
+                    )
+                } else {
+                    Modifier.defaultMinSize(
+                        minHeight = SHOP_CARD_HEIGHT,
+                    )
+                },
+            ),
     ) {
         onSeeMoreProductClick(shopId)
     }
@@ -34,6 +38,6 @@ fun HomeShopCardSeeMoreProduct(
 @Composable
 fun CardSeeMoreProductPreview() {
     HomeShopCardSeeMoreProduct(
-        shopId = "1332"
+        shopId = "1332",
     ) {}
 }

@@ -26,7 +26,7 @@ class ProductShelvesViewModelFactory(
 ) {
     fun supply(parentCategory: ProductCategory) = ProductShelvesViewModel(
         repository = repository,
-        parentCategory = parentCategory
+        parentCategory = parentCategory,
     )
 }
 
@@ -34,7 +34,7 @@ class ProductShelvesViewModel(
     private val repository: ProductCategoryRepository,
     parentCategory: ProductCategory,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<State<ShelvesUiData>>(State.Loading())
@@ -61,8 +61,8 @@ class ProductShelvesViewModel(
                             data = ShelvesUiData(
                                 categories = categories,
                                 navigationTiles = navigationTiles,
-                                showShelfAlcohol = isShelveAlcoholVisible
-                            )
+                                showShelfAlcohol = isShelveAlcoholVisible,
+                            ),
                         )
                     }
                 }.flowOn(backgroundDispatcher).launchIn(viewModelScope)

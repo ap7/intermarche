@@ -82,7 +82,7 @@ class BenefitTest {
         // Given
         val product = data.puProduct.copy(
             initialPrice = 10.0,
-            benefits = listOf(data.amountLoyaltyCardBenefit)
+            benefits = listOf(data.amountLoyaltyCardBenefit),
         )
         // Then
         Truth.assertThat(product.price).isEqualTo(product.initialPrice)
@@ -93,7 +93,7 @@ class BenefitTest {
         // Given
         val product = data.puProduct.copy(
             initialPrice = 10.0,
-            benefits = listOf()
+            benefits = listOf(),
         )
         // Then
         Truth.assertThat(product.price).isEqualTo(product.initialPrice)
@@ -105,7 +105,7 @@ class BenefitTest {
         val discount = 2.0
         val product = data.puProduct.copy(
             initialPrice = 10.0,
-            benefits = listOf(data.amountImmediateReduction.copy(amount = discount))
+            benefits = listOf(data.amountImmediateReduction.copy(amount = discount)),
         )
         // Then
         Truth.assertThat(product.price).isEqualTo(product.initialPrice - discount)
@@ -125,7 +125,7 @@ class BenefitTest {
         val discount = 2.0
         val product = data.puProduct.copy(
             initialPrice = 10.0,
-            benefits = listOf(data.amountBundleDiscount.copy(amount = discount))
+            benefits = listOf(data.amountBundleDiscount.copy(amount = discount)),
         )
         // Then
         Truth.assertThat(product.price).isEqualTo(product.initialPrice)
@@ -155,7 +155,7 @@ class BenefitTest {
             data.percentageImmediateReduction,
             data.amountBundleDiscount,
             data.percentageBundleDiscount,
-            data.unitBundleDiscount
+            data.unitBundleDiscount,
         )
         // Then
         benefits.forEach { Truth.assertThat(it.isDiscount).isTrue() }
@@ -167,7 +167,7 @@ class BenefitTest {
         val benefits = listOf(
             data.amountLoyaltyCardBenefit,
             data.amountLoyaltyCardBenefit,
-            data.prospectusBenefit
+            data.prospectusBenefit,
         )
         // Then
         benefits.forEach { Truth.assertThat(it.isDiscount).isFalse() }
@@ -178,7 +178,7 @@ class BenefitTest {
         // Given
         val discounts = listOf(
             data.amountImmediateReduction,
-            data.percentageImmediateReduction
+            data.percentageImmediateReduction,
         )
         // Then
         discounts.forEach { Truth.assertThat(it.unitAmount).isNotNull() }
@@ -190,7 +190,7 @@ class BenefitTest {
         val discounts = listOf(
             data.amountBundleDiscount,
             data.percentageBundleDiscount,
-            data.unitBundleDiscount
+            data.unitBundleDiscount,
         )
         // Then
         discounts.forEach { Truth.assertThat(it.unitAmount).isNull() }
@@ -214,7 +214,7 @@ class BenefitTest {
         val expected = 12.0
         val discount = data.percentageBundleDiscount.copy(
             amount = 12.0,
-            bundleSize = 3
+            bundleSize = 3,
         )
         val productCount = 3
         // When
@@ -229,7 +229,7 @@ class BenefitTest {
         val expected = 36.0
         val discount = data.percentageBundleDiscount.copy(
             amount = 12.0,
-            bundleSize = 3
+            bundleSize = 3,
         )
         val productCount = 24
         // When
@@ -244,7 +244,7 @@ class BenefitTest {
         val expected = 12.0
         val discount = data.percentageBundleDiscount.copy(
             amount = 12.0,
-            bundleSize = 3
+            bundleSize = 3,
         )
         val productCount = 4
         // When
@@ -281,7 +281,7 @@ class BenefitTest {
         val expected = 48
         val benefit = data.amountBundleDiscount.copy(
             maxAllowedCount = 12,
-            bundleSize = 4
+            bundleSize = 4,
         )
         // When
         val maxAllowedProductCount = benefit.maxAllowedProductCount
@@ -295,5 +295,5 @@ class TestBenefit(
     override val flashSale: FlashSale? = null,
     override val expirationDate: ZonedDateTime? = null,
     override val notOutOfDate: Boolean? = null,
-    override val startDate: ZonedDateTime? = null
+    override val startDate: ZonedDateTime? = null,
 ) : Benefit

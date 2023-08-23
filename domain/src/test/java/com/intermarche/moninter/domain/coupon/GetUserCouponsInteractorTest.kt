@@ -56,7 +56,10 @@ class GetUserCouponsInteractorTest {
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("accountId"))
 
         val coupons = StoreCoupons(
-            "storeId", "storeName", "cityName", "vocation",
+            "storeId",
+            "storeName",
+            "cityName",
+            "vocation",
             listOf(
                 Coupon(
                     123,
@@ -70,10 +73,10 @@ class GetUserCouponsInteractorTest {
                     "motive",
                     ACTIVE,
                     COMMERCIAL_GESTURE,
-                    emptyList()
-                )
+                    emptyList(),
+                ),
             ),
-            now().plusDays(1)
+            now().plusDays(1),
         )
         given(couponRepository.getCoupons(eq("accountId"))).willReturn(Single.just(listOf(coupons)))
 

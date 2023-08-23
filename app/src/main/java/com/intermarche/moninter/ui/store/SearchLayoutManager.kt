@@ -25,7 +25,7 @@ class SearchLayoutManager(private val rootView: View, private val searchView: Se
             null,
             from,
             to,
-            CursorAdapter.FLAG_REGISTER_CONTENT_OBSERVER
+            CursorAdapter.FLAG_REGISTER_CONTENT_OBSERVER,
         )
     }
 
@@ -42,7 +42,7 @@ class SearchLayoutManager(private val rootView: View, private val searchView: Se
                 val query = cursor.use {
                     PlaceQuery(
                         id = it.getString(it.getColumnIndex("id")),
-                        fullText = it.getString(it.getColumnIndex("fullText"))
+                        fullText = it.getString(it.getColumnIndex("fullText")),
                     )
                 }
                 setQuery(query.fullText)
@@ -55,7 +55,7 @@ class SearchLayoutManager(private val rootView: View, private val searchView: Se
         searchView.setOnQueryTextFocusChangeListener { v, hasFocus ->
             onFocusChangeListener?.onFocusChange(
                 v,
-                hasFocus
+                hasFocus,
             )
         }
         searchView.setOnQueryTextListener(object : OnQueryTextListener {
@@ -64,7 +64,7 @@ class SearchLayoutManager(private val rootView: View, private val searchView: Se
                 val query = (suggestionsAdapter.getItem(0) as Cursor).let {
                     PlaceQuery(
                         id = it.getString(it.getColumnIndex("id")),
-                        fullText = it.getString(it.getColumnIndex("fullText"))
+                        fullText = it.getString(it.getColumnIndex("fullText")),
                     )
                 }
 
@@ -84,8 +84,8 @@ class SearchLayoutManager(private val rootView: View, private val searchView: Se
                     arrayOf(
                         index,
                         placeId,
-                        fullText
-                    )
+                        fullText,
+                    ),
                 )
             }
         }
@@ -96,7 +96,7 @@ class SearchLayoutManager(private val rootView: View, private val searchView: Se
         searchView.windowToken?.let {
             rootView.context.inputMethodManager.hideSoftInputFromWindow(
                 it,
-                0
+                0,
             )
         }
         searchView.clearFocus()

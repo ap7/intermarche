@@ -19,7 +19,7 @@ val deliveriesFixtures = Deliveries(
     ),
     mkpDeliveries = null,
     conflict = null,
-    synchronizeDateTime = ZonedDateTime.now(ZoneId.of("Europe/Paris"))
+    synchronizeDateTime = ZonedDateTime.now(ZoneId.of("Europe/Paris")),
 )
 
 fun Deliveries.setDeliveryMethodFixture(deliveryMethod: DeliveryMethod): Deliveries {
@@ -34,8 +34,8 @@ fun Deliveries.setItmAmountFixture(amount: Double): Deliveries {
     return itmDeliveryMethods?.cart?.let { cart ->
         copy(
             itmDeliveryMethods = itmDeliveryMethods?.copy(
-                cart = cart.copy(amount = amount)
-            )
+                cart = cart.copy(amount = amount),
+            ),
         )
     } ?: this
 }

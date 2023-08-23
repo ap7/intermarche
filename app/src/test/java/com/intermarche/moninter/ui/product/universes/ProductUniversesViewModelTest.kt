@@ -6,7 +6,7 @@ import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import app.cash.turbine.test
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_TYPE
+import com.intermarche.moninter.domain.dynamicui.DynamicUiType
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult
@@ -17,8 +17,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
-import com.intermarche.moninter.ui.product.Data as productData
-import com.intermarche.moninter.ui.store.Data as storeData
 import com.intermarche.moninter.ui.store.shop.store
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
@@ -40,6 +38,8 @@ import org.mockito.Mock
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import com.intermarche.moninter.ui.product.Data as productData
+import com.intermarche.moninter.ui.store.Data as storeData
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
@@ -79,8 +79,8 @@ class ProductUniversesViewModelTest {
         given(
             dynamicUiUseCase.getCategoryDynamicUi(
                 "2",
-                DYNAMIC_UI_TYPE.RAYON
-            )
+                DynamicUiType.RAYON,
+            ),
         ).willReturn(Single.just(empty()))
         viewModel = ProductUniversesViewModel(useCase, dynamicUiUseCase)
     }
@@ -91,16 +91,16 @@ class ProductUniversesViewModelTest {
             given(
                 mockPref.getBoolean(
                     eq(FeatureFlippingConfig.getSplitedUniversId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn(true)
             val observable: Observable<GetUniversesUseCaseResult> =
                 Observable.just(
                     GetUniversesUseCaseResult.SuccessResult(
                         null,
                         listOf(category),
-                        false
-                    )
+                        false,
+                    ),
                 )
             given(useCase.execute(eq(false))).willReturn(observable)
             viewModel.observeCategories()
@@ -121,16 +121,16 @@ class ProductUniversesViewModelTest {
             given(
                 mockPref.getBoolean(
                     eq(FeatureFlippingConfig.getSplitedUniversId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn(true)
             val single: Observable<GetUniversesUseCaseResult> =
                 Observable.just(
                     GetUniversesUseCaseResult.SuccessResult(
                         null,
                         listOf(category),
-                        false
-                    )
+                        false,
+                    ),
                 )
             given(useCase.execute(eq(false))).willReturn(single)
             viewModel.observeCategories()
@@ -151,16 +151,16 @@ class ProductUniversesViewModelTest {
             given(
                 mockPref.getBoolean(
                     eq(FeatureFlippingConfig.getSplitedUniversId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn(false)
             val single: Observable<GetUniversesUseCaseResult> =
                 Observable.just(
                     GetUniversesUseCaseResult.SuccessResult(
                         null,
                         listOf(category),
-                        false
-                    )
+                        false,
+                    ),
                 )
             given(useCase.execute(eq(false))).willReturn(single)
             viewModel.observeCategories()
@@ -181,14 +181,14 @@ class ProductUniversesViewModelTest {
             given(
                 dynamicUiUseCase.getCategoryDynamicUi(
                     any(),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn(Single.just(empty()))
             given(
                 mockPref.getBoolean(
                     eq(FeatureFlippingConfig.getSplitedUniversId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn(true)
             val observable: Observable<GetUniversesUseCaseResult> =
                 Observable.just(
@@ -203,8 +203,8 @@ class ProductUniversesViewModelTest {
                             category.copy(6, "test6"),
                             category.copy(7, "test7"),
                         ),
-                        false
-                    )
+                        false,
+                    ),
                 )
             given(useCase.execute(eq(false))).willReturn(observable)
             viewModel.observeCategories()
@@ -212,14 +212,14 @@ class ProductUniversesViewModelTest {
             viewModel.state.filterNot { it is UniversesListViewState.Init }.test {
                 val result = awaitItem() as UniversesListViewState.SplitListState
                 Truth.assertThat(
-                    result.map.get(UniversesItemType.Unmissable)?.map { it.name }
+                    result.map.get(UniversesItemType.Unmissable)?.map { it.name },
                 ).isEqualTo(
-                    listOf("test1", "test2", "test3", "test4")
+                    listOf("test1", "test2", "test3", "test4"),
                 )
                 Truth.assertThat(
-                    result.map.get(UniversesItemType.Universes)?.map { it.name }
+                    result.map.get(UniversesItemType.Universes)?.map { it.name },
                 ).isEqualTo(
-                    listOf("test5", "test6", "test7")
+                    listOf("test5", "test6", "test7"),
                 )
                 Truth.assertThat(result.isLoading).isFalse()
             }
@@ -232,14 +232,14 @@ class ProductUniversesViewModelTest {
             given(
                 dynamicUiUseCase.getCategoryDynamicUi(
                     any(),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn(Single.just(empty()))
             given(
                 mockPref.getBoolean(
                     eq(FeatureFlippingConfig.getSplitedUniversId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn(false)
             val observable: Observable<GetUniversesUseCaseResult> =
                 Observable.just(
@@ -254,8 +254,8 @@ class ProductUniversesViewModelTest {
                             category.copy(6, "test6"),
                             category.copy(7, "test7"),
                         ),
-                        false
-                    )
+                        false,
+                    ),
                 )
             given(useCase.execute(eq(false))).willReturn(observable)
             viewModel.observeCategories()
@@ -265,9 +265,9 @@ class ProductUniversesViewModelTest {
 
                 if (result is UniversesListViewState.ListState) {
                     Truth.assertThat(
-                        result.list.map { it.name }
+                        result.list.map { it.name },
                     ).isEqualTo(
-                        listOf("test1", "test2", "test3", "test4", "test5", "test6", "test7")
+                        listOf("test1", "test2", "test3", "test4", "test5", "test6", "test7"),
                     )
                     Truth.assertThat(result.list).isNotEmpty()
                     Truth.assertThat(result.isLoading).isFalse()
@@ -282,15 +282,15 @@ class ProductUniversesViewModelTest {
             given(
                 dynamicUiUseCase.getCategoryDynamicUi(
                     any(),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn(Single.just(empty()))
 
             given(
                 mockPref.getBoolean(
                     eq(FeatureFlippingConfig.getSplitedUniversId()),
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn(true)
             val observable: Observable<GetUniversesUseCaseResult> =
                 Observable.just(
@@ -299,10 +299,10 @@ class ProductUniversesViewModelTest {
                         listOf(
                             category.copy(1, "test1"),
                             category.copy(2, "test2"),
-                            category.copy(3, "test3")
+                            category.copy(3, "test3"),
                         ),
-                        false
-                    )
+                        false,
+                    ),
                 )
             given(useCase.execute(eq(false))).willReturn(observable)
             viewModel.observeCategories()
@@ -310,12 +310,12 @@ class ProductUniversesViewModelTest {
             viewModel.state.filterNot { it is UniversesListViewState.Init }.test {
                 val result = awaitItem() as UniversesListViewState.SplitListState
                 Truth.assertThat(
-                    result.map.get(UniversesItemType.Unmissable)?.map { it.name }
+                    result.map.get(UniversesItemType.Unmissable)?.map { it.name },
                 ).isEqualTo(
-                    listOf("test1", "test2", "test3")
+                    listOf("test1", "test2", "test3"),
                 )
                 Truth.assertThat(
-                    result.map.get(UniversesItemType.Universes)?.map { it.name }
+                    result.map.get(UniversesItemType.Universes)?.map { it.name },
                 ).isEmpty()
                 Truth.assertThat(result.isLoading).isFalse()
             }
@@ -328,8 +328,8 @@ class ProductUniversesViewModelTest {
             // Given
             given(useCase.execute(eq(false))).willReturn(
                 Observable.just(
-                    NoEcommerceStoreResult
-                )
+                    NoEcommerceStoreResult,
+                ),
             )
             // When
             viewModel.observeCategories()

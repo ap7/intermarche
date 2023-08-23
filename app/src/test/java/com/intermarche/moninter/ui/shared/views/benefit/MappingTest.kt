@@ -11,14 +11,14 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import java.util.Currency
-import java.util.Locale
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.util.Currency
+import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -31,15 +31,14 @@ class MappingTest {
 
     @Before
     fun before() {
-
         resources = AndroidResources(RuntimeEnvironment.application)
         val wordingRepository = mock<WordingRepository>()
         WordingService.init(wordingRepository)
         given(wordingRepository.getStringByName("benefit_immediate_reduction_text")).willReturn(
-            "DE REMISE\nIMMÉDIATE"
+            "DE REMISE\nIMMÉDIATE",
         )
         given(wordingRepository.getStringByName("benefit_loyalty_card_text")).willReturn(
-            "EN AVANTAGE CARTE"
+            "EN AVANTAGE CARTE",
         )
         locale = Locale.FRANCE
         currency = Currency.getInstance("EUR")
@@ -51,7 +50,7 @@ class MappingTest {
         // Given
         val reduction = data.domain.immediateReduction.copy(
             type = BenefitType.PERCENTAGE,
-            value = 60.0
+            value = 60.0,
         )
         val expectedLeftText = "60%"
         val expectedRightText = "DE REMISE\nIMMÉDIATE"
@@ -67,7 +66,7 @@ class MappingTest {
         // Given
         val reduction = data.domain.immediateReduction.copy(
             type = BenefitType.AMOUNT,
-            value = 2.0
+            value = 2.0,
         )
         val expectedLeftText = "2 €"
         val expectedRightText = "DE REMISE\nIMMÉDIATE"
@@ -83,7 +82,7 @@ class MappingTest {
         // Given
         val reduction = data.domain.immediateReduction.copy(
             type = BenefitType.AMOUNT,
-            value = 2.3
+            value = 2.3,
         )
         val expectedLeftText = "2,30 €"
         val expectedRightText = "DE REMISE\nIMMÉDIATE"
@@ -100,7 +99,7 @@ class MappingTest {
         val benefit = data.domain.loyaltyCardBenefit.copy(
             type = BenefitType.PERCENTAGE,
             value = 60.0,
-            amount = 2.0
+            amount = 2.0,
         )
         val expectedLeftText = "60%"
         val expectedRightText = "EN AVANTAGE CARTE"
@@ -117,7 +116,7 @@ class MappingTest {
         val benefit = data.domain.loyaltyCardBenefit.copy(
             type = BenefitType.AMOUNT,
             value = 2.0,
-            amount = 2.0
+            amount = 2.0,
         )
         val expectedLeftText = "2 €"
         val expectedRightText = "EN AVANTAGE CARTE"
@@ -134,7 +133,7 @@ class MappingTest {
         val benefit = data.domain.loyaltyCardBenefit.copy(
             type = BenefitType.AMOUNT,
             value = 2.3,
-            amount = 2.3
+            amount = 2.3,
         )
         val expectedLeftText = "2,30 €"
         val expectedRightText = "EN AVANTAGE CARTE"
@@ -151,7 +150,7 @@ class MappingTest {
         val benefit = data.domain.loyaltyCardBenefit.copy(
             type = BenefitType.AMOUNT,
             value = 1.2,
-            amount = 1.2
+            amount = 1.2,
         )
         val expectedLeftText = "1,20 €"
         val expectedRightText = "EN AVANTAGE CARTE"
@@ -168,11 +167,15 @@ class MappingTest {
         val benefit = data.domain.bundleDiscount.copy(
             type = BundleDiscount.Type.PERCENTAGE,
             value = 60.0,
-            bundleSize = 3
+            bundleSize = 3,
         )
         val expectedLeftText = "-60%"
-        val expectedRightText = if (BuildConfig.FLAVOR == "fr") "SUR LE\n3ÈME" else "NO\n" +
-            "3.º"
+        val expectedRightText = if (BuildConfig.FLAVOR == "fr") {
+            "SUR LE\n3ÈME"
+        } else {
+            "NO\n" +
+                "3.º"
+        }
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
         // Then
@@ -186,11 +189,15 @@ class MappingTest {
         val benefit = data.domain.bundleDiscount.copy(
             type = BundleDiscount.Type.AMOUNT,
             value = 2.3,
-            bundleSize = 3
+            bundleSize = 3,
         )
         val expectedLeftText = "-2,30 €"
-        val expectedRightText = if (BuildConfig.FLAVOR == "fr") "SUR LE\n3ÈME" else "NO\n" +
-            "3.º"
+        val expectedRightText = if (BuildConfig.FLAVOR == "fr") {
+            "SUR LE\n3ÈME"
+        } else {
+            "NO\n" +
+                "3.º"
+        }
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
         // Then
@@ -204,7 +211,7 @@ class MappingTest {
         val benefit = data.domain.bundleDiscount.copy(
             type = BundleDiscount.Type.UNIT,
             value = 1.0,
-            bundleSize = 5
+            bundleSize = 5,
         )
         val expectedLeftText = "4+1"
         val expectedRightText = if (BuildConfig.FLAVOR == "fr") "OFFERT" else "OFERECIDO"
@@ -221,7 +228,7 @@ class MappingTest {
         val benefit = data.domain.bundleDiscount.copy(
             type = BundleDiscount.Type.UNIT,
             value = 2.0,
-            bundleSize = 5
+            bundleSize = 5,
         )
         val expectedLeftText = "3+2"
         val expectedRightText = if (BuildConfig.FLAVOR == "fr") "OFFERTS" else "OFERECIDOS"

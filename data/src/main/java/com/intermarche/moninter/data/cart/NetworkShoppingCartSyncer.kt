@@ -42,7 +42,7 @@ class NetworkShoppingCartSyncer(
     private val networkInfoStream: NetworkInfoStream,
     private val onlinePreferences: OnlinePreferences,
     private val gson: Gson,
-    private val trackingContextCollector: PartnerTrackingContextCollector
+    private val trackingContextCollector: PartnerTrackingContextCollector,
 ) : ShoppingCartSyncer() {
     private var syncInProgressDisposable: Disposable? = null
     private val waitingResults: MutableList<SingleSubject<SynchronizedItems>> = mutableListOf()
@@ -115,51 +115,55 @@ class NetworkShoppingCartSyncer(
     internal fun forceSyncNow(valorisationNeeded: Boolean): Single<SynchronizedItems> {
         val isUserConnected = onlinePreferences.getAuthProfile() != null
         val isAccountIncomplete = onlinePreferences.getAccount()?.isAccountIncomplete() ?: false
-        return if (isAccountIncomplete) Single.error(
-            SocialAccountIncompleteException()
-        ) else getElementsForSync(
-            isAlreadyPersistedCart = (
-                isUserConnected ||
-                    (cartRepository.isAnonymousCartEnabled && cartRepository.anonymousCartId != null)
-                )
-        ).flatMap { (cartSnapshot, events) ->
-            if (events.isNotEmpty()) {
-                trackingContextCollector.generateTrackingData(originType = OriginType.AddToBasket)
-            }
-            synchronizeAndWriteRepository(
-                cartSnapshot,
-                events,
-                valorisationNeeded,
-                isUserConnected
+        return if (isAccountIncomplete) {
+            Single.error(
+                SocialAccountIncompleteException(),
             )
-                .map {
-                    if (events.isNotEmpty()) {
-                        trackingContextCollector.recycle()
-                    }
-                    it.toSynchronizedItems()
+        } else {
+            getElementsForSync(
+                isAlreadyPersistedCart = (
+                    isUserConnected ||
+                        (cartRepository.isAnonymousCartEnabled && cartRepository.anonymousCartId != null)
+                    ),
+            ).flatMap { (cartSnapshot, events) ->
+                if (events.isNotEmpty()) {
+                    trackingContextCollector.generateTrackingData(originType = OriginType.AddToBasket)
                 }
-                .map {
-                    if (isPopupStockPartielEnabled()) {
-                        it.conflict?.stockChanged?.let { ids ->
-                            onlinePreferences.saveStockChanged(ids)
+                synchronizeAndWriteRepository(
+                    cartSnapshot,
+                    events,
+                    valorisationNeeded,
+                    isUserConnected,
+                )
+                    .map {
+                        if (events.isNotEmpty()) {
+                            trackingContextCollector.recycle()
+                        }
+                        it.toSynchronizedItems()
+                    }
+                    .map {
+                        if (isPopupStockPartielEnabled()) {
+                            it.conflict?.stockChanged?.let { ids ->
+                                onlinePreferences.saveStockChanged(ids)
+                            }
+                        }
+                        it
+                    }
+                    .flatMap {
+                        if (!testing) {
+                            cartRepository.setSnapshotAfterSyncBlock(
+                                validatedItems = events,
+                                synchronizedItems = it,
+                                isPersistedCart = (
+                                    isUserConnected || cartRepository.isAnonymousCartEnabled
+                                    ),
+                                cartId = it.cartId,
+                            )
+                        } else {
+                            Single.just(it)
                         }
                     }
-                    it
-                }
-                .flatMap {
-                    if (!testing) {
-                        cartRepository.setSnapshotAfterSyncBlock(
-                            validatedItems = events,
-                            synchronizedItems = it,
-                            isPersistedCart = (
-                                isUserConnected || cartRepository.isAnonymousCartEnabled
-                                ),
-                            cartId = it.cartId
-                        )
-                    } else {
-                        Single.just(it)
-                    }
-                }
+            }
         }
     }
 
@@ -175,7 +179,7 @@ class NetworkShoppingCartSyncer(
         cartSnapshot: CartSnapshot?,
         events: List<CartEvent>,
         valorisationNeeded: Boolean,
-        isUserConnected: Boolean
+        isUserConnected: Boolean,
     ): Single<ShoppingCartJson> {
         val minimumEventDate = cartSnapshot?.lastSyncDate?.plusSeconds(1)
         val rcId = onlinePreferences.getAuthProfile()?.accountId
@@ -191,14 +195,18 @@ class NetworkShoppingCartSyncer(
                         events = events.map { it.toJson(minimumEventDate) },
                         lastSynchronizedCart = cartSnapshot?.toJson(
                             it.id,
-                            gson
-                        )
+                            gson,
+                        ),
                     ),
                     rcId = rcId,
                     isActiveAnonymousPersistence = if (
                         cartRepository.isAnonymousCartEnabled && !isUserConnected
-                    ) true else null,
-                    anonymousCartId = anonymousCartId
+                    ) {
+                        true
+                    } else {
+                        null
+                    },
+                    anonymousCartId = anonymousCartId,
 
                 )
             }.subscribeOn(ItmSchedulers.io())
@@ -214,6 +222,8 @@ class NetworkShoppingCartSyncer(
             rxCompletable {
                 cartApi.deleteCarts(authProfile.accountId, null)
             }.subscribeOn(ItmSchedulers.io())
-        } else Completable.complete()
+        } else {
+            Completable.complete()
+        }
     }
 }

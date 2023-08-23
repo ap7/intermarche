@@ -13,7 +13,7 @@ class ProspectusProviderUseCase(
 
     suspend fun getProspectusSummaryList(
         forceLoad: Boolean = false,
-        isIpaperEnabled: Boolean = false
+        isIpaperEnabled: Boolean = false,
     ): Result<List<ProspectusSummary>> {
         return if (isIpaperEnabled) {
             prospectusRepository.getProspectusIpaperSummaryList(forceLoad)
@@ -21,7 +21,7 @@ class ProspectusProviderUseCase(
             runSuspendCatching {
                 val storeId =
                     userLocalStoreRepository.getLocalStore()?.id ?: throw StoreStatusException(
-                        UserShouldChoose
+                        UserShouldChoose,
                     )
 
                 prospectusRepository.getProspectusSummaryListByStore(storeId, forceLoad).getOrThrow()
@@ -35,7 +35,7 @@ class ProspectusProviderUseCase(
         forceLoad: Boolean = false,
         query: String? = null,
         universes: List<Int> = emptyList(),
-        brands: List<String> = emptyList()
+        brands: List<String> = emptyList(),
     ): Single<ProspectusProducts> {
         return prospectusRepository.getProspectusProductsAndFilters(
             prospectusId,
@@ -43,7 +43,7 @@ class ProspectusProviderUseCase(
             query,
             universes,
             brands,
-            storeId = storeId
+            storeId = storeId,
         )
     }
 }

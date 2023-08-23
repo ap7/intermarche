@@ -43,7 +43,7 @@ class FormValidator {
 
     private fun lookupAndFillFields(
         view: ViewGroup,
-        acc: MutableList<FormInputValidator> = mutableListOf()
+        acc: MutableList<FormInputValidator> = mutableListOf(),
     ): MutableList<FormInputValidator> {
         view.children.filter { it.visibility == View.VISIBLE }.forEach { childView ->
             when (childView) {

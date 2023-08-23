@@ -33,8 +33,8 @@ class NetworkOrdersPlacedRepositoryTest {
                 any(),
                 any(),
                 any(),
-                any()
-            )
+                any(),
+            ),
         ).willAnswer { Single.create<OrdersPlacedResponse> { it.onSuccess(data.json.response) } }
     }
 
@@ -48,7 +48,7 @@ class NetworkOrdersPlacedRepositoryTest {
             withBillingAddress = true,
             withProductDetails = false,
             resultCount = 10,
-            storeId = ""
+            storeId = "",
         ).test()
             // then
             .assertComplete()
@@ -65,7 +65,7 @@ class NetworkOrdersPlacedRepositoryTest {
             withBillingAddress = true,
             withProductDetails = false,
             resultCount = 10,
-            storeId = ""
+            storeId = "",
         ).test()
             // then
             .assertValue { it[0] == data.domain.orders[0] }

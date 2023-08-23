@@ -18,7 +18,7 @@ class NetworkProspectusRepository(
     private val cacheProspectusSummary: Cache<Array<ProspectusSummary>>,
     private val cacheProspectus: Cache<Prospectus>,
     private val cacheProductList: Cache<ProspectusProductListResponseJson>,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ProspectusRepository {
     companion object {
         private const val IPAPER_PROSPECTUS_LIST_CACHE_KEY = "ipaper_prospectus_list_cache"
@@ -26,7 +26,7 @@ class NetworkProspectusRepository(
 
     override suspend fun getProspectusSummaryListByStore(
         storeId: String,
-        forceLoad: Boolean
+        forceLoad: Boolean,
     ): Result<List<ProspectusSummary>> {
         return withContext(backgroundDispatcher) {
             if (!forceLoad) {
@@ -45,7 +45,7 @@ class NetworkProspectusRepository(
                     key = IPAPER_PROSPECTUS_LIST_CACHE_KEY,
                     fallBack = {
                         getProspectusIpaperListFromApi()
-                    }
+                    },
                 )
             }
             return@withContext getProspectusIpaperListFromApi()
@@ -54,7 +54,7 @@ class NetworkProspectusRepository(
 
     private inline fun getCachedProspectusList(
         key: String,
-        fallBack: () -> Result<List<ProspectusSummary>>
+        fallBack: () -> Result<List<ProspectusSummary>>,
     ): Result<List<ProspectusSummary>> {
         return runSuspendCatching {
             cacheProspectusSummary.get(key)?.asList() ?: fallBack.invoke().getOrThrow()
@@ -94,7 +94,7 @@ class NetworkProspectusRepository(
     override fun getProspectus(
         prospectusId: Long,
         forceLoad: Boolean,
-        storeId: String
+        storeId: String,
     ): Single<Prospectus> {
         if (!forceLoad) {
             cacheProspectus.get(prospectusId.toString())?.let {
@@ -115,7 +115,7 @@ class NetworkProspectusRepository(
         query: String?,
         universes: List<Int>,
         brands: List<String>,
-        storeId: String
+        storeId: String,
     ): Single<ProspectusProducts> {
         val key =
             "$prospectusId:${query.orEmpty()}:${universes.joinToString("+")}:" +
@@ -125,7 +125,9 @@ class NetworkProspectusRepository(
             cacheProductList.get(key)?.let {
                 Single.just(it)
             }
-        } else null
+        } else {
+            null
+        }
 
         val queryBrands = brands.joinToString(",").nullIfEmpty()
         val queryUniverses = universes.joinToString(",").nullIfEmpty()
@@ -136,7 +138,7 @@ class NetworkProspectusRepository(
                     storeId = storeId,
                     brands = queryBrands,
                     searchTerm = query,
-                    universes = queryUniverses
+                    universes = queryUniverses,
                 )
                     .doOnSuccess { cacheProductList.put(key, it) }
             }

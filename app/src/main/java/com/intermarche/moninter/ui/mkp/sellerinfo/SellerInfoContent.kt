@@ -9,18 +9,20 @@ data class SellerInfoContent(
     val headerUiData: SellerOfferUiData,
     val evaluationList: List<MkpSellerEvaluation> = emptyList(),
     val mkpSellerInfo: MkpSellerInfo,
-    val showFooter: Boolean
+    val showFooter: Boolean,
 )
 
 fun buildTabsList(
     mkpSellerInfo: MkpSellerInfo,
-    evaluationList: List<MkpSellerEvaluation> = emptyList()
+    evaluationList: List<MkpSellerEvaluation> = emptyList(),
 ): List<TabMkpInfo> {
     return with(mkpSellerInfo) {
         val mutableList = mutableListOf<TabMkpInfo>()
-        if (shippingMkpSellerInfoList.isNotEmpty()) mutableList.add(
-            TabMkpInfo.SHIPPING_MODES
-        )
+        if (shippingMkpSellerInfoList.isNotEmpty()) {
+            mutableList.add(
+                TabMkpInfo.SHIPPING_MODES,
+            )
+        }
         if (!description.isNullOrBlank()) mutableList.add(TabMkpInfo.DESCRIPTION)
         if (!returnPolicy.isNullOrBlank()) mutableList.add(TabMkpInfo.RETURN_POLICY)
         if (evaluationList.isNotEmpty()) mutableList.add(TabMkpInfo.REVIEWS)

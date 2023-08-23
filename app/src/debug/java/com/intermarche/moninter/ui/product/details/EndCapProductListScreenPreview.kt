@@ -18,7 +18,7 @@ fun BottomSheetPreview() {
     MonInterTheme {
         val productListFixture = ProductListData(
             list = listOf(previewCell1, previewCell2),
-            isUserSignIn = true
+            isUserSignIn = true,
         )
         EndCapBottomSheetContent(productListFixture)
     }
@@ -32,7 +32,7 @@ fun PreviewScreen() {
         RoundModalBottomSheetCompose(state) {
             val productListFixture = ProductListData(
                 list = listOf(previewCell1, previewCell2),
-                isUserSignIn = true
+                isUserSignIn = true,
             )
             EndCapBottomSheetContent(productListFixture)
         }

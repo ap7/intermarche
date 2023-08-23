@@ -3,8 +3,8 @@ package com.intermarche.moninter.featureflipping
 import android.content.SharedPreferences
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.lifecycleScope
-import com.intermarche.moninter.i_annotation.Feature
-import com.intermarche.moninter.i_annotation.FeatureFlippingSource
+import com.intermarche.moninter.iannotation.Feature
+import com.intermarche.moninter.iannotation.FeatureFlippingSource
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -31,7 +31,7 @@ object FeatureFlippingLocal : FeatureFlipping {
 
     fun initAppFeaturesList(
         features: List<Feature>,
-        backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+        backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
     ) {
         ProcessLifecycleOwner.get().lifecycleScope.launch {
             withContext(backgroundDispatcher) {
@@ -40,7 +40,7 @@ object FeatureFlippingLocal : FeatureFlipping {
                 if (BuildConfig.DEBUG) {
                     val remoteIds = features.map { it.id }
                     mutableListFeature.addAll(
-                        FeatureFlippingConfig.defaultValues.filter { it.id !in remoteIds }
+                        FeatureFlippingConfig.defaultValues.filter { it.id !in remoteIds },
                     )
                 }
                 appFeatures = mutableListFeature.toList()
@@ -88,7 +88,7 @@ object FeatureFlippingLocal : FeatureFlipping {
     override fun isFeatureActivated(featureId: String): Boolean = sharedPreferences.getBoolean(
         featureId,
         appFeatures.firstOrNull { it.id == featureId }?.isEnabled
-            ?: if (!isTesting) getDefaultFeatureValue(featureId) ?: false else false
+            ?: if (!isTesting) getDefaultFeatureValue(featureId) ?: false else false,
     )
 
     suspend fun observeFeatureFlippingState(featureId: String): StateFlow<Boolean>? {

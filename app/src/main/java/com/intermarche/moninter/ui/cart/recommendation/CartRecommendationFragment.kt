@@ -22,8 +22,8 @@ import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.toJavaArrayList
-import javax.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class CartRecommendationFragment : BaseFragment() {
 
@@ -63,7 +63,7 @@ class CartRecommendationFragment : BaseFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         return inflater.inflate(R.layout.generic_activity_nocart_compose, container, false)
     }
@@ -86,7 +86,7 @@ class CartRecommendationFragment : BaseFragment() {
                         itemListener = shoppingCartActivity.listenerCellActions,
                         onClickValidate = {
                             activityViewModel.validate(forceSync = viewModel.isDirty)
-                        }
+                        },
                     )
                 }
             }

@@ -64,21 +64,21 @@ class FavouriteActivity :
                     is HandleStoreState -> handleStoreStatus(it.storeStatus)
                     LaunchFavouriteListsActivity -> goTo(
                         FavouriteShoppingListsActivity.createIntent(
-                            this
-                        )
+                            this,
+                        ),
                     )
 
                     LaunchFavouriteProductsActivity -> goTo(
                         FavouriteProductsActivity.createIntent(
-                            this
-                        )
+                            this,
+                        ),
                     )
 
                     OnChangePdv -> goTo(
                         StoreLocatorActivityResultContract().createIntent(
                             this,
-                            StoreLocatorLauncherParams(StoreType.DRIVE)
-                        )
+                            StoreLocatorLauncherParams(StoreType.DRIVE),
+                        ),
                     )
 
                     OnSignInClick -> {
@@ -89,11 +89,11 @@ class FavouriteActivity :
                     LaunchMemoActivity -> goTo(GroceryMemoActivity.createIntent(this))
                     FavouriteCallback.LaunchScanHistoryActivity -> goTo(
                         ScanHistoryActivity.createIntent(
-                            this
-                        )
+                            this,
+                        ),
                     )
                 }
-            }
+            },
         )
     }
 
@@ -109,15 +109,15 @@ class FavouriteActivity :
                             providers = listOf(
                                 LoginProvider.Google(),
                                 LoginProvider.Apple(),
-                                LoginProvider.ITM()
+                                LoginProvider.ITM(),
                             ).filter { it.isActivated },
                             onUserAction = {
                                 handleActions(
                                     this@FavouriteActivity,
                                     it,
-                                    tagManager = tagManager
+                                    tagManager = tagManager,
                                 )
-                            }
+                            },
                         )
                     }
                     show()

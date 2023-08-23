@@ -5,7 +5,7 @@ import com.intermarche.moninter.domain.account.EmailActivationService
 import io.reactivex.Completable
 
 class NetworkEmailActivationService(
-    private val emailActivationRepository: EmailActivationRepository
+    private val emailActivationRepository: EmailActivationRepository,
 ) :
     EmailActivationService {
     companion object {

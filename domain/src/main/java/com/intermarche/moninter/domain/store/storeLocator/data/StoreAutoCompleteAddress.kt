@@ -17,7 +17,7 @@ data class StoreAutoCompleteAddress(
     val identifier: String? = name,
     val locality: String? = null,
     val type: StoreAutoCompleteAddressType? = null,
-    val streetNumber: String? = null
+    val streetNumber: String? = null,
 ) : Parcelable
 
 @Keep
@@ -30,5 +30,5 @@ fun PlaceSearch.Address.toStoreAutoCompleteAddress() = StoreAutoCompleteAddress(
     shortName = shortName,
     zipCode = zipCode,
     city = city,
-    latLon = latLon
+    latLon = latLon,
 )

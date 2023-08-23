@@ -27,14 +27,14 @@ class StickersManualFragment : DialogFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         val contextThemeWrapper =
             ContextThemeWrapper(activity, R.style.AppTheme)
         binding = StickersManualFragmentBinding.inflate(
             inflater.cloneInContext(contextThemeWrapper),
             container,
-            false
+            false,
         )
         binding.model = viewModel
         return binding.root

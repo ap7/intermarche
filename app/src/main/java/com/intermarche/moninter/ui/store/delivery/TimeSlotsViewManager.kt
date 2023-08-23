@@ -20,7 +20,7 @@ class TimeSlotsViewManager(
     view: View,
     supportFragmentManager: FragmentManager,
     deliveryMethods: DeliveryMethods,
-    defaultAccessMode: Store.AccessMode?
+    defaultAccessMode: Store.AccessMode?,
 ) {
 
     private val viewpager by view.bindView<ViewPager>(R.id.time_slots_viewpager)
@@ -42,14 +42,13 @@ class TimeSlotsViewManager(
     class TimeSlotsFragmentPagerAdapter(
         private val context: Context,
         fm: FragmentManager,
-        private val deliveryMethods: DeliveryMethods
+        private val deliveryMethods: DeliveryMethods,
     ) : BaseFragmentPagerAdapter(fm) {
 
         override fun getItem(position: Int): Fragment {
-
             return TimeSlotsFragment.newInstance(
                 deliveryMethods.toSortedList()[position],
-                deliveryMethods.isSingleMode
+                deliveryMethods.isSingleMode,
             )
         }
 

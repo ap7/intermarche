@@ -24,7 +24,7 @@ class PairWithPreviousExtensionTest {
             Schedulers.trampoline(),
             Schedulers.trampoline(),
             Schedulers.trampoline(),
-            Schedulers.trampoline()
+            Schedulers.trampoline(),
         )
     }
 

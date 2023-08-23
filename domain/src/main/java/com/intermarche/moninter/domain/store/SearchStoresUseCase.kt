@@ -9,27 +9,25 @@ class SearchStoresUseCase(private val storeRepository: StoreRepository) {
         latLonBounds: LatLonBounds,
         latLon: LatLon,
         city: String,
-        zipCode: String
-    ):
-        Result<StoreRepository.StoresSearchResult> =
+        zipCode: String,
+    ): Result<StoreRepository.StoresSearchResult> =
         handleStoreSearchResult(storeSource = {
             storeRepository.fetchStores(
-                query = StoreRepository.Query(zone = latLonBounds, minResult = 0, latLon = latLon)
+                query = StoreRepository.Query(zone = latLonBounds, minResult = 0, latLon = latLon),
             )
         }, zipCode = zipCode, city = city)
 
-    suspend fun fetchStoresFromLocation(latLon: LatLon, city: String, zipCode: String):
-        Result<StoreRepository.StoresSearchResult> =
+    suspend fun fetchStoresFromLocation(latLon: LatLon, city: String, zipCode: String): Result<StoreRepository.StoresSearchResult> =
         handleStoreSearchResult(storeSource = {
             storeRepository.fetchStores(
-                query = StoreRepository.Query(latLon = latLon, minResult = 10, radius = 10000)
+                query = StoreRepository.Query(latLon = latLon, minResult = 10, radius = 10000),
             )
         }, zipCode = zipCode, city = city)
 
     private suspend fun handleStoreSearchResult(
         storeSource: suspend () -> Result<StoreRepository.StoresSearchResult>,
         city: String,
-        zipCode: String
+        zipCode: String,
     ): Result<StoreRepository.StoresSearchResult> = coroutineScope {
         val fetchStoresJob = async {
             storeSource.invoke()

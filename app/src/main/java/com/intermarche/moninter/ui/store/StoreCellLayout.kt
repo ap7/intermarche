@@ -40,7 +40,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) :
     private val onlineCourse by bindView<TextView>(R.id.online_course)
     private val storeChoose by bindView<Button>(R.id.store_locator_store_cell_choose)
     private val storeLocatorStoreCellServices by bindView<LinearLayout>(
-        R.id.store_locator_store_cell_services
+        R.id.store_locator_store_cell_services,
     )
     private lateinit var accessModeViews: LinkedList<TextView>
 
@@ -58,8 +58,8 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) :
             mutableListOf(
                 findViewById<TextView>(R.id.store_locator_store_cell_mode1).apply { hide() },
                 findViewById<TextView>(R.id.store_locator_store_cell_mode2).apply { hide() },
-                findViewById<TextView>(R.id.store_locator_store_cell_mode3).apply { hide() }
-            )
+                findViewById<TextView>(R.id.store_locator_store_cell_mode3).apply { hide() },
+            ),
         )
 
         onlineCourse.visibility = View.GONE
@@ -91,7 +91,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) :
                 onStoreClickListener?.onStoreChosen(
                     model.store,
                     eventLabel,
-                    eventName
+                    eventName,
                 )
             }
             if (model.store.isPrivate) {
@@ -99,7 +99,9 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) :
             } else {
                 storeChoose.drawableBottom = null
             }
-        } else storeSelected()
+        } else {
+            storeSelected()
+        }
 
         if (model.store.eCommerceServices.isEmpty()) {
             storeLocatorStoreCellServices.go()
@@ -107,7 +109,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) :
             storeLocatorStoreCellServices.show()
             model.store.eCommerceServices.displayAccessModeViews(
                 accessModeViews,
-                model.canBeDelivered
+                model.canBeDelivered,
             )
         }
 
@@ -137,7 +139,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) :
         val storeDetail: CharSequence,
         val distance: Int,
         val isUserStore: Boolean,
-        val canBeDelivered: Boolean = true
+        val canBeDelivered: Boolean = true,
     ) {
 
         val storeId = store.id
@@ -170,7 +172,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) :
 
 internal fun TextView.formatStoreAccessModeIcon(
     accessMode: Store.AccessMode,
-    storeCanBeDelivered: Boolean = true
+    storeCanBeDelivered: Boolean = true,
 ) {
     show()
     wording = accessMode.toLabel(AndroidResources(context))
@@ -180,7 +182,7 @@ internal fun TextView.formatStoreAccessModeIcon(
 
 internal fun List<Store.ECommerceService>.displayAccessModeViews(
     accessModeViews: LinkedList<TextView>,
-    storeCanBeDelivered: Boolean = true
+    storeCanBeDelivered: Boolean = true,
 ) {
     forEach {
         accessModeViews.poll()?.formatStoreAccessModeIcon(it.accessMode, storeCanBeDelivered)

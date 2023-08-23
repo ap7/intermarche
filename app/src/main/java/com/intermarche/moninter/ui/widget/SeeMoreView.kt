@@ -48,7 +48,7 @@ class SeeMoreView : LinearLayout {
     constructor(context: Context, attrs: AttributeSet?, defStyleAttr: Int) : super(
         context,
         attrs,
-        defStyleAttr
+        defStyleAttr,
     ) {
         populateView(context)
         setupView(context, attrs)
@@ -70,7 +70,6 @@ class SeeMoreView : LinearLayout {
     }
 
     private fun populateView(context: Context) {
-
         orientation = VERTICAL
 
         val font: Typeface? = try {
@@ -89,7 +88,7 @@ class SeeMoreView : LinearLayout {
 
         messageView.layoutParams = LayoutParams(
             ViewGroup.LayoutParams.WRAP_CONTENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT
+            ViewGroup.LayoutParams.WRAP_CONTENT,
         ).apply {
             gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
         }
@@ -101,7 +100,7 @@ class SeeMoreView : LinearLayout {
         seeMoreBtn.gravity = Gravity.CENTER
         seeMoreBtn.layoutParams = LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT
+            ViewGroup.LayoutParams.WRAP_CONTENT,
         ).apply { gravity = Gravity.CENTER_HORIZONTAL }
 
         // Setup gradient style
@@ -114,7 +113,7 @@ class SeeMoreView : LinearLayout {
         messageContainer = FrameLayout(context).apply {
             layoutParams = LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
+                ViewGroup.LayoutParams.WRAP_CONTENT,
             )
         }
 
@@ -164,7 +163,7 @@ class SeeMoreView : LinearLayout {
         if (!isLayoutSet) {
             seeMoreGradient.layoutParams = FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
-                messageView.height / 2
+                messageView.height / 2,
             ).apply { gravity = Gravity.BOTTOM }
             seeMoreGradient.invalidate()
             isLayoutSet = true

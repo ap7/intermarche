@@ -46,8 +46,10 @@ class ChooseBetweenShoppingListsDialogFragment :
     override fun onAttach(context: Context) {
         super.onAttach(context)
         injector.appComponent().inject(this)
-        if (context is ChooseBetweenShoppingListsDialogFragmentCallback) chooseBetweenShoppingListsDialogFragmentCallback =
-            context
+        if (context is ChooseBetweenShoppingListsDialogFragmentCallback) {
+            chooseBetweenShoppingListsDialogFragmentCallback =
+                context
+        }
     }
 
     override fun onDetach() {
@@ -82,7 +84,7 @@ class ChooseBetweenShoppingListsDialogFragment :
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         val contextThemeWrapper =
             ContextThemeWrapper(activity, R.style.ConstanceTheme)
@@ -91,7 +93,7 @@ class ChooseBetweenShoppingListsDialogFragment :
             inflater.cloneInContext(contextThemeWrapper),
             R.layout.shopping_list_dialog_fragment,
             container,
-            false
+            false,
         )
         return bindings.root
     }
@@ -115,7 +117,7 @@ class ChooseBetweenShoppingListsDialogFragment :
             ShoppingListEditTextDialogFragment.newInstance(
                 fragmentManager = parentFragmentManager,
                 popupContext = CREATE_LIST,
-                product = product
+                product = product,
             )
         }
     }
@@ -127,7 +129,7 @@ class ChooseBetweenShoppingListsDialogFragment :
 
     var chooseBetweenShoppingListsDialogFragmentCallback:
         ChooseBetweenShoppingListsDialogFragmentCallback? =
-            null
+        null
 
     interface ChooseBetweenShoppingListsDialogFragmentCallback {
         fun onAddToListSuccess(shoppingListItem: ListItemViewModel)

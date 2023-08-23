@@ -42,7 +42,7 @@ class BilanConsoReportsFragment : BaseFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         injector.appComponent().inject(this)
         bindings =
@@ -66,8 +66,8 @@ class BilanConsoReportsFragment : BaseFragment() {
                         it,
                         viewModelActivity.lastDateRequested
                             ?: BilanConsoDateSelected.CURRENT_MONTH,
-                        viewModel.getReportEntryFromScoreLevel(it)
-                    )
+                        viewModel.getReportEntryFromScoreLevel(it),
+                    ),
                 )
             }
         })

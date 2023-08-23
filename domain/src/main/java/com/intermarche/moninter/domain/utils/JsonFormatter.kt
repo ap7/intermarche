@@ -9,7 +9,6 @@ import com.google.gson.JsonNull
 import com.google.gson.JsonPrimitive
 import com.google.gson.JsonSerializationContext
 import com.google.gson.JsonSerializer
-import java.lang.reflect.Type
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.LocalTime
@@ -17,6 +16,7 @@ import org.threeten.bp.OffsetDateTime
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import org.threeten.bp.temporal.Temporal
+import java.lang.reflect.Type
 
 /**
  * This is a generic serializer for Gson, that will help parse and format `java.time` objects.
@@ -26,20 +26,20 @@ import org.threeten.bp.temporal.Temporal
  */
 private class TemporalSerializer<T : Temporal>(
     private val outFormatter: DateTimeFormatter,
-    private val parse: (String) -> T
+    private val parse: (String) -> T,
 ) :
     JsonSerializer<T>, JsonDeserializer<T> {
     override fun serialize(
         src: T?,
         typeOfSrc: Type?,
-        context: JsonSerializationContext
+        context: JsonSerializationContext,
     ): JsonElement =
         src?.let { JsonPrimitive(outFormatter.format(it)) } ?: JsonNull.INSTANCE
 
     override fun deserialize(
         json: JsonElement,
         typeOfT: Type?,
-        context: JsonDeserializationContext
+        context: JsonDeserializationContext,
     ): T =
         parse(json.asString!!)
 }
@@ -57,23 +57,23 @@ fun buildGson(): Gson {
         .enableComplexMapKeySerialization()
         .registerTypeAdapter(
             ZonedDateTime::class.java,
-            TemporalSerializer<ZonedDateTime>(offset8601, ZonedDateTime::parse)
+            TemporalSerializer<ZonedDateTime>(offset8601, ZonedDateTime::parse),
         )
         .registerTypeAdapter(
             OffsetDateTime::class.java,
-            TemporalSerializer<OffsetDateTime>(offset8601, OffsetDateTime::parse)
+            TemporalSerializer<OffsetDateTime>(offset8601, OffsetDateTime::parse),
         )
         .registerTypeAdapter(
             LocalDateTime::class.java,
-            TemporalSerializer<LocalDateTime>(dateTime8601, LocalDateTime::parse)
+            TemporalSerializer<LocalDateTime>(dateTime8601, LocalDateTime::parse),
         )
         .registerTypeAdapter(
             LocalDate::class.java,
-            TemporalSerializer<LocalDate>(DateTimeFormatter.ISO_LOCAL_DATE, LocalDate::parse)
+            TemporalSerializer<LocalDate>(DateTimeFormatter.ISO_LOCAL_DATE, LocalDate::parse),
         )
         .registerTypeAdapter(
             LocalTime::class.java,
-            TemporalSerializer<LocalTime>(time8601, LocalTime::parse)
+            TemporalSerializer<LocalTime>(time8601, LocalTime::parse),
         )
         .create()
 }

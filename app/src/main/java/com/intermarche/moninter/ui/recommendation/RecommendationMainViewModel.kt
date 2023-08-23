@@ -30,7 +30,7 @@ class RecommendationMainViewModelFactoryBuilder(
     private val userSession: UserSession,
     private val tagContext: TagContext,
     private val androidResources: AndroidResources,
-    private val quantityUpdateUseCase: QuantityUpdateUseCase
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
 ) {
 
     fun build(product: Product?, isReplaceScope: Boolean): ViewModelProvider.Factory {
@@ -43,7 +43,7 @@ class RecommendationMainViewModelFactoryBuilder(
                     tagContext,
                     androidResources,
                     isReplaceScope,
-                    quantityUpdateUseCase
+                    quantityUpdateUseCase,
                 ) as T
             }
         }
@@ -59,7 +59,7 @@ class RecommendationMainViewModel(
     private val androidResources: AndroidResources,
     val isReplaceScope: Boolean,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext) {
 
     sealed class SingleEvent {
@@ -78,7 +78,7 @@ class RecommendationMainViewModel(
             it.toCellModel(
                 item = shoppingCart.get(it.getIdProduct()),
                 locale = countryLocale,
-                resources = androidResources
+                resources = androidResources,
             ),
             resources = androidResources,
             listener = object : FavouriteProductsViewModel.ProductRegularListener {
@@ -87,7 +87,7 @@ class RecommendationMainViewModel(
 
                 override fun onShoppingCartQuantityClick(
                     model: CellProductModel,
-                    auctionId: String?
+                    auctionId: String?,
                 ) {
                 }
 
@@ -101,25 +101,25 @@ class RecommendationMainViewModel(
                 }
 
                 override fun onShowDetails(
-                    productItemViewModel: ProductItemViewModel
+                    productItemViewModel: ProductItemViewModel,
                 ) {
                     viewModelScope.launch {
                         _singleEvent.emit(
-                            ShowDetailsProduct(productItemViewModel.cellModel.product)
+                            ShowDetailsProduct(productItemViewModel.cellModel.product),
                         )
                     }
                 }
             },
             readOnly = false,
             isUserConnected = userSession.isSignedIn(),
-            showSimilarProducts = false
+            showSimilarProducts = false,
         )
     }
 
     fun replaceItmProduct(
         newProduct: Product,
         oldProduct: Product,
-        newQuantity: Int
+        newQuantity: Int,
     ) = viewModelScope.launch(backgroundDispatcher) {
         quantityUpdateUseCase.addToCartNoSync(newProduct, newQuantity)
         quantityUpdateUseCase.removeItemFromCart(oldProduct.itemId)

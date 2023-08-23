@@ -14,7 +14,7 @@ import org.threeten.bp.LocalDate
 class AccountProfileViewModelFactory(
     private val updateProfileInteractor: UpdateProfileInteractor,
     private val userProfile: UserProfile,
-    private val genders: List<Gender>
+    private val genders: List<Gender>,
 ) {
     fun supply() = AccountProfileViewModel(updateProfileInteractor, userProfile, genders)
 }
@@ -23,7 +23,7 @@ class AccountProfileViewModel(
     private val updateProfileInteractor: UpdateProfileInteractor,
     val userProfile: UserProfile,
     val genders: List<Gender>,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
     lateinit var form: FormModel
 
@@ -48,7 +48,7 @@ class AccountProfileViewModel(
                     } else {
                         !account.verifiedClient
                     },
-                    isNifRequired = account?.isPro ?: false
+                    isNifRequired = account?.isPro ?: false,
                 )
             }
         }
@@ -66,7 +66,7 @@ class AccountProfileViewModel(
             companyName = form.companyName,
             companyId = form.companyId,
             removeLoyaltyOnConflict = removeLoyaltyOnConflict,
-            nif = form.nif.takeIf { it?.isNotBlank() ?: false }
+            nif = form.nif.takeIf { it?.isNotBlank() ?: false },
         )
     }
 
@@ -87,6 +87,6 @@ class AccountProfileViewModel(
         var nif: String? = null,
         val hasLoyaltyCard: Boolean? = false,
         val isNifEnabled: Boolean = true,
-        val isNifRequired: Boolean = false
+        val isNifRequired: Boolean = false,
     )
 }

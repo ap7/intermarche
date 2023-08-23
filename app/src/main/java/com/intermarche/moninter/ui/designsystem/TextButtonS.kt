@@ -27,7 +27,7 @@ fun TextButtonS(
     textColor: Color = ItmColors.defaultTextColor,
     onClick: () -> Unit,
     contentPadding: PaddingValues = ButtonDefaults.TextButtonContentPadding,
-    enabled: Boolean = true
+    enabled: Boolean = true,
 ) {
     TextButton(
         modifier = modifier.then(Modifier.alpha(if (enabled) 1F else 0.5F)),
@@ -36,14 +36,14 @@ fun TextButtonS(
         enabled = enabled,
         shape = buttonShape,
         colors = ButtonDefaults.textButtonColors(
-            contentColor = Color.Transparent
-        )
+            contentColor = Color.Transparent,
+        ),
 
     ) {
         Text(
             style = ItmTextStyles.buttonS,
             text = toAnnotatedString(labelString, labelRes, labelAnnotatedString, labelResData),
-            color = textColor
+            color = textColor,
         )
     }
 }

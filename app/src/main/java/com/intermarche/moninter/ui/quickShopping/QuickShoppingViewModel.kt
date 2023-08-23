@@ -46,7 +46,7 @@ class QuickShoppingViewModelFactory(
             resources,
             userSession,
             tagContext,
-            quantityUpdateUseCase
+            quantityUpdateUseCase,
         ) as T
     }
 }
@@ -58,7 +58,7 @@ class QuickShoppingViewModel(
     private val userSession: UserSession,
     tagContext: TagContext,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext),
     LifecycleObserver {
 
@@ -87,7 +87,7 @@ class QuickShoppingViewModel(
                     product.toCellModel(
                         shoppingCart[product.getIdProduct()],
                         countryLocale,
-                        resources
+                        resources,
                     )
                 }
             }
@@ -113,7 +113,7 @@ class QuickShoppingViewModel(
                     Timber.d(it.toString())
                     lastOrderDataHolder =
                         lastOrderDataHolder.copy(error = it, loading = false)
-                }
+                },
             )
     }
 
@@ -124,7 +124,7 @@ class QuickShoppingViewModel(
                     product.toCellModel(
                         shoppingCart[product.getIdProduct()],
                         countryLocale,
-                        resources
+                        resources,
                     )
                 }
             }
@@ -134,7 +134,7 @@ class QuickShoppingViewModel(
                 favoriteProducts.clear()
                 favoritesDataHolder = favoritesDataHolder.copy(
                     loading = true,
-                    listCellProducts = emptyList()
+                    listCellProducts = emptyList(),
                 )
             }
             .doFinally {
@@ -148,7 +148,7 @@ class QuickShoppingViewModel(
                 {
                     Timber.d("Error while fetching last order products")
                     favoritesDataHolder = favoritesDataHolder.copy(listCellProducts = null)
-                }
+                },
             )
     }
 
@@ -163,14 +163,14 @@ class QuickShoppingViewModel(
                 {
                     Timber.d("Error while fetching shopping lists")
                     shoppingListDataHolder = shoppingListDataHolder.copy(listItem = null)
-                }
+                },
             )
     }
 
     private fun prepareAvailableProducts() {
         compositeDisposable += quickShoppingUseCase.getAvailableProductsFromList(
             lastOrderProducts,
-            shoppingCart
+            shoppingCart,
         )
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread()).subscribe(
@@ -178,13 +178,13 @@ class QuickShoppingViewModel(
                     lastOrderAvailableProducts.addAll(filteredList)
                     lastOrderDataHolder = lastOrderDataHolder.copy(
                         filteredAvailableProductsPrice = filteredList.map { it.price }.sum(),
-                        filteredAvailableProductsQuantity = filteredList.size
+                        filteredAvailableProductsQuantity = filteredList.size,
                     )
                     computeAddAllCases(filteredList, lastOrderProducts.size == filteredList.size)
                 },
                 {
                     Timber.d("Error while filtering available products")
-                }
+                },
             )
     }
 
@@ -200,7 +200,7 @@ class QuickShoppingViewModel(
     }
 
     private fun mapCellListWithShoppingCart(
-        originList: List<CellProductModel>? = null
+        originList: List<CellProductModel>? = null,
     ): List<CellProductModel>? {
         return originList?.map {
             it.product
@@ -208,7 +208,7 @@ class QuickShoppingViewModel(
             it.toCellModel(
                 shoppingCart[it.getIdProduct()],
                 resources = resources,
-                locale = countryLocale
+                locale = countryLocale,
             )
         }
     }
@@ -223,7 +223,7 @@ class QuickShoppingViewModel(
             .map {
                 Pair(
                     mapCellListWithShoppingCart(lastOrderDataHolder.listCellProducts),
-                    mapCellListWithShoppingCart(favoritesDataHolder.listCellProducts)
+                    mapCellListWithShoppingCart(favoritesDataHolder.listCellProducts),
                 )
             }.observeOn(ItmSchedulers.mainThread())
             .subscribe({
@@ -270,15 +270,15 @@ data class QuickShoppingLastOrderUiState(
     val listCellProducts: List<CellProductModel>? = null,
     val filteredAvailableProductsQuantity: Int = 0,
     val filteredAvailableProductsPrice: Double = 0.0,
-    val error: Throwable? = null
+    val error: Throwable? = null,
 )
 
 data class QuickShoppingFavoritesUiState(
     val loading: Boolean = true,
-    val listCellProducts: List<CellProductModel>? = null
+    val listCellProducts: List<CellProductModel>? = null,
 )
 
 data class QuickShoppingListsUiState(
     val loading: Boolean = true,
-    val listItem: List<ShoppingListItem>? = null
+    val listItem: List<ShoppingListItem>? = null,
 )

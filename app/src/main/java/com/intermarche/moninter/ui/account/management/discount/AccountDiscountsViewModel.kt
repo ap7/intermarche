@@ -14,7 +14,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
  */
 class AccountDiscountsViewModel(
     val coupons: AccountCouponsViewModel,
-    val codes: AccountDiscountCodesViewModel
+    val codes: AccountDiscountCodesViewModel,
 ) : ViewModel(), DefaultLifecycleObserver {
 
     /* *********************************************
@@ -79,10 +79,10 @@ class AccountDiscountsViewModelFactory(
     private val getCouponsInteractor: GetUserCouponsInteractor,
     private val userStoresManager: UserStoresManager,
     private val storeInteractor: SaveUserDriveStoreInteractor,
-    private val discountCodesInteractor: GetUserDiscountCodesInteractor
+    private val discountCodesInteractor: GetUserDiscountCodesInteractor,
 ) {
     fun supply() = AccountDiscountsViewModel(
         coupons = AccountCouponsViewModel(getCouponsInteractor, userStoresManager, storeInteractor),
-        codes = AccountDiscountCodesViewModel(discountCodesInteractor, userStoresManager)
+        codes = AccountDiscountCodesViewModel(discountCodesInteractor, userStoresManager),
     )
 }

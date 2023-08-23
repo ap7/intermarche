@@ -42,13 +42,13 @@ data class Account(
         val smsItm: Boolean?,
         val emailPartner: Boolean?,
         val smsPartner: Boolean?,
-        val smartConso: Boolean? = null
+        val smartConso: Boolean? = null,
     )
 
     data class OptOuts(
         val communications: Boolean? = null,
         val navigation: Boolean? = null,
-        val cibling: Boolean? = null
+        val cibling: Boolean? = null,
     )
 
     data class Gender(val value: Int, val label: String) {

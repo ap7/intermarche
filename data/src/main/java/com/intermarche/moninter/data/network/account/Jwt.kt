@@ -1,9 +1,9 @@
 package com.intermarche.moninter.data.network.account
 
 import android.util.Base64
+import timber.log.Timber
 import java.io.UnsupportedEncodingException
 import java.nio.charset.Charset
-import timber.log.Timber
 
 @Throws(UnsupportedEncodingException::class)
 fun String.decodeJwt(): String {

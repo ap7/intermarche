@@ -29,7 +29,7 @@ import timber.log.Timber
 
 class PasswordResetRequestViewModelFactoryBuilder(
     private val resetPasswordUseCase: ResetPasswordUseCase,
-    private val emailActivationService: EmailActivationService
+    private val emailActivationService: EmailActivationService,
 ) {
     fun build(email: String): Factory {
         return object : Factory {
@@ -37,7 +37,7 @@ class PasswordResetRequestViewModelFactoryBuilder(
                 return PasswordResetRequestViewModel(
                     email,
                     resetPasswordUseCase,
-                    emailActivationService = emailActivationService
+                    emailActivationService = emailActivationService,
                 ) as T
             }
         }
@@ -55,7 +55,7 @@ class PasswordResetRequestViewModelFactoryBuilder(
 class PasswordResetRequestViewModel(
     email: String,
     private val resetPasswordUseCase: ResetPasswordUseCase,
-    private val emailActivationService: EmailActivationService
+    private val emailActivationService: EmailActivationService,
 ) : ViewModel() {
     val compositeDisposable = CompositeDisposable()
     var shouldShowError = false
@@ -91,10 +91,14 @@ class PasswordResetRequestViewModel(
                 Timber.e(it)
                 isLoading.set(false)
                 _onEvent.value =
-                    if (it is ResetPasswordActivationError) EmailNewActivationRequestEvent(
-                        emailRequest,
-                        messageRes = string.email_not_activited_error_message
-                    ) else ErrorMessageEvent(it.toCommonErrorStringRes(isWriteOperation = true))
+                    if (it is ResetPasswordActivationError) {
+                        EmailNewActivationRequestEvent(
+                            emailRequest,
+                            messageRes = string.email_not_activited_error_message,
+                        )
+                    } else {
+                        ErrorMessageEvent(it.toCommonErrorStringRes(isWriteOperation = true))
+                    }
             })
     }
 

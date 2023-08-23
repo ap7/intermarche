@@ -18,7 +18,7 @@ data class Message(
     val id: String,
     val displayLabel: String,
     val body: String,
-    val creationDate: LocalDateTime
+    val creationDate: LocalDateTime,
 ) {
     enum class Origin {
         SHOP, CUSTOMER
@@ -28,7 +28,7 @@ data class Message(
 @Keep
 data class Topic(
     val type: Type = Type.FREE_TEXT,
-    val value: String
+    val value: String,
 ) {
     enum class Type {
         FREE_TEXT, REASON_CODE

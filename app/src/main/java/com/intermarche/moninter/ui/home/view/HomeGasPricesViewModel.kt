@@ -20,7 +20,7 @@ import com.intermarche.moninter.BR
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_GAS_PRICES_ID
-import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_TYPE
+import com.intermarche.moninter.domain.dynamicui.DynamicUiType
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.tools.databinding.ObservableString
@@ -45,7 +45,7 @@ class HomeGasPricesViewModel(
     override val layout: Int = R.layout.home_gas_prices,
     override val variable: Int = BR.model,
     override val key: HomeItems = HomeItems.GasPrices,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : HomeItemViewModel, ViewModel() {
     val isShown = ObservableBoolean(false)
     val gasPrices = ObservableArrayList<AutobindedViewModel>()
@@ -81,19 +81,19 @@ class HomeGasPricesViewModel(
     val dragNDropHelper = ItemTouchHelper(
         object : ItemTouchHelper.SimpleCallback(
             ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT,
-            0
+            0,
         ) {
             override fun onMove(
                 recyclerView: RecyclerView,
                 viewHolder: ViewHolder,
-                target: ViewHolder
+                target: ViewHolder,
             ): Boolean {
                 onSwipeItem(viewHolder.absoluteAdapterPosition, target.absoluteAdapterPosition)
                 return true
             }
 
             override fun onSwiped(viewHolder: ViewHolder, direction: Int) {}
-        }
+        },
     )
 
     fun onClickEditOrder(view: View) {
@@ -107,7 +107,7 @@ class HomeGasPricesViewModel(
                 gasStationUseCase.getPersonalizedOrder().map { type ->
                     currentGasPrices.find { (it as? GasPriceViewModel)?.type == type }
                         ?: GasTypeViewModel(type, context)
-                }
+                },
             )
             isDragNDropActive.set(true)
             editOrderRes.set(R.drawable.ic_check_checked)
@@ -149,9 +149,9 @@ class HomeGasPricesViewModel(
                         prices.gasPrices?.map {
                             GasPriceViewModel(
                                 it,
-                                R.layout.home_gas_prices_item
+                                R.layout.home_gas_prices_item,
                             )
-                        } ?: emptyList()
+                        } ?: emptyList(),
                     )
                     isShown.set(prices.gasPrices?.isNotEmpty() ?: false)
                 }.onFailure {
@@ -172,7 +172,7 @@ class HomeGasPricesViewModel(
         gasStationUseCase.savePersonalizedOrder(
             gasPrices.mapNotNull {
                 (it as? GasItemViewModel)?.type
-            }
+            },
         )
         refreshGasPrices()
     }
@@ -182,7 +182,7 @@ class HomeGasPricesViewModel(
     init {
         compositeDisposable += getDynamicUiUseCase.getCategoryDynamicUi(
             DYNAMIC_UI_GAS_PRICES_ID,
-            DYNAMIC_UI_TYPE.HOME
+            DynamicUiType.HOME,
         )
             .subscribe({
                 it.value?.let { dynamicUiItem ->

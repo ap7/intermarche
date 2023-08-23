@@ -19,7 +19,7 @@ class DeliveryModeItemViewModelTest {
             code = "777",
             freeDeliveryThresholdAmount = 0.0,
             totalDeliveryMinDays = 4,
-            price = 77777.77777
+            price = 77777.77777,
         )
 
         val fakeModePdv = Mode(
@@ -27,7 +27,7 @@ class DeliveryModeItemViewModelTest {
             label = "fakeString",
             code = "RETPDV",
             freeDeliveryThresholdAmount = 7777.777,
-            price = 77777.77777
+            price = 77777.77777,
         )
     }
 
@@ -35,7 +35,7 @@ class DeliveryModeItemViewModelTest {
     fun ensureIsFreeWhenDeliveryThresholdAmountIsEqualsToZero() {
         val viewModel = DeliveryModeItemViewModel(
             mode = fakeMode.copy(freeDeliveryThresholdAmount = 0.0, price = null),
-            androidResources = mock()
+            androidResources = mock(),
         )
         assertThat(viewModel.isFree).isTrue()
         assertThat(viewModel.shouldShowFreeDeliveryThresholdAmount).isFalse()
@@ -45,7 +45,7 @@ class DeliveryModeItemViewModelTest {
     fun ensureIsFreeWhenDeliveryThresholdAmountIsNull() {
         val viemModel = DeliveryModeItemViewModel(
             mode = fakeMode.copy(freeDeliveryThresholdAmount = null),
-            androidResources = mock()
+            androidResources = mock(),
         )
         assertThat(viemModel.shouldShowFreeDeliveryThresholdAmount).isFalse()
         assertThat(viemModel.isFree).isFalse()
@@ -55,7 +55,7 @@ class DeliveryModeItemViewModelTest {
     fun ensureIsFreeWhenDeliveryThresholdAmountIsNotnullAndNotEqualToZero() {
         val viemModel = DeliveryModeItemViewModel(
             mode = fakeMode.copy(freeDeliveryThresholdAmount = 7.7),
-            androidResources = mock()
+            androidResources = mock(),
         )
         assertThat(viemModel.isFree).isFalse()
         assertThat(viemModel.shouldShowFreeDeliveryThresholdAmount).isTrue()
@@ -65,7 +65,7 @@ class DeliveryModeItemViewModelTest {
     fun pictoShouldBeIcdriveWhenModeCodeIsRTPDV() {
         val viemModel = DeliveryModeItemViewModel(
             mode = fakeModePdv,
-            androidResources = mock()
+            androidResources = mock(),
         )
         assertThat(viemModel.picto).isEqualTo(R.drawable.ic_drive)
     }
@@ -74,7 +74,7 @@ class DeliveryModeItemViewModelTest {
     fun pictoShouldBeIcModeDeLivraisonWhenModeCodeIsNotRTPDV() {
         val viemModel = DeliveryModeItemViewModel(
             mode = fakeMode,
-            androidResources = mock()
+            androidResources = mock(),
         )
         assertThat(viemModel.picto).isEqualTo(R.drawable.ic_mode_de_livraison)
     }
@@ -83,7 +83,7 @@ class DeliveryModeItemViewModelTest {
     fun testShouldShowTotalDeliveryMinDays() {
         val viemModel = DeliveryModeItemViewModel(
             mode = fakeMode.copy(totalDeliveryMinDays = 4),
-            androidResources = mock()
+            androidResources = mock(),
         )
 
         assertThat(viemModel.shouldShowTotalDeliveryMinDays).isNotNull()

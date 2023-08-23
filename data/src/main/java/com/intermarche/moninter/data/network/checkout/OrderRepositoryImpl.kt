@@ -22,14 +22,14 @@ class OrderRepositoryImpl(
     private val orderErrorMapper: ErrorMapper,
     private val validationErrorMapper: ErrorMapper,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    private val trackingContextCollector: PartnerTrackingContextCollector
+    private val trackingContextCollector: PartnerTrackingContextCollector,
 ) : OrderRepository {
 
     override suspend fun offlineOrder(
         customerInfo: CustomerInfo,
         checkoutData: CheckoutData,
         storeId: String,
-        isExceptionalFallback: Boolean?
+        isExceptionalFallback: Boolean?,
     ): Result<OrderResponse> = withContext(backgroundDispatcher) {
         trackingContextCollector.generateTrackingData(originType = OriginType.Purchase)
         executeSafeApiCall {
@@ -37,7 +37,7 @@ class OrderRepositoryImpl(
                 customerId = customerInfo.id,
                 request = checkoutData.toCheckoutRequest(storeId, customerInfo),
                 isFallback = isExceptionalFallback == false,
-                isExceptionalFallback = isExceptionalFallback == true
+                isExceptionalFallback = isExceptionalFallback == true,
             )
         }.mapCatching { orderJson ->
             trackingContextCollector.recycle()
@@ -51,14 +51,14 @@ class OrderRepositoryImpl(
         customerInfo: CustomerInfo,
         checkoutData: CheckoutData,
         storeId: String,
-        isRetry: Boolean
+        isRetry: Boolean,
     ): Result<String> = withContext(backgroundDispatcher) {
         trackingContextCollector.generateTrackingData(originType = OriginType.Purchase)
         executeSafeApiCall {
             checkoutTunnelApi.onlineOrder(
                 customerInfo.id,
                 checkoutData.toCheckoutRequest(storeId, customerInfo),
-                isRetry
+                isRetry,
             )
         }.mapCatching { orderJson ->
             trackingContextCollector.recycle()
@@ -71,7 +71,7 @@ class OrderRepositoryImpl(
     override suspend fun validateOrder(
         token: String,
         rcId: String,
-        isRetry: Boolean
+        isRetry: Boolean,
     ): Result<OrderResponse> =
         withContext(backgroundDispatcher) {
             executeSafeApiCall {

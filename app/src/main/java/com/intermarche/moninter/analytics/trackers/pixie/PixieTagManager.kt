@@ -43,7 +43,7 @@ class PixieTagManager(
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
     private val gson: Gson,
-    private val uniqueIdGenerator: UniqueIdGenerator
+    private val uniqueIdGenerator: UniqueIdGenerator,
 ) : RxStartAppWorker() {
     companion object {
         const val USER_ID_PARAM_KEY = "user_id"
@@ -61,7 +61,7 @@ class PixieTagManager(
     @Keep
     enum class Direction(val label: String) {
         LEFT("LEFT"),
-        RIGHT("RIGHT")
+        RIGHT("RIGHT"),
     }
 
     private var isPixieInitialized = false
@@ -71,11 +71,10 @@ class PixieTagManager(
         if (isFrFlavor()) {
             Pixie.initialize(
                 BuildConfig.PIXIE_ID,
-                context
+                context,
             )
             isPixieInitialized = true
             ProcessLifecycleOwner.get().lifecycleScope.launch {
-
                 onlinePreferences.observeAccountId()
                     .map { accountId ->
                         if (accountId == null) {
@@ -97,7 +96,7 @@ class PixieTagManager(
     @DelicateCoroutinesApi
     fun sendPurchase(
         orderId: String,
-        items: List<ShoppingCart.Item>
+        items: List<ShoppingCart.Item>,
     ) {
         ProcessLifecycleOwner.get().lifecycleScope.launch(backgroundDispatcher) {
             if (isPixieInitialized) {
@@ -106,7 +105,7 @@ class PixieTagManager(
                         orderId = orderId,
                         currency = currency.displayName,
                         userId = it,
-                        products = items.map { it.toProductOrderPixie() }
+                        products = items.map { it.toProductOrderPixie() },
                     )
                     val pixieParams = PixieParams()
                     pixieParams.put(USER_ID_PARAM_KEY, it)
@@ -114,7 +113,7 @@ class PixieTagManager(
                     val eventSent = Pixie.fireEvent(
                         ORDER_EVENT,
                         pixieParams,
-                        context
+                        context,
                     )
                     Timber.i("event $ORDER_EVENT $eventSent")
                 }
@@ -133,7 +132,7 @@ class PixieTagManager(
                 } ?: kotlin.run {
                     pixieParams.put(
                         ANONYMOUS_USER_ID_PARAM_KEY,
-                        uniqueIdGenerator.getAdvertisingId().onErrorReturn { "" }.await()
+                        uniqueIdGenerator.getAdvertisingId().onErrorReturn { "" }.await(),
                     )
                 }
                 pixieParams.put(
@@ -144,9 +143,9 @@ class PixieTagManager(
                             quantity = quantity,
                             productID = product.idProduit,
                             currency = currency.currencyCode,
-                            auctionID = auctionId
-                        )
-                    )
+                            auctionID = auctionId,
+                        ),
+                    ),
                 )
                 val eventSent = Pixie.fireEvent(ADD_CART_EVENT, pixieParams, context)
                 Timber.i("event $ADD_CART_EVENT $eventSent")

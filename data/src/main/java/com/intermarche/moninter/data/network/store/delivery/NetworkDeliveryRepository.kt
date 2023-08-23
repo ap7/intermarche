@@ -10,11 +10,11 @@ import kotlinx.coroutines.withContext
 
 class NetworkDeliveryRepository(
     private val api: DeliveryApi,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : DeliveryRepository {
     override suspend fun getAddressesEligibility(
         storeId: String,
-        addresses: List<UserAddress>
+        addresses: List<UserAddress>,
     ): Result<List<CityEligibility>> =
         withContext(backgroundDispatcher) {
             executeSafeApiCall {
@@ -25,10 +25,10 @@ class NetworkDeliveryRepository(
                             AddressInfoJson(
                                 id = it.id,
                                 latitude = it.addressInfo.latitude ?: 0.0,
-                                longitude = it.addressInfo.longitude ?: 0.0
+                                longitude = it.addressInfo.longitude ?: 0.0,
                             )
-                        }
-                    )
+                        },
+                    ),
                 )
             }.mapCatching { it.addresses.map { address -> address.toDomain() } }
         }

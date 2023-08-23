@@ -45,14 +45,14 @@ class PackagesSellerMainViewModelTest {
     fun should_take_in_account_itm_cart() {
         given(chooseDeliveryUseCase.mkpSellers).willReturn(
             setOf(
-                CartSeller(id = "1", name = "boutique de test", amount = 1000.0)
-            )
+                CartSeller(id = "1", name = "boutique de test", amount = 1000.0),
+            ),
         )
 
         val mainViewModel = PackagesSellerMainViewModel(
             chooseDeliveryUseCase,
             totalCommandUseCase,
-            tagManager
+            tagManager,
         )
 
         given(chooseDeliveryUseCase.hasItmDeliveries).willAnswer { true }
@@ -67,14 +67,14 @@ class PackagesSellerMainViewModelTest {
         given(chooseDeliveryUseCase.mkpSellers).willReturn(
             setOf(
                 CartSeller(id = "1", name = "boutique de test", amount = 100.0),
-                CartSeller(id = "2", name = "boutique de test", amount = 1000.0)
-            )
+                CartSeller(id = "2", name = "boutique de test", amount = 1000.0),
+            ),
         )
 
         val mainViewModel = PackagesSellerMainViewModel(
             chooseDeliveryUseCase,
             totalCommandUseCase,
-            tagManager
+            tagManager,
         )
 
         mainViewModel.state.value.onClick.invoke()
@@ -84,9 +84,9 @@ class PackagesSellerMainViewModelTest {
                 CartSeller(
                     id = "1",
                     name = "boutique de test",
-                    amount = 100.0
-                )
-            )
+                    amount = 100.0,
+                ),
+            ),
         )
         Truth.assertThat(mainViewModel.recapItems.count()).isEqualTo(0)
 
@@ -99,18 +99,18 @@ class PackagesSellerMainViewModelTest {
                 CartSeller(
                     id = "1",
                     name = "boutique de test",
-                    amount = 100.0
-                )
-            )
+                    amount = 100.0,
+                ),
+            ),
         ).isEmpty()
         Truth.assertThat(
             chooseDeliveryUseCase.getCartSellerPickedPackages(
                 CartSeller(
                     id = "2",
                     name = "boutique de test 2",
-                    amount = 100.0
-                )
-            )
+                    amount = 100.0,
+                ),
+            ),
         ).isEmpty()
     }
 }

@@ -32,7 +32,7 @@ fun GamesHubScreen(uiState: GamesHubUiState, listener: (GameHubEntry) -> Unit) {
         modifier = Modifier
             .background(ItmColors.blueGrey)
             .fillMaxSize()
-            .padding(horizontal = 24.dp, vertical = 16.dp)
+            .padding(horizontal = 24.dp, vertical = 16.dp),
     ) {
         items(uiState.listGames) {
             GamesHubCard(it, listener)
@@ -45,12 +45,12 @@ fun GamesHubCard(data: GameHubEntryUiState, listener: (GameHubEntry) -> Unit) {
     ItmCard(
         modifier = Modifier.fillMaxWidth(),
         withElevation = true,
-        onClick = { if (!data.loading) listener.invoke(data.type) }
+        onClick = { if (!data.loading) listener.invoke(data.type) },
     ) {
         Box(modifier = Modifier.padding(16.dp)) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
-                modifier = Modifier
+                modifier = Modifier,
             ) {
                 Image(painterResource(data.type.icon), null, modifier = Modifier.size(48.dp))
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -73,9 +73,9 @@ fun GamesHubScreenNoGamePreview() {
             GamesHubUiState(
                 listOf(
                     GameHubEntryUiState(GameHubEntry.CHALLENGES),
-                    GameHubEntryUiState(GameHubEntry.BIG_GAMES)
-                )
-            )
+                    GameHubEntryUiState(GameHubEntry.BIG_GAMES),
+                ),
+            ),
         ) {
         }
     }
@@ -90,9 +90,9 @@ fun GamesHubScreenGamePreview() {
                 listOf(
                     GameHubEntryUiState(GameHubEntry.INSTANT),
                     GameHubEntryUiState(GameHubEntry.CHALLENGES, true),
-                    GameHubEntryUiState(GameHubEntry.BIG_GAMES)
-                )
-            )
+                    GameHubEntryUiState(GameHubEntry.BIG_GAMES),
+                ),
+            ),
         ) {
         }
     }

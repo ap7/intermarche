@@ -25,8 +25,8 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.wording
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import javax.inject.Inject
 import timber.log.Timber
+import javax.inject.Inject
 
 class LegacySignInActivity : BaseActivity(R.layout.signin_activity) {
 
@@ -37,7 +37,7 @@ class LegacySignInActivity : BaseActivity(R.layout.signin_activity) {
         fun createIntent(
             source: Activity,
             titleId: Int = R.string.signin_default_title,
-            descId: Int = R.string.signin_default_desc
+            descId: Int = R.string.signin_default_desc,
         ): Intent {
             return source.intentFor<LegacySignInActivity>().apply {
                 putExtra(EXTRA_TITLE_RESOURCE, titleId)
@@ -72,8 +72,8 @@ class LegacySignInActivity : BaseActivity(R.layout.signin_activity) {
         descriptionTextView.setText(
             intent.getIntExtra(
                 EXTRA_DESC_RESOURCE,
-                R.string.signin_default_desc
-            )
+                R.string.signin_default_desc,
+            ),
         )
 
         formValidator.setFormRootView(formContainer)
@@ -90,7 +90,7 @@ class LegacySignInActivity : BaseActivity(R.layout.signin_activity) {
                     hideKeyboard(view)
                     attemptSignIn()
                     return@OnEditorActionListener true
-                }
+                },
             )
         }
     }
@@ -128,7 +128,7 @@ class LegacySignInActivity : BaseActivity(R.layout.signin_activity) {
                             }
                         }
                     }
-                }
+                },
             )
     }
 

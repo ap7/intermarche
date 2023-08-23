@@ -54,7 +54,7 @@ fun AutoSizeText(
             fontFamily = fontFamily,
             fontWeight = fontWeight,
             style = textStyle,
-            textAlign = textAlign
+            textAlign = textAlign,
         )
         return
     }
@@ -77,12 +77,12 @@ fun AutoSizeText(
                 scaledTextStyle =
                     scaledTextStyle.copy(
                         fontSize = scaledTextStyle.fontSize * 0.9,
-                        lineHeight = scaledTextStyle.lineHeight * 0.9
+                        lineHeight = scaledTextStyle.lineHeight * 0.9,
                     )
             } else {
                 readyToDraw = true
             }
-        }
+        },
     )
 }
 
@@ -93,7 +93,7 @@ fun AutoSizeText(
     textStyle: TextStyle = LocalTextStyle.current,
     color: Color = Color.Unspecified,
     fontFamily: FontFamily? = null,
-    fontWeight: FontWeight? = null
+    fontWeight: FontWeight? = null,
 ) {
     AutoSizeText(
         text = AnnotatedString(text),
@@ -101,7 +101,7 @@ fun AutoSizeText(
         textStyle = textStyle,
         color = color,
         fontFamily = fontFamily,
-        fontWeight = fontWeight
+        fontWeight = fontWeight,
     )
 }
 
@@ -123,7 +123,7 @@ fun htmlStringResource(@StringRes id: Int, vararg formatArgs: Any): AnnotatedStr
 @Composable
 fun htmlString(
     htmlString: String,
-    boldFontWeight: FontWeight = FontWeight.Bold
+    boldFontWeight: FontWeight = FontWeight.Bold,
 ): AnnotatedString {
     val spanned = HtmlCompat.fromHtml(htmlString, HtmlCompat.FROM_HTML_MODE_LEGACY)
     return buildAnnotatedString {
@@ -141,10 +141,10 @@ fun htmlString(
                         addStyle(
                             SpanStyle(
                                 fontWeight = boldFontWeight,
-                                fontStyle = FontStyle.Italic
+                                fontStyle = FontStyle.Italic,
                             ),
                             start,
-                            end
+                            end,
                         )
                 }
                 is UnderlineSpan ->

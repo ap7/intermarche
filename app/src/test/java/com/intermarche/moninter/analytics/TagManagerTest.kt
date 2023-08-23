@@ -74,7 +74,7 @@ class TagManagerTest {
             phone = "0100000000",
             storeId = "StoreId",
             optOuts = OptOuts(),
-            nif = null
+            nif = null,
         )
         given(onlinePreferences.observeAccount()).willReturn(Observable.just(some(partAccount)))
         given(onlinePreferences.observeAccountId()).willAnswer {
@@ -94,7 +94,7 @@ class TagManagerTest {
             retailMediaUseCase = mock(),
             pixieTagManager = mock(),
             winePartnerProvider = mock(),
-            pdmParser = mock()
+            pdmParser = mock(),
         )
     }
 
@@ -102,10 +102,11 @@ class TagManagerTest {
     fun shouldSendTwoAdjustEvents() {
         // When
         tagManager.tagAddToCart(
-            product = mock(), 7,
+            product = mock(),
+            7,
             5,
-            ADD_TO_CART_FROM.CLASSIC,
-            false
+            AddToCartFrom.CLASSIC,
+            false,
         )
 
         // Then
@@ -119,8 +120,8 @@ class TagManagerTest {
             product = mock(),
             2,
             2,
-            ADD_TO_CART_FROM.CLASSIC,
-            false
+            AddToCartFrom.CLASSIC,
+            false,
         )
 
         // Then
@@ -134,8 +135,8 @@ class TagManagerTest {
             product = mock(),
             3,
             2,
-            ADD_TO_CART_FROM.CLASSIC,
-            false
+            AddToCartFrom.CLASSIC,
+            false,
         )
 
         // Then

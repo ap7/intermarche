@@ -48,7 +48,7 @@ class ProductImageZoomActivity : BaseActivity(layoutId = R.layout.product_detail
             imageUrls,
             supportFragmentManager,
             isClickable = false,
-            gray = false
+            gray = false,
         )
         imageUrls?.let { if (it.size > 1) pagerIndicator.setupWithViewPager(pagerView) }
 

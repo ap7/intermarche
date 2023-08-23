@@ -52,7 +52,7 @@ class SellerPackagesViewModelTest {
         val packageItems = listOf(packagesItem, packagesItem.copy(id = "2", quantity = 3))
         val cartItems = listOf(
             cartItem.copy(product = productData.domain.product.copy(itemId = "1", label = "test1")),
-            cartItem.copy(product = productData.domain.product.copy(itemId = "2", label = "test2"))
+            cartItem.copy(product = productData.domain.product.copy(itemId = "2", label = "test2")),
         )
 
         given(chooseDeliveryUseCase.getSellerPackages(seller.id)).willReturn(
@@ -62,16 +62,16 @@ class SellerPackagesViewModelTest {
                     pickedShippingType = null,
                     allowedShippingTypes = listOf(
                         shippingType,
-                        shippingType.copy(type = EXP)
+                        shippingType.copy(type = EXP),
                     ),
-                    items = packageItems
-                )
-            )
+                    items = packageItems,
+                ),
+            ),
         )
         given(mainViewModel.getCurrentCartIndex()).willReturn(1)
 
         given(chooseDeliveryUseCase.zipWithCartItems(seller.id, packageItems)).willReturn(
-            packageItems.zip(cartItems)
+            packageItems.zip(cartItems),
         )
 
         given(totalCommandUseCase.sellerCount).willReturn(2)
@@ -81,7 +81,7 @@ class SellerPackagesViewModelTest {
             seller = seller,
             mainViewModel = mainViewModel,
             totalCommandUseCase = totalCommandUseCase,
-            chooseDeliveryUseCase = chooseDeliveryUseCase
+            chooseDeliveryUseCase = chooseDeliveryUseCase,
         )
 
         Truth.assertThat(viewModel.autoBindedViewModels[0]).isEqualTo(
@@ -92,21 +92,21 @@ class SellerPackagesViewModelTest {
                 cartNumber = 1,
                 productCount = 2,
                 clearCart = null,
-                cartsCount = 2
-            )
+                cartsCount = 2,
+            ),
         )
         Truth.assertThat(viewModel.autoBindedViewModels[1]).isEqualTo(SellerPackageHeader(1))
         Truth.assertThat(
             viewModel.autoBindedViewModels.count
-            { it is SellerPackageProductItem && it.label.toString() == "test1" }
+                { it is SellerPackageProductItem && it.label.toString() == "test1" },
         ).isEqualTo(0)
         Truth.assertThat(
             viewModel.autoBindedViewModels.count
-            { it is SellerPackageProductItem && it.label.toString() == "test2" }
+                { it is SellerPackageProductItem && it.label.toString() == "test2" },
         ).isEqualTo(0)
         Truth.assertThat(
             viewModel.autoBindedViewModels.count
-            { it is ShippingPackageChoosePackageItemViewModel }
+                { it is ShippingPackageChoosePackageItemViewModel },
         ).isEqualTo(2)
     }
 
@@ -121,7 +121,7 @@ class SellerPackagesViewModelTest {
             comment = "",
             isSynced = true,
             offerId = "1000",
-            quantityIncrementCount = 2
+            quantityIncrementCount = 2,
         )
         val packagesItem =
             PackageItem(id = "1", amount = 100.0, quantity = 2, catalog = MKP, unitPrice = "100.0")

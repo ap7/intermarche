@@ -36,20 +36,20 @@ data class LoyaltyResponseExtendedJson(
     @SerializedName("soldeDec") val totalBalancePT: Long? = null,
     @SerializedName("listeSoldeImm") val balanceAvailable: List<BalanceAvailable>? = null,
     @SerializedName("listeSoldeAtt") val pendingBalances: List<PendingBalances>? = null,
-    @SerializedName("listeSoldeDiff") val deferredBalances: List<DeferredBalances>? = null
+    @SerializedName("listeSoldeDiff") val deferredBalances: List<DeferredBalances>? = null,
 ) {
 
     @Keep
     data class OperationBalance(
         @SerializedName("code") val code: String,
         @SerializedName("balance") val balance: Int,
-        @SerializedName("dateTime") val dateTime: String?
+        @SerializedName("dateTime") val dateTime: String?,
     )
 
     @Keep
     data class BalanceAvailable(
         @SerializedName("soldeImm") val balance: Long?,
-        @SerializedName("codeCanalDecagnot") val channelCode: String?
+        @SerializedName("codeCanalDecagnot") val channelCode: String?,
     )
 
     @Keep
@@ -57,14 +57,14 @@ data class LoyaltyResponseExtendedJson(
         @SerializedName("soldeAtt") val balance: Long?,
         @SerializedName("dateDebutUtil") val startDate: String?,
         @SerializedName("dateFinUtil") val endDate: String?,
-        @SerializedName("codeCanalDecagnot") val channelCode: String?
+        @SerializedName("codeCanalDecagnot") val channelCode: String?,
     )
 
     @Keep
     data class PendingBalances(
         @SerializedName("soldeAtt") val balance: Long?,
         @SerializedName("dateDebutUtil") val startDate: String?,
-        @SerializedName("codeCanalDecagnot") val channelCode: String?
+        @SerializedName("codeCanalDecagnot") val channelCode: String?,
     )
 
     companion object {

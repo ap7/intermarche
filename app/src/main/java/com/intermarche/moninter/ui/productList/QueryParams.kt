@@ -32,7 +32,7 @@ data class QueryParamsProducts(
             sortCriteria = sort.criteria,
             sortOrder = sort.order,
             filters = filters,
-            catalogType = if (!onlyItmProducts) defaultCatalogType else listOf(CatalogType.PDV)
+            catalogType = if (!onlyItmProducts) defaultCatalogType else listOf(CatalogType.PDV),
         )
     }
 }
@@ -75,7 +75,7 @@ data class QueryParamsSearch(
             sortOrder = sort.order,
             filters = filters,
             totalPages = totalPages,
-            catalogType = if (!onlyItmProducts) defaultCatalogType else listOf(CatalogType.PDV)
+            catalogType = if (!onlyItmProducts) defaultCatalogType else listOf(CatalogType.PDV),
         )
     }
 }

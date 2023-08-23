@@ -10,7 +10,7 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 
 class FavouriteListCreationDialogViewModelFactory(
-    val favouriteListsRepository: FavouriteListsRepository
+    val favouriteListsRepository: FavouriteListsRepository,
 ) {
     fun supply() =
         FavouriteListCreationDialogViewModel(favouriteListsRepository = favouriteListsRepository)

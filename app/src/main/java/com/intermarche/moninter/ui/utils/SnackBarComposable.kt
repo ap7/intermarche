@@ -21,14 +21,14 @@ fun ShowGenericErrorSnackBar(
     @StringRes messageLabel: Int = R.string.error_ws,
     @StringRes actionLabel: Int = R.string.retry,
     onDismiss: () -> Unit,
-    onRetry: () -> Unit
+    onRetry: () -> Unit,
 ) {
     val message = toAnnotatedString(labelRes = messageLabel)
     val action = toAnnotatedString(labelRes = actionLabel)
     LaunchedEffect(Unit) {
         val snackbarResult = snackbarHostState.showSnackbar(
             message = message.toString(),
-            actionLabel = action.toString()
+            actionLabel = action.toString(),
         )
         when (snackbarResult) {
             SnackbarResult.Dismissed -> onDismiss()
@@ -39,11 +39,11 @@ fun ShowGenericErrorSnackBar(
 
 @Composable
 fun ItmSnackbarHost(
-    snackbarHostState: SnackbarHostState
+    snackbarHostState: SnackbarHostState,
 ) {
     SnackbarHost(snackbarHostState) { data ->
         ItmSnackBar(
-            snackbarData = data
+            snackbarData = data,
         )
     }
 }
@@ -51,7 +51,7 @@ fun ItmSnackbarHost(
 @Composable
 fun ItmSnackbarHost(
     snackbarData: Flow<SnackBarComposeDataHolder>,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     SnackbarHost(snackbarHostState, modifier) { data ->
@@ -65,7 +65,7 @@ fun ItmSnackbarHost(
                 message = snackBarMessage.message,
                 duration = snackBarMessage.duration,
                 actionLabel = snackBarMessage.actionLabel,
-                withDismissAction = false
+                withDismissAction = false,
             )
 
             when (snackbarResult) {
@@ -82,5 +82,5 @@ data class SnackBarComposeDataHolder(
     val message: String,
     val duration: SnackbarDuration = SnackbarDuration.Short,
     val actionLabel: String? = null,
-    val action: (() -> Unit)? = null
+    val action: (() -> Unit)? = null,
 )

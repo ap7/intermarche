@@ -41,8 +41,8 @@ class FirstNameFieldTest {
         Truth.assertThat(
             FirstNameField.validate(
                 "azertyuiopqdfghjskjhqkjsqdijuykjqsdqsdqsdqd",
-                true
-            )
+                true,
+            ),
         )
             .isEqualTo(Either(false, R.string.signup_error_firstname))
     }

@@ -14,7 +14,7 @@ class OrderRecapAddressesViewHolder(
     val shippingAddress: UserAddress?,
     val pickUpAddress: Store?,
     val billingAddress: BillingAddress?,
-    val isSectionHeaderVisible: Boolean = false
+    val isSectionHeaderVisible: Boolean = false,
 ) : AutobindedViewModel {
     override val layout: Int = R.layout.order_recap_addresses
     override val variable: Int = BR.model
@@ -25,7 +25,7 @@ class OrderRecapAddressesViewHolder(
 
 fun UserAddress.toFormattedAddress() =
     "${userInfo.lastName} ${userInfo.firstName}\n${addressInfo.mainAddress}\n${addressInfo.zipCode} ${addressInfo.cityName}".uppercase(
-        countryLocale
+        countryLocale,
     )
 
 fun Store.toFormattedAddress(): String {

@@ -10,17 +10,17 @@ import io.reactivex.Observable
 
 class RemoteHomeRowRepoImpl(
     val remoteConfigContract: RemoteConfigContract,
-    val onlinePreferences: OnlinePreferences
+    val onlinePreferences: OnlinePreferences,
 ) : RemoteHomeRowRepo {
 
     override fun fetchRemoteHomeRowModel(userProperties: MutableMap<String, Any?>): Observable<List<HomeRemoteRowModel>> {
         return remoteConfigContract.getRemoteConfigString("edito").map {
             GsonBuilder().create().fromJson(
                 it,
-                EditoResponse::class.java
+                EditoResponse::class.java,
             ).home.filter { item ->
                 item.isEnabled && item.resolveHomeRemoteCondition(
-                    userProperties
+                    userProperties,
                 ) && !item.isRowHidden()
             }
         }

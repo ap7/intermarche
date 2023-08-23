@@ -11,7 +11,7 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 class FetchDataLayerUseCase(
     private val dataLayerRepository: DataLayerRepository,
     private val exceptionReporter: ExceptionReporter,
-    private val authStateRepository: AuthStateRepository
+    private val authStateRepository: AuthStateRepository,
 ) {
     suspend fun execute(store: Store, accountId: String?, account: Account?): DataLayer {
         return if (authStateRepository.isAuthorized() && accountId == null) {
@@ -19,9 +19,11 @@ class FetchDataLayerUseCase(
             getDefaultDataLayer(store, account, null)
         } else {
             dataLayerRepository.getDataLayer(
-                store, account, accountId
+                store,
+                account,
+                accountId,
             ).getOrDefault(
-                getDefaultDataLayer(store, account, accountId)
+                getDefaultDataLayer(store, account, accountId),
             )
         }
     }
@@ -29,7 +31,7 @@ class FetchDataLayerUseCase(
     private fun getDefaultDataLayer(
         store: Store,
         account: Account?,
-        accountId: String?
+        accountId: String?,
     ): DataLayer {
         return DataLayer(
             storeName = store.fullStoreName,
@@ -45,7 +47,7 @@ class FetchDataLayerUseCase(
             userCardHolder = if (account?.loyaltyCard != null) 1 else 0,
             userEmail = account?.email,
             userBirthdate = account?.birthDate,
-            userFirstname = account?.firstName
+            userFirstname = account?.firstName,
         )
     }
 }

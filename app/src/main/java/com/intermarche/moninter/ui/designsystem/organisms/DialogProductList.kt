@@ -39,7 +39,7 @@ fun DialogProductList(
     @StringRes secondaryActionLabelRes: Int? = null,
     secondaryActionLabelAnnotatedString: AnnotatedString? = null,
     secondaryActionLabelResData: LabelHolder? = null,
-    secondaryAction: (() -> Unit)? = null
+    secondaryAction: (() -> Unit)? = null,
 ) {
     ItmDialogCustomContent(
         onDismissRequest = onDismissRequest,
@@ -57,16 +57,16 @@ fun DialogProductList(
         secondaryActionLabelAnnotatedString = secondaryActionLabelAnnotatedString,
         secondaryActionLabelResData = secondaryActionLabelResData,
         secondaryAction = secondaryAction,
-        horizontalPadding = 16.dp
+        horizontalPadding = 16.dp,
     ) {
         DialogContentProductList(
             message = toNullableAnnotatedString(
                 messageString,
                 messageRes,
                 messageAnnotatedString,
-                messageResData
+                messageResData,
             ),
-            products = products
+            products = products,
         )
     }
 }
@@ -79,15 +79,15 @@ private const val OtherComponentsHeightDp = 164
 @Composable
 internal fun DialogContentProductList(
     message: AnnotatedString?,
-    products: List<ShoppingCart.Item>
+    products: List<ShoppingCart.Item>,
 ) {
     Column(
         modifier = Modifier.heightIn(
             0.dp,
             // Limit height of this view, to give space for Dialog's buttons en margins.
             // available height (no status or navigation bar)
-            LocalConfiguration.current.screenHeightDp.minus(OtherComponentsHeightDp).dp
-        )
+            LocalConfiguration.current.screenHeightDp.minus(OtherComponentsHeightDp).dp,
+        ),
     ) {
         message?.let { InfoHeader(labelAnnotatedString = it) }
         LazyColumn {

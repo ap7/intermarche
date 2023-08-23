@@ -37,14 +37,14 @@ class CustomOffersViewModelFactory(
     private val useCase: CustomOffersUseCase,
     private val advantagesUseCase: AccountAdvantagesUseCase,
     private val resources: AndroidResources,
-    private val now: Now
+    private val now: Now,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return CustomOffersViewModel(
             useCase,
             advantagesUseCase,
             resources,
-            now
+            now,
         ) as T
     }
 }
@@ -56,7 +56,7 @@ class CustomOffersViewModel(
     private val resources: AndroidResources,
     private val now: Now,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     private val _customOffers = MutableStateFlow<State<CustomOffersUIData>>(loading())
@@ -109,7 +109,7 @@ class CustomOffersViewModel(
                     onlineStore,
                     response.offersTotalNumber.toInt(),
                     convertOfferResponseToListOffers(response),
-                    useCase.hasNavigationOptout()
+                    useCase.hasNavigationOptout(),
                 ).toState()
             } ?: kotlin.run {
                 trackingScreen.postValue(CustomOffersTracking.Error)
@@ -127,7 +127,7 @@ class CustomOffersViewModel(
                 _customFavOffers.value = CustomOffersUIData(
                     onlineStore,
                     response.offersTotalNumber.toInt(),
-                    convertOfferResponseToListOffers(response)
+                    convertOfferResponseToListOffers(response),
                 ).toState()
             } ?: kotlin.run {
                 trackingScreen.postValue(CustomOffersTracking.Error)
@@ -144,7 +144,9 @@ class CustomOffersViewModel(
             increment == 0
         ) {
             useCase.getCustomOffers(userId, cardId, regularPageData.first + increment)
-        } else null
+        } else {
+            null
+        }
     }
 
     private suspend fun loadMoreFavOffers(increment: Int = 1): Result<CustomOfferResponse>? {
@@ -153,7 +155,9 @@ class CustomOffersViewModel(
             increment == 0
         ) {
             useCase.getCustomFavOffers(userId, cardId, favPageData.first + increment)
-        } else null
+        } else {
+            null
+        }
     }
 
     private fun convertOfferResponseToListOffers(response: CustomOfferResponse): List<CustomOfferUIData> {
@@ -170,7 +174,7 @@ class CustomOffersViewModel(
                         rawOffers.addAll(response.offers)
                         regularPageData = regularPageData.copy(
                             first = response.currentPage,
-                            second = response.totalPages
+                            second = response.totalPages,
                         )
                         val listUiData = ArrayList(it.data.listOffers)
                         listUiData.addAll(convertOfferResponseToListOffers(response))
@@ -179,8 +183,8 @@ class CustomOffersViewModel(
                 } ?: kotlin.run {
                     _wordingFeedback.emit(
                         SnackBarComposeDataHolder(
-                            resources.getString(R.string.custom_offers_pagination_error)
-                        )
+                            resources.getString(R.string.custom_offers_pagination_error),
+                        ),
                     )
                 }
             }
@@ -195,7 +199,7 @@ class CustomOffersViewModel(
                         rawFavOffers.addAll(response.offers)
                         favPageData = favPageData.copy(
                             first = response.currentPage,
-                            second = response.totalPages
+                            second = response.totalPages,
                         )
                         val listUiData = ArrayList(it.data.listOffers)
                         listUiData.addAll(convertOfferResponseToListOffers(response))
@@ -204,8 +208,8 @@ class CustomOffersViewModel(
                 } ?: kotlin.run {
                     _wordingFeedback.emit(
                         SnackBarComposeDataHolder(
-                            resources.getString(R.string.custom_offers_pagination_error)
-                        )
+                            resources.getString(R.string.custom_offers_pagination_error),
+                        ),
                     )
                 }
             }
@@ -222,8 +226,8 @@ class CustomOffersViewModel(
                     trackingInteraction.postValue(
                         CustomOffersTrackingInteraction.FavInteraction(
                             offer.title,
-                            !offer.favorite
-                        )
+                            !offer.favorite,
+                        ),
                     )
                     refreshFavoriteStatus(offer)
                     val wording = if (offer.favorite) {
@@ -232,13 +236,13 @@ class CustomOffersViewModel(
                         R.string.custom_offers_fav
                     }
                     _wordingFeedback.emit(
-                        SnackBarComposeDataHolder(resources.getString(wording))
+                        SnackBarComposeDataHolder(resources.getString(wording)),
                     )
                 } else {
                     _wordingFeedback.emit(
                         SnackBarComposeDataHolder(
-                            resources.getString(R.string.custom_offers_fav_error)
-                        )
+                            resources.getString(R.string.custom_offers_fav_error),
+                        ),
                     )
                     Timber.e("Failure to switch fav status")
                 }
@@ -270,7 +274,7 @@ class CustomOffersViewModel(
                     .map { it.createUIDataFromOffer(now) }
                 _customFavOffers.value = uiData.data.copy(
                     maxNbOffers = refreshedOffers.size,
-                    listOffers = refreshedOffers
+                    listOffers = refreshedOffers,
                 ).toState()
             }
         }
@@ -294,13 +298,13 @@ data class CustomOffersUIData(
     val onlineStore: Boolean = false,
     val maxNbOffers: Int = 0,
     val listOffers: List<CustomOfferUIData> = emptyList(),
-    val optout: Boolean = false
+    val optout: Boolean = false,
 )
 
 enum class CustomOfferUnavailabilityType {
     AVAILABLE,
     PERSONNAL_USES_REACHED,
-    MAX_USES_REACHED
+    MAX_USES_REACHED,
 }
 
 @Parcelize
@@ -321,5 +325,5 @@ data class CustomOfferUIData(
     val freeBundleQty: Int,
     val data: CustomOffer,
     val availabilityType: CustomOfferUnavailabilityType = CustomOfferUnavailabilityType.AVAILABLE,
-    val maxUsesReachedDate: String? = null
+    val maxUsesReachedDate: String? = null,
 ) : Parcelable

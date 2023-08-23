@@ -13,7 +13,7 @@ const val LUCK_BANNER_RATIO_LIST = 0.38
 fun LuckyCartBannerCompose(
     luckyCartAd: LuckyCartAd?,
     inList: Boolean,
-    onLuckyCartAdCLick: (LuckyCartAd) -> Unit
+    onLuckyCartAdCLick: (LuckyCartAd) -> Unit,
 ) {
     if (luckyCartAd != null) {
         val modifier = Modifier

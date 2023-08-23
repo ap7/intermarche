@@ -27,7 +27,7 @@ import timber.log.Timber
 class NotificationCenterViewModel(
     private val notificationRepository: NotificationRepository,
     val resources: Resources,
-    private val notificationsManager: MobileNotificationsManager
+    private val notificationsManager: MobileNotificationsManager,
 ) : ViewModel(), LifecycleObserver {
 
     val disposable = CompositeDisposable()
@@ -88,7 +88,7 @@ class NotificationCenterViewModel(
                 headerViewModel.set(
                     NotificationCenterHeaderViewModel(enableNotification = {
                         enableNotification()
-                    })
+                    }),
                 )
             }
             addItems(notificationItems)
@@ -106,7 +106,7 @@ class NotificationCenterViewModel(
                     addedSwipeIndicatorFlag = true
                     enableSwipeIndicator = false
                 }
-            }
+            },
         )
     }
 
@@ -133,7 +133,7 @@ class NotificationCenterViewModel(
             },
             markAsReadAction = {
                 markNotificationAsRead(this)
-            }
+            },
         )
     }
 
@@ -153,7 +153,7 @@ class NotificationCenterViewModel(
         notificationRepository.markNotificationAsRead(notification.notificationId)
         notificationsModels.clear()
         notificationsModels.addAll(
-            notificationRepository.getAvailableNotifications().map { it.toItemModel(false) }
+            notificationRepository.getAvailableNotifications().map { it.toItemModel(false) },
         )
     }
 
@@ -175,7 +175,7 @@ class NotificationCenterViewModel(
         notificationRepository.markAllNotificationsAsRead()
         notificationsModels.clear()
         notificationsModels.addAll(
-            notificationRepository.getAvailableNotifications().map { it.toItemModel(false) }
+            notificationRepository.getAvailableNotifications().map { it.toItemModel(false) },
         )
     }
 
@@ -194,8 +194,8 @@ class NotificationCenterViewModel(
             actions = listOf(
                 ActionViewModel(R.string.retry, {
                     checkNotifications()
-                })
-            )
+                }),
+            ),
         )
     }
 
@@ -205,18 +205,18 @@ class NotificationCenterViewModel(
             titleRes = R.string.empty_notification_title,
             imageRes = R.drawable.ic_notifications_empty_state,
             infoRes = if (notificationEnabled) R.string.empty_notification_msg else R.string.empty_notification_disabled_msg,
-            actions = if (!notificationEnabled)
+            actions = if (!notificationEnabled) {
                 listOf(
                     ActionViewModel(
                         R.string.empty_notification_inactive_cta,
                         {
                             enableNotification()
-                        }
-                    )
+                        },
+                    ),
                 )
-            else {
+            } else {
                 emptyList()
-            }
+            },
         )
     }
 
@@ -233,10 +233,9 @@ class NotificationCenterViewModel(
 class NotificationCenterViewModelFactory(
     private val notificationRepository: NotificationRepository,
     val resources: Resources,
-    private val notificationsManager: MobileNotificationsManager
+    private val notificationsManager: MobileNotificationsManager,
 ) {
     fun supply(): NotificationCenterViewModel {
-
         return NotificationCenterViewModel(notificationRepository, resources, notificationsManager)
     }
 }

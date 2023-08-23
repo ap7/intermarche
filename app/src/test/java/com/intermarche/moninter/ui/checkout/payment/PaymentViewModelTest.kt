@@ -96,8 +96,8 @@ class PaymentViewModelTest {
         FeatureFlippingLocal.init(sharedPreferences)
         given(incidentsUseCase.fetchIncidentByType(PEL)).willReturn(
             Single.error(
-                NoSuchElementException()
-            )
+                NoSuchElementException(),
+            ),
         )
         given(userProfile.observeAccount()).willReturn(Observable.empty())
         given(checkoutAddressesUseCase.getCheckoutAddresses()).willReturn(
@@ -105,9 +105,9 @@ class PaymentViewModelTest {
                 Triple(
                     billingAddress,
                     null,
-                    null
-                )
-            )
+                    null,
+                ),
+            ),
         )
 
         given(itmReductionsUseCase.getVouchersAvailableAmount()).willReturn(Single.just(0.0))
@@ -125,7 +125,7 @@ class PaymentViewModelTest {
             recapUseCase = mock(),
             orderRecapUseCase = mock(),
             incidentsUseCase = incidentsUseCase,
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
     }
 
@@ -200,10 +200,10 @@ class PaymentViewModelTest {
                             throwable = Exception(),
                             message = "",
                             code = "ONLINE_PAYMENT_NOT_RECOMMENDED",
-                            traceId = "abcd123"
-                        )
-                    )
-                )
+                            traceId = "abcd123",
+                        ),
+                    ),
+                ),
             )
             // given a valid online payment page.
             given(validator.validateForm()).willReturn(true)
@@ -235,10 +235,10 @@ class PaymentViewModelTest {
                             throwable = Exception(),
                             message = "",
                             code = "ONLINE_PAYMENT_NOT_RECOMMENDED",
-                            traceId = "abcd123"
-                        )
-                    )
-                )
+                            traceId = "abcd123",
+                        ),
+                    ),
+                ),
             )
 
             // given a valid online payment page.
@@ -273,10 +273,10 @@ class PaymentViewModelTest {
                             throwable = Exception(),
                             message = "",
                             code = "EXCEPTIONAL_PAYMENT_RECOMMENDED",
-                            traceId = "abcd123"
-                        )
-                    )
-                )
+                            traceId = "abcd123",
+                        ),
+                    ),
+                ),
             )
             // given a valid online payment page.
             given(validator.validateForm()).willReturn(true)
@@ -307,9 +307,9 @@ class PaymentViewModelTest {
                     throwable = Exception(),
                     message = "",
                     code = "ONLINE_PAYMENT_NOT_RECOMMENDED",
-                    traceId = "abcd123"
-                )
-            )
+                    traceId = "abcd123",
+                ),
+            ),
         )
         // Then
         val error = viewModel.state.value.errorPaymentFallback
@@ -330,9 +330,9 @@ class PaymentViewModelTest {
                     throwable = Exception(),
                     message = "",
                     code = "ONLINE_PAYMENT_NOT_RECOMMENDED",
-                    traceId = "abcd123"
-                )
-            )
+                    traceId = "abcd123",
+                ),
+            ),
         )
 
         // Then
@@ -356,9 +356,9 @@ class PaymentViewModelTest {
                     throwable = Exception(),
                     message = "",
                     code = "EXCEPTIONAL_PAYMENT_RECOMMENDED",
-                    traceId = "abcd123"
-                )
-            )
+                    traceId = "abcd123",
+                ),
+            ),
         )
         // Then
         val error = viewModel.state.value.errorPaymentFallback

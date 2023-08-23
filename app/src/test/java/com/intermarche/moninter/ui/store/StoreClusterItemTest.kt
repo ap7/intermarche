@@ -14,8 +14,8 @@ class StoreClusterItemTest {
                 "Label",
                 "Details",
                 3,
-                false
-            )
+                false,
+            ),
         )
         val storeClusterItem2 = StoreClusterItem(
             StoreCellLayout.Model(
@@ -23,8 +23,8 @@ class StoreClusterItemTest {
                 "Label",
                 "Details",
                 3,
-                false
-            )
+                false,
+            ),
         )
 
         // when

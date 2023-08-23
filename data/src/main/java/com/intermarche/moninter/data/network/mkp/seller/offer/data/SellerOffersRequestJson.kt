@@ -18,7 +18,7 @@ data class SellerOffersRequestJson(
     @SerializedName("ordreTri")
     val sortOrder: String?,
     @SerializedName("filters")
-    val filters: Collection<ProductSearchFilterJson>
+    val filters: Collection<ProductSearchFilterJson>,
 )
 
 fun Query.toSellerOffersRequestJson(): SellerOffersRequestJson {
@@ -33,6 +33,6 @@ fun Query.toSellerOffersRequestJson(): SellerOffersRequestJson {
         sortCriteria = formattedSortCriteria,
         sortOrder = formattedSortOrder,
         page = pageIndex,
-        pageSize = pageSize
+        pageSize = pageSize,
     )
 }

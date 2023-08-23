@@ -11,6 +11,6 @@ interface StickersOperationsRepository {
         senderCardNumber: String,
         recipientCardNumber: String,
         stickersQty: Int,
-        recipientOptIn: Boolean
+        recipientOptIn: Boolean,
     ): Completable
 }

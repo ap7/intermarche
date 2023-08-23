@@ -38,5 +38,5 @@ data class DataLayer(
     val userLastPaymentService: String? = null,
     val userFidPromoLevel: String? = null,
     val userOrderChannels: String? = null,
-    val userCommunities: String? = null
+    val userCommunities: String? = null,
 )

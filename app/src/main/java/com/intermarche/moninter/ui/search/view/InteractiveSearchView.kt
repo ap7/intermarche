@@ -44,7 +44,7 @@ fun SearchInteractiveTopAppBar(
     onQuerySubmit: (String) -> Unit = {},
     onQueryTextChange: (String) -> Unit = {},
     onOpenSearchInput: () -> Unit = {},
-    onCartClickListener: () -> Unit = {}
+    onCartClickListener: () -> Unit = {},
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
     val currentInputValue by remember(searchState) {
@@ -59,7 +59,7 @@ fun SearchInteractiveTopAppBar(
         Row(
             modifier = Modifier.fillMaxSize(),
             horizontalArrangement = Arrangement.End,
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             if (searchState.isSearchMode) {
                 // here interactive Search
@@ -76,7 +76,7 @@ fun SearchInteractiveTopAppBar(
                     searchText = searchState.currentSearchInput,
                     placeholderText = stringResource(id = R.string.search_query_hint),
                     keyboardOptions = KeyboardOptions.Default.copy(
-                        imeAction = ImeAction.Search
+                        imeAction = ImeAction.Search,
                     ),
                     keyboardActions = KeyboardActions(onSearch = {
                         onQuerySubmitAction(currentInputValue)
@@ -84,7 +84,7 @@ fun SearchInteractiveTopAppBar(
                     onSearchTextChanged = {
                         onQueryTextChange.invoke(it)
                     },
-                    onQuerySubmit = onQuerySubmitAction
+                    onQuerySubmit = onQuerySubmitAction,
 
                 )
             } else if (searchState.isEcommerceAvailable) {
@@ -92,21 +92,21 @@ fun SearchInteractiveTopAppBar(
                 Text(
                     modifier = Modifier.weight(1f),
                     style = MaterialTheme.typography.displaySmall,
-                    text = "\"${searchState.searchTerms}\""
+                    text = "\"${searchState.searchTerms}\"",
                 )
                 IconButton(
-                    onClick = onOpenSearchInput
+                    onClick = onOpenSearchInput,
                 ) {
                     Icon(
                         painter = painterResource(drawable.ic_search_filled),
                         contentDescription = null,
-                        modifier = Modifier.size(24.dp)
+                        modifier = Modifier.size(24.dp),
                     )
                 }
                 cartSummaryUiState?.let {
                     CartComposeWithBadge(
                         cartState = it,
-                        onCartClickListener = onCartClickListener
+                        onCartClickListener = onCartClickListener,
                     )
                 }
             }

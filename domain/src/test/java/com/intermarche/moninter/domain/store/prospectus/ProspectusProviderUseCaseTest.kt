@@ -35,7 +35,7 @@ class ProspectusProviderUseCaseTest {
             validityStartDate = ZonedDateTime.of(2018, 1, 16, 0, 0, 6, 0, ZoneId.of("+01:00")),
             validityEndDate = ZonedDateTime.of(2018, 1, 21, 23, 55, 6, 0, ZoneId.of("+01:00")),
             catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
-            catalogId = 3255
+            catalogId = 3255,
         )
     }
 
@@ -43,7 +43,7 @@ class ProspectusProviderUseCaseTest {
     fun setup() {
         useCase = ProspectusProviderUseCase(
             prospectusRepository = prospectusRepository,
-            userLocalStoreRepository = userLocalStoreRepository
+            userLocalStoreRepository = userLocalStoreRepository,
         )
     }
 
@@ -75,7 +75,7 @@ class ProspectusProviderUseCaseTest {
             verify(prospectusRepository, never()).getProspectusIpaperSummaryList(any())
             verify(prospectusRepository, once()).getProspectusSummaryListByStore(
                 eq("storeId"),
-                any()
+                any(),
             )
         }
     }

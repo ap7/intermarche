@@ -1,8 +1,5 @@
 <?xml version="1.0" ?>
 <SmellBaseline>
   <ManuallySuppressedIssues></ManuallySuppressedIssues>
-  <CurrentIssues>
-    <ID>PackageNaming:FeatureFlippingSource.kt$package com.intermarche.moninter.i_annotation</ID>
-    <ID>PackageNaming:FeaturesData.kt$package com.intermarche.moninter.i_annotation</ID>
-  </CurrentIssues>
+  <CurrentIssues></CurrentIssues>
 </SmellBaseline>

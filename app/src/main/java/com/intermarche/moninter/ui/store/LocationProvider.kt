@@ -36,7 +36,7 @@ interface LocationProvider {
 class AndroidLocationProvider(
     private val client: FusedLocationProviderClient,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    private val context: Context
+    private val context: Context,
 ) : LocationProvider {
 
     companion object {
@@ -78,7 +78,7 @@ class AndroidLocationProvider(
                             setDurationMillis(MAX_LOCATION_UPDATE_DURATION)
                             setPriority(Priority.PRIORITY_BALANCED_POWER_ACCURACY)
                         }.build(),
-                        cancellationTokenSource.token
+                        cancellationTokenSource.token,
                     ).await(cancellationTokenSource)
                 } else {
                     lastLocation

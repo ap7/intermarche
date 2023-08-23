@@ -4,7 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import androidx.activity.viewModels
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.ADD_TO_CART_FROM
+import com.intermarche.moninter.analytics.AddToCartFrom
 import com.intermarche.moninter.databinding.ProductShopActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.PROMO_SHOP_ID
@@ -25,7 +25,7 @@ class PromoShopActivity :
     NavigableShoppingCartToolbarActivity(
         R.layout.product_shop_activity,
         type = Type.PROMO,
-        isRootActivity = false
+        isRootActivity = false,
     ),
     BaseListProductFragment.Delegate,
     QuantityPickerDialog.OnDialogInteractionListener,
@@ -52,7 +52,7 @@ class PromoShopActivity :
             bindings,
             supportFragmentManager,
             false,
-            expandToolbar = true
+            expandToolbar = true,
         )
     }
 
@@ -72,7 +72,7 @@ class PromoShopActivity :
             product,
             viewModel.getShoppingCartItemQuantity(product = product, offerId = offerId),
             offerId = offerId,
-            auctionId = null
+            auctionId = null,
         )
     }
 
@@ -81,7 +81,7 @@ class PromoShopActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?
+        auctionId: String?,
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
         tagManager.tagAddToCart(
@@ -89,7 +89,7 @@ class PromoShopActivity :
             newQuantity = 1,
             oldQuantity = 0,
             auctionId = null,
-            from = ADD_TO_CART_FROM.CLASSIC
+            from = AddToCartFrom.CLASSIC,
         )
     }
 

@@ -66,8 +66,8 @@ class RequestCellPhoneViewModelTest {
             viewModel.cellphone.set("phone")
             given(
                 updateAccountInformationsUseCase.execute(
-                    any()
-                )
+                    any(),
+                ),
             ).willReturn(Result.success(Unit))
 
             // When
@@ -78,13 +78,13 @@ class RequestCellPhoneViewModelTest {
             verify(updateAccountInformationsUseCase).execute(
                 argThat {
                     it.cellPhone == "phone"
-                }
+                },
             )
             launch {
                 viewModel.singleEvent.test {
                     assertThat(awaitItem())
                         .isInstanceOf(
-                            RequestCellPhoneViewModel.SingleEvent.UpdateSuccessful::class.java
+                            RequestCellPhoneViewModel.SingleEvent.UpdateSuccessful::class.java,
                         )
                 }
             }
@@ -98,8 +98,8 @@ class RequestCellPhoneViewModelTest {
         viewModel.cellphone.set("phone")
         given(
             updateAccountInformationsUseCase.execute(
-                any()
-            )
+                any(),
+            ),
         ).willReturn(Result.failure(RuntimeException("Test error")))
 
         // When
@@ -110,14 +110,14 @@ class RequestCellPhoneViewModelTest {
         verify(updateAccountInformationsUseCase).execute(
             argThat {
                 it.cellPhone == "phone"
-            }
+            },
         )
         launch {
             viewModel.singleEvent.test {
                 val item = awaitItem()
                 assertThat(item)
                     .isInstanceOf(
-                        RequestCellPhoneViewModel.SingleEvent.UpdateFailed::class.java
+                        RequestCellPhoneViewModel.SingleEvent.UpdateFailed::class.java,
                     )
             }
         }

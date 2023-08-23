@@ -15,7 +15,7 @@ data class OrderPlacedPageResult(
     val page: Int,
     val size: Int,
     val customerId: String,
-    val ordersPlaced: List<OrderPlacedV2>
+    val ordersPlaced: List<OrderPlacedV2>,
 )
 
 @Parcelize
@@ -30,23 +30,23 @@ data class ShippingDetails(
     var urlTracking: String?,
     val carrier: String?,
     val selectedShippingTypeName: String?,
-    val totalDeliveryTime: Int
+    val totalDeliveryTime: Int,
 ) : Parcelable
 
 @Keep
-sealed class OrderPlacedV2(open val status: ORDER_STATUS)
+sealed class OrderPlacedV2(open val status: OrderStatus)
 
 @Keep
 data class OrderPlacedV2MinimInfo(
     val id: String,
-    override val status: ORDER_STATUS
+    override val status: OrderStatus,
 ) : OrderPlacedV2(status = status)
 
 @Parcelize
 @Keep
 data class OrderPlacedV2Created(
     val id: String,
-    override val status: ORDER_STATUS,
+    override val status: OrderStatus,
     val amount: Double,
     val createdDate: ZonedDateTime,
     val seller: CartSeller,
@@ -56,7 +56,7 @@ data class OrderPlacedV2Created(
     val itemCount: Int,
     val items: List<Item>,
     val invoices: List<Invoice>,
-    val sellerRating: Int? = null
+    val sellerRating: Int? = null,
 ) : OrderPlacedV2(status = status), Parcelable {
     @Parcelize
     @Keep
@@ -70,7 +70,7 @@ data class OrderPlacedV2Created(
         val picture: String?,
         val brandName: String?,
         val amount: Double,
-        val status: String?
+        val status: String?,
     ) : Parcelable
 
     @Keep
@@ -84,7 +84,8 @@ data class OrderPlacedV2Created(
         CANCELED,
         CLOSED,
         REFUNDED,
-        INCIDENT_OPEN;
+        INCIDENT_OPEN,
+        ;
 
         fun toOriginalString(): String = when (this) {
             PENDING -> "ENREGISTREE"
@@ -105,12 +106,12 @@ data class OrderPlacedV2Created(
     data class Invoice(
         val id: String,
         val filename: String,
-        val uploadDate: LocalDateTime
+        val uploadDate: LocalDateTime,
     ) : Parcelable
 }
 
 @Keep
 data class OrderPlacedSlot(
     val beginDate: ZonedDateTime,
-    val endDate: ZonedDateTime
+    val endDate: ZonedDateTime,
 )

@@ -32,13 +32,13 @@ class SharedPrefUserLocalStoreRepositoryTest {
             address = "address",
             latLon = LatLon(0.0, 0.0),
             townLabel = "townLabel",
-            postCode = "12345"
+            postCode = "12345",
         ),
         services = emptyList(),
         eCommerceServices = emptyList(),
         openingDays = emptyList(),
         distance = null,
-        exceptionalDates = null
+        exceptionalDates = null,
     )
 
     @Test
@@ -63,7 +63,7 @@ class SharedPrefUserLocalStoreRepositoryTest {
         // When
         RuntimeEnvironment.application.getSharedPreferences(
             "STORE_PREFERENCES",
-            Context.MODE_PRIVATE
+            Context.MODE_PRIVATE,
         ).edit().putString("LOCAL_STORE", "CORRUPTED").apply()
 
         val hasLocalStore = repository.hasLocalStore()

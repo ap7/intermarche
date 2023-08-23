@@ -10,7 +10,7 @@ class CheckoutConflictHeaderViewModel(
     private val shouldShowDeleteBtn: Boolean,
     override val layout: Int = R.layout.checkout_conflict_header_item,
     val callback: () -> Unit,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     val nameValue: String

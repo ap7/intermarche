@@ -17,7 +17,7 @@ interface ProductDetailsRepository {
         considerStock: Boolean = false,
         tracking: Tracking? = null,
         itemId: String? = null,
-        sponsorShipTag: String? = null
+        sponsorShipTag: String? = null,
     ): Single<Optional<ProductDetails>>
 
     fun getAdditiveDetails(ids: String): Single<List<AdditiveDetail>>

@@ -21,7 +21,7 @@ class SmartConsoAnswerDateEntryViewModel(
     private val question: SmartConsoPreferencesQuestion,
     private val onAnswerValueReceived: ((answerValue: String) -> Unit)?,
     override val layout: Int = R.layout.smartconso_preferences_answer_date,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
     private val currentYear = Calendar.getInstance().get(Calendar.YEAR)

@@ -12,7 +12,7 @@ interface BilanConsoReportsRepository {
         pdvId: String,
         scoreLevels: List<ScoreLevel>,
         scoreKey: String,
-        previousMonths: Int
+        previousMonths: Int,
     ): Single<List<Product>>
 
     fun getProductsByScoreAndYear(
@@ -20,7 +20,7 @@ interface BilanConsoReportsRepository {
         pdvId: String,
         scoreLevels: List<ScoreLevel>,
         scoreKey: String,
-        year: Int
+        year: Int,
     ): Single<List<Product>>
 
     fun getWarningMessageDisplayState(): Boolean

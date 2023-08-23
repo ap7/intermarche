@@ -6,7 +6,7 @@ import com.intermarche.moninter.domain.UserProfile
 
 class AccountIdentityUseCases(
     private val userProfile: UserProfile,
-    private val identityRepository: AccountIdentityRepository
+    private val identityRepository: AccountIdentityRepository,
 ) {
 
     suspend fun updateEmail(newEmail: String): Result<Unit> =
@@ -14,7 +14,7 @@ class AccountIdentityUseCases(
             it.isNullOrBlank()
         }?.let { userId ->
             if (newEmail.asMailInput()
-                .equals(userProfile.getAccount()?.email?.trim(), ignoreCase = true)
+                    .equals(userProfile.getAccount()?.email?.trim(), ignoreCase = true)
             ) {
                 Result.failure(EmailUnchangedError())
             } else {
@@ -24,13 +24,13 @@ class AccountIdentityUseCases(
 
     suspend fun updatePassword(
         oldPassword: String,
-        newPassword: String
+        newPassword: String,
     ): Result<Unit> =
         userProfile.getAuthProfile()?.accountId.takeUnless {
             it.isNullOrBlank()
         }?.let {
             identityRepository.updateAccountPassword(
-                userId = it, oldPassword = oldPassword, newPassword = newPassword
+                userId = it, oldPassword = oldPassword, newPassword = newPassword,
             )
         } ?: Result.failure(NoAccountFound())
 

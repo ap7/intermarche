@@ -8,18 +8,18 @@ import com.intermarche.moninter.domain.store.shop.BaseProductListRepository
 import io.reactivex.Single
 
 class MkpSellerOfferRepository(
-    private val sellerProductApi: MkpSellerProductApi
+    private val sellerProductApi: MkpSellerProductApi,
 ) : BaseProductListRepository {
 
     override fun getProductByQuery(
         storeId: String,
         query: Query,
-        withCache: Boolean
+        withCache: Boolean,
     ): Single<ProductList> {
         return sellerProductApi.fetchSellerOffers(
             storeId = storeId,
             shopId = query.shopCategory!!.shopId,
-            body = query.toSellerOffersRequestJson()
+            body = query.toSellerOffersRequestJson(),
         ).map {
             it.toProductList()
         }

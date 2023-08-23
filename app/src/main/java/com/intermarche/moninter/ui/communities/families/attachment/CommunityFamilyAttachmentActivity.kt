@@ -26,7 +26,7 @@ class CommunityFamilyAttachmentActivity : CommunityBaseActivity() {
         fun createIntent(
             source: Context,
             children: List<CommunityFamilyChild>,
-            type: CommunityStatusType
+            type: CommunityStatusType,
         ) =
             source.intentFor<CommunityFamilyAttachmentActivity>().apply {
                 putExtra(KEY_TYPE_SUBSCRIPTION, type)
@@ -48,8 +48,8 @@ class CommunityFamilyAttachmentActivity : CommunityBaseActivity() {
         }
         viewModel.storeChildren(
             intent.getParcelableArrayListExtra<CommunityFamilyChild>(
-                INTENT_KEY_CHILDREN
-            )
+                INTENT_KEY_CHILDREN,
+            ),
         )
 
         lifecycleScope.launchWhenStarted {
@@ -84,12 +84,12 @@ class CommunityFamilyAttachmentActivity : CommunityBaseActivity() {
             CommunityFamilyAttachmentAction.ValidateAttachments -> {
                 tagManager.tagEvent(
                     getString(R.string.interaction_communities_subscription_final),
-                    getTrackingCommunityType()
+                    getTrackingCommunityType(),
                 )
                 viewModel.validateSubscription(
                     (
                         intent.getSerializableExtra(KEY_TYPE_SUBSCRIPTION) as CommunityStatusType?
-                        ) ?: CommunityStatusType.REGISTRATION
+                        ) ?: CommunityStatusType.REGISTRATION,
                 )
             }
             CommunityFamilyAttachmentAction.DownloadExample -> {

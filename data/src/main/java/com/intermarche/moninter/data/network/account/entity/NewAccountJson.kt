@@ -25,13 +25,13 @@ data class NewAccountJson(
     @SerializedName("siren") val siren: String? = null,
     @SerializedName("companyName") val companyName: String? = null,
     @SerializedName("verifiedClient") val verifiedClient: Boolean? = false,
-    @SerializedName("rcuId") val rcuId: String? = null
+    @SerializedName("rcuId") val rcuId: String? = null,
 ) {
     @Keep
     data class LoyaltyCardJson(
         @SerializedName("cardNumber") val cardNumber: String?,
         @SerializedName("type") val type: String?,
-        @SerializedName("status") val status: Int?
+        @SerializedName("status") val status: Int?,
     )
 
     @Keep
@@ -59,12 +59,12 @@ data class NewAccountJson(
         @SerializedName("validity") val validity: UserAddressesJson.ValidityJson? = null,
         @SerializedName("lastName") val lastName: String? = null,
         @SerializedName("firstName") val firstName: String? = null,
-        @SerializedName("floor") val floorNumber: Int? = null
+        @SerializedName("floor") val floorNumber: Int? = null,
     )
 
     data class AddressCoordinatesJson(
         @SerializedName("latitude") val latitude: Double?,
-        @SerializedName("longitude") val longitude: Double?
+        @SerializedName("longitude") val longitude: Double?,
     )
 
     @Keep
@@ -74,14 +74,14 @@ data class NewAccountJson(
         @SerializedName("smsPartners") val smsPartners: Boolean?,
         @SerializedName("emailPartners") val emailPartners: Boolean?,
         @SerializedName("prefSES") val prefSES: Boolean?,
-        @SerializedName("mail") val mail: Boolean?
+        @SerializedName("mail") val mail: Boolean?,
     )
 
     @Keep
     data class OptoutsJson(
         @SerializedName("commercialRequest") val commercialRequest: Boolean?,
         @SerializedName("webNavigation") val webNavigation: Boolean?,
-        @SerializedName("digitalCrm") val digitalCrm: Boolean?
+        @SerializedName("digitalCrm") val digitalCrm: Boolean?,
     )
 
     @Keep

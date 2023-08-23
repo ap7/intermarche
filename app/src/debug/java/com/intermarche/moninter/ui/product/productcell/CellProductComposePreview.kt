@@ -14,8 +14,8 @@ import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.details.FlashSale
+import com.intermarche.moninter.domain.product.details.FlashSaleType
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
-import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE
 import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 
@@ -48,19 +48,19 @@ val cellProductFixtureEmpty = CellProductUiState(
     marketPlaceDeliveryMinDays = "4",
     collector = null,
     unitsPerWeight = null,
-    isSimilarProductAllowed = true
+    isSimilarProductAllowed = true,
 )
 
 fun CellProductUiState.fixtureBasic() = copy(
     imageUrl = "https://driveimg1.intermarche.com/fr/Content/images/boitmal/produit/zoom/4012579E5B6D43A5471FDD156DA15200.jpg", // PlaceHolder 256x256
     shoppingListAllowed = true,
-    isAvailable = true
+    isAvailable = true,
 )
 
 fun CellProductUiState.fixtureQuantityPU() = copy(
     label = "$label, Quantité 2 (PU)",
     quantityLabel = "2",
-    quantity = 0
+    quantity = 0,
 )
 
 // TODO : Quantity PVI.
@@ -71,7 +71,7 @@ fun CellProductUiState.fixtureTrad() = copy(
     // conditioning = "en vrac - à partir de 120g environ (soit 1 tomate)",
     productOrigin = "FRANCE",
     category = "1",
-    unitsPerWeight = "1 banane(s)"
+    unitsPerWeight = "1 banane(s)",
 //    price = ProductPriceModel(
 //        hasBenefit = false,
 //        price = "0,60 €",
@@ -89,8 +89,8 @@ fun CellProductUiState.fixturePU(quantity: Int = 0) = copy(
         hasBenefit = false,
         price = "1,08 €",
         strikeThroughPrice = null,
-        pricePerUnit = "2,25 €/Kg"
-    )
+        pricePerUnit = "2,25 €/Kg",
+    ),
 )
 
 fun CellProductUiState.fixturePVI() = copy(
@@ -100,8 +100,8 @@ fun CellProductUiState.fixturePVI() = copy(
         hasBenefit = false,
         price = "0,60 €",
         strikeThroughPrice = null,
-        pricePerUnit = "4,99 €/Kg"
-    )
+        pricePerUnit = "4,99 €/Kg",
+    ),
 )
 
 fun CellProductUiState.fixturePUP() = copy(
@@ -111,8 +111,8 @@ fun CellProductUiState.fixturePUP() = copy(
         hasBenefit = false,
         price = "3,02 €",
         strikeThroughPrice = null,
-        pricePerUnit = "6,04 €/Kg"
-    )
+        pricePerUnit = "6,04 €/Kg",
+    ),
 )
 
 fun CellProductUiState.fixturePUV() = copy(
@@ -123,8 +123,8 @@ fun CellProductUiState.fixturePUV() = copy(
         hasBenefit = false,
         price = "2,00 €",
         strikeThroughPrice = null,
-        pricePerUnit = "2,67 €/L"
-    )
+        pricePerUnit = "2,67 €/L",
+    ),
 )
 
 fun CellProductUiState.fixturePPV() = copy(
@@ -134,8 +134,8 @@ fun CellProductUiState.fixturePPV() = copy(
         hasBenefit = false,
         price = "14,97 €",
         strikeThroughPrice = null,
-        pricePerUnit = "24,95 €/Kg"
-    )
+        pricePerUnit = "24,95 €/Kg",
+    ),
 )
 
 fun CellProductUiState.fixturePriceMax() = copy(
@@ -145,8 +145,8 @@ fun CellProductUiState.fixturePriceMax() = copy(
         hasBenefit = true,
         price = "88 888,88 €",
         strikeThroughPrice = "99 999,99 €",
-        pricePerUnit = "99 999,99 €/Kg"
-    )
+        pricePerUnit = "99 999,99 €/Kg",
+    ),
 )
 
 // - Score Innit produit à l'unité
@@ -161,9 +161,9 @@ fun CellProductUiState.fixtureScoreInnit() = copy(
             labelDescription = null,
             key = null,
             min = null,
-            max = null
-        )
-    )
+            max = null,
+        ),
+    ),
 )
 
 // - Score Innit produit à éviter
@@ -178,9 +178,9 @@ fun CellProductUiState.fixtureLvPct() = copy(
         maxAllowedCount = 99,
         expirationDate = null, // 2050 ....
         flashSale = null,
-        startDate = null // 2016 ...
+        startDate = null, // 2016 ...
     ),
-    price = price?.copy(hasBenefit = true)
+    price = price?.copy(hasBenefit = true),
 )
 
 // -X€ sur le 2eme
@@ -194,9 +194,9 @@ fun CellProductUiState.fixtureLvDevise() = copy(
         maxAllowedCount = 99,
         expirationDate = null, // 2050 ....
         flashSale = null,
-        startDate = null // 2016 ...
+        startDate = null, // 2016 ...
     ),
-    price = price?.copy(hasBenefit = true)
+    price = price?.copy(hasBenefit = true),
 )
 
 // - lot 2+1 LotVirtuelsUnite
@@ -210,9 +210,9 @@ fun CellProductUiState.fixtureLvUnite() = copy(
         maxAllowedCount = 99,
         expirationDate = null, // 2050 ....
         flashSale = null,
-        startDate = null // 2016 ...
+        startDate = null, // 2016 ...
     ),
-    price = price?.copy(hasBenefit = true)
+    price = price?.copy(hasBenefit = true),
 )
 
 // - RI € RemiseImmediate
@@ -223,14 +223,14 @@ fun CellProductUiState.fixtureRiDevise() = copy(
         value = null,
         amount = 0.66,
         maxAllowedCount = 99,
-        expirationDate = null // 2050 ....
+        expirationDate = null, // 2050 ....
     ),
     price = ProductPriceModel(
         hasBenefit = false,
         price = "0,83 €",
         strikeThroughPrice = "1,49 €",
-        pricePerUnit = "0,83 €/Pièce"
-    )
+        pricePerUnit = "0,83 €/Pièce",
+    ),
 )
 
 // - RI % Remise Immediate PourCenTage
@@ -241,14 +241,14 @@ fun CellProductUiState.fixtureRiPct() = copy(
         value = 35.0,
         amount = 0.25,
         maxAllowedCount = 99,
-        expirationDate = null // 2050 ....
+        expirationDate = null, // 2050 ....
     ),
     price = ProductPriceModel(
         hasBenefit = false,
         price = "0,45 €",
         strikeThroughPrice = "0,70 €",
-        pricePerUnit = "0,23 €/Kg"
-    )
+        pricePerUnit = "0,23 €/Kg",
+    ),
 )
 
 // - vente flash
@@ -264,16 +264,16 @@ fun CellProductUiState.fixtureFlash() = copy(
         flashSale = FlashSale(
             startCalendar = null, // now(),
             endCalendar = null, // now().plusYears(200),
-            type = TYPE_FLASH_SALE.PLUSIEURS_JOURS
-        )
+            type = FlashSaleType.PLUSIEURS_JOURS,
+        ),
     ),
     // Besoin du stock pour l'affichage flashSale <-- ex : 997
     price = ProductPriceModel(
         hasBenefit = false,
         price = "0,45 €",
         strikeThroughPrice = "0,70 €",
-        pricePerUnit = "0,23 €/Kg"
-    )
+        pricePerUnit = "0,23 €/Kg",
+    ),
 )
 
 // - en ce moment
@@ -281,9 +281,9 @@ fun CellProductUiState.fixtureNow() = copy(
     label = "$label, en ce moment",
     benefit = CurrentlyBenefit(
         maxAllowedCount = 99,
-        expirationDate = null // 2050 ....
+        expirationDate = null, // 2050 ....
     ),
-    price = price?.copy(hasBenefit = true)
+    price = price?.copy(hasBenefit = true),
 )
 
 // - AC %
@@ -294,9 +294,9 @@ fun CellProductUiState.fixtureAcPct() = copy(
         value = 5.0,
         amount = 0.154,
         maxAllowedCount = 99,
-        expirationDate = null // 2050 ....
+        expirationDate = null, // 2050 ....
     ),
-    price = price?.copy(hasBenefit = true)
+    price = price?.copy(hasBenefit = true),
 )
 
 // - AC €
@@ -307,9 +307,9 @@ fun CellProductUiState.fixtureAcAmount() = copy(
         value = null,
         amount = 0.5,
         maxAllowedCount = 99,
-        expirationDate = null // 2050 ....
+        expirationDate = null, // 2050 ....
     ),
-    price = price?.copy(hasBenefit = true)
+    price = price?.copy(hasBenefit = true),
 )
 
 // TODO : - lot hétérogène
@@ -320,27 +320,27 @@ fun CellProductUiState.fixtureCollector() = copy(
     collector = Product.Collector(
         collectorLabel = "Pyrex",
         collectorIcon = "https://ecorct5-img1.intermarche.com/fr/Ressources/images/publication/27189.png",
-        collectorPoint = 3
-    )
+        collectorPoint = 3,
+    ),
 )
 
 fun CellProductUiState.fixtureBio() = copy(
     label = "$label, label Bio",
-    pictoUrl1 = "https://ecorct5-img1.intermarche.com/fr/Ressources/images/publication/27189.png"
+    pictoUrl1 = "https://ecorct5-img1.intermarche.com/fr/Ressources/images/publication/27189.png",
     // PLaceHolder 100x100
 )
 
 fun CellProductUiState.fixtureQuali2() = copy(
     label = "$label, labels bio et producteur d'ici",
     pictoUrl1 = "https://ecorct5-img1.intermarche.com/fr/Ressources/images/publication/27189.png",
-    pictoUrl2 = "https://ecorct5-img1.intermarche.com/fr/Ressources/images/publication/27189.png"
+    pictoUrl2 = "https://ecorct5-img1.intermarche.com/fr/Ressources/images/publication/27189.png",
     // PLaceHolder 100x100
 )
 
 // - produit indispo
 fun CellProductUiState.fixtureIndispo() = copy(
     label = "$label, indisponible",
-    isAvailable = false
+    isAvailable = false,
 )
 
 // - MKP
@@ -348,12 +348,12 @@ fun CellProductUiState.fixtureMkp() = copy(
     label = "$label, Produit Marketplace",
     isMarketPlace = true,
     marketPlaceSeller = "Boutique de test",
-    marketPlaceDelivery = "Livraison gratuite à domicile"
+    marketPlaceDelivery = "Livraison gratuite à domicile",
 )
 
 fun CellProductUiState.fixtureComment() = copy(
     label = "$label, Commentaire",
-    hasComment = true
+    hasComment = true,
 )
 
 // - itm sans promo ni picto qualité sans prix barré
@@ -387,13 +387,13 @@ private val typicalProducts = listOf(
     cellProductFixtureToMuch,
     cellProductFixtureMax,
     cellProductFixtureMkp,
-    cellProductFixtureMin
+    cellProductFixtureMin,
 )
 
 @Composable
 private fun CellProductList(
     renderingMode: CellProductCartRendering,
-    models: List<CellProductUiState> = typicalProducts
+    models: List<CellProductUiState> = typicalProducts,
 ) {
     MonInterTheme {
         LazyColumn {
@@ -401,9 +401,9 @@ private fun CellProductList(
                 models.map {
                     it.copy(
                         renderingMode = renderingMode,
-                        brand = renderingMode.name
+                        brand = renderingMode.name,
                     )
-                }
+                },
             ) { model ->
                 CellProduct(
                     state = model,
@@ -411,9 +411,9 @@ private fun CellProductList(
                     listActionsOverflow = arrayListOf(
                         Pair(
                             stringResource(id = R.string.delete),
-                            {}
-                        )
-                    )
+                            {},
+                        ),
+                    ),
                 )
                 ItmDivider()
             }
@@ -460,7 +460,7 @@ fun PresentCartCellProduct() {
             .fixtureComment(),
         cellProductFixtureEmpty
             .fixtureBasic()
-            .fixtureMkp()
+            .fixtureMkp(),
 
     )
     // mkp
@@ -479,7 +479,7 @@ fun PresentCartUnvailableProduct() {
 fun PresentAlternativeHistoryCellProduct() {
     CellProductList(
         CellProductCartRendering.ALTERNATIVES_HISTORY,
-        typicalProducts.map { it.fixtureQuantityPU() }
+        typicalProducts.map { it.fixtureQuantityPU() },
     )
 }
 
@@ -488,7 +488,7 @@ fun PresentAlternativeHistoryCellProduct() {
 fun PresentCumbersomeCellProduct() {
     CellProductList(
         CellProductCartRendering.CUMBERSOME,
-        typicalProducts.map { it.fixtureQuantityPU() }
+        typicalProducts.map { it.fixtureQuantityPU() },
     )
 }
 
@@ -502,7 +502,7 @@ fun CellProductExceededQuantity() {
         conditioning = cellProductFixtureMin.conditioning,
         quantityLabel = "0",
         quantity = 0,
-        isAvailable = false
+        isAvailable = false,
     )
     MonInterTheme {
         CellProductForDialogs(cellProductFixtureExceededItem)

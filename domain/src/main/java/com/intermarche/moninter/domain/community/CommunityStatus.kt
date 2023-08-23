@@ -16,7 +16,7 @@ data class CommunityStatusResponse(
     val validationDate: LocalDate?,
     val expirationDate: LocalDate?,
     val cancellationDate: LocalDate?,
-    val communityDetails: CommunityDetailsStatusResponse?
+    val communityDetails: CommunityDetailsStatusResponse?,
 )
 
 @Keep
@@ -42,14 +42,14 @@ enum class CommunityStatus {
     ARRIVE_A_EXPIRATION,
     EXPIRE,
     DESINSCRIT,
-    INCONNU
+    INCONNU,
 }
 
 @Keep
 enum class CommunityType {
     BIG_FAMILY,
     BABY,
-    LIMITED_BUDGET
+    LIMITED_BUDGET,
 }
 
 @Keep

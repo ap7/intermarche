@@ -18,7 +18,7 @@ interface CartApi {
         @Body synchronizeCartRequestJson: SynchronizeCartRequestJson,
         @Query("customerId") rcId: String?,
         @Query("isActiveAnonymousPersistence") isActiveAnonymousPersistence: Boolean?,
-        @Query("anonymousCartId") anonymousCartId: String?
+        @Query("anonymousCartId") anonymousCartId: String?,
     ): Single<SynchronizeCartResponseJson.ShoppingCartJson>
 
     @Suppress("LongParameterList")
@@ -29,7 +29,7 @@ interface CartApi {
         @Body synchronizeCartRequestJson: SynchronizeCartRequestJson,
         @Query("customerId") rcId: String?,
         @Query("anonymousCartId") anonymousCartId: String?,
-        @Query("isActiveAnonymousPersistence") isActiveAnonymousPersistence: Boolean?
+        @Query("isActiveAnonymousPersistence") isActiveAnonymousPersistence: Boolean?,
     ): SynchronizeCartResponseJson.ShoppingCartJson
 
     @POST("panier/v1/stores/{storeId}/merge")
@@ -37,18 +37,18 @@ interface CartApi {
         @Path("storeId") storeId: String,
         @Query("customerId") rcId: String,
         @Query("anonymousCartId") anonymousCartId: String,
-        @Query("keepAuthenticatedCarts") keepAuthenticatedCarts: Boolean
+        @Query("keepAuthenticatedCarts") keepAuthenticatedCarts: Boolean,
     ): SynchronizeCartResponseJson.ShoppingCartJson
 
     @DELETE("panier/v1/customers/{customerId}/carts")
     suspend fun deleteCarts(
         @Path("customerId") accountId: String,
-        @Query("sellerId") sellerId: String?
+        @Query("sellerId") sellerId: String?,
     ): Response<Unit>
 
     @DELETE("panier/v1/anonymous_carts/{anonymousCartId}")
     suspend fun deleteAnonymousCarts(
         @Path("anonymousCartId") anonymousCartId: String,
-        @Query("sellerId") sellerId: String?
+        @Query("sellerId") sellerId: String?,
     ): Response<Unit>
 }

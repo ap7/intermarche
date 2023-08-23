@@ -1,10 +1,10 @@
 package com.intermarche.moninter.data.network.product.search
 
-import com.intermarche.moninter.data.network.product.Data as productData
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.product.search.FilterType
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.data.network.product.Data as productData
 
 class Data {
 
@@ -20,19 +20,32 @@ class Data {
             filters = listOf(filter),
             contributionTiles = emptyList(),
             isPresentAlcoholProduct = false,
-            redirectionShopId = null
+            redirectionShopId = null,
         )
         val queryMkpON = ProductSearchRequestJson(
-            "text", 1, 2, 3, "PRIXKG", "DECROISSANT", listOf(filter),
+            "text",
+            1,
+            2,
+            3,
+            "PRIXKG",
+            "DECROISSANT",
+            listOf(filter),
             listOf(
-                CatalogType.PDV.name, CatalogType.MKP.name
-            )
+                CatalogType.PDV.name,
+                CatalogType.MKP.name,
+            ),
         )
         val queryMkpOFF = ProductSearchRequestJson(
-            "text", 1, 2, 3, "PRIXKG", "DECROISSANT", listOf(filter),
+            "text",
+            1,
+            2,
+            3,
+            "PRIXKG",
+            "DECROISSANT",
+            listOf(filter),
             listOf(
-                CatalogType.PDV.name
-            )
+                CatalogType.PDV.name,
+            ),
         )
 
         val usualProductsResponse = listOf(productData.json.product)
@@ -48,7 +61,7 @@ class Data {
             listOf(filter),
             itemsByPage = 2,
             containsAlcohol = false,
-            redirectionShopId = null
+            redirectionShopId = null,
         )
 
         val usualProductList = listOf(productData.domain.puProduct)
@@ -60,7 +73,7 @@ class Data {
             3,
             Query.SortCriteria.PRICE_PER_KILO,
             Query.SortOrder.DESCENDING,
-            listOf(filter)
+            listOf(filter),
         )
     }
 }

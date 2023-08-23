@@ -52,21 +52,21 @@ fun CreateMonthDiscount(visitData: VisitDiscountUIData) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(ItmColors.blueGrey)
+            .background(ItmColors.blueGrey),
     ) {
         Text(
             stringArrayResource(R.array.loyalty_advantages_title)[visitData.month],
             style = ItmTextStyles.title2,
-            modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 16.dp)
+            modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 16.dp),
         )
         Text(
             LoyaltyMessageV2(visitData),
-            modifier = Modifier.padding(horizontal = 24.dp)
+            modifier = Modifier.padding(horizontal = 24.dp),
         )
         Row(horizontalArrangement = Arrangement.Center, modifier = Modifier.fillMaxWidth()) {
             Card(
                 shape = RoundedCornerShape(24.dp),
-                modifier = Modifier.padding(vertical = 16.dp, horizontal = 16.dp)
+                modifier = Modifier.padding(vertical = 16.dp, horizontal = 16.dp),
             ) {
                 LazyRow(modifier = Modifier.height(48.dp)) {
                     itemsIndexed(visitData.listVisits) { index, item ->
@@ -76,7 +76,7 @@ fun CreateMonthDiscount(visitData: VisitDiscountUIData) {
                                 color = ItmColors.blueGrey,
                                 modifier = Modifier
                                     .fillMaxHeight()
-                                    .width(1.dp)
+                                    .width(1.dp),
                             )
                         }
                     }
@@ -105,7 +105,7 @@ fun LoyaltyMessageV2(visitInfo: VisitDiscountUIData): AnnotatedString {
             remainingVisitsBold = quantityStringResource(
                 R.plurals.advantages_v2_explanation_remaining_visits_nb,
                 offsetVisit,
-                offsetVisit
+                offsetVisit,
             )
             stringResource(
                 R.string.advantages_v2_explanation_generic,
@@ -115,11 +115,11 @@ fun LoyaltyMessageV2(visitInfo: VisitDiscountUIData): AnnotatedString {
                     quantityStringResource(
                         R.plurals.advantages_v2_explanation_remaining_visits,
                         offsetVisit,
-                        offsetVisit
+                        offsetVisit,
                     ),
-                    remainingVisitsBold
+                    remainingVisitsBold,
                 ),
-                stringResource(R.string.advantages_v2_explanation_benefit_goal)
+                stringResource(R.string.advantages_v2_explanation_benefit_goal),
             )
         }
     }
@@ -129,14 +129,14 @@ fun LoyaltyMessageV2(visitInfo: VisitDiscountUIData): AnnotatedString {
         stringResource(
             R.string.advantages_v2_explanation_generic,
             textBrandBold,
-            stringResource(R.string.advantages_v2_explanation_benefit_brand_suffix)
-        )
+            stringResource(R.string.advantages_v2_explanation_benefit_brand_suffix),
+        ),
     )
     return buildAnnotatedString {
         val style = SpanStyle(
             color = loyaltyColor,
             fontFamily = opensansFont,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
         )
         append(finalString)
         remainingVisitsBold?.let {
@@ -145,7 +145,7 @@ fun LoyaltyMessageV2(visitInfo: VisitDiscountUIData): AnnotatedString {
                 addStyle(
                     style,
                     start = indexVisit,
-                    end = indexVisit + it.length
+                    end = indexVisit + it.length,
                 )
             }
         }
@@ -154,7 +154,7 @@ fun LoyaltyMessageV2(visitInfo: VisitDiscountUIData): AnnotatedString {
             addStyle(
                 style,
                 start = indexOnline,
-                end = indexOnline + textBrandBold.length
+                end = indexOnline + textBrandBold.length,
             )
         }
     }
@@ -165,18 +165,18 @@ fun LoyaltyMessageLegacy(visitInfo: VisitDiscountUIData): AnnotatedString {
     val textOnline = quantityStringResource(
         R.plurals.advantages_discount_visit_online,
         visitInfo.remainingOrderOnline,
-        visitInfo.remainingOrderOnline
+        visitInfo.remainingOrderOnline,
     )
 
     val textStore = quantityStringResource(
         R.plurals.advantages_discount_visit_store,
         visitInfo.remainingVisitStore,
-        visitInfo.remainingVisitStore
+        visitInfo.remainingVisitStore,
     )
 
     val textBonus = stringResource(
         R.string.advantages_discount_visit_bonus,
-        visitInfo.maxVisitBonus
+        visitInfo.maxVisitBonus,
     )
 
     val fullText = when {
@@ -185,7 +185,7 @@ fun LoyaltyMessageLegacy(visitInfo: VisitDiscountUIData): AnnotatedString {
                 id = R.string.advantages_discount_visit_zero,
                 textOnline,
                 textStore,
-                textBonus
+                textBonus,
             )
         }
         (visitInfo.currentVisits > 0 && visitInfo.currentVisits < visitInfo.maxVisit) -> {
@@ -193,13 +193,13 @@ fun LoyaltyMessageLegacy(visitInfo: VisitDiscountUIData): AnnotatedString {
                 id = R.string.advantages_discount_visit_regular,
                 textOnline,
                 textStore,
-                textBonus
+                textBonus,
             )
         }
         else -> {
             stringResource(
                 id = R.string.advantages_discount_visit_full,
-                textBonus
+                textBonus,
             )
         }
     }
@@ -208,7 +208,7 @@ fun LoyaltyMessageLegacy(visitInfo: VisitDiscountUIData): AnnotatedString {
         val style = SpanStyle(
             color = loyaltyColor,
             fontFamily = opensansFont,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
         )
         append(fullText)
         val indexOnline = fullText.indexOf(textOnline)
@@ -216,7 +216,7 @@ fun LoyaltyMessageLegacy(visitInfo: VisitDiscountUIData): AnnotatedString {
             addStyle(
                 style,
                 start = indexOnline,
-                end = indexOnline + textOnline.length
+                end = indexOnline + textOnline.length,
             )
         }
         val indexStore = fullText.indexOf(textStore)
@@ -224,7 +224,7 @@ fun LoyaltyMessageLegacy(visitInfo: VisitDiscountUIData): AnnotatedString {
             addStyle(
                 style,
                 start = indexStore,
-                end = indexStore + textStore.length
+                end = indexStore + textStore.length,
             )
         }
         val indexBonus = fullText.indexOf(textBonus)
@@ -232,7 +232,7 @@ fun LoyaltyMessageLegacy(visitInfo: VisitDiscountUIData): AnnotatedString {
             addStyle(
                 style,
                 start = indexBonus,
-                end = indexBonus + textBonus.length
+                end = indexBonus + textBonus.length,
             )
         }
     }
@@ -247,7 +247,7 @@ fun CreateMonthDiscountTile(discountTile: VisitDiscountInfosUIData) {
         modifier = Modifier
             .width(80.dp)
             .background(colorOutside)
-            .fillMaxHeight()
+            .fillMaxHeight(),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -255,12 +255,12 @@ fun CreateMonthDiscountTile(discountTile: VisitDiscountInfosUIData) {
             modifier = Modifier
                 .padding(horizontal = 8.dp)
                 .width(80.dp)
-                .fillMaxHeight()
+                .fillMaxHeight(),
         ) {
             Icon(
                 painter = painterResource(id = R.drawable.ic_cart_advantages),
                 contentDescription = "",
-                tint = colorInside
+                tint = colorInside,
             )
             Text(
                 text = buildAnnotatedString {
@@ -269,8 +269,8 @@ fun CreateMonthDiscountTile(discountTile: VisitDiscountInfosUIData) {
                             fontSize = 24.sp,
                             color = colorInside,
                             fontFamily = intermarcheFont,
-                            fontWeight = FontWeight.Bold
-                        )
+                            fontWeight = FontWeight.Bold,
+                        ),
                     ) {
                         append(discountTile.discountAmount.toString())
                     }
@@ -279,12 +279,12 @@ fun CreateMonthDiscountTile(discountTile: VisitDiscountInfosUIData) {
                             fontSize = 16.sp,
                             color = colorInside,
                             fontFamily = intermarcheFont,
-                            fontWeight = FontWeight.Bold
-                        )
+                            fontWeight = FontWeight.Bold,
+                        ),
                     ) {
                         append("%")
                     }
-                }
+                },
             )
         }
     }
@@ -294,38 +294,38 @@ fun CreateMonthDiscountTile(discountTile: VisitDiscountInfosUIData) {
 fun HomeLoyaltyVisitCounter(
     modifier: Modifier = Modifier,
     uiData: VisitDiscountUIData,
-    clickListener: () -> Unit
+    clickListener: () -> Unit,
 ) {
     ItmCard(
         modifier = modifier,
-        withElevation = true
+        withElevation = true,
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .clickable { clickListener.invoke() },
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Spacer(modifier = Modifier.width(12.dp))
             Icon(
                 painter = painterResource(R.drawable.ic_cadis),
                 contentDescription = null,
                 tint = defaultTextColor,
-                modifier = Modifier.size(20.dp)
+                modifier = Modifier.size(20.dp),
             )
             Spacer(modifier = Modifier.width(16.dp))
             Column(
                 modifier = Modifier
-                    .padding(horizontal = 8.dp, vertical = 8.dp)
+                    .padding(horizontal = 8.dp, vertical = 8.dp),
             ) {
                 Text(
                     stringArrayResource(R.array.loyalty_advantages_title)[uiData.month],
-                    style = MaterialTheme.typography.headlineMedium
+                    style = MaterialTheme.typography.headlineMedium,
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     LoyaltyMessageV2(uiData),
-                    style = MaterialTheme.typography.bodyMedium
+                    style = MaterialTheme.typography.bodyMedium,
                 )
             }
         }
@@ -336,7 +336,7 @@ fun HomeLoyaltyVisitCounter(
 fun HomeLoyaltyNoCard(modifier: Modifier = Modifier, clickListener: () -> Unit) {
     ItmCard(
         modifier = modifier,
-        withElevation = true
+        withElevation = true,
     ) {
         Box(modifier = Modifier.clickable { clickListener.invoke() }) {
             Row(
@@ -344,12 +344,12 @@ fun HomeLoyaltyNoCard(modifier: Modifier = Modifier, clickListener: () -> Unit) 
                     .fillMaxWidth()
                     .background(loyaltyColor)
                     .padding(top = 12.dp, bottom = 12.dp, end = 12.dp),
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Image(
                     painter = painterResource(R.drawable.img_fid_card_home),
                     contentDescription = null,
-                    modifier = Modifier.height(32.dp)
+                    modifier = Modifier.height(32.dp),
                 )
                 Spacer(modifier = Modifier.width(16.dp))
                 Text(
@@ -359,8 +359,8 @@ fun HomeLoyaltyNoCard(modifier: Modifier = Modifier, clickListener: () -> Unit) 
                                 color = white,
                                 fontFamily = opensansFont,
                                 fontWeight = FontWeight.Bold,
-                                fontSize = 14.sp
-                            )
+                                fontSize = 14.sp,
+                            ),
                         ) {
                             append(stringResource(id = R.string.home_no_loyalty_desc_bold))
                         }
@@ -368,13 +368,13 @@ fun HomeLoyaltyNoCard(modifier: Modifier = Modifier, clickListener: () -> Unit) 
                             style = SpanStyle(
                                 color = white,
                                 fontFamily = opensansFont,
-                                fontWeight = FontWeight.Normal
-                            )
+                                fontWeight = FontWeight.Normal,
+                            ),
                         ) {
                             append(" ")
                             append(stringResource(id = R.string.home_no_loyalty_desc_regular))
                         }
-                    }
+                    },
                 )
             }
         }

@@ -12,13 +12,17 @@ class FAQAnswerTextViewModel(
     val faqAnswer: FAQAnswerValues,
     private val onFAQRedirectionClicked: ((FAQAction) -> Unit)? = null,
     override val layout: Int = R.layout.account_faq_answer_text,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel {
 
-    fun getTextColor(context: Context) = if (faqAnswer.action != null) ContextCompat.getColor(
-        context,
-        R.color.red
-    ) else ContextCompat.getColor(context, R.color.default_text_color)
+    fun getTextColor(context: Context) = if (faqAnswer.action != null) {
+        ContextCompat.getColor(
+            context,
+            R.color.red,
+        )
+    } else {
+        ContextCompat.getColor(context, R.color.default_text_color)
+    }
 
     fun onClick() {
         faqAnswer.action?.let {

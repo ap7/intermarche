@@ -10,13 +10,13 @@ class UserCacheService(
     val productSearchRepository: ProductSearchRepository,
     val favouriteListsRepository: FavouriteListsRepository,
     val onlinePreference: OnlinePreferences,
-    val storesManager: UserStoresManager
+    val storesManager: UserStoresManager,
 ) {
     /*DROP APP LIST PRODUCT CACHE WHEN :
     -singout
     -signin
     -change in preference smart conso
-    */
+     */
     fun dropUserCache(accountId: String? = null) {
         productSearchRepository.inValidateSearchProductCache()
         favouriteListsRepository.dropFavouriteShoppingListsCache()

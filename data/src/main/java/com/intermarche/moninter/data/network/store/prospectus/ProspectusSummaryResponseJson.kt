@@ -7,7 +7,7 @@ import com.google.gson.annotations.SerializedName
 data class ProspectusSummaryResponseJson(
     @SerializedName("response") val code: Int,
     @SerializedName("message") val message: String,
-    @SerializedName("catalogs") val prospectusSummaryList: List<ProspectusSummaryJson>
+    @SerializedName("catalogs") val prospectusSummaryList: List<ProspectusSummaryJson>,
 ) {
 
     @Keep
@@ -20,17 +20,17 @@ data class ProspectusSummaryResponseJson(
         @SerializedName("end_date", alternate = arrayOf("endDate")) val endDate: String,
         @SerializedName(
             "validity_start_date",
-            alternate = arrayOf("validityStartDate")
+            alternate = arrayOf("validityStartDate"),
         ) val validityStartDate: String,
         @SerializedName(
             "validity_end_date",
-            alternate = arrayOf("validityEndDate")
+            alternate = arrayOf("validityEndDate"),
         ) val validityEndDate: String,
         @SerializedName("zero_couv", alternate = arrayOf("frontCover")) val thumbnailUrl: String,
         @SerializedName("total_pages", alternate = arrayOf("totalPages")) val pageCount: Int,
         @SerializedName(
             "last_modified",
-            alternate = arrayOf("lastModificationDate")
-        ) val lastModified: String
+            alternate = arrayOf("lastModificationDate"),
+        ) val lastModified: String,
     )
 }

@@ -36,14 +36,14 @@ class ItmOpeningsExtensionsTest {
         Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING,
         date = slotDate,
         isRecurring = false,
-        slots = mutableListOf(slotTime)
+        slots = mutableListOf(slotTime),
     )
 
     val exceptionalClosure = Store.ExceptionalDate(
         Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_CLOSING,
         date = slotDate,
         isRecurring = false,
-        slots = mutableListOf(slotTime)
+        slots = mutableListOf(slotTime),
     )
 
     @Before
@@ -81,12 +81,12 @@ class ItmOpeningsExtensionsTest {
         val listSlots = listOf(
             Store.TimeSlot(
                 LocalTime.of(8, 0),
-                LocalTime.of(11, 0)
+                LocalTime.of(11, 0),
             ),
             Store.TimeSlot(
                 LocalTime.of(12, 0),
-                LocalTime.of(18, 0)
-            )
+                LocalTime.of(18, 0),
+            ),
         )
         val result = listSlots.isCurrentTimeInSlotsTime(dateToday)
         Assert.assertTrue(result)
@@ -97,12 +97,12 @@ class ItmOpeningsExtensionsTest {
         val listSlots = listOf(
             Store.TimeSlot(
                 LocalTime.of(8, 0),
-                LocalTime.of(11, 0)
+                LocalTime.of(11, 0),
             ),
             Store.TimeSlot(
                 LocalTime.of(14, 0),
-                LocalTime.of(18, 0)
-            )
+                LocalTime.of(18, 0),
+            ),
         )
         val result = listSlots.isCurrentTimeInSlotsTime(dateToday)
         Assert.assertFalse(result)
@@ -127,8 +127,8 @@ class ItmOpeningsExtensionsTest {
                 Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING,
                 date = slotDate,
                 isRecurring = false,
-                slots = mutableListOf(slotTime)
-            )
+                slots = mutableListOf(slotTime),
+            ),
         )
         val result = listExceptionalDate.getNextExceptionalOpening(dateToday.minusDays(3L))
         Assert.assertNotNull(result)
@@ -141,12 +141,13 @@ class ItmOpeningsExtensionsTest {
                 Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING,
                 date = slotDate,
                 isRecurring = false,
-                slots = mutableListOf(slotTime)
-            )
+                slots = mutableListOf(slotTime),
+            ),
         )
         val result = listExceptionalDate.getNextExceptionalOpening(dateToday.plusDays(1L))
         Assert.assertNull(result)
     }
+
     @Test
     fun should_return_next_exceptional_closing() {
         val listExceptionalDate = listOf(
@@ -154,8 +155,8 @@ class ItmOpeningsExtensionsTest {
                 Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_CLOSING,
                 date = slotDate,
                 isRecurring = false,
-                slots = mutableListOf(slotTime)
-            )
+                slots = mutableListOf(slotTime),
+            ),
         )
         val result = listExceptionalDate.getNextExceptionalClosing(dateToday.minusDays(3L))
         Assert.assertNotNull(result)
@@ -168,8 +169,8 @@ class ItmOpeningsExtensionsTest {
                 Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_CLOSING,
                 date = slotDate,
                 isRecurring = false,
-                slots = mutableListOf(slotTime)
-            )
+                slots = mutableListOf(slotTime),
+            ),
         )
         val result = listExceptionalDate.getNextExceptionalClosing(dateToday.plusDays(1L))
         Assert.assertNull(result)

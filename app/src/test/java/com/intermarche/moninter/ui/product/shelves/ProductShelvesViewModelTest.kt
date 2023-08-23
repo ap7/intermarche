@@ -12,9 +12,7 @@ import com.intermarche.moninter.domain.product.category.listTileFixture
 import com.intermarche.moninter.domain.product.category.navigationTileFixture
 import com.intermarche.moninter.ui.State.Loading
 import com.intermarche.moninter.ui.State.Success
-import com.intermarche.moninter.ui.product.Data as productData
 import com.intermarche.moninter.ui.product.shelves.view.ShelvesUiData
-import com.intermarche.moninter.ui.store.Data as storeData
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
@@ -22,7 +20,6 @@ import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.then
 import io.reactivex.subjects.BehaviorSubject
-import java.util.Locale
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -34,6 +31,9 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.util.Locale
+import com.intermarche.moninter.ui.product.Data as productData
+import com.intermarche.moninter.ui.store.Data as storeData
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
@@ -56,7 +56,7 @@ class ProductShelvesViewModelTest {
             name = "name",
             imageUrl = "url",
             productCount = 2,
-            hasSubCategories = false
+            hasSubCategories = false,
         )
     }
 
@@ -66,7 +66,7 @@ class ProductShelvesViewModelTest {
             name = "name",
             imageUrl = "url",
             productCount = 0,
-            hasSubCategories = false
+            hasSubCategories = false,
         )
     }
 
@@ -85,14 +85,14 @@ class ProductShelvesViewModelTest {
         viewModel = ProductShelvesViewModel(
             repository = repository,
             parentCategory = category1,
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
         val observable = BehaviorSubject.create<List<ProductCategory>>()
         given(repository.observeCategories(any())).willReturn(observable)
         val expectedData = ShelvesUiData(
             categories = listOf(category2),
             navigationTiles = emptyList(),
-            showShelfAlcohol = false
+            showShelfAlcohol = false,
         )
         // WHEN
         launch(testDispatcher) {
@@ -117,7 +117,7 @@ class ProductShelvesViewModelTest {
         viewModel = ProductShelvesViewModel(
             repository = repository,
             parentCategory = category1.copy(isPresentAlcoholProduct = true),
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
         val observable = BehaviorSubject.create<List<ProductCategory>>()
         given(repository.observeCategories(any())).willReturn(observable)
@@ -144,10 +144,10 @@ class ProductShelvesViewModelTest {
             parentCategory = category1.copy(
                 isPresentAlcoholProduct = true,
                 contributionTiles = listOf(
-                    brandTileFixture, listTileFixture
-                )
+                    brandTileFixture, listTileFixture,
+                ),
             ),
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
         val observable = BehaviorSubject.create<List<ProductCategory>>()
         given(repository.observeCategories(any())).willReturn(observable)
@@ -174,10 +174,10 @@ class ProductShelvesViewModelTest {
             parentCategory = category1.copy(
                 isPresentAlcoholProduct = true,
                 contributionTiles = listOf(
-                    brandTileFixture, listTileFixture, navigationTileFixture
-                )
+                    brandTileFixture, listTileFixture, navigationTileFixture,
+                ),
             ),
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
         val observable = BehaviorSubject.create<List<ProductCategory>>()
         given(repository.observeCategories(any())).willReturn(observable)

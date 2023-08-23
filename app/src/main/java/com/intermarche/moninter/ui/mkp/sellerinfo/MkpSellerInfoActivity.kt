@@ -57,14 +57,14 @@ class MkpSellerInfoActivity : BaseActivity(R.layout.generic_activity_nocart_comp
                                     MkpSellerEvaluationsListActivity.createIntent(
                                         this,
                                         id,
-                                        it?.toFloat() ?: seller.ratings?.rate
-                                    )
+                                        it?.toFloat() ?: seller.ratings?.rate,
+                                    ),
                                 )
                             },
                             seeSellerShop = {
                                 goTo(MkpSellerOfferActivity.createIntent(this, seller))
                                 tagManager.tagInteractionSellerOfferClick(sellerName = name)
-                            }
+                            },
                         )
                     }
                 }

@@ -22,7 +22,7 @@ class AndroidLocationSource(
     private val context: Context,
     private val locationProvider: LocationProvider,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : LocationSource {
 
     override fun isLocationEnabled(): Boolean {

@@ -38,14 +38,14 @@ fun PreviewEcoscoreExplanation() {
 
 @Composable
 fun CreateEcoScoreExplanation(
-    listener: (EcoScoreExplanationClickedAction) -> Unit
+    listener: (EcoScoreExplanationClickedAction) -> Unit,
 ) {
     MonInterTheme {
         ConstraintLayout(
             modifier = Modifier
                 .fillMaxSize()
                 .background(color = ItmColors.white)
-                .padding(16.dp)
+                .padding(16.dp),
         ) {
             val (actions) = createRefs()
             Column(
@@ -59,7 +59,7 @@ fun CreateEcoScoreExplanation(
                         top.linkTo(parent.top)
                         end.linkTo(parent.end)
                         height = Dimension.fillToConstraints
-                    }
+                    },
             ) {
                 Text(
                     text = stringResource(id = R.string.eco_score_dialog_title),
@@ -67,14 +67,14 @@ fun CreateEcoScoreExplanation(
                     color = ItmColors.defaultTextColor,
                     fontFamily = intermarcheFont,
                     fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(top = 6.dp)
+                    modifier = Modifier.padding(top = 6.dp),
                 )
                 Text(
                     text = stringResource(id = R.string.eco_score_dialog_text_1),
                     fontSize = 13.sp,
                     color = ItmColors.defaultTextColor,
                     fontFamily = opensansFont,
-                    fontWeight = FontWeight.Normal
+                    fontWeight = FontWeight.Normal,
                 )
                 Text(
                     text = buildAnnotatedString {
@@ -84,14 +84,14 @@ fun CreateEcoScoreExplanation(
                         addStyle(
                             SpanStyle(color = ItmColors.primary),
                             start = wording.indexOf(redWording),
-                            end = wording.indexOf(redWording) + redWording.length
+                            end = wording.indexOf(redWording) + redWording.length,
                         )
                     },
                     fontSize = 20.sp,
                     color = ItmColors.defaultTextColor,
                     fontFamily = intermarcheFont,
                     fontWeight = FontWeight.Bold,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 )
                 Text(
                     text = buildAnnotatedString {
@@ -101,17 +101,17 @@ fun CreateEcoScoreExplanation(
                         addStyle(
                             SpanStyle(color = ItmColors.primary),
                             start = wording.indexOf(redWording),
-                            end = wording.indexOf(redWording) + redWording.length
+                            end = wording.indexOf(redWording) + redWording.length,
                         )
                     },
                     fontSize = 16.sp,
                     color = ItmColors.defaultTextColor,
                     fontFamily = intermarcheFont,
-                    fontWeight = FontWeight.Normal
+                    fontWeight = FontWeight.Normal,
                 )
                 Image(
                     painter = painterResource(id = R.drawable.ic_eco_recycling),
-                    contentDescription = ""
+                    contentDescription = "",
                 )
                 Text(
                     text = buildAnnotatedString {
@@ -121,24 +121,24 @@ fun CreateEcoScoreExplanation(
                         addStyle(
                             SpanStyle(color = ItmColors.primary),
                             start = wording.indexOf(redWording),
-                            end = wording.indexOf(redWording) + redWording.length
+                            end = wording.indexOf(redWording) + redWording.length,
                         )
                     },
                     fontSize = 16.sp,
                     color = ItmColors.defaultTextColor,
                     fontFamily = intermarcheFont,
-                    fontWeight = FontWeight.Normal
+                    fontWeight = FontWeight.Normal,
                 )
                 Image(
                     painter = painterResource(id = R.drawable.ic_eco_crits),
-                    contentDescription = ""
+                    contentDescription = "",
                 )
                 Text(
                     text = stringResource(id = R.string.eco_score_dialog_text_5),
                     fontSize = 13.sp,
                     color = ItmColors.defaultTextColor,
                     fontFamily = opensansFont,
-                    fontWeight = FontWeight.Normal
+                    fontWeight = FontWeight.Normal,
                 )
             }
             Column(
@@ -148,7 +148,7 @@ fun CreateEcoScoreExplanation(
                     .constrainAs(actions) {
                         bottom.linkTo(parent.bottom)
                         end.linkTo(parent.end)
-                    }
+                    },
             ) {
                 Text(
                     text = stringResource(id = R.string.eco_score_dialog_know_more),
@@ -159,7 +159,7 @@ fun CreateEcoScoreExplanation(
                     modifier = Modifier
                         .clickable {
                             listener.invoke(EcoScoreExplanationClickedAction.KNOW_MORE)
-                        }
+                        },
                 )
                 Text(
                     text = stringResource(id = R.string.close_dialog),
@@ -170,7 +170,7 @@ fun CreateEcoScoreExplanation(
                     modifier = Modifier
                         .clickable {
                             listener.invoke(EcoScoreExplanationClickedAction.DISMISS)
-                        }
+                        },
                 )
             }
         }
@@ -179,5 +179,5 @@ fun CreateEcoScoreExplanation(
 
 enum class EcoScoreExplanationClickedAction {
     KNOW_MORE,
-    DISMISS
+    DISMISS,
 }

@@ -16,7 +16,7 @@ class SmoothScrollLinearLayoutManager(mContext: Context, orientation: Int, rever
     override fun smoothScrollToPosition(
         recyclerView: RecyclerView,
         state: RecyclerView.State?,
-        position: Int
+        position: Int,
     ) {
         val smoothScroller = object : CenterSmoothScroller(recyclerView.context) {
             override fun calculateSpeedPerPixel(displayMetrics: DisplayMetrics): Float {
@@ -35,7 +35,7 @@ class SmoothScrollLinearLayoutManager(mContext: Context, orientation: Int, rever
             viewEnd: Int,
             boxStart: Int,
             boxEnd: Int,
-            snapPreference: Int
+            snapPreference: Int,
         ): Int {
             return boxStart + (boxEnd - boxStart) / 2 - (viewStart + (viewEnd - viewStart) / 2)
         }

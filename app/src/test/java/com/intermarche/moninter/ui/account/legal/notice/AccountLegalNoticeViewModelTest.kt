@@ -41,13 +41,13 @@ class AccountLegalNoticeViewModelTest {
             address = "address",
             latLon = LatLon(0.0, 0.0),
             townLabel = "townLabel",
-            postCode = "12345"
+            postCode = "12345",
         ),
         services = emptyList(),
         eCommerceServices = emptyList(),
         openingDays = emptyList(),
         distance = null,
-        exceptionalDates = null
+        exceptionalDates = null,
     )
     private val testDispatcher = StandardTestDispatcher()
 
@@ -68,7 +68,7 @@ class AccountLegalNoticeViewModelTest {
         viewModel = AccountLegalNoticeViewModel(
             userStoresManager = userStoreManager,
             mapper = mapper,
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
         viewModel.uiState.test {
             advanceUntilIdle()
@@ -85,12 +85,12 @@ class AccountLegalNoticeViewModelTest {
     @Test
     fun getUiStateWhenGetStoreFinishWithErrorShouldHandleError() = runTest(testDispatcher) {
         given(userStoreManager.getStoreOrError(any())).willReturn(
-            Single.error(NullPointerException())
+            Single.error(NullPointerException()),
         )
         viewModel = AccountLegalNoticeViewModel(
             userStoresManager = userStoreManager,
             mapper = mapper,
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
         viewModel.uiState.test {
             Truth.assertThat(awaitItem()).isInstanceOf(State.Loading::class.java)

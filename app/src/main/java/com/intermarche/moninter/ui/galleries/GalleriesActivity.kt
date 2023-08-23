@@ -18,7 +18,7 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class GalleriesActivity : BaseShoppingCartToolbarActivity(
-    layoutId = R.layout.generic_activity_compose
+    layoutId = R.layout.generic_activity_compose,
 ) {
 
     @Inject

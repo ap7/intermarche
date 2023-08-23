@@ -6,7 +6,7 @@ import androidx.databinding.BindingAdapter
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.ADD_TO_CART_FROM
+import com.intermarche.moninter.analytics.AddToCartFrom
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.CartType
@@ -40,7 +40,7 @@ class EndCapViewModel(
     val productListener: FavouriteProductsViewModel.ProductRegularListener?,
     val showAllEndCapProducts: () -> Unit = {},
     override val layout: Int = R.layout.endcap_bloc_layout,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
 ) : AutobindedViewModel, ItemListModels {
 
     val compositeDisposable = CompositeDisposable()
@@ -51,29 +51,29 @@ class EndCapViewModel(
         object : FavouriteProductsViewModel.ProductRegularListener {
             override fun onShoppingCartClick(
                 model: CellProductModel,
-                auctionId: String?
+                auctionId: String?,
             ) {
                 productListener?.onShoppingCartClick(model, null)
                 tagManager.tagAddToCart(
                     product = model.product,
                     newQuantity = 1,
                     oldQuantity = 0,
-                    from = ADD_TO_CART_FROM.END_CAP
+                    from = AddToCartFrom.END_CAP,
                 )
             }
 
             override fun onShoppingCartQuantityClick(
                 model: CellProductModel,
-                auctionId: String?
+                auctionId: String?,
             ) {
                 productListener?.onShoppingCartQuantityClick(model, null)
             }
 
             override fun onAddToFavouriteListClick(
-                product: Product
+                product: Product,
             ) {
                 productListener?.onAddToFavouriteListClick(
-                    product = product
+                    product = product,
                 )
             }
 
@@ -82,7 +82,7 @@ class EndCapViewModel(
             }
 
             override fun onShowDetails(
-                productItemViewModel: ProductItemViewModel
+                productItemViewModel: ProductItemViewModel,
             ) {
                 onOpenDetailClicked()
             }
@@ -91,7 +91,7 @@ class EndCapViewModel(
     init {
         compositeDisposable += Observable.combineLatest(
             shoppingCart.observeItems(CartType.ALL).distinctUntilChanged(),
-            onlinePreferences.observeAccount().map { it.isPresent }.distinctUntilChanged()
+            onlinePreferences.observeAccount().map { it.isPresent }.distinctUntilChanged(),
         ) { items, account ->
             Pair(items, account)
         }.subscribeOn(ItmSchedulers.io())
@@ -101,11 +101,11 @@ class EndCapViewModel(
                     product.toCellModel(
                         item = shoppingCart[product.getIdProduct()],
                         locale = countryLocale,
-                        resources = androidResources
+                        resources = androidResources,
                     ),
                     resources = androidResources,
                     listener = productListenerWrapper,
-                    isUserConnected = it.second
+                    isUserConnected = it.second,
                 )
             }.observeOn(ItmSchedulers.mainThread())
             .subscribe(
@@ -114,7 +114,7 @@ class EndCapViewModel(
                 },
                 {
                     Timber.e(it.toString())
-                }
+                },
             )
     }
 
@@ -151,7 +151,7 @@ class EndCapViewModel(
 @BindingAdapter("bindEndCap", requireAll = false)
 fun bindEndCap(
     view: View?,
-    viewModel: EndCapViewModel?
+    viewModel: EndCapViewModel?,
 ) {
     if (view is ComposeView && viewModel != null) {
         view.setContent {
@@ -159,7 +159,8 @@ fun bindEndCap(
                 val productUiState = viewModel.stateFlow.collectAsStateWithLifecycle()
                 productUiState.value?.let { productModel ->
                     ProductEndCapComposeBloc(
-                        productModel = productModel, onClick = viewModel::onOpenDetailClicked
+                        productModel = productModel,
+                        onClick = viewModel::onOpenDetailClicked,
                     )
                 }
             }

@@ -16,7 +16,7 @@ class AccountDeletionViewModel(
     val accountRepository: AccountService,
     val userProfile: UserProfile,
     val userSession: UserSession,
-    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<AccountDeletionUiState>(AccountDeletionUiState.Init)
@@ -42,13 +42,13 @@ class AccountDeletionViewModel(
 class AccountDeletionViewModelFactory(
     val accountRepository: AccountService,
     val userProfile: UserProfile,
-    val userSession: UserSession
+    val userSession: UserSession,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return AccountDeletionViewModel(
             accountRepository,
             userProfile,
-            userSession
+            userSession,
         ) as T
     }
 }

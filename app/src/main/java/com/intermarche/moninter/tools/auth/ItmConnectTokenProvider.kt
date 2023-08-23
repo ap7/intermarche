@@ -4,20 +4,20 @@ import com.intermarche.moninter.data.network.ItmInterceptor.TokenProvider
 import com.intermarche.moninter.domain.NeedReLoggingException
 import com.intermarche.moninter.domain.RefreshTokenUnexpectedException
 import com.intermarche.moninter.tools.log.ExceptionReporter
-import java.util.concurrent.atomic.AtomicInteger
-import java.util.concurrent.locks.ReentrantLock
-import kotlin.concurrent.withLock
 import kotlinx.coroutines.runBlocking
 import net.openid.appauth.AuthorizationException
 import net.openid.appauth.AuthorizationException.TYPE_GENERAL_ERROR
 import net.openid.appauth.AuthorizationException.TYPE_OAUTH_TOKEN_ERROR
 import net.openid.appauth.AuthorizationService
 import timber.log.Timber
+import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.locks.ReentrantLock
+import kotlin.concurrent.withLock
 
 class ItmConnectTokenProvider(
     private val authStateManager: AuthStateManager,
     private val authorizationService: AuthorizationService,
-    private val reporter: ExceptionReporter
+    private val reporter: ExceptionReporter,
 ) : TokenProvider() {
 
     private val lock = ReentrantLock()
@@ -99,7 +99,7 @@ class ItmConnectTokenProvider(
                             reportRefreshTokenException(
                                 rcId,
                                 traceId,
-                                authException
+                                authException,
                             )
                             retryRefreshOrSignOut(traceId, rcId)
                         }
@@ -112,7 +112,7 @@ class ItmConnectTokenProvider(
             reportRefreshTokenUnexpectedException(
                 rcId = rcId,
                 traceId = traceId,
-                exception = it
+                exception = it,
             )
             retryRefreshOrSignOut(traceId, rcId)
         }
@@ -129,15 +129,15 @@ class ItmConnectTokenProvider(
     private fun reportRefreshTokenException(
         rcId: String?,
         traceId: String?,
-        authException: AuthorizationException?
+        authException: AuthorizationException?,
     ) {
         kotlin.runCatching {
             reporter.reportException(
                 NeedReLoggingException(
                     "Session expirée rcId : $rcId" +
                         " traceId : $traceId authException : $authException authState :" +
-                        " ${authStateManager.currentState.jsonSerializeString()}"
-                )
+                        " ${authStateManager.currentState.jsonSerializeString()}",
+                ),
             )
         }
     }
@@ -145,15 +145,15 @@ class ItmConnectTokenProvider(
     private fun reportRefreshTokenUnexpectedException(
         rcId: String?,
         traceId: String?,
-        exception: Throwable
+        exception: Throwable,
     ) =
         kotlin.runCatching {
             reporter.reportException(
                 RefreshTokenUnexpectedException(
                     message = "Refresh token unexpected exception rcId : $rcId" +
                         " traceId : $traceId exception : ${exception.message}",
-                    cause = exception
-                )
+                    cause = exception,
+                ),
             )
             Timber.e(exception, "Refresh token unexpected exception")
         }

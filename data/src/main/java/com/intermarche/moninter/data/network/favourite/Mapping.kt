@@ -6,15 +6,15 @@ import com.intermarche.moninter.domain.favourite.ShoppingListItem
 
 fun ShoppingListJson.toDomain() = ShoppingList(
     this.shoppingList?.map { it.toDomain() }
-        ?: emptyList()
+        ?: emptyList(),
 )
 
 fun ShoppingListItemJson.toDomain() = ShoppingListItem(
     listId = listId,
     libelle = libelle,
-    nbProduct = nbProduct
+    nbProduct = nbProduct,
 )
 
 fun NameShoppingListRequest.toJson() = NameShoppingListRequestJson(
-    name = this.name
+    name = this.name,
 )

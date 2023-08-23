@@ -13,12 +13,12 @@ class ProfessionalFormViewManager(
     view: View,
     form: AccountProfileViewModel.FormModel,
     genders: List<Account.Gender>,
-    submitForm: () -> Unit
+    submitForm: () -> Unit,
 ) : BaseFormViewManager(
     view,
     form,
     genders,
-    submitForm
+    submitForm,
 ) {
 
     private val companyNameView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_company_name)

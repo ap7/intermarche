@@ -10,7 +10,7 @@ import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
 
 class GooglePlaceSearchRepository(
-    private val placeSearch: PlaceSearch
+    private val placeSearch: PlaceSearch,
 ) : StoreSearchAddressRepository {
 
     override suspend fun reverseAddressForLocation(position: LatLon): Result<StoreAutoCompleteAddress?> =
@@ -18,15 +18,14 @@ class GooglePlaceSearchRepository(
             it.resume(
                 getAddressForLocation(position).mapCatching { address ->
                     address?.toStoreAutoCompleteAddress()
-                }
+                },
             )
         }
 
     override suspend fun enhanceAddress(
         baseAddress: StoreAutoCompleteAddress,
-        scope: SupplementScope
-    ):
-        Result<StoreAutoCompleteAddress> =
+        scope: SupplementScope,
+    ): Result<StoreAutoCompleteAddress> =
         suspendCoroutine {
             it.resume(
                 runCatching {
@@ -42,13 +41,13 @@ class GooglePlaceSearchRepository(
                                         ?.let { validAddress ->
                                             resolvedAddress.copy(
                                                 city = validAddress.city,
-                                                zipCode = validAddress.zipCode
+                                                zipCode = validAddress.zipCode,
                                             )
                                         } ?: resolvedAddress
                                 } ?: resolvedAddress
                             }
                         }?.toStoreAutoCompleteAddress() ?: baseAddress
-                }
+                },
             )
         }
 

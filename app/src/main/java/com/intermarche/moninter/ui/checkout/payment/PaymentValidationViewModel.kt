@@ -22,7 +22,7 @@ import kotlinx.coroutines.launch
 
 class PaymentValidationViewModel(
     private val paymentUseCase: PaymentUseCase,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
     companion object {
         private const val PAYMENT_VALIDATION = "/paiement/validation"
@@ -86,7 +86,7 @@ class PaymentValidationViewModel(
 class MissingTokenException() : Exception()
 
 class PaymentValidationViewModelFactory(
-    private val paymentUseCase: PaymentUseCase
+    private val paymentUseCase: PaymentUseCase,
 ) : Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return PaymentValidationViewModel(paymentUseCase) as T

@@ -40,7 +40,7 @@ import com.intermarche.moninter.ui.designsystem.utils.htmlRes
 @Composable
 fun TicketsHistory(
     orders: TicketsHistoryUIData,
-    listener: (action: OrdersHistoryActions) -> Unit
+    listener: (action: OrdersHistoryActions) -> Unit,
 ) {
     when (orders.listTickets) {
         is State.Success -> {
@@ -51,20 +51,22 @@ fun TicketsHistory(
                     verticalArrangement = spacedBy(12.dp),
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(ItmColors.blueGrey)
+                        .background(ItmColors.blueGrey),
                 ) {
                     if (orders.cardStatus is LoyaltyStatus.Card) {
                         val cardWording = if (orders.cardNumber.isNotBlank()) {
                             stringResource(
                                 id = R.string.account_tickets_no_tickets_desc_card,
-                                orders.cardNumber
+                                orders.cardNumber,
                             )
-                        } else ""
+                        } else {
+                            ""
+                        }
                         EmptyState(
                             titleRes = R.string.account_tickets_no_tickets,
                             descResData = htmlRes(R.string.account_tickets_no_tickets_desc, cardWording),
                             imageRef = R.drawable.ic_contact_receipts,
-                            modifier = Modifier.background(ItmColors.blueGrey)
+                            modifier = Modifier.background(ItmColors.blueGrey),
                         )
                     } else {
                         TicketsHistoryEmptyNoCard(orders.cardStatus, listener)
@@ -72,12 +74,14 @@ fun TicketsHistory(
                 }
             } else {
                 PullRefreshBox(
-                    orders.refreshing, {
+                    orders.refreshing,
+                    {
                         listener.invoke(OrdersHistoryActions.RetryTicketsOrders)
-                    }, {
-                    TicketsHistoryList(tickets, listener)
-                },
-                    Modifier.fillMaxSize()
+                    },
+                    {
+                        TicketsHistoryList(tickets, listener)
+                    },
+                    Modifier.fillMaxSize(),
                 )
             }
         }
@@ -91,7 +95,7 @@ fun TicketsHistory(
                     imageRef = null,
                     onClickPrimaryAction = { listener.invoke(OrdersHistoryActions.SupportLink) },
                     modifier = Modifier.background(ItmColors.blueGrey),
-                    primaryActionLabelRef = R.string.account_tickets_error_no_retry_action
+                    primaryActionLabelRef = R.string.account_tickets_error_no_retry_action,
                 )
             } else {
                 ErrorState(
@@ -99,7 +103,7 @@ fun TicketsHistory(
                     descRef = R.string.error_tech_message,
                     imageRef = null,
                     onClickPrimaryAction = { listener.invoke(OrdersHistoryActions.RetryTicketsOrders) },
-                    modifier = Modifier.background(ItmColors.blueGrey)
+                    modifier = Modifier.background(ItmColors.blueGrey),
                 )
             }
         }
@@ -113,26 +117,29 @@ fun TicketsHistory(
 @Composable
 fun TicketsHistoryEmptyNoCard(
     cardStatus: LoyaltyStatus,
-    listener: (action: OrdersHistoryActions) -> Unit
+    listener: (action: OrdersHistoryActions) -> Unit,
 ) {
     val bottomSheetScaffoldState = rememberBottomSheetScaffoldState(
-        bottomSheetState = BottomSheetState(BottomSheetValue.Collapsed)
+        bottomSheetState = BottomSheetState(BottomSheetValue.Collapsed),
     )
     BottomSheetScaffold(
         scaffoldState = bottomSheetScaffoldState,
         sheetContent = {
             AccountAdvantagesBottomSheetContent(
-                cardStatus, {
+                cardStatus,
+                {
                     listener.invoke(OrdersHistoryActions.CardCreate)
-                }, {
-                listener.invoke(OrdersHistoryActions.CardLink)
-            }, {
-                listener.invoke(OrdersHistoryActions.CardAdvantages)
-            },
-                true
+                },
+                {
+                    listener.invoke(OrdersHistoryActions.CardLink)
+                },
+                {
+                    listener.invoke(OrdersHistoryActions.CardAdvantages)
+                },
+                true,
             )
         },
-        sheetPeekHeight = 144.dp
+        sheetPeekHeight = 144.dp,
     ) {
         EmptyState(
             titleRes = R.string.account_tickets_no_tickets_no_card,
@@ -140,7 +147,7 @@ fun TicketsHistoryEmptyNoCard(
             imageRef = R.drawable.ic_contact_receipts,
             modifier = Modifier
                 .background(ItmColors.blueGrey)
-                .padding(bottom = 64.dp)
+                .padding(bottom = 64.dp),
         )
     }
 }
@@ -149,7 +156,7 @@ fun TicketsHistoryEmptyNoCard(
 @Composable
 fun TicketsHistoryList(
     tickets: Map<String, List<TicketDetailHistoryUIData>>,
-    listener: (action: OrdersHistoryActions) -> Unit
+    listener: (action: OrdersHistoryActions) -> Unit,
 ) {
     val listState = rememberLazyListState()
     LazyColumn(
@@ -157,19 +164,19 @@ fun TicketsHistoryList(
         verticalArrangement = spacedBy(1.dp),
         modifier = Modifier
             .fillMaxSize()
-            .background(ItmColors.blueGrey)
+            .background(ItmColors.blueGrey),
     ) {
         tickets.forEach { (date, listTickets) ->
             stickyHeader {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(ItmColors.blueGrey)
+                        .background(ItmColors.blueGrey),
                 ) {
                     Spacer(modifier = Modifier.height(4.dp))
                     TextContentSB(
                         date,
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                     )
                 }
             }

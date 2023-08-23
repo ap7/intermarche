@@ -48,19 +48,19 @@ class Data {
             latitude = 46.13396,
             longitude = 1.27541,
             townLabel = "Châteauponsac",
-            typeAddress = 1
+            typeAddress = 1,
         )
         val driveAnd24ECommerce = ECommerceJson(
             services = listOf(
                 StoreJson.ServiceJson("bou", "Boucherie"),
                 StoreJson.ServiceJson("ess24", "Station service 24/24"),
                 StoreJson.ServiceJson("D", "Drive"),
-                StoreJson.ServiceJson("D24", "Drive 24")
+                StoreJson.ServiceJson("D24", "Drive 24"),
             ),
             deliveryModes = listOf("DRIVE", "CONSIGNE"),
             drive = true,
             isPrivate = false,
-            isSatellite = false
+            isSatellite = false,
         )
         val emptyNewsJson = ConfigurationStoreJson(emptyList())
         val newsJsonPriority = StoreNewsJson(
@@ -69,7 +69,7 @@ class Data {
             highestPriority = true,
             weighting = 1,
             news = "test message priority",
-            endDate = null
+            endDate = null,
         )
         val newsJson1 = StoreNewsJson(
             beginDate = "2017-05-04T00:00:00.000+0000",
@@ -77,7 +77,7 @@ class Data {
             highestPriority = false,
             weighting = 1,
             news = "test message 1",
-            endDate = null
+            endDate = null,
         )
         val newsJson2 = StoreNewsJson(
             beginDate = "2017-05-04T00:00:00.000+0000",
@@ -85,7 +85,7 @@ class Data {
             highestPriority = false,
             weighting = 1,
             news = "test message 1",
-            endDate = null
+            endDate = null,
         )
         val newsJsonOutDate = StoreNewsJson(
             beginDate = "2017-05-04T00:00:00.000+0000",
@@ -93,7 +93,7 @@ class Data {
             highestPriority = false,
             weighting = 1,
             news = "test message 1",
-            endDate = "2017-05-04T01:00:00.000+0000"
+            endDate = "2017-05-04T01:00:00.000+0000",
         )
         val newsJsonDisabled = StoreNewsJson(
             beginDate = "2017-05-04T00:00:00.000+0000",
@@ -101,13 +101,13 @@ class Data {
             highestPriority = false,
             weighting = 1,
             news = "test message 1",
-            endDate = null
+            endDate = null,
         )
         private val contacts = listOf(
             ContactJson("1", "telephone", "0555765758"),
             ContactJson("2", "fax", "0555765900"),
             ContactJson("3", "mail", "PDV50302@MOUSQUETAIRES.COM"),
-            ContactJson("4", "site", "www.ppp.com")
+            ContactJson("4", "site", "www.ppp.com"),
         )
         val storeJson = StoreJson(
             pos = "50302",
@@ -123,17 +123,17 @@ class Data {
                     OpeningJson(
                         daysRepresentation = "1110000",
                         startHour = "09:00",
-                        endHour = "20:00"
-                    )
+                        endHour = "20:00",
+                    ),
                 ),
-                exceptionalDates = emptyList()
+                exceptionalDates = emptyList(),
             ),
             geoIdentity = GeoIdentityJson("Nord", "1", "002", "FR"),
             isPhysical = true,
             gasStationInfo = StoreJson.GasStationInfoJson(true),
             paymentModes = emptyList(),
             groupedServices = emptyList(),
-            deliversCoordinates = false
+            deliversCoordinates = false,
         )
 
         val multipleSlotsPerDayStoreJson = StoreJson(
@@ -149,16 +149,16 @@ class Data {
                 openings = listOf(
                     OpeningJson("1101111", "08:00", "12:45"),
                     OpeningJson("1101110", "14:00", "19:45"),
-                    OpeningJson("0010000", "09:00", "20:00")
+                    OpeningJson("0010000", "09:00", "20:00"),
                 ),
-                exceptionalDates = emptyList()
+                exceptionalDates = emptyList(),
             ),
             geoIdentity = GeoIdentityJson("Nord", "1", "002", "FR"),
             isPhysical = true,
             gasStationInfo = StoreJson.GasStationInfoJson(true),
             paymentModes = emptyList(),
             groupedServices = emptyList(),
-            deliversCoordinates = false
+            deliversCoordinates = false,
         )
 
         val sameDayMultipleSlotEntriesStoreJson = StoreJson(
@@ -174,16 +174,16 @@ class Data {
                 openings = listOf(
                     OpeningJson("1101111", "08:00", "12:45"),
                     OpeningJson("1101110", "14:00", "19:45"),
-                    OpeningJson("0010000", "09:00", "20:00")
+                    OpeningJson("0010000", "09:00", "20:00"),
                 ),
-                exceptionalDates = emptyList()
+                exceptionalDates = emptyList(),
             ),
             geoIdentity = GeoIdentityJson("Nord", "1", "002", "FR"),
             isPhysical = true,
             gasStationInfo = StoreJson.GasStationInfoJson(true),
             paymentModes = emptyList(),
             groupedServices = emptyList(),
-            deliversCoordinates = false
+            deliversCoordinates = false,
         )
 
         val responseOrder by lazy { OrderResponseJson("1234", "url") }
@@ -195,7 +195,7 @@ class Data {
                 drive = null,
                 drive24 = responseDrive24,
                 shipping = responseShipping,
-                pickup = null
+                pickup = null,
             )
         }
 
@@ -206,7 +206,7 @@ class Data {
                 drive = null,
                 drive24 = null,
                 shipping = null,
-                pickup = null
+                pickup = null,
             )
         }
 
@@ -239,7 +239,7 @@ class Data {
                 paymentsList = listOf(payment1),
                 exceptionalPaymentTypes = null,
                 hasMobileParking = false,
-                isMovingForThePlanet = false
+                isMovingForThePlanet = false,
             )
         }
 
@@ -272,21 +272,21 @@ class Data {
                 paymentsList = listOf(payment1),
                 exceptionalPaymentTypes = null,
                 hasMobileParking = null,
-                isMovingForThePlanet = false
+                isMovingForThePlanet = false,
             )
         }
 
         private val day1 by lazy {
             DeliveryMethodJson.DayJson(
                 date = "2017-11-22",
-                timeSlots = mutableListOf(slot11, slot12, slot13)
+                timeSlots = mutableListOf(slot11, slot12, slot13),
             )
         }
 
         private val day2 by lazy {
             DeliveryMethodJson.DayJson(
                 date = "2017-11-23",
-                timeSlots = mutableListOf(slot21, slot22, slot23)
+                timeSlots = mutableListOf(slot21, slot22, slot23),
             )
         }
 
@@ -299,7 +299,7 @@ class Data {
                 type = "NORMALE",
                 status = "INDISPONIBLE",
                 freeShipping = true,
-                rayonJson = emptyList()
+                rayonJson = emptyList(),
             )
         }
 
@@ -312,7 +312,7 @@ class Data {
                 type = "NORMALE",
                 status = "COMPLET",
                 freeShipping = true,
-                rayonJson = emptyList()
+                rayonJson = emptyList(),
             )
         }
 
@@ -325,7 +325,7 @@ class Data {
                 type = "NORMALE",
                 status = "DISPONIBLE",
                 freeShipping = true,
-                rayonJson = emptyList()
+                rayonJson = emptyList(),
             )
         }
 
@@ -337,7 +337,7 @@ class Data {
                 fees = 0.0,
                 type = "NORMALE",
                 status = "DISPONIBLE",
-                freeShipping = true
+                freeShipping = true,
             )
         }
 
@@ -349,7 +349,7 @@ class Data {
                 fees = 0.0,
                 type = "NORMALE",
                 status = "DISPONIBLE",
-                freeShipping = true
+                freeShipping = true,
             )
         }
 
@@ -361,7 +361,7 @@ class Data {
                 fees = 0.0,
                 type = "NORMALE",
                 status = "DISPONIBLE",
-                freeShipping = true
+                freeShipping = true,
             )
         }
 
@@ -378,23 +378,23 @@ class Data {
                 paymentCardsList = listOf(
                     "CB",
                     "VISA",
-                    "MASTERCARD"
+                    "MASTERCARD",
                 ),
-                exceptionalPayment = false
+                exceptionalPayment = false,
             )
         }
 
         private val day3 by lazy {
             DeliveryMethodJson.DayJson(
                 date = "2017-11-22",
-                timeSlots = mutableListOf(slot31, slot32, slot33, slot34)
+                timeSlots = mutableListOf(slot31, slot32, slot33, slot34),
             )
         }
 
         private val day4 by lazy {
             DeliveryMethodJson.DayJson(
                 date = "2017-11-23",
-                timeSlots = mutableListOf(slot41, slot42, slot43)
+                timeSlots = mutableListOf(slot41, slot42, slot43),
             )
         }
 
@@ -406,7 +406,7 @@ class Data {
                 fees = 0.0,
                 type = "NORMALE",
                 status = "INDISPONIBLE",
-                freeShipping = false
+                freeShipping = false,
             )
         }
         private val slot32 by lazy {
@@ -417,7 +417,7 @@ class Data {
                 fees = 0.0,
                 type = "NORMALE",
                 status = "COMPLET",
-                freeShipping = false
+                freeShipping = false,
             )
         }
         private val slot33 by lazy {
@@ -428,7 +428,7 @@ class Data {
                 fees = 0.0,
                 type = "NORMALE",
                 status = "COMPLET",
-                freeShipping = false
+                freeShipping = false,
             )
         }
 
@@ -440,7 +440,7 @@ class Data {
                 fees = 0.0,
                 type = "NORMALE",
                 status = "DISPONIBLE",
-                freeShipping = false
+                freeShipping = false,
             )
         }
 
@@ -452,7 +452,7 @@ class Data {
                 fees = 0.0,
                 type = "NORMALE",
                 status = "DISPONIBLE",
-                freeShipping = false
+                freeShipping = false,
             )
         }
         private val slot42 by lazy {
@@ -463,7 +463,7 @@ class Data {
                 fees = 0.0,
                 type = "NORMALE",
                 status = "DISPONIBLE",
-                freeShipping = false
+                freeShipping = false,
             )
         }
         private val slot43 by lazy {
@@ -474,7 +474,7 @@ class Data {
                 fees = 0.0,
                 type = "NORMALE",
                 status = "DISPONIBLE",
-                freeShipping = false
+                freeShipping = false,
             )
         }
 
@@ -485,8 +485,8 @@ class Data {
         val deliveryEligibilityJson by lazy {
             PdvAddressesEligibilityResponseJson(
                 listOf(
-                    PdvAddressesEligibilityJson(id = 1, isEligible = true)
-                )
+                    PdvAddressesEligibilityJson(id = 1, isEligible = true),
+                ),
             )
         }
     }
@@ -504,24 +504,24 @@ class Data {
                 postCode = "87290",
                 latLon = LatLon(46.13396, 1.27541),
                 townLabel = "Châteauponsac",
-                region = "Nord"
+                region = "Nord",
             ),
             services = listOf(
                 Store.Service("bou", "Boucherie"),
                 Store.Service("ess24", "Station service 24/24"),
                 Store.Service("D", "Drive"),
-                Store.Service("D24", "Drive 24")
+                Store.Service("D24", "Drive 24"),
             ),
             contact = Store.Contact(
                 tel = "0555765758",
                 mail = "PDV50302@MOUSQUETAIRES.COM",
                 fax = "0555765900",
-                web = "www.ppp.com"
+                web = "www.ppp.com",
             ),
             distance = 22834,
             eCommerceServices = listOf(
                 Store.ECommerceService(Store.AccessMode.DRIVE),
-                Store.ECommerceService(Store.AccessMode.DRIVE24)
+                Store.ECommerceService(Store.AccessMode.DRIVE24),
             ),
             openingDays = listOf(
                 OpeningDay(
@@ -529,55 +529,55 @@ class Data {
                     mutableListOf(
                         Store.TimeSlot(
                             LocalTime.parse("09:00"),
-                            LocalTime.parse("20:00")
-                        )
-                    )
+                            LocalTime.parse("20:00"),
+                        ),
+                    ),
                 ),
                 OpeningDay(
                     TUESDAY,
                     mutableListOf(
                         Store.TimeSlot(
                             LocalTime.parse("09:00"),
-                            LocalTime.parse("20:00")
-                        )
-                    )
+                            LocalTime.parse("20:00"),
+                        ),
+                    ),
                 ),
                 OpeningDay(
                     WEDNESDAY,
                     mutableListOf(
                         Store.TimeSlot(
                             LocalTime.parse("09:00"),
-                            LocalTime.parse("20:00")
-                        )
-                    )
+                            LocalTime.parse("20:00"),
+                        ),
+                    ),
                 ),
                 OpeningDay(
                     THURSDAY,
-                    emptyList()
+                    emptyList(),
                 ),
                 OpeningDay(
                     FRIDAY,
-                    emptyList()
+                    emptyList(),
                 ),
                 OpeningDay(
                     SATURDAY,
-                    emptyList()
+                    emptyList(),
                 ),
                 OpeningDay(
                     SUNDAY,
-                    emptyList()
-                )
+                    emptyList(),
+                ),
             ),
             geoIdentity = GeoIdentity(
                 region = "Nord",
                 departmentCode = "1",
                 department = "002",
-                countryCode = "FR"
+                countryCode = "FR",
             ),
             exceptionalDates = emptyList(),
             gasStation = Store.GasStation(true),
             storeGroupedServices = null,
-            paymentModesPictoUrls = null
+            paymentModesPictoUrls = null,
         )
 
         val date = LocalDate.of(2018, 1, 1)
@@ -592,9 +592,9 @@ class Data {
                 NORMAL,
                 AVAILABLE,
                 emptyList(),
-                true
+                true,
             ),
-            SHIPPING
+            SHIPPING,
         )
         val cityEligibility by lazy {
             CityEligibility(id = 1, isEligible = true)

@@ -6,15 +6,15 @@ import io.reactivex.Completable
 import io.reactivex.Flowable
 import io.reactivex.Maybe
 import io.reactivex.Single
-import java.lang.reflect.Type
 import retrofit2.Call
 import retrofit2.CallAdapter
 import retrofit2.Retrofit
 import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
+import java.lang.reflect.Type
 
 @Keep
 class RxJava2ErrorHandlingCallAdapterFactory private constructor(
-    private val original: RxJava2CallAdapterFactory
+    private val original: RxJava2CallAdapterFactory,
 ) :
     CallAdapter.Factory() {
 
@@ -27,13 +27,13 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(
     override fun get(
         returnType: Type?,
         annotations: Array<out Annotation>?,
-        retrofit: Retrofit
+        retrofit: Retrofit,
     ): CallAdapter<*, *>? {
         return (
             original.get(
                 returnType,
                 annotations,
-                retrofit
+                retrofit,
             ) as? CallAdapter<out Any, Any>
             )
             ?.let {
@@ -47,22 +47,22 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(
             return when (result) {
                 is Flowable<*> -> result.onErrorResumeNext { t: Throwable ->
                     Flowable.error(
-                        handleError(t)
+                        handleError(t),
                     )
                 }
 
                 is Single<*> -> result.onErrorResumeNext { t: Throwable ->
                     Single.error(
                         handleError(
-                            t
-                        )
+                            t,
+                        ),
                     )
                 }
 
                 is Maybe<*> -> result.onErrorResumeNext { t: Throwable -> Maybe.error(handleError(t)) }
                 is Completable -> result.onErrorResumeNext { t: Throwable ->
                     Completable.error(
-                        handleError(t)
+                        handleError(t),
                     )
                 }
 

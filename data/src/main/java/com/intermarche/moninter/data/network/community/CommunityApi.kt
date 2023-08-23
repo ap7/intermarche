@@ -37,6 +37,6 @@ interface CommunityApi {
 
     @GET("/communities/v1/customers/{userId}/memberships")
     suspend fun getCommunitiesStatus(
-        @Path("userId") userId: String
+        @Path("userId") userId: String,
     ): Response<CommunitiesStatusResponseJson>
 }

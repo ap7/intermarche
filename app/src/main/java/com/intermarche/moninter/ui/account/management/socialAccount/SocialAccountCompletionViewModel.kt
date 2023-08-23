@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.launch
 
 class SocialAccountCompletionViewModel(
-    private val manageIncompleteAccountUseCase: ManageIncompleteAccountUseCase
+    private val manageIncompleteAccountUseCase: ManageIncompleteAccountUseCase,
 ) : ViewModel() {
 
     private val _singleEvent = MutableSharedFlow<SingleEvent>()
@@ -28,7 +28,7 @@ class SocialAccountCompletionViewModel(
                     _singleEvent.emit(SingleEvent.GoToStoreLoc)
                 is ManageIncompleteAccountUseCase.Action.ShouldShowAccountIncompleteForm ->
                     _singleEvent.emit(
-                        SingleEvent.GoToAccountCompletionForm
+                        SingleEvent.GoToAccountCompletionForm,
                     )
             }
         }
@@ -42,7 +42,7 @@ class SocialAccountCompletionViewModel(
 }
 
 class SocialAccountCompletionViewModelFactory(
-    private val manageIncompleteAccountUseCase: ManageIncompleteAccountUseCase
+    private val manageIncompleteAccountUseCase: ManageIncompleteAccountUseCase,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return SocialAccountCompletionViewModel(manageIncompleteAccountUseCase) as T

@@ -17,7 +17,7 @@ data class MessageRequestJson(
     @SerializedName("type")
     val type: Type = Type.NEW_THREAD,
     @SerializedName("body")
-    val body: String
+    val body: String,
 ) {
 
     enum class Type {

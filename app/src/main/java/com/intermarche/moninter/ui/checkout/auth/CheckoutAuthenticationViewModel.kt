@@ -5,7 +5,7 @@ import androidx.lifecycle.ViewModelProvider
 import io.reactivex.Observable
 
 class CheckoutAuthenticationViewModel(
-    private val checkoutAuthenticationUseCase: CheckoutAuthenticationUseCase
+    private val checkoutAuthenticationUseCase: CheckoutAuthenticationUseCase,
 ) : ViewModel() {
 
     fun observeShopOrCartUpdates(): Observable<Pair<Boolean, Boolean>> =
@@ -13,7 +13,7 @@ class CheckoutAuthenticationViewModel(
 }
 
 class CheckoutAuthenticationViewModelFactory(
-    private val checkoutAuthenticationUseCase: CheckoutAuthenticationUseCase
+    private val checkoutAuthenticationUseCase: CheckoutAuthenticationUseCase,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return CheckoutAuthenticationViewModel(checkoutAuthenticationUseCase) as T

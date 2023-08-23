@@ -28,9 +28,9 @@ import com.intermarche.moninter.domain.incidents.IncidentsUseCase
 import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.utils.injector
-import javax.inject.Inject
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class CriticalIncidentActivity : ComponentActivity() {
     @Inject

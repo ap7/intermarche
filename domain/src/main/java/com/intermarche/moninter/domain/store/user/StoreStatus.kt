@@ -16,7 +16,7 @@ data class StorePresent(val store: Store, val loyaltyException: LoyaltyException
  */
 data class UserShouldChooseBetween(
     val stores: List<Store>,
-    val loyaltyException: LoyaltyException? = null
+    val loyaltyException: LoyaltyException? = null,
 ) : StoreStatus()
 
 /**

@@ -22,7 +22,7 @@ import com.intermarche.moninter.databinding.DebugGraphicCharterBinding
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.onboarding.OnboardingRepository
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
-import com.intermarche.moninter.i_annotation.Feature
+import com.intermarche.moninter.iannotation.Feature
 import com.intermarche.moninter.tools.environmentswitch.Environment
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.HOMOLOGATION
@@ -75,7 +75,7 @@ abstract class BuildTypeActivity : AppCompatActivity() {
         nestedView?.let {
             debugContentView.addView(
                 it,
-                ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT)
+                ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT),
             )
         }
         initializeFeatureToggleSection(debugContainerView)
@@ -177,7 +177,7 @@ abstract class BuildTypeActivity : AppCompatActivity() {
                 menuItemSwitchView.setOnClickListener { _ ->
                     updateEnvironment(
                         debugNavigationView.menu,
-                        menuItem
+                        menuItem,
                     )
                 }
                 menuItem.actionView = menuItemSwitchView
@@ -269,8 +269,8 @@ abstract class BuildTypeActivity : AppCompatActivity() {
                     LocalEnvironmentSwitch.updateSelectedEnvironment(
                         Environment(
                             menuItem.itemId.environment(),
-                            menuItemSwitchView.isChecked
-                        )
+                            menuItemSwitchView.isChecked,
+                        ),
                     )
                 }
             }
@@ -297,7 +297,7 @@ abstract class BuildTypeActivity : AppCompatActivity() {
         view.setContent {
             MainDesignSystemView(
                 view = view,
-                onClickOldGraphicCharter = { showGraphicCharterView(view.parent as ViewGroup) }
+                onClickOldGraphicCharter = { showGraphicCharterView(view.parent as ViewGroup) },
             )
         }
 

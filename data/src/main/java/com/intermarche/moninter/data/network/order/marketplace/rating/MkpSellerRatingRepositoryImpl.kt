@@ -11,7 +11,7 @@ import com.intermarche.moninter.domain.order.marketplace.rating.RatingToSend
 
 class MkpSellerRatingRepositoryImpl(
     private val mkpSellerRatingApi: MkpSellerRatingApi,
-    private val gson: Gson
+    private val gson: Gson,
 ) : MkpSellerRatingRepository {
 
     companion object {
@@ -21,11 +21,13 @@ class MkpSellerRatingRepositoryImpl(
     override suspend fun rateSeller(
         orderId: String,
         accountId: String,
-        ratingToSend: RatingToSend
+        ratingToSend: RatingToSend,
     ): Result<Unit> {
         return executeSafeApiCall {
             mkpSellerRatingApi.rateSeller(
-                customerId = accountId, orderId = orderId, ratingToSend
+                customerId = accountId,
+                orderId = orderId,
+                ratingToSend,
             )
         }.recoverCatching {
             throw if (it is BadRequestException) {
@@ -35,7 +37,9 @@ class MkpSellerRatingRepositoryImpl(
                 } else {
                     it
                 }
-            } else it
+            } else {
+                it
+            }
         }
     }
 

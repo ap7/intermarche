@@ -42,13 +42,13 @@ import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.show
-import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import javax.inject.Inject
 
 abstract class BaseAppLauncherActivity(layoutId: Int) :
     BaseActivity(layoutId),
@@ -139,7 +139,7 @@ abstract class BaseAppLauncherActivity(layoutId: Int) :
 
     private fun processVersionStatus(
         appVersionInfos: Result<AppVersionInfos>?,
-        configuration: Result<Configuration>?
+        configuration: Result<Configuration>?,
     ) {
         if (appVersionInfos != null) {
             appVersionInfos.onSuccess { versionInfos ->
@@ -147,15 +147,15 @@ abstract class BaseAppLauncherActivity(layoutId: Int) :
                 message?.let {
                     when (versionInfos.status) {
                         AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(
-                            message
+                            message,
                         )
                         AppVersionInfos.Status.OPTIONAL_UPDATE -> displayOptionalUpdateDialog(
                             message,
-                            versionInfos.lastAppUrl
+                            versionInfos.lastAppUrl,
                         ) { lunchApp() }
                         AppVersionInfos.Status.MANDATORY_UPDATE -> displayMandatoryUpdateDialog(
                             message,
-                            versionInfos.lastAppUrl
+                            versionInfos.lastAppUrl,
                         )
                         else -> {
                             lunchApp()
@@ -220,16 +220,16 @@ abstract class BaseAppLauncherActivity(layoutId: Int) :
                                     OnboardingActivity.createIntent(
                                         this@BaseAppLauncherActivity,
                                         false,
-                                        it.templatesList
-                                    )
+                                        it.templatesList,
+                                    ),
                                 )
 
                             is ShowUpdateOnBoarding -> goTo(
                                 OnboardingActivity.createIntent(
                                     this@BaseAppLauncherActivity,
                                     true,
-                                    it.templatesList
-                                )
+                                    it.templatesList,
+                                ),
                             )
                         }
                         finish()
@@ -250,7 +250,7 @@ abstract class BaseAppLauncherActivity(layoutId: Int) :
                     addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 }
-            }
+            },
         )
     }
 
@@ -295,7 +295,7 @@ abstract class BaseAppLauncherActivity(layoutId: Int) :
     private fun displayOptionalUpdateDialog(
         message: AppVersionInfos.Message,
         updateUrl: String,
-        action: () -> Unit
+        action: () -> Unit,
     ) = showAlertDialog {
         setTitle(message.title)
         setMessage(message.text)

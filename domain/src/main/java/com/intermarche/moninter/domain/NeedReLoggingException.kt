@@ -8,5 +8,5 @@ class NeedReLoggingException(message: String = "need reLogging") : Throwable(mes
 @Keep
 class RefreshTokenUnexpectedException(
     message: String = "Refresh token exception",
-    cause: Throwable
+    cause: Throwable,
 ) : Throwable(message, cause)

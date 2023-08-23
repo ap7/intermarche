@@ -11,8 +11,6 @@ import com.intermarche.moninter.domain.account.address.UserAddress
 import com.intermarche.moninter.domain.account.address.UserAddressInfo
 import com.intermarche.moninter.domain.account.address.UserInfo
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
-import com.intermarche.moninter.domain.order.ORDER_STATUS
-import com.intermarche.moninter.domain.order.ORDER_STATUS.UNKNOWN
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption
 import com.intermarche.moninter.domain.order.OrderPlaced.Status
@@ -22,6 +20,8 @@ import com.intermarche.moninter.domain.order.OrderPlacedSlot
 import com.intermarche.moninter.domain.order.OrderPlacedV2
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.domain.order.OrderPlacedV2MinimInfo
+import com.intermarche.moninter.domain.order.OrderStatus
+import com.intermarche.moninter.domain.order.OrderStatus.UNKNOWN
 import com.intermarche.moninter.domain.order.ShippingDetails
 import com.intermarche.moninter.domain.store.delivery.formatDeliveryDatePackages
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
@@ -29,11 +29,11 @@ import com.intermarche.moninter.utils.capitalize
 import com.intermarche.moninter.utils.parseInstantDate
 import com.intermarche.moninter.utils.toCalendar
 import com.intermarche.moninter.utils.toZonedDateTime
-import java.util.Currency
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
+import java.util.Currency
 
 @Keep
 private var timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
@@ -53,7 +53,7 @@ fun OrderPlacedJson.toOrderPlaced() = OrderPlaced(
     deliveryDateTime = deliveryDateTime,
     paymentOption = PaymentOption(
         paymentMethod?.toPaymentMethodOrNull(),
-        paymentType.toPaymentType()
+        paymentType.toPaymentType(),
     ),
     totalPayable = totalPayable - totalBri - totalBonsAchat - totalCodeReduction,
     totalPaid = totalPaid,
@@ -61,7 +61,7 @@ fun OrderPlacedJson.toOrderPlaced() = OrderPlaced(
     items = items?.map { it.toItem() } ?: emptyList(),
     currency = Currency.getInstance(currency),
     invoiceUrl = invoiceUrl,
-    cancellationDateTime = cancellationDateTime
+    cancellationDateTime = cancellationDateTime,
 )
 
 fun OrderPlacedJson.StoreInfoJson.toStoreInfo() = OrderPlaced.StoreInfo(
@@ -71,7 +71,7 @@ fun OrderPlacedJson.StoreInfoJson.toStoreInfo() = OrderPlaced.StoreInfo(
     city = city,
     region = region,
     tradeName = tradeName.firstWord().lowercase().capitalize(),
-    model = model?.firstWord()?.lowercase()?.capitalize() ?: ""
+    model = model?.firstWord()?.lowercase()?.capitalize() ?: "",
 )
 
 internal fun OrderPlacedJson.ItemJson.toItem(): OrderPlaced.Item {
@@ -88,7 +88,7 @@ internal fun OrderPlacedJson.ItemJson.toItem(): OrderPlaced.Item {
         firstQuantityIncrement = firstQuantityIncrement,
         quantityIncrement = quantityIncrement,
         quantityIncrementCount = quantityIncrementCount,
-        amountPaid = amountPaid
+        amountPaid = amountPaid,
     )
 }
 
@@ -99,7 +99,7 @@ internal fun TimeSlotJson.toTimeSlot(): TimeSlot? {
         ZonedDateTime.of(date, LocalTime.parse(start, timeFormatter), ZONE_ID_PARIS)
             .withFixedOffsetZone(),
         ZonedDateTime.of(date, LocalTime.parse(end, timeFormatter), ZONE_ID_PARIS)
-            .withFixedOffsetZone()
+            .withFixedOffsetZone(),
     )
 }
 
@@ -146,7 +146,7 @@ fun ShippingDetailsJson.toDomain(createdDate: ZonedDateTime, days: String): Ship
             leadTimeToShip,
             true,
             createdDate.toCalendar(),
-            days
+            days,
         )?.let {
             ShippingDetails(
                 label = selectedShippingTypeName,
@@ -158,7 +158,7 @@ fun ShippingDetailsJson.toDomain(createdDate: ZonedDateTime, days: String): Ship
                 carrier = carrier,
                 selectedShippingTypeName = selectedShippingTypeName,
                 totalDeliveryTime = totalDeliveryTime,
-                leadTimeToShip = leadTimeToShip
+                leadTimeToShip = leadTimeToShip,
             )
         }
     } else {
@@ -171,12 +171,12 @@ fun OrderPlacedPageResponseJson.toDomain(days: String) = OrderPlacedPageResult(
     customerId = customerId,
     size = size,
     page = page,
-    ordersPlaced = subOrders.mapNotNull { it.toDomain(days) }
+    ordersPlaced = subOrders.mapNotNull { it.toDomain(days) },
 )
 
 fun OrderPlacedV2Json.toDomain(days: String): OrderPlacedV2? {
     val statusParsed = try {
-        enumValueOf<ORDER_STATUS>(status ?: "")
+        enumValueOf<OrderStatus>(status ?: "")
     } catch (e: IllegalArgumentException) {
         UNKNOWN
     }
@@ -202,7 +202,7 @@ fun OrderPlacedV2Json.toDomain(days: String): OrderPlacedV2? {
                     billingAddress = billingAddress,
                     shippingAddress = shippingAddress,
                     invoices = invoiceList?.map { it.toDomain() } ?: emptyList(),
-                    sellerRating = sellerRating?.grade
+                    sellerRating = sellerRating?.grade,
                 )
             } else {
                 null
@@ -224,7 +224,7 @@ internal fun OrderPlacedV2Json.ItemJson.toItemMKP(): OrderPlacedV2Created.Item {
         picture = picture,
         brandName = brandName,
         amount = amount,
-        status = status
+        status = status,
     )
 }
 
@@ -241,14 +241,14 @@ fun Neo9OrderAddressJson.toDomain(label: String): UserAddress? {
             zipCode = zipCode ?: "",
             digiCode = digicode,
             country = Account.Country(countryIsoCode ?: "", label),
-            cityName = city ?: ""
+            cityName = city ?: "",
         ),
         userInfo = UserInfo(
             firstName = firstname ?: "",
             lastName = lastname ?: "",
             mobilePhoneNumber = mobile,
-            homePhoneNumber = phone
-        )
+            homePhoneNumber = phone,
+        ),
     )
 }
 

@@ -63,7 +63,7 @@ class FreeShippingConditionUseCaseTest {
         FeatureFlippingLocal.init(sharedPreferences)
 
         useCase = FreeShippingConditionUseCase(
-            shoppingCart, storeRepository, storesManager, remoteParamsRepository
+            shoppingCart, storeRepository, storesManager, remoteParamsRepository,
         )
     }
 
@@ -72,18 +72,18 @@ class FreeShippingConditionUseCaseTest {
         // Given
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
-                StorePresent(Data.store)
-            )
+                StorePresent(Data.store),
+            ),
         )
         given(storeRepository.getNextTimeSlot(eq(Data.store.id))).willReturn(
             Result.success(
                 listOf(
                     Data.timeSlot.copy(
                         accessMode = Store.AccessMode.SHIPPING,
-                        freeDeliveryThresholdAmount = 50.0
-                    )
-                )
-            )
+                        freeDeliveryThresholdAmount = 50.0,
+                    ),
+                ),
+            ),
         )
         given(shoppingCart.totalPriceItm).willReturn(32.0)
         given(shoppingCart.isItmSellerPresent()).willReturn(true)
@@ -112,18 +112,18 @@ class FreeShippingConditionUseCaseTest {
         given(shoppingCart.isItmSellerPresent()).willReturn(true)
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
-                StorePresent(Data.store)
-            )
+                StorePresent(Data.store),
+            ),
         )
         given(storeRepository.getNextTimeSlot(eq(Data.store.id))).willReturn(
             Result.success(
                 listOf(
                     Data.timeSlot.copy(
                         accessMode = Store.AccessMode.SHIPPING,
-                        freeDeliveryThresholdAmount = 50.0
-                    )
-                )
-            )
+                        freeDeliveryThresholdAmount = 50.0,
+                    ),
+                ),
+            ),
         )
         given(shoppingCart.totalPriceItm).willReturn(12.0)
 
@@ -140,18 +140,18 @@ class FreeShippingConditionUseCaseTest {
         given(shoppingCart.isItmSellerPresent()).willReturn(true)
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
-                StorePresent(Data.store)
-            )
+                StorePresent(Data.store),
+            ),
         )
         given(storeRepository.getNextTimeSlot(eq(Data.store.id))).willReturn(
             Result.success(
                 listOf(
                     Data.timeSlot.copy(
                         accessMode = Store.AccessMode.SHIPPING,
-                        freeDeliveryThresholdAmount = 50.0
-                    )
-                )
-            )
+                        freeDeliveryThresholdAmount = 50.0,
+                    ),
+                ),
+            ),
         )
         given(shoppingCart.totalPriceItm).willReturn(62.0)
 
@@ -168,18 +168,18 @@ class FreeShippingConditionUseCaseTest {
         given(shoppingCart.isItmSellerPresent()).willReturn(true)
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
-                StorePresent(Data.store)
-            )
+                StorePresent(Data.store),
+            ),
         )
         given(storeRepository.getNextTimeSlot(eq(Data.store.id))).willReturn(
             Result.success(
                 listOf(
                     Data.timeSlot.copy(
                         accessMode = Store.AccessMode.SHIPPING,
-                        freeDeliveryThresholdAmount = null
-                    )
-                )
-            )
+                        freeDeliveryThresholdAmount = null,
+                    ),
+                ),
+            ),
         )
 
         // When
@@ -194,8 +194,8 @@ class FreeShippingConditionUseCaseTest {
         // Given
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
-                StorePresent(Data.store)
-            )
+                StorePresent(Data.store),
+            ),
         )
         given(storeRepository.getNextTimeSlot(eq(Data.store.id))).willReturn(
             Result.success(
@@ -203,10 +203,10 @@ class FreeShippingConditionUseCaseTest {
                     Data.timeSlot.copy(
                         accessMode = Store.AccessMode.SHIPPING,
                         freeDeliveryThresholdAmount = 50.0,
-                        firstOrderFreeDelivery = true
-                    )
-                )
-            )
+                        firstOrderFreeDelivery = true,
+                    ),
+                ),
+            ),
         )
         given(shoppingCart.totalPriceItm).willReturn(62.0)
 
@@ -222,8 +222,8 @@ class FreeShippingConditionUseCaseTest {
         // Given
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
-                StorePresent(Data.store)
-            )
+                StorePresent(Data.store),
+            ),
         )
         given(storeRepository.getNextTimeSlot(eq(Data.store.id))).willReturn(
             Result.success(
@@ -231,10 +231,10 @@ class FreeShippingConditionUseCaseTest {
                     Data.timeSlot.copy(
                         accessMode = Store.AccessMode.SHIPPING,
                         freeDeliveryThresholdAmount = 50.0,
-                        firstOrderFreeDelivery = true
-                    )
-                )
-            )
+                        firstOrderFreeDelivery = true,
+                    ),
+                ),
+            ),
         )
         given(shoppingCart.totalPriceItm).willReturn(32.0)
 
@@ -250,8 +250,8 @@ class FreeShippingConditionUseCaseTest {
         // Given
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
-                StorePresent(Data.store)
-            )
+                StorePresent(Data.store),
+            ),
         )
         given(storeRepository.getNextTimeSlot(eq(Data.store.id))).willReturn(
             Result.success(
@@ -259,10 +259,10 @@ class FreeShippingConditionUseCaseTest {
                     Data.timeSlot.copy(
                         accessMode = Store.AccessMode.SHIPPING,
                         freeDeliveryThresholdAmount = 50.0,
-                        firstOrderFreeDelivery = false
-                    )
-                )
-            )
+                        firstOrderFreeDelivery = false,
+                    ),
+                ),
+            ),
         )
 
         // When
@@ -278,18 +278,18 @@ class FreeShippingConditionUseCaseTest {
         given(remoteParamsRepository.getCartFreeDeliveryThresholdDiff()).willReturn(45.0)
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
-                StorePresent(Data.store)
-            )
+                StorePresent(Data.store),
+            ),
         )
         given(storeRepository.getNextTimeSlot(eq(Data.store.id))).willReturn(
             Result.success(
                 listOf(
                     Data.timeSlot.copy(
                         accessMode = Store.AccessMode.SHIPPING,
-                        freeDeliveryThresholdAmount = 50.0
-                    )
-                )
-            )
+                        freeDeliveryThresholdAmount = 50.0,
+                    ),
+                ),
+            ),
         )
         given(shoppingCart.totalPriceItm).willReturn(7.0)
         given(shoppingCart.isItmSellerPresent()).willReturn(true)
@@ -304,25 +304,25 @@ class FreeShippingConditionUseCaseTest {
     @Test
     fun should_set_threshold_0_when_no_cost() = runTest {
         val deliveryMethod = shippingMethodFixture.timeSlotsFixtures(
-            listOf(timeSlotFixture.costsFixtures(totalCost = 0.0))
+            listOf(timeSlotFixture.costsFixtures(totalCost = 0.0)),
         )
 
         given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getNewTimeslotsId()), any()))
             .willReturn(true)
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
-                StorePresent(Data.store)
-            )
+                StorePresent(Data.store),
+            ),
         )
         given(storeRepository.getNextTimeSlot(eq(Data.store.id))).willReturn(
             Result.success(
                 listOf(
                     Data.timeSlot.copy(
                         accessMode = Store.AccessMode.SHIPPING,
-                        freeDeliveryThresholdAmount = null
-                    )
-                )
-            )
+                        freeDeliveryThresholdAmount = null,
+                    ),
+                ),
+            ),
         )
 
         // When
@@ -344,18 +344,18 @@ class FreeShippingConditionUseCaseTest {
         // Given
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
-                StorePresent(Data.store)
-            )
+                StorePresent(Data.store),
+            ),
         )
         given(storeRepository.getNextTimeSlot(eq(Data.store.id))).willReturn(
             Result.success(
                 listOf(
                     Data.timeSlot.copy(
                         accessMode = Store.AccessMode.SHIPPING,
-                        freeDeliveryThresholdAmount = 50.0
-                    )
-                )
-            )
+                        freeDeliveryThresholdAmount = 50.0,
+                    ),
+                ),
+            ),
         )
         given(shoppingCart.totalPriceItm).willReturn(7.0)
 
@@ -374,7 +374,7 @@ class FreeShippingConditionUseCaseTest {
     @Test
     fun should_return_null_when_no_threshold() = runTest {
         val deliveryMethod = shippingMethodFixture.timeSlotsFixtures(
-            listOf(timeSlotFixture.costsFixtures(totalCost = 3.0))
+            listOf(timeSlotFixture.costsFixtures(totalCost = 3.0)),
         )
 
         given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getNewTimeslotsId()), any()))
@@ -382,18 +382,18 @@ class FreeShippingConditionUseCaseTest {
         // Given
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
-                StorePresent(Data.store)
-            )
+                StorePresent(Data.store),
+            ),
         )
         given(storeRepository.getNextTimeSlot(eq(Data.store.id))).willReturn(
             Result.success(
                 listOf(
                     Data.timeSlot.copy(
                         accessMode = Store.AccessMode.SHIPPING,
-                        freeDeliveryThresholdAmount = null
-                    )
-                )
-            )
+                        freeDeliveryThresholdAmount = null,
+                    ),
+                ),
+            ),
         )
 
         // When

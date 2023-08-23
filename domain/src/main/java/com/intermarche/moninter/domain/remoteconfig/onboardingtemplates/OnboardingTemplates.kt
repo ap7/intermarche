@@ -10,7 +10,7 @@ import org.threeten.bp.LocalDateTime
 @Keep
 data class OnboardingTemplates(
     val installTemplates: OnboardingPages,
-    val updateTemplates: OnboardingPages
+    val updateTemplates: OnboardingPages,
 ) : Parcelable {
 
     companion object {
@@ -21,7 +21,7 @@ data class OnboardingTemplates(
     @Keep
     data class OnboardingPages(
         val templates: List<PageTemplate>,
-        val targetVersion: String? = null
+        val targetVersion: String? = null,
     ) : Parcelable
 
     @Parcelize
@@ -37,14 +37,14 @@ data class OnboardingTemplates(
         val rank: Int,
         val firstCta: PageButton? = null,
         val secondCta: PageButton? = null,
-        val displayRules: DisplayRule? = null
+        val displayRules: DisplayRule? = null,
     ) : Parcelable
 
     @Parcelize
     @Keep
     data class PageButton(
         val label: String,
-        val deeplink: String?
+        val deeplink: String?,
     ) : Parcelable
 
     @Keep

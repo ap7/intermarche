@@ -63,7 +63,7 @@ class UpsertShippingAddressInteractorTest {
                 id = address.id,
                 addressInfo = address.addressInfo,
                 isMainAddress = address.isMainAddress,
-                label = address.label
+                label = address.label,
             )
 
             // Then
@@ -80,7 +80,7 @@ class UpsertShippingAddressInteractorTest {
             id = address.id,
             addressInfo = address.addressInfo,
             isMainAddress = address.isMainAddress,
-            label = address.label
+            label = address.label,
         )
 
         // Then

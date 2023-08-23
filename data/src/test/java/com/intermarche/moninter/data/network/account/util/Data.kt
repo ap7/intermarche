@@ -80,6 +80,6 @@ object Data {
         streetId = "1234",
         longitude = null,
         latitude = null,
-        checksum = "AZERTY="
+        checksum = "AZERTY=",
     )
 }

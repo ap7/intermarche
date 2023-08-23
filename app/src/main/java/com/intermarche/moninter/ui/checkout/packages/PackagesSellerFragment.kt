@@ -35,7 +35,7 @@ class PackagesSellerFragment : CheckoutFlowFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         binding =
             DataBindingUtil.inflate(inflater, R.layout.seller_packages_fragment, container, false)
@@ -46,8 +46,10 @@ class PackagesSellerFragment : CheckoutFlowFragment() {
         super.onViewCreated(view, savedInstanceState)
         arguments?.getParcelable<SynchronizedItems.CartSeller>(SELLER_KEY)?.let { cartSeller ->
             val sellerPackagesViewModel = SellerPackagesViewModel(
-                cartSeller, mainViewModel,
-                mainViewModel.totalCommandUseCase, mainViewModel.chooseDeliveryUseCase
+                cartSeller,
+                mainViewModel,
+                mainViewModel.totalCommandUseCase,
+                mainViewModel.chooseDeliveryUseCase,
             )
             lifecycle.addObserver(sellerPackagesViewModel)
 
@@ -56,7 +58,7 @@ class PackagesSellerFragment : CheckoutFlowFragment() {
                     fragmentActivity,
                     Observer {
                         mainViewModel.setNextEnabled(it)
-                    }
+                    },
                 )
             }
             binding.model = sellerPackagesViewModel

@@ -23,8 +23,8 @@ object LocalEnvironmentSwitch : EnvironmentSwitch {
             saveEnvironmentInSharedPref(
                 Environment(
                     safeValueOf<EnvironmentEnum>(it) ?: PROD,
-                    false
-                )
+                    false,
+                ),
             )
         }
         saveEnvironmentInSharedPref(environment)

@@ -49,7 +49,7 @@ class BatchTagManager(private val sender: BatchTagSender) {
         shelf: String,
         family: String,
         product: String,
-        brand: String?
+        brand: String?,
     ) {
     }
 
@@ -130,7 +130,7 @@ class BatchTagManager(private val sender: BatchTagSender) {
             sender.sendUsersCard(true)
             sender.sendUsersCardAmount((balance / DivideOperatorHundred))
             sender.sendUsersCardAmountTemp(
-                ((balanceReset?.amount ?: 0) / DivideOperatorHundred)
+                ((balanceReset?.amount ?: 0) / DivideOperatorHundred),
             )
             sender.sendUsersCardVisits(visitsInProgress)
         } ?: kotlin.run {

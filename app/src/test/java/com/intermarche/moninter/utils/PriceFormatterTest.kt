@@ -1,11 +1,11 @@
 package com.intermarche.moninter.utils
 
 import com.google.common.truth.Truth
+import org.junit.Test
 import java.util.Currency
 import java.util.Locale
 import java.util.concurrent.Callable
 import java.util.concurrent.Executors
-import org.junit.Test
 
 class PriceFormatterTest {
 

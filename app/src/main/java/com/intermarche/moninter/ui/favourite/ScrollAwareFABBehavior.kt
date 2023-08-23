@@ -17,7 +17,7 @@ class ScrollAwareFABBehavior(context: Context, attrs: AttributeSet) :
         directTargetChild: View,
         target: View,
         axes: Int,
-        type: Int
+        type: Int,
     ): Boolean {
         return axes == ViewCompat.SCROLL_AXIS_VERTICAL || super.onStartNestedScroll(
             coordinatorLayout,
@@ -25,7 +25,7 @@ class ScrollAwareFABBehavior(context: Context, attrs: AttributeSet) :
             directTargetChild,
             target,
             axes,
-            type
+            type,
         )
     }
 
@@ -38,7 +38,7 @@ class ScrollAwareFABBehavior(context: Context, attrs: AttributeSet) :
         dxUnconsumed: Int,
         dyUnconsumed: Int,
         type: Int,
-        consumed: IntArray
+        consumed: IntArray,
     ) {
         super.onNestedScroll(
             coordinatorLayout,
@@ -49,7 +49,7 @@ class ScrollAwareFABBehavior(context: Context, attrs: AttributeSet) :
             dxUnconsumed,
             dyUnconsumed,
             type,
-            consumed
+            consumed,
         )
         if (dyConsumed > 0 && child.visibility == View.VISIBLE) {
             // User scrolled down and the FAB is currently visible -> hide the FAB

@@ -25,7 +25,7 @@ fun ItmSwitch(
     checked: Boolean,
     onCheckedChange: ((Boolean) -> Unit)?,
     modifier: Modifier = Modifier,
-    enabled: Boolean = true
+    enabled: Boolean = true,
 ) {
     val colors = SwitchDefaults.colors(
         checkedThumbColor = ItmColors.white,
@@ -38,7 +38,7 @@ fun ItmSwitch(
         disabledCheckedBorderColor = Color.Transparent,
         disabledUncheckedBorderColor = Color.Transparent,
         disabledUncheckedThumbColor = ItmColors.grey50,
-        disabledUncheckedTrackColor = ItmColors.outline
+        disabledUncheckedTrackColor = ItmColors.outline,
     )
 
     Switch(
@@ -46,7 +46,7 @@ fun ItmSwitch(
         onCheckedChange = onCheckedChange,
         modifier = modifier,
         enabled = enabled,
-        colors = colors
+        colors = colors,
     )
 }
 
@@ -62,7 +62,7 @@ fun ItmSwitchPreview() {
                 onCheckedChange = {
                     isChecked.value = !isChecked.value
                 },
-                checked = isChecked.value
+                checked = isChecked.value,
             )
 
             ItmSwitch(
@@ -70,7 +70,7 @@ fun ItmSwitchPreview() {
                 checked = true,
                 onCheckedChange = {
                     isChecked.value = !isChecked.value
-                }
+                },
             )
 
             ItmSwitch(
@@ -78,14 +78,14 @@ fun ItmSwitchPreview() {
                 checked = false,
                 onCheckedChange = {
                     isChecked.value = !isChecked.value
-                }
+                },
             )
             ItmSwitch(
                 enabled = false,
                 checked = true,
                 onCheckedChange = {
                     isChecked.value = !isChecked.value
-                }
+                },
             )
         }
     }

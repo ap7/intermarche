@@ -7,6 +7,6 @@ import retrofit2.http.Path
 interface ConsumerPromotionProductApi {
     @GET("produits/v2/consommateurs/{customerId}/promotional-products")
     suspend fun fetchConsumerPromotionProduct(
-        @Path("customerId") customerId: String
+        @Path("customerId") customerId: String,
     ): List<ProductJson>
 }

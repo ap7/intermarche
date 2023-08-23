@@ -18,10 +18,10 @@ import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.isLessThan
-import java.util.Currency
-import java.util.Locale
 import kotlinx.android.parcel.Parcelize
 import kotlinx.android.parcel.RawValue
+import java.util.Currency
+import java.util.Locale
 
 class QuantityContent(context: Context) {
     private val resources = context.resources
@@ -47,18 +47,18 @@ class QuantityContent(context: Context) {
         product: Product,
         locale: Locale = countryLocale,
         isProductReplace: Boolean = false,
-        offerId: String?
+        offerId: String?,
     ): List<Item> {
         val (max, footer) = computeMaxItemsAndFooterIfNecessary(
             getUpperLimitType(product, offerId),
             product,
-            offerId
+            offerId,
         )
         return populateItems(
             product,
             max,
             locale,
-            isProductReplace
+            isProductReplace,
         ).apply { footer?.let { add(it) } }.toList()
     }
 
@@ -66,7 +66,7 @@ class QuantityContent(context: Context) {
         product: Product,
         max: Int,
         locale: Locale,
-        isProductReplace: Boolean
+        isProductReplace: Boolean,
     ): MutableList<Item> {
         val items: MutableList<Item> = mutableListOf()
         if (!isProductReplace) {
@@ -74,13 +74,13 @@ class QuantityContent(context: Context) {
         }
         val benefitLabels = createBenefitLabelList(product.benefit, resources, currency, locale)
         return (product.firstQuantityIncrement..product.getQuantity(max) step product.quantityIncrement).mapIndexedTo(
-            items
+            items,
         ) { i, quantity ->
             val index = i + 1
             Item(
                 index,
                 product.formatQuantityWithUnitWeight(quantity, locale),
-                benefitLabels[index]
+                benefitLabels[index],
             )
         }
     }
@@ -88,7 +88,7 @@ class QuantityContent(context: Context) {
     private fun computeMaxItemsAndFooterIfNecessary(
         upperLimitType: UpperLimitType,
         product: Product,
-        offerId: String?
+        offerId: String?,
     ): Pair<Int, Item?> = when (upperLimitType) {
         UpperLimitType.STOCK -> {
             with(getProductStock(product, offerId)) {
@@ -98,9 +98,9 @@ class QuantityContent(context: Context) {
                         resources.getQuantityString(
                             R.plurals.quantity_picker_insufficient_stock,
                             this,
-                            this
-                        )
-                    )
+                            this,
+                        ),
+                    ),
                 )
             }
         }
@@ -109,14 +109,14 @@ class QuantityContent(context: Context) {
             val max = product.benefit?.maxAllowedProductCount!!
             Pair(
                 max,
-                footerItem(resources.getString(R.string.quantity_picker_benefit_max, max))
+                footerItem(resources.getString(R.string.quantity_picker_benefit_max, max)),
             )
         }
 
         UpperLimitType.MAX_ALLOWED -> {
             Pair(
                 product.maxQuantityIncrementCount,
-                null
+                null,
             )
         }
     }
@@ -148,12 +148,12 @@ class QuantityContent(context: Context) {
         product.benefit?.maxAllowedProductCount.isLessThan(
             getProductStock(
                 product,
-                offerId
-            )
+                offerId,
+            ),
         ) -> UpperLimitType.BENEFIT
         getProductStock(
             product,
-            offerId
+            offerId,
         ) < product.maxQuantityIncrementCount -> UpperLimitType.STOCK
         else -> UpperLimitType.MAX_ALLOWED
     }
@@ -165,7 +165,7 @@ internal fun createBenefitLabelList(
     benefit: Benefit?,
     resources: Resources,
     currency: Currency,
-    locale: Locale
+    locale: Locale,
 ): SparseArray<QuantityContent.Item.Benefit> = when (benefit) {
     is BundleDiscount -> benefit.createLabelList(resources, locale, currency)
     else -> SparseArray()
@@ -174,7 +174,7 @@ internal fun createBenefitLabelList(
 private fun BundleDiscount.createLabelList(
     resources: Resources,
     locale: Locale,
-    currency: Currency
+    currency: Currency,
 ) = SparseArray<QuantityContent.Item.Benefit>().apply {
     maxAllowedCount?.let { maxAllowedCount ->
         (1..maxAllowedCount).map { index ->
@@ -185,9 +185,9 @@ private fun BundleDiscount.createLabelList(
                         amount * index,
                         resources,
                         locale,
-                        currency
-                    )
-                )
+                        currency,
+                    ),
+                ),
             )
         }
     }
@@ -197,16 +197,17 @@ private fun createBundleDiscountLabel(
     value: Double,
     resources: Resources,
     locale: Locale,
-    currency: Currency
+    currency: Currency,
 ) =
     resources.getString(
         getResourceStringQuantityPicker(),
-        PriceFormatter.format(locale, currency, value, round = true)
+        PriceFormatter.format(locale, currency, value, round = true),
     ).toHtmlSpanned()
 
 private fun getResourceStringQuantityPicker(): Int {
     return if (CellProductRenderChooser.isProductCellRedesignEnabled) {
         R.string.quantity_picker_benefit_bundle_discount_new
-    } else
+    } else {
         R.string.quantity_picker_benefit_bundle_discount
+    }
 }

@@ -20,7 +20,7 @@ val stateExplanationMap: Map<Int, Int> = mapOf(
     STATE_RECONDITIONED_CORRECT_CONDITION to R.string.marketplace_state_refurbished_fair_description,
     STATE_USED_AS_NEW_CONDITION to R.string.marketplace_state_used_as_new_explanation,
     STATE_USED_VERY_GOOD_CONDITION to R.string.marketplace_state_used_very_good_explanation,
-    STATE_USED_GOOD_CONDITION to R.string.marketplace_state_used_good_explanation
+    STATE_USED_GOOD_CONDITION to R.string.marketplace_state_used_good_explanation,
 )
 
 /**
@@ -44,5 +44,5 @@ fun mapStateProductUIData(androidResources: AndroidResources, state: String): St
 
 data class StateProductUIData(
     val state: String,
-    val stateExplanation: String
+    val stateExplanation: String,
 )

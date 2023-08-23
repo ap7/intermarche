@@ -13,7 +13,7 @@ interface MkpSellerRatingApi {
     suspend fun rateSeller(
         @Path("customerId") customerId: String,
         @Path("orderId") orderId: String,
-        @Body ratingToSend: RatingToSend
+        @Body ratingToSend: RatingToSend,
     )
 
     @GET("/relation-client/v1/ratings")

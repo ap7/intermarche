@@ -11,7 +11,7 @@ interface RequestNewActivationMailServiceDelegate {
     fun handleNewActivationMailResponseEvent(
         activity: Activity,
         event: SignUpViewModel.SingleEvent,
-        onRetryClick: () -> Unit
+        onRetryClick: () -> Unit,
     )
 }
 
@@ -19,7 +19,7 @@ class RequestNewActivationMailServiceDelegateImpl : RequestNewActivationMailServ
     override fun handleNewActivationMailResponseEvent(
         activity: Activity,
         event: SignUpViewModel.SingleEvent,
-        onRetryClick: () -> Unit
+        onRetryClick: () -> Unit,
     ) {
         when (event) {
             SignUpViewModel.SingleEvent.ShowResendActivationMailSuccess -> {
@@ -38,7 +38,7 @@ class RequestNewActivationMailServiceDelegateImpl : RequestNewActivationMailServ
                     actionLabelRes = R.string.retry,
                     action = {
                         onRetryClick.invoke()
-                    }
+                    },
                 )
             }
             else -> Unit

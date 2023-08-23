@@ -52,19 +52,19 @@ class ProductDetailsImageFragment : BaseFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         binding = DataBindingUtil.inflate(inflater, R.layout.product_details_header_images, container, false)
         viewModel?.let { viewModel ->
             if (viewModel.imageUrls.isEmpty()) {
                 binding.productDetailsImage.loadResource(
-                    R.drawable.ic_product_error
+                    R.drawable.ic_product_error,
                 )
             } else {
                 binding.productDetailsImage.loadUrl(
                     viewModel.imageUrls[viewModel.position],
                     ImageOption.placeholder(R.drawable.bg_product_placeholder),
-                    ImageOption.error(R.drawable.ic_product_error)
+                    ImageOption.error(R.drawable.ic_product_error),
                 )
                 if (viewModel.isClickable) {
                     binding.root.setOnClickListener {
@@ -73,7 +73,7 @@ class ProductDetailsImageFragment : BaseFragment() {
                             ProductImageZoomActivity.createIntent(
                                 it1,
                                 viewModel.imageUrls.toTypedArray(),
-                                viewModel.position
+                                viewModel.position,
                             )
                         }?.let { it2 -> goTo(it2) }
                     }
@@ -92,5 +92,5 @@ data class ProductDetailsImageFragmentViewHolder(
     val imageUrls: List<String>,
     val position: Int,
     val isClickable: Boolean,
-    val gray: Boolean
+    val gray: Boolean,
 ) : Parcelable

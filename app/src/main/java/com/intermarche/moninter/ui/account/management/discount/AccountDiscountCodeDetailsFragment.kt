@@ -13,8 +13,8 @@ import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.utils.TitledFragment
 import com.intermarche.moninter.utils.getActivityViewModel
 import com.intermarche.moninter.utils.injector
-import javax.inject.Inject
 import timber.log.Timber
+import javax.inject.Inject
 
 class AccountDiscountCodeDetailsFragment : BaseFragment(), TitledFragment {
 
@@ -53,13 +53,13 @@ class AccountDiscountCodeDetailsFragment : BaseFragment(), TitledFragment {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         binding = DataBindingUtil.inflate(
             inflater,
             R.layout.account_discount_code_details_fragment,
             container,
-            false
+            false,
         )
         return binding.root
     }

@@ -17,7 +17,7 @@ class ObservableTransactionalList<T> private constructor(private val delegate: A
     }
 
     override fun removeOnListChangedCallback(
-        callback: OnListChangedCallback<out ObservableList<T>>?
+        callback: OnListChangedCallback<out ObservableList<T>>?,
     ) {
         mListeners.remove(callback)
     }

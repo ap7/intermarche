@@ -5,5 +5,5 @@ import com.intermarche.moninter.domain.checkout.deliveries.setItmAmountFixture
 
 // CheckoudData has var, build a new value each time is more safe
 val checkoutDataFixtures get() = CheckoutData(
-    deliveries = deliveriesFixtures.setItmAmountFixture(20.0)
+    deliveries = deliveriesFixtures.setItmAmountFixture(20.0),
 )

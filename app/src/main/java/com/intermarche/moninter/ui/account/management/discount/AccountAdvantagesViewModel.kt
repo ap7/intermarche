@@ -41,7 +41,8 @@ class AccountAdvantagesViewModelFactory(
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return AccountAdvantagesViewModel(
-            useCase, remoteParamsUseCase
+            useCase,
+            remoteParamsUseCase,
         ) as T
     }
 }
@@ -51,7 +52,7 @@ class AccountAdvantagesViewModel(
     private val useCase: AccountAdvantagesUseCase,
     private val remoteParamsUseCase: RemoteParamsUseCase,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel(),
     LifecycleObserver {
 
@@ -138,7 +139,9 @@ class AccountAdvantagesViewModel(
                     val visitsMax = remoteParamsUseCase.getRemoteNumberVisitToBonus().await()
                     val currentMonth = useCase.getCurrentMonth().await()
                     formatVisitsInfos(loyaltyInfos.infos, visitsMax, currentMonth)
-                } else null
+                } else {
+                    null
+                }
 
                 val loyalty = formatLoyaltyInfos(loyaltyInfos.infos)
 
@@ -178,7 +181,7 @@ class AccountAdvantagesViewModel(
             dateReset,
             info.balanceList.map {
                 it.mapToUiState()
-            }
+            },
         )
     }
 
@@ -188,8 +191,8 @@ class AccountAdvantagesViewModel(
                 voucherInfosData.postValue(
                     VoucherInfosUIData(
                         voucher.coupons.sumOf { it.amount }.formatPrice(),
-                        "${voucher.vocation} ${voucher.cityName}"
-                    )
+                        "${voucher.vocation} ${voucher.cityName}",
+                    ),
                 )
             }.onFailure { Timber.e("Error while fetching vouchers infos") }
         }
@@ -201,10 +204,10 @@ data class LoyaltyInfosUIData(
     val computedDate: String = "",
     val resetAmount: String? = null,
     val resetUseDate: String? = null,
-    val balanceUiState: List<LoyaltyBalanceUiState> = emptyList()
+    val balanceUiState: List<LoyaltyBalanceUiState> = emptyList(),
 )
 
 data class VoucherInfosUIData(
     val amount: String? = 0.0.formatPrice(),
-    val store: String? = null
+    val store: String? = null,
 )

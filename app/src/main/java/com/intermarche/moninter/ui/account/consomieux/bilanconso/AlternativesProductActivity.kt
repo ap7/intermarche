@@ -35,7 +35,7 @@ class AlternativesProductActivity :
             source: Activity,
             sourceProducts: AlternativesProductSource,
             originProduct: Product,
-            title: String
+            title: String,
         ) = source.intentFor<AlternativesProductActivity>().apply {
             putExtra(SOURCE_PRODUCT_KEY, sourceProducts)
             putExtra(ORIGIN_PRODUCT_KEY, originProduct)
@@ -70,7 +70,7 @@ class AlternativesProductActivity :
     private fun onStartRequest() {
         viewModel.getAlternativesFromProduct(
             intent.getParcelableExtra(ORIGIN_PRODUCT_KEY),
-            (intent.getSerializableExtra(SOURCE_PRODUCT_KEY) as? AlternativesProductSource)
+            (intent.getSerializableExtra(SOURCE_PRODUCT_KEY) as? AlternativesProductSource),
         )
     }
 
@@ -85,7 +85,7 @@ class AlternativesProductActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?
+        auctionId: String?,
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
     }
@@ -96,7 +96,7 @@ class AlternativesProductActivity :
 
     private val listenerCellActions: (
         actions: CellProductActions,
-        cellProductModel: CellProductModel
+        cellProductModel: CellProductModel,
     ) -> Unit =
         { action, cellProductModel ->
             when (action) {
@@ -105,10 +105,12 @@ class AlternativesProductActivity :
                         ProductDetailsActivity.createIntent(
                             this,
                             cellProductModel.product,
-                            null, null,
-                            null, null,
-                            ""
-                        )
+                            null,
+                            null,
+                            null,
+                            null,
+                            "",
+                        ),
                     )
                 }
                 CellProductActions.SHOPPING_LIST -> {
@@ -120,7 +122,7 @@ class AlternativesProductActivity :
                         tagManager = tagManager,
                         action = { quantity ->
                             viewModel.updateItemQuantity(cellProductModel.product, quantity)
-                        }
+                        },
                     )
                 }
                 CellProductActions.ADD_CART_QUANTITY -> {
@@ -128,7 +130,7 @@ class AlternativesProductActivity :
                         activity = this@AlternativesProductActivity,
                         product = cellProductModel.product,
                         quantityIncrementCount = cellProductModel.quantity,
-                        offerId = null
+                        offerId = null,
                     )
                 }
                 CellProductActions.ALTERNATIVES -> {
@@ -136,8 +138,8 @@ class AlternativesProductActivity :
                         RecommendationActivity.createIntent(
                             this@AlternativesProductActivity,
                             cellProductModel.product,
-                            screenName = null
-                        )
+                            screenName = null,
+                        ),
                     )
                 }
                 else -> Unit

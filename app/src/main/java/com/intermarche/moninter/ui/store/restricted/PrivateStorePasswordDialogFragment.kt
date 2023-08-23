@@ -52,14 +52,14 @@ class PrivateStorePasswordDialogFragment : DialogFragment(), Listener {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         val themedInflater = LayoutInflater.from(ContextThemeWrapper(context, R.style.AppTheme))
         bindings = DataBindingUtil.inflate(
             themedInflater,
             R.layout.store_private_password_dialog,
             container,
-            false
+            false,
         )
         return bindings.root
     }

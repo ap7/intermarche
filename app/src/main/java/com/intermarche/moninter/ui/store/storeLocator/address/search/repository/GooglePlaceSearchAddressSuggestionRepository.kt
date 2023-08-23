@@ -18,7 +18,7 @@ class GooglePlaceSearchAddressSuggestionRepository(
     private val placeSearch: PlaceSearch,
     private val locationSource: LocationSource,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : SearchAddressSuggestionRepository {
     companion object {
         const val COUNTRY_AUTO_COMPLETE_FILTER: String = BuildConfig.AUTO_COMPLETE_FILTER
@@ -28,17 +28,16 @@ class GooglePlaceSearchAddressSuggestionRepository(
         LatLonBounds(
             northEast = LatLon(
                 BuildConfig.DEFAULT_BOUNDARIES_NE_LATITUDE.toDouble(),
-                BuildConfig.DEFAULT_BOUNDARIES_NE_LONGITUDE.toDouble()
+                BuildConfig.DEFAULT_BOUNDARIES_NE_LONGITUDE.toDouble(),
             ),
             southWest = LatLon(
                 BuildConfig.DEFAULT_BOUNDARIES_SW_LATITUDE.toDouble(),
-                BuildConfig.DEFAULT_BOUNDARIES_SW_LONGITUDE.toDouble()
-            )
+                BuildConfig.DEFAULT_BOUNDARIES_SW_LONGITUDE.toDouble(),
+            ),
         )
     }
 
-    override suspend fun getAddressSuggestionsForSearch(search: String):
-        Result<List<StoreAutoCompleteAddress>> =
+    override suspend fun getAddressSuggestionsForSearch(search: String): Result<List<StoreAutoCompleteAddress>> =
         withContext(backgroundDispatcher) {
             runSuspendCatching {
                 if (search.isBlank()) {
@@ -50,12 +49,12 @@ class GooglePlaceSearchAddressSuggestionRepository(
                     placeSearch.autocomplete(
                         query = search,
                         bounds = locationBounds,
-                        country = COUNTRY_AUTO_COMPLETE_FILTER
+                        country = COUNTRY_AUTO_COMPLETE_FILTER,
                     ).map {
                         StoreAutoCompleteAddress(
                             name = it.fullText.toString(),
                             identifier = it.placeId,
-                            shortName = it.primaryText.toString()
+                            shortName = it.primaryText.toString(),
                         )
                     }
                 }

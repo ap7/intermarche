@@ -54,14 +54,14 @@ class DeliveryMethodsViewModelTest {
         given(chooseDeliveryUseCase.sortedDeliveryMethods).willReturn(
             listOf(
                 deliveryMethodFixture,
-                shippingMethodFixture
-            )
+                shippingMethodFixture,
+            ),
         )
         viewModel = DeliveryMethodsViewModel(
             chooseDeliveryUseCase,
             removeItemsForDeliveryUseCase,
             totalCommandUseCase,
-            parentViewModel
+            parentViewModel,
         )
 
         // when
@@ -79,8 +79,8 @@ class DeliveryMethodsViewModelTest {
         given(chooseDeliveryUseCase.sortedDeliveryMethods).willReturn(
             listOf(
                 deliveryMethodFixture,
-                shippingMethodFixture
-            )
+                shippingMethodFixture,
+            ),
         )
 
         // when
@@ -88,7 +88,7 @@ class DeliveryMethodsViewModelTest {
             chooseDeliveryUseCase,
             removeItemsForDeliveryUseCase,
             totalCommandUseCase,
-            parentViewModel
+            parentViewModel,
         )
 
         // then

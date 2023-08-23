@@ -31,7 +31,7 @@ import com.intermarche.moninter.utils.isPermissionGranted
  * Delegate to handle Play service api Error and Gps Settings
  */
 class LocationSettingDelegate(
-    private val hostFragment: BaseFragment
+    private val hostFragment: BaseFragment,
 ) : DefaultLifecycleObserver {
 
     companion object {
@@ -54,7 +54,7 @@ class LocationSettingDelegate(
     override fun onCreate(owner: LifecycleOwner) {
         super.onCreate(owner)
         resolutionForResult = hostFragment.registerForActivityResult(
-            ActivityResultContracts.StartIntentSenderForResult()
+            ActivityResultContracts.StartIntentSenderForResult(),
         ) { activityResult ->
             if (activityResult.resultCode == Activity.RESULT_OK) {
                 checkLocationSettings()
@@ -104,14 +104,14 @@ class LocationSettingDelegate(
             val errorDialog = googleApiAvailability.getErrorDialog(
                 hostFragment,
                 state,
-                PLAY_ERROR_REQUEST_CODE
+                PLAY_ERROR_REQUEST_CODE,
             ) {
                 cleanUpAndShowError()
             }
             if (errorDialog == null) {
                 showUnrecoverableSettingErrorDialog()
             } else if (hostFragment.lifecycle.currentState.isAtLeast(
-                    Lifecycle.State.STARTED
+                    Lifecycle.State.STARTED,
                 )
             ) {
                 errorDialog.show()

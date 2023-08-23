@@ -28,7 +28,7 @@ import kotlinx.coroutines.launch
 
 class CommunityBudgetViewModelFactory(
     private val useCase: CommunityFamilyUseCase,
-    private val now: Now
+    private val now: Now,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return CommunityBudgetViewModel(useCase, now) as T
@@ -39,7 +39,7 @@ class CommunityBudgetViewModel(
     private val useCase: CommunityFamilyUseCase,
     private val now: Now,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : CommunityBaseViewModel(useCase) {
 
     private val _singleEvent = MutableSharedFlow<SubscriptionEvent>()
@@ -50,8 +50,9 @@ class CommunityBudgetViewModel(
 
     private val _communityStatus = MutableStateFlow(
         CommunitiesUIState(
-            CommunitiesUIStateInfos.BUDGET, CommunityType.LIMITED_BUDGET
-        )
+            CommunitiesUIStateInfos.BUDGET,
+            CommunityType.LIMITED_BUDGET,
+        ),
     )
     val communityStatus: StateFlow<CommunitiesUIState> = _communityStatus
 
@@ -88,7 +89,7 @@ class CommunityBudgetViewModel(
                             listFiles.map {
                                 Pair(it.first, it.third)
                             },
-                            type
+                            type,
                         )
                         _singleEvent.emit(
                             if (response.isSuccess) {
@@ -98,9 +99,9 @@ class CommunityBudgetViewModel(
                                     it.copy(loading = false)
                                 }
                                 SubscriptionEvent.SubscriptionFailure(
-                                    R.string.community_family_attachment_upload_error_generic
+                                    R.string.community_family_attachment_upload_error_generic,
                                 )
-                            }
+                            },
                         )
                     }
                 }
@@ -116,7 +117,9 @@ class CommunityBudgetViewModel(
                         it.copy(conditionsError = true)
                     }
                     true
-                } else false
+                } else {
+                    false
+                }
             }
             CommunityBudgetScreenState.ATTACHMENT -> {
                 if (listFiles.isEmpty()) {
@@ -124,7 +127,9 @@ class CommunityBudgetViewModel(
                         it.copy(errorWording = R.string.communities_budget_attachment_quantity)
                     }
                     true
-                } else false
+                } else {
+                    false
+                }
             }
         }
     }
@@ -152,7 +157,7 @@ class CommunityBudgetViewModel(
             _budgetForm.update {
                 it.copy(
                     conditionsChecked = true,
-                    editMode = true
+                    editMode = true,
                 )
             }
         }
@@ -163,10 +168,10 @@ data class CommunityBudgetDetailsUiState(
     val conditionsChecked: Boolean = false,
     val conditionsError: Boolean = false,
     val screenState: CommunityBudgetScreenState = CommunityBudgetScreenState.CONDITIONS,
-    val editMode: Boolean = false
+    val editMode: Boolean = false,
 )
 
 enum class CommunityBudgetScreenState(val trackingValue: String, val pageName: Int) {
     CONDITIONS(SCREEN_COMMUNITIES_BUDGET_CHECK, R.string.communities_budget_title),
-    ATTACHMENT(SCREEN_COMMUNITIES_BUDGET_FILES, R.string.communities_budget_title)
+    ATTACHMENT(SCREEN_COMMUNITIES_BUDGET_FILES, R.string.communities_budget_title),
 }

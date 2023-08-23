@@ -43,7 +43,7 @@ class RemoteHomeRowRepoImplTest {
         textAlignment = null,
         title = "Test",
         startDate = null,
-        endDate = null
+        endDate = null,
     )
 
     @Mock
@@ -74,10 +74,10 @@ class RemoteHomeRowRepoImplTest {
                         listOf(
                             homeRowEnabled,
                             homeRowEnabledConditionKo,
-                            homeRowNotEnabled
-                        )
-                    )
-                )
+                            homeRowNotEnabled,
+                        ),
+                    ),
+                ),
             )
         }
         val userProperties: MutableMap<String, Any?> = mutableMapOf()
@@ -107,10 +107,10 @@ class RemoteHomeRowRepoImplTest {
                         listOf(
                             homeRowEnabled,
                             homeRowEnabledConditionKo,
-                            homeRowNotEnabled
-                        )
-                    )
-                )
+                            homeRowNotEnabled,
+                        ),
+                    ),
+                ),
             )
         }
         val userProperties: MutableMap<String, Any?> = mutableMapOf()
@@ -130,7 +130,7 @@ class RemoteHomeRowRepoImplTest {
         assert(!homeRow.resolveHomeRemoteCondition(userProperties))
         val homeCleanDate = homeRow.copy(
             startDate = now().plusDays(-2).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME),
-            endDate = now().plusDays(2).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+            endDate = now().plusDays(2).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME),
         )
         userProperties.put("user_ses_optin", 1)
         assert(homeCleanDate.resolveHomeRemoteCondition(userProperties))
@@ -139,34 +139,33 @@ class RemoteHomeRowRepoImplTest {
         userProperties.put("user_ses_optin", 0)
         assert(
             homeRow.copy(conditionToShow = "!user_ses_optin")
-                .resolveHomeRemoteCondition(userProperties)
+                .resolveHomeRemoteCondition(userProperties),
         )
         userProperties.remove("user_ses_optin")
         assert(
             homeRow.copy(conditionToShow = "!user_ses_optin")
-                .resolveHomeRemoteCondition(userProperties)
+                .resolveHomeRemoteCondition(userProperties),
         )
         userProperties.put("user_ses_optin", 1)
         assert(
             !homeRow.copy(conditionToShow = "!user_ses_optin")
-                .resolveHomeRemoteCondition(userProperties)
+                .resolveHomeRemoteCondition(userProperties),
         )
     }
 
     @Test
     fun should_home_row_be_conditioned_date() {
-
         val homeCleanDate = homeRow.copy(
             conditionToShow = null,
             startDate = now().plusDays(-2).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME),
-            endDate = now().plusDays(2).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+            endDate = now().plusDays(2).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME),
         )
         Truth.assertThat(homeCleanDate.resolveHomeRemoteCondition()).isTrue()
         val userProperties: MutableMap<String, Any?> = mutableMapOf()
 
         val homeDateStartAfterNow = homeRow.copy(
             startDate = now().plusDays(2).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME),
-            endDate = now().plusDays(21).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+            endDate = now().plusDays(21).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME),
         )
         userProperties.put("user_ses_optin", 1)
 
@@ -175,7 +174,7 @@ class RemoteHomeRowRepoImplTest {
         val homeDateEndBeforeNow = homeRow.copy(
             conditionToShow = null,
             startDate = now().plusDays(-3).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME),
-            endDate = now().plusDays(-2).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+            endDate = now().plusDays(-2).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME),
         )
         Truth.assertThat(homeDateEndBeforeNow.resolveHomeRemoteCondition()).isFalse()
     }

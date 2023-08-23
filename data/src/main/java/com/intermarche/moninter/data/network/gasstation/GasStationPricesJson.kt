@@ -4,14 +4,14 @@ import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.gasstation.GasPrice
 import com.intermarche.moninter.domain.gasstation.GasPricesForStation
-import java.util.Date
 import org.threeten.bp.Instant
+import java.util.Date
 
 @Keep
 data class GasStationPricesJson(
     @SerializedName("storeId") val storeId: String?,
     @SerializedName("lastPriceUpdateDate") val lastPriceUpdate: Date?,
-    @SerializedName("gasPrices") val gasPrices: List<GasPriceJson>?
+    @SerializedName("gasPrices") val gasPrices: List<GasPriceJson>?,
 ) {
     @Keep
     data class GasPriceJson(
@@ -19,7 +19,7 @@ data class GasStationPricesJson(
         @SerializedName("gasName") val gasName: String,
         @SerializedName("updateDate") val updateDate: Date,
         @SerializedName("price") val price: Double,
-        @SerializedName("fuelDisplayPosition") val fuelDisplayPosition: Int
+        @SerializedName("fuelDisplayPosition") val fuelDisplayPosition: Int,
     )
 
     fun toDomain(): GasPricesForStation {
@@ -30,9 +30,9 @@ data class GasStationPricesJson(
                     type = gasNameToType(it.gasId),
                     name = it.gasName,
                     price = it.price,
-                    updateDate = Instant.ofEpochMilli(it.updateDate.time)
+                    updateDate = Instant.ofEpochMilli(it.updateDate.time),
                 )
-            }
+            },
         )
     }
 

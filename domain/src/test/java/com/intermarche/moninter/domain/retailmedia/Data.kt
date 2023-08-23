@@ -20,7 +20,7 @@ class Data {
                 textColor = "#f4f3f5",
                 redirectionUrl = "redirectionUrl",
                 shopId = "3010",
-                textHoverColor = "#f6f3f5"
+                textHoverColor = "#f6f3f5",
             ),
             productsRetailMedia = emptyList(),
             brandImageUrl = null,
@@ -28,7 +28,7 @@ class Data {
             clickTrackers = emptyList(),
             title = "test",
             auctionId = "123",
-            impressionTrackers = emptyList()
+            impressionTrackers = emptyList(),
         )
     }
     val expectedDiptyqueV2 by lazy {
@@ -42,14 +42,16 @@ class Data {
                 textColor = "#f4f3f5",
                 redirectionUrl = "redirectionUrl",
                 shopId = "3010",
-                textHoverColor = "#f6f3f5"
+                textHoverColor = "#f6f3f5",
             ),
             productsRetailMedia = listOf(
                 ProductRetailMedia(
-                    productIds = listOf("1", "2", "3"), callToAction = null
+                    productIds = listOf("1", "2", "3"),
+                    callToAction = null,
                 ),
                 ProductRetailMedia(
-                    productIds = listOf("5", "6", "7"), callToAction = null
+                    productIds = listOf("5", "6", "7"),
+                    callToAction = null,
                 ),
             ),
             impressionTrackers = emptyList(),
@@ -57,7 +59,7 @@ class Data {
             title = "test",
             clickTrackers = emptyList(),
             brandImageUrl = "brand",
-            bannerImageUrl = "banner"
+            bannerImageUrl = "banner",
         )
     }
 
@@ -72,14 +74,16 @@ class Data {
                 textColor = "#f4f3f5",
                 redirectionUrl = "redirectionUrl",
                 shopId = "3010",
-                textHoverColor = "#f6f3f5"
+                textHoverColor = "#f6f3f5",
             ),
             productsRetailMedia = listOf(
                 ProductRetailMedia(
-                    productIds = listOf("1", "2", "3"), callToAction = null
+                    productIds = listOf("1", "2", "3"),
+                    callToAction = null,
                 ),
                 ProductRetailMedia(
-                    productIds = listOf("5", "6", "7"), callToAction = null
+                    productIds = listOf("5", "6", "7"),
+                    callToAction = null,
                 ),
             ),
             impressionTrackers = emptyList(),
@@ -87,7 +91,7 @@ class Data {
             title = "test",
             clickTrackers = emptyList(),
             brandImageUrl = "brand",
-            bannerImageUrl = "banner"
+            bannerImageUrl = "banner",
         )
     }
     val excetQuadriptique by lazy {
@@ -119,7 +123,7 @@ class Data {
         isAvailableInStore = true,
         collector = null,
         imageUrls = emptyList(),
-        idProduitNtf = ""
+        idProduitNtf = "",
     )
     val productDetails = ProductDetails(
         ProductInfo(
@@ -129,7 +133,7 @@ class Data {
             allergens = listOf("oeufs", "lait"),
             legal = "Attention, peut contenir des traces de cornes.",
             notice = "Ouvrir la barquette. Manger.",
-            advantages = "C'est bon le boeuf."
+            advantages = "C'est bon le boeuf.",
         ),
         NutritionFacts(
             energyKCal = 12,
@@ -141,7 +145,7 @@ class Data {
             protein = "12g",
             energyKJ = 34,
             starch = "12g",
-            sugar = "12g"
+            sugar = "12g",
         ),
         product = product,
         nutriscore = ProductNutriscore(id = "1", label = "E", details = null),
@@ -149,7 +153,7 @@ class Data {
         nutrition = ProductNutrition(
             label = "ProductNutrition",
             pictoUrl = "",
-            sections = emptyList()
+            sections = emptyList(),
         ),
         origin = null,
         ecoparticipationDeee = 3.9,
@@ -157,6 +161,6 @@ class Data {
         idTypeStockage = "3",
         customProductScoreInnit = null,
         standardProductScoreInnit = null,
-        productHeterogeneous = emptyList()
+        productHeterogeneous = emptyList(),
     )
 }

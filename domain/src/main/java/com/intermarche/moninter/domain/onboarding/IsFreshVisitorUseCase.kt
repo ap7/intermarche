@@ -10,7 +10,7 @@ import kotlinx.coroutines.withContext
 class IsFreshVisitorUseCase(
     private val userSession: UserSession,
     private val userLocalStoreRepository: UserLocalStoreRepository,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) {
 
     suspend fun execute(): Boolean {

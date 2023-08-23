@@ -23,16 +23,16 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
-import javax.inject.Inject
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class DeliverySlotsShippingFragment : DeliverySlotsFragment() {
 
     companion object {
         fun newInstance(
             deliveryMethod: DeliveryMethod,
-            isInSingleMode: Boolean
+            isInSingleMode: Boolean,
         ): DeliverySlotsShippingFragment {
             val bundle = createBundle(deliveryMethod, isInSingleMode)
             return DeliverySlotsShippingFragment().apply { arguments = bundle }
@@ -66,7 +66,7 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment() {
                             activityViewModel.retryStepOne()
                         is DeliverySlotsShippingViewModel.SingleEvent.ShowError ->
                             requireActivity().displaySnackbar(
-                                messageString = it.throwable.toCommonErrorString(resources)
+                                messageString = it.throwable.toCommonErrorString(resources),
                             )
                     }
                 }
@@ -80,8 +80,11 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment() {
                 viewModel.state.map { it.type == DeliverySlotsShippingUiState.Type.OK }
                     .collect { showTimeSlots ->
                         isInEmptyState = !showTimeSlots
-                        if (showTimeSlots) viewManager?.showTimeSlots()
-                        else viewManager?.showEmptyView()
+                        if (showTimeSlots) {
+                            viewManager?.showTimeSlots()
+                        } else {
+                            viewManager?.showEmptyView()
+                        }
                         activityViewModel.setCartFooterVisible(!isInEmptyState)
                     }
             }
@@ -106,7 +109,7 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment() {
                     requireActivity().displaySnackbar(
                         messageCharSequence = spanBuilder,
                         duration = Snackbar.LENGTH_LONG,
-                        snackbarType = SnackbarType.POSITIVE
+                        snackbarType = SnackbarType.POSITIVE,
                     )
                 }
             }
@@ -134,9 +137,9 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment() {
                 templateAddress,
                 isMainAddress = true,
                 restrictToCurrentStore = true,
-                isFromCheckout = true
+                isFromCheckout = true,
             ),
-            REQUEST_CODE_CREATE_ADDRESS
+            REQUEST_CODE_CREATE_ADDRESS,
         )
     }
 
@@ -144,9 +147,9 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment() {
         startActivityForResult(
             SelectShippingAddressActivity.createIntent(
                 requireContext(),
-                current
+                current,
             ),
-            REQUEST_CODE_CHOOSE_ADDRESS
+            REQUEST_CODE_CHOOSE_ADDRESS,
         )
     }
 }

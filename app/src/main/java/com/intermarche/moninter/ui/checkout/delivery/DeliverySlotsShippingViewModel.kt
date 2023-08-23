@@ -30,16 +30,16 @@ class DeliverySlotsShippingViewModel(
     private val editShippingAddressesUseCase: EditShippingAddressUseCase,
     private val tagManager: TagManager,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
     val rectifyAddressViewModel = RectifyAddressViewModel(
         editShippingAddressesUseCase = editShippingAddressesUseCase,
         tagManager = tagManager,
-        viewModelScope = viewModelScope
+        viewModelScope = viewModelScope,
     )
 
     private val _state: MutableStateFlow<DeliverySlotsShippingUiState> = MutableStateFlow(
-        DeliverySlotsShippingUiState()
+        DeliverySlotsShippingUiState(),
     )
     val state: StateFlow<DeliverySlotsShippingUiState> = _state
 
@@ -76,7 +76,7 @@ class DeliverySlotsShippingViewModel(
             _state.update {
                 it.copy(
                     type = DeliverySlotsShippingUiState.Type.LOADING,
-                    isLoading = true
+                    isLoading = true,
                 )
             }
             checkoutAddressesUseCase.fetchCandidatesShippingAddresses().onSuccess { candidate ->
@@ -101,8 +101,8 @@ class DeliverySlotsShippingViewModel(
                         emptyStateModel = EmptyStateModel(
                             errorThrowable = throwable,
                             secondaryActionLabelRes = R.string.retry,
-                            secondaryAction = ::getCandidateShippingAddresses
-                        )
+                            secondaryAction = ::getCandidateShippingAddresses,
+                        ),
                     )
                 }
             }
@@ -110,7 +110,7 @@ class DeliverySlotsShippingViewModel(
     }
 
     private fun showSelectOtherShippingAddress(
-        candidate: CheckoutAddressesUseCase.CandidateShippingAddress.OtherShippingAddress
+        candidate: CheckoutAddressesUseCase.CandidateShippingAddress.OtherShippingAddress,
     ) {
         _state.update {
             it.copy(
@@ -120,14 +120,14 @@ class DeliverySlotsShippingViewModel(
                     titleRes = R.string.delivery_shipping_address_principal_not_served,
                     imageRef = R.drawable.img_shipping,
                     primaryActionLabelRes = R.string.delivery_shipping_address_choose_other,
-                    primaryAction = { emitSingleEvent(SingleEvent.ChooseAnotherAddress(candidate.activeAddress)) }
-                )
+                    primaryAction = { emitSingleEvent(SingleEvent.ChooseAnotherAddress(candidate.activeAddress)) },
+                ),
             )
         }
     }
 
     private fun showConvertBillingAddress(
-        candidate: CheckoutAddressesUseCase.CandidateShippingAddress.BillingAddress
+        candidate: CheckoutAddressesUseCase.CandidateShippingAddress.BillingAddress,
     ) {
         _state.update {
             it.copy(
@@ -141,13 +141,13 @@ class DeliverySlotsShippingViewModel(
                     primaryAction = {
                         emitSingleEvent(
                             SingleEvent.CreateAddress(
-                                candidate.billingAddress
-                            )
+                                candidate.billingAddress,
+                            ),
                         )
                     },
                     secondaryActionLabelRes = R.string.delivery_shipping_address_add_address,
-                    secondaryAction = { emitSingleEvent(SingleEvent.CreateAddress()) }
-                )
+                    secondaryAction = { emitSingleEvent(SingleEvent.CreateAddress()) },
+                ),
             )
         }
     }
@@ -161,14 +161,14 @@ class DeliverySlotsShippingViewModel(
                     titleRes = R.string.delivery_shipping_address_no_delivered_address_state,
                     imageRef = R.drawable.img_shipping,
                     primaryActionLabelRes = R.string.delivery_shipping_address_add_address,
-                    primaryAction = { emitSingleEvent(SingleEvent.CreateAddress()) }
-                )
+                    primaryAction = { emitSingleEvent(SingleEvent.CreateAddress()) },
+                ),
             )
         }
     }
 
     private suspend fun manageActiveAddress(
-        candidate: CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress
+        candidate: CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress,
     ) {
         if (isAddressRectificationEnabled() &&
             !candidate.userAddress.addressInfo.isValid
@@ -226,13 +226,13 @@ class DeliverySlotsShippingViewModel(
 class DeliverySlotsShippingViewModelFactory(
     private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
     private val editShippingAddressesUseCase: EditShippingAddressUseCase,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return DeliverySlotsShippingViewModel(
             checkoutAddressesUseCase,
             editShippingAddressesUseCase,
-            tagManager
+            tagManager,
         ) as T
     }
 }

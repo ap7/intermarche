@@ -27,7 +27,7 @@ class MkpSellerInfoViewModel(
     private val getMkpSellerInfoUseCase: GetMkpSellerInfoUseCase,
     private val getMkpSellerEvaluationsUseCase: GetMkpSellerEvaluationsUseCase,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     private val _state: MutableStateFlow<State<SellerInfoContent>> =
@@ -59,7 +59,7 @@ class MkpSellerInfoViewModel(
             val evaluationResult = evaluationsJob.await()
             if (infoJobResult.isSuccess && evaluationResult.isSuccess) {
                 val evaluationList = evaluationResult.getOrThrow().evaluations.take(
-                    NUMBER_OF_REVIEW_MAX
+                    NUMBER_OF_REVIEW_MAX,
                 )
                 val mkpSellerInfo = infoJobResult.getOrThrow()
                 val tabs = buildTabsList(mkpSellerInfo, evaluationList)
@@ -70,8 +70,8 @@ class MkpSellerInfoViewModel(
                         headerUiData = header,
                         evaluationList = evaluationList,
                         mkpSellerInfo = mkpSellerInfo,
-                        showFooter = FeatureFlippingConfig.isSellerOfferEnabled()
-                    )
+                        showFooter = FeatureFlippingConfig.isSellerOfferEnabled(),
+                    ),
                 )
             } else {
                 val error = infoJobResult.exceptionOrNull() ?: evaluationResult.exceptionOrNull()
@@ -85,13 +85,13 @@ class MkpSellerInfoViewModel(
 class MkpSellerInfoViewModelFactory @AssistedInject constructor(
     @Assisted private val sellerId: String,
     private val getMkpSellerInfoUseCase: GetMkpSellerInfoUseCase,
-    private val getMkpSellerEvaluationsUseCase: GetMkpSellerEvaluationsUseCase
+    private val getMkpSellerEvaluationsUseCase: GetMkpSellerEvaluationsUseCase,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return MkpSellerInfoViewModel(
             sellerId = sellerId,
             getMkpSellerInfoUseCase = getMkpSellerInfoUseCase,
-            getMkpSellerEvaluationsUseCase = getMkpSellerEvaluationsUseCase
+            getMkpSellerEvaluationsUseCase = getMkpSellerEvaluationsUseCase,
         ) as T
     }
 }

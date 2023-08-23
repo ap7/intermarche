@@ -47,7 +47,7 @@ import timber.log.Timber
 fun setViewAndModels(
     recycler: RecyclerView,
     @LayoutRes contentViewLayout: Int,
-    contentModels: List<Any>?
+    contentModels: List<Any>?,
 ) {
     if (recycler.layoutManager == null) {
         recycler.layoutManager = LinearLayoutManager(recycler.context, VERTICAL, false)
@@ -74,7 +74,7 @@ fun setViewAndModels(
     "onItemClick",
     "itemsAnimationRes",
     "layoutManagerType",
-    requireAll = false
+    requireAll = false,
 )
 fun autobind(
     recycler: RecyclerView,
@@ -89,7 +89,7 @@ fun autobind(
     forceLayoutManager: Boolean? = false,
     onItemClickListener: OnItemClickListener<AutobindedViewModel>? = null,
     itemsAnimationRes: Int? = null,
-    layoutManagerType: LayoutManagerTypes? = null
+    layoutManagerType: LayoutManagerTypes? = null,
 ) {
     if (recycler.adapter == null || recycler.adapter !is AutobindedViewModelAdapter) {
         recycler.adapter = AutobindedViewModelAdapter(recycler.context)
@@ -101,13 +101,13 @@ fun autobind(
             is LinearLayoutManagerType -> LinearLayoutManager(
                 recycler.context,
                 it.orientaion,
-                false
+                false,
             )
         }
     } ?: run {
         if (!sameLayoutManger(
                 new = layoutManager,
-                old = recycler.layoutManager
+                old = recycler.layoutManager,
             ) || forceLayoutManager == true
         ) {
             recycler.layoutManager =
@@ -120,7 +120,9 @@ fun autobind(
         setItemsAnimation(
             if (itemsAnimationRes != null && itemsAnimationRes > 0) {
                 AnimationUtils.loadAnimation(recycler.context, itemsAnimationRes)
-            } else null
+            } else {
+                null
+            },
         )
         replaceData(autobindedViewModels.orEmpty(), adaptPagingUpdate)
     }
@@ -131,7 +133,7 @@ fun autobind(
         lastPosition = lastPosition,
         firstPositionChangedEvent = firstPositionChangedEvent,
         lastPositionChangedEvent = lastPositionChangedEvent,
-        lastPositionReached = lastPositionReachedEvent
+        lastPositionReached = lastPositionReachedEvent,
     )
 }
 
@@ -153,7 +155,7 @@ fun setBasicItemDecoration(recycler: RecyclerView, verticalSapceDp: Int?, horizo
                 outRect: Rect,
                 view: View,
                 parent: RecyclerView,
-                state: State
+                state: State,
             ) {
                 super.getItemOffsets(outRect, view, parent, state)
                 val position = parent.getChildAdapterPosition(view)
@@ -183,20 +185,20 @@ private fun sameLayoutManger(new: LayoutManager?, old: LayoutManager?): Boolean 
 fun setItemDecoration(
     recycler: RecyclerView,
     oldItemsDecoration: Collection<ItemDecoration>?,
-    itemsDecoration: Collection<ItemDecoration>?
+    itemsDecoration: Collection<ItemDecoration>?,
 ) {
     oldItemsDecoration?.forEach { recycler.removeItemDecoration(it) }
     itemsDecoration?.forEach { recycler.addItemDecoration(it) }
 }
 
-enum class ITEM_DIVIDER_ORIENTATION(val orientaion: Int) {
+enum class ItemDividerOrientation(val orientaion: Int) {
     HORIZONTAL(LinearLayout.HORIZONTAL), VERTICAL(LinearLayout.VERTICAL)
 }
 
 @BindingAdapter("itemDividerOrientation", requireAll = false)
 fun setDividerItemSeparator(
     recycler: RecyclerView,
-    orientation: ITEM_DIVIDER_ORIENTATION
+    orientation: ItemDividerOrientation,
 ) {
     val itemsDecoration = MaterialDividerItemDecoration(recycler.context, orientation.orientaion)
     recycler.addItemDecoration(itemsDecoration)
@@ -215,7 +217,7 @@ private fun onScroll(
     lastPosition: Int?,
     firstPositionChangedEvent: InverseBindingListener?,
     lastPositionChangedEvent: InverseBindingListener?,
-    lastPositionReached: InverseBindingListener?
+    lastPositionReached: InverseBindingListener?,
 ) {
     if (recycler.getTag(R.id.binding_init_was_done) as? Boolean != true && (firstPositionChangedEvent != null || lastPositionChangedEvent != null || lastPositionReached != null)) {
         recycler.addOnScrollListener(object : OnScrollListener() {
@@ -248,7 +250,7 @@ fun captureFirstPosition(view: RecyclerView): Int {
         is LinearLayoutManager -> layoutManager.findFirstVisibleItemPosition()
         else -> 0.also {
             Timber.e(
-                "Could not find item position for unknown manager type ${layoutManager?.javaClass}"
+                "Could not find item position for unknown manager type ${layoutManager?.javaClass}",
             )
         }
     }
@@ -262,7 +264,7 @@ fun captureLastPosition(view: RecyclerView): Int {
         is LinearLayoutManager -> layoutManager.findLastVisibleItemPosition()
         else -> 0.also {
             Timber.e(
-                "Could not find item position for unknown manager type ${layoutManager?.javaClass}"
+                "Could not find item position for unknown manager type ${layoutManager?.javaClass}",
             )
         }
     }
@@ -286,7 +288,7 @@ fun setVisibleRecyclerView(view: View, visibleRecyclerView: Boolean) {
 fun setItemTouchHelper(
     view: RecyclerView,
     itemTouchHelper: ItemTouchHelper?,
-    attach: Boolean = true
+    attach: Boolean = true,
 ) {
     itemTouchHelper?.let {
         itemTouchHelper.attachToRecyclerView(if (attach) view else null)
@@ -437,7 +439,7 @@ interface OnItemClickListener<T> {
 
 class DiffUtilAutoBindedItemsCallback(
     private val oldItems: List<AutobindedViewModel>,
-    private val newItems: List<AutobindedViewModel>
+    private val newItems: List<AutobindedViewModel>,
 ) : DiffUtil.Callback() {
 
     override fun areItemsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
@@ -466,7 +468,7 @@ fun SnapHelper.getSnapPosition(recyclerView: RecyclerView): Int {
 fun RecyclerView.attachSnapHelperWithListener(
     snapHelper: SnapHelper,
     behavior: SnapOnScrollListener.Behavior = SnapOnScrollListener.Behavior.NOTIFY_ON_SCROLL_STATE_IDLE,
-    onSnapPositionChangeListener: OnSnapPositionChangeListener
+    onSnapPositionChangeListener: OnSnapPositionChangeListener,
 ) {
     snapHelper.attachToRecyclerView(this)
     val snapOnScrollListener =

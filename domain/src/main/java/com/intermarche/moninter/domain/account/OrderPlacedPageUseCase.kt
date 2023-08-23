@@ -12,14 +12,14 @@ import java.io.InputStream
 
 class OrderPlacedPageUseCase(
     private val mkpOrdersRepository: PagedOrderPlacedRepository,
-    private val userProfile: UserProfile
+    private val userProfile: UserProfile,
 ) {
 
     fun getNextPage(
         page: Int,
         size: Int = 100,
         catalogType: List<CatalogType> = listOf(MKP),
-        orderStatus: List<String>? = null
+        orderStatus: List<String>? = null,
     ): Single<OrderPlacedPageResult> {
         return userProfile.getAuthProfile()?.accountId?.let {
             mkpOrdersRepository.getNextPage(it, page, size, catalogType, orderStatus)

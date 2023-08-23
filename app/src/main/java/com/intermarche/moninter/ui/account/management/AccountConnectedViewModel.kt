@@ -54,15 +54,15 @@ class AccountConnectedViewModel(
     luckyCartUseCase: LuckyCartUseCase,
     signOutUseCase: SignOutUseCase,
     private val tagManager: TagManager,
-    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : SignOutViewModel(
     signOutUseCase = signOutUseCase,
     authConfig = appAuthConfiguration,
     luckyCartUseCase = luckyCartUseCase,
-    tagManager = tagManager
+    tagManager = tagManager,
 ) {
     private val _accountHeaderState = MutableStateFlow<State<DashBoardHeaderAccountDisplay>>(
-        loading()
+        loading(),
     )
     val accountHeaderState: StateFlow<State<DashBoardHeaderAccountDisplay>> = _accountHeaderState
     private val _ordersState = MutableLiveData<DashBoardEntryState>()
@@ -88,18 +88,20 @@ class AccountConnectedViewModel(
                 listOfNotNull(
                     DashBoardEntryTextItem(
                         displayName = R.string.account_dashboard_entry_infos_title,
-                        action = AccountDashboardActions.GoToAccountInformation
+                        action = AccountDashboardActions.GoToAccountInformation,
                     ),
                     if (FeatureFlippingConfig.isGlobalHelpCenterEnabled()) {
                         DashBoardEntryTextItem(
                             displayName = R.string.account_dashboard_entry_sav_title,
-                            action = AccountDashboardActions.GoToSAV
+                            action = AccountDashboardActions.GoToSAV,
                         )
-                    } else null,
+                    } else {
+                        null
+                    },
                     DashBoardEntryTextItem(
                         displayName = R.string.account_dashboard_entry_legal_notice,
-                        action = AccountDashboardActions.GoToLegalNotice
-                    )
+                        action = AccountDashboardActions.GoToLegalNotice,
+                    ),
                 )
             }
         }
@@ -110,8 +112,8 @@ class AccountConnectedViewModel(
             .doOnSubscribe {
                 _ordersState.postValue(
                     DashBoardEntryState.LOADING(
-                        accountDashboardEntry = AccountDashboardEntry.ORDERS_NO_TICKETS
-                    )
+                        accountDashboardEntry = AccountDashboardEntry.ORDERS_NO_TICKETS,
+                    ),
                 )
             }
             .subscribe({
@@ -124,14 +126,14 @@ class AccountConnectedViewModel(
                     DashBoardEntryState.SUCCESS(
                         accountDashboardEntry = entryType,
                         value = it.count().toString(),
-                        lastUpdate = now().toLabel(defaultZone)
-                    )
+                        lastUpdate = now().toLabel(defaultZone),
+                    ),
                 )
             }, {
                 _ordersState.postValue(
                     DashBoardEntryState.ERROR(
-                        accountDashboardEntry = AccountDashboardEntry.ORDERS_NO_TICKETS
-                    )
+                        accountDashboardEntry = AccountDashboardEntry.ORDERS_NO_TICKETS,
+                    ),
                 )
             })
     }
@@ -144,7 +146,7 @@ class AccountConnectedViewModel(
     private fun updateNameAndLoyaltyStatus() {
         compositeDisposable += Single.zip(
             advantagesUseCase.getUserDisplayName(),
-            advantagesUseCase.getLoyaltyStatus()
+            advantagesUseCase.getLoyaltyStatus(),
         ) { userName, cardStatus ->
             Pair(userName, cardStatus)
         }
@@ -154,7 +156,7 @@ class AccountConnectedViewModel(
                 _accountHeaderState.value = DashBoardHeaderAccountDisplay(
                     name,
                     card,
-                    card !is LoyaltyStatus.Pro
+                    card !is LoyaltyStatus.Pro,
                 ).toState()
                 when (card) {
                     is LoyaltyStatus.Card -> {
@@ -166,8 +168,8 @@ class AccountConnectedViewModel(
                         hasLoyaltyCard.postValue(false)
                         _loyaltyState.postValue(
                             DashBoardEntryState.INIT(
-                                accountDashboardEntry = AccountDashboardEntry.LOYALTY_PRO
-                            )
+                                accountDashboardEntry = AccountDashboardEntry.LOYALTY_PRO,
+                            ),
                         )
                     }
 
@@ -175,8 +177,8 @@ class AccountConnectedViewModel(
                         hasLoyaltyCard.postValue(false)
                         _loyaltyState.postValue(
                             DashBoardEntryState.INIT(
-                                accountDashboardEntry = AccountDashboardEntry.LOYALTY
-                            )
+                                accountDashboardEntry = AccountDashboardEntry.LOYALTY,
+                            ),
                         )
                     }
                 }
@@ -192,8 +194,8 @@ class AccountConnectedViewModel(
             .doOnSubscribe {
                 _loyaltyState.postValue(
                     DashBoardEntryState.LOADING(
-                        accountDashboardEntry = AccountDashboardEntry.LOYALTY
-                    )
+                        accountDashboardEntry = AccountDashboardEntry.LOYALTY,
+                    ),
                 )
             }
             .subscribe({
@@ -202,19 +204,21 @@ class AccountConnectedViewModel(
                     DashBoardEntryState.SUCCESS(
                         accountDashboardEntry = AccountDashboardEntry.LOYALTY,
                         value = it.infos?.balance.formatPriceFromDecimals(),
-                        lastUpdate = now().toLabel(defaultZone)
-                    )
+                        lastUpdate = now().toLabel(defaultZone),
+                    ),
                 )
             }, {
                 if (it is LoyaltyException && it.type == LoyaltyException.Type.CARD_RESILATED) {
                     viewModelScope.launch(backgroundDispatcher) {
                         _loyaltyResiliated.emit(true)
                         val resultDelete = advantagesUseCase.forceDeleteCard()
-                        if (resultDelete.isSuccess) updateNameAndLoyaltyStatus() else {
+                        if (resultDelete.isSuccess) {
+                            updateNameAndLoyaltyStatus()
+                        } else {
                             resultDelete.exceptionOrNull()?.let {
                                 CrashlyticsExceptionReporter.reportNotFatalException(
                                     ResiliatedCardRemovalException(it),
-                                    "${this::class.simpleName} remove invalid card"
+                                    "${this::class.simpleName} remove invalid card",
                                 )
                             }
                         }
@@ -222,8 +226,8 @@ class AccountConnectedViewModel(
                 }
                 _loyaltyState.postValue(
                     DashBoardEntryState.ERROR(
-                        accountDashboardEntry = AccountDashboardEntry.LOYALTY
-                    )
+                        accountDashboardEntry = AccountDashboardEntry.LOYALTY,
+                    ),
                 )
             })
     }
@@ -238,13 +242,13 @@ class AccountConnectedViewModel(
         val displayName: String = "",
         val loyaltyStatus: LoyaltyStatus = LoyaltyStatus.None,
         val headerExpandedVisible: Boolean = false,
-        val headerOffset: Int = 0
+        val headerOffset: Int = 0,
     )
 
     @Keep
     data class DashBoardEntryTextItem(
         @StringRes val displayName: Int,
-        val action: AccountDashboardActions
+        val action: AccountDashboardActions,
     )
 
     sealed class DashBoardEntryState(open val accountDashboardEntry: AccountDashboardEntry) {
@@ -257,7 +261,7 @@ class AccountConnectedViewModel(
         data class SUCCESS(
             override val accountDashboardEntry: AccountDashboardEntry,
             val value: String,
-            val lastUpdate: String
+            val lastUpdate: String,
         ) : DashBoardEntryState(accountDashboardEntry = accountDashboardEntry)
 
         data class LOADING(override val accountDashboardEntry: AccountDashboardEntry) :
@@ -274,7 +278,7 @@ class AccountConnectedViewModel(
         val color: Color,
         val action: AccountDashboardActions,
         val defaultDescResStyle: FontWeight = FontWeight.Bold,
-        val isOrderRelated: Boolean = false
+        val isOrderRelated: Boolean = false,
     ) {
         ORDERS_TICKETS(
             iconRes = R.drawable.ic_account_orders_entry,
@@ -284,7 +288,7 @@ class AccountConnectedViewModel(
             defaultValueRes = R.string.upper_dash,
             color = ItmColors.defaultTextColor,
             action = AccountDashboardActions.GoToOrders,
-            isOrderRelated = true
+            isOrderRelated = true,
         ),
         ORDERS_NO_TICKETS(
             iconRes = R.drawable.ic_account_orders_entry,
@@ -294,7 +298,7 @@ class AccountConnectedViewModel(
             defaultValueRes = R.string.upper_dash,
             color = ItmColors.defaultTextColor,
             action = AccountDashboardActions.GoToOrders,
-            isOrderRelated = true
+            isOrderRelated = true,
         ),
         LOYALTY(
             iconRes = R.drawable.ic_account_loyalty_entry,
@@ -303,7 +307,7 @@ class AccountConnectedViewModel(
             descRes = R.string.account_dashboard_entry_loyalty_desc,
             defaultValueRes = R.string.account_dashboard_default_value_euros,
             color = ItmColors.loyaltyColor,
-            action = AccountDashboardActions.GoToLoyalty
+            action = AccountDashboardActions.GoToLoyalty,
         ),
         LOYALTY_PRO(
             iconRes = R.drawable.ic_account_loyalty_entry,
@@ -313,7 +317,7 @@ class AccountConnectedViewModel(
             defaultValueRes = R.string.account_dashboard_default_value_empty,
             color = ItmColors.loyaltyColor,
             action = AccountDashboardActions.GoToLoyalty,
-            defaultDescResStyle = FontWeight.Normal
+            defaultDescResStyle = FontWeight.Normal,
         ),
         GAMES(
             iconRes = R.drawable.ic_account_games_entry,
@@ -323,8 +327,8 @@ class AccountConnectedViewModel(
             defaultValueRes = R.string.account_dashboard_default_value_euros,
             color = InnitColors.extInnit,
             action = AccountDashboardActions.GoToGames,
-            isOrderRelated = true
-        );
+            isOrderRelated = true,
+        ),
     }
 
     sealed class AccountDashboardActions {
@@ -348,7 +352,7 @@ class AccountConnectedViewModelFactory(
     val appAuthConfiguration: AppAuthConfiguration,
     val luckyCartUseCase: LuckyCartUseCase,
     val signOutUseCase: SignOutUseCase,
-    val tagManager: TagManager
+    val tagManager: TagManager,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return AccountConnectedViewModel(
@@ -358,7 +362,7 @@ class AccountConnectedViewModelFactory(
             signOutUseCase = signOutUseCase,
             appAuthConfiguration = appAuthConfiguration,
             luckyCartUseCase = luckyCartUseCase,
-            tagManager = tagManager
+            tagManager = tagManager,
         ) as T
     }
 }

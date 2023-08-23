@@ -53,7 +53,7 @@ class GetRemoteOnboardingTemplatesUseCaseTest {
             remoteOnboardingTemplatesRepo,
             userProfile,
             remotePilotPdvRepo,
-            userLocalStoreRepository
+            userLocalStoreRepository,
         )
     }
 
@@ -62,8 +62,8 @@ class GetRemoteOnboardingTemplatesUseCaseTest {
         // Given
         given(remoteOnboardingTemplatesRepo.fetchRemoteOnboardingTemplates()).willReturn(
             Single.just(
-                Data.buildOnboardingTemplates()
-            )
+                Data.buildOnboardingTemplates(),
+            ),
         )
         given(userProfile.shouldShowOnboarding()).willReturn(true)
 
@@ -83,8 +83,8 @@ class GetRemoteOnboardingTemplatesUseCaseTest {
         // Given
         given(remoteOnboardingTemplatesRepo.fetchRemoteOnboardingTemplates()).willReturn(
             Single.just(
-                Data.buildOnboardingTemplates()
-            )
+                Data.buildOnboardingTemplates(),
+            ),
         )
 
         given(userProfile.shouldShowOnboarding()).willReturn(false)
@@ -105,8 +105,8 @@ class GetRemoteOnboardingTemplatesUseCaseTest {
         // Given
         given(remoteOnboardingTemplatesRepo.fetchRemoteOnboardingTemplates()).willReturn(
             Single.just(
-                Data.buildOnboardingTemplates()
-            )
+                Data.buildOnboardingTemplates(),
+            ),
         )
 
         given(userProfile.shouldShowOnboarding()).willReturn(false)
@@ -125,8 +125,8 @@ class GetRemoteOnboardingTemplatesUseCaseTest {
         // Given
         given(remoteOnboardingTemplatesRepo.fetchRemoteOnboardingTemplates()).willReturn(
             Single.just(
-                Data.buildOnboardingTemplates(updatePages = listOf(Data.page5, Data.page6))
-            )
+                Data.buildOnboardingTemplates(updatePages = listOf(Data.page5, Data.page6)),
+            ),
         )
 
         given(userProfile.shouldShowOnboarding()).willReturn(false)
@@ -149,8 +149,8 @@ class GetRemoteOnboardingTemplatesUseCaseTest {
         // Given
         given(remoteOnboardingTemplatesRepo.fetchRemoteOnboardingTemplates()).willReturn(
             Single.just(
-                Data.buildOnboardingTemplates(updatePages = listOf(Data.page5, Data.page6))
-            )
+                Data.buildOnboardingTemplates(updatePages = listOf(Data.page5, Data.page6)),
+            ),
         )
 
         given(userProfile.shouldShowOnboarding()).willReturn(false)
@@ -171,24 +171,25 @@ class GetRemoteOnboardingTemplatesUseCaseTest {
     fun should_not_get_stickers_onboarding_when_not_available() {
         // Given
         val page = Data.page1.copy(
-            id = "op_vignette", isDelayedDisplay = true,
-            displayRules = OnboardingTemplates.DisplayRuleDate(LocalDateTime.parse("2021-08-11T10:00:00"))
+            id = "op_vignette",
+            isDelayedDisplay = true,
+            displayRules = OnboardingTemplates.DisplayRuleDate(LocalDateTime.parse("2021-08-11T10:00:00")),
         )
 
         given(remoteOnboardingTemplatesRepo.fetchRemoteOnboardingTemplates()).willReturn(
             Single.just(
                 Data.buildOnboardingTemplates(
                     updatePages = listOf(
-                        page
-                    )
-                )
-            )
+                        page,
+                    ),
+                ),
+            ),
         )
         given(userProfile.shouldShowOnboarding()).willReturn(false)
         given(userProfile.getShownOnboardings()).willReturn(emptySet())
 
         given(remotePilotPdvRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key)).willReturn(
-            Single.just(listOf("12345"))
+            Single.just(listOf("12345")),
         )
         val store: Store = mock()
         given(store.id).willReturn("01234")
@@ -196,8 +197,8 @@ class GetRemoteOnboardingTemplatesUseCaseTest {
         given(
             sharedPreferences.getBoolean(
                 eq(FeatureFlippingConfig.getFullInvestiId()),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(true)
 
         // When
@@ -214,23 +215,24 @@ class GetRemoteOnboardingTemplatesUseCaseTest {
     fun should_get_Stickers_onboarding_when_available() {
         // Given
         val page = Data.page1.copy(
-            id = "op_vignette", isDelayedDisplay = true,
-            displayRules = OnboardingTemplates.DisplayRuleDate(LocalDateTime.parse("2021-08-11T10:00:00"))
+            id = "op_vignette",
+            isDelayedDisplay = true,
+            displayRules = OnboardingTemplates.DisplayRuleDate(LocalDateTime.parse("2021-08-11T10:00:00")),
         )
         given(remoteOnboardingTemplatesRepo.fetchRemoteOnboardingTemplates()).willReturn(
             Single.just(
                 Data.buildOnboardingTemplates(
                     updatePages = listOf(
-                        page
-                    )
-                )
-            )
+                        page,
+                    ),
+                ),
+            ),
         )
         given(userProfile.shouldShowOnboarding()).willReturn(false)
         given(userProfile.getShownOnboardings()).willReturn(emptySet())
 
         given(remotePilotPdvRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key)).willReturn(
-            Single.just(listOf("12345"))
+            Single.just(listOf("12345")),
         )
         val store: Store = mock()
         given(store.id).willReturn("12345")
@@ -239,8 +241,8 @@ class GetRemoteOnboardingTemplatesUseCaseTest {
         given(
             sharedPreferences.getBoolean(
                 eq(FeatureFlippingConfig.getFullInvestiId()),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(true)
         // When
         val res = useCase.getAppOnboarding("1234", "7.2.0").test()
@@ -257,8 +259,8 @@ class GetRemoteOnboardingTemplatesUseCaseTest {
         // Given
         given(remoteOnboardingTemplatesRepo.fetchRemoteOnboardingTemplates()).willReturn(
             Single.just(
-                Data.buildOnboardingTemplates(updatePages = listOf(page1.copy(storeIdCondition = "test")))
-            )
+                Data.buildOnboardingTemplates(updatePages = listOf(page1.copy(storeIdCondition = "test"))),
+            ),
         )
 
         given(userProfile.shouldShowOnboarding()).willReturn(false)
@@ -283,8 +285,8 @@ class GetRemoteOnboardingTemplatesUseCaseTest {
         // Given
         given(remoteOnboardingTemplatesRepo.fetchRemoteOnboardingTemplates()).willReturn(
             Single.just(
-                Data.buildOnboardingTemplates(updatePages = listOf(page1.copy(storeIdCondition = "test")))
-            )
+                Data.buildOnboardingTemplates(updatePages = listOf(page1.copy(storeIdCondition = "test"))),
+            ),
         )
 
         given(userProfile.shouldShowOnboarding()).willReturn(false)

@@ -91,7 +91,7 @@ class StoreDetailViewModelLegacyTest {
         eCommerceServices = emptyList(),
         distance = 0,
         openingDays = emptyList(),
-        exceptionalDates = null
+        exceptionalDates = null,
     )
 
     @Before
@@ -161,10 +161,10 @@ class StoreDetailViewModelLegacyTest {
             Observable.just(
                 StorePresent(
                     store.copy(
-                        id = "someOtherId"
-                    )
-                )
-            )
+                        id = "someOtherId",
+                    ),
+                ),
+            ),
         )
 
         // When
@@ -184,10 +184,10 @@ class StoreDetailViewModelLegacyTest {
             saveUserDrive.execute(
                 any<Store>(),
                 ArgumentMatchers.isNotNull(),
-                ArgumentMatchers.anyBoolean()
-            )
+                ArgumentMatchers.anyBoolean(),
+            ),
         ).willReturn(
-            Completable.complete()
+            Completable.complete(),
         )
 
         // When
@@ -198,7 +198,7 @@ class StoreDetailViewModelLegacyTest {
             verify(saveUserDrive).execute(
                 eq(store),
                 ArgumentMatchers.isNotNull(),
-                ArgumentMatchers.anyBoolean()
+                ArgumentMatchers.anyBoolean(),
             )
             verify(listener).onStoreChosen(eq(store))
         }
@@ -230,10 +230,10 @@ class StoreDetailViewModelLegacyTest {
             saveUserDrive.execute(
                 any<Store>(),
                 ArgumentMatchers.isNotNull(),
-                ArgumentMatchers.anyBoolean()
-            )
+                ArgumentMatchers.anyBoolean(),
+            ),
         ).willReturn(
-            Completable.complete()
+            Completable.complete(),
         )
         given(shoppingCart.getItems(ITM)).willAnswer { emptyList<ShoppingCart.Item>() }
 
@@ -245,7 +245,7 @@ class StoreDetailViewModelLegacyTest {
             verify(saveUserDrive).execute(
                 eq(store),
                 ArgumentMatchers.isNotNull(),
-                ArgumentMatchers.anyBoolean()
+                ArgumentMatchers.anyBoolean(),
             )
             verify(listener).onStoreChosen(eq(store))
         }
@@ -255,7 +255,7 @@ class StoreDetailViewModelLegacyTest {
     fun should_be_my_fidelity_store_when_id_matches_my_fidelity_store() {
         // Given
         val account = Data.baseAccount.copy(
-            loyaltyCard = LoyaltyCard("cardNumber", "loyaltyStoreId")
+            loyaltyCard = LoyaltyCard("cardNumber", "loyaltyStoreId"),
         )
         val store = store.copy(id = "loyaltyStoreId")
         given(userProfile.getAccount()).willReturn(account)
@@ -275,9 +275,9 @@ class StoreDetailViewModelLegacyTest {
             store = store.copy(
                 isPhysical = true,
                 eCommerceServices = listOf(
-                    ECommerceService(DRIVE24)
-                )
-            )
+                    ECommerceService(DRIVE24),
+                ),
+            ),
         )
 
         // When
@@ -308,8 +308,8 @@ class StoreDetailViewModelLegacyTest {
             saveUserDrive.execute(
                 eq(store),
                 ArgumentMatchers.isNotNull(),
-                ArgumentMatchers.anyBoolean()
-            )
+                ArgumentMatchers.anyBoolean(),
+            ),
         ).willReturn(Completable.error(RuntimeException("Test error")))
         given(shoppingCart.getItems(ITM)).willReturn(emptyList())
 
@@ -321,7 +321,7 @@ class StoreDetailViewModelLegacyTest {
             verify(saveUserDrive).execute(
                 eq(store),
                 ArgumentMatchers.isNotNull(),
-                ArgumentMatchers.anyBoolean()
+                ArgumentMatchers.anyBoolean(),
             )
             verify(listener).onSaveUserStoreError(any())
         }
@@ -332,7 +332,7 @@ class StoreDetailViewModelLegacyTest {
         // Given
         val storeObservable = BehaviorSubject.createDefault(store)
         given(storesManager.observeStoreStatus()).willReturn(
-            storeObservable.map { StorePresent(it) }
+            storeObservable.map { StorePresent(it) },
         )
 
         // When
@@ -375,7 +375,7 @@ class StoreDetailViewModelLegacyTest {
         storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor = this.storeNextTimeSlotInteractor,
         gasStationUseCase: GasStationUseCase = this.gasStationUseCase,
         store: Store = this.store,
-        storeType: StoreType = StoreType.DRIVE
+        storeType: StoreType = StoreType.DRIVE,
     ) = StoreDetailViewModelLegacy(
         locationSource,
         storesManager,
@@ -390,6 +390,6 @@ class StoreDetailViewModelLegacyTest {
         mock(),
         shoppingCart,
         mock(),
-        tagManager = mock()
+        tagManager = mock(),
     )
 }

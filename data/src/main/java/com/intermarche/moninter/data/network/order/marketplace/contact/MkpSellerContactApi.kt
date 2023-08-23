@@ -16,13 +16,13 @@ interface MkpSellerContactApi {
     suspend fun getMkpSellerContactMessages(
         @Path("customerId") customerId: String,
         @Path("orderId") orderId: String,
-        @Query("catalog") catalog: String = CatalogType.MKP.toString()
+        @Query("catalog") catalog: String = CatalogType.MKP.toString(),
     ): MessageResponse
 
     @POST("/relation-client/v1/customers/{customerId}/orders/{orderId}/messages")
     suspend fun sendMkpSellerMessage(
         @Path("customerId") customerId: String,
         @Path("orderId") orderId: String,
-        @Body messageRequestJson: MessageRequestJson
+        @Body messageRequestJson: MessageRequestJson,
     ): SendMessageResponse
 }

@@ -4,24 +4,24 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.decorateLabel
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
-import com.intermarche.moninter.domain.order.ORDER_STATUS.ABORTED
-import com.intermarche.moninter.domain.order.ORDER_STATUS.CANCELED
-import com.intermarche.moninter.domain.order.ORDER_STATUS.CLOSED
-import com.intermarche.moninter.domain.order.ORDER_STATUS.CONTACT_STORE
-import com.intermarche.moninter.domain.order.ORDER_STATUS.CREATION_IN_PROGRESS
-import com.intermarche.moninter.domain.order.ORDER_STATUS.DELIVERED
-import com.intermarche.moninter.domain.order.ORDER_STATUS.DELIVERY_IN_PROGRESS
-import com.intermarche.moninter.domain.order.ORDER_STATUS.INCIDENT_OPEN
-import com.intermarche.moninter.domain.order.ORDER_STATUS.PENDING
-import com.intermarche.moninter.domain.order.ORDER_STATUS.PENDING_DEBIT
-import com.intermarche.moninter.domain.order.ORDER_STATUS.PENDING_DEBIT_PAYMENT
-import com.intermarche.moninter.domain.order.ORDER_STATUS.PREPARATION_IN_PROGRESS
-import com.intermarche.moninter.domain.order.ORDER_STATUS.PREPARED
-import com.intermarche.moninter.domain.order.ORDER_STATUS.REFUNDED
-import com.intermarche.moninter.domain.order.ORDER_STATUS.REFUSED
-import com.intermarche.moninter.domain.order.ORDER_STATUS.UNKNOWN
-import com.intermarche.moninter.domain.order.ORDER_STATUS.VALIDATED
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
+import com.intermarche.moninter.domain.order.OrderStatus.ABORTED
+import com.intermarche.moninter.domain.order.OrderStatus.CANCELED
+import com.intermarche.moninter.domain.order.OrderStatus.CLOSED
+import com.intermarche.moninter.domain.order.OrderStatus.CONTACT_STORE
+import com.intermarche.moninter.domain.order.OrderStatus.CREATION_IN_PROGRESS
+import com.intermarche.moninter.domain.order.OrderStatus.DELIVERED
+import com.intermarche.moninter.domain.order.OrderStatus.DELIVERY_IN_PROGRESS
+import com.intermarche.moninter.domain.order.OrderStatus.INCIDENT_OPEN
+import com.intermarche.moninter.domain.order.OrderStatus.PENDING
+import com.intermarche.moninter.domain.order.OrderStatus.PENDING_DEBIT
+import com.intermarche.moninter.domain.order.OrderStatus.PENDING_DEBIT_PAYMENT
+import com.intermarche.moninter.domain.order.OrderStatus.PREPARATION_IN_PROGRESS
+import com.intermarche.moninter.domain.order.OrderStatus.PREPARED
+import com.intermarche.moninter.domain.order.OrderStatus.REFUNDED
+import com.intermarche.moninter.domain.order.OrderStatus.REFUSED
+import com.intermarche.moninter.domain.order.OrderStatus.UNKNOWN
+import com.intermarche.moninter.domain.order.OrderStatus.VALIDATED
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.Seller
@@ -49,7 +49,7 @@ fun OrderPlacedV2Created.Item.toProduct(): ProductDisplayForRecyclerViewMkp {
         status = status,
         product = null,
         totalInitialPriceLabel = price,
-        totalPriceLabel = amount
+        totalPriceLabel = amount,
     )
 }
 
@@ -105,9 +105,9 @@ fun OrderPlacedV2Created.Item.toCartProduct(seller: Seller): Product {
                     benefits = emptyList(),
                     state = null,
                     unitPrice = null,
-                    price = price
-                )
-            )
+                    price = price,
+                ),
+            ),
         ),
         typeLot = null,
         lotItemQuantity = null,
@@ -120,7 +120,7 @@ fun OrderPlacedV2Created.Item.toCartProduct(seller: Seller): Product {
         isRecommended = false,
         provider = null,
         strikethroughPrice = null,
-        category = null
+        category = null,
     )
 }
 

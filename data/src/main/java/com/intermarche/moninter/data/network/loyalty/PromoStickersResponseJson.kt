@@ -8,7 +8,7 @@ import com.intermarche.moninter.domain.stickers.StickersOperation.Type
 
 @Keep
 data class PromoStickersResponseJson(
-    @SerializedName("operations") val operations: List<PromoStickerResponse>
+    @SerializedName("operations") val operations: List<PromoStickerResponse>,
 ) {
     @Keep
     data class PromoStickerResponse(
@@ -26,13 +26,13 @@ data class PromoStickersResponseJson(
         @SerializedName("color") val color: String?,
         @SerializedName("description") val description: String?,
         @SerializedName("links") val links: List<PromoStickerLink>,
-        @SerializedName("associatedStoreId") val associatedStoreId: String?
+        @SerializedName("associatedStoreId") val associatedStoreId: String?,
     )
 
     @Keep
     data class PromoStickerLink(
         @SerializedName("type") val type: String,
-        @SerializedName("url") val url: String
+        @SerializedName("url") val url: String,
     )
 
     fun toDomain(): List<StickersOperation> {
@@ -57,7 +57,7 @@ data class PromoStickersResponseJson(
             modalityUrl = links.find { it.type == "modality" }?.url,
             landingUrl = links.find { it.type == "landing" }!!.url,
             bookingUrl = links.find { it.type == "booking" }?.url,
-            associatedStoreId = associatedStoreId
+            associatedStoreId = associatedStoreId,
         )
     }
 }

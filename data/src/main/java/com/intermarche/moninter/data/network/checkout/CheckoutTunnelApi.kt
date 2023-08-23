@@ -28,21 +28,21 @@ interface CheckoutTunnelApi {
         @Path("customerId") customerId: String,
         @Body request: CheckoutRequestJson,
         @Query("fallback") isFallback: Boolean,
-        @Query("exceptionalFallback") isExceptionalFallback: Boolean
+        @Query("exceptionalFallback") isExceptionalFallback: Boolean,
     ): OfflineOrderResponseJson
 
     @POST("tunnelachat/v1/tunnels/{customerId}/order")
     suspend fun onlineOrder(
         @Path("customerId") customerId: String,
         @Body request: CheckoutRequestJson,
-        @Query("retry") isRetry: Boolean
+        @Query("retry") isRetry: Boolean,
     ): OnlineOrderResponseJson
 
     @POST("tunnelachat/v1/tunnels/{customerId}/validate")
     suspend fun validateOrder(
         @Path("customerId") customerId: String,
         @Body orderValidationRequestBody: OrderValidationRequestBody,
-        @Query("retry") isRetry: Boolean
+        @Query("retry") isRetry: Boolean,
     ): OrderValidationJson
 }
 

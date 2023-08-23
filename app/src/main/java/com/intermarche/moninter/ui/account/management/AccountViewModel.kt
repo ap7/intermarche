@@ -27,12 +27,12 @@ class AccountViewModel(
     signOutUseCase: SignOutUseCase,
     appAuthConfiguration: AppAuthConfiguration,
     luckyCartUseCase: LuckyCartUseCase,
-    tagManager: TagManager
+    tagManager: TagManager,
 ) : SignOutViewModel(
     signOutUseCase = signOutUseCase,
     authConfig = appAuthConfiguration,
     luckyCartUseCase = luckyCartUseCase,
-    tagManager = tagManager
+    tagManager = tagManager,
 ) {
 
     val isConnected: Boolean
@@ -58,7 +58,7 @@ class AccountViewModelFactory(
     private val appAuthConfiguration: AppAuthConfiguration,
     private val luckyCartUseCase: LuckyCartUseCase,
     private val signOutUseCase: SignOutUseCase,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return AccountViewModel(
@@ -69,7 +69,7 @@ class AccountViewModelFactory(
             signOutUseCase,
             appAuthConfiguration,
             luckyCartUseCase,
-            tagManager
+            tagManager,
         ) as T
     }
 }

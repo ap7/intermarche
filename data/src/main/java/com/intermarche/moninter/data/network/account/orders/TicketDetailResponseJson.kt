@@ -9,12 +9,12 @@ import com.intermarche.moninter.utils.toLocalDate
 
 @Keep
 data class TicketDownloadResponseJson(
-    @SerializedName("url") val url: String?
+    @SerializedName("url") val url: String?,
 )
 
 @Keep
 data class TicketDetailResponseJson(
-    @SerializedName("receipt") val receipts: List<ReceiptDetailJson>?
+    @SerializedName("receipt") val receipts: List<ReceiptDetailJson>?,
 )
 
 @Keep
@@ -41,6 +41,6 @@ fun ReceiptDetailJson.toDomain() = kotlin.runCatching {
         content,
         fileName!!,
         expirationDate?.toLocalDate(),
-        creditAmount
+        creditAmount,
     )
 }.getOrNull()

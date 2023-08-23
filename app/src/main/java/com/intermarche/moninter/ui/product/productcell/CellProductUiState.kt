@@ -45,7 +45,7 @@ data class CellProductUiState(
     val isSponsored: Boolean = false,
     val isEverydayProductAtBestPrice: Boolean = false,
     val isSimilarProductAllowed: Boolean,
-    val endCapLabel: String? = null
+    val endCapLabel: String? = null,
 )
 
 @Immutable
@@ -57,5 +57,5 @@ data class ProductPriceModel(
     val price: String,
     val strikeThroughPrice: String?,
     val pricePerUnit: String?,
-    val isPriceHighlighted: Boolean = hasBenefit
+    val isPriceHighlighted: Boolean = hasBenefit,
 )

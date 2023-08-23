@@ -75,13 +75,13 @@ class StickersUseCaseTest {
             stickersOperationsRepository,
             loyaltyRepository,
             remoteBannersRepository,
-            userLocalStoreRepository
+            userLocalStoreRepository,
         )
         given(
             sharedPreferences.getBoolean(
                 eq(FeatureFlippingConfig.getFullInvestiId()),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(true)
     }
 
@@ -92,7 +92,7 @@ class StickersUseCaseTest {
         val pilotList = listOf("012345", "112345", "212345")
 
         given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key)).willReturn(
-            Single.just(pilotList)
+            Single.just(pilotList),
         )
         val store: Store = mock()
         given(store.id).willReturn(storeId)
@@ -112,7 +112,7 @@ class StickersUseCaseTest {
         val pilotList = emptyList<String>()
 
         given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key)).willReturn(
-            Single.just(pilotList)
+            Single.just(pilotList),
         )
 
         // When
@@ -129,7 +129,7 @@ class StickersUseCaseTest {
         val pilotList = listOf("112345", "212345")
 
         given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key)).willReturn(
-            Single.just(pilotList)
+            Single.just(pilotList),
         )
 
         val store: Store = mock()
@@ -153,7 +153,7 @@ class StickersUseCaseTest {
         val noPiloteManualContent = emptyList<MobileLandingItem>()
 
         given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key)).willReturn(
-            Single.just(pilotList)
+            Single.just(pilotList),
         )
 
         val store: Store = mock()
@@ -164,9 +164,9 @@ class StickersUseCaseTest {
             Single.just(
                 mapOf(
                     "fullinvesti_instructions_pilote" to piloteManualContent,
-                    "fullinvesti_instructions_nopilote" to noPiloteManualContent
-                )
-            )
+                    "fullinvesti_instructions_nopilote" to noPiloteManualContent,
+                ),
+            ),
         )
 
         // When
@@ -186,7 +186,7 @@ class StickersUseCaseTest {
         val noPiloteManualContent = emptyList<MobileLandingItem>()
 
         given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key)).willReturn(
-            Single.just(pilotList)
+            Single.just(pilotList),
         )
 
         val store: Store = mock()
@@ -197,9 +197,9 @@ class StickersUseCaseTest {
             Single.just(
                 mapOf(
                     "fullinvesti_instructions_pilote" to piloteManualContent,
-                    "fullinvesti_instructions_nopilote" to noPiloteManualContent
-                )
-            )
+                    "fullinvesti_instructions_nopilote" to noPiloteManualContent,
+                ),
+            ),
         )
 
         // When
@@ -220,17 +220,17 @@ class StickersUseCaseTest {
                     Data.loyaltyState.copy(
                         infos = Data.loyaltyInfos.copy(
                             stickersBalances = listOf(
-                                Data.stickersBalance.copy(code = "OP1", balance = 12)
-                            )
-                        )
-                    )
-                )
+                                Data.stickersBalance.copy(code = "OP1", balance = 12),
+                            ),
+                        ),
+                    ),
+                ),
             )
 
         given(onlinePreferences.getAccount()).willReturn(
             com.intermarche.moninter.domain.account.accountFixture.copy(
-                loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard
-            )
+                loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard,
+            ),
         )
 
         // When
@@ -254,17 +254,17 @@ class StickersUseCaseTest {
                     Data.loyaltyState.copy(
                         infos = Data.loyaltyInfos.copy(
                             stickersBalances = listOf(
-                                Data.stickersBalance.copy(code = "OP1", balance = 12)
-                            )
-                        )
-                    )
-                )
+                                Data.stickersBalance.copy(code = "OP1", balance = 12),
+                            ),
+                        ),
+                    ),
+                ),
             )
 
         given(onlinePreferences.getAccount()).willReturn(
             com.intermarche.moninter.domain.account.accountFixture.copy(
-                loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard
-            )
+                loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard,
+            ),
         )
 
         // When
@@ -291,17 +291,17 @@ class StickersUseCaseTest {
                 eq(senderCardNumber),
                 eq(recipientCardNumber),
                 eq(stickersQty),
-                eq(recipientOptIn)
-            )
+                eq(recipientOptIn),
+            ),
         )
             .willReturn(Completable.complete())
 
         given(onlinePreferences.getAccount()).willReturn(
             com.intermarche.moninter.domain.account.accountFixture.copy(
                 loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard.copy(
-                    cardNumber = senderCardNumber
-                )
-            )
+                    cardNumber = senderCardNumber,
+                ),
+            ),
         )
 
         // When
@@ -323,8 +323,8 @@ class StickersUseCaseTest {
 
         given(onlinePreferences.getAccount()).willReturn(
             com.intermarche.moninter.domain.account.accountFixture.copy(
-                loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard
-            )
+                loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard,
+            ),
         )
 
         // Given
@@ -335,9 +335,9 @@ class StickersUseCaseTest {
                         null,
                         Throwable(),
                         "",
-                        "RECIPIENT_CARD_UNKNOWN"
-                    )
-                )
+                        "RECIPIENT_CARD_UNKNOWN",
+                    ),
+                ),
             )
 
         // When
@@ -356,9 +356,9 @@ class StickersUseCaseTest {
                         null,
                         Throwable(),
                         "",
-                        "RECIPIENT_CARD_INVALID"
-                    )
-                )
+                        "RECIPIENT_CARD_INVALID",
+                    ),
+                ),
             )
 
         // When
@@ -378,9 +378,9 @@ class StickersUseCaseTest {
                         null,
                         Throwable(),
                         "",
-                        "STICKER_QTY_EXCEEDED"
-                    )
-                )
+                        "STICKER_QTY_EXCEEDED",
+                    ),
+                ),
             )
 
         // When
@@ -399,9 +399,9 @@ class StickersUseCaseTest {
                         null,
                         Throwable(),
                         "",
-                        "RECIPIENT_CARD_SENDER"
-                    )
-                )
+                        "RECIPIENT_CARD_SENDER",
+                    ),
+                ),
             )
 
         // When
@@ -419,8 +419,8 @@ class StickersUseCaseTest {
         given(
             sharedPreferences.getBoolean(
                 eq(FeatureFlippingConfig.getFullInvestiId()),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(true)
 
         given(remoteBannersRepository.getBannerById(FID_STICKERS)).willReturn(
@@ -431,16 +431,16 @@ class StickersUseCaseTest {
                     url = "banner.jpg",
                     target = "PYR",
                     startDate = null,
-                    endDate = null
-                )
-            )
+                    endDate = null,
+                ),
+            ),
         )
 
         given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key))
             .willReturn(
                 Single.just(
-                    emptyList()
-                )
+                    emptyList(),
+                ),
             )
 
         // When
@@ -458,8 +458,8 @@ class StickersUseCaseTest {
         given(
             sharedPreferences.getBoolean(
                 eq(FeatureFlippingConfig.getFullInvestiId()),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(false)
 
         // When
@@ -475,8 +475,8 @@ class StickersUseCaseTest {
         given(
             sharedPreferences.getBoolean(
                 eq(FeatureFlippingConfig.getFullInvestiId()),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(true)
 
         val storeId = "012345"
@@ -500,21 +500,21 @@ class StickersUseCaseTest {
     fun should_not_get_banner_when_not_available() {
         // Given
         given(remoteBannersRepository.getBannerById(FID_STICKERS)).willReturn(
-            Single.error(NoDataAvailableException())
+            Single.error(NoDataAvailableException()),
         )
 
         given(
             sharedPreferences.getBoolean(
                 eq(FeatureFlippingConfig.getFullInvestiId()),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(true)
 
         given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key))
             .willReturn(
                 Single.just(
-                    emptyList()
-                )
+                    emptyList(),
+                ),
             )
 
         // When
@@ -536,37 +536,37 @@ class StickersUseCaseTest {
                 url = "banner.jpg",
                 target = "PYR",
                 startDate = startDate,
-                endDate = endDate
+                endDate = endDate,
             )
         }
 
         val bannerOutDated = bannerBuilder(
             LocalDate.ofYearDay(today.year - 2, today.dayOfYear),
-            LocalDate.ofYearDay(today.year - 1, today.dayOfYear)
+            LocalDate.ofYearDay(today.year - 1, today.dayOfYear),
         )
         val bannerOutDated2 = bannerBuilder(
             null,
-            LocalDate.ofYearDay(today.year - 1, today.dayOfYear)
+            LocalDate.ofYearDay(today.year - 1, today.dayOfYear),
         )
         val bannerNotReady = bannerBuilder(
             LocalDate.ofYearDay(today.year + 1, today.dayOfYear),
-            LocalDate.ofYearDay(today.year + 2, today.dayOfYear)
+            LocalDate.ofYearDay(today.year + 2, today.dayOfYear),
         )
         val bannerNotReady2 = bannerBuilder(
             LocalDate.ofYearDay(today.year + 1, today.dayOfYear),
-            null
+            null,
         )
 
         val bannerMisformated = bannerBuilder(
             LocalDate.ofYearDay(today.year + 1, today.dayOfYear),
-            LocalDate.ofYearDay(today.year - 1, today.dayOfYear)
+            LocalDate.ofYearDay(today.year - 1, today.dayOfYear),
         )
 
         given(
             sharedPreferences.getBoolean(
                 eq(FeatureFlippingConfig.getFullInvestiId()),
-                any()
-            )
+                any(),
+            ),
         ).willReturn(true)
 
         given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key))
@@ -574,7 +574,7 @@ class StickersUseCaseTest {
 
         // Given
         given(remoteBannersRepository.getBannerById(FID_STICKERS)).willReturn(
-            Single.just(bannerOutDated)
+            Single.just(bannerOutDated),
         )
 
         // When -> Then
@@ -583,7 +583,7 @@ class StickersUseCaseTest {
 
         // Given
         given(remoteBannersRepository.getBannerById(FID_STICKERS)).willReturn(
-            Single.just(bannerOutDated2)
+            Single.just(bannerOutDated2),
         )
         // When -> Then
         useCase.getOperationBanner().test()
@@ -591,7 +591,7 @@ class StickersUseCaseTest {
 
         // Given
         given(remoteBannersRepository.getBannerById(FID_STICKERS)).willReturn(
-            Single.just(bannerNotReady)
+            Single.just(bannerNotReady),
         )
         // When -> Then
         useCase.getOperationBanner().test()
@@ -599,7 +599,7 @@ class StickersUseCaseTest {
 
         // Given
         given(remoteBannersRepository.getBannerById(FID_STICKERS)).willReturn(
-            Single.just(bannerNotReady2)
+            Single.just(bannerNotReady2),
         )
         // When -> Then
         useCase.getOperationBanner().test()
@@ -607,7 +607,7 @@ class StickersUseCaseTest {
 
         // Given
         given(remoteBannersRepository.getBannerById(FID_STICKERS)).willReturn(
-            Single.just(bannerMisformated)
+            Single.just(bannerMisformated),
         )
         // When -> Then
         useCase.getOperationBanner().test()

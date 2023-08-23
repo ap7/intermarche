@@ -11,7 +11,7 @@ data class LuckyCartEventJson(
     @SerializedName("eventName") var eventName: String? = null,
     @SerializedName("payload") var payload: PayloadJson? = null,
     @SerializedName("shopperId") var shopperId: String? = null,
-    @SerializedName("siteKey") var siteKey: String? = null
+    @SerializedName("siteKey") var siteKey: String? = null,
 ) {
     @Keep
     data class ProductJson(
@@ -25,7 +25,7 @@ data class LuckyCartEventJson(
         @SerializedName("discountTfAmount") var discountTfAmount: Double? = null,
         @SerializedName("category") var category: String? = null,
         @SerializedName("brand") var brand: String? = null,
-        @SerializedName("ean") var ean: String? = null
+        @SerializedName("ean") var ean: String? = null,
     )
 
     @Keep
@@ -45,7 +45,7 @@ data class LuckyCartEventJson(
         @SerializedName("deliveryTfAmount") var deliveryTfAmount: Double? = null,
         @SerializedName("deliveryMode") var deliveryMode: String? = null,
         @SerializedName("paymentType") var paymentType: String? = null,
-        @SerializedName("products") var products: List<ProductJson>? = null
+        @SerializedName("products") var products: List<ProductJson>? = null,
 
     )
 }
@@ -53,7 +53,7 @@ data class LuckyCartEventJson(
 fun SynchronizedItems.FilledSynchronizedItems.toLuckyCartEvent(
     siteKey: String,
     userId: String,
-    storeId: String
+    storeId: String,
 ): LuckyCartEventJson {
     return LuckyCartEventJson(
         eventName = "cartUpdated",
@@ -78,7 +78,7 @@ fun SynchronizedItems.FilledSynchronizedItems.toLuckyCartEvent(
                     quantity = it.quantityIncrementCount,
                     unitAtiAmount = it.product.price,
                 )
-            }
-        )
+            },
+        ),
     )
 }

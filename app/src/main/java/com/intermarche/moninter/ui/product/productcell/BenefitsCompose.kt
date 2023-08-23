@@ -52,14 +52,18 @@ import proguard.annotation.Keep
 fun formatBenefitValue(
     isAmount: Boolean,
     value: Double,
-    shouldPrefixPercent: Boolean = false
+    shouldPrefixPercent: Boolean = false,
 ): String {
-    return if (isAmount) PriceFormatter.format(
-        locale = countryLocale,
-        currency = currency,
-        price = value,
-        round = true
-    ) else "${if (shouldPrefixPercent) "-" else ""}${value.toInt()}%"
+    return if (isAmount) {
+        PriceFormatter.format(
+            locale = countryLocale,
+            currency = currency,
+            price = value,
+            round = true,
+        )
+    } else {
+        "${if (shouldPrefixPercent) "-" else ""}${value.toInt()}%"
+    }
 }
 
 @Composable
@@ -67,11 +71,12 @@ fun BenefitCard(
     benefit: Benefit,
     modifier: Modifier = Modifier,
     isCartRendering: Boolean = false,
-    productQuantity: Int
+    productQuantity: Int,
 ) {
     when (benefit) {
         is CurrentlyBenefit,
-        is GoodDealBenefit -> {
+        is GoodDealBenefit,
+        -> {
             BenefitGoodDeals(modifier = modifier, isCartRendering = isCartRendering)
         }
 
@@ -80,7 +85,7 @@ fun BenefitCard(
                 benefit = benefit,
                 modifier = modifier,
                 shouldPrefixPercent = isCartRendering,
-                style = if (isCartRendering) COMPACT else FRAGMENTED
+                style = if (isCartRendering) COMPACT else FRAGMENTED,
             )
         }
 
@@ -88,7 +93,7 @@ fun BenefitCard(
             BenefitLoyalty(
                 benefit = benefit,
                 modifier = modifier,
-                isCartRendering = isCartRendering
+                isCartRendering = isCartRendering,
             )
         }
 
@@ -97,7 +102,7 @@ fun BenefitCard(
                 BenefitBundleCart(
                     modifier = modifier,
                     benefit = benefit,
-                    productQuantity = productQuantity
+                    productQuantity = productQuantity,
                 )
             } else {
                 BenefitBundle(modifier = modifier, benefit = benefit)
@@ -109,17 +114,18 @@ fun BenefitCard(
 @Composable
 private fun BenefitGoodDeals(
     modifier: Modifier = Modifier,
-    isCartRendering: Boolean
+    isCartRendering: Boolean,
 ) {
-    if (isCartRendering)
+    if (isCartRendering) {
         Benefit(
             modifier = modifier,
             textRight = "",
             textLeft = stringResource(R.string.benefit_currently_text_right_no_html),
             backgroundColor = ItmLocalColors.currentlyBenefitColor,
             textColor = ItmColors.white,
-            style = COMPACT
+            style = COMPACT,
         )
+    }
 }
 
 @Composable
@@ -127,19 +133,20 @@ private fun BenefitImmediateReduction(
     benefit: ImmediateReduction,
     modifier: Modifier = Modifier,
     style: BenefitViewStyle,
-    shouldPrefixPercent: Boolean
+    shouldPrefixPercent: Boolean,
 ) {
     val value = benefit.value ?: benefit.amount
     Benefit(
         modifier = modifier,
         textRight = stringResource(R.string.benefit_immediate_reduction_text),
         textLeft = formatBenefitValue(
-            benefit.type == BenefitType.AMOUNT, value,
-            shouldPrefixPercent = shouldPrefixPercent
+            benefit.type == BenefitType.AMOUNT,
+            value,
+            shouldPrefixPercent = shouldPrefixPercent,
         ),
         backgroundColor = ItmColors.benefitColor,
         textColor = ItmColors.defaultTextColor,
-        style = style
+        style = style,
     )
 }
 
@@ -147,27 +154,30 @@ private fun BenefitImmediateReduction(
 private fun BenefitLoyalty(
     benefit: LoyaltyCardBenefit,
     modifier: Modifier = Modifier,
-    isCartRendering: Boolean
+    isCartRendering: Boolean,
 ) {
     val value = benefit.value ?: benefit.amount
     Benefit(
         modifier = modifier,
-        textRight = if (isCartRendering) stringResource(id = R.string.benefit_loyalty_card)
-        else quantityStringResource(
-            R.plurals.benefit_loyalty_card_text_wrapped,
-            benefit.amount.toInt()
-        ),
+        textRight = if (isCartRendering) {
+            stringResource(id = R.string.benefit_loyalty_card)
+        } else {
+            quantityStringResource(
+                R.plurals.benefit_loyalty_card_text_wrapped,
+                benefit.amount.toInt(),
+            )
+        },
         textLeft = formatBenefitValue(benefit.type == BenefitType.AMOUNT, value),
         backgroundColor = ItmColors.loyaltyColor,
         textColor = ItmColors.white,
-        style = if (isCartRendering) COMPACT else FRAGMENTED
+        style = if (isCartRendering) COMPACT else FRAGMENTED,
     )
 }
 
 @Composable
 private fun BenefitBundle(
     benefit: BundleDiscount,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     when (benefit.type) {
         BundleDiscount.Type.UNIT -> {
@@ -175,10 +185,10 @@ private fun BenefitBundle(
                 modifier = modifier,
                 textRight = quantityStringResource(
                     R.plurals.benefit_bundle_discount_unit_left,
-                    benefit.freeUnits
+                    benefit.freeUnits,
                 ),
                 textLeft = "${benefit.paidUnits}+${benefit.freeUnits}",
-                style = FRAGMENTED
+                style = FRAGMENTED,
             )
         }
 
@@ -187,16 +197,16 @@ private fun BenefitBundle(
             Benefit(
                 modifier = modifier,
                 textLeft = "-${
-                formatBenefitValue(
-                    isAmount = benefit.type == BundleDiscount.Type.AMOUNT,
-                    value = value
-                )
+                    formatBenefitValue(
+                        isAmount = benefit.type == BundleDiscount.Type.AMOUNT,
+                        value = value,
+                    )
                 }",
                 textRight = stringResource(
                     R.string.benefit_bundle_discount_text_right,
-                    benefit.bundleSize
+                    benefit.bundleSize,
                 ),
-                style = FRAGMENTED
+                style = FRAGMENTED,
             )
         }
     }
@@ -206,7 +216,7 @@ private fun BenefitBundle(
 private fun BenefitBundleCart(
     benefit: BundleDiscount,
     modifier: Modifier = Modifier,
-    productQuantity: Int
+    productQuantity: Int,
 ) {
     val text = when {
         productQuantity.mod(benefit.bundleSize) == 0 -> stringResource(
@@ -214,8 +224,8 @@ private fun BenefitBundleCart(
             formatBenefitValue(
                 isAmount = true,
                 value = productQuantity.div(benefit.bundleSize)
-                    .times(benefit.amount)
-            )
+                    .times(benefit.amount),
+            ),
         )
 
         else -> if (productQuantity > benefit.bundleSize) {
@@ -224,19 +234,19 @@ private fun BenefitBundleCart(
                 quantity = benefit.bundleSize.minus(productQuantity.mod(benefit.bundleSize)),
                 formatArgs = arrayOf(
                     "${
-                    benefit.bundleSize.minus(
-                        productQuantity.mod(
-                            benefit.bundleSize
+                        benefit.bundleSize.minus(
+                            productQuantity.mod(
+                                benefit.bundleSize,
+                            ),
                         )
-                    )
-                    }"
-                )
+                    }",
+                ),
             )
         } else {
             quantityStringResource(
                 id = R.plurals.benefit_bundle_discount_amount,
                 quantity = benefit.bundleSize.minus(productQuantity),
-                formatArgs = arrayOf("${benefit.bundleSize.minus(productQuantity)}")
+                formatArgs = arrayOf("${benefit.bundleSize.minus(productQuantity)}"),
             )
         }
     }
@@ -244,7 +254,7 @@ private fun BenefitBundleCart(
         modifier = modifier,
         textRight = "",
         textLeft = text.uppercase(),
-        style = COMPACT
+        style = COMPACT,
     )
 }
 
@@ -255,7 +265,7 @@ private fun Benefit(
     textLeft: String,
     backgroundColor: Color = ItmColors.benefitColor,
     textColor: Color = ItmColors.defaultTextColor,
-    style: BenefitViewStyle = FRAGMENTED
+    style: BenefitViewStyle = FRAGMENTED,
 ) {
     when (style) {
         COMPACT -> {
@@ -263,7 +273,7 @@ private fun Benefit(
                 modifier = modifier,
                 text = "$textLeft ${textRight.replace("\n", " ")}",
                 backgroundColor = backgroundColor,
-                textColor = textColor
+                textColor = textColor,
             )
         }
 
@@ -273,7 +283,7 @@ private fun Benefit(
                 textRight = textRight,
                 textLeft = textLeft,
                 backgroundColor = backgroundColor,
-                textColor = textColor
+                textColor = textColor,
             )
         }
     }
@@ -284,7 +294,7 @@ private fun BenefitCompact(
     modifier: Modifier = Modifier,
     text: String,
     backgroundColor: Color = ItmColors.benefitColor,
-    textColor: Color = ItmColors.defaultTextColor
+    textColor: Color = ItmColors.defaultTextColor,
 ) {
     Text(
         modifier = modifier
@@ -295,7 +305,7 @@ private fun BenefitCompact(
         text = text.uppercase(),
         style = riBc12,
         color = textColor,
-        textAlign = TextAlign.Start
+        textAlign = TextAlign.Start,
     )
 }
 
@@ -305,7 +315,7 @@ private fun BenefitFragmented(
     textRight: String,
     textLeft: String,
     backgroundColor: Color = ItmColors.benefitColor,
-    textColor: Color = ItmColors.defaultTextColor
+    textColor: Color = ItmColors.defaultTextColor,
 ) {
     Row(
         modifier = modifier
@@ -315,14 +325,14 @@ private fun BenefitFragmented(
             .background(shape = RoundedCornerShape(8.dp), color = backgroundColor)
             .padding(horizontal = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center
+        horizontalArrangement = Arrangement.Center,
     ) {
         Text(
             maxLines = 1,
             text = textLeft,
             style = riBc19,
             color = textColor,
-            textAlign = TextAlign.End
+            textAlign = TextAlign.End,
         )
         Spacer(Modifier.width(4.dp))
         Text(
@@ -330,7 +340,7 @@ private fun BenefitFragmented(
             style = riBc12,
             color = textColor,
             textAlign = TextAlign.Start,
-            maxLines = 2
+            maxLines = 2,
         )
     }
 }
@@ -339,20 +349,21 @@ private fun BenefitFragmented(
 fun BenefitCardOld(benefit: Benefit) {
     when (benefit) {
         is CurrentlyBenefit,
-        is GoodDealBenefit ->
+        is GoodDealBenefit,
+        ->
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .background(color = ItmColors.shadeWhite75, shape = RoundedCornerShape(4.dp))
                     .height(40.dp)
-                    .padding(4.dp)
+                    .padding(4.dp),
             ) {
                 Text(
                     stringResource(R.string.benefit_currently_text_right_no_html),
                     color = ItmColors.primary,
                     fontSize = 12.fixedTextUnit(),
                     fontFamily = intermarcheFont,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
                 )
             }
 
@@ -361,12 +372,12 @@ fun BenefitCardOld(benefit: Benefit) {
                 backgroundColor = ItmColors.primary,
                 leftText = percentageOrAmountLeftText(
                     isAmount = benefit.type == BenefitType.AMOUNT,
-                    value = benefit.value ?: benefit.amount
+                    value = benefit.value ?: benefit.amount,
                 ),
                 rightText = AnnotatedString(
-                    stringResource(R.string.benefit_immediate_reduction_text)
+                    stringResource(R.string.benefit_immediate_reduction_text),
                 ),
-                leftTextWidth = 36.dp
+                leftTextWidth = 36.dp,
             )
         }
 
@@ -375,15 +386,15 @@ fun BenefitCardOld(benefit: Benefit) {
                 backgroundColor = ItmColors.loyaltyColor,
                 leftText = percentageOrAmountLeftText(
                     isAmount = benefit.type == BenefitType.AMOUNT,
-                    value = benefit.value ?: benefit.amount
+                    value = benefit.value ?: benefit.amount,
                 ),
                 rightText = AnnotatedString(
                     quantityStringResource(
                         R.plurals.benefit_loyalty_card_text,
-                        benefit.amount.toInt()
-                    )
+                        benefit.amount.toInt(),
+                    ),
                 ),
-                leftTextWidth = 29.dp
+                leftTextWidth = 29.dp,
             )
         }
 
@@ -404,18 +415,18 @@ fun BenefitCardOld(benefit: Benefit) {
                         withStyle(
                             SpanStyle(
                                 fontSize = 12.fixedTextUnit(),
-                                color = ItmColors.benefitColor
-                            )
+                                color = ItmColors.benefitColor,
+                            ),
                         ) {
                             append(
                                 quantityStringResource(
                                     R.plurals.benefit_bundle_discount_unit_left,
-                                    benefit.freeUnits
-                                )
+                                    benefit.freeUnits,
+                                ),
                             )
                         }
                     },
-                    leftTextWidth = 48.dp
+                    leftTextWidth = 48.dp,
                 )
 
             else -> BenefitTwoPartsOld(
@@ -423,7 +434,7 @@ fun BenefitCardOld(benefit: Benefit) {
                 leftText = percentageOrAmountLeftText(
                     isAmount = benefit.type == BundleDiscount.Type.AMOUNT,
                     value = benefit.value ?: benefit.amount,
-                    prefix = "-"
+                    prefix = "-",
                 ),
                 rightText = buildAnnotatedString {
                     withStyle(SpanStyle(fontSize = 11.fixedTextUnit())) {
@@ -434,7 +445,7 @@ fun BenefitCardOld(benefit: Benefit) {
                         }
                     }
                 },
-                leftTextWidth = 42.dp
+                leftTextWidth = 42.dp,
             )
         }
     }
@@ -445,7 +456,7 @@ private fun BenefitTwoPartsOld(
     backgroundColor: Color,
     leftText: AnnotatedString,
     rightText: AnnotatedString,
-    leftTextWidth: Dp
+    leftTextWidth: Dp,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -454,7 +465,7 @@ private fun BenefitTwoPartsOld(
             .background(color = backgroundColor, shape = RoundedCornerShape(4.dp))
             .height(40.dp)
             .width(96.dp)
-            .padding(horizontal = 2.dp)
+            .padding(horizontal = 2.dp),
     ) {
         Text(
             leftText,
@@ -465,7 +476,7 @@ private fun BenefitTwoPartsOld(
             textAlign = TextAlign.Center,
             color = ItmColors.white,
             modifier = Modifier
-                .width(leftTextWidth)
+                .width(leftTextWidth),
         )
         Text(
             rightText,
@@ -474,7 +485,7 @@ private fun BenefitTwoPartsOld(
             fontWeight = FontWeight.Bold,
             color = ItmColors.white,
             lineHeight = 12.fixedTextUnit(),
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
     }
 }
@@ -483,18 +494,22 @@ private fun BenefitTwoPartsOld(
 private fun percentageOrAmountLeftText(
     isAmount: Boolean,
     value: Double,
-    prefix: String? = null
+    prefix: String? = null,
 ): AnnotatedString {
     return buildAnnotatedString {
         withStyle(SpanStyle(fontSize = if (isAmount) 12.fixedTextUnit() else 17.fixedTextUnit())) {
             prefix?.let { append(prefix) }
             append(
-                if (isAmount) PriceFormatter.format(
-                    locale = countryLocale,
-                    currency = currency,
-                    price = value,
-                    round = true
-                ) else "${value.toInt()}%"
+                if (isAmount) {
+                    PriceFormatter.format(
+                        locale = countryLocale,
+                        currency = currency,
+                        price = value,
+                        round = true,
+                    )
+                } else {
+                    "${value.toInt()}%"
+                },
             )
         }
     }
@@ -508,5 +523,5 @@ private fun percentageOrAmountLeftText(
 @Keep
 enum class BenefitViewStyle {
     COMPACT,
-    FRAGMENTED
+    FRAGMENTED,
 }

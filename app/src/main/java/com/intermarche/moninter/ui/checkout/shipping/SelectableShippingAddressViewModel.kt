@@ -13,7 +13,7 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 class SelectableShippingAddressViewModel(
     private val rawAddress: UserAddress,
     val isAvailable: Boolean,
-    private val parentViewModel: SelectShippingAddressViewModel
+    private val parentViewModel: SelectShippingAddressViewModel,
 ) : AutobindedViewModel {
     override val layout: Int = R.layout.delivery_shipping_address_cell
     override val variable: Int = BR.model

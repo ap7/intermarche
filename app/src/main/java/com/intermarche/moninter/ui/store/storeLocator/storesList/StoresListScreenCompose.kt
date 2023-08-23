@@ -78,7 +78,7 @@ fun StoresListScreenCompose(
     onBackPressed: () -> Unit,
     onSearchPressed: () -> Unit,
     onFilterSelected: (UiStoreQuickFilter) -> Unit,
-    onFabClicked: () -> Unit
+    onFabClicked: () -> Unit,
 ) {
     val storeListState = storeListSearchResultState.collectAsStateWithLifecycle()
     val listState = rememberLazyListState()
@@ -99,12 +99,12 @@ fun StoresListScreenCompose(
                 FabMiddleScreenButton(
                     expanded = listState.isScrollingUp(),
                     label = stringResource(id = R.string.store_locator_change_view_mode_map),
-                    icon = R.drawable.ic_map_mode
+                    icon = R.drawable.ic_map_mode,
                 ) {
                     onFabClicked()
                 }
             }
-        }
+        },
     ) {
         StoresResultBaseContentCompose(storeListState.value, storesListActions) {
             if (it.isEmpty()) {
@@ -113,13 +113,13 @@ fun StoresListScreenCompose(
                     descRes = R.string.store_locator_result_empty_description,
                     imageRef = R.drawable.img_shipping_unavailable,
                     modifier = Modifier
-                        .background(ItmColors.blueGrey)
+                        .background(ItmColors.blueGrey),
                 )
             } else {
                 StoreLocatorResultListContentCompose(it.content, listState, storesListActions)
                 LaunchedEffect(
                     key1 = storeListSearchResultState.collectAsStateWithLifecycle().value,
-                    key2 = currentFiltersState.collectAsStateWithLifecycle().value
+                    key2 = currentFiltersState.collectAsStateWithLifecycle().value,
                 ) {
                     listState.scrollToItem(0)
                 }
@@ -132,7 +132,7 @@ fun StoresListScreenCompose(
 fun <T> StoresResultBaseContentCompose(
     resultUiState: StoreResultUiState<T>,
     action: (StoresResultUiActions) -> Unit,
-    content: @Composable (StoreResultUiState<T>) -> Unit
+    content: @Composable (StoreResultUiState<T>) -> Unit,
 ) {
     val error = resultUiState.error
     when {
@@ -140,7 +140,7 @@ fun <T> StoresResultBaseContentCompose(
             EmptyState(
                 titleRes = R.string.store_locator_result_error_title,
                 descRes = error.throwable.toCommonErrorStringRes(
-                    specificMessageRes = R.string.error_tech_message
+                    specificMessageRes = R.string.error_tech_message,
                 ),
                 primaryActionLabelRes = R.string.retry,
                 primaryAction = {
@@ -148,7 +148,7 @@ fun <T> StoresResultBaseContentCompose(
                 },
                 imageRef = R.drawable.img_store_locator_error,
                 modifier = Modifier
-                    .background(ItmColors.blueGrey)
+                    .background(ItmColors.blueGrey),
             )
         }
 
@@ -166,13 +166,13 @@ fun <T> StoresResultBaseContentCompose(
 fun StoreLocatorResultListContentCompose(
     storesList: List<UiStore>,
     listState: LazyListState,
-    action: (StoresResultUiActions) -> Unit
+    action: (StoresResultUiActions) -> Unit,
 ) {
     LazyColumn(
         state = listState,
         modifier = Modifier
             .fillMaxSize()
-            .background(ItmColors.blueGrey)
+            .background(ItmColors.blueGrey),
     ) {
         items(storesList, key = {
             it.store.id
@@ -181,7 +181,7 @@ fun StoreLocatorResultListContentCompose(
                 item,
                 action = {
                     action(it)
-                }
+                },
             )
         }
     }
@@ -190,19 +190,19 @@ fun StoreLocatorResultListContentCompose(
 @Composable
 fun StoreListItemCompose(
     uiStore: UiStore,
-    action: (StoresResultUiActions) -> Unit
+    action: (StoresResultUiActions) -> Unit,
 ) {
     ItmCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(16.dp),
-        withElevation = true
+        withElevation = true,
     ) {
         Column {
             Column(
                 Modifier
                     .padding(16.dp)
-                    .background(ItmColors.white)
+                    .background(ItmColors.white),
             ) {
                 uiStore.storeTypeUi.valueRes?.let {
                     StoreSpecialTypeLabelCompose(it)
@@ -211,42 +211,42 @@ fun StoreListItemCompose(
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.End,
-                    verticalAlignment = CenterVertically
+                    verticalAlignment = CenterVertically,
                 ) {
                     StoreNameCompose(
                         storeName = uiStore.store.fullStoreName,
                         storeVocation = uiStore.store.modelLabel,
-                        modifier = Modifier.weight(1F)
+                        modifier = Modifier.weight(1F),
                     )
                     Spacer(modifier = Modifier.width(32.dp))
                     uiStore.distanceUi?.let {
                         DistanceInformationCompose(
-                            it
+                            it,
                         )
                     }
                 }
                 Spacer(modifier = Modifier.height(8.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
+                    horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     TextContentSR(
                         labelString = uiStore.addressUi,
                         modifier = Modifier.width(176.dp),
                         maxLines = 3,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
                     )
                     val storeState = uiStore.openingHour
                     storeState?.let { state ->
                         Column(horizontalAlignment = Alignment.End) {
                             TextContentSB(
                                 labelString = stringResource(id = state.state.state),
-                                color = state.state.colorRes
+                                color = state.state.colorRes,
                             )
                             TextContentSR(
                                 labelString = state.hourMessage,
                                 maxLines = 3,
-                                overflow = TextOverflow.Ellipsis
+                                overflow = TextOverflow.Ellipsis,
                             )
                         }
                     }
@@ -256,13 +256,13 @@ fun StoreListItemCompose(
                 Spacer(modifier = Modifier.height(8.dp))
                 Row(
                     Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
+                    horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     ItmTextButton(
                         labelRes = R.string.store_locator_list_item_secondary_button_text,
                         onClick = {
                             action.invoke(StoresResultUiActions.OpenStoreDetails(uiStore = uiStore))
-                        }
+                        },
                     )
                     ItmFilledButton(
                         labelRes = R.string.store_locator_list_item_primary_button_text,
@@ -270,7 +270,7 @@ fun StoreListItemCompose(
                             action.invoke(StoresResultUiActions.ChooseStore(uiStore = uiStore))
                         },
                         isLarge = false,
-                        withAutoSize = false
+                        withAutoSize = false,
                     )
                 }
             }
@@ -293,28 +293,28 @@ fun StoreGasStationCompose(is24: Boolean = false) {
     Column(
         Modifier
             .background(color = ItmColors.grey50)
-            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .padding(horizontal = 16.dp, vertical = 8.dp),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
                     painter = painterResource(id = R.drawable.ic_service_station_filled),
                     tint = ItmColors.bluePetrol,
-                    contentDescription = null
+                    contentDescription = null,
                 )
                 TextContentSB(
                     labelRes = R.string.store_locator_list_item_gas_station,
-                    color = ItmColors.bluePetrol
+                    color = ItmColors.bluePetrol,
                 )
             }
             if (is24) {
                 TextContentSB(
                     labelRes = R.string.store_locator_list_item_gas_station_type,
-                    color = ItmColors.bluePetrol
+                    color = ItmColors.bluePetrol,
                 )
             }
         }
@@ -325,12 +325,12 @@ fun StoreGasStationCompose(is24: Boolean = false) {
 fun StoreSpecialTypeLabelCompose(@StringRes textRes: Int) {
     Card(
         shape = RoundedCornerShape(8.dp),
-        colors = CardDefaults.cardColors(ItmColors.warningColor)
+        colors = CardDefaults.cardColors(ItmColors.warningColor),
     ) {
         TextContentSB(
             labelString = stringResource(id = textRes),
             color = ItmColors.white,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp)
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
         )
     }
 }
@@ -341,40 +341,40 @@ fun DistanceInformationCompose(distance: String) {
         shape = RoundedCornerShape(8.dp),
         modifier = Modifier
             .defaultMinSize(minWidth = 88.dp),
-        border = BorderStroke(1.dp, ItmColors.outline)
+        border = BorderStroke(1.dp, ItmColors.outline),
     ) {
         Row(
             modifier = Modifier.padding(8.dp),
             horizontalArrangement = Arrangement.Center,
-            verticalAlignment = CenterVertically
+            verticalAlignment = CenterVertically,
         ) {
             TextContentSB(
                 labelAnnotatedString = buildAnnotatedString {
                     val text = stringResource(
                         id = R.string.store_locator_list_item_distance,
-                        distance
+                        distance,
                     )
 
                     val styledText = stringResource(
-                        id = R.string.store_locator_list_item_distance_unit
+                        id = R.string.store_locator_list_item_distance_unit,
                     )
                     append(text)
                     addStyle(
                         SpanStyle(
                             fontFamily = opensansFont,
                             fontWeight = FontWeight.Normal,
-                            fontSize = 9.sp
+                            fontSize = 9.sp,
                         ),
                         start = text.indexOf(styledText),
-                        end = text.indexOf(styledText) + styledText.length
+                        end = text.indexOf(styledText) + styledText.length,
                     )
                 },
-                modifier = Modifier.defaultMinSize(minWidth = 48.dp)
+                modifier = Modifier.defaultMinSize(minWidth = 48.dp),
             )
             Image(
                 painter = painterResource(id = R.drawable.ic_itineraires),
                 contentDescription = "",
-                modifier = Modifier.size(20.dp)
+                modifier = Modifier.size(20.dp),
             )
         }
     }
@@ -390,7 +390,7 @@ fun StoreServiceListCompose(storeServicesUi: List<StoreServiceUi>) {
                 Arrangement.SpaceBetween
             } else {
                 Arrangement.Start
-            }
+            },
         ) {
             storeServicesUi.forEach {
                 StoreServiceItemCompose(name = it.text, imageRes = it.blackImageRes)
@@ -402,7 +402,7 @@ fun StoreServiceListCompose(storeServicesUi: List<StoreServiceUi>) {
 @Composable
 fun QuickFiltersCompose(
     currentFiltersState: StateFlow<List<UiStoreQuickFilter>>,
-    onFilterSelected: (UiStoreQuickFilter) -> Unit
+    onFilterSelected: (UiStoreQuickFilter) -> Unit,
 ) {
     val filtersState = currentFiltersState.collectAsStateWithLifecycle()
     val quickFilterList = filtersState.value
@@ -410,7 +410,7 @@ fun QuickFiltersCompose(
         Row(
             Modifier
                 .fillMaxWidth()
-                .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp)
+                .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp),
         ) {
             quickFilterList.forEachIndexed { index, uiStoreQuickFilter ->
                 val addSpace = index == quickFilterList.lastIndex || index == 0
@@ -428,7 +428,7 @@ fun QuickFiltersCompose(
 @Composable
 fun FilterChips(
     filter: UiStoreQuickFilter,
-    onFilterSelected: (UiStoreQuickFilter) -> Unit
+    onFilterSelected: (UiStoreQuickFilter) -> Unit,
 ) {
     ItmFilterChips(
         label = filter.label,
@@ -437,10 +437,10 @@ fun FilterChips(
             onFilterSelected(
                 filter.copy(
                     state =
-                    if (it) ChipsState.SELECTED else ChipsState.ENABLED
-                )
+                    if (it) ChipsState.SELECTED else ChipsState.ENABLED,
+                ),
             )
-        }
+        },
     )
 }
 

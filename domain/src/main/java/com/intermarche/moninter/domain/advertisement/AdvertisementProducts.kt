@@ -7,5 +7,5 @@ data class AdvertisementProducts(
     val backgroundColor: String,
     val sourceProductIds: List<String>,
     val suggestedItems: List<ShoppingCart.Item> = emptyList(),
-    val isUserConnected: Boolean = false
+    val isUserConnected: Boolean = false,
 )

@@ -34,11 +34,10 @@ class CartItemCommentViewModelTest {
 
     @Before
     fun setup() {
-
         viewModel = CartItemCommentViewModel(
             shoppingCartsUseCase = shoppingCartUseCase,
             tagManager = mock(),
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
         )
     }
 
@@ -48,7 +47,7 @@ class CartItemCommentViewModelTest {
         val product = Data().domain.product.copy(
             idProduit = "newProductId",
             initialPrice = 5.0,
-            type = Product.ProductType.PU
+            type = Product.ProductType.PU,
         )
 
         // When

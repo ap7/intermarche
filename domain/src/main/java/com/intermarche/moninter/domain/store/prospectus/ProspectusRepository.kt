@@ -5,7 +5,7 @@ import io.reactivex.Single
 interface ProspectusRepository {
     suspend fun getProspectusSummaryListByStore(
         storeId: String,
-        forceLoad: Boolean = false
+        forceLoad: Boolean = false,
     ): Result<List<ProspectusSummary>>
 
     suspend fun getProspectusIpaperSummaryList(forceLoad: Boolean): Result<List<ProspectusSummary>>
@@ -13,7 +13,7 @@ interface ProspectusRepository {
     fun getProspectus(
         prospectusId: Long,
         forceLoad: Boolean = false,
-        storeId: String
+        storeId: String,
     ): Single<Prospectus>
 
     fun getProspectusProductsAndFilters(
@@ -22,6 +22,6 @@ interface ProspectusRepository {
         query: String? = null,
         universes: List<Int> = emptyList(),
         brands: List<String> = emptyList(),
-        storeId: String
+        storeId: String,
     ): Single<ProspectusProducts>
 }

@@ -42,12 +42,12 @@ private fun showStoreLocatorDialog(supportFragmentManager: FragmentManager) {
 
 private fun showChooserDialog(
     supportFragmentManager: FragmentManager,
-    storeStatus: UserShouldChooseBetween
+    storeStatus: UserShouldChooseBetween,
 ) {
     if (supportFragmentManager.findFragmentByTag(TAG_CHOOSER_DIALOG) == null) {
         ChooseBetweenStoresDialogFragment.newInstance(
             storeStatus.stores,
-            shouldShowLoyaltyCanceled = storeStatus.loyaltyException?.type == CARD_RESILATED
+            shouldShowLoyaltyCanceled = storeStatus.loyaltyException?.type == CARD_RESILATED,
         )
             .apply {
                 show(supportFragmentManager, TAG_CHOOSER_DIALOG)
@@ -57,11 +57,11 @@ private fun showChooserDialog(
 
 private fun AppCompatActivity.showErrorSnackbar(
     snackbarLocation: View,
-    storeStatus: StoreStatusUnknown
+    storeStatus: StoreStatusUnknown,
 ) {
     displaySnackbar(
         messageString = storeStatus.throwable.toCommonErrorString(resources),
         duration = com.google.android.material.snackbar.Snackbar.LENGTH_LONG,
-        view = snackbarLocation
+        view = snackbarLocation,
     )
 }

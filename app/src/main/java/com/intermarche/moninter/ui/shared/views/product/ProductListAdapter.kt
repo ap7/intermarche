@@ -24,7 +24,7 @@ import com.intermarche.moninter.databinding.WineProposalBlocLayoutBinding
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.FlashSale
-import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
+import com.intermarche.moninter.domain.product.details.FlashSaleType.PLUSIEURS_JOURS
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.LuckyCartBannerCompose
@@ -52,8 +52,8 @@ import com.intermarche.moninter.ui.utils.databinding.GenericAutobindedViewHolder
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.toCalendar
 import com.intermarche.moninter.utils.toJavaArrayList
-import java.util.Calendar
 import org.threeten.bp.ZonedDateTime
+import java.util.Calendar
 
 @Suppress("LongParameterList", "TooManyFunctions")
 class ProductListAdapter(
@@ -64,7 +64,7 @@ class ProductListAdapter(
     private val luckyCartClickListener: LuckyCartClickListener,
     private val isSearch: Boolean = false,
     private val onErrorAction: (Int) -> Unit,
-    private val resource: AndroidResources = AndroidResources(context)
+    private val resource: AndroidResources = AndroidResources(context),
 ) : RecyclerView.Adapter<ViewHolder>() {
 
     enum class ViewType {
@@ -104,7 +104,7 @@ class ProductListAdapter(
 
     private fun setupLuckyCartBanners(
         models: List<ItemListModels>,
-        map: MutableMap<Int, ItemListModels>
+        map: MutableMap<Int, ItemListModels>,
     ) {
         if (models.none { it is LuckyCartBannerModel }) {
             val luckyCartPositions =
@@ -118,7 +118,7 @@ class ProductListAdapter(
     fun <T> addBannersToModules(
         positions: List<Int>,
         originalItems: ArrayList<T>,
-        itemCreator: () -> T
+        itemCreator: () -> T,
     ): ArrayList<T> {
         positions.forEachIndexed { indexInPositions, valueOfPostion ->
             // When we add a banner it shifts the indexes of the products
@@ -207,14 +207,14 @@ class ProductListAdapter(
                             FavouriteProductsViewModel.ProductRegularListener {
                             override fun onShoppingCartClick(
                                 model: CellProductModel,
-                                auctionId: String?
+                                auctionId: String?,
                             ) {
                                 listener.invoke(CellProductActions.ADD_CART, model)
                             }
 
                             override fun onShoppingCartQuantityClick(
                                 model: CellProductModel,
-                                auctionId: String?
+                                auctionId: String?,
                             ) {
                                 listener.invoke(CellProductActions.ADD_CART_QUANTITY, model)
                             }
@@ -230,7 +230,7 @@ class ProductListAdapter(
                             override fun onShowDetails(productItemViewModel: ProductItemViewModel) {
                                 listener.invoke(CellProductActions.PRODUCT, item)
                             }
-                        }
+                        },
                     )
                 } else {
                     (getItem(position) as? AutobindedViewModel)?.let {
@@ -267,9 +267,9 @@ class ProductListAdapter(
                         inflater.inflate(
                             R.layout.compose_view_container,
                             parent,
-                            false
+                            false,
                         ),
-                        luckyCartClickListener
+                        luckyCartClickListener,
                     )
                 } ?: createErrorHolder(inflater = inflater, parent = parent)
             }
@@ -279,17 +279,17 @@ class ProductListAdapter(
                         inflater.inflate(
                             R.layout.compose_view_container,
                             parent,
-                            false
+                            false,
                         ),
-                        listener
+                        listener,
                     )
                 } else {
                     GenericAutobindedViewHolder(
                         ProductListItemOldBinding.inflate(
                             inflater,
                             parent,
-                            false
-                        )
+                            false,
+                        ),
                     )
                 }
             }
@@ -301,8 +301,8 @@ class ProductListAdapter(
                     DiptyqueV2LayoutBinding.inflate(
                         inflater,
                         parent,
-                        false
-                    )
+                        false,
+                    ),
                 )
             }
 
@@ -311,8 +311,8 @@ class ProductListAdapter(
                     inflater.inflate(
                         R.layout.alcohol_banner_layout,
                         parent,
-                        false
-                    )
+                        false,
+                    ),
                 )
             }
             ViewType.DISPLAY.ordinal -> {
@@ -321,11 +321,14 @@ class ProductListAdapter(
                         inflater.inflate(
                             R.layout.compose_view_container,
                             parent,
-                            false
+                            false,
                         ),
                         tagManager,
-                        fromCalled = if (isSearch) RetailMediaFromCalled.SEARCH
-                        else RetailMediaFromCalled.RAYON
+                        fromCalled = if (isSearch) {
+                            RetailMediaFromCalled.SEARCH
+                        } else {
+                            RetailMediaFromCalled.RAYON
+                        },
                     )
                 } ?: createErrorHolder(inflater = inflater, parent = parent)
             }
@@ -334,13 +337,13 @@ class ProductListAdapter(
                     inflater.inflate(
                         R.layout.view_paging_adapter_default_loading,
                         parent,
-                        false
-                    )
+                        false,
+                    ),
                 )
             }
             ViewType.MARRONNIERS.ordinal -> {
                 GenericAutobindedViewHolder(
-                    MarroniersLayoutBinding.inflate(inflater, parent, false)
+                    MarroniersLayoutBinding.inflate(inflater, parent, false),
                 )
             }
             ViewType.SEARCH_ERROR_MESSAGE.ordinal -> {
@@ -348,23 +351,23 @@ class ProductListAdapter(
                     inflater.inflate(
                         R.layout.product_not_found_layout,
                         parent,
-                        false
-                    )
+                        false,
+                    ),
                 )
             }
             ViewType.END_CAP_PRODUCT.ordinal -> {
                 GenericAutobindedViewHolder(
-                    EndcapBlocLayoutBinding.inflate(inflater, parent, false)
+                    EndcapBlocLayoutBinding.inflate(inflater, parent, false),
                 )
             }
             ViewType.CONTRIBUTION_TILE.ordinal -> {
                 GenericAutobindedViewHolder(
-                    ContributionTileBlocLayoutBinding.inflate(inflater, parent, false)
+                    ContributionTileBlocLayoutBinding.inflate(inflater, parent, false),
                 )
             }
             ViewType.MATCHA_WINE_PROPOSAL.ordinal -> {
                 GenericAutobindedViewHolder(
-                    WineProposalBlocLayoutBinding.inflate(inflater, parent, false)
+                    WineProposalBlocLayoutBinding.inflate(inflater, parent, false),
                 )
             }
             else -> {
@@ -401,7 +404,7 @@ class ProductListAdapter(
     fun updateData(
         models: List<CellProductModel>,
         containsAlcohol: Boolean = false,
-        forceUpdate: Boolean = false
+        forceUpdate: Boolean = false,
     ) {
         val updatedModels: ArrayList<ItemListModels> = models.toJavaArrayList()
         this.containsAlcohol = containsAlcohol
@@ -414,8 +417,11 @@ class ProductListAdapter(
         }
         diptyqueViewModel?.let {
             val dyptiqueCalculatedPosition = (
-                if (isSearch) DIPTYQUE_BANNER_SEARCH_POSITION
-                else DIPTYQUE_BANNER_POSITION
+                if (isSearch) {
+                    DIPTYQUE_BANNER_SEARCH_POSITION
+                } else {
+                    DIPTYQUE_BANNER_POSITION
+                }
                 ) - 1
             dynamicPositionItems[dyptiqueCalculatedPosition] = it
         }
@@ -478,8 +484,8 @@ class ProductListAdapter(
             DiffUtil.calculateDiff(
                 DiffUtilCallBack(
                     newItems = toDisplayModels,
-                    oldItems = displayedModels
-                )
+                    oldItems = displayedModels,
+                ),
             )
                 .dispatchUpdatesTo(this)
         }
@@ -520,8 +526,8 @@ class ProductListAdapter(
             DiffUtil.calculateDiff(
                 DiffUtilCallBack(
                     newItems = toDisplayModels,
-                    oldItems = displayedModels
-                )
+                    oldItems = displayedModels,
+                ),
             )
                 .dispatchUpdatesTo(this)
             displayedModels = toDisplayModels
@@ -539,8 +545,8 @@ class ProductListAdapter(
             DiffUtil.calculateDiff(
                 DiffUtilCallBack(
                     newItems = toDisplayModels,
-                    oldItems = displayedModels
-                )
+                    oldItems = displayedModels,
+                ),
             )
                 .dispatchUpdatesTo(this)
             displayedModels = toDisplayModels
@@ -549,17 +555,17 @@ class ProductListAdapter(
 
     private fun createErrorHolder(
         inflater: LayoutInflater,
-        parent: ViewGroup
+        parent: ViewGroup,
     ): RecyclerView.ViewHolder {
         return ErrorHolder(
             itemView = inflater.inflate(
                 R.layout.view_paging_adapter_error_message,
                 parent,
-                false
+                false,
             ),
             onRetry = {
                 onErrorAction(it.absoluteAdapterPosition)
-            }
+            },
         )
     }
 
@@ -596,14 +602,14 @@ class ProductListAdapter(
     class DisplayViewHolder(
         val view: View,
         val tagManager: TagManager,
-        val fromCalled: RetailMediaFromCalled
+        val fromCalled: RetailMediaFromCalled,
     ) : ViewHolder(view) {
         fun bind(displayFormat: DisplayFormat?) {
             (view as? ComposeView)?.setContent {
                 DisplayRetailMediaCompose(
                     displayFormat = displayFormat,
                     tagManager = tagManager,
-                    fromCalled = fromCalled
+                    fromCalled = fromCalled,
                 )
             }
         }
@@ -611,7 +617,7 @@ class ProductListAdapter(
 
     class ComposeCellProductViewHolder(
         val view: View,
-        private val listener: (CellProductActions, CellProductModel) -> Unit
+        private val listener: (CellProductActions, CellProductModel) -> Unit,
     ) : ViewHolder(view) {
         fun bind(productModel: CellProductModel, isUserConnected: Boolean) {
             (view as? ComposeView)?.setContent {
@@ -624,7 +630,7 @@ class ProductListAdapter(
 
     class LuckyCartViewHolder(
         val view: View,
-        private val luckyCartClickListener: LuckyCartClickListener
+        private val luckyCartClickListener: LuckyCartClickListener,
     ) : ViewHolder(view) {
         fun bind(luckyCartAd: LuckyCartAd?) {
             (view as? ComposeView)?.setContent {
@@ -633,14 +639,14 @@ class ProductListAdapter(
                     inList = true,
                     onLuckyCartAdCLick = {
                         luckyCartClickListener.onAdClicked(it)
-                    }
+                    },
                 )
             }
         }
     }
 
     class ProductNotFoundViewHolder(
-        view: View
+        view: View,
     ) : ViewHolder(view) {
         private val searchErrorMessageTextView: TextView =
             view.findViewById(R.id.search_error_message)
@@ -648,7 +654,7 @@ class ProductListAdapter(
         fun bind(model: ProductNotFoundViewModel) {
             searchErrorMessageTextView.text = searchErrorMessageTextView.resources.getString(
                 R.string.product_not_found_desc,
-                model.fullStoreName
+                model.fullStoreName,
             )
         }
     }
@@ -660,7 +666,7 @@ class ProductListAdapter(
     /* ***************** */
     class DiffUtilCallBack(
         private val oldItems: List<ItemListModels>,
-        private val newItems: List<ItemListModels>
+        private val newItems: List<ItemListModels>,
     ) : DiffUtil.Callback() {
         override fun getOldListSize(): Int {
             return oldItems.size
@@ -675,7 +681,9 @@ class ProductListAdapter(
             val newItem = newItems[newItemPosition]
             return if (newItem is CellProductModel && oldItem is CellProductModel) {
                 newItem.product.itemId == oldItem.product.itemId
-            } else oldItem == newItem
+            } else {
+                oldItem == newItem
+            }
         }
 
         override fun areContentsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
@@ -683,7 +691,9 @@ class ProductListAdapter(
             val newItem = newItems[newItemPosition]
             return if (newItem is CellProductModel && oldItem is CellProductModel) {
                 newItem.quantity == oldItem.quantity && oldItem.product == newItem.product
-            } else oldItem == newItem
+            } else {
+                oldItem == newItem
+            }
         }
     }
 
@@ -697,14 +707,17 @@ class ProductListAdapter(
             update: () -> Unit,
             onFinished: () -> Unit,
             expirationDate: ZonedDateTime?,
-            flashSale: FlashSale
+            flashSale: FlashSale,
         ): CountDownTimer? {
             val endFlashSale = flashSale.endCalendar?.toCalendar()
             val now = Calendar.getInstance()
             return if (flashSale.isValid(expirationDate)) {
                 val endDateInMillis =
-                    if (flashSale.type == PLUSIEURS_JOURS) expirationDate?.toCalendar()?.timeInMillis
-                    else endFlashSale?.timeInMillis
+                    if (flashSale.type == PLUSIEURS_JOURS) {
+                        expirationDate?.toCalendar()?.timeInMillis
+                    } else {
+                        endFlashSale?.timeInMillis
+                    }
                 if (endDateInMillis == null) {
                     hide.invoke()
                     null

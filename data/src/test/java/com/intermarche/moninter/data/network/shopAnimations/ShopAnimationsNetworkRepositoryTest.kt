@@ -41,8 +41,8 @@ class ShopAnimationsNetworkRepositoryTest {
         val shopAnimation1 = shopAnimation()
         given(shopAnimationApi.getHomeShopAnimations(eq("pdvId"))).willReturn(
             Single.just(
-                shopAnimationsJson
-            )
+                shopAnimationsJson,
+            ),
         )
 
         // When
@@ -61,8 +61,8 @@ class ShopAnimationsNetworkRepositoryTest {
         val shopAnimation1 = shopAnimation()
         given(homeShopAnimationCache.get(eq(HOME_ANIMATIONS_CACHE_KEY))).willReturn(
             arrayOf(
-                shopAnimation1
-            )
+                shopAnimation1,
+            ),
         )
 
         // When
@@ -82,8 +82,8 @@ class ShopAnimationsNetworkRepositoryTest {
         val shopAnimation1 = shopAnimation()
         given(shopAnimationApi.getHomeShopAnimations(eq("pdvId"))).willReturn(
             Single.just(
-                shopAnimationsJson
-            )
+                shopAnimationsJson,
+            ),
         )
 
         // When
@@ -105,8 +105,8 @@ class ShopAnimationsNetworkRepositoryTest {
         val shopAnimation1 = shopAnimation()
         given(homeShopAnimationCache.get(eq(HOME_ANIMATIONS_CACHE_KEY))).willReturn(
             arrayOf(
-                shopAnimation1
-            )
+                shopAnimation1,
+            ),
         )
 
         // When
@@ -147,8 +147,8 @@ class ShopAnimationsNetworkRepositoryTest {
         val shopAnimation = shopAnimation()
         given(shopAnimationApi.getOrderRecapAnimations("123")).willReturn(
             Single.just(
-                shopAnimationsJson
-            )
+                shopAnimationsJson,
+            ),
         )
 
         // When
@@ -168,7 +168,7 @@ class ShopAnimationsNetworkRepositoryTest {
     private fun shopAnimationJson(
         title: String = "Title",
         text: String = "Text",
-        position: Int = 1
+        position: Int = 1,
     ) =
         ShopAnimationJson(
             title = title,
@@ -181,12 +181,12 @@ class ShopAnimationsNetworkRepositoryTest {
                     type = SHOP,
                     text = "text du lien",
                     value = "54",
-                    typeActionUrl = JACKPOT_URL
-                )
+                    typeActionUrl = JACKPOT_URL,
+                ),
             ),
             type = CONTENT,
             childAnimations = null,
-            id = 0
+            id = 0,
         )
 
     private fun shopAnimationsJson(title: String = "Title", text: String = "Text") =
@@ -201,16 +201,16 @@ class ShopAnimationsNetworkRepositoryTest {
             images = listOf(
                 ShopAnimationImage(
                     url = "http://monimage.com",
-                    type = ShopAnimationImageType.BACKGROUND
-                )
+                    type = ShopAnimationImageType.BACKGROUND,
+                ),
             ),
             actions = listOf(
                 ShopAnimationAction(
                     type = ShopAnimationActionType.SHOP,
                     text = "text du lien",
-                    value = "54"
-                )
+                    value = "54",
+                ),
             ),
-            id = 0
+            id = 0,
         )
 }

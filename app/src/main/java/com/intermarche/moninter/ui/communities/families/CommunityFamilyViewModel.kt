@@ -13,15 +13,15 @@ import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.DateFormatter.communityDateFormatter
 import com.intermarche.moninter.utils.DateFormatter.format
 import com.intermarche.moninter.utils.DateFormatter.parse
-import java.util.ArrayList
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import org.threeten.bp.LocalDate
+import java.util.ArrayList
 
 class CommunityFamilyViewModelFactory(
     private val now: Now,
-    private val useCase: CommunityFamilyUseCase
+    private val useCase: CommunityFamilyUseCase,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return CommunityFamilyViewModel(now, useCase) as T
@@ -31,7 +31,7 @@ class CommunityFamilyViewModelFactory(
 @Suppress("TooManyFunctions")
 class CommunityFamilyViewModel(
     private val now: Now,
-    useCase: CommunityFamilyUseCase
+    useCase: CommunityFamilyUseCase,
 ) : CommunityBaseViewModel(useCase) {
 
     companion object {
@@ -49,12 +49,12 @@ class CommunityFamilyViewModel(
                     add(
                         CommunityFamilyChildren.UnknownChildrenUiState(
                             ChildrenData.getValueFromIndex(i),
-                            ChildrenData.isOptionalChild(i)
-                        )
+                            ChildrenData.isOptionalChild(i),
+                        ),
                     )
                 }
-            }
-        )
+            },
+        ),
     )
     val communityFamily: StateFlow<CommunityFamilyUIState> = _communityFamily
 
@@ -77,7 +77,7 @@ class CommunityFamilyViewModel(
                         ChildrenData.isOptionalChild(position),
                         firstName = child.firstName,
                         name = child.lastName,
-                        birthDate = child.readableBirthdate
+                        birthDate = child.readableBirthdate,
                     )
                 }
                 is CommunityFamilyChildren.UnknownChildrenUiState -> {
@@ -116,12 +116,12 @@ class CommunityFamilyViewModel(
                     date,
                     format(date),
                     index >= MIN_CHILDREN_NECESSARY,
-                    canEdit = false
+                    canEdit = false,
                 )
             }
             _communityFamily.update {
                 it.copy(
-                    children = childrenUIState
+                    children = childrenUIState,
                 )
             }
         }
@@ -133,7 +133,7 @@ class CommunityFamilyViewModel(
         _editingChild.update {
             it?.copy(
                 firstName = value,
-                firstNameError = value.isBlank()
+                firstNameError = value.isBlank(),
             )
         }
     }
@@ -142,7 +142,7 @@ class CommunityFamilyViewModel(
         _editingChild.update {
             it?.copy(
                 name = value,
-                nameError = value.isBlank()
+                nameError = value.isBlank(),
             )
         }
     }
@@ -154,7 +154,7 @@ class CommunityFamilyViewModel(
         _editingChild.update {
             it?.copy(
                 birthDate = birthDateReadable,
-                birthDateError = false
+                birthDateError = false,
             )
         }
     }
@@ -164,8 +164,12 @@ class CommunityFamilyViewModel(
             val childEdited = _communityFamily.value.children[currentPos]
             if (childEdited is CommunityFamilyChildren.CommunityFamilyChildrenUIState) {
                 childEdited.birthdate
-            } else null
-        } else null
+            } else {
+                null
+            }
+        } else {
+            null
+        }
         return birthDate ?: maxDatePicker
     }
 
@@ -174,8 +178,11 @@ class CommunityFamilyViewModel(
             if (it.name.isNotBlank() && it.firstName.isNotBlank() && it.birthDate.isNotBlank()) {
                 val mutableChildren = _communityFamily.value.children.toMutableList()
                 val updatedChildren = CommunityFamilyChildren.CommunityFamilyChildrenUIState(
-                    it.firstName, it.name, birthDate, it.birthDate,
-                    currentPos == -1 || currentPos >= MIN_CHILDREN_NECESSARY
+                    it.firstName,
+                    it.name,
+                    birthDate,
+                    it.birthDate,
+                    currentPos == -1 || currentPos >= MIN_CHILDREN_NECESSARY,
                 )
                 if (currentPos == -1) {
                     mutableChildren.add(updatedChildren)
@@ -185,7 +192,7 @@ class CommunityFamilyViewModel(
                 _communityFamily.update { uiState ->
                     uiState.copy(
                         children = mutableChildren,
-                        errorWording = null
+                        errorWording = null,
                     )
                 }
                 resetEditing()
@@ -194,7 +201,7 @@ class CommunityFamilyViewModel(
                     state?.copy(
                         nameError = it.name.isBlank(),
                         firstNameError = it.firstName.isBlank(),
-                        birthDateError = it.birthDate.isBlank()
+                        birthDateError = it.birthDate.isBlank(),
                     )
                 }
             }
@@ -203,8 +210,8 @@ class CommunityFamilyViewModel(
 
     fun hasErrors(): Boolean {
         val hasInvalidChildrenData = if (_communityFamily.value.children
-            .filterIsInstance<CommunityFamilyChildren.CommunityFamilyChildrenUIState>()
-            .size < MIN_CHILDREN_NECESSARY
+                .filterIsInstance<CommunityFamilyChildren.CommunityFamilyChildrenUIState>()
+                .size < MIN_CHILDREN_NECESSARY
         ) {
             _communityFamily.update {
                 it.copy(errorWording = R.string.community_family_not_enough_children)
@@ -238,7 +245,7 @@ class CommunityFamilyViewModel(
                 CommunityFamilyChild(
                     it.firstName,
                     it.lastName,
-                    it.birthdate?.format(communityDateFormatter) ?: ""
+                    it.birthdate?.format(communityDateFormatter) ?: "",
                 )
             }
     }
@@ -246,13 +253,13 @@ class CommunityFamilyViewModel(
 
 data class CommunityFamilyUIState(
     val children: List<CommunityFamilyChildren>,
-    val errorWording: Int? = null
+    val errorWording: Int? = null,
 )
 
 sealed class CommunityFamilyChildren(val optional: Boolean = false, val editable: Boolean = true) {
     data class UnknownChildrenUiState(
         val labelID: Int,
-        val optionalChild: Boolean = false
+        val optionalChild: Boolean = false,
     ) : CommunityFamilyChildren(optionalChild)
 
     data class CommunityFamilyChildrenUIState(
@@ -261,7 +268,7 @@ sealed class CommunityFamilyChildren(val optional: Boolean = false, val editable
         val birthdate: LocalDate?,
         val readableBirthdate: String,
         val optionalChild: Boolean = false,
-        val canEdit: Boolean = true
+        val canEdit: Boolean = true,
     ) : CommunityFamilyChildren(optionalChild, canEdit)
 }
 
@@ -279,7 +286,8 @@ data class CommunityChildUiState(
 enum class ChildrenData(val stringId: Int) {
     FIRST(R.string.community_family_child_first),
     SECOND(R.string.community_family_child_second),
-    THIRD(R.string.community_family_child_third);
+    THIRD(R.string.community_family_child_third),
+    ;
 
     companion object {
         fun getValueFromIndex(index: Int): Int {

@@ -42,14 +42,14 @@ class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) :
     internal val textInputLayout by bindView<TextInputLayout>(R.id.password_input_layout)
     private val strongPasswordConditionLength by bindView<TextView>(R.id.password_condition_length)
     private val strongPasswordConditionUpperCase by bindView<TextView>(
-        R.id.password_condition_uppercase
+        R.id.password_condition_uppercase,
     )
     private val strongPasswordConditionLowerCase by bindView<TextView>(
-        R.id.password_condition_lowercase
+        R.id.password_condition_lowercase,
     )
     private val strongPasswordConditionNumber by bindView<TextView>(R.id.password_condition_number)
     private val strongPasswordConditionSpecialChar by bindView<TextView>(
-        R.id.password_condition_special_char
+        R.id.password_condition_special_char,
     )
 
     init {
@@ -57,7 +57,7 @@ class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) :
             isRequired = getBoolean(R.styleable.FormPasswordLayout_isRequiredPwd, false)
             addStarSuffix = isRequired && getBoolean(
                 R.styleable.FormPasswordLayout_hasStarSuffixPwd,
-                isRequired
+                isRequired,
             )
         }
     }
@@ -67,7 +67,7 @@ class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) :
         val isEmpty = isEmpty()
         return (!checkIfEmpty && isEmpty) || validator.invoke(
             textInputLayout.wording!!,
-            isRequired
+            isRequired,
         ).let { result ->
             textInputLayout.error = if (result.value || (hideErrorIfEmpty && isEmpty)) {
                 null
@@ -124,16 +124,26 @@ class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) :
         var shouldBeFive = 0
 
         if (s != null) {
-            if (Field.StrongPasswordConditions.LENGTH.isValid(s.toString())) shouldBeFive =
-                setPasswordConditionValid(strongPasswordConditionLength, shouldBeFive)
-            if (Field.StrongPasswordConditions.UPPERCASE.isValid(s.toString())) shouldBeFive =
-                setPasswordConditionValid(strongPasswordConditionUpperCase, shouldBeFive)
-            if (Field.StrongPasswordConditions.LOWERCASE.isValid(s.toString())) shouldBeFive =
-                setPasswordConditionValid(strongPasswordConditionLowerCase, shouldBeFive)
-            if (Field.StrongPasswordConditions.NUMERIC.isValid(s.toString())) shouldBeFive =
-                setPasswordConditionValid(strongPasswordConditionNumber, shouldBeFive)
-            if (Field.StrongPasswordConditions.SPECIALCHAR.isValid(s.toString())) shouldBeFive =
-                setPasswordConditionValid(strongPasswordConditionSpecialChar, shouldBeFive)
+            if (Field.StrongPasswordConditions.LENGTH.isValid(s.toString())) {
+                shouldBeFive =
+                    setPasswordConditionValid(strongPasswordConditionLength, shouldBeFive)
+            }
+            if (Field.StrongPasswordConditions.UPPERCASE.isValid(s.toString())) {
+                shouldBeFive =
+                    setPasswordConditionValid(strongPasswordConditionUpperCase, shouldBeFive)
+            }
+            if (Field.StrongPasswordConditions.LOWERCASE.isValid(s.toString())) {
+                shouldBeFive =
+                    setPasswordConditionValid(strongPasswordConditionLowerCase, shouldBeFive)
+            }
+            if (Field.StrongPasswordConditions.NUMERIC.isValid(s.toString())) {
+                shouldBeFive =
+                    setPasswordConditionValid(strongPasswordConditionNumber, shouldBeFive)
+            }
+            if (Field.StrongPasswordConditions.SPECIALCHAR.isValid(s.toString())) {
+                shouldBeFive =
+                    setPasswordConditionValid(strongPasswordConditionSpecialChar, shouldBeFive)
+            }
         }
         isValid = (shouldBeFive == FIVE)
         if (shouldBeFive == FIVE) {
@@ -153,7 +163,7 @@ class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) :
                 R.drawable.ic_check_mdp_default,
                 0,
                 0,
-                0
+                0,
             )
         } else {
             strongPasswordTextView.setTextColor(ContextCompat.getColor(context, R.color.error))
@@ -161,14 +171,14 @@ class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) :
                 R.drawable.ic_check_mdp_error,
                 0,
                 0,
-                0
+                0,
             )
         }
     }
 
     private fun setPasswordConditionValid(
         strongPasswordTextView: TextView,
-        shouldBeFive: Int
+        shouldBeFive: Int,
     ): Int {
         val shouldBeFiveReturn = shouldBeFive + 1
         strongPasswordTextView.setTextColor(ContextCompat.getColor(context, R.color.positive_color))
@@ -176,7 +186,7 @@ class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) :
             R.drawable.ic_check_mdp_good,
             0,
             0,
-            0
+            0,
         )
         return shouldBeFiveReturn
     }
@@ -185,7 +195,7 @@ class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) :
 @BindingAdapter("validationListener")
 fun setValidationListener(
     fromPasswordLayout: FormPasswordLayout,
-    validationListener: (Boolean) -> Unit
+    validationListener: (Boolean) -> Unit,
 ) {
     fromPasswordLayout.validationListener = validationListener
 }

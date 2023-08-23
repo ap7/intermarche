@@ -21,7 +21,6 @@ class MappingTest {
 
     @Test
     fun should_map_response_to_orders() {
-
         val orders = data.domain.orders
         // when
         val mapped = data.json.response.toOrders()
@@ -39,13 +38,13 @@ class MappingTest {
             OrderPlaced.TimeSlot(
                 ZonedDateTime.parse(
                     "2017-03-06T10:30:00+01:00",
-                    DateTimeFormatter.ISO_OFFSET_DATE_TIME
+                    DateTimeFormatter.ISO_OFFSET_DATE_TIME,
                 ),
                 ZonedDateTime.parse(
                     "2017-03-06T12:30:00+01:00",
-                    DateTimeFormatter.ISO_OFFSET_DATE_TIME
-                )
-            )
+                    DateTimeFormatter.ISO_OFFSET_DATE_TIME,
+                ),
+            ),
         )
     }
 

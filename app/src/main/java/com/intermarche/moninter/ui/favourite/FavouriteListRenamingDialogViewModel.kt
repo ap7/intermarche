@@ -10,17 +10,17 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 
 class FavouriteListRenamingDialogViewModelFactory(
-    val favouriteListsRepository: FavouriteListsRepository
+    val favouriteListsRepository: FavouriteListsRepository,
 ) {
     fun supply(listId: Int) = FavouriteListRenamingDialogViewModel(
         favouriteListsRepository = favouriteListsRepository,
-        listId = listId
+        listId = listId,
     )
 }
 
 class FavouriteListRenamingDialogViewModel(
     val favouriteListsRepository: FavouriteListsRepository,
-    val listId: Int
+    val listId: Int,
 ) : ShoppingListEditTextDialogViewModel() {
 
     private val compositeDisposable = CompositeDisposable()
@@ -57,7 +57,7 @@ class FavouriteListRenamingDialogViewModel(
     override fun onSubmitButtonClick() {
         compositeDisposable += favouriteListsRepository.updateNameFavouriteShoppingList(
             name = newListName,
-            listId = listId
+            listId = listId,
         )
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())

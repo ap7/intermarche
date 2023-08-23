@@ -40,5 +40,5 @@ class StoreDetailsActivityResultContract :
 @Keep
 data class StoreDetailsLauncherParams(
     val storeType: StoreType,
-    val store: Store
+    val store: Store,
 ) : Parcelable

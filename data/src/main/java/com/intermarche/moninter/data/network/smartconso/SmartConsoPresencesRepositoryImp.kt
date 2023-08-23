@@ -27,12 +27,12 @@ class SmartConsoPresencesRepositoryImp(
     private val smartConsoPrefrencesApi: SmartConsoPreferencesApi,
     private val questionnaireDao: SmartConsoPreferencesQuestionnaireDao,
     val exceptionReporter: ExceptionReporter,
-    private val userCacheService: UserCacheService
+    private val userCacheService: UserCacheService,
 ) : SmartConsoPreferencesRepository {
 
     override fun getSmartConsoPreferencesResponse(
         accountId: String,
-        questionnaireId: Int
+        questionnaireId: Int,
     ): Single<Pair<SmartConsoPreferences, Boolean>> {
         return smartConsoPrefrencesApi.getSmartConsoPreferences(accountId, questionnaireId)
             .map {
@@ -70,7 +70,7 @@ class SmartConsoPresencesRepositoryImp(
                         .map {
                             SmartConsoPreferences(
                                 questionnaireId,
-                                answers = it.map { it.toDomaine() }
+                                answers = it.map { it.toDomaine() },
                             ) to true
                         }
                 }
@@ -80,13 +80,13 @@ class SmartConsoPresencesRepositoryImp(
     override fun insertNewAnswersInDb(
         synced: Boolean,
         items: List<SmartConsoPreferencesAnsweredValue>,
-        accountId: String
+        accountId: String,
     ): Completable {
         val arrayItem =
             Array<SmartConsoPreferencesQuestionnaireAnsweredEvent>(items.size) { index ->
                 items[index].toEntityDb(
                     accountId,
-                    synced = synced
+                    synced = synced,
                 )
             }
         return questionnaireDao.insertAnswers(*arrayItem)
@@ -96,7 +96,7 @@ class SmartConsoPresencesRepositoryImp(
 
     override fun sendStoredSmartConsoPreferencesResponses(
         accountId: String,
-        questionnaireId: Int
+        questionnaireId: Int,
     ): Single<Boolean> {
         val unsyncedAnswersObservable =
             questionnaireDao.getAllAnswers(accountId, synced = false).flatMap { localAnswers ->
@@ -106,7 +106,7 @@ class SmartConsoPresencesRepositoryImp(
         val answersSyncedResponseObservable = unsyncedAnswersObservable.flatMap { list ->
             smartConsoPrefrencesApi.sendSmartConsoPreferences(
                 accountId,
-                SmartConsoPreferencesQuestionnaireAnsweredJson(questionnaireId, list)
+                SmartConsoPreferencesQuestionnaireAnsweredJson(questionnaireId, list),
             )
                 .map { it.toDomaine() }
         }
@@ -122,7 +122,7 @@ class SmartConsoPresencesRepositoryImp(
     override fun sendSmartConsoPreferencesResponse(
         accountId: String,
         questionnaireId: Int,
-        questionnaireAnsweredValue: List<SmartConsoPreferencesAnsweredValue>
+        questionnaireAnsweredValue: List<SmartConsoPreferencesAnsweredValue>,
     ): Single<SmartConsoPreferences> {
         return questionnaireDao.getAllAnswers(accountId, synced = false).flatMap { localAnsewers ->
             if (questionnaireAnsweredValue.isNotEmpty()) {
@@ -131,27 +131,32 @@ class SmartConsoPresencesRepositoryImp(
                 answers.addAll(questionnaireAnsweredValue.map { it.toJson() })
                 answers.addAll(
                     localAnsewers.filterNot { it.questionId in questionnaireAnsweredValue.map { it.questionId } }
-                        .filter { !it.synced }.map { it.toJson() }
+                        .filter { !it.synced }.map { it.toJson() },
                 )
                 Single.just(answers)
             } else {
                 Single.just(localAnsewers.map { it.toJson() })
             }
         }.flatMap { list ->
-            return@flatMap if (list.isEmpty()) Single.error(Throwable("EMPTY List"))
-            else smartConsoPrefrencesApi.sendSmartConsoPreferences(
-                accountId,
-                SmartConsoPreferencesQuestionnaireAnsweredJson(questionnaireId, list)
-            )
-                .map { it.toDomaine() }
+            return@flatMap if (list.isEmpty()) {
+                Single.error(Throwable("EMPTY List"))
+            } else {
+                smartConsoPrefrencesApi.sendSmartConsoPreferences(
+                    accountId,
+                    SmartConsoPreferencesQuestionnaireAnsweredJson(questionnaireId, list),
+                )
+                    .map { it.toDomaine() }
+            }
         }
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .doOnError {
-                if (it is BadRequestException) exceptionReporter.reportException(
-                    it,
-                    "error 400 smartconso questionnaire"
-                )
+                if (it is BadRequestException) {
+                    exceptionReporter.reportException(
+                        it,
+                        "error 400 smartconso questionnaire",
+                    )
+                }
                 insertAnswersInDb(false, questionnaireAnsweredValue, accountId)
             }
             .doAfterSuccess { remotePreferences ->
@@ -191,14 +196,13 @@ class SmartConsoPresencesRepositoryImp(
     fun insertAnswersInDb(
         synced: Boolean,
         items: List<SmartConsoPreferencesAnsweredValue>,
-        accountId: String
+        accountId: String,
     ) {
-
         val arrayItem =
             Array<SmartConsoPreferencesQuestionnaireAnsweredEvent>(items.size) { index ->
                 items[index].toEntityDb(
                     accountId,
-                    synced = synced
+                    synced = synced,
                 )
             }
         questionnaireDao.insertAnswers(*arrayItem)

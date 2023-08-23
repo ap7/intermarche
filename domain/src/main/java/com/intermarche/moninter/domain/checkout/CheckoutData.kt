@@ -45,7 +45,7 @@ data class CheckoutData(
     // TODO: looks unused ?
     var pickedShippingAddress: UserAddress? = null,
     var orderRecap: OrderData? = null,
-    val isItmOnly: Boolean = deliveries.mkpDeliveries?.isEmpty() ?: false
+    val isItmOnly: Boolean = deliveries.mkpDeliveries?.isEmpty() ?: false,
 ) : Parcelable {
 
     fun getMethod(am: Store.AccessMode? = this.chosenAccessMode): DeliveryMethod? {
@@ -54,7 +54,7 @@ data class CheckoutData(
 
     fun getSlot(
         id: Int? = this.chosenSlotId,
-        am: Store.AccessMode? = this.chosenAccessMode
+        am: Store.AccessMode? = this.chosenAccessMode,
     ): TimeSlot? {
         return getMethod(am)
             ?.daysList?.flatMap { it.timeSlots }

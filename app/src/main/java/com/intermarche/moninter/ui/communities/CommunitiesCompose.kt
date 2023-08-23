@@ -44,7 +44,7 @@ const val COMMUNITY_CONDITIONS_MAX_LINES = 99
 @Composable
 fun CommunitiesScreen(
     viewModel: CommunitiesViewModel,
-    listenerCommunitiesAction: (action: CommunitiesAction) -> Unit
+    listenerCommunitiesAction: (action: CommunitiesAction) -> Unit,
 ) {
     val baby = viewModel.communityBaby.collectAsStateWithLifecycle()
     val family = viewModel.communityFamily.collectAsStateWithLifecycle()
@@ -54,7 +54,7 @@ fun CommunitiesScreen(
             ErrorState(
                 titleRef = R.string.error_title,
                 descRef = R.string.error_tech_message,
-                onClickPrimaryAction = { listenerCommunitiesAction.invoke(CommunitiesAction.Retry) }
+                onClickPrimaryAction = { listenerCommunitiesAction.invoke(CommunitiesAction.Retry) },
             )
         }
         is State.Loading -> {
@@ -70,20 +70,20 @@ fun CommunitiesScreen(
 fun Communities(
     baby: CommunitiesUIState,
     family: CommunitiesUIState,
-    listenerCommunitiesAction: (action: CommunitiesAction) -> Unit
+    listenerCommunitiesAction: (action: CommunitiesAction) -> Unit,
 ) {
     Box(
         modifier = Modifier
             .background(blueGrey)
             .fillMaxWidth()
-            .fillMaxHeight()
+            .fillMaxHeight(),
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .fillMaxHeight()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp)
+                .padding(horizontal = 16.dp),
         ) {
             Spacer(modifier = Modifier.height(16.dp))
             TextContentSR(labelRes = R.string.communities_explanation)
@@ -95,12 +95,12 @@ fun Communities(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { listenerCommunitiesAction.invoke(CommunitiesAction.SeeConditions) }
+                    .clickable { listenerCommunitiesAction.invoke(CommunitiesAction.SeeConditions) },
             ) {
                 TextContentSB(
                     labelRes = R.string.communities_consentment_link,
                     modifier = Modifier
-                        .padding(horizontal = 24.dp, vertical = 8.dp)
+                        .padding(horizontal = 24.dp, vertical = 8.dp),
                 )
             }
             Spacer(modifier = Modifier.height(24.dp))
@@ -109,7 +109,7 @@ fun Communities(
                     .fillMaxWidth()
                     .height(1.dp)
                     .background(grey700)
-                    .padding(16.dp)
+                    .padding(16.dp),
             )
             Spacer(modifier = Modifier.height(16.dp))
             baby.uiState.explanationID?.let {
@@ -126,32 +126,32 @@ fun Communities(
 @Composable
 fun CommunityCard(
     infos: CommunitiesUIState,
-    listener: (action: CommunitiesAction) -> Unit
+    listener: (action: CommunitiesAction) -> Unit,
 ) {
     val cardInfos = infos.uiState
     ItmCard(
         withElevation = false,
-        modifier = Modifier
+        modifier = Modifier,
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
             CommunityCardEdit(infos, listener)
             Column(
                 modifier = Modifier
-                    .fillMaxWidth()
+                    .fillMaxWidth(),
             ) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 16.dp, start = 16.dp, end = 16.dp)
+                        .padding(top = 16.dp, start = 16.dp, end = 16.dp),
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
                     ) {
                         Image(
                             painterResource(cardInfos.iconID),
                             null,
-                            modifier = Modifier.size(40.dp)
+                            modifier = Modifier.size(40.dp),
                         )
                         Spacer(modifier = Modifier.width(16.dp))
                         TextTitle2(labelRes = cardInfos.titleID)
@@ -177,7 +177,7 @@ fun CommunityCard(
                         CommunityStatus.DESINSCRIT -> {
                             CommunityClosedContent(
                                 infos,
-                                listener
+                                listener,
                             )
                         }
                         CommunityStatus.REFUSE -> {
@@ -186,7 +186,7 @@ fun CommunityCard(
                         CommunityStatus.CLOTURE -> {
                             CommunityInvalidContent(
                                 infos,
-                                listener
+                                listener,
                             )
                         }
                         else -> {
@@ -207,7 +207,7 @@ fun CommunityCardEdit(uiState: CommunitiesUIState, listener: (action: Communitie
         Box(
             contentAlignment = Alignment.TopEnd,
             modifier = Modifier
-                .fillMaxWidth()
+                .fillMaxWidth(),
         ) {
             Image(
                 painter = painterResource(id = R.drawable.ic_community_edit),
@@ -216,7 +216,7 @@ fun CommunityCardEdit(uiState: CommunitiesUIState, listener: (action: Communitie
                     .padding(16.dp)
                     .clickable {
                         listener.invoke(CommunitiesAction.Update(uiState.type))
-                    }
+                    },
             )
         }
     }
@@ -227,7 +227,7 @@ fun CommunitiesConditionsText(
     extended: Boolean,
     wording: Int,
     listenerExpand: () -> Unit,
-    listenerClick: () -> Unit
+    listenerClick: () -> Unit,
 ) {
     Box(
         modifier = Modifier
@@ -235,17 +235,20 @@ fun CommunitiesConditionsText(
             .padding(end = 16.dp)
             .clickable {
                 listenerExpand.invoke()
-            }
+            },
     ) {
-        val maxLines = if (extended) COMMUNITY_CONDITIONS_MAX_LINES
-        else COMMUNITY_CONDITIONS_MIN_LINES
+        val maxLines = if (extended) {
+            COMMUNITY_CONDITIONS_MAX_LINES
+        } else {
+            COMMUNITY_CONDITIONS_MIN_LINES
+        }
         Column {
             TextContentSR(
                 stringResource(wording),
                 maxLines = maxLines,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
-                    .padding(start = 16.dp, end = 32.dp)
+                    .padding(start = 16.dp, end = 32.dp),
             )
             if (extended) {
                 TextContentSB(
@@ -254,7 +257,7 @@ fun CommunitiesConditionsText(
                         .padding(start = 16.dp, end = 32.dp)
                         .clickable {
                             listenerClick.invoke()
-                        }
+                        },
                 )
             }
         }
@@ -267,7 +270,7 @@ fun CommunitiesConditionsText(
         Image(
             painter = painterResource(arrow),
             contentDescription = null,
-            modifier = Modifier.align(Alignment.CenterEnd)
+            modifier = Modifier.align(Alignment.CenterEnd),
         )
     }
 }

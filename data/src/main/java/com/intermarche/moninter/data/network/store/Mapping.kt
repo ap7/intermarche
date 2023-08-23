@@ -52,7 +52,7 @@ internal fun StoreJson.toStore(): Store {
                 region = it.region,
                 countryCode = it.countryCode,
                 department = it.department,
-                departmentCode = it.departmentCode
+                departmentCode = it.departmentCode,
             )
         },
         exceptionalDates = exceptionalDates,
@@ -71,11 +71,11 @@ internal fun StoreJson.toStore(): Store {
                         label = service.label,
                         description = service.description.takeUnless { it.isNullOrBlank() },
                         pictoUrl = service.pictoUrl,
-                        redirectionUrl = service.redirectionUrl.takeUnless { it.isNullOrBlank() }
+                        redirectionUrl = service.redirectionUrl.takeUnless { it.isNullOrBlank() },
                     )
-                } ?: emptyList()
+                } ?: emptyList(),
             )
-        }?.filter { it.serviceList.isNotEmpty() }?.takeIf { it.isNotEmpty() }
+        }?.filter { it.serviceList.isNotEmpty() }?.takeIf { it.isNotEmpty() },
     )
 }
 
@@ -90,7 +90,7 @@ fun StoreAutocompleteJson.toStoreAutocomplete(): StoreAutocomplete {
         storeId = storeId,
         modelLabel = modelLabel,
         tradeNameLabel = tradeNameLabel,
-        address = address.toAddressAutocomplete()
+        address = address.toAddressAutocomplete(),
     )
 }
 
@@ -106,7 +106,7 @@ fun StoreAutocompleteJson.AddressAutocompleteJson.toAddressAutocomplete(): Store
         typeAddress = typeAddress,
         source = source,
         score = score,
-        sourceGPS = sourceGPS
+        sourceGPS = sourceGPS,
     )
 }
 
@@ -129,7 +129,7 @@ private fun StoreJson.extractAddress(): Address {
         latLon = LatLon(mainAddress?.latitude ?: .0, mainAddress?.longitude ?: .0),
         postCode = mainAddress?.postCode ?: "",
         region = geoIdentity?.region ?: "",
-        townLabel = mainAddress?.townLabel ?: ""
+        townLabel = mainAddress?.townLabel ?: "",
     )
 }
 
@@ -140,10 +140,12 @@ internal fun CalendarJson.toOpeningDays(): List<OpeningDay> = openings?.flatMap 
             if (!storeOpening.startHour.isNullOrEmpty() && !storeOpening.endHour.isNullOrEmpty()) {
                 val timeSlot = TimeSlot(
                     from = storeOpening.startHour.toLocalTime(),
-                    to = storeOpening.endHour.toLocalTime()
+                    to = storeOpening.endHour.toLocalTime(),
                 )
                 Pair<DayOfWeek, TimeSlot>(DayOfWeek.of(dayOfWeek + 1), timeSlot)
-            } else null
+            } else {
+                null
+            }
         } else {
             Pair<DayOfWeek, TimeSlot?>(DayOfWeek.of(dayOfWeek + 1), null)
         }
@@ -187,7 +189,7 @@ internal fun CalendarJson.toExceptionalDates(): List<ExceptionalDate> {
 
             dateSlot = DateSlot(
                 from = startDateZoned.toLocalDate(),
-                to = endDateZoned.toLocalDate()
+                to = endDateZoned.toLocalDate(),
             )
         }
 
@@ -259,7 +261,7 @@ fun StoreNewsJson.toStoreNews(): StoreNews? {
                     ?: false,
                 highestPriority = highestPriority ?: false,
                 message = news
-                    ?: ""
+                    ?: "",
             )
         } else {
             null

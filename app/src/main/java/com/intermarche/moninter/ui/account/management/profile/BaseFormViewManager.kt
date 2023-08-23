@@ -22,19 +22,19 @@ abstract class BaseFormViewManager(
 ) : FormViewManager {
 
     private val genderView by view.bindView<MaterialAutoCompleteTextView>(
-        R.id.account_profil_gender_autocomplete
+        R.id.account_profil_gender_autocomplete,
     )
     protected val firstNameView by view.bindView<FormTextInputLayout>(
-        R.id.account_profil_textinput_firstname
+        R.id.account_profil_textinput_firstname,
     )
     protected val lastNameView by view.bindView<FormTextInputLayout>(
-        R.id.account_profil_textinput_lastname
+        R.id.account_profil_textinput_lastname,
     )
     protected val phoneView by view.bindView<FormTextInputLayout>(
-        R.id.account_profil_textinput_phone
+        R.id.account_profil_textinput_phone,
     )
     protected val cellPhoneView by view.bindView<FormTextInputLayout>(
-        R.id.account_profil_textinput_cell_phone
+        R.id.account_profil_textinput_cell_phone,
     )
     protected val nifView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_nif)
     override val submitButton by view.bindView<LoadingButton>(R.id.account_profil_save)
@@ -88,7 +88,7 @@ abstract class BaseFormViewManager(
                 Field.CompositeField(
                     Field.PhoneField(HOME, { form.country }),
                     phonesValidation,
-                    R.string.account_profile_error_field_phones
+                    R.string.account_profile_error_field_phones,
                 ).validate(value, required)
             }
             wording = form.phone
@@ -108,7 +108,7 @@ abstract class BaseFormViewManager(
                 Field.CompositeField(
                     Field.PhoneField(MOBILE, { form.country }),
                     phonesValidation,
-                    R.string.account_profile_error_field_phones
+                    R.string.account_profile_error_field_phones,
                 ).validate(value, required)
             }
             wording = form.cellPhone

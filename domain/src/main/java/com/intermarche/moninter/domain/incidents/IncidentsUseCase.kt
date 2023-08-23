@@ -19,7 +19,7 @@ class IncidentsUseCase(
     private val repository: IncidentsRepository,
     val userStoresManager: UserStoresManager,
     // FIXME to move to repo with refacto getStore
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) {
     val globalIncident: Flow<GlobalIncident?> = repository.globalIncident.map { globalIncident ->
         if (globalIncident != null) {
@@ -31,7 +31,9 @@ class IncidentsUseCase(
             } else {
                 globalIncident
             }
-        } else null
+        } else {
+            null
+        }
     }.flowOn(backgroundDispatcher)
 
     suspend fun onUserActionGlobalIncident(globalIncident: GlobalIncident) {

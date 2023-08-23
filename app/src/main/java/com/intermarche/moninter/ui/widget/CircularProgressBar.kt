@@ -17,7 +17,7 @@ class CircularProgressBar @JvmOverloads constructor(
     context: Context,
     attributeSet: AttributeSet? = null,
     defStyleAttr: Int = 0,
-    defStyleRes: Int = 0
+    defStyleRes: Int = 0,
 ) : View(context, attributeSet, defStyleAttr) {
 
     /* *********************************************
@@ -51,7 +51,7 @@ class CircularProgressBar @JvmOverloads constructor(
                 it,
                 R.styleable.CircularProgressBar,
                 defStyleAttr,
-                defStyleRes
+                defStyleRes,
             )
         }
 
@@ -113,7 +113,7 @@ class CircularProgressBar @JvmOverloads constructor(
             0 + highStroke / 2,
             0 + highStroke / 2,
             min - highStroke / 2,
-            min - highStroke / 2
+            min - highStroke / 2,
         )
     }
 

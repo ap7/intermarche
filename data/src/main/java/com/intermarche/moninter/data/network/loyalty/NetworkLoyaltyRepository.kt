@@ -19,15 +19,15 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyTosData
 import com.intermarche.moninter.domain.loyalty.LoyaltyWallet
 import io.reactivex.Single
 import io.reactivex.SingleSource
-import java.net.HttpURLConnection.HTTP_UNAVAILABLE
 import org.threeten.bp.ZonedDateTime
 import retrofit2.Response
+import java.net.HttpURLConnection.HTTP_UNAVAILABLE
 
 class NetworkLoyaltyRepository(
     private val loyaltyApi: LoyaltyApi,
     private val onlinePreferences: OnlinePreferences,
     private val gson: Gson,
-    private val cache: Cache<LoyaltyState>
+    private val cache: Cache<LoyaltyState>,
 ) : LoyaltyRepository {
 
     companion object {
@@ -38,12 +38,12 @@ class NetworkLoyaltyRepository(
         loyaltyIdentifiers: LoyaltyIdentifiers,
         dateTime: ZonedDateTime,
         forceLoad: Boolean,
-        withCacheFallBack: Boolean
+        withCacheFallBack: Boolean,
     ): Single<LoyaltyState> {
         val cacheKey = buildCacheKey(
             loyaltyIdentifiers.firstName,
             loyaltyIdentifiers.lastName,
-            cardNumber = loyaltyIdentifiers.cardNumber
+            cardNumber = loyaltyIdentifiers.cardNumber,
         )
         if (!forceLoad) {
             cache.get(cacheKey)?.let {
@@ -57,7 +57,7 @@ class NetworkLoyaltyRepository(
                 loyaltyIdentifiers.firstName,
                 loyaltyIdentifiers.lastName,
                 loyaltyIdentifiers.birthDate,
-                dateTime
+                dateTime,
             )
         }
             .flatMap { request ->
@@ -75,7 +75,7 @@ class NetworkLoyaltyRepository(
 
     private fun handleLoyaltyStateError(
         it: Throwable,
-        cacheKey: String?
+        cacheKey: String?,
     ): SingleSource<out LoyaltyState> {
         return if (it is LoyaltyException) {
             Single.error<LoyaltyState>(it)
@@ -106,7 +106,7 @@ class NetworkLoyaltyRepository(
         accountId: String,
         firstName: String?,
         lastName: String?,
-        oldCartNumber: String?
+        oldCartNumber: String?,
     ): Result<Unit> {
         return executeNoBodyApiResponse {
             loyaltyApi.detachLoyaltyCardFromProfile(accountId)
@@ -127,7 +127,7 @@ class NetworkLoyaltyRepository(
         }.map {
             LoyaltyWallet(
                 it.redirectUrl,
-                it.saveUrl
+                it.saveUrl,
             )
         }
 
@@ -141,7 +141,7 @@ class NetworkLoyaltyRepository(
     override suspend fun issueLoyaltyCard(
         accountId: String,
         cardNumber: String?,
-        tosData: List<LoyaltyTosData>
+        tosData: List<LoyaltyTosData>,
     ): Result<Unit> {
         return executeSafeApiCall {
             loyaltyApi.issueLoyaltyCard(
@@ -150,10 +150,12 @@ class NetworkLoyaltyRepository(
                     cardNumber,
                     if (tosData.isEmpty()) {
                         null
-                    } else tosData.map {
-                        it.toTosJson()
-                    }
-                )
+                    } else {
+                        tosData.map {
+                            it.toTosJson()
+                        }
+                    },
+                ),
             )
         }.mapCatching {
             it.cardNumber?.let { number ->
@@ -165,10 +167,12 @@ class NetworkLoyaltyRepository(
                 kotlin.runCatching {
                     Gson().fromJson(
                         throwable.errorBody,
-                        ErrorJson::class.java
+                        ErrorJson::class.java,
                     ).toException(true)
                 }.getOrElse { throwable }
-            } else throwable
+            } else {
+                throwable
+            }
             throw error
         }
     }

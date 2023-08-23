@@ -23,24 +23,23 @@ class MkpSellerContactUiMapperImpl @Inject constructor(private val context: Cont
                 id = id,
                 subject = topic.value,
                 lastModificationDate = DateFormatter.format(lastUpdateDate.toLocalDate()),
-                messages = messages.map { mapMessage(it) }
+                messages = messages.map { mapMessage(it) },
             )
         }
 
     private fun mapMessage(message: Message): UiMessage {
-
         val senderLabel =
             when (message.origin) {
                 Message.Origin.SHOP -> message.displayLabel
                 Message.Origin.CUSTOMER -> context.getString(
-                    R.string.order_mkp_contact_seller_message_me
+                    R.string.order_mkp_contact_seller_message_me,
                 )
             }
         return UiMessage(
             id = message.id,
             senderLabel = senderLabel,
             date = message.creationDate.toLocalDate().formatToSimpleDate(),
-            message = message.body
+            message = message.body,
         )
     }
 }

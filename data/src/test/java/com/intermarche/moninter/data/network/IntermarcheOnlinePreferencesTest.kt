@@ -40,7 +40,7 @@ class IntermarcheOnlinePreferencesTest {
         storeId = null,
         isLoyaltyPending = false,
         loyaltyCard = null,
-        nif = null
+        nif = null,
     )
 
     private fun failingStorage(): PreferencesStorage {

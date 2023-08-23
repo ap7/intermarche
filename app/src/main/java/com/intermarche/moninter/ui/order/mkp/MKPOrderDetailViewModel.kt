@@ -19,7 +19,7 @@ import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.ADD_TO_CART_FROM
+import com.intermarche.moninter.analytics.AddToCartFrom
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication.Companion.resources
 import com.intermarche.moninter.core.currency
@@ -28,8 +28,8 @@ import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
-import com.intermarche.moninter.domain.order.ORDER_STATUS
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
+import com.intermarche.moninter.domain.order.OrderStatus
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Seller
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -42,7 +42,6 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
-import java.util.Currency
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
@@ -50,12 +49,13 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
+import java.util.Currency
 
 class MKPOrderDetailViewModelFactoryBuilder(
     private val orderPlacedPagUseCase: OrderPlacedPageUseCase,
     private val localStorageDelegate: LocalStorageDelegate,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) {
     fun build(orderId: String): Factory {
         return object : Factory {
@@ -65,7 +65,7 @@ class MKPOrderDetailViewModelFactoryBuilder(
                     orderPlacedPagUseCase,
                     localStorageDelegate,
                     quantityUpdateUseCase,
-                    tagManager
+                    tagManager,
                 ) as T
             }
         }
@@ -80,7 +80,7 @@ class MKPOrderDetailViewModel(
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val tagManager: TagManager,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     private val _onEvent: MutableLiveData<TypeEventMKPOrderDetail> = MutableLiveData()
@@ -96,7 +96,7 @@ class MKPOrderDetailViewModel(
     val customerAddress = ObservableString("")
     val sellerName = ObservableString("")
     val shouldShowDeliveryFees = ObservableBoolean(false)
-    val colorBackgroundTop = ObservableInt(ORDER_STATUS.UNKNOWN.color)
+    val colorBackgroundTop = ObservableInt(OrderStatus.UNKNOWN.color)
     val dateParcelPrevision = ObservableField<ZonedDateTime>()
     val shouldShowUserName = ObservableBoolean(false)
     val shouldShowDateIndicative = ObservableBoolean(false)
@@ -120,7 +120,7 @@ class MKPOrderDetailViewModel(
     }
 
     fun getItemDecoration(context: Context) = listOf(
-        DividerItemDecoration(context, DividerItemDecoration.VERTICAL)
+        DividerItemDecoration(context, DividerItemDecoration.VERTICAL),
     )
 
     fun fetchOrderDetails(showSuccessPopup: Boolean = false) {
@@ -128,7 +128,7 @@ class MKPOrderDetailViewModel(
         viewModelScope.launch(backgroundDispatcher) {
             orderPlacedPageUseCase.getOrderMkpDetails(
                 orderId,
-                resources.getString(R.string.days)
+                resources.getString(R.string.days),
             ).onSuccess {
                 withContext(Dispatchers.Main) {
                     emptyStateViewHolder.set(null)
@@ -149,10 +149,10 @@ class MKPOrderDetailViewModel(
                             actions = listOf(
                                 ActionViewModel(
                                     actionRes = R.string.retry,
-                                    onClick = { fetchOrderDetails(showSuccessPopup) }
-                                )
-                            )
-                        )
+                                    onClick = { fetchOrderDetails(showSuccessPopup) },
+                                ),
+                            ),
+                        ),
                     )
                     Timber.e(it)
                     isLoading.set(false)
@@ -175,29 +175,29 @@ class MKPOrderDetailViewModel(
         dateParcelPrevision.set(order.toDatePrevision())
         shouldShowUserName.set(order.shippingDetails?.shippingTypeEnum != ShippingTypeEnum.RETPDV)
         shouldShowDateIndicative.set(
-            order.status.shouldShowDateIndicative() && order.isDataAvailableToShowDateIndicative()
+            order.status.shouldShowDateIndicative() && order.isDataAvailableToShowDateIndicative(),
         )
         whichIconStatus.set(order.whichIconForStatus())
         titleWhereToDeliverSection.set(order.getTitleForWhereToDeliver())
         iconForDeliveryMode.set(order.getIconForDeliveryMode())
         canCancelOrder.set(
-            order.status == ORDER_STATUS.PENDING &&
-                FeatureFlippingConfig.isMkpCancelEnabled()
+            order.status == OrderStatus.PENDING &&
+                FeatureFlippingConfig.isMkpCancelEnabled(),
         )
         canConfirmOrderReception.set(
             order.status in listOf(
-                ORDER_STATUS.DELIVERY_IN_PROGRESS,
-                ORDER_STATUS.PREPARED
-            ) && FeatureFlippingConfig.isConfirmMkpOrderEnabled()
+                OrderStatus.DELIVERY_IN_PROGRESS,
+                OrderStatus.PREPARED,
+            ) && FeatureFlippingConfig.isConfirmMkpOrderEnabled(),
         )
         canRateSeller.set(
             FeatureFlippingConfig.isRateMkpSellerEnabled() &&
                 order.sellerRating == null &&
-                order.status in listOf(ORDER_STATUS.CLOSED, ORDER_STATUS.DELIVERED)
+                order.status in listOf(OrderStatus.CLOSED, OrderStatus.DELIVERED),
         )
         listItemsBoughtMKP.clear()
         listItemsBoughtMKP.addAll(
-            order.items.map { MKPOrderItemViewHolder(it.toProduct()) }
+            order.items.map { MKPOrderItemViewHolder(it.toProduct()) },
         )
         order.shippingDetails?.urlTracking?.let { it1 -> urlTrackingForParcel.set(it1) }
         price.set(order.amount)
@@ -219,7 +219,7 @@ class MKPOrderDetailViewModel(
         order?.let {
             _onEvent.value = TypeEventMKPOrderDetail.NavigateToSellerContact(
                 it.id,
-                it.seller.id
+                it.seller.id,
             )
         }
     }
@@ -229,8 +229,8 @@ class MKPOrderDetailViewModel(
             _onEvent.value = TypeEventMKPOrderDetail.NavigateToSellerInfo(
                 Seller(
                     id = it.seller.id,
-                    name = it.seller.name
-                )
+                    name = it.seller.name,
+                ),
             )
         }
     }
@@ -270,7 +270,7 @@ class MKPOrderDetailViewModel(
                 }?.let { invoice ->
                     val response = orderPlacedPageUseCase.downloadInvoice(
                         orderId = orderDetails.id,
-                        invoiceId = invoice.id
+                        invoiceId = invoice.id,
                     )
                     response.mapCatching { input ->
                         localStorageDelegate.saveInvoiceFile(invoice.filename, input)
@@ -296,7 +296,7 @@ class MKPOrderDetailViewModel(
                 .onFailure {
                     Timber.e(it)
                     _onEvent.postValue(
-                        TypeEventMKPOrderDetail.ConfirmOrderReceptionError(it)
+                        TypeEventMKPOrderDetail.ConfirmOrderReceptionError(it),
                     )
                 }.also {
                     isConfirmOrderInProgress.set(false)
@@ -313,8 +313,8 @@ class MKPOrderDetailViewModel(
                             it.seller.id,
                             it.seller.name,
                             null,
-                            null
-                        )
+                            null,
+                        ),
                     ) to orderPlacedItem.quantity
                 }
 
@@ -324,7 +324,7 @@ class MKPOrderDetailViewModel(
                         product = product,
                         newQuantity = quantity,
                         oldQuantity = 0,
-                        from = ADD_TO_CART_FROM.HISTORIC
+                        from = AddToCartFrom.HISTORIC,
                     )
                 }
                 _onEvent.postValue(TypeEventMKPOrderDetail.ReorderSuccess)
@@ -341,7 +341,7 @@ fun getDatePrevision(txtView: TextView, creationDate: ZonedDateTime?) {
     creationDate?.let {
         txtView.text = txtView.context.getString(
             R.string.mkp_detail_delivery_time,
-            DateFormatter.formatParcelTag(it)
+            DateFormatter.formatParcelTag(it),
         )
     }
 }
@@ -356,9 +356,9 @@ fun getCartDetails(txtView: TextView, itemCount: Int, amount: Double) {
             txtView.context.resources.getQuantityString(
                 R.plurals.shopping_cart_item_count,
                 itemCount,
-                itemCount
+                itemCount,
             ),
-            PriceFormatter.format(countryLocale, currency, amount)
+            PriceFormatter.format(countryLocale, currency, amount),
         )
     }
 }
@@ -374,8 +374,8 @@ fun getDeliveryFees(txtView: TextView, price: Double?) {
                 PriceFormatter.format(
                     countryLocale,
                     currency,
-                    price
-                )
+                    price,
+                ),
             )
         }
     }
@@ -409,5 +409,5 @@ data class ProductDisplayForRecyclerViewMkp(
     val quantityIncrementCount: Int? = null,
     var status: String?,
     var totalInitialPriceLabel: Double?,
-    var totalPriceLabel: Double?
+    var totalPriceLabel: Double?,
 )

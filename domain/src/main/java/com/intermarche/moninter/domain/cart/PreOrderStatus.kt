@@ -12,5 +12,5 @@ data class PreOrderStatus(
     val totalLoyaltyBenefit: Double?,
     val totalDiscount: Double?,
     val animations: List<ShopAnimation>?,
-    val collectors: List<Collector> = emptyList()
+    val collectors: List<Collector> = emptyList(),
 ) : Parcelable

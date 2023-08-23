@@ -47,11 +47,6 @@ import com.intermarche.moninter.utils.tuple
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.concurrent.ConcurrentHashMap
-import java.util.concurrent.ConcurrentMap
-import java.util.concurrent.atomic.AtomicReference
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -59,6 +54,11 @@ import kotlinx.coroutines.rx2.await
 import kotlinx.coroutines.withContext
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.ConcurrentMap
+import java.util.concurrent.atomic.AtomicReference
 
 class LocalShoppingCartRepository(
     private val dao: LocalShoppingCartDao,
@@ -66,7 +66,7 @@ class LocalShoppingCartRepository(
     var isUserConnectedInit: Boolean,
     private val onlinePreferences: OnlinePreferences,
     private val exceptionReporter: ExceptionReporter,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ShoppingCartRepository {
     companion object {
         private const val DEFAULT_ACCEPT_SUBSTITUTION = true
@@ -130,7 +130,7 @@ class LocalShoppingCartRepository(
         if (products.isNotEmpty()) {
             val productsIds = productsSeenInExceededQuantities.map { it.product.itemId }.toSet()
             productsSeenInExceededQuantities.addAll(
-                products.filterNot { it.product.itemId in productsIds }
+                products.filterNot { it.product.itemId in productsIds },
             )
         }
     }
@@ -154,7 +154,7 @@ class LocalShoppingCartRepository(
     @Suppress("LongMethod", "CyclomaticComplexMethod")
     private fun reloadDataCompletable(
         isPersistedCart: Boolean = (isUserConnectedInit || isAnonymousCartEnabled),
-        synchronizedItems: SynchronizedItems? = null
+        synchronizedItems: SynchronizedItems? = null,
     ): Completable {
         return dao.getAllEvents()
             .subscribeOn(ItmSchedulers.computation())
@@ -180,7 +180,7 @@ class LocalShoppingCartRepository(
                                                         itemId,
                                                         Item(
                                                             product = productConverter.fromJson(
-                                                                event.productJson
+                                                                event.productJson,
                                                             ),
                                                             quantityIncrementCount = event.quantityDiff,
                                                             offerId = it.offerId,
@@ -194,9 +194,9 @@ class LocalShoppingCartRepository(
                                                             comment = "",
                                                             seller = CartSeller(
                                                                 sellerId,
-                                                                product.marketPlace?.seller?.name
-                                                            )
-                                                        )
+                                                                product.marketPlace?.seller?.name,
+                                                            ),
+                                                        ),
                                                     )
                                                 }
                                             }
@@ -214,7 +214,7 @@ class LocalShoppingCartRepository(
                                                         price = serverPrice,
                                                         isSynced = true,
                                                         comment = event.comment ?: "",
-                                                        seller = itmSeller
+                                                        seller = itmSeller,
                                                     )
                                                 } ?: Item(
                                                     product = product,
@@ -222,8 +222,8 @@ class LocalShoppingCartRepository(
                                                     acceptsSubstitution = event.acceptsSubstitution,
                                                     isSynced = true,
                                                     comment = event.comment ?: "",
-                                                    seller = itmSeller
-                                                )
+                                                    seller = itmSeller,
+                                                ),
                                             )
                                         }
                                     }
@@ -245,7 +245,7 @@ class LocalShoppingCartRepository(
                                                 ?: true,
                                             isSynced = false,
                                             comment = event.comment ?: "",
-                                            seller = itmSeller
+                                            seller = itmSeller,
                                         )
 
                                         event.itemId?.let { itemId ->
@@ -273,9 +273,9 @@ class LocalShoppingCartRepository(
                                                         isSynced = false,
                                                         seller = CartSeller(
                                                             it,
-                                                            chosenOffer.seller?.name
-                                                        )
-                                                    )
+                                                            chosenOffer.seller?.name,
+                                                        ),
+                                                    ),
                                                 )
                                             }
                                         }
@@ -291,8 +291,8 @@ class LocalShoppingCartRepository(
                                                     acceptsSubstitution = event.acceptsSubstitution,
                                                     isSynced = false,
                                                     comment = event.comment
-                                                        ?: ""
-                                                )
+                                                        ?: "",
+                                                ),
                                             )
                                         }
                                     }
@@ -307,8 +307,8 @@ class LocalShoppingCartRepository(
                                                     comment = event.comment
                                                         ?: "",
                                                     isSynced = false,
-                                                    acceptsSubstitution = event.acceptsSubstitution
-                                                )
+                                                    acceptsSubstitution = event.acceptsSubstitution,
+                                                ),
                                             )
                                         }
                                     }
@@ -329,10 +329,10 @@ class LocalShoppingCartRepository(
                                         snapshotItems,
                                         cartSubstitution,
                                         if (price < 0) 0.0 else price,
-                                        dao.detailsPanier
+                                        dao.detailsPanier,
                                     )
                                 }
-                            }
+                            },
                         )
                     }
                 } else if (!isPersistedCart) {
@@ -358,8 +358,8 @@ class LocalShoppingCartRepository(
                                                     sellerId,
                                                     itemId,
                                                     item.copy(
-                                                        offerId = item.product.marketPlace?.offerId
-                                                    )
+                                                        offerId = item.product.marketPlace?.offerId,
+                                                    ),
                                                 )
                                             }
                                         }
@@ -375,13 +375,13 @@ class LocalShoppingCartRepository(
     @SuppressLint("CheckResult")
     override fun updateCartSubstitution(
         hasUserAcceptSubstitution: Boolean,
-        onSuccess: (() -> Unit)?
+        onSuccess: (() -> Unit)?,
     ) {
         dao.insert(
             substitutionCartEvent(
                 date = System.currentTimeMillis(),
-                hasUserAcceptSubstitution
-            )
+                hasUserAcceptSubstitution,
+            ),
         )
             .subscribeOn(ItmSchedulers.computation())
             .subscribe({
@@ -396,7 +396,7 @@ class LocalShoppingCartRepository(
     override fun updateSubstitution(
         product: Product,
         substitutable: Boolean,
-        onSuccess: (() -> Unit)?
+        onSuccess: (() -> Unit)?,
     ): Item {
         val currentItem = cart[ITM_SELLER_ID]?.get(product.itemId)
         val currentCartItemQuantity = currentItem?.quantityIncrementCount ?: 0
@@ -412,8 +412,8 @@ class LocalShoppingCartRepository(
                 date = System.currentTimeMillis(),
                 itemId = product.itemId,
                 itemParentId = product.itemParentId,
-                catalog = product.toCatalogType()
-            )
+                catalog = product.toCatalogType(),
+            ),
         )
         Completable.concat(toComplete)
             .subscribeOn(ItmSchedulers.computation())
@@ -453,7 +453,7 @@ class LocalShoppingCartRepository(
                 sellerId = ITM_SELLER_ID,
                 lastQuantity = currentCartItemQuantity,
                 trackingCode = product.tracking?.getPrediggoCode(),
-                sponsorshipTag = product.partnerSponsorShipTag
+                sponsorshipTag = product.partnerSponsorShipTag,
             )
             toComplete += mergeQuantityEvent(event)
         }
@@ -473,7 +473,7 @@ class LocalShoppingCartRepository(
             units + currentCartItemQuantity,
             currentSubstitution,
             false,
-            comment = currentComment
+            comment = currentComment,
         ).let {
             it.product.itemId?.let { itemId ->
                 cart.putElement(ITM_SELLER_ID, itemId, it.copy(seller = itmSeller))
@@ -487,7 +487,7 @@ class LocalShoppingCartRepository(
         offerId: String,
         quantityDiff: Int,
         onSuccess: (() -> Unit)?,
-        isUserConnected: Boolean
+        isUserConnected: Boolean,
     ): Item {
         val chosenOffer = product.marketPlace?.offers?.firstOrNull { it.offerId == offerId }
         val currentItem = chosenOffer?.seller?.id?.takeUnless {
@@ -511,7 +511,7 @@ class LocalShoppingCartRepository(
                 catalog = product.toCatalogType(),
                 sellerId = chosenOffer?.seller?.id,
                 lastQuantity = currentCartItemQuantity,
-                sponsorshipTag = product.partnerSponsorShipTag
+                sponsorshipTag = product.partnerSponsorShipTag,
             )
             toComplete += mergeQuantityEvent(cartEvent)
         }
@@ -544,7 +544,7 @@ class LocalShoppingCartRepository(
             false,
             comment = "",
             offerId = offerId,
-            price = price
+            price = price,
         ).let {
             chosenOffer?.seller?.id?.takeUnless { chosenOffer.itemId.isNullOrBlank() }
                 ?.let { sellerId ->
@@ -554,9 +554,9 @@ class LocalShoppingCartRepository(
                         it.copy(
                             seller = CartSeller(
                                 sellerId,
-                                chosenOffer.seller?.name
-                            )
-                        )
+                                chosenOffer.seller?.name,
+                            ),
+                        ),
                     )
                 } ?: exceptionReporter.reportException(MkpMalFormedDataException(product))
             return it
@@ -571,15 +571,17 @@ class LocalShoppingCartRepository(
                     if (it.isEmpty()) {
                         // No old event => insert new one
                         dao.insert(event)
-                    } else it.lastOrNull { it.itemId == event.itemId }?.let { oldEvent ->
-                        // update old event with the new one
-                        val mergedEvent = event.copy(
-                            quantityDiff = event.quantityDiff + oldEvent.quantityDiff,
-                            lastQuantity = oldEvent.lastQuantity,
-                            id = oldEvent.id
-                        )
-                        dao.updateEvent(mergedEvent)
-                    } ?: dao.insert(event)
+                    } else {
+                        it.lastOrNull { it.itemId == event.itemId }?.let { oldEvent ->
+                            // update old event with the new one
+                            val mergedEvent = event.copy(
+                                quantityDiff = event.quantityDiff + oldEvent.quantityDiff,
+                                lastQuantity = oldEvent.lastQuantity,
+                                id = oldEvent.id,
+                            )
+                            dao.updateEvent(mergedEvent)
+                        } ?: dao.insert(event)
+                    }
                 }
         } ?: dao.insert(event)
     }
@@ -601,8 +603,8 @@ class LocalShoppingCartRepository(
                 date = System.currentTimeMillis(),
                 itemId = product.itemId,
                 itemParentId = product.itemParentId,
-                catalog = product.toCatalogType()
-            )
+                catalog = product.toCatalogType(),
+            ),
         )
         Completable.concat(toComplete)
             .subscribeOn(ItmSchedulers.computation())
@@ -639,7 +641,7 @@ class LocalShoppingCartRepository(
                 .map {
                     cart[it]?.values?.let { items ->
                         collection.addAll(
-                            items.filter { it.quantityIncrementCount != 0 }
+                            items.filter { it.quantityIncrementCount != 0 },
                         )
                     }
                 }
@@ -647,7 +649,7 @@ class LocalShoppingCartRepository(
                 ?.toCollection(collection)
             ALL -> getAllCartItems().values.map { itemsPerSeller ->
                 collection.addAll(
-                    itemsPerSeller.filter { it.quantityIncrementCount != 0 }
+                    itemsPerSeller.filter { it.quantityIncrementCount != 0 },
                 )
             }
         }
@@ -664,7 +666,7 @@ class LocalShoppingCartRepository(
                 itemsMap.put(
                     it,
                     cart[sellerId]?.values?.filter { it.quantityIncrementCount != 0 }?.toList()
-                        ?: emptyList()
+                        ?: emptyList(),
                 )
             }
         }
@@ -681,7 +683,7 @@ class LocalShoppingCartRepository(
                     quantityDiff = -item.quantityIncrementCount,
                     offerId = offerId,
                     onSuccess = onSuccess,
-                    isUserConnected = isUserConnectedInit
+                    isUserConnected = isUserConnectedInit,
                 )
             } ?: addProductToCart(item.product, -item.quantityIncrementCount, onSuccess)
         }
@@ -704,9 +706,11 @@ class LocalShoppingCartRepository(
                 },
                 acceptSubstitution = dao.substitutable,
                 price = price,
-                detailsPaniers = dao.detailsPanier
+                detailsPaniers = dao.detailsPanier,
             )
-        } else null
+        } else {
+            null
+        }
     }
 
     @SuppressLint("CheckResult")
@@ -727,7 +731,7 @@ class LocalShoppingCartRepository(
                                 },
                                 acceptSubstitution = dao.substitutable,
                                 price,
-                                dao.detailsPanier
+                                dao.detailsPanier,
                             )
                         }
                     }
@@ -743,7 +747,7 @@ class LocalShoppingCartRepository(
         validatedItems: List<CartEvent>,
         synchronizedItems: FilledSynchronizedItems,
         cartId: String?,
-        anonymousCartId: String?
+        anonymousCartId: String?,
     ): Result<Unit> = withContext(backgroundDispatcher) {
         runSuspendCatching {
             synchronizedItems.conflict?.exceededQuantities?.let(::saveExceededQuantities)
@@ -757,7 +761,7 @@ class LocalShoppingCartRepository(
                 isPersistedCart = true,
                 detailsPaniers = synchronizedItems.detailPaniers,
                 cartId = cartId,
-                isPresentAlcoholProduct = synchronizedItems.isPresentAlcoholProduct
+                isPresentAlcoholProduct = synchronizedItems.isPresentAlcoholProduct,
             ).andThen(reloadDataCompletable(true, synchronizedItems)).await()
             carts = synchronizedItems
             onChange.onNext(some(synchronizedItems))
@@ -777,7 +781,7 @@ class LocalShoppingCartRepository(
                 isPersistedCart = true,
                 detailsPaniers = null,
                 cartId = null,
-                isPresentAlcoholProduct = false
+                isPresentAlcoholProduct = false,
             ).andThen(reloadDataCompletable(false, null)).await()
             onChange.onNext(some(Empty))
         }
@@ -787,7 +791,7 @@ class LocalShoppingCartRepository(
         validatedItems: List<CartEvent>,
         synchronizedItems: SynchronizedItems,
         isPersistedCart: Boolean,
-        cartId: String?
+        cartId: String?,
     ): Single<SynchronizedItems> {
         val (newEvents, lastSnapshotDate, isSubstitutable, snapshotPrice, detailsPanier: DetailsPaniers?, isPresentAlcoholProduct) = when (synchronizedItems) {
             is Empty -> tuple(
@@ -796,7 +800,7 @@ class LocalShoppingCartRepository(
                 false,
                 null,
                 null,
-                false
+                false,
             )
             is FilledSynchronizedItems -> {
                 synchronizedItems.conflict?.exceededQuantities?.let(::saveExceededQuantities)
@@ -808,7 +812,7 @@ class LocalShoppingCartRepository(
                     synchronizedItems.acceptsSubstitution,
                     synchronizedItems.amount,
                     synchronizedItems.detailPaniers,
-                    synchronizedItems.isPresentAlcoholProduct
+                    synchronizedItems.isPresentAlcoholProduct,
                 )
             }
         }
@@ -822,7 +826,7 @@ class LocalShoppingCartRepository(
             isPersistedCart = isPersistedCart,
             detailsPaniers = detailsPanier,
             cartId = cartId,
-            isPresentAlcoholProduct = isPresentAlcoholProduct
+            isPresentAlcoholProduct = isPresentAlcoholProduct,
         ).andThen(reloadDataCompletable(isPersistedCart, synchronizedItems))
             .toSingle {
                 onChange.onNext(some(synchronizedItems))
@@ -832,15 +836,15 @@ class LocalShoppingCartRepository(
     }
 
     private fun getNewSnapshotEvents(
-        synchronizedItems: FilledSynchronizedItems
+        synchronizedItems: FilledSynchronizedItems,
     ): List<DaoCartEvent> {
         val events = mutableListOf<DaoCartEvent>()
         synchronizedItems.carts?.map {
             it.items.map { item ->
                 events.add(
                     item.toSnapshotEvent(
-                        synchronizedItems.lastSynchronizedDateTime
-                    )
+                        synchronizedItems.lastSynchronizedDateTime,
+                    ),
                 )
             }
         }
@@ -859,7 +863,7 @@ class LocalShoppingCartRepository(
         itemId = this.product.itemId,
         itemParentId = this.product.itemParentId,
         catalog = this.product.toCatalogType(),
-        sellerId = this.product.marketPlace?.seller?.id ?: ITM_SELLER_ID
+        sellerId = this.product.marketPlace?.seller?.id ?: ITM_SELLER_ID,
     )
 
     /**
@@ -938,7 +942,7 @@ private fun DaoCartEvent.toItem(marketPlace: ProductMarketPlace?) = SnapshotItem
     sellerId = sellerId,
     sellerName = marketPlace?.seller?.name ?: ITM_SELLER_NAME,
     productJson = productJson,
-    modificationDate = date.toZonedDateTime()
+    modificationDate = date.toZonedDateTime(),
 )
 
 private fun DaoCartEvent.toCartEvent() = CartEvent(
@@ -958,7 +962,7 @@ private fun DaoCartEvent.toCartEvent() = CartEvent(
     catalog = catalog,
     sellerId = sellerId,
     lastQuantity = lastQuantity,
-    sponsorshipTag = sponsorshipTag
+    sponsorshipTag = sponsorshipTag,
 )
 
 private fun DaoCartEventType.toDao(): CartEventType = when (this) {
@@ -974,10 +978,11 @@ private fun Product.toCatalogType() = if (isMarketPlace) CatalogType.MKP else Ca
 fun <A : Any, B : Any, C : Any> ConcurrentMap<A, ConcurrentMap<B, C>>.putElement(
     key1: A,
     key2: B,
-    element: C
+    element: C,
 ) {
-    if (this.containsKey(key1)) this[key1]?.set(key2, element)
-    else {
+    if (this.containsKey(key1)) {
+        this[key1]?.set(key2, element)
+    } else {
         this[key1] = ConcurrentHashMap<B, C>().apply {
             put(key2, element)
         }
@@ -987,5 +992,5 @@ fun <A : Any, B : Any, C : Any> ConcurrentMap<A, ConcurrentMap<B, C>>.putElement
 private val itmSeller = CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME)
 
 class MkpMalFormedDataException(product: Product?) : IllegalStateException(
-    "Mkp product data consistency error: $product"
+    "Mkp product data consistency error: $product",
 )

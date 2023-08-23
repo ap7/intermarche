@@ -56,10 +56,10 @@ class MappingTest {
                     isLoyaltyActive = true,
                     deliveryMethods = mapOf(
                         DRIVE24 to data.domain.drive24Option,
-                        SHIPPING to data.domain.shippingOption
-                    )
+                        SHIPPING to data.domain.shippingOption,
+                    ),
                 )
-            }
+            },
         )
     }
 
@@ -70,7 +70,7 @@ class MappingTest {
             shipping = data.json.responseShipping,
             drive24 = data.json.responseDrive24,
             drive = data.json.responseDrive24,
-            pickup = data.json.responseShipping
+            pickup = data.json.responseShipping,
         )
         val expected = deliveriesFixtures.itmDeliveryMethods!!.let {
             it.copy(
@@ -81,8 +81,8 @@ class MappingTest {
                     DRIVE24 to data.domain.drive24Option,
                     SHIPPING to data.domain.shippingOption,
                     DRIVE to data.domain.drive24Option.copy(accessMode = DRIVE),
-                    PICKUP to data.domain.shippingOption.copy(accessMode = PICKUP)
-                )
+                    PICKUP to data.domain.shippingOption.copy(accessMode = PICKUP),
+                ),
             )
         }
         // Then
@@ -106,14 +106,14 @@ class MappingTest {
             shipping = null,
             drive = null,
             drive24 = null,
-            pickup = null
+            pickup = null,
         )
         val expected = deliveriesFixtures.itmDeliveryMethods!!.let {
             it.copy(
                 cart = it.cart.copy(amount = 0.0),
                 isDiscountActive = false,
                 isLoyaltyActive = false,
-                deliveryMethods = mapOf()
+                deliveryMethods = mapOf(),
             )
         }
         // Then
@@ -185,7 +185,7 @@ class MappingTest {
             hasMobileParking = false,
             isMovingForThePlanet = false,
             shippingAddress = null,
-            pickupAddress = null
+            pickupAddress = null,
         )
         // Then
         Truth.assertThat(json.toDeliveryMethod(Store.AccessMode.DRIVE24, null)).isEqualTo(expected)
@@ -305,10 +305,10 @@ class MappingTest {
                 type = DeliveryMethod.PaymentOption.Type.PICKUP,
                 methods = listOf(
                     DeliveryMethod.PaymentOption.Method.CHECK,
-                    DeliveryMethod.PaymentOption.Method.CARD
+                    DeliveryMethod.PaymentOption.Method.CARD,
                 ),
-                acceptedPaymentCards = null
-            )
+                acceptedPaymentCards = null,
+            ),
         )
 
         // Then
@@ -382,7 +382,7 @@ class MappingTest {
             fees = 1.0,
             type = null,
             status = "DISPONIBLE",
-            freeShipping = false
+            freeShipping = false,
         )
 
         Truth.assertThat(timeSlotJson.toTimeSlot(date).status)
@@ -399,7 +399,7 @@ class MappingTest {
             fees = 1.0,
             type = null,
             status = "DISPONIBLE",
-            freeShipping = false
+            freeShipping = false,
         )
 
         Truth.assertThat(timeSlotJson.toTimeSlot(date).status)
@@ -416,7 +416,7 @@ class MappingTest {
             fees = 1.0,
             type = null,
             status = "DISPONIBLE",
-            freeShipping = false
+            freeShipping = false,
         )
 
         Truth.assertThat(timeSlotJson.toTimeSlot(date).start)
@@ -436,7 +436,7 @@ class MappingTest {
             fees = null,
             type = null,
             status = "DISPONIBLE",
-            freeShipping = null
+            freeShipping = null,
         )
         val expected = DeliveryMethod.TimeSlot(
             start = ZonedDateTime.of(LocalDate.of(2018, 1, 18), LocalTime.of(0, 0), ZONE_ID_PARIS),
@@ -447,7 +447,7 @@ class MappingTest {
             serviceProviders = emptyList(),
             type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
             status = DeliveryMethod.TimeSlot.Status.UNAVAILABLE,
-            freeShipping = false
+            freeShipping = false,
         )
         // Then
         Truth.assertThat(timeSlotJson.toTimeSlot(date)).isEqualTo(expected)
@@ -475,13 +475,13 @@ class MappingTest {
                         listOf(
                             SynchronizeCartResponseJson.ShoppingCartJson.DeliveryTypeAuthorizedVolume(
                                 deliveryType = DeliveryType.DRIVE,
-                                authorizedVolume = 60
-                            )
-                        )
-                    )
-                )
+                                authorizedVolume = 60,
+                            ),
+                        ),
+                    ),
+                ),
             ),
-            unsynchronized = null
+            unsynchronized = null,
         )
 
         // When
@@ -500,26 +500,26 @@ class MappingTest {
                     SynchronizeCartResponseJson.ShoppingCartJson.InvalidDeliveryMethod(
                         items = null,
                         authorizedPaymentTypes = listOf("EN_LIGNE"),
-                        deliveryMethod = "DRIVE"
+                        deliveryMethod = "DRIVE",
                     ),
                     SynchronizeCartResponseJson.ShoppingCartJson.InvalidDeliveryMethod(
                         items = null,
                         authorizedPaymentTypes = listOf("EN_LIGNE"),
-                        deliveryMethod = "DRIVE_24"
+                        deliveryMethod = "DRIVE_24",
                     ),
                     SynchronizeCartResponseJson.ShoppingCartJson.InvalidDeliveryMethod(
                         items = null,
                         authorizedPaymentTypes = listOf("EN_LIGNE"),
-                        deliveryMethod = "STORE_PICK_UP"
+                        deliveryMethod = "STORE_PICK_UP",
                     ),
                     SynchronizeCartResponseJson.ShoppingCartJson.InvalidDeliveryMethod(
                         items = null,
                         authorizedPaymentTypes = listOf("EN_LIGNE"),
-                        deliveryMethod = "HOME_DELIVERY"
+                        deliveryMethod = "HOME_DELIVERY",
                     ),
-                )
+                ),
             ),
-            unsynchronized = null
+            unsynchronized = null,
         )
 
         // When
@@ -530,7 +530,7 @@ class MappingTest {
 
         // Then
         val expected = DeliveryMethod.Error.AuthorizedPaymentTypes(
-            listOf(DeliveryMethod.PaymentOption.Type.ONLINE)
+            listOf(DeliveryMethod.PaymentOption.Type.ONLINE),
         )
 
         assertEquals(expected, obtainedDrive)
@@ -541,8 +541,10 @@ class MappingTest {
 
     private val product = com.intermarche.moninter.data.network.product.Data().domain.puProduct
     private val cartItem = ShoppingCart.Item(
-        product, 12, product.isSubstitutable,
-        true
+        product,
+        12,
+        product.isSubstitutable,
+        true,
     )
 
     private val dateTime = ZonedDateTime.of(
@@ -553,7 +555,7 @@ class MappingTest {
         42,
         23,
         0,
-        ZONE_ID_PARIS
+        ZONE_ID_PARIS,
     )
 
     private val expectedDateTimeStr = "2017-03-17T08:42:23+01:00"
@@ -567,7 +569,7 @@ class MappingTest {
     fun should_map_valorization_success_ff_on() {
         given(mockPref.getBoolean(FeatureFlippingConfig.getAdvantagesCartId(), false))
             .willReturn(
-                true
+                true,
             )
         // Given
         val response = StoreDeliveryJson.ShoppingCartJson(
@@ -578,13 +580,13 @@ class MappingTest {
                 totalDiscountStatus = "SUCCESS",
                 totalLoyaltyCardBenefit = 1.01,
                 totalLoyaltyCardBenefitStatus = "SUCCESS",
-                collectors = emptyList()
+                collectors = emptyList(),
             ),
             acceptsSubstitution = true,
             totalPrice = 7.43,
             animations = emptyList(),
             metaData = null,
-            detailPaniers = null
+            detailPaniers = null,
         )
         val expected = SynchronizedItems.FilledSynchronizedItems(
             lastSynchronizedDateTime = ZonedDateTime.of(
@@ -595,7 +597,7 @@ class MappingTest {
                 0,
                 53,
                 0,
-                ZoneId.of("+01:00")
+                ZoneId.of("+01:00"),
             ),
             items = ArrayList(),
             totalLoyaltyCardBenefit = 1.01,
@@ -604,7 +606,7 @@ class MappingTest {
             amount = 7.43,
             itemsCount = 0,
             animations = emptyList(),
-            lotProductsList = emptyList()
+            lotProductsList = emptyList(),
         )
         // When
         val synchronizedItems = response.toSynchronizedItems()
@@ -616,7 +618,7 @@ class MappingTest {
     fun should_map_valorization_success_ff_off() {
         given(mockPref.getBoolean(FeatureFlippingConfig.getAdvantagesCartId(), false))
             .willReturn(
-                false
+                false,
             )
         // Given
         val response = StoreDeliveryJson.ShoppingCartJson(
@@ -627,13 +629,13 @@ class MappingTest {
                 totalDiscountStatus = "SUCCESS",
                 totalLoyaltyCardBenefit = 1.01,
                 totalLoyaltyCardBenefitStatus = "SUCCESS",
-                collectors = emptyList()
+                collectors = emptyList(),
             ),
             acceptsSubstitution = true,
             totalPrice = 7.43,
             animations = emptyList(),
             metaData = null,
-            detailPaniers = null
+            detailPaniers = null,
         )
         val expected = SynchronizedItems.FilledSynchronizedItems(
             lastSynchronizedDateTime = ZonedDateTime.of(
@@ -644,7 +646,7 @@ class MappingTest {
                 0,
                 53,
                 0,
-                ZoneId.of("+01:00")
+                ZoneId.of("+01:00"),
             ),
             items = ArrayList(),
             totalLoyaltyCardBenefit = 1.01,
@@ -653,7 +655,7 @@ class MappingTest {
             amount = 7.43,
             itemsCount = 0,
             animations = emptyList(),
-            lotProductsList = emptyList()
+            lotProductsList = emptyList(),
         )
         // When
         val synchronizedItems = response.toSynchronizedItems()
@@ -667,14 +669,14 @@ class MappingTest {
         val response = StoreDeliveryJson.ShoppingCartJson(
             lastSynchronizedDate = "2017-08-31T15:00:53+01:00".toDate(),
             products = listOf(
-                com.intermarche.moninter.data.network.cart.Data.Json().responseCartItem1.copy(price = 12.5)
+                com.intermarche.moninter.data.network.cart.Data.Json().responseCartItem1.copy(price = 12.5),
             ),
             valorization = null,
             acceptsSubstitution = true,
             totalPrice = 7.43,
             animations = emptyList(),
             metaData = null,
-            detailPaniers = null
+            detailPaniers = null,
         )
 
         // When
@@ -694,14 +696,14 @@ class MappingTest {
             products = listOf(
                 com.intermarche.moninter.data.network.cart.Data.Json().responseCartItem1.let {
                     it.copy(price = null, product = it.product.copy(price = 3.6), quantity = 2)
-                }
+                },
             ),
             valorization = null,
             acceptsSubstitution = true,
             totalPrice = 7.19,
             animations = emptyList(),
             metaData = null,
-            detailPaniers = null
+            detailPaniers = null,
         )
 
         // When
@@ -723,13 +725,14 @@ class MappingTest {
                 totalDiscount = 2.02,
                 totalDiscountStatus = "FAIL",
                 totalLoyaltyCardBenefit = 1.01,
-                totalLoyaltyCardBenefitStatus = "FAIL", collectors = emptyList()
+                totalLoyaltyCardBenefitStatus = "FAIL",
+                collectors = emptyList(),
             ),
             acceptsSubstitution = true,
             totalPrice = 7.43,
             animations = null,
             metaData = null,
-            detailPaniers = null
+            detailPaniers = null,
         )
         val expected = SynchronizedItems.FilledSynchronizedItems(
             lastSynchronizedDateTime = ZonedDateTime.of(
@@ -740,7 +743,7 @@ class MappingTest {
                 0,
                 53,
                 0,
-                ZoneId.of("+01:00")
+                ZoneId.of("+01:00"),
             ),
             items = ArrayList(),
             totalLoyaltyCardBenefit = null,
@@ -749,7 +752,7 @@ class MappingTest {
             amount = 7.43,
             itemsCount = 0,
             animations = null,
-            lotProductsList = emptyList()
+            lotProductsList = emptyList(),
         )
         // When
         val synchronizedItems = response.toSynchronizedItems()

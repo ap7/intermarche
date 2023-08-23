@@ -6,8 +6,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.startup.Initializer
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.UniqueIdGenerator
-import javax.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class UniqueIdGeneratorInitializer : Initializer<Unit> {
     @Inject

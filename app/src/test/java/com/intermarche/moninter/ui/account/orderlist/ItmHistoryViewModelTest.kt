@@ -23,7 +23,6 @@ import com.intermarche.moninter.ui.order.Data
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
-import java.util.Calendar
 import kotlinx.coroutines.test.TestCoroutineDispatcher
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -38,6 +37,7 @@ import org.mockito.Mockito
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.util.Calendar
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -96,8 +96,8 @@ class ItmHistoryViewModelTest {
             viewModel.createOrdersSections(
                 Pair(
                     listOf(orderItmData, orderItmData, orderItmData, orderItmData),
-                    listOf(orderItmData, orderItmData, orderItmData)
-                )
+                    listOf(orderItmData, orderItmData, orderItmData),
+                ),
             )
 
         // Then
@@ -121,8 +121,8 @@ class ItmHistoryViewModelTest {
             viewModel.createOrdersSections(
                 Pair(
                     listOf(orderItmData, orderItmData, orderItmData, orderItmData),
-                    emptyList()
-                )
+                    emptyList(),
+                ),
             )
 
         // Then
@@ -146,7 +146,7 @@ class ItmHistoryViewModelTest {
                     emptyList(),
                     listOf(orderItmData, orderItmData),
 
-                )
+                ),
             )
 
         // Then
@@ -286,7 +286,7 @@ class ItmHistoryViewModelTest {
         // When
         viewModel.itmOrdersLoaded(
             emptyList(),
-            ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters.LAST_THREE_MONTHS
+            ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters.LAST_THREE_MONTHS,
         )
 
         // Then
@@ -294,8 +294,8 @@ class ItmHistoryViewModelTest {
             viewModel.ordersHistory.value.emptyStateWording,
             stringRes(
                 R.string.account_orders_no_history_main_text_months,
-                ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters.LAST_THREE_MONTHS.value
-            )
+                ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters.LAST_THREE_MONTHS.value,
+            ),
         )
     }
 
@@ -308,7 +308,7 @@ class ItmHistoryViewModelTest {
         // When
         viewModel.itmOrdersLoaded(
             emptyList(),
-            ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters.LAST_YEAR
+            ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters.LAST_YEAR,
         )
 
         // Then
@@ -316,8 +316,8 @@ class ItmHistoryViewModelTest {
             viewModel.ordersHistory.value.emptyStateWording,
             stringRes(
                 R.string.account_orders_no_history_main_text_years,
-                ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters.LAST_YEAR.value
-            )
+                ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters.LAST_YEAR.value,
+            ),
         )
     }
 
@@ -330,7 +330,7 @@ class ItmHistoryViewModelTest {
         // When
         viewModel.itmOrdersLoaded(
             listOf(order),
-            ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters.LAST_YEAR
+            ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters.LAST_YEAR,
         )
 
         // Then

@@ -24,7 +24,7 @@ class TensionCartViewModel(
     private val viewModelScope: CoroutineScope,
     private val consentManager: ConsentManager,
     private val tagManager: TagManager,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) {
     private val _state = MutableStateFlow<BannerWithProductsUiState?>(null)
     val state: StateFlow<BannerWithProductsUiState?> = _state
@@ -37,7 +37,7 @@ class TensionCartViewModel(
 
         val oldJob = job
         job = viewModelScope.launch(backgroundDispatcher) {
-            tensionCartUseCase.updateBanner(carts, consentManager.checkVendor(Vendors.Lucky_cart))
+            tensionCartUseCase.updateBanner(carts, consentManager.checkVendor(Vendors.LUCKY_CART))
                 .onFailure { throwable ->
                     Timber.e(throwable)
                     when {
@@ -67,7 +67,7 @@ class TensionCartViewModel(
                                     isConnected = banner.isUserConnected,
                                     cartRendering = CellProductCartRendering.CART,
                                 )
-                            }
+                            },
                         )
                     }
                 }
@@ -77,7 +77,7 @@ class TensionCartViewModel(
     fun onItemsPrinted() {
         viewModelScope.launch(Dispatchers.IO) {
             tagManager.tagEcommerceLuckyCartProductImpression(
-                items = state.value?.items?.map { it.item } ?: emptyList()
+                items = state.value?.items?.map { it.item } ?: emptyList(),
             )
         }
     }

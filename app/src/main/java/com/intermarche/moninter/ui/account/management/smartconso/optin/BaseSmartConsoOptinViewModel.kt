@@ -27,7 +27,7 @@ abstract class BaseSmartConsoOptinViewModel(
     val userProfile: UserProfile,
     val onlinePreferences: OnlinePreferences,
     val updateAccountInformationsUseCase: UpdateAccountInformationsUseCase,
-    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : BaseBetaSmartConsoViewModel() {
     val loading: ObservableBoolean = ObservableBoolean(false)
     val compositeDisposable = CompositeDisposable()

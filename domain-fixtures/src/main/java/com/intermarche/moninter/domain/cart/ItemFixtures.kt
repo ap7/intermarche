@@ -13,5 +13,5 @@ val itemFixture = ShoppingCart.Item(
 )
 
 fun ShoppingCart.Item.productFixture(product: Product) = copy(
-    product = product
+    product = product,
 )

@@ -50,14 +50,14 @@ class SignUpModule {
         countries: List<Country>,
         genders: List<Gender>,
         tagManager: TagManager,
-        keyEnvConfig: KeyEnvConfig
+        keyEnvConfig: KeyEnvConfig,
     ): SignUpViewModel {
         val form =
             FullFormModel(
                 defaultCountryCode = defaultCountry.code,
                 countries = countries,
                 genders = genders,
-                tagManager = tagManager
+                tagManager = tagManager,
             )
         return SignUpViewModel(
             accountService, storesManager, form, emailActivationService,
@@ -66,7 +66,7 @@ class SignUpModule {
             createLoyaltyCardUseCase = loyaltyCardUseCase,
             cartsSyncerUseCase = cartsSyncerUseCase,
             tagManager = tagManager,
-            captchaKey = keyEnvConfig.recaptchaEnterpriseKey
+            captchaKey = keyEnvConfig.recaptchaEnterpriseKey,
         )
     }
 
@@ -84,14 +84,14 @@ class SignUpModule {
         storesManager: UserStoresManager,
         genders: List<Gender>,
         tagManager: TagManager,
-        loyaltyRepository: LoyaltyRepository
+        loyaltyRepository: LoyaltyRepository,
     ): LoyaltyFlowViewModel {
         val form =
             FullFormModel(
                 defaultCountryCode = defaultCountry.code,
                 countries = countries,
                 genders = genders,
-                tagManager = tagManager
+                tagManager = tagManager,
             )
         return LoyaltyFlowViewModel(
             accountService,
@@ -102,7 +102,7 @@ class SignUpModule {
             urlEnvConfig,
             form,
             storesManager,
-            loyaltyRepository
+            loyaltyRepository,
         )
     }
 
@@ -111,7 +111,7 @@ class SignUpModule {
     fun provideAccountProfileViewModelFactory(
         updateProfileInteractor: UpdateProfileInteractor,
         userProfile: UserProfile,
-        genders: List<Gender>
+        genders: List<Gender>,
     ): AccountProfileViewModelFactory =
         AccountProfileViewModelFactory(updateProfileInteractor, userProfile, genders)
 
@@ -119,7 +119,7 @@ class SignUpModule {
     @Provides
     fun provideAccountAddressesViewModelFactory(
         addressesRepository: UserAddressesRepository,
-        onlinePreferences: OnlinePreferences
+        onlinePreferences: OnlinePreferences,
     ): AccountAddressesViewModelFactory =
         AccountAddressesViewModelFactory(addressesRepository, onlinePreferences)
 
@@ -127,7 +127,7 @@ class SignUpModule {
     @Provides
     fun provideAccountChangePasswordViewModelFactory(
         userProfile: UserProfile,
-        accountIdentityUseCases: AccountIdentityUseCases
+        accountIdentityUseCases: AccountIdentityUseCases,
     ): AccountChangePasswordViewModelFactory =
         AccountChangePasswordViewModelFactory(userProfile, accountIdentityUseCases)
 
@@ -138,35 +138,33 @@ class SignUpModule {
         userProfile: UserProfile,
         countries: List<Country>,
         genders: List<Gender>,
-        tagManager: TagManager
+        tagManager: TagManager,
     ): AccountCompletionViewModel {
         val form =
             FullFormModel(
                 defaultCountryCode = defaultCountry.code,
                 countries = countries,
                 genders = genders,
-                tagManager = tagManager
+                tagManager = tagManager,
             )
         return AccountCompletionViewModel(
             updateAccountInformationsUseCase,
             userProfile,
-            form
+            form,
         )
     }
 
     @Provides
     fun provideAccountCredentialInfosViewModelFactory(
         userProfile: UserProfile,
-        accountIdentityUseCases: AccountIdentityUseCases
-    ):
-        AccountCredentialInfosViewModelFactory =
+        accountIdentityUseCases: AccountIdentityUseCases,
+    ): AccountCredentialInfosViewModelFactory =
         AccountCredentialInfosViewModelFactory(
             userProfile,
-            accountIdentityUseCases
+            accountIdentityUseCases,
         )
 
     @Provides
-    fun provideAccountChangeMailViewModelFactory(accountIdentityUseCases: AccountIdentityUseCases):
-        AccountChangeMailViewModelFactory =
+    fun provideAccountChangeMailViewModelFactory(accountIdentityUseCases: AccountIdentityUseCases): AccountChangeMailViewModelFactory =
         AccountChangeMailViewModelFactory(accountIdentityUseCases)
 }

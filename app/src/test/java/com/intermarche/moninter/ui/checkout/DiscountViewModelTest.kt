@@ -14,10 +14,8 @@ import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.payment.DiscountViewModel
-import com.intermarche.moninter.ui.discount.Data as benefitData
 import com.intermarche.moninter.utils.given
 import io.reactivex.Single
-import java.util.Locale
 import org.junit.Assert
 import org.junit.Before
 import org.junit.Test
@@ -29,6 +27,8 @@ import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.util.Locale
+import com.intermarche.moninter.ui.discount.Data as benefitData
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -142,8 +142,8 @@ class DiscountViewModelTest {
             benefits.discountBenefit.copy(discountAmount = 7.29, isImmediate = true)
         given(reductionsUseCase.validateDiscount(code)).willReturn(
             Single.just(
-                validImmediateDiscount
-            )
+                validImmediateDiscount,
+            ),
         )
 
         // When
@@ -163,12 +163,12 @@ class DiscountViewModelTest {
         val validImmediateDiscount = benefits.discountBenefit.copy(
             discountAmount = 10.0,
             isImmediate = true,
-            type = PERCENTAGE
+            type = PERCENTAGE,
         )
         given(reductionsUseCase.validateDiscount(code)).willReturn(
             Single.just(
-                validImmediateDiscount
-            )
+                validImmediateDiscount,
+            ),
         )
 
         // When
@@ -189,8 +189,8 @@ class DiscountViewModelTest {
             benefits.discountBenefit.copy(discountAmount = 7.29, isImmediate = false)
         given(reductionsUseCase.validateDiscount(code)).willReturn(
             Single.just(
-                validNotImmediateDiscount
-            )
+                validNotImmediateDiscount,
+            ),
         )
 
         // When
@@ -211,8 +211,8 @@ class DiscountViewModelTest {
         val code = "benefitCode"
         given(reductionsUseCase.validateDiscount(code)).willReturn(
             Single.error(
-                InvalidBenefitCodeException("expiré", "code expiré")
-            )
+                InvalidBenefitCodeException("expiré", "code expiré"),
+            ),
         )
 
         // When

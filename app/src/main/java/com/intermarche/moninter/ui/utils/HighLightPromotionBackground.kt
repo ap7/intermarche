@@ -13,9 +13,9 @@ fun Modifier.highLightPromotionBackground(color: androidx.compose.ui.graphics.Co
                 drawRect(
                     color = color,
                     topLeft = Offset(0F, size.height / 2),
-                    size = Size(size.width, size.height / 2)
+                    size = Size(size.width, size.height / 2),
                 )
-            }
+            },
         )
     }
 }

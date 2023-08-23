@@ -47,7 +47,7 @@ class InstantGameViewModel(
     loyaltyChoicesDelegate: LoyaltyCardChoicesDelegate = LoyaltyCardChoicesDelegateImpl(),
     instantGameDelegate: InstantGameCardDelegate = InstantGameCardDelegateImpl(),
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel(),
     LoyaltyCardChoicesDelegate by loyaltyChoicesDelegate,
     InstantGameCardDelegate by instantGameDelegate {
@@ -77,7 +77,7 @@ class InstantGameViewModel(
             _instantGameUiState.update {
                 it.copy(
                     hasCard = hasCard,
-                    type = if (hasCard) InstantGameType.CARD else InstantGameType.INPUT
+                    type = if (hasCard) InstantGameType.CARD else InstantGameType.INPUT,
                 )
             }
             if (hasCard) {
@@ -90,7 +90,7 @@ class InstantGameViewModel(
                 _instantGameUiState.update {
                     it.copy(
                         cardCreationValid = isLoyaltyChoicesValid(),
-                        hideRewardCard = getSelectedChoice() != null
+                        hideRewardCard = getSelectedChoice() != null,
                     )
                 }
             }
@@ -114,7 +114,7 @@ class InstantGameViewModel(
                         endDate = gameCampaign.offerEndDate,
                         branded = gameCampaign.brandedCampaign,
                         loading = false,
-                        error = false
+                        error = false,
                     )
                 }
             }
@@ -129,8 +129,8 @@ class InstantGameViewModel(
                 it.copy(
                     receiptInfos = InstantGameInputInfos(
                         value,
-                        if (value.length == RECEIPT_LENGTH) InstantGameInputError.NONE else InstantGameInputError.SIZE
-                    )
+                        if (value.length == RECEIPT_LENGTH) InstantGameInputError.NONE else InstantGameInputError.SIZE,
+                    ),
                 )
             }
         }
@@ -147,13 +147,13 @@ class InstantGameViewModel(
                 _instantGameUiState.update {
                     it.copy(
                         receiptInfos = it.receiptInfos.copy(inputError = InstantGameInputError.API),
-                        playLoading = false
+                        playLoading = false,
                     )
                 }
                 sessionRes.exceptionOrNull()?.let {
                     CrashlyticsExceptionReporter.reportNotFatalException(
                         it,
-                        "${this::class.java.simpleName}.sendReceiptNumber()"
+                        "${this::class.java.simpleName}.sendReceiptNumber()",
                     )
                 }
             }
@@ -171,7 +171,7 @@ class InstantGameViewModel(
                         updateSessions(gameSessions)
                         if (gameSessions.isEmpty() && firstFetch) {
                             tagManager.tagScreenView(
-                                SCREEN_INSTANT_GAME_PLAY_CARD_NO_SESSIONS
+                                SCREEN_INSTANT_GAME_PLAY_CARD_NO_SESSIONS,
                             )
                         }
                     }
@@ -179,13 +179,13 @@ class InstantGameViewModel(
                     _instantGameUiState.update {
                         it.copy(
                             playError = true,
-                            playLoading = false
+                            playLoading = false,
                         )
                     }
                     sessionRes.exceptionOrNull()?.let {
                         CrashlyticsExceptionReporter.reportNotFatalException(
                             it,
-                            "${this::class.java.simpleName}.fetchSessionsFromCard()"
+                            "${this::class.java.simpleName}.fetchSessionsFromCard()",
                         )
                     }
                 }
@@ -202,7 +202,7 @@ class InstantGameViewModel(
                     _instantGameUiState.update {
                         it.copy(
                             receiptInfos = InstantGameInputInfos(),
-                            playLoading = false
+                            playLoading = false,
                         )
                     }
                     currentSession = it
@@ -212,13 +212,13 @@ class InstantGameViewModel(
                 _instantGameUiState.update {
                     it.copy(
                         playError = true,
-                        playLoading = false
+                        playLoading = false,
                     )
                 }
                 playRes.exceptionOrNull()?.let {
                     CrashlyticsExceptionReporter.reportNotFatalException(
                         it,
-                        "${this::class.java.simpleName}.playSession()"
+                        "${this::class.java.simpleName}.playSession()",
                     )
                 }
             }
@@ -230,8 +230,11 @@ class InstantGameViewModel(
             currentSession?.let { result ->
                 _instantGameUiState.update {
                     tagManager.tagContext.updateGameResultStatus(
-                        if (result.winner)
-                            SCREEN_INSTANT_GAME_WIN else SCREEN_INSTANT_GAME_LOSE
+                        if (result.winner) {
+                            SCREEN_INSTANT_GAME_WIN
+                        } else {
+                            SCREEN_INSTANT_GAME_LOSE
+                        },
                     )
                     if (it.hasCard) {
                         if (getGameCardState().value.gameSessions.isNotEmpty()) {
@@ -245,7 +248,7 @@ class InstantGameViewModel(
                     it.copy(
                         winnerStatus = result.winner,
                         type = InstantGameType.REWARD,
-                        backHandlerEnabled = true
+                        backHandlerEnabled = true,
                     )
                 }
                 fetchSessionsFromCard(false)
@@ -258,7 +261,7 @@ class InstantGameViewModel(
             _instantGameUiState.update {
                 InstantGameUiState(
                     it.hasCard,
-                    type = if (it.hasCard) InstantGameType.CARD else InstantGameType.INPUT
+                    type = if (it.hasCard) InstantGameType.CARD else InstantGameType.INPUT,
                 )
             }
             currentSession = null
@@ -272,7 +275,7 @@ class InstantGameViewModel(
                     _instantGameUiState.update { it.copy(cardCreationValid = false) }
                     loyaltyUseCase.attachLoyaltyCard(
                         cardNumber = choice.cardNumber ?: "",
-                        loyaltyTosData = tos?.let { listOf(it) } ?: emptyList()
+                        loyaltyTosData = tos?.let { listOf(it) } ?: emptyList(),
                     ).onSuccess { cardCreated() }.onFailure {
                         _instantGameUiState.update { it.copy(cardCreationValid = true) }
                         _singleMsgEvent.emit(R.string.error_operation_failed)
@@ -304,7 +307,7 @@ class InstantGameViewModel(
                 it.copy(
                     type = InstantGameType.CARD_CREATED,
                     hasCard = true,
-                    hideRewardCard = false
+                    hideRewardCard = false,
                 )
             }
         }
@@ -323,7 +326,7 @@ class InstantGameViewModelFactory(
     val useCase: GamesUseCase,
     private val advantagesUseCase: AccountAdvantagesUseCase,
     private val loyaltyUseCase: CreateLoyaltyCardUseCase,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
 ) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {

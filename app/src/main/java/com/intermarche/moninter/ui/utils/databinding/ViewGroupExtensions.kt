@@ -16,13 +16,16 @@ import com.intermarche.moninter.utils.forEachChild
 fun autobindViewModels(
     viewGroup: ViewGroup,
     contentModels: List<AutobindedViewModel>?,
-    itemClickListener: OnItemClickListener<AutobindedViewModel>?
+    itemClickListener: OnItemClickListener<AutobindedViewModel>?,
 ) {
     viewGroup.apply {
         removeAllViews()
         contentModels?.forEach { model ->
             val bindings = DataBindingUtil.inflate<ViewDataBinding>(
-                LayoutInflater.from(context), model.layout, this, false
+                LayoutInflater.from(context),
+                model.layout,
+                this,
+                false,
             )
             bindings.setVariable(model.variable, model)
             itemClickListener?.let { itemClickListener ->

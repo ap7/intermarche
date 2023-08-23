@@ -15,6 +15,9 @@ import com.intermarche.moninter.domain.UnavailableServiceException
 import com.intermarche.moninter.domain.UnexpectedException
 import com.intermarche.moninter.domain.UnexpectedHttpException
 import com.intermarche.moninter.domain.utils.buildGson
+import org.json.JSONException
+import org.json.JSONObject
+import retrofit2.HttpException
 import java.net.ConnectException
 import java.net.HttpURLConnection.HTTP_BAD_GATEWAY
 import java.net.HttpURLConnection.HTTP_BAD_REQUEST
@@ -27,9 +30,6 @@ import java.net.HttpURLConnection.HTTP_UNAUTHORIZED
 import java.net.HttpURLConnection.HTTP_UNAVAILABLE
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
-import org.json.JSONException
-import org.json.JSONObject
-import retrofit2.HttpException
 
 object GlobalNetworkErrorMapper {
 
@@ -46,36 +46,36 @@ object GlobalNetworkErrorMapper {
         val errorCode = getErrorCode(errorBody)
         return when (t.code()) {
             HTTP_INTERNAL_ERROR -> BusinessException(
-                formatErrorCode(t.code(), errorCode, traceId)
+                formatErrorCode(t.code(), errorCode, traceId),
             )
             HTTP_BAD_REQUEST -> BadRequestException(
                 errorBody,
                 t,
                 formatErrorCode(t.code(), errorCode, traceId),
                 errorCode,
-                traceId
+                traceId,
             )
             HTTP_UNAUTHORIZED, HTTP_FORBIDDEN -> UnauthorizedException(
                 errorBody,
                 t,
-                formatErrorCode(t.code(), errorCode, traceId)
+                formatErrorCode(t.code(), errorCode, traceId),
             )
             HTTP_NOT_FOUND -> ServiceNotFoundException(
                 errorCode,
                 errorBody,
                 t,
-                formatErrorCode(t.code(), errorCode, traceId)
+                formatErrorCode(t.code(), errorCode, traceId),
             )
             HTTP_CONFLICT -> handleConflictError(errorBody, t, errorCode, traceId)
             HTTP_UNAVAILABLE, HTTP_GATEWAY_TIMEOUT, HTTP_BAD_GATEWAY -> UnavailableServiceException(
                 errorBody,
                 t,
-                formatErrorCode(t.code(), errorCode, traceId)
+                formatErrorCode(t.code(), errorCode, traceId),
             )
             else -> UnexpectedHttpException(
                 errorBody,
                 t,
-                formatErrorCode(t.code(), errorCode, traceId)
+                formatErrorCode(t.code(), errorCode, traceId),
             )
         }
     }
@@ -84,21 +84,21 @@ object GlobalNetworkErrorMapper {
         errorBody: String?,
         t: HttpException,
         errorCode: String?,
-        traceId: String?
+        traceId: String?,
     ): Throwable = runCatching {
         val error = buildGson().fromJson(errorBody, ErrorJson::class.java)
         error?.errors?.firstOrNull { it.code == ConflictNameSoppingListException.CODE }
             ?.let {
                 ConflictNameSoppingListException(
                     it.message?.getErrorTextValues()
-                        ?.get(ConflictNameSoppingListException.NAME_SHOPPING_LIST_KEY)
+                        ?.get(ConflictNameSoppingListException.NAME_SHOPPING_LIST_KEY),
                 )
             } ?: throw t
     }.getOrElse {
         CommonConflictFoundException(
             errorBody,
             t,
-            formatErrorCode(t.code(), errorCode, traceId)
+            formatErrorCode(t.code(), errorCode, traceId),
         )
     }
 

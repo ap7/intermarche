@@ -39,7 +39,8 @@ enum class OrderErrorCode {
     REFUSED_PAYMENT,
     ONLINE_PAYMENT_NOT_RECOMMENDED,
     EXCEPTIONAL_PAYMENT_RECOMMENDED,
-    UNEXPECTED;
+    UNEXPECTED,
+    ;
 
     @Suppress("CyclomaticComplexMethod")
     fun toSupportCode() = when (this) {
@@ -120,18 +121,18 @@ class OrderExceptionalPaymentRecommended(throwable: BadRequestException) :
 
 class MaxAmountExceededException(
     throwable: BadRequestException,
-    val maxAmount: Double
+    val maxAmount: Double,
 ) : OrderBadRequestException(throwable) {
     companion object {
         fun create(
             throwable: BadRequestException,
-            errorMessage: String?
+            errorMessage: String?,
         ): OrderBadRequestException {
             val errorTextValues = errorMessage?.let { getErrorTextValues(it) }
             return errorTextValues?.get("maxAmount")?.toDoubleOrNull()?.let {
                 MaxAmountExceededException(
                     throwable = throwable,
-                    maxAmount = it
+                    maxAmount = it,
                 )
             } ?: OrderBadRequestException(throwable)
         }
@@ -140,19 +141,19 @@ class MaxAmountExceededException(
 
 class MinAmountNotReachedException(
     throwable: BadRequestException,
-    val minAmount: Double
+    val minAmount: Double,
 ) :
     OrderBadRequestException(throwable) {
     companion object {
         fun create(
             throwable: BadRequestException,
-            errorMessage: String?
+            errorMessage: String?,
         ): OrderBadRequestException {
             val errorTextValues = errorMessage?.let { getErrorTextValues(it) }
             return errorTextValues?.get("minAmount")?.toDoubleOrNull()?.let {
                 MinAmountNotReachedException(
                     throwable = throwable,
-                    minAmount = it
+                    minAmount = it,
                 )
             } ?: OrderBadRequestException(throwable)
         }
@@ -166,13 +167,13 @@ class MaxVolumeExceededException(
     companion object {
         fun create(
             throwable: BadRequestException,
-            errorMessage: String?
+            errorMessage: String?,
         ): OrderBadRequestException {
             val errorTextValues = errorMessage?.let { getErrorTextValues(it) }
             return errorTextValues?.get(MAX_VOLUME_TEXT_KEY)?.let {
                 MaxVolumeExceededException(
                     throwable = throwable,
-                    maxVolume = it
+                    maxVolume = it,
                 )
             } ?: OrderBadRequestException(throwable)
         }
@@ -187,18 +188,18 @@ class MaxVolumeExceededException(
 
 class MaxItemsNumberExceededException(
     throwable: BadRequestException,
-    val maxItems: Int
+    val maxItems: Int,
 ) : OrderBadRequestException(throwable) {
     companion object {
         fun create(
             throwable: BadRequestException,
-            errorMessage: String?
+            errorMessage: String?,
         ): OrderBadRequestException {
             val errorTextValues = errorMessage?.let { getErrorTextValues(it) }
             return errorTextValues?.get("maxItemsNumber")?.toIntOrNull()?.let {
                 MaxItemsNumberExceededException(
                     throwable = throwable,
-                    maxItems = it
+                    maxItems = it,
                 )
             } ?: OrderBadRequestException(throwable)
         }

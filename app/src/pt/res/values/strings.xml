@@ -3288,5 +3288,6 @@
     <string name="store_detail_gas_update_text_2">T_Source :</string>
     <string name="store_detail_gas_update_text_3">T_prix-carburants.gouv.fr</string>
     <string name="store_detail_gas_update_url">T_https://www.prix-carburants.gouv.fr</string>
+    <string name="store_detail_online_services_title">T_Découvrez nos services en ligne</string>
 </resources>
 

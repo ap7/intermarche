@@ -20,6 +20,7 @@ data class StoreJson(
     @SerializedName("paymentModes") val paymentModes: List<StoreServiceJson>?,
     @SerializedName("gasStation") val gasStationInfo: GasStationInfoJson?,
     @SerializedName("groupedServices") val groupedServices: List<ServiceGroupJson>?,
+    @SerializedName("onlineServices") val onlineServices: List<StoreServiceJson>? = null,
 ) {
 
     @Keep

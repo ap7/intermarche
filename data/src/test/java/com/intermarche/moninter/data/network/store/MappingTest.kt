@@ -8,6 +8,7 @@ import com.intermarche.moninter.data.network.store.StoreJson.CalendarJson
 import com.intermarche.moninter.data.network.store.StoreJson.ConfigurationStoreJson
 import com.intermarche.moninter.data.network.store.StoreJson.OpeningJson
 import com.intermarche.moninter.data.network.store.delivery.toDomain
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
@@ -44,6 +45,39 @@ class MappingTest {
         val storeJson = data.json.storeJson
         val store = storeJson.toStore()
         Truth.assertThat(store).isEqualTo(data.domain.store)
+    }
+
+    @Test
+    fun should_map_storeOnlineServicesJson_to_domain_store() {
+        val storeJson = data.json.storeJson.copy(onlineServices = null)
+        val store = storeJson.toStore()
+        Truth.assertThat(store).isEqualTo(data.domain.store.copy(storeOnlineServices = emptyList()))
+
+        val store2Json =
+            data.json.storeJson.copy(
+                onlineServices = listOf(
+                    StoreJson.StoreServiceJson(
+                        description = "description",
+                        label = "label",
+                        pictoUrl = "pictoUrl",
+                        redirectionUrl = "redirectionUrl",
+                    ),
+                ),
+            )
+        val store2 = store2Json.toStore()
+        Truth.assertThat(store2)
+            .isEqualTo(
+                data.domain.store.copy(
+                    storeOnlineServices = listOf(
+                        Store.StoreService(
+                            description = "description",
+                            label = "label",
+                            pictoUrl = "pictoUrl",
+                            redirectionUrl = "redirectionUrl",
+                        ),
+                    ),
+                ),
+            )
     }
 
     @Test

@@ -47,6 +47,7 @@ object ItmColors {
     val purple50 = Palette.purple50
     val purple500 = Palette.purple500
     val purple400 = Palette.purple400
+    val service = Color(252, 243, 226)
 
     // Shades
     val shadeWhite75 = Color(1f, 1f, 1f, 0.75f)

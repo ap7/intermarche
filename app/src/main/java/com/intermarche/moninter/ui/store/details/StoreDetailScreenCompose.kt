@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Arrangement.spacedBy
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -21,7 +22,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -33,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -43,6 +44,8 @@ import com.intermarche.moninter.core.StoreOpenTillMessageUi
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.fullStoreName
+import com.intermarche.moninter.ui.ImageLoadingOptions
+import com.intermarche.moninter.ui.ImageLoadingPlaceholders
 import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
@@ -60,6 +63,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.SubtitleB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
+import com.intermarche.moninter.ui.designsystem.foundations.TextDisplay
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle1
 import com.intermarche.moninter.ui.designsystem.molecules.store.StoreNameCompose
 import com.intermarche.moninter.ui.designsystem.molecules.store.StoreServiceItemCompose
@@ -210,11 +214,10 @@ fun StoreInfoCompose(
         if (storeDetailUiState.prospectusesUi.prospectuses.isNotEmpty()) {
             Spacer(modifier = Modifier.height(16.dp))
             Column(
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = spacedBy(8.dp),
                 modifier = Modifier
                     .background(ItmColors.white)
                     .fillMaxWidth(),
-
             ) {
                 TextTitle1(
                     labelRes = R.string.store_detail_prospectus_title,
@@ -226,7 +229,7 @@ fun StoreInfoCompose(
                 LazyRow(
                     modifier = Modifier.fillMaxWidth(),
                     contentPadding = PaddingValues(horizontal = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    horizontalArrangement = spacedBy(16.dp),
                 ) {
                     items(storeDetailUiState.prospectusesUi.prospectuses) {
                         ProspectusItem(
@@ -246,6 +249,15 @@ fun StoreInfoCompose(
                     }
                 }
                 Spacer(modifier = Modifier.height(16.dp))
+            }
+        }
+        storeDetailUiState.store?.storeOnlineServices?.let {
+            if (it.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(24.dp))
+                StoreOnlineServicesCompose(it) {
+                    onAction(StoreDetailActions.RedirectToServiceUrl(it))
+                }
+                Spacer(modifier = Modifier.height(24.dp))
             }
         }
     }
@@ -415,7 +427,6 @@ fun StoreOpeningStateEntryCardCompose(
 @Composable
 fun GasStationOpeningStateEntryCardCompose(
     state: GasStationDetailsUi,
-    isStation24: Boolean = false,
     onAction: (StoreDetailActions) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -468,6 +479,83 @@ fun GasStationOpeningStateEntryCardCompose(
                 contentDescription = null,
                 modifier = Modifier.align(Alignment.CenterVertically),
             )
+        }
+    }
+}
+
+@Composable
+fun StoreOnlineServicesCompose(
+    storeServices: List<Store.StoreService>,
+    onStoreServiceClick: (String) -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(ItmColors.service),
+    ) {
+        TextTitle1(
+            labelRes = R.string.store_detail_online_services_title,
+            modifier = Modifier.padding(top = 24.dp, start = 24.dp, end = 24.dp, bottom = 0.dp),
+        )
+        LazyRow(
+            horizontalArrangement = Arrangement.spacedBy(24.dp),
+            contentPadding = PaddingValues(24.dp),
+        ) {
+            items(storeServices) { service ->
+                StoreOnlineServiceItemCompose(service, { url ->
+                    onStoreServiceClick(url)
+                })
+            }
+        }
+    }
+}
+
+@Composable
+fun StoreOnlineServiceItemCompose(
+    storeService: Store.StoreService,
+    onStoreServiceClick: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    ItmCard(
+        modifier = modifier
+            .size(264.dp),
+        withElevation = true,
+        onClick = {
+            storeService.redirectionUrl?.let {
+                onStoreServiceClick(it)
+            }
+        },
+    ) {
+        Box(
+            modifier = Modifier.fillMaxSize(),
+        ) {
+            LoadImage(
+                imageUrl = storeService.pictoUrl,
+                imageOptions = ImageLoadingOptions(contentScale = ContentScale.Crop),
+                imagePlaceholders = ImageLoadingPlaceholders(
+                    previewPlaceHolder = R.drawable.ic_product_error,
+                    error = R.drawable.ic_product_error,
+                ),
+                modifier = Modifier.fillMaxSize(),
+            )
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Bottom,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp),
+            ) {
+                TextDisplay(
+                    labelString = storeService.label,
+                    color = ItmColors.white,
+                    textAlign = TextAlign.Center,
+                )
+                TextContentMR(
+                    labelString = storeService.description,
+                    color = ItmColors.white,
+                    textAlign = TextAlign.Center,
+                )
+            }
         }
     }
 }
@@ -533,7 +621,7 @@ fun ServiceGroupCompose(
                 Row {
                     LoadImage(imageUrl = service.pictoUrl, modifier = Modifier.size(24.dp))
                     Spacer(modifier = modifier.width(8.dp))
-                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Column(verticalArrangement = spacedBy(4.dp)) {
                         TextContentMR(
                             labelString = service.label,
                         )

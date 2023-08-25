@@ -1,3 +1,5 @@
+@file:Suppress("TooManyFunctions")
+
 package com.intermarche.moninter.data.network.store
 
 import androidx.annotation.VisibleForTesting
@@ -67,15 +69,13 @@ internal fun StoreJson.toStore(): Store {
             Store.ServiceGroup(
                 title = serviceJson.title,
                 serviceList = serviceJson.serviceList?.map { service ->
-                    Store.StoreService(
-                        label = service.label,
-                        description = service.description.takeUnless { it.isNullOrBlank() },
-                        pictoUrl = service.pictoUrl,
-                        redirectionUrl = service.redirectionUrl.takeUnless { it.isNullOrBlank() },
-                    )
+                    service.toDomain()
                 } ?: emptyList(),
             )
         }?.filter { it.serviceList.isNotEmpty() }?.takeIf { it.isNotEmpty() },
+        storeOnlineServices = onlineServices?.map { service ->
+            service.toDomain()
+        } ?: emptyList(),
     )
 }
 
@@ -132,6 +132,13 @@ private fun StoreJson.extractAddress(): Address {
         townLabel = mainAddress?.townLabel ?: "",
     )
 }
+
+private fun StoreJson.StoreServiceJson.toDomain() = Store.StoreService(
+    label = label,
+    description = description.takeUnless { it.isNullOrBlank() },
+    pictoUrl = pictoUrl,
+    redirectionUrl = redirectionUrl.takeUnless { it.isNullOrBlank() },
+)
 
 internal fun CalendarJson.toOpeningDays(): List<OpeningDay> = openings?.flatMap { storeOpening ->
 

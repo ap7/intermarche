@@ -33,6 +33,7 @@ data class Store(
     val paymentModesPictoUrls: List<String>? = emptyList(),
     val gasStation: GasStation? = null,
     val storeGroupedServices: List<ServiceGroup>? = emptyList(),
+    val storeOnlineServices: List<StoreService>? = emptyList(),
 ) : Parcelable {
     @Parcelize
     @Keep

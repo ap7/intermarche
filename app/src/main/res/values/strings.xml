@@ -1487,6 +1487,7 @@
     <string name="store_detail_gas_update_text_2">Source :</string>
     <string name="store_detail_gas_update_text_3">prix-carburants.gouv.fr</string>
     <string name="store_detail_gas_update_url">https://www.prix-carburants.gouv.fr</string>
+    <string name="store_detail_online_services_title">Découvrez nos services en ligne</string>
 
     <string name="store_locator_cell_choose_label">Choisir</string>
     <string name="store_locator_cell_chosen_label">Mon magasin</string>

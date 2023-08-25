@@ -11,7 +11,6 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.PROMO_SHOP_ID
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
-import com.intermarche.moninter.domain.retailmedia.DiptyqueV1
 import com.intermarche.moninter.domain.retailmedia.DiptyqueV2
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
 import com.intermarche.moninter.domain.retailmedia.Marronniers
@@ -28,9 +27,10 @@ import com.intermarche.moninter.ui.productList.ShopWineConfig
 import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.shared.retailmedia.MarronniersViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig.AdsPlacementProvider
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_BANNER_SHOP
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_REPEAT_AFTER
-import com.intermarche.moninter.ui.shared.views.product.BannerConfig.getShopPlacementId
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig.ShopPlacement
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelShopFactory
@@ -138,6 +138,7 @@ class ShopCategoryFragment :
             }
         }
     }
+    private val adsPlacementProvider: AdsPlacementProvider by lazy { AdsPlacementProvider() }
 
     override fun injectViewModel() {
         injector.appComponent().inject(this)
@@ -230,7 +231,8 @@ class ShopCategoryFragment :
                     }
                 }
             }
-            is DiptyqueV1, is DisplayFormat, is DiptyqueV2, is Quadriptique -> Unit
+
+            is DisplayFormat, is DiptyqueV2, is Quadriptique -> Unit
         }
     }
 
@@ -240,7 +242,7 @@ class ShopCategoryFragment :
             searchKeyword = parentShopId,
             filterId = selectedFilters.firstOrNull()?.id,
             userAgent = userAgent,
-            placementID = getShopPlacementId(),
+            placementID = adsPlacementProvider.resolvePlacementId(ShopPlacement),
         )
     }
 }

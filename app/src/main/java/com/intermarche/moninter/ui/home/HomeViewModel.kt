@@ -103,7 +103,8 @@ import com.intermarche.moninter.ui.shared.logic.SearchType
 import com.intermarche.moninter.ui.shared.logic.observeSearchType
 import com.intermarche.moninter.ui.shared.retailmedia.RetailFormatInteractionListener
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
-import com.intermarche.moninter.ui.shared.views.product.BannerConfig
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig.AdsPlacementProvider
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig.HomePlacement
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.QUADRIPTIQUE_HOME_POSITION
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
@@ -239,10 +240,10 @@ class HomeViewModel(
     val homePromotionSliderState: StateFlow<HomePromotionSliderState> = _homePromotionSliderState
     private val _showAccountIncompleteFlow = MutableSharedFlow<Boolean>()
     val showAccountIncompleteFlow: SharedFlow<Boolean> = _showAccountIncompleteFlow
-
     private val _lastOrderFlow =
         MutableSharedFlow<OrderPlaced?>(extraBufferCapacity = 1, onBufferOverflow = DROP_OLDEST)
     private var fetchHomeShopProductListJob: Job? = null
+    private val adsPlacementProvider: AdsPlacementProvider by lazy { AdsPlacementProvider() }
 
     fun onHomeShopSelected(homeShop: HomeShop) {
         _homePromotionSliderState.update { state ->
@@ -882,7 +883,12 @@ class HomeViewModel(
                         val storeStatus = it.safeGet()
                         if (storeStatus != null && storeStatus.store.eCommerceIsAvailable()) {
                             val quadriptique = retailMediaUseCase.fetchAdsQuadriptiqueHome(
-                                RetailMediaRequest(placementID = BannerConfig.getHomePlacementId()),
+                                RetailMediaRequest(
+                                    placementID = adsPlacementProvider.resolvePlacementId(
+                                        HomePlacement,
+                                    ),
+                                    checkShopRedirection = HomePlacement.checkShopCta,
+                                ),
                                 storeStatus.store.id,
                             )
                             quadriptique?.let {

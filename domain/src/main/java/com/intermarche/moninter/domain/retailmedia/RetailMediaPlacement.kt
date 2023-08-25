@@ -20,13 +20,6 @@ data class DisplayFormat(
 ) : RetailMediaAdFormat(retailMediaAd)
 
 @Keep
-data class DiptyqueV1(
-    override val retailMediaAd: RetailMediaAd,
-    val product: Product,
-    val shouldShowShopRedirection: Boolean,
-) : RetailMediaAdFormat(retailMediaAd)
-
-@Keep
 data class DiptyqueV2(
     override val retailMediaAd: RetailMediaAd,
     override val products: List<Product>,
@@ -55,15 +48,14 @@ data class RetailMediaAd(
     val template: TemplateRetailMediaFormat,
     val borderColor: String?,
     val callToAction: CallToActionRetailMedia?,
-    val productsRetailMedia: List<ProductRetailMedia>,
-    val title: String? = null,
+    @Deprecated("used only by old retail media implementation")
+    val productsRetailMedia: List<ProductRetailMedia> = emptyList(),
     val auctionId: String? = null,
 )
 
 @Keep
 data class ProductRetailMedia(
     val productIds: List<String>,
-    val callToAction: CallToActionRetailMedia?,
 )
 
 @Keep
@@ -79,8 +71,8 @@ data class CallToActionRetailMedia(
 
 @Keep
 enum class TemplateRetailMediaFormat(val trackingValue: String) {
-    @SerializedName("NATIVE_ITM_DIPTYQUE", alternate = arrayOf("NATIVE_ITM_DIPTYQUE_WEB_APP"))
-    DIPTIQUEV1("diptyque"),
+//    @SerializedName("NATIVE_ITM_DIPTYQUE", alternate = arrayOf("NATIVE_ITM_DIPTYQUE_WEB_APP"))
+//    DIPTIQUEV1("diptyque"),
 
     @SerializedName(
         "NATIVE_ITM_TUILE_DISPLAY",

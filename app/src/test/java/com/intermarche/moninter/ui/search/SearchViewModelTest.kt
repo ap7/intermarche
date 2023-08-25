@@ -22,7 +22,7 @@ import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.retailmedia.CallToActionRetailMedia
-import com.intermarche.moninter.domain.retailmedia.DiptyqueV1
+import com.intermarche.moninter.domain.retailmedia.DiptyqueV2
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
 import com.intermarche.moninter.domain.retailmedia.ProductRetailMedia
 import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
@@ -99,7 +99,6 @@ class SearchViewModelTest {
             impressionTrackers = emptyList(),
             clickTrackers = emptyList(),
             auctionId = "123",
-            title = null,
             brandImageUrl = "brand",
         )
     }
@@ -782,7 +781,7 @@ class SearchViewModelTest {
             bannerImageUrl = "imageUrl",
             clickTrackers = emptyList(),
             impressionTrackers = emptyList(),
-            template = TemplateRetailMediaFormat.DIPTIQUEV1,
+            template = TemplateRetailMediaFormat.DIPTYQUEV2,
             borderColor = "#f1f1f1",
             callToAction = CallToActionRetailMedia(
                 backgroundColor = "#f1f2f1",
@@ -796,11 +795,9 @@ class SearchViewModelTest {
             productsRetailMedia = listOf(
                 ProductRetailMedia(
                     productIds = listOf("1", "2", "3"),
-                    callToAction = null,
                 ),
                 ProductRetailMedia(
                     productIds = listOf("5", "6", "7"),
-                    callToAction = null,
                 ),
             ),
         )
@@ -812,20 +809,20 @@ class SearchViewModelTest {
                         searchKeyword = "soda",
                         filterId = null,
                         userAgent = "userAgent",
-                        placementID = BannerConfig.SEARCH_PLACEMENT_ID_DEBUG,
+                        placementID = BannerConfig.SearchPlacement.debugId,
                     ),
                     RetailMediaRequest(
                         searchKeyword = "soda",
                         filterId = null,
                         userAgent = "userAgent",
-                        placementID = BannerConfig.DISPLAY_PLACEMENT_ID_DEBUG,
+                        placementID = BannerConfig.DisplayPlacement.debugId,
                     ),
                 ),
 
             ),
         ).willReturn(
             Observable.just(
-                DiptyqueV1(retailMediaAd = expectedDiptyque, product = product, false),
+                DiptyqueV2(retailMediaAd = expectedDiptyque, products = listOf(product)),
                 DisplayFormat(retailMediaAd = expectedDisplay),
 
             ),
@@ -835,7 +832,7 @@ class SearchViewModelTest {
             .test()
             .assertValueCount(2)
             .assertValueAt(0) {
-                it is DiptyqueV1
+                it is DiptyqueV2
             }
             .assertValueAt(1) {
                 it is DisplayFormat
@@ -861,11 +858,10 @@ class SearchViewModelTest {
             ),
         ).willReturn(false)
         val expectedDiptyque = RetailMediaAd(
-            template = TemplateRetailMediaFormat.DIPTIQUEV1,
+            template = TemplateRetailMediaFormat.DIPTYQUEV2,
             borderColor = "#f1f1f1",
             bannerImageUrl = "banner",
             brandImageUrl = null,
-            title = null,
             auctionId = "123",
             clickTrackers = emptyList<String>(),
             impressionTrackers = emptyList<String>(),
@@ -881,11 +877,9 @@ class SearchViewModelTest {
             productsRetailMedia = listOf(
                 ProductRetailMedia(
                     productIds = listOf("1", "2", "3"),
-                    callToAction = null,
                 ),
                 ProductRetailMedia(
                     productIds = listOf("5", "6", "7"),
-                    callToAction = null,
                 ),
             ),
         )
@@ -897,16 +891,15 @@ class SearchViewModelTest {
                         searchKeyword = "soda",
                         filterId = null,
                         userAgent = "userAgent",
-                        placementID = BannerConfig.SEARCH_PLACEMENT_ID_DEBUG,
+                        placementID = BannerConfig.SearchPlacement.debugId,
                     ),
                 ),
             ),
         ).willReturn(
             Observable.just(
-                DiptyqueV1(
+                DiptyqueV2(
                     retailMediaAd = expectedDiptyque,
-                    shouldShowShopRedirection = true,
-                    product = product,
+                    products = listOf(product),
                 ),
             ),
         )
@@ -915,7 +908,7 @@ class SearchViewModelTest {
             .test()
             .assertValueCount(1)
             .assertValueAt(0) {
-                it is DiptyqueV1
+                it is DiptyqueV2
             }
     }
 

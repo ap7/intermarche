@@ -2,6 +2,8 @@ package com.intermarche.moninter.ui.shared.views.product
 
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum
+import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 
 object BannerConfig {
     // POSTION with first index is 1 (to be the same as in the ticket)
@@ -15,43 +17,82 @@ object BannerConfig {
     const val MARRONIERS_BANNER_POSITION = 4
     const val DISPLAY_BANNER_SEARCH_POSITION = 11
 
-    const val SEARCH_PLACEMENT_ID_RELEASE = 24041609
-    const val SEARCH_PLACEMENT_ID_DEBUG = 23807583
-    const val FAMILY_PLACEMENT_ID_RELEASE = 24041608
-    const val FAMILY_PLACEMENT_ID_DEBUG = 23807582
-    const val DISPLAY_PLACEMENT_ID_DEBUG = 23956711
-    const val DISPLAY_PLACEMENT_ID_RELEASE = 23738496
+    private const val SEARCH_PLACEMENT_ID_RELEASE = 24041609
+    private const val SEARCH_PLACEMENT_ID_DEBUG = 23807583
+    private const val FAMILY_PLACEMENT_ID_RELEASE = 24041608
+    private const val FAMILY_PLACEMENT_ID_DEBUG = 23807582
+    private const val DISPLAY_PLACEMENT_ID_DEBUG = 23956711
+    private const val DISPLAY_PLACEMENT_ID_RELEASE = 23738496
 
-    const val HOME_PLACEMENT_V2_ID_DEBUG = 28351968
-    const val HOME_PLACEMENT_V2_ID_RELEASE = 28776277
+    private const val HOME_PLACEMENT_V2_ID_DEBUG = 28351968
+    private const val HOME_PLACEMENT_V2_ID_RELEASE = 28776277
 
-    const val HOME_PLACEMENT_ID_DEBUG = 23807581
-    const val HOME_PLACEMENT_ID_RELEASE = 23369241
-
-    const val MARRONNIERS_PLACEMENT_ID_DEBUG = 28714940
-    const val MARRONNIERS_PLACEMENT_ID_RELEASE = 28903900
+    private const val MARRONNIERS_PLACEMENT_ID_DEBUG = 28714940
+    private const val MARRONNIERS_PLACEMENT_ID_RELEASE = 28903900
 
     const val DISPLAY_RATIO: Float = 1077.0F / 480.0F
     const val QUADRIPTIQUE_HOME_POSITION = 2
 
-    fun getShopPlacementId() =
-        resolvePlacementId(MARRONNIERS_PLACEMENT_ID_DEBUG, MARRONNIERS_PLACEMENT_ID_RELEASE)
+    sealed class AdPlacement(
+        val debugId: Int,
+        val releaseId: Int,
+        val checkShopCta: Boolean = false,
+    )
 
-    fun getHomePlacementId() =
-        if (FeatureFlippingConfig.isQuadriptiqueV2Enabled()) {
-            resolvePlacementId(HOME_PLACEMENT_V2_ID_DEBUG, HOME_PLACEMENT_V2_ID_RELEASE)
-        } else {
-            resolvePlacementId(HOME_PLACEMENT_ID_DEBUG, HOME_PLACEMENT_ID_RELEASE)
+    object SearchPlacement : AdPlacement(
+        debugId = SEARCH_PLACEMENT_ID_DEBUG,
+        releaseId = SEARCH_PLACEMENT_ID_RELEASE,
+    )
+
+    object FamilyPlacement : AdPlacement(
+        debugId = FAMILY_PLACEMENT_ID_DEBUG,
+        releaseId = FAMILY_PLACEMENT_ID_RELEASE,
+    )
+
+    object DisplayPlacement : AdPlacement(
+        debugId = DISPLAY_PLACEMENT_ID_DEBUG,
+        releaseId = DISPLAY_PLACEMENT_ID_RELEASE,
+        checkShopCta = true,
+    )
+
+    object ShopPlacement :
+        AdPlacement(
+            debugId = MARRONNIERS_PLACEMENT_ID_DEBUG,
+            releaseId = MARRONNIERS_PLACEMENT_ID_RELEASE,
+        )
+
+    object HomePlacement :
+        AdPlacement(
+            debugId = HOME_PLACEMENT_V2_ID_DEBUG,
+            releaseId = HOME_PLACEMENT_V2_ID_RELEASE,
+            checkShopCta = true,
+        )
+
+    class AdsPlacementProvider {
+        private val isRelease: Boolean by lazy {
+            BuildConfig.BUILD_TYPE.contains("release", ignoreCase = true)
+        }
+        private val isProdEnv: Boolean by lazy {
+            LocalEnvironmentSwitch.selectedEnvironment() == EnvironmentEnum.PROD
         }
 
-    private fun resolvePlacementId(debugId: Int, releaseId: Int) =
-        if (isRelease) {
-            releaseId
-        } else {
-            debugId
+        private val isServerToServerEnabled: Boolean by lazy {
+            FeatureFlippingConfig.isS2sRetailMediaEnabled()
         }
-}
 
-val isRelease: Boolean by lazy {
-    BuildConfig.BUILD_TYPE.contains("release", ignoreCase = true)
+        fun resolvePlacementId(adPlacement: AdPlacement): Int =
+            if (isServerToServerEnabled) {
+                if (isProdEnv) {
+                    adPlacement.releaseId
+                } else {
+                    adPlacement.debugId
+                }
+            } else {
+                if (isRelease) {
+                    adPlacement.releaseId
+                } else {
+                    adPlacement.debugId
+                }
+            }
+    }
 }

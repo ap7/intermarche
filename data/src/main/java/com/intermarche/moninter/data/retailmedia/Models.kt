@@ -213,10 +213,7 @@ fun ProductRetailMediaJson.toDomain(): ProductRetailMedia? {
         if (it.isEmpty()) {
             null
         } else {
-            ProductRetailMedia(
-                productIds = it,
-                callToAction?.toDomain(),
-            )
+            ProductRetailMedia(productIds = it)
         }
     }
 }
@@ -234,11 +231,6 @@ data class RetailMediaPlacement(
 fun RetailMediaPlacementJson.mapToModel(): RetailMediaPlacement? {
     if (template == null || content == null) return null
     val productRetailMediaList = this.content.productsRetailMedia?.mapNotNull { it.toDomain() }
-    if (
-        productRetailMediaList.isNullOrEmpty() && template == TemplateRetailMediaFormat.DIPTIQUEV1
-    ) {
-        return null
-    }
     return RetailMediaPlacement(
         template = template,
         productsRetailMedia = productRetailMediaList ?: emptyList(),

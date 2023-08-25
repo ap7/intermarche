@@ -26,7 +26,6 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.search.Query.Filter
-import com.intermarche.moninter.domain.retailmedia.DiptyqueV1
 import com.intermarche.moninter.domain.retailmedia.DiptyqueV2
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
@@ -63,10 +62,8 @@ import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.SearchViewModelFactory
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
-import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV1ViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV2ViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueViewModel
-import com.intermarche.moninter.ui.shared.retailmedia.RetailFormatInteractionListener
 import com.intermarche.moninter.ui.shared.retailmedia.RetailFormatViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig
@@ -79,7 +76,6 @@ import com.intermarche.moninter.ui.shared.views.product.filter.showFilterFragmen
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.clickhandler.handleLuckyCartClick
-import com.intermarche.moninter.ui.utils.clickhandler.handleShopRedirection
 import com.intermarche.moninter.ui.utils.clickhandler.onGallerieSelected
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
@@ -692,31 +688,6 @@ class SearchActivity :
             .subscribe(
                 { retailFormat ->
                     when (retailFormat) {
-                        is DiptyqueV1 -> {
-                            (diptyqueViewModel as? RetailFormatViewModel)?.dispose()
-                            diptyqueViewModel = DiptyqueV1ViewModel(
-                                diptyque = retailFormat,
-                                shoppingCart = viewModel.shoppingCart,
-                                androidResources = AndroidResources(this),
-                                onlinePreferences = viewModel.onlinePreferences,
-                                productListener = retailMediaProductListener,
-                                retailFormatInteractionListener = object :
-                                    RetailFormatInteractionListener {
-                                    override fun onRedirectionClicked(shopId: String) {
-                                        handleShopRedirection(shopId, null)
-                                    }
-                                },
-                                tagManager = tagManager,
-                                fromCalled = retailMediaFromCalled,
-                            ).also {
-                                searchViewManager.productListViewManager.setDiptyque(it)
-                                tagManager.sendRetailMediaImpression(
-                                    it.retailMediaAdFormat.retailMediaAd,
-                                    from = retailMediaFromCalled,
-                                )
-                            }
-                        }
-
                         is DisplayFormat -> {
                             if (displayRetailFormat?.retailMediaAd != retailFormat.retailMediaAd) {
                                 searchViewManager.productListViewManager.setDisplay(

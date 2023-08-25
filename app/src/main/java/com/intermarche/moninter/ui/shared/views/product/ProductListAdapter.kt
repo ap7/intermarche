@@ -15,7 +15,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.RetailMediaFromCalled
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.ContributionTileBlocLayoutBinding
-import com.intermarche.moninter.databinding.DiptyqueLayoutBinding
 import com.intermarche.moninter.databinding.DiptyqueV2LayoutBinding
 import com.intermarche.moninter.databinding.EndcapBlocLayoutBinding
 import com.intermarche.moninter.databinding.MarroniersLayoutBinding
@@ -33,7 +32,6 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
-import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV1ViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV2ViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.MarronniersViewModel
@@ -68,7 +66,7 @@ class ProductListAdapter(
 ) : RecyclerView.Adapter<ViewHolder>() {
 
     enum class ViewType {
-        PRODUCT, LUCKY_CART, ALCOHOL_BANNER, DIPTYQUEV1, DISPLAY,
+        PRODUCT, LUCKY_CART, ALCOHOL_BANNER, DISPLAY,
         LOADER, ERROR, DIPTYQUEV2, MARRONNIERS, SEARCH_ERROR_MESSAGE,
         END_CAP_PRODUCT, CONTRIBUTION_TILE, MATCHA_WINE_PROPOSAL
     }
@@ -293,9 +291,6 @@ class ProductListAdapter(
                     )
                 }
             }
-            ViewType.DIPTYQUEV1.ordinal -> {
-                GenericAutobindedViewHolder(DiptyqueLayoutBinding.inflate(inflater, parent, false))
-            }
             ViewType.DIPTYQUEV2.ordinal -> {
                 GenericAutobindedViewHolder(
                     DiptyqueV2LayoutBinding.inflate(
@@ -382,7 +377,6 @@ class ProductListAdapter(
             is CellProductModel -> ViewType.PRODUCT.ordinal
             is LuckyCartBannerModel -> ViewType.LUCKY_CART.ordinal
             is AlcoholBannerModel -> ViewType.ALCOHOL_BANNER.ordinal
-            is DiptyqueV1ViewModel -> ViewType.DIPTYQUEV1.ordinal
             is DiptyqueV2ViewModel -> ViewType.DIPTYQUEV2.ordinal
             is DisplayViewModel -> ViewType.DISPLAY.ordinal
             is MarronniersViewModel -> ViewType.MARRONNIERS.ordinal

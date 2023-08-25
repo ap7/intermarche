@@ -5,15 +5,14 @@ import android.view.View
 import androidx.lifecycle.Lifecycle.State
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.RetailMediaFromCalled
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.SimplifiedProductCategory
 import com.intermarche.moninter.domain.product.search.Query
-import com.intermarche.moninter.domain.retailmedia.DiptyqueV1
 import com.intermarche.moninter.domain.retailmedia.DiptyqueV2
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
+import com.intermarche.moninter.domain.retailmedia.Marronniers
 import com.intermarche.moninter.domain.retailmedia.Quadriptique
 import com.intermarche.moninter.domain.retailmedia.RetailMediaAdFormat
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
@@ -28,19 +27,18 @@ import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFa
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.ui.productList.ShelfWineConfig
 import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
-import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV1ViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV2ViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueViewModel
-import com.intermarche.moninter.ui.shared.retailmedia.RetailFormatInteractionListener
 import com.intermarche.moninter.ui.shared.retailmedia.RetailFormatViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ContributionTileViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EndCapViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
-import com.intermarche.moninter.ui.shared.views.product.BannerConfig
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig.AdsPlacementProvider
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DisplayPlacement
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig.FamilyPlacement
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_BANNER_POSITION
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_REPEAT_AFTER
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.ui.utils.clickhandler.handleShopRedirection
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.getXanderUserAgent
 import com.intermarche.moninter.utils.goTo
@@ -136,6 +134,8 @@ class ProductFamilyFragment :
         }
     }
 
+    private val adsPlacementProvider: AdsPlacementProvider by lazy { AdsPlacementProvider() }
+
     /* ***************** */
     /*     Life cycle    */
     /* ***************** */
@@ -227,11 +227,7 @@ class ProductFamilyFragment :
             thirdCategoryId = family.id.toString(),
             filterId = selectedFilters.firstOrNull()?.id,
             userAgent = userAgent,
-            placementID = if (BuildConfig.DEBUG) {
-                BannerConfig.FAMILY_PLACEMENT_ID_DEBUG
-            } else {
-                BannerConfig.FAMILY_PLACEMENT_ID_RELEASE
-            },
+            placementID = adsPlacementProvider.resolvePlacementId(FamilyPlacement),
         )
     }
 
@@ -242,11 +238,7 @@ class ProductFamilyFragment :
             val diptyqueRequest = buildRetailMediaRequest(selectedFilters)
             val displayRequest =
                 diptyqueRequest.copy(
-                    placementID = if (BuildConfig.DEBUG) {
-                        BannerConfig.DISPLAY_PLACEMENT_ID_DEBUG
-                    } else {
-                        BannerConfig.DISPLAY_PLACEMENT_ID_RELEASE
-                    },
+                    placementID = adsPlacementProvider.resolvePlacementId(DisplayPlacement),
                 )
             compositeDisposable += safeActivityViewModel.fetchRetailMedia(
                 if (FeatureFlippingConfig.isDisplayHelenaEnabled()) {
@@ -316,32 +308,6 @@ class ProductFamilyFragment :
         activityViewModel: ProductFamiliesViewModel,
     ) {
         when (retailAdFormat) {
-            is DiptyqueV1 -> {
-                diptyqueViewModel = DiptyqueV1ViewModel(
-                    diptyque = retailAdFormat,
-                    shoppingCart = activityViewModel.shoppingCart,
-                    androidResources = AndroidResources(requireContext()),
-                    onlinePreferences = activityViewModel.onlinePreferences,
-                    retailFormatInteractionListener = object :
-                        RetailFormatInteractionListener {
-                        override fun onRedirectionClicked(shopId: String) {
-                            activity?.handleShopRedirection(shopId, null)
-                        }
-                    },
-                    productListener = retailMediaAdProductListener,
-                    tagManager = tagManager,
-                    fromCalled = retailMediaFromCalled,
-                ).also {
-                    productListViewManager.setDiptyque(it)
-                    activity?.let { _ ->
-                        tagManager.sendRetailMediaImpression(
-                            retailAdFormat.retailMediaAd,
-                            from = retailMediaFromCalled,
-                        )
-                    }
-                }
-            }
-
             is DisplayFormat -> {
                 productListViewManager.setDisplay(retailAdFormat)
                 activity?.let {
@@ -372,11 +338,7 @@ class ProductFamilyFragment :
                 }
             }
 
-            is Quadriptique -> {
-                // Nothing to Do
-            }
-
-            else -> {
+            is Quadriptique, is Marronniers -> {
                 // Nothing to Do
             }
         }

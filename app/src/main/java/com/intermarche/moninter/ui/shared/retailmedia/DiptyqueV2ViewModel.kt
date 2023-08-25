@@ -13,7 +13,10 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.retailmedia.DiptyqueV2
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
+import com.intermarche.moninter.ui.shared.views.product.ItemListModels
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+
+interface DiptyqueViewModel : ItemListModels
 
 class DiptyqueV2ViewModel(
     val diptyqueV2: DiptyqueV2,

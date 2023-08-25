@@ -28,7 +28,6 @@ import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager.Directi
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.retailmedia.Quadriptique
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
@@ -48,6 +47,7 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModelAdapter
 import com.intermarche.moninter.utils.dpToPx
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 
 @Suppress("LongParameterList")
@@ -59,11 +59,7 @@ class QuadriptiqueViewModel(
     tagManager: TagManager,
     productListener: FavouriteProductsViewModel.ProductRegularListener?,
     retailFormatInteractionListener: RetailFormatInteractionListener,
-    override val layout: Int = if (FeatureFlippingConfig.isQuadriptiqueV2Enabled()) {
-        R.layout.quadriptique_v2_layout
-    } else {
-        R.layout.quadriptique_layout
-    },
+    override val layout: Int = R.layout.quadriptique_v2_layout,
     override val variable: Int = BR.model,
 ) : AutobindedViewModel, SliderProductsRetailMedia(
     format = quadriptique,
@@ -75,18 +71,13 @@ class QuadriptiqueViewModel(
     fromCalled = RetailMediaFromCalled.HOME,
     androidResources = androidResources,
 ) {
-    private val isQuadriptiqueV2Enabled: Boolean = FeatureFlippingConfig.isQuadriptiqueV2Enabled()
-    val title = quadriptique.retailMediaAd.title
     val redirectionVisibility = quadriptique.shouldShowShopRedirection
-
-    val stateFlow: MutableStateFlow<List<ProductItemViewModel>> = MutableStateFlow(emptyList())
+    private val mutableStateFlow: MutableStateFlow<List<ProductItemViewModel>> =
+        MutableStateFlow(emptyList())
+    val stateFlow: StateFlow<List<ProductItemViewModel>> = mutableStateFlow
 
     override fun notifyProductListChange(list: List<ProductItemViewModel>) {
-        if (isQuadriptiqueV2Enabled) {
-            stateFlow.update { list }
-        } else {
-            super.notifyProductListChange(list)
-        }
+        mutableStateFlow.update { list }
     }
 }
 

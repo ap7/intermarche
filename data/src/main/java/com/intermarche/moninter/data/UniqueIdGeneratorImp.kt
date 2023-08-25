@@ -38,12 +38,16 @@ class UniqueIdGeneratorImp(
 
     override fun getAdvertisingId(): Single<String> {
         return rxSingle {
-            if (deviceIdentifier.isNullOrBlank()) {
-                setup()
-            }
-            Timber.e("deviceIdentifier :$deviceIdentifier")
-            deviceIdentifier ?: ""
+            getUserAdvertisingIdOrEmpty()
         }
+    }
+
+    override suspend fun getUserAdvertisingIdOrEmpty(): String {
+        if (deviceIdentifier.isNullOrBlank()) {
+            setup()
+        }
+        Timber.e("deviceIdentifier :$deviceIdentifier")
+        return deviceIdentifier ?: ""
     }
 
     override suspend fun setup() {

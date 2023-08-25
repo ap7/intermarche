@@ -4,20 +4,20 @@ import com.google.gson.Gson
 import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.price
+import com.intermarche.moninter.domain.retailmedia.OldRetailMediaRepository
 import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
-import com.intermarche.moninter.domain.retailmedia.RetailMediaRepository
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
 import io.reactivex.Completable
 import io.reactivex.Single
 import okhttp3.OkHttpClient
 import okhttp3.Request
 
-class RetailMediaRepositoryImp(
+class OldRetailMediaRepositoryImp(
     private val xanderApi: XanderApi,
     private val gson: Gson,
     private val okHttpClient: OkHttpClient,
     private val uniqueIdGenerator: UniqueIdGenerator,
-) : RetailMediaRepository {
+) : OldRetailMediaRepository {
     companion object {
         const val TAG_SRC_DEBUG = "11442321"
         const val TAG_SRC_RELEASE = "11439000"
@@ -49,26 +49,23 @@ class RetailMediaRepositoryImp(
                             }
                         return@mapNotNull kotlin.runCatching {
                             gson.fromJson(nativeAdJson, RetailMediaPlacementJson::class.java)
-                        }.getOrNull()?.mapToModel()
-                            ?.let { retailMediaPlacement ->
-                                RetailMediaAd(
-                                    auctionId = auctionId,
-                                    brandImageUrl = ads.brandImage?.url,
-                                    bannerImageUrl = ads.mainImage?.url,
-                                    callToAction = retailMediaPlacement.callToAction,
-                                    borderColor = retailMediaPlacement.borderColor,
-                                    title = retailMediaPlacement.title,
-                                    productsRetailMedia = retailMediaPlacement.productsRetailMedia,
-                                    template = retailMediaPlacement.template,
-                                    impressionTrackers = ads.impressionTrackers,
-                                    clickTrackers =
-                                    if (clickTrackerLinks.isEmpty()) {
-                                        null
-                                    } else {
-                                        clickTrackerLinks.toList()
-                                    },
-                                )
-                            }
+                        }.getOrNull()?.mapToModel()?.let { retailMediaPlacement ->
+                            RetailMediaAd(
+                                auctionId = auctionId,
+                                brandImageUrl = ads.brandImage?.url,
+                                bannerImageUrl = ads.mainImage?.url,
+                                callToAction = retailMediaPlacement.callToAction,
+                                borderColor = retailMediaPlacement.borderColor,
+                                productsRetailMedia = retailMediaPlacement.productsRetailMedia,
+                                template = retailMediaPlacement.template,
+                                impressionTrackers = ads.impressionTrackers,
+                                clickTrackers = if (clickTrackerLinks.isEmpty()) {
+                                    null
+                                } else {
+                                    clickTrackerLinks.toList()
+                                },
+                            )
+                        }
                     }
                 }
             }

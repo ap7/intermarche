@@ -145,12 +145,6 @@
       "isEnabled": false
     },
     {
-      "id": "quadriptique_v2",
-      "name": "Quadriptique V2 ",
-      "description": "",
-      "isEnabled": false
-    },
-    {
       "id": "queueit",
       "name": "Queue It",
       "description": "",
@@ -461,6 +455,12 @@
     {
       "id": "tech_courbe_iso_storelocator",
       "name": "Courbe Iso StoreLoc",
+      "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "tech_s2s_retail_media",
+      "name": "Server to server retail media",
       "description": "",
       "isEnabled": false
     }

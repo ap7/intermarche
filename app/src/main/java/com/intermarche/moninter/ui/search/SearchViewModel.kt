@@ -6,7 +6,6 @@ import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.core.product.addPage
-import com.intermarche.moninter.domain.BuildConfig
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
@@ -40,7 +39,9 @@ import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.productList.BaseViewModelProductList
 import com.intermarche.moninter.ui.productList.QueryParamsSearch
 import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
-import com.intermarche.moninter.ui.shared.views.product.BannerConfig
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig.AdsPlacementProvider
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DisplayPlacement
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig.SearchPlacement
 import com.intermarche.moninter.ui.shared.views.product.ProductNotFoundViewModel
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.Search
@@ -188,6 +189,7 @@ class SearchViewModel(
     private val _fullStoreNameFlow = MutableStateFlow<ProductNotFoundViewModel?>(null)
     val fullStoreNameFlow: StateFlow<ProductNotFoundViewModel?> = _fullStoreNameFlow.asStateFlow()
     private val fullStoreNameDisposable: CompositeDisposable = CompositeDisposable()
+    private val adsPlacementProvider: AdsPlacementProvider by lazy { AdsPlacementProvider() }
     fun generateFullStoreName() {
         storesManager.getStoreOrError()
             .subscribeOn(Schedulers.io())
@@ -265,19 +267,11 @@ class SearchViewModel(
             searchKeyword = lastRetailMediaSearchKeyWordSent,
             filterId = lastRetailMediaFilterSent,
             userAgent = userAgent,
-            placementID = if (BuildConfig.DEBUG) {
-                BannerConfig.SEARCH_PLACEMENT_ID_DEBUG
-            } else {
-                BannerConfig.SEARCH_PLACEMENT_ID_RELEASE
-            },
+            placementID = adsPlacementProvider.resolvePlacementId(SearchPlacement),
         )
         val displayRequest =
             diptyqueRequest.copy(
-                placementID = if (BuildConfig.DEBUG) {
-                    BannerConfig.DISPLAY_PLACEMENT_ID_DEBUG
-                } else {
-                    BannerConfig.DISPLAY_PLACEMENT_ID_RELEASE
-                },
+                placementID = adsPlacementProvider.resolvePlacementId(DisplayPlacement),
             )
         return if (shouldCheckForUpdate) {
             retailMediaUseCase.fetchAds(

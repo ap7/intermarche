@@ -150,8 +150,10 @@ import com.intermarche.moninter.data.product.promotionbloc.ConsumerPromotionProd
 import com.intermarche.moninter.data.product.promotionbloc.ConsumerPromotionProductRepositoryImpl
 import com.intermarche.moninter.data.remoteActions.RemoteActionsRepositoryImp
 import com.intermarche.moninter.data.remotedatabase.RemoteDataBaseContract
-import com.intermarche.moninter.data.retailmedia.RetailMediaRepositoryImp
+import com.intermarche.moninter.data.retailmedia.OldRetailMediaRepositoryImp
 import com.intermarche.moninter.data.retailmedia.XanderApi
+import com.intermarche.moninter.data.retailmedia.s2s.RetailMediaAdsRepositoryImpl
+import com.intermarche.moninter.data.retailmedia.s2s.network.RetailMediaAdsApi
 import com.intermarche.moninter.data.scan.ScanHistoryDao
 import com.intermarche.moninter.data.scan.ScanInnitFeedbackRepositoryImp
 import com.intermarche.moninter.data.search.LocalUserQueryRepository
@@ -230,8 +232,9 @@ import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
 import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.RemoteOnboardingTemplatesRepo
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.RemoteOrderStatusRepository
-import com.intermarche.moninter.domain.retailmedia.RetailMediaRepository
+import com.intermarche.moninter.domain.retailmedia.OldRetailMediaRepository
 import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
+import com.intermarche.moninter.domain.retailmedia.s2s.RetailMediaAdsRepository
 import com.intermarche.moninter.domain.sav.ContactFormTheme
 import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.sav.SavService
@@ -1348,17 +1351,31 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideRetailMediaRepository(
+    fun provideOldRetailMediaRepository(
         xanderApi: XanderApi,
         gson: Gson,
         okHttpClient: OkHttpClient,
         uniqueIdGenerator: UniqueIdGenerator,
-    ): RetailMediaRepository {
-        return RetailMediaRepositoryImp(
+    ): OldRetailMediaRepository {
+        return OldRetailMediaRepositoryImp(
             xanderApi = xanderApi,
             gson = gson,
             okHttpClient = okHttpClient,
             uniqueIdGenerator = uniqueIdGenerator,
+        )
+    }
+
+    @Provides
+    @Singleton
+    fun provideRetailMediaRepository(
+        retailMediaAdsApi: RetailMediaAdsApi,
+        uniqueIdGenerator: UniqueIdGenerator,
+        scoreLevelsRepository: ScoreLevelsRepository,
+    ): RetailMediaAdsRepository {
+        return RetailMediaAdsRepositoryImpl(
+            api = retailMediaAdsApi,
+            uniqueIdGenerator = uniqueIdGenerator,
+            scoreLevelsRepository = scoreLevelsRepository,
         )
     }
 

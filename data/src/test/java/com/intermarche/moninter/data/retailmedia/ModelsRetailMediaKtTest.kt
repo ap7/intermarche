@@ -15,7 +15,7 @@ import org.junit.Test
 class ModelsRetailMediaKtTest {
     companion object {
         val retailMediaPlacementJsonDyp = RetailMediaPlacementJson(
-            template = TemplateRetailMediaFormat.DIPTIQUEV1,
+            template = TemplateRetailMediaFormat.DIPTYQUEV2,
             content = RetailMediaContentPlacementJson(
                 borderColor = "#f1f1f1",
                 CallToActionRetailMediaJson(
@@ -55,42 +55,10 @@ class ModelsRetailMediaKtTest {
         ).mapToModel()
         Truth.assertThat(test).isNull()
         val test2 = retailMediaPlacementJsonDyp.copy(
-            template = TemplateRetailMediaFormat.DIPTIQUEV1,
+            template = TemplateRetailMediaFormat.DIPTYQUEV2,
             content = null,
         ).mapToModel()
         Truth.assertThat(test2).isNull()
-    }
-
-    @Test
-    fun should_return_null_when_products_is_empty_diptyque() {
-        val testEmpty = retailMediaPlacementJsonDyp.copy(
-            content = retailMediaPlacementJsonDyp.content?.copy(productsRetailMedia = listOf()),
-        ).mapToModel()
-        Truth.assertThat(testEmpty).isNull()
-        val testNull = retailMediaPlacementJsonDyp.copy(
-            content = retailMediaPlacementJsonDyp.content?.copy(productsRetailMedia = listOf()),
-        ).mapToModel()
-        Truth.assertThat(testNull).isNull()
-        val testNull2 = retailMediaPlacementJsonDyp.copy(
-            content = retailMediaPlacementJsonDyp.content?.copy(
-                productsRetailMedia = listOf(
-                    ProductRetailMediaJson(
-                        productIds = emptyList(),
-                        callToAction = CallToActionRetailMediaJson(
-                            backgroundColor = "#f1f2f1",
-                            backgroundHoverColor = "#f2f3f5",
-                            text = "CTA",
-                            textColor = "#f4f3f5",
-                            redirectionUrl = "redirectionUrl",
-                            shopId = "3010",
-                            textHoverColor = "#f6f3f5",
-                        ),
-                    ),
-                ),
-            ),
-        ).mapToModel()
-
-        Truth.assertThat(testNull2).isNull()
     }
 
     @Test
@@ -199,7 +167,7 @@ class Data {
 
     val expectedDiptyque by lazy {
         RetailMediaPlacement(
-            template = TemplateRetailMediaFormat.DIPTIQUEV1,
+            template = TemplateRetailMediaFormat.DIPTYQUEV2,
             borderColor = "#f1f1f1",
             CallToActionRetailMedia(
                 backgroundColor = "#f1f2f1",
@@ -213,11 +181,9 @@ class Data {
             productsRetailMedia = listOf(
                 ProductRetailMedia(
                     productIds = listOf("1", "2", "3"),
-                    callToAction = null,
                 ),
                 ProductRetailMedia(
                     productIds = listOf("5", "6", "7"),
-                    callToAction = null,
                 ),
             ),
             title = null,

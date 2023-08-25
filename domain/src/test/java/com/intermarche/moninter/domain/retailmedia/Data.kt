@@ -26,7 +26,6 @@ class Data {
             brandImageUrl = null,
             bannerImageUrl = "image",
             clickTrackers = emptyList(),
-            title = "test",
             auctionId = "123",
             impressionTrackers = emptyList(),
         )
@@ -47,16 +46,13 @@ class Data {
             productsRetailMedia = listOf(
                 ProductRetailMedia(
                     productIds = listOf("1", "2", "3"),
-                    callToAction = null,
                 ),
                 ProductRetailMedia(
                     productIds = listOf("5", "6", "7"),
-                    callToAction = null,
                 ),
             ),
             impressionTrackers = emptyList(),
             auctionId = "123",
-            title = "test",
             clickTrackers = emptyList(),
             brandImageUrl = "brand",
             bannerImageUrl = "banner",
@@ -65,7 +61,7 @@ class Data {
 
     val expectedDiptyque by lazy {
         RetailMediaAd(
-            template = TemplateRetailMediaFormat.DIPTIQUEV1,
+            template = TemplateRetailMediaFormat.DIPTYQUEV2,
             borderColor = "#f1f1f1",
             callToAction = CallToActionRetailMedia(
                 backgroundColor = "#f1f2f1",
@@ -79,22 +75,19 @@ class Data {
             productsRetailMedia = listOf(
                 ProductRetailMedia(
                     productIds = listOf("1", "2", "3"),
-                    callToAction = null,
                 ),
                 ProductRetailMedia(
                     productIds = listOf("5", "6", "7"),
-                    callToAction = null,
                 ),
             ),
             impressionTrackers = emptyList(),
             auctionId = "123",
-            title = "test",
             clickTrackers = emptyList(),
             brandImageUrl = "brand",
             bannerImageUrl = "banner",
         )
     }
-    val excetQuadriptique by lazy {
+    val expectedQuadriptique by lazy {
         expectedDiptyque.copy(template = TemplateRetailMediaFormat.QUADRIPTIQUE)
     }
     val product = Product(

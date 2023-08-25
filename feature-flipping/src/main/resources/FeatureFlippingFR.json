@@ -139,12 +139,6 @@
       "isEnabled": true
     },
     {
-      "id": "quadriptique_v2",
-      "name": "Quadriptique V2 ",
-      "description": "",
-      "isEnabled": false
-    },
-    {
       "id": "queueit",
       "name": "Queue It",
       "description": "",
@@ -292,7 +286,7 @@
       "id": "lame_marronniers",
       "name": "Lame marrronniers",
       "description": "Affichage de la lame marronniers",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "social_login_with_google",
@@ -461,6 +455,12 @@
     {
       "id": "tech_courbe_iso_storelocator",
       "name": "Courbe Iso StoreLoc",
+      "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "tech_s2s_retail_media",
+      "name": "Server to server retail media",
       "description": "",
       "isEnabled": false
     }

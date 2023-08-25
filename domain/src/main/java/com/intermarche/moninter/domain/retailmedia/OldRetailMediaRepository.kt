@@ -4,7 +4,8 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import io.reactivex.Completable
 import io.reactivex.Single
 
-interface RetailMediaRepository {
+@Deprecated("Used only for FF")
+interface OldRetailMediaRepository {
     fun fetchAds(requests: List<RetailMediaRequest>): Single<List<RetailMediaAd>>
     fun sendOrderTag(
         isDebug: Boolean,

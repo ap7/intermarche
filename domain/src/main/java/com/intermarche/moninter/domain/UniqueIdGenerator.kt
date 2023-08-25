@@ -7,4 +7,5 @@ abstract class UniqueIdGenerator {
     abstract fun getSessionId(): String?
     abstract fun getAdvertisingId(): Single<String>
     abstract suspend fun setup()
+    abstract suspend fun getUserAdvertisingIdOrEmpty(): String
 }

@@ -59,6 +59,7 @@ import com.intermarche.moninter.data.product.promotionbloc.ConsumerPromotionProd
 import com.intermarche.moninter.data.remotedatabase.RemoteDataBaseContract
 import com.intermarche.moninter.data.retailmedia.XanderApi
 import com.intermarche.moninter.data.retailmedia.XanderCookieJar
+import com.intermarche.moninter.data.retailmedia.s2s.network.RetailMediaAdsApi
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.dmp.DmpRepository
@@ -583,6 +584,15 @@ class NetworkModule {
     ): DataLayerApi {
         return retrofit
             .create(DataLayerApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideRetailMediaAdsApi(
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
+    ): RetailMediaAdsApi {
+        return retrofit
+            .create(RetailMediaAdsApi::class.java)
     }
 
     @Provides

@@ -29,7 +29,7 @@
           "rtb": {
             "native": {
               "title": "ITM - APPMOBILE - DIPTYQUE NATIVE",
-              "sponsored": "{\"content\":{\"borderColor\":\"#000000\",\"callToAction\":{\"backgroundColor\":\"#f5a623\",\"backgroundHoverColor\":\"#d0021b\",\"redirectionUrl\":\"/boutique/3919\",\"redirectionUrlApp\":\"monintermarche://intermarche.com/boutique/3919\",\"shopId\":\"3919\",\"text\":\"CTA NAME REDIRECT\",\"textColor\":\"#ffffff\",\"textHoverColor\":\"#ffffff\"},\"products\":[{\"callToAction\":{\"backgroundColor\":\"#000000\",\"backgroundHoverColor\":\"#000000\",\"text\":\"CTA NAME PRODUCT1\",\"textColor\":\"#000000\",\"textHoverColor\":\"#000000\"},\"productIds\":[\"5449000283870\",\"5449000138514\",\"5000112611878\",\"5449000137517\",\"5449000242136\"]}]},\"template\":\"NATIVE_ITM_DIPTYQUE\"}",
+              "sponsored": "{\"content\":{\"borderColor\":\"#000000\",\"callToAction\":{\"backgroundColor\":\"#f5a623\",\"backgroundHoverColor\":\"#d0021b\",\"redirectionUrl\":\"/boutique/3919\",\"redirectionUrlApp\":\"monintermarche://intermarche.com/boutique/3919\",\"shopId\":\"3919\",\"text\":\"CTA NAME REDIRECT\",\"textColor\":\"#ffffff\",\"textHoverColor\":\"#ffffff\"},\"products\":[{\"callToAction\":{\"backgroundColor\":\"#000000\",\"backgroundHoverColor\":\"#000000\",\"text\":\"CTA NAME PRODUCT1\",\"textColor\":\"#000000\",\"textHoverColor\":\"#000000\"},\"productIds\":[\"5449000283870\",\"5449000138514\",\"5000112611878\",\"5449000137517\",\"5449000242136\"]}]},\"template\":\"NATIVE_ITM_DIPTYQUE_V2\"}",
               "main_img": {
                 "url": "https://crcdn01.adnxs-simple.com/creative/p/8464/2022/1/19/31070177/141fc119-b851-4d4d-9c17-b9fef5db5b0c.jpg",
                 "width": 1242,

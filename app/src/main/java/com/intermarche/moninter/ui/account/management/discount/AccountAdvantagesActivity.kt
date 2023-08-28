@@ -30,6 +30,7 @@ import com.intermarche.moninter.ui.stickers.StickersActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.openWebView
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import javax.inject.Inject
@@ -91,7 +92,7 @@ class AccountAdvantagesActivity :
                 openCustomTab(urlEnvConfig.loyaltyAdvantagesUrl)
             }
             FidelityActions.EvouchersLink -> {
-                openCustomTab(viewModel.eVouchersUrl.value)
+                openWebView(viewModel.eVouchersUrl.value, R.string.advantages_tile_evouchers)
             }
             else -> {
                 it.action(this)

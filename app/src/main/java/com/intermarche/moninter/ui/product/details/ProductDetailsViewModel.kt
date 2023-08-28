@@ -297,10 +297,10 @@ open class ProductDetailsViewModel(
             hasLotProduct.set(false)
             return
         }
-        lotProductsList?.map {
+        lotProductsList?.map { lotProductItem ->
             ProductItemViewModel(
                 cellModel = lotProductToCellModel(
-                    it,
+                    product = lotProductItem,
                     locale = countryLocale,
                     resources = resources,
                 ),
@@ -309,7 +309,7 @@ open class ProductDetailsViewModel(
                     override fun onShowDetails(
                         productItemViewModel: ProductItemViewModel,
                     ) {
-                        onLotProductCompositionClick.value = product
+                        onLotProductCompositionClick.value = productItemViewModel.cellModel.product
                     }
                 },
                 readOnly = true,
@@ -590,7 +590,8 @@ open class ProductDetailsViewModel(
             product = product,
             quantityIncrementCount = product.marketPlace?.let {
                 shoppingCart[
-                    product.getIdProduct(currentOfferId), currentOfferId
+                    product.getIdProduct(currentOfferId),
+                    currentOfferId
                         ?: "",
                 ]?.quantityIncrementCount ?: 0
             } ?: kotlin.run {
@@ -718,7 +719,11 @@ open class ProductDetailsViewModel(
                     setDetails(productDetails)
                     isLoading.set(false)
                     updateShopSpotLightInfo(productDetails)
-                    productDetails.product.marketPlace?.let { productMkp -> updateStateProduct(productMkp) }
+                    productDetails.product.marketPlace?.let { productMkp ->
+                        updateStateProduct(
+                            productMkp,
+                        )
+                    }
                 }
             }, { error ->
                 handler.post {
@@ -772,6 +777,7 @@ open class ProductDetailsViewModel(
         val stateProductUIData = product.state?.let { mapStateProductUIData(resources, it) }
         _stateProduct.update { stateProductUIData }
     }
+
     private fun loadProductFromCatalogZero(idProduct: String) {
         viewModelScope.launch(Dispatchers.IO) {
             runSuspendCatching {
@@ -1211,17 +1217,21 @@ open class ProductDetailsViewModel(
             ProductDetailsActivity.NavigationTabs.INFOS ->
                 tab.shouldBeDisplayed =
                     productInfoSectionVisibility.get()
+
             ProductDetailsActivity.NavigationTabs.NUTRITION ->
                 tab.shouldBeDisplayed =
                     productNutritionSectionVisibility.get()
+
             ProductDetailsActivity.NavigationTabs.ALTERNATE ->
                 tab.shouldBeDisplayed =
                     productAlternativesSectionVisibility.get()
+
             ProductDetailsActivity.NavigationTabs.LABELS ->
                 tab.shouldBeDisplayed =
                     productQualificationViewModel.get() != null &&
                     scoreInnitViewModel.get()?.isPresent ?: false ||
                     product.isLocalProducerProduct()
+
             ProductDetailsActivity.NavigationTabs.INDEXES -> {
                 val qualityLabelViewModels =
                     productQualificationViewModel.get()?.qualityLabelViewModels
@@ -1233,6 +1243,7 @@ open class ProductDetailsViewModel(
             ProductDetailsActivity.NavigationTabs.SELLER ->
                 tab.shouldBeDisplayed =
                     hasMarketPlaceSeller
+
             ProductDetailsActivity.NavigationTabs.OFFERS -> {
                 tab.shouldBeDisplayed = hasSimilarOffer.get()
                 tab.titleTab = similarOfferCountTitle.get()

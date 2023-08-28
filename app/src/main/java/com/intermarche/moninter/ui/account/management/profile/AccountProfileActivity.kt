@@ -11,7 +11,9 @@ import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.UpdateProfileInteractor.WarningOnLostLoyaltyException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.isFrFlavor
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
@@ -98,7 +100,10 @@ class AccountProfileActivity : BaseActivity(R.layout.account_profile_activity) {
         }
 
         formValidator.setFormRootView(findViewById(R.id.account_profil_container))
-
+        if (isFrFlavor()) {
+            rootView.findViewById<FormTextInputLayout>(R.id.account_profil_textinput_nif).visibility =
+                View.GONE
+        }
         viewManager = if (viewModel.form.isProfessionnal) {
             ProfessionalFormViewManager(
                 rootView,
@@ -193,6 +198,7 @@ class AccountProfileActivity : BaseActivity(R.layout.account_profile_activity) {
                                 }
                             }
                         }
+
                         else -> {
                             alertDialog = showAlertDialog {
                                 setTitle(R.string.account_profile_error_dialog_unkown_msg)

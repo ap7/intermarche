@@ -39,10 +39,9 @@ class ItmOrdersUseCase(
         return Single.zip(
             getAccountId(),
             getLocalStoreId(),
-            BiFunction { accountId, storeId ->
-                Pair(accountId, storeId)
-            },
-        ).flatMap {
+        ) { accountId, storeId ->
+            Pair(accountId, storeId)
+        }.flatMap {
             ordersPlacedRepository.placedOrders(
                 accountId = it.first,
                 withOnGoing = true,

@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.management.profile
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.isPtFlavor
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.utils.applyWithoutHintAnimation
@@ -35,11 +36,15 @@ class ProfessionalFormViewManager(
         }
 
         companyIdView.applyWithoutHintAnimation {
-            validator = Field.NineNumbersField::validate
-            wording = form.companyId
-            textChangeListener = { text ->
-                form.companyId = text
-                showSubmitButton()
+            if (isPtFlavor()) {
+                visibility = View.GONE
+            } else {
+                validator = Field.NineNumbersField::validate
+                wording = form.companyId
+                textChangeListener = { text ->
+                    form.companyId = text
+                    showSubmitButton()
+                }
             }
         }
 

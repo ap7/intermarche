@@ -5,6 +5,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.UpdateProfileInteractor
+import com.intermarche.moninter.isFrFlavor
 import io.reactivex.Completable
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -64,7 +65,7 @@ class AccountProfileViewModel(
             birthDate = form.birthDate
                 ?: if (!form.isProfessionnal) return missingField("birthDate") else null,
             companyName = form.companyName,
-            companyId = form.companyId,
+            companyId = if (isFrFlavor()) form.companyId else null,
             removeLoyaltyOnConflict = removeLoyaltyOnConflict,
             nif = form.nif.takeIf { it?.isNotBlank() ?: false },
         )

@@ -528,7 +528,7 @@
     <string name="loyalty_voucher_title">Os meus vales de compras</string>
     <string name="loyalty_create_card">Criar meu Cartão</string>
     <string name="loyalty_create_card_secondary">Criar meu Cartão</string>
-    <string name="loyalty_link_faq_messsage">T_Besoin d’aide ? Rendez-vous dans la FAQ.</string>
+    <string name="loyalty_link_faq_messsage">Precisa de ajuda ou outro esclarecimento? Contacte-nos através do e-mail lojaonline@mousquetaires.com</string>
     <string name="advantages_tile_sticker_none">As minhas operações de selos</string>
     <plurals name="advantages_tile_sticker_operation">
         <item quantity="one">%d operação de selos</item>
@@ -801,8 +801,8 @@
     <string name="order_recap_number">N.º %s</string>
     <string name="order_recap_number_prefix">N° :</string>
     <plurals name="order_recap_number_products">
-        <item quantity="one">Produit :</item>
-        <item quantity="other">Produits :</item>
+        <item quantity="one">Produto :</item>
+        <item quantity="other">Produtos :</item>
     </plurals>
     <string name="order_recap_footer">* A preparação de produtos frescos ao corte e as substituições (caso tenham sido aceites) podem fazer com que o montante final da sua encomenda varie bem como o montante de desconto em cartão deduzido.\n\nSer-lhe-á enviado um e-mail de resumo com o montante real a debitar assim que as nossas equipas terminem a preparação.</string>
     <string name="order_recap_delivery_comment">Comentários sobre a entrega</string>
@@ -2323,7 +2323,7 @@
     <string name="checkout_footer_volumecost">Líquidos pesados</string>
     <string name="checkout_footer_voucher">Vale(s) de compras</string>
     <string name="checkout_footer_discount">Desconto</string>
-    <string name="checkout_footer_cashback">Saldo utilizadoe</string>
+    <string name="checkout_footer_cashback">Saldo utilizado</string>
     <string name="checkout_footer_savings">Desconto imediato</string>
 
     <string name="checkout_footer_total_expanded">Total</string>

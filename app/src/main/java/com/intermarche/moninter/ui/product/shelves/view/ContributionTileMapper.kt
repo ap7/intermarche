@@ -4,6 +4,7 @@ import android.net.Uri
 import com.intermarche.moninter.domain.product.category.ContributionTile.ContributionMedia
 import com.intermarche.moninter.domain.product.category.ContributionTile.ContributionMedia.MediaLinkType.FAMILY
 import com.intermarche.moninter.domain.product.category.ContributionTile.ContributionMedia.MediaLinkType.SHOP
+import com.intermarche.moninter.domain.product.category.ContributionTile.ContributionMedia.MediaLinkType.SUB_FAMILY
 import com.intermarche.moninter.domain.product.category.ContributionTile.ContributionMedia.MediaLinkType.URL
 import com.intermarche.moninter.domain.product.category.ContributionTile.Type.NAVIGATION
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -31,7 +32,7 @@ fun ProductCategory.retrieveNavigationMedia(): List<ContributionTileUi> =
 fun ContributionMedia.resolveRedirectUri(): Uri? = runCatching {
     val redirectLink = this.link.trim()
     when (this.linkType) {
-        FAMILY -> "$DEEP_LINK_FAMILY_BASE_PATH$redirectLink".resolveDeeplinkUriForPath()
+        FAMILY, SUB_FAMILY -> "$DEEP_LINK_FAMILY_BASE_PATH$redirectLink".resolveDeeplinkUriForPath()
         SHOP -> "$DEEP_LINK_SHOP_BASE_PATH$redirectLink".resolveDeeplinkUriForPath()
         URL -> Uri.parse(redirectLink)
     }

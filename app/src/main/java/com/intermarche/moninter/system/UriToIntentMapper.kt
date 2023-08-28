@@ -359,10 +359,12 @@ class UriToIntentMapper(
                         )
                     }
 
-                    else -> AccountHelpActivity.createIntent(
-                        activity,
-                        notLogOnUserUi = !userSession.isSignedIn(),
-                    )
+                    else -> {
+                        AccountHelpActivity.createIntent(
+                            activity,
+                            notLogOnUserUi = !userSession.isSignedIn(),
+                        )
+                    }
                 }
             }
         }
@@ -458,7 +460,7 @@ class UriToIntentMapper(
         return Result.success(FavouriteActivity.createIntent(activity))
     }
 
-    @Suppress("ThrowsCount", "CyclomaticComplexMethod")
+    @Suppress("ThrowsCount", "CyclomaticComplexMethod", "LongMethod", "MagicNumber")
     private suspend fun manageNavigationToRayon(uri: Uri): Result<Intent> {
         return withContext(backgroundDispatcher) {
             runSuspendCatching {
@@ -486,7 +488,7 @@ class UriToIntentMapper(
                                 if (universeId != null) {
                                     getUniverseById(universeId).await().let {
                                         ProductShelvesActivity.createIntent(
-                                            activity, it,
+                                            source = activity, category = it,
                                         )
                                     }
                                 } else {
@@ -495,16 +497,18 @@ class UriToIntentMapper(
                             }
                         }
 
-                        4 -> {
+                        4, 5 -> {
                             val rayonId = pathSegments[2].toIntOrNull()
                             val familyId = pathSegments[3].toIntOrNull()
+                            val subFamilyId = pathSegments.getOrNull(4)?.toIntOrNull()
                             if (universeId != null && rayonId != null) {
                                 observeProductCategory(universeId, rayonId).await().let {
                                     ProductFamiliesActivity.createIntent(
-                                        activity,
+                                        source = activity,
                                         universe = it.first,
                                         category = it.second,
                                         familyId = familyId,
+                                        subFamilyId = subFamilyId,
                                     )
                                 }
                             } else {
@@ -682,7 +686,7 @@ class UriToIntentMapper(
             val isHubRedirection =
                 uri.lastPathSegment.orEmpty().contains(PROSPECTUS_PATH_SEGMENT, true)
             runSuspendCatching {
-                userStoresManager.getStoreOrError().await().let { store ->
+                userStoresManager.getStoreOrError().await().let {
                     if (isHubRedirection) {
                         createProspectusHubIntent()
                     } else {

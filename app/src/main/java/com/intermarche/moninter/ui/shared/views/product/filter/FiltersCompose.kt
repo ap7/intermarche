@@ -135,6 +135,7 @@ fun FiltersView(
                                     actions(FiltersViewModel.Action.FilterInfoAction(it))
                                 },
                             )
+
                             is OptinFilterViewModel -> SwitchFilter(
                                 checked = item.checked,
                                 enabled = state !is FiltersViewModel.State.Loading,
@@ -153,8 +154,8 @@ fun FiltersView(
                         primaryActionLabelRes = R.string.retry,
                         primaryAction = { actions(FiltersViewModel.Action.Retry) },
                     )
-                    else -> {
-                    }
+
+                    else -> Unit
                 }
             }
         }

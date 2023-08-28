@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.product.families.view
 
-import android.content.Context
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
@@ -64,13 +63,13 @@ class ProductFamiliesViewManager(
     }
 
     private var familiesAdapter =
-        PagerAdapter(view.context, supportFragmentManager, shelf = shelf, universe = universe)
+        PagerAdapter(supportFragmentManager, shelf = shelf, universe = universe)
     val currentFragment: ProductFamilyFragment?
         get() = familiesAdapter.currentFragment
 
     fun setFamilies(items: List<UiCategory>, familyId: Int? = null) {
         if (items == familiesAdapter.families) return // Do not reload pager when nothing changed
-        PagerAdapter(view.context, supportFragmentManager, items, shelf, universe).let {
+        PagerAdapter(supportFragmentManager, items, shelf, universe).let {
             familiesAdapter = it
             viewPager.adapter = it
         }
@@ -107,7 +106,6 @@ class ProductFamiliesViewManager(
     /* ***************** */
 
     private class PagerAdapter(
-        val context: Context,
         fragmentManager: FragmentManager,
         val families: List<UiCategory> = emptyList(),
         private val shelf: ProductCategory,
@@ -117,15 +115,19 @@ class ProductFamiliesViewManager(
         var currentFragment: ProductFamilyFragment? = null
             private set
 
-        override fun getItem(position: Int): Fragment = ProductFamilyFragment.newInstance(
-            SimplifiedProductCategory(
-                families[position].category.id,
-                families[position].category.name,
-            ),
-            SimplifiedProductCategory(shelf.id, shelf.name),
-            universe.name,
-            universeId = universe.id,
-        )
+        override fun getItem(position: Int): Fragment {
+            val uiCategory = families[position]
+            return ProductFamilyFragment.newInstance(
+                category = SimplifiedProductCategory(
+                    id = uiCategory.category.id,
+                    name = uiCategory.name,
+                ),
+                shelf = SimplifiedProductCategory(shelf.id, shelf.name),
+                universe = universe.name,
+                universeId = universe.id,
+                preselectFiltersIds = uiCategory.preselectedFiltersIds,
+            )
+        }
 
         override fun getCount() = families.size
 

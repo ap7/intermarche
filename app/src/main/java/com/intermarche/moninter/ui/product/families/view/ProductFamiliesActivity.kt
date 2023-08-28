@@ -47,20 +47,25 @@ class ProductFamiliesActivity :
     FiltersFragmentListener {
 
     companion object {
-        private val ARG_SHELF_CATEGORY = "x-shelf-category"
-        private val ARG_UNIVERSE_CATEGORY = "x-universe-category"
-        private val ARG_FAMILY_ID = "x-family-id"
+        private const val ARG_SHELF_CATEGORY = "x-shelf-category"
+        private const val ARG_UNIVERSE_CATEGORY = "x-universe-category"
+        private const val ARG_FAMILY_ID = "x-family-id"
+        private const val ARG_SUB_FAMILY_ID = "x-sub-family-id"
 
         fun createIntent(
             source: Activity,
             category: ProductCategory,
             universe: ProductCategory,
             familyId: Int? = null,
+            subFamilyId: Int? = null,
         ) = source.intentFor<ProductFamiliesActivity>().apply {
             putExtra(ARG_SHELF_CATEGORY, category)
             putExtra(ARG_UNIVERSE_CATEGORY, universe)
             familyId?.let {
                 putExtra(ARG_FAMILY_ID, familyId)
+            }
+            subFamilyId?.let {
+                putExtra(ARG_SUB_FAMILY_ID, subFamilyId)
             }
         }
     }
@@ -173,7 +178,6 @@ class ProductFamiliesActivity :
     private val disposables = CompositeDisposable()
     private lateinit var shelf: ProductCategory
     private lateinit var universe: ProductCategory
-    private var familyId: Int? = null
 
     /* ***************** */
     /*     Life cycle    */
@@ -184,9 +188,7 @@ class ProductFamiliesActivity :
         injector.appComponent().inject(this)
         shelf = intent.extras?.getParcelable(ARG_SHELF_CATEGORY)!!
         universe = intent.extras?.getParcelable(ARG_UNIVERSE_CATEGORY)!!
-        if (intent.hasExtra(ARG_FAMILY_ID)) {
-            familyId = intent?.extras?.getInt(ARG_FAMILY_ID)
-        }
+
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         title = shelf.name
         tagManager.sendShelfVisited(shelf.name)
@@ -234,11 +236,27 @@ class ProductFamiliesActivity :
             .subscribe(
                 { categories ->
                     if (categories.isNotEmpty()) {
-                        viewManager.setFamilies(categories, familyId)
-                        if (familyId != null) {
+                        val familyId = intent?.extras?.getInt(ARG_FAMILY_ID)?.also {
                             intent.removeExtra(ARG_FAMILY_ID)
-                            familyId = null
                         }
+                        val subFamilyId = intent?.extras?.getInt(ARG_SUB_FAMILY_ID)?.also {
+                            intent.removeExtra(ARG_SUB_FAMILY_ID)
+                        }
+
+                        val uiCategories = if (familyId != null && subFamilyId != null) {
+                            categories.map { uiCategory ->
+                                if (uiCategory.category.id == familyId) {
+                                    uiCategory.copy(
+                                        preselectedFiltersIds = listOf(subFamilyId.toString()),
+                                    )
+                                } else {
+                                    uiCategory
+                                }
+                            }
+                        } else {
+                            categories
+                        }
+                        viewManager.setFamilies(uiCategories, familyId)
                     }
                 },
                 { t ->

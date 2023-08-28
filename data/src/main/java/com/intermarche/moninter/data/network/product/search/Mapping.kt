@@ -59,12 +59,10 @@ internal fun Int.toFilterType(): FilterType? = when (this) {
 }
 
 internal fun Query.Filter.toJson() = ProductSearchFilterJson(
-    id.toIntOrNull()
-        ?: 0,
-    type.toJson(),
-    name,
-    productCount
-        ?: 0,
+    id = id.toIntOrNull() ?: 0,
+    type = type.toJson(),
+    name = name,
+    productCount = productCount ?: 0,
 )
 
 internal fun ProductsSearchResponseJson.toProductList(
@@ -96,8 +94,15 @@ fun ProductSearchFilterJson.resolveFilterType(parentLabel: String): FilterType? 
 }
 
 fun ProductSearchFilterJson.toFilter(): Query.Filter? {
-    val type = resolveFilterType(this.name)
-    return if (type != null) Query.Filter(id.toString(), type, name, productCount) else null
+    val type = resolveFilterType(this.name.orEmpty())
+    return type?.let {
+        Query.Filter(
+            id = id.toString(),
+            type = it,
+            name = name,
+            productCount = productCount,
+        )
+    }
 }
 
 fun List<String>.itmIdsToRetrieveByIdsRequestJson(): RetrieveByIdsRequestJson =

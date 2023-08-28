@@ -6,6 +6,7 @@ import com.intermarche.moninter.data.network.product.category.ContributionTileJs
 import com.intermarche.moninter.data.network.product.category.ContributionTileJson.ContributionMediaJson.MediaLinkTypeJson
 import com.intermarche.moninter.data.network.product.category.ContributionTileJson.ContributionMediaJson.MediaLinkTypeJson.FAMILY
 import com.intermarche.moninter.data.network.product.category.ContributionTileJson.ContributionMediaJson.MediaLinkTypeJson.SHOP
+import com.intermarche.moninter.data.network.product.category.ContributionTileJson.ContributionMediaJson.MediaLinkTypeJson.SUB_FAMILY
 import com.intermarche.moninter.data.network.product.category.ContributionTileJson.ContributionMediaJson.MediaLinkTypeJson.URL
 import com.intermarche.moninter.data.network.product.category.ContributionTileJson.ContributionMediaJson.MediaTypeJson.MOBILE
 import com.intermarche.moninter.data.network.product.category.ContributionTileJson.TypeJson.BRAND
@@ -85,6 +86,9 @@ data class ContributionTileJson(
         enum class MediaLinkTypeJson {
             @SerializedName("FAMILY")
             FAMILY,
+
+            @SerializedName("SUB_FAMILY")
+            SUB_FAMILY,
 
             @SerializedName("SHOP")
             SHOP,
@@ -167,12 +171,13 @@ private fun MediaLinkTypeJson?.toDomain(): MediaLinkType? = when (this) {
     FAMILY -> MediaLinkType.FAMILY
     SHOP -> MediaLinkType.SHOP
     URL -> MediaLinkType.URL
-    else -> null
+    SUB_FAMILY -> MediaLinkType.SUB_FAMILY
+    null -> null
 }
 
 private fun ContributionTileJson.TypeJson?.toDomain(): Type? = when (this) {
     BRAND -> Type.BRAND
     LIST -> Type.LIST
     NAVIGATION -> Type.NAVIGATION
-    else -> null
+    null -> null
 }

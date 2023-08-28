@@ -63,18 +63,21 @@ class ProductFamilyFragment :
         private const val ARG_UNIVERSE_CATEGORY = "x-universe-category"
         private const val ARG_SHELF_CATEGORY = "x-shelf-category"
         private const val ARG_UNIVERSE_ID_CATEGORY = "x-shelf-univer-id"
+        private const val ARG_PRE_SELECTED_FILTERS_IDS = "x-shelf-preselected-filters-ids"
 
         fun newInstance(
             category: SimplifiedProductCategory,
             shelf: SimplifiedProductCategory,
             universe: String,
             universeId: Int,
+            preselectFiltersIds: List<String> = emptyList(),
         ) = ProductFamilyFragment().apply {
             arguments = Bundle().apply {
                 putParcelable(ARG_FAMILY_CATEGORY, category)
                 putParcelable(ARG_SHELF_CATEGORY, shelf)
                 putString(ARG_UNIVERSE_CATEGORY, universe)
                 putInt(ARG_UNIVERSE_ID_CATEGORY, universeId)
+                putStringArrayList(ARG_PRE_SELECTED_FILTERS_IDS, ArrayList(preselectFiltersIds))
             }
         }
     }
@@ -379,7 +382,9 @@ class ProductFamilyFragment :
     }
 
     override fun setCategory() {
-        viewModel.setCategory(family.id, universeId)
+        val autoSelectedFilterIds =
+            arguments?.getStringArrayList(ARG_PRE_SELECTED_FILTERS_IDS) ?: emptyList<String>()
+        viewModel.setCategory(family.id, universeId, autoSelectedFilterIds)
     }
 
     override val recommendationScreenTag: RecommendationScreenTag? = RecommendationScreenTag.RAYON

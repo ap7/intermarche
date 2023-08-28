@@ -59,6 +59,7 @@ data class ContributionTile(
         @Keep
         enum class MediaLinkType {
             FAMILY,
+            SUB_FAMILY,
             SHOP,
             URL,
         }

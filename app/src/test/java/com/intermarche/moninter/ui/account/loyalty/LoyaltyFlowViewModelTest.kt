@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.UpdateAccountInformationsUseCase
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.loyalty.CreateLoyaltyCardUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
@@ -92,6 +93,9 @@ class LoyaltyFlowViewModelTest {
     @Mock
     private lateinit var mockPreferences: SharedPreferences
 
+    @Mock
+    private lateinit var updateAccountInformationsUseCase: UpdateAccountInformationsUseCase
+
     private val account = onlineAccount
 
     @Before
@@ -119,6 +123,7 @@ class LoyaltyFlowViewModelTest {
             form = form,
             storesManager = storesManager,
             loyaltyRepository = loyaltyRepository,
+            updateAccountInformationsUseCase = updateAccountInformationsUseCase,
             backgroundDispatcher = testDispatcher,
         )
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("accountId"))
@@ -141,7 +146,7 @@ class LoyaltyFlowViewModelTest {
         val viewModel = LoyaltyFlowViewModel(
             mockedAccountService, verifyLoyaltyCardUseCase, createLoyaltyCardUseCase,
             userProfile, termsOfServiceApi, UrlEnvConfig.QA, formModel, storesManager,
-            loyaltyRepository,
+            loyaltyRepository, updateAccountInformationsUseCase,
         )
 
         // Then

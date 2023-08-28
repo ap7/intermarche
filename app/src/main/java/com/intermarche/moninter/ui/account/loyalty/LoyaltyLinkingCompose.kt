@@ -1,0 +1,121 @@
+package com.intermarche.moninter.ui.account.loyalty
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
+import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
+import com.intermarche.moninter.ui.designsystem.molecules.ItmOutlinedTextField
+
+@Composable
+fun LoyaltyLinkingCompose(
+    viewModel: LoyaltyFlowViewModel,
+    listener: (LoyaltyLinkingAction) -> Unit,
+) {
+    val uiState = viewModel.loyaltyFieldsState.collectAsState().value
+    Column(
+        verticalArrangement = spacedBy(16.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .background(ItmColors.white)
+            .padding(16.dp),
+    ) {
+        ItmOutlinedTextField(
+            value = uiState.cardNumber,
+            onValueChange = { viewModel.updateCard(it) },
+            labelRes = R.string.loyalty_linking_card_number,
+            modifier = Modifier.fillMaxWidth(),
+            keyboardType = KeyboardType.Number,
+            imeAction = ImeAction.Next,
+            maxChars = CARD_LENGTH,
+            singleLine = true,
+            isError = uiState.cardNumberError.first,
+            errorMessageRes = uiState.cardNumberError.second,
+            trailingIcon = {
+                Icon(
+                    painterResource(R.drawable.ic_search_barcode_scan),
+                    contentDescription = null,
+                    modifier = Modifier
+                        .clickable { listener.invoke(LoyaltyLinkingAction.ScanCard) },
+                )
+            },
+        )
+        ItmOutlinedTextField(
+            value = uiState.firstName,
+            onValueChange = { viewModel.updateFirstName(it) },
+            labelRes = R.string.full_form_field_firstname,
+            modifier = Modifier.fillMaxWidth(),
+            keyboardType = KeyboardType.Text,
+            imeAction = ImeAction.Next,
+            singleLine = true,
+            isError = uiState.firstNameError.first,
+            errorMessageRes = uiState.firstNameError.second,
+        )
+        ItmOutlinedTextField(
+            value = uiState.lastName,
+            onValueChange = { viewModel.updateLastName(it) },
+            labelRes = R.string.full_form_field_lastname,
+            modifier = Modifier.fillMaxWidth(),
+            keyboardType = KeyboardType.Text,
+            imeAction = ImeAction.Next,
+            singleLine = true,
+            isError = uiState.lastNameError.first,
+            errorMessageRes = uiState.lastNameError.second,
+        )
+        ItmOutlinedTextField(
+            value = uiState.birthDateReadable,
+            onValueChange = { },
+            readOnly = true,
+            onClick = { listener.invoke(LoyaltyLinkingAction.BirthDateChange) },
+            labelRes = R.string.full_form_field_birthdate,
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true,
+            isError = uiState.birthDateError.first,
+            errorMessageRes = uiState.birthDateError.second,
+        )
+        Spacer(modifier = Modifier.height(32.dp))
+        ItmCard(
+            modifier = Modifier,
+            containerColor = ItmColors.grey100,
+            withElevation = false,
+        ) {
+            Column(
+                verticalArrangement = spacedBy(8.dp),
+                modifier = Modifier.padding(16.dp),
+            ) {
+                TextContentMB(labelRes = R.string.loyalty_linking_info_title)
+                TextContentMR(labelRes = R.string.loyalty_linking_info_message)
+                TextContentMB(
+                    labelRes = R.string.loyalty_linking_faq_redirection,
+                    modifier = Modifier.clickable { listener.invoke(LoyaltyLinkingAction.GoToFaq) },
+                )
+            }
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+        ItmFilledButton(
+            labelRes = R.string.loyalty_linking_validate,
+            enabled = uiState.ctaEnabled,
+            onClick = { listener.invoke(LoyaltyLinkingAction.Validate) },
+            modifier = Modifier.fillMaxWidth(),
+            isLoading = uiState.ctaLoading,
+        )
+    }
+}

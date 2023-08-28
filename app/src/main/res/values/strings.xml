@@ -660,6 +660,10 @@
     <string name="loyalty_form_error_dialog_unkown_title">@string/error_ws</string>
     <string name="loyalty_form_title">Nouvelle carte</string>
     <string name="loyalty_validate_error_already_associated_title">La carte est déjà associée à un autre compte, veuillez contacter le service client.</string>
+    <string name="loyalty_linking_info_title">Vous avez une carte déjà activée :</string>
+    <string name="loyalty_linking_info_message">Votre carte est déjà associée à “une identité” veillez à ce que les informations “affichées ci-dessus” correspondent bien à celles “déjà saisie lors passage en point de vente.”</string>
+    <string name="loyalty_linking_faq_redirection">Besoin d\'aide ? Rendez-vous dans la FAQ.</string>
+    <string name="loyalty_linking_validate">Valider</string>
     <string name="loyalty_linking_button">@string/validate</string>
     <string name="loyalty_linking_card_number">Numéro de carte de fidélité</string>
     <string name="loyalty_linking_card_number_length">0/19</string>

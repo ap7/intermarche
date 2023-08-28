@@ -230,6 +230,7 @@
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.account.loyalty.LoyaltyLinkingActivity"
+            android:label="@string/activate_loyalty_card_title"
             android:parentActivityName=".ui.account.management.discount.AccountAdvantagesActivity"
             android:screenOrientation="sensorPortrait" />
         <activity

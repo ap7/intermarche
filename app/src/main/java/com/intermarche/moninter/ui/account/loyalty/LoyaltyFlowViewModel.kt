@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.UpdateAccountInformationsUseCase
 import com.intermarche.moninter.domain.account.asMailInput
 import com.intermarche.moninter.domain.account.isMobilePhone
 import com.intermarche.moninter.domain.loyalty.CreateLoyaltyCardUseCase
@@ -26,14 +27,23 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LsCardFlow
 import com.intermarche.moninter.ui.account.signup.FullFormModel
+import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.tos.TosViewModel
+import com.intermarche.moninter.utils.DateFormatter
+import com.intermarche.moninter.utils.Either
 import io.reactivex.Observable
 import io.reactivex.Single
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.threeten.bp.LocalDate
+
+const val CARD_LENGTH = 19
 
 @Suppress("LongParameterList")
 class LoyaltyFlowViewModel(
@@ -46,6 +56,7 @@ class LoyaltyFlowViewModel(
     val form: FullFormModel,
     val storesManager: UserStoresManager,
     private val loyaltyRepository: LoyaltyRepository,
+    private val updateAccountInformationsUseCase: UpdateAccountInformationsUseCase,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : TosViewModel(termsOfServiceApi = termsOfServiceApi, urlEnvConfig = urlEnvConfig) {
 
@@ -73,6 +84,128 @@ class LoyaltyFlowViewModel(
     var lsCardPdvId: String? = null
     var operationalCardStoreId: String? = null
     var customContext: NavigableActivity.Type? = null
+
+    private val _loyaltyFieldsState = MutableStateFlow(LoyaltyLinkingUiState())
+    val loyaltyFieldsState: StateFlow<LoyaltyLinkingUiState> = _loyaltyFieldsState
+
+    private val _event = MutableSharedFlow<LoyaltyLinkingEvent>()
+    val event: SharedFlow<LoyaltyLinkingEvent> = _event
+
+    init {
+        viewModelScope.launch(backgroundDispatcher) {
+            _loyaltyFieldsState.update {
+                it.copy(
+                    birthDate = form.birthDate,
+                    firstName = form.firstName ?: "",
+                    lastName = form.lastName ?: "",
+                    birthDateReadable = form.birthDate?.let { DateFormatter.format(it) } ?: "",
+                )
+            }
+        }
+    }
+
+    private fun checkFieldsValidity() {
+        viewModelScope.launch(backgroundDispatcher) {
+            _loyaltyFieldsState.value.let {
+                val firstNameError = Field.FirstNameField.validate(it.firstName, true)
+                val lastNameError = Field.LastNameField.validate(it.lastName, true)
+                val valid = firstNameError.value && lastNameError.value
+                _loyaltyFieldsState.update { it.copy(ctaEnabled = valid) }
+            }
+        }
+    }
+
+    fun updateCard(value: String) {
+        viewModelScope.launch(backgroundDispatcher) {
+            _loyaltyFieldsState.update { it.copy(cardNumber = value) }
+        }
+    }
+
+    fun updateFirstName(value: String) {
+        viewModelScope.launch(backgroundDispatcher) {
+            val error = Field.FirstNameField.validate(value, true)
+            _loyaltyFieldsState.update {
+                it.copy(
+                    firstName = value,
+                    firstNameError = fieldErrorToUiError(error),
+                    fieldsModified = true,
+                )
+            }
+            checkFieldsValidity()
+        }
+    }
+
+    fun updateLastName(value: String) {
+        viewModelScope.launch(backgroundDispatcher) {
+            val error = Field.LastNameField.validate(value, true)
+            _loyaltyFieldsState.update {
+                it.copy(
+                    lastName = value,
+                    lastNameError = fieldErrorToUiError(error),
+                    fieldsModified = true,
+                )
+            }
+            checkFieldsValidity()
+        }
+    }
+
+    fun updateBirthDate(date: LocalDate) {
+        viewModelScope.launch(backgroundDispatcher) {
+            _loyaltyFieldsState.update {
+                it.copy(
+                    birthDate = date,
+                    birthDateReadable = DateFormatter.format(date),
+                    fieldsModified = true,
+                )
+            }
+        }
+    }
+
+    fun validateAndUpdatedAccountIfNeeded() {
+        viewModelScope.launch(backgroundDispatcher) {
+            _loyaltyFieldsState.value.let {
+                val firstNameError = Field.FirstNameField.validate(it.firstName, true)
+                val lastNameError = Field.LastNameField.validate(it.lastName, true)
+                val cardError = Field.LoyaltyCardField.validate(it.cardNumber, true)
+                if (firstNameError.value && lastNameError.value && cardError.value) {
+                    _loyaltyFieldsState.update { it.copy(ctaLoading = true) }
+                    updateLegacyForm()
+                    if (it.fieldsModified) {
+                        val accountRequest = buildAccountRequest()
+                        val updateRequest = updateAccountInformationsUseCase.execute(accountRequest)
+                        if (updateRequest.isSuccess) {
+                            _event.emit(LoyaltyLinkingEvent.GoToTOS)
+                        } else {
+                            _event.emit(LoyaltyLinkingEvent.ErrorUpdateAccount)
+                        }
+                    } else {
+                        _event.emit(LoyaltyLinkingEvent.GoToTOS)
+                    }
+                    _loyaltyFieldsState.update { it.copy(ctaLoading = false) }
+                } else {
+                    _loyaltyFieldsState.update {
+                        it.copy(
+                            cardNumberError = fieldErrorToUiError(cardError),
+                            firstNameError = fieldErrorToUiError(firstNameError),
+                            lastNameError = fieldErrorToUiError(lastNameError),
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    private fun updateLegacyForm() {
+        loyaltyFieldsState.value.let {
+            form.birthDate = it.birthDate
+            form.firstName = it.firstName
+            form.lastName = it.lastName
+            form.loyaltyCardNumber = it.cardNumber
+        }
+    }
+
+    private fun fieldErrorToUiError(error: Either<Boolean, Int>) =
+        !error.value to (if (error.message != 0) error.message else null)
 
     private fun getStoreLoyaltyId(): String? = operationalCardStoreId
         ?: userProfile.getLoyaltyStore()?.id
@@ -161,10 +294,12 @@ class LoyaltyFlowViewModel(
                 is CREATION -> {
                     isCreatingLoyaltyCard = true
                 }
+
                 is LINKING -> {
                     isCreatingLoyaltyCard = false
                     attachCard = true
                 }
+
                 is LsCardFlow -> {
                     isCreatingLoyaltyCard = false
                     if (localFlowType.withAccountCreation) {
@@ -358,3 +493,18 @@ internal fun formToQuadruplet(form: FullFormModel) = LoyaltyIdentifiers(
 
 class UserNotConnectedException : Throwable("User not connected.")
 class NoLoyaltyCardException : Throwable("User has to put loyalty card number.")
+
+data class LoyaltyLinkingUiState(
+    val cardNumber: String = "",
+    val cardNumberError: Pair<Boolean, Int?> = false to null,
+    val firstName: String = "",
+    val firstNameError: Pair<Boolean, Int?> = false to null,
+    val lastName: String = "",
+    val lastNameError: Pair<Boolean, Int?> = false to null,
+    val birthDateReadable: String = "",
+    val birthDate: LocalDate? = null,
+    val birthDateError: Pair<Boolean, Int?> = false to null,
+    val ctaEnabled: Boolean = true,
+    val ctaLoading: Boolean = false,
+    val fieldsModified: Boolean = false,
+)

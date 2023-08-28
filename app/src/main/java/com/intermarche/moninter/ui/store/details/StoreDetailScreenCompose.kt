@@ -458,8 +458,15 @@ fun GasStationOpeningStateEntryCardCompose(
                     modifier = Modifier.padding(4.dp),
                 )
                 if (!state.isOpen) {
+                    val wording = if (state.openingMessage?.state ==
+                        StoreOpenTillMessageUi.StoreState.CLOSED_WILL_OPEN_NEXT_DAY
+                    ) {
+                        stringResource(id = R.string.store_locator_list_item_store_closed)
+                    } else {
+                        state.openingMessage?.hourMessage
+                    }
                     TagLightenError(
-                        text = state.openingMessage?.hourMessage ?: "",
+                        text = wording ?: "",
                         modifier = Modifier.padding(4.dp),
                     )
                 } else {
@@ -681,20 +688,21 @@ fun StoreOpeningDaysCompose(
         }
         Spacer(modifier = Modifier.height(16.dp))
         storeDetailUiState.storeOpeningDatesSheetUi?.openingDaysUi?.forEach {
-            Row(Modifier.fillMaxWidth()) {
+            Row(
+                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier.fillMaxWidth().padding(end = 16.dp),
+            ) {
                 if (it.isBold) {
                     TextContentMB(
                         labelString = it.day,
                         modifier = Modifier.defaultMinSize(minWidth = 72.dp),
                     )
-                    Spacer(modifier = Modifier.width(24.dp))
                     TextContentMB(labelString = it.time)
                 } else {
                     TextContentMR(
                         labelString = it.day,
                         modifier = Modifier.defaultMinSize(minWidth = 72.dp),
                     )
-                    Spacer(modifier = Modifier.width(24.dp))
                     TextContentMR(labelString = it.time)
                 }
             }

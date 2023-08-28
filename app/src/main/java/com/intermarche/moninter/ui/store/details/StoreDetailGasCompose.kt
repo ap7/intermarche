@@ -31,7 +31,6 @@ import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.designsystem.atoms.ItmTextButton
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryOutlinedButtonBlack
 import com.intermarche.moninter.ui.designsystem.atoms.TagGasPrice
-import com.intermarche.moninter.ui.designsystem.atoms.TagLightenError
 import com.intermarche.moninter.ui.designsystem.atoms.TagLightenPositive
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.SubtitleB
@@ -113,7 +112,7 @@ fun GasStationDetailsPrices(
         TextTitle1(labelRes = R.string.home_gas_prices_title)
         LazyVerticalGrid(
             verticalArrangement = spacedBy(16.dp),
-            columns = GridCells.Fixed(2),
+            columns = GridCells.Adaptive(168.dp),
         ) {
             items(gasPricesForStation.gasPrices) { gasPrice ->
                 Row(
@@ -157,26 +156,11 @@ fun GasStationDetailsOpenings(detailsUiState: GasStationDetailsUi, modifier: Mod
         modifier = modifier,
     ) {
         SubtitleB(labelRes = R.string.store_detail_gas_station_hours_title)
-        if (
-            !detailsUiState.isOpen &&
-            detailsUiState.openingMessage?.hourMessage?.isNotBlank() == true
-        ) {
-            TagLightenError(
-                text = detailsUiState.openingMessage.hourMessage,
+        if (detailsUiState.is24) {
+            TagLightenPositive(
+                text = stringResource(id = R.string.store_locator_list_item_gas_station_type),
                 modifier = Modifier.padding(4.dp),
             )
-        } else {
-            val text = if (detailsUiState.is24) {
-                stringResource(id = R.string.store_locator_list_item_gas_station_type)
-            } else {
-                detailsUiState.openingMessage?.hourMessage ?: ""
-            }
-            if (text.isNotBlank()) {
-                TagLightenPositive(
-                    text = text,
-                    modifier = Modifier.padding(4.dp),
-                )
-            }
         }
     }
     if (!detailsUiState.is24 && detailsUiState.isOpen) {

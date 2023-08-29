@@ -339,7 +339,9 @@ class HomeViewModel(
             localViewItems.sortedBy { it.key.position }
 
             withContext(uiDispatcher) {
-                if (!viewModelItems.isEmpty()) viewModelItems.clear()
+                if (viewModelItems.isNotEmpty()) {
+                    viewModelItems.clear()
+                }
                 viewModelItems.addAll(localViewItems)
                 setupQuadriptique()
                 setHomeShopsAndGalleries(false)
@@ -908,14 +910,13 @@ class HomeViewModel(
                                 viewModelItems.removeAll { viewModel ->
                                     viewModel is QuadriptiqueViewModel
                                 }
-                                if (viewModelItems.size >= QUADRIPTIQUE_HOME_POSITION + 1) {
-                                    viewModelItems.add(
-                                        QUADRIPTIQUE_HOME_POSITION,
-                                        quadriptiqueViewModel,
-                                    )
-                                } else {
-                                    viewModelItems.add(quadriptiqueViewModel)
-                                }
+                                val quadriptyquePosition =
+                                    if (viewModelItems.firstOrNull() is HomeRemoteContainer) {
+                                        QUADRIPTIQUE_HOME_POSITION
+                                    } else {
+                                        0
+                                    }
+                                viewModelItems.add(quadriptyquePosition, quadriptiqueViewModel)
                             }
                         } else {
                             viewModelItems.removeAll { viewModel ->

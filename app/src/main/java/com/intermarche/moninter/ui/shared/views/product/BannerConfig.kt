@@ -31,7 +31,7 @@ object BannerConfig {
     private const val MARRONNIERS_PLACEMENT_ID_RELEASE = 28903900
 
     const val DISPLAY_RATIO: Float = 1077.0F / 480.0F
-    const val QUADRIPTIQUE_HOME_POSITION = 2
+    const val QUADRIPTIQUE_HOME_POSITION = 1
 
     sealed class AdPlacement(
         val debugId: Int,

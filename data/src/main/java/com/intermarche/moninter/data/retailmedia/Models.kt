@@ -8,11 +8,11 @@ import com.intermarche.moninter.data.retailmedia.RetailMediaConst.CAT_2_KEY
 import com.intermarche.moninter.data.retailmedia.RetailMediaConst.CAT_3_KEY
 import com.intermarche.moninter.data.retailmedia.RetailMediaConst.CAT_4_KEY
 import com.intermarche.moninter.data.retailmedia.RetailMediaConst.SEARCH_KEY
-import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.retailmedia.CallToActionRetailMedia
 import com.intermarche.moninter.domain.retailmedia.ProductRetailMedia
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
 import com.intermarche.moninter.domain.retailmedia.TemplateRetailMediaFormat
+import com.intermarche.moninter.toSlugify
 
 object RetailMediaConst {
     const val CAT_1_KEY = "ID_CAT_LEVEL1"

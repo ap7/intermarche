@@ -6,11 +6,6 @@ import java.text.NumberFormat
 import java.util.Currency
 import java.util.Locale
 
-// Some prices are returned as long, with decimal included.
-// We have to divive them by 100 to properly format them
-// Example : 15,28€ is returned as 1528
-const val DivideOperatorHundred = 100.0
-
 fun Double?.formatPrice() =
     PriceFormatter.itmPriceFormat(price = (this ?: 0.0))
 

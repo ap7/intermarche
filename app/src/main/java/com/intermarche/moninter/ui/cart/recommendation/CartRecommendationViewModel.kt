@@ -5,8 +5,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
+import com.intermarche.moninter.BackgroundDispatcher
 import com.intermarche.moninter.R
-import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.cart.ShoppingCartsUseCase
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase

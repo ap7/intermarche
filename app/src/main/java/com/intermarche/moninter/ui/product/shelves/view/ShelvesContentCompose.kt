@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.category.ContributionTile
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.toSlugify
 import com.intermarche.moninter.tools.analytics.LocalTagManager
 import com.intermarche.moninter.tools.analytics.impression
 import com.intermarche.moninter.ui.ImageLoadingOptions
@@ -50,6 +51,9 @@ data class ContributionTileUi(
     val trackingLabel: String,
     val type: ContributionTile.Type,
 )
+internal fun ContributionTileUi.computeTrackingEventLabel(): String {
+    return "$trackingLabel::${type.name.toSlugify()}"
+}
 
 @Composable
 fun ShelvesContentCompose(
@@ -122,14 +126,14 @@ fun ContributionTileBlocComposable(
         modifier = modifier
             .fillMaxWidth()
             .impression(navigationTile) {
-                tagManager?.sendEditorialTilesImpression(navigationTile)
+                tagManager?.sendEditorialTilesImpression(navigationTile.computeTrackingEventLabel())
             },
     ) {
         LoadImage(
             modifier = Modifier
                 .fillMaxWidth()
                 .clickable {
-                    tagManager?.sendEditorialTileClick(navigationTile)
+                    tagManager?.sendEditorialTileClick(navigationTile.computeTrackingEventLabel())
                     onNavigationTileClick.invoke(navigationTile.uri)
                 },
             imageUrl = navigationTile.imageUrl,

@@ -149,7 +149,6 @@ class OrderRecapActivity :
         recapViewModel.chooseDeliveryUseCase.getSelectedSlot()?.let { timeSlot ->
             recapViewModel.chooseDeliveryUseCase.getChosenAccessMode()?.let { accessMode ->
                 tagManager.logOrderRecap(
-                    timeSlot = timeSlot,
                     totalPrice = totalOrderItm ?: 0.0,
                     orderId = itmOrderId,
                     productIds = recapViewModel.orderRecapUseCase.getItmSellerItems().map { item ->
@@ -221,7 +220,7 @@ class OrderRecapActivity :
                         formatDeliveryDatePackages(
                             it,
                             true,
-                            days = resources.getString(R.string.days),
+                            days = resources.getString(string.days),
                         )
                     },
                     orderServiceType = order.mkpShippingType?.name,

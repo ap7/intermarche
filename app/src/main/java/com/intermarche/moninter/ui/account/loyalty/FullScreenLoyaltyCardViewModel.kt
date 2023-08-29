@@ -4,7 +4,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.intermarche.moninter.di.BackgroundDispatcher
+import com.intermarche.moninter.BackgroundDispatcher
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
 import kotlinx.coroutines.CoroutineDispatcher

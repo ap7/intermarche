@@ -7,7 +7,7 @@ import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationManager
 import androidx.core.location.LocationManagerCompat
-import com.intermarche.moninter.di.BackgroundDispatcher
+import com.intermarche.moninter.BackgroundDispatcher
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.utils.isPermissionGranted

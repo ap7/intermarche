@@ -17,7 +17,7 @@
             android:exported="false"
             tools:node="merge">
             <meta-data
-                android:name="com.intermarche.moninter.statup.AppStartUp"
+                android:name="com.intermarche.moninter.startup.AppStartUp"
                 android:value="androidx.startup" />
         </provider>
         <activity

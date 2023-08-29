@@ -4,7 +4,7 @@ import androidx.lifecycle.AbstractSavedStateViewModelFactory
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.intermarche.moninter.di.BackgroundDispatcher
+import com.intermarche.moninter.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.address.SupplementScope
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.SearchStoresUseCase

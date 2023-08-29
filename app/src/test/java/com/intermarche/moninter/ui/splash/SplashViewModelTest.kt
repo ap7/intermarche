@@ -8,7 +8,7 @@ import com.intermarche.moninter.domain.versioning.AppVersionInfos
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.featureflipping.FeatureFlippingRepository
 import com.intermarche.moninter.iannotation.Feature
-import com.intermarche.moninter.statup.RemoteConfigSyncer
+import com.intermarche.moninter.startup.RemoteConfigSyncer
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.utils.CoroutinesTestRule

@@ -6,8 +6,8 @@ import android.view.MenuItem
 import androidx.activity.viewModels
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.databinding.BilanSavingsActivityBinding
+import com.intermarche.moninter.toSlugify
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity

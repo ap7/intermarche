@@ -17,6 +17,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.BR
+import com.intermarche.moninter.BackgroundDispatcher
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
@@ -29,7 +30,6 @@ import com.intermarche.moninter.core.decoratePriceMkp
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
-import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.DynamicPositionsRepository
 import com.intermarche.moninter.domain.NetworkBaseException
 import com.intermarche.moninter.domain.UserSession

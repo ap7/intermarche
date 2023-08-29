@@ -24,8 +24,9 @@ import com.intermarche.moninter.domain.versioning.AppVersionInfos
 import com.intermarche.moninter.domain.versionstatus.Configuration
 import com.intermarche.moninter.domain.wording.WordingRepository
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.statup.RemoteConfigSyncerStartWorker
+import com.intermarche.moninter.startup.RemoteConfigSyncerStartWorker
 import com.intermarche.moninter.system.ACCOUNT_VALIDATION_PATH
+import com.intermarche.moninter.system.MobileNotificationsManager
 import com.intermarche.moninter.system.ShortcutToIntentMapper
 import com.intermarche.moninter.system.UserNoAuthenticated
 import com.intermarche.moninter.system.createIntent
@@ -61,6 +62,9 @@ abstract class BaseAppLauncherActivity(layoutId: Int) :
 
     @Inject
     lateinit var remoteConfigSyncerStartWorker: RemoteConfigSyncerStartWorker
+
+    @Inject
+    lateinit var mobileNotificationsManager: MobileNotificationsManager
 
     val viewModel by viewModels<SplashViewModel> {
         viewModelFacotry
@@ -149,14 +153,17 @@ abstract class BaseAppLauncherActivity(layoutId: Int) :
                         AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(
                             message,
                         )
+
                         AppVersionInfos.Status.OPTIONAL_UPDATE -> displayOptionalUpdateDialog(
                             message,
                             versionInfos.lastAppUrl,
                         ) { lunchApp() }
+
                         AppVersionInfos.Status.MANDATORY_UPDATE -> displayMandatoryUpdateDialog(
                             message,
                             versionInfos.lastAppUrl,
                         )
+
                         else -> {
                             lunchApp()
                         }
@@ -265,7 +272,9 @@ abstract class BaseAppLauncherActivity(layoutId: Int) :
 
     override fun onResume() {
         super.onResume()
-        tagManager.sendAppLaunchTag()
+        tagManager.sendAppLaunchTag(
+            isNotficationEnabled = mobileNotificationsManager.isSystemNotificationEnabled(),
+        )
         if (!batchSharedPefs.getBoolean(batchAlreadyResetPrefKey, false)) {
             Batch.User.editor().clearAttributes().clearTags().save()
             batchSharedPefs.edit().putBoolean(batchAlreadyResetPrefKey, true).apply()
@@ -362,9 +371,11 @@ class QueueActivityResultContract : ActivityResultContract<Unit, Boolean>() {
             Activity.RESULT_OK -> {
                 true
             }
+
             Activity.RESULT_CANCELED -> {
                 false
             }
+
             else -> false
         }
     }

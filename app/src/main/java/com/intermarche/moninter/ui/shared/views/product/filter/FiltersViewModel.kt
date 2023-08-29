@@ -75,7 +75,6 @@ class FiltersViewModel(
 
     sealed class SingleEvent {
         object Close : SingleEvent()
-        object TagSendFilterButtonPressed : SingleEvent()
         data class FilterInfoEvent(val filterInfo: FilterInfoViewModel) : SingleEvent()
     }
 
@@ -142,7 +141,6 @@ class FiltersViewModel(
                     }
 
                     is Action.ShowProducts -> {
-                        singleEvent.pushEvent(SingleEvent.TagSendFilterButtonPressed)
                         singleEvent.pushEvent(SingleEvent.Close)
                     }
                     is Action.FilterInfoAction -> {

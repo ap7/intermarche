@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.google.android.gms.maps.model.LatLngBounds
-import com.intermarche.moninter.di.BackgroundDispatcher
+import com.intermarche.moninter.BackgroundDispatcher
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegate
 import com.intermarche.moninter.ui.store.storeLocator.storesList.StoreMapPin

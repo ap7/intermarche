@@ -12,7 +12,7 @@ import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemot
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
 import com.intermarche.moninter.domain.versionstatus.Configuration
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.statup.RemoteConfigSyncer
+import com.intermarche.moninter.startup.RemoteConfigSyncer
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.AppVersionStatusManager
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity.Companion.SPLASH_DELAY

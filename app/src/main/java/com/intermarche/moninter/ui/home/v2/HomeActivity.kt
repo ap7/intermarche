@@ -32,8 +32,8 @@ import com.intermarche.moninter.analytics.INTERACTION_BLOC_HOME_RECEIPT
 import com.intermarche.moninter.analytics.INTERACT_CHANGE_STORE_EVENT
 import com.intermarche.moninter.analytics.INTERACT_SHOW_TIME_SLOT_EVENT
 import com.intermarche.moninter.analytics.STORE_ID_ITM_KEY
-import com.intermarche.moninter.data.tag.BatchTagSender
-import com.intermarche.moninter.data.tag.BatchTagSender.Companion.BATCH_ECOM_ATTRIBUTE_NAME
+import com.intermarche.moninter.data.batch.BatchTagSender
+import com.intermarche.moninter.data.batch.BatchTagSender.Companion.BATCH_ECOM_ATTRIBUTE_NAME
 import com.intermarche.moninter.databinding.HomeActivityBinding
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -193,7 +193,6 @@ class HomeActivity :
     private val storeLocatorActivityResultLauncher =
         registerForActivityResult(StoreLocatorActivityResultContract()) { result ->
             result?.let {
-                tagManager.sendUserChoseAStore()
                 viewModel.onStoreChanged()
             }
         }

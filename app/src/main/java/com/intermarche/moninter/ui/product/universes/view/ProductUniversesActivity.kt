@@ -41,7 +41,6 @@ class ProductUniversesActivity :
     private val storeLocatorActivityResultLauncher =
         registerForActivityResult(StoreLocatorActivityResultContract()) { result ->
             result?.let {
-                tagManager.sendUserChoseAStore()
                 viewModel.observeCategories(true)
             }
         }

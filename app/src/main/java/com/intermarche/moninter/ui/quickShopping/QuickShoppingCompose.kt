@@ -36,8 +36,8 @@ import com.google.accompanist.pager.HorizontalPager
 import com.google.accompanist.pager.pagerTabIndicatorOffset
 import com.google.accompanist.pager.rememberPagerState
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
+import com.intermarche.moninter.toSlugify
 import com.intermarche.moninter.ui.designsystem.ItmTab
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors

@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.store.storeLocator.address.search.repository
 
+import com.intermarche.moninter.BackgroundDispatcher
 import com.intermarche.moninter.BuildConfig
-import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
 import com.intermarche.moninter.domain.store.LatLonBounds.Companion.DEFAULT_RADIUS

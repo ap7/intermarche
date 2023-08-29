@@ -178,7 +178,7 @@ class FavouriteProductsActivity :
         }
 
         override fun onQuickViewOpen(product: Product) {
-            tagManager.sendQuickViewOpenedFromFavourites(product)
+            // Nothing to do
         }
 
         override fun onQuickViewClose(productId: String) {

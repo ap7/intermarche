@@ -3,8 +3,8 @@ package com.intermarche.moninter.ui.communities.babies
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.BackgroundDispatcher
 import com.intermarche.moninter.R
-import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.community.CommunityBaby
 import com.intermarche.moninter.domain.community.CommunityFamilyChild
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase

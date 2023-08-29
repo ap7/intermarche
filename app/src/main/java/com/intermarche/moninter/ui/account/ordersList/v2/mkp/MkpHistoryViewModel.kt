@@ -3,9 +3,9 @@ package com.intermarche.moninter.ui.account.ordersList.v2.mkp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.BackgroundDispatcher
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toStatusLabel
-import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
 import com.intermarche.moninter.domain.order.OrderPlacedV2
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created

@@ -4,7 +4,7 @@ import android.os.Parcelable
 import androidx.annotation.Keep
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.pdm.OrderPurchaseTagInfos
+import com.intermarche.moninter.analytics.trackers.WinePartnerTracker
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.product.productcell.WineProposalUiData
 import com.intermarche.moninter.ui.wine.BeverageConfigWorld.BEER
@@ -13,7 +13,7 @@ import com.intermarche.moninter.ui.wine.BeverageConfigWorld.WINE
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.parcelize.Parcelize
 
-interface WinePartnerProvider {
+interface WinePartnerProvider : WinePartnerTracker {
 
     val backNavigationResultFlow: SharedFlow<Boolean>
     fun fetchWineProposal(
@@ -21,10 +21,6 @@ interface WinePartnerProvider {
         idFamille: String? = null,
         idShop: String? = null,
     ): WineShelfItem?
-
-    fun trackWineProposalImpression()
-
-    fun trackPurchaseEnds(orderPurchaseTagInfos: OrderPurchaseTagInfos)
 
     fun updateCurrentItem(configWorld: WineShelfItem, container: ComposeView)
 

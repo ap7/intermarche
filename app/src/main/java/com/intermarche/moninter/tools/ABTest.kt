@@ -3,7 +3,7 @@ package com.intermarche.moninter.tools
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
-import com.intermarche.moninter.statup.StartAppWorker
+import com.intermarche.moninter.startup.StartAppWorker
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow

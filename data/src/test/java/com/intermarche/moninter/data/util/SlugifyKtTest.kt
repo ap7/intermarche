@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.util
 
 import com.google.common.truth.Truth
+import com.intermarche.moninter.toSlugify
 import org.junit.Test
 
 class SlugifyKtTest {

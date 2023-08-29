@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.account.management.address
 
 import androidx.annotation.Keep
-import com.intermarche.moninter.di.BackgroundDispatcher
+import com.intermarche.moninter.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.address.AddressAutoComplete
 import com.intermarche.moninter.domain.account.address.EditShippingAddressUseCase
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig

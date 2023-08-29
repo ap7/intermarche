@@ -82,8 +82,6 @@ class FiltersFragment : DialogFragment() {
                     dismiss()
                     onCloseFilterFragment()
                 }
-                FiltersViewModel.SingleEvent.TagSendFilterButtonPressed ->
-                    tagManager.sendFilterButtonPressed()
                 is FiltersViewModel.SingleEvent.FilterInfoEvent -> {
                     activity?.apply {
                         showAlertDialog {

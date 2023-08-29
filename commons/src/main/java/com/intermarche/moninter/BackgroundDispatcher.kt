@@ -1,0 +1,7 @@
+package com.intermarche.moninter
+
+import javax.inject.Qualifier
+
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
+annotation class BackgroundDispatcher

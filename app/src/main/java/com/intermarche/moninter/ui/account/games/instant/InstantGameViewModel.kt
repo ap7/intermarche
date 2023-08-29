@@ -4,6 +4,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.BackgroundDispatcher
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.SCREEN_INSTANT_GAME_CARD_CREATED
 import com.intermarche.moninter.analytics.SCREEN_INSTANT_GAME_LOSE
@@ -15,7 +16,6 @@ import com.intermarche.moninter.analytics.SCREEN_INSTANT_GAME_PLAY_CARD_RESULT_N
 import com.intermarche.moninter.analytics.SCREEN_INSTANT_GAME_PLAY_NO_CARD
 import com.intermarche.moninter.analytics.SCREEN_INSTANT_GAME_WIN
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
 import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.domain.games.GameSessionPlay

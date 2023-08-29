@@ -18,13 +18,13 @@ import androidx.lifecycle.viewModelScope
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.intermarche.moninter.BackgroundDispatcher
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.AddToCartFrom
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication.Companion.resources
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.shouldShowDateIndicative
-import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum

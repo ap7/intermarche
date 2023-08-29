@@ -12,7 +12,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.trackers.google.CheckoutStep.MKP_PACKAGE_CHOICE
+import com.intermarche.moninter.analytics.CheckoutStep.MKP_PACKAGE_CHOICE
 import com.intermarche.moninter.databinding.ActivityPackagesBinding
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.tools.databinding.bind

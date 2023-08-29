@@ -8,8 +8,8 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.coroutineScope
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.intermarche.moninter.BackgroundDispatcher
 import com.intermarche.moninter.analytics.pdm.OrderPurchaseTagInfos
-import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository

@@ -6,7 +6,6 @@ import android.content.res.AssetManager
 import androidx.room.Room
 import com.batch.android.Batch
 import com.batch.android.BatchInboxFetcher
-import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
@@ -14,6 +13,7 @@ import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagLooper
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.pdm.PDMParser
+import com.intermarche.moninter.analytics.trackers.WinePartnerTracker
 import com.intermarche.moninter.analytics.trackers.adjust.AdjustTagManager
 import com.intermarche.moninter.analytics.trackers.batch.BatchTagManager
 import com.intermarche.moninter.analytics.trackers.contentsquare.ContentSquareTagManager
@@ -29,6 +29,7 @@ import com.intermarche.moninter.data.advertisement.LuckyCartGameApi
 import com.intermarche.moninter.data.advertisement.LuckyCartRepositoryImpl
 import com.intermarche.moninter.data.advertisement.luckycartevents.LuckyCartShopperEventsApi
 import com.intermarche.moninter.data.advertisement.luckycartshopperexperience.LuckyCartShopperExperienceApi
+import com.intermarche.moninter.data.batch.BatchTagSender
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.cache.InMemoryCache
 import com.intermarche.moninter.data.cache.LRUPersistentCache
@@ -90,6 +91,8 @@ import com.intermarche.moninter.data.network.datalayer.DataLayerApi
 import com.intermarche.moninter.data.network.datalayer.ImpDataLayerRepository
 import com.intermarche.moninter.data.network.discount.DiscountCodeApi
 import com.intermarche.moninter.data.network.discount.NetworkDiscountCodeRepository
+import com.intermarche.moninter.data.network.dmp.DmpApi
+import com.intermarche.moninter.data.network.dmp.DmpRepositoryImp
 import com.intermarche.moninter.data.network.dynamicui.DynamicUiRepositoryImp
 import com.intermarche.moninter.data.network.favourite.FavouriteListsApi
 import com.intermarche.moninter.data.network.favourite.NetworkFavouriteListsRepository
@@ -159,7 +162,6 @@ import com.intermarche.moninter.data.scan.ScanInnitFeedbackRepositoryImp
 import com.intermarche.moninter.data.search.LocalUserQueryRepository
 import com.intermarche.moninter.data.search.SuggestionsConfigRepositoryImpl
 import com.intermarche.moninter.data.search.UserQueryDao
-import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.data.wording.WordingRepositoryImp
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfoStream
@@ -193,6 +195,7 @@ import com.intermarche.moninter.domain.community.CommunityRepository
 import com.intermarche.moninter.domain.datalayer.DataLayerRepository
 import com.intermarche.moninter.domain.datalayer.FetchDataLayerUseCase
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
+import com.intermarche.moninter.domain.dmp.DmpRepository
 import com.intermarche.moninter.domain.dynamicui.DynamicUiRepository
 import com.intermarche.moninter.domain.endcap.EndCapRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
@@ -271,14 +274,12 @@ import com.intermarche.moninter.domain.wording.WordingCache
 import com.intermarche.moninter.domain.wording.WordingRepository
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingRepository
-import com.intermarche.moninter.system.MobileNotificationsManager
 import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.auth.NetworkSyncAccountService
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.store.storeLocator.address.search.repository.GooglePlaceSearchAddressSuggestionRepository
-import com.intermarche.moninter.ui.wine.WinePartnerProvider
 import com.jakewharton.disklrucache.DiskLruCache
 import dagger.Module
 import dagger.Provides
@@ -966,20 +967,6 @@ class DataModule {
             userStoresManager = userStoresManager,
         )
 
-    @Singleton
-    @Provides
-    fun provideTagLooper() = TagLooper()
-
-    @Provides
-    @Singleton
-    fun provideBatchTagSender(mobileNotificationsManager: MobileNotificationsManager): BatchTagSender {
-        return BatchTagSender(mobileNotificationsManager.isSystemNotificationEnabled())
-    }
-
-    @Provides
-    @Singleton
-    fun provideBatchTagManager(tagSender: BatchTagSender) = BatchTagManager(tagSender)
-
     @Provides
     @Singleton
     fun provideScanHistoryDao(context: Context): ScanHistoryDao {
@@ -1002,11 +989,10 @@ class DataModule {
         contentSquareTagManager: ContentSquareTagManager,
         fireBaseTagManager: FireBaseTagManager,
         tagContext: TagContext,
-        onlinePreferences: OnlinePreferences,
         userProfile: UserProfile,
         retailMediaUseCase: RetailMediaUseCase,
         pixieTagManager: PixieTagManager,
-        winePartnerProvider: WinePartnerProvider,
+        winePartnerTracker: WinePartnerTracker,
         pdmParser: PDMParser,
     ): TagManager {
         return TagManager(
@@ -1015,20 +1001,13 @@ class DataModule {
             adjustTagManager = adjustTagManager,
             contentSquareTagManager = contentSquareTagManager,
             fireBaseTagManager = fireBaseTagManager,
-            onlinePreferences = onlinePreferences,
             userProfile = userProfile,
             tagContext = tagContext,
             retailMediaUseCase = retailMediaUseCase,
             pixieTagManager = pixieTagManager,
-            winePartnerProvider = winePartnerProvider,
+            winePartnerTracker = winePartnerTracker,
             pdmParser = pdmParser,
         )
-    }
-
-    @Singleton
-    @Provides
-    fun providePdmParser(gson: Gson, context: Context): PDMParser {
-        return PDMParser(gson = gson, context = context)
     }
 
     @Provides
@@ -1041,12 +1020,6 @@ class DataModule {
     @Singleton
     fun provideUserLastSearchQueriesRepository(userQueryDao: UserQueryDao): UserLastSearchQueriesRepository {
         return LocalUserQueryRepository(userQueryDao)
-    }
-
-    @Provides
-    @Singleton
-    fun provideFireBaseAnalytics(application: Context): FirebaseAnalytics {
-        return FirebaseAnalytics.getInstance(application)
     }
 
     @Provides
@@ -1489,5 +1462,11 @@ class DataModule {
             api = api,
             scoreLevelsRepository = scoreLevelsRepository,
         )
+    }
+
+    @Provides
+    @Singleton
+    fun provideDmpRepository(dmpApi: DmpApi): DmpRepository {
+        return DmpRepositoryImp(dmpApi)
     }
 }

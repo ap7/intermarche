@@ -167,18 +167,14 @@ class FiltersViewModelTest {
         viewModel.singleEvent.observeForever {
             eventsCount++
             when (eventsCount) {
-                1 -> assertEquals(
-                    FiltersViewModel.SingleEvent.TagSendFilterButtonPressed,
-                    it.getValue(),
-                )
-                2 -> assertEquals(FiltersViewModel.SingleEvent.Close, it.getValue())
+                1 -> assertEquals(FiltersViewModel.SingleEvent.Close, it.getValue())
             }
         }
 
         viewModel.submitAction(FiltersViewModel.Action.ShowProducts)
 
         // Then
-        assertEquals(2, eventsCount)
+        assertEquals(1, eventsCount)
     }
 
     @Test

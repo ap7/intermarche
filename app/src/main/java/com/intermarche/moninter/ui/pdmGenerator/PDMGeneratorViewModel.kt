@@ -9,6 +9,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.pdm.GATagTemplate
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.safeCreateFile
@@ -29,9 +30,6 @@ class PDMGeneratorViewModel(private val tagManager: TagManager) : ViewModel(), L
 
     companion object {
         private const val PDM_DIRECTORY_NAME = "PDM"
-        private const val PDM_SCREEN_NAME = "pdmScreen.csv"
-        private const val PDM_INTERACTION_NAME = "pdmInteraction.csv"
-        private const val PDM_ECOM_NAME = "pdmEcom.csv"
         private const val SEPARATOR = ","
     }
 
@@ -101,120 +99,6 @@ class PDMGeneratorViewModel(private val tagManager: TagManager) : ViewModel(), L
     override fun onCleared() {
         super.onCleared()
         disposable.clear()
-    }
-
-    enum class GATagTemplate(val fileName: String, val templateList: List<String>) {
-        SCREEN(
-            fileName = PDM_SCREEN_NAME,
-            templateList = listOf(
-                "event_time",
-                "business_name",
-                "basket_id",
-                "store_id_ntf",
-                "store_name",
-                "store_vocation",
-                "store_itm_region",
-                "store_postalcode",
-                "store_city",
-                "store_area",
-                "store_ecommerce_status",
-                "store_order_services",
-                "store_next_slots",
-                "store_minimum_order_values",
-                "store_online_payment_services",
-                "store_performance_score",
-                "store_critizr_global_score",
-                "store_critizr_ecommerce_score",
-                "page_category_id",
-                "page_category",
-                "page_sub_category",
-                "page_sub_sub_category",
-                "page_brand",
-                "page_name",
-                "page_type",
-                "page_recipe_name",
-                "page_prospectus_name",
-                "page_boutique_name",
-                "page_article_name",
-                "search_keywords",
-                "search_page_number",
-                "search_results_number",
-                "page_filter",
-                "page_sort",
-                "store_delivery_partner",
-                "store_timeslot_delivery_partner",
-                "store_petrol_station",
-                "page_boutique_category",
-                "basket_type",
-            ),
-        ),
-        INTERACTION(
-            fileName = PDM_INTERACTION_NAME,
-            templateList = listOf(
-                "event_time",
-                "business_name",
-                "event_category",
-                "event_action",
-                "event_label",
-                "event_screen",
-            ),
-        ),
-        ECOM(
-            fileName = PDM_ECOM_NAME,
-            templateList = listOf(
-                "event_time",
-                "business_name",
-                "EVENT_ACTION",
-                "EVENT_CATEGORY",
-                "EVENT_LABEL",
-                "INDEX",
-                "ITEM_BRAND",
-                "ITEM_CREATIVE_NAME",
-                "ITEM_CREATIVE_SLOT",
-                "ITEM_ID",
-                "ITEM_NAME",
-                "ITEM_VARIANT",
-                "PAGE_NAME",
-                "PRICE",
-                "QUANTITY",
-                "dimension104",
-                "dimension108",
-                "dimension109",
-                "dimension118",
-                "dimension119",
-                "dimension120",
-                "dimension121",
-                "dimension57",
-                "dimension58",
-                "dimension59",
-                "dimension60",
-                "dimension62",
-                "dimension63",
-                "dimension64",
-                "dimension65",
-                "dimension66",
-                "dimension106",
-                "dimension107",
-                "dimension110",
-                "dimension122",
-                "dimension123",
-                "dimension70",
-                "dimension71",
-                "dimension74",
-                "dimension76",
-                "dimension77",
-                "dimension79",
-                "dimension80",
-                "dimension81",
-                "dimension82",
-                "dimension83",
-                "dimension84",
-                "dimension85",
-                "dimension86",
-                "dimension127",
-            ),
-        ),
-        // Ecom not in json "shelf_tree" "list_name" "order_delivery_value" "order_tax" "order_voucher_name" "checkout_delivery_partner" "order_tax_bis" "order_preparation_value" "order_delivery_extracost" "order_voucher_code_name"
     }
 
     private fun getInsideBundleValue(id: String, bundle: Bundle): String? {

@@ -191,7 +191,6 @@ class ProductFamiliesActivity :
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         title = shelf.name
-        tagManager.sendShelfVisited(shelf.name)
         tagContext.updateListName(shelf.name)
 
         viewModel.currentCategoryProductsCount.observe(this) { (categotyId, productsCount) ->

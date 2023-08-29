@@ -2,6 +2,7 @@
 
 import groovy.xml.XmlParser
 import org.xml.sax.InputSource
+
 buildscript {
     ext.kotlin_version = '1.8.10'
     ext.dynatrace_version = "7.2.4.1262"
@@ -115,8 +116,6 @@ subprojects {
 }
 
 
-
-
 ext {
     min_sdk_version = 21
     target_sdk_version = 33
@@ -222,7 +221,8 @@ ext {
     startup_version = "1.1.1"
     firebase_bom = "31.1.1"
     lifecycle_process_version = "2.5.1"
-
+    lifecycle_common_version = "2.6.1"
+    google_play_base_version = "18.2.0"
 
     // androidTest
     androidx_junit_version = "1.1.2"
@@ -359,13 +359,14 @@ task getCoverageModule {
 }
 
 task totalCoverage {
-    dependsOn = [":app:jacocoGenerateReport", ":domain:jacocoGenerateReport", ":data:jacocoGenerateReport"]
+    dependsOn = [":app:jacocoGenerateReport", ":domain:jacocoGenerateReport", ":data:jacocoGenerateReport", ":core:analytics:jacocoGenerateReport"]
     doLast {
         def coverageDomain = getCoverageOfModuleInfo(new File("${rootDir}/domain/build/reports/jacoco/jacocoGenerateReport/jacocoGenerateReport.xml"))
         def coverageData = getCoverageOfModuleInfo(new File("${rootDir}/app/build/reports/jacoco/jacocoGenerateReport/jacocoGenerateReport.xml"))
         def coverageApp = getCoverageOfModuleInfo(new File("${rootDir}/data/build/reports/jacoco/jacocoGenerateReport/jacocoGenerateReport.xml"))
-        def missedCovered = coverageApp.v1 + coverageDomain.v1 + coverageData.v1
-        def allInstructions = coverageApp.v2 + coverageDomain.v2 + coverageData.v2
+        def coverageAnalytics = getCoverageOfModuleInfo(new File("${rootDir}/core/analytics/build/reports/jacoco/jacocoGenerateReport/jacocoGenerateReport.xml"))
+        def missedCovered = coverageApp.v1 + coverageDomain.v1 + coverageData.v1 + coverageAnalytics.v1
+        def allInstructions = coverageApp.v2 + coverageDomain.v2 + coverageData.v2 + coverageAnalytics.v2
         def coverageLinePercent = (((allInstructions - missedCovered)) / allInstructions) * 100
         def formattedValue = String.format("%.2f", coverageLinePercent)
         println("Code coverage: $formattedValue %")

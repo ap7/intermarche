@@ -1,13 +1,14 @@
 package com.intermarche.moninter.di
 
+import com.intermarche.moninter.analytics.di.AnalyticsModule
 import com.intermarche.moninter.di.marketplace.MkpSellerContactModule
-import com.intermarche.moninter.statup.ABTestInitializer
-import com.intermarche.moninter.statup.ConsentManagerInitializer
-import com.intermarche.moninter.statup.PixieTagManagerInitializer
-import com.intermarche.moninter.statup.ProductCategoryRefreshStrategyInitializer
-import com.intermarche.moninter.statup.ShoppingCartSyncerStartUpWorkerInitializer
-import com.intermarche.moninter.statup.TagManagerInitializer
-import com.intermarche.moninter.statup.UniqueIdGeneratorInitializer
+import com.intermarche.moninter.startup.ABTestInitializer
+import com.intermarche.moninter.startup.ConsentManagerInitializer
+import com.intermarche.moninter.startup.PixieTagManagerInitializer
+import com.intermarche.moninter.startup.ProductCategoryRefreshStrategyInitializer
+import com.intermarche.moninter.startup.ShoppingCartSyncerStartUpWorkerInitializer
+import com.intermarche.moninter.startup.TagManagerInitializer
+import com.intermarche.moninter.startup.UniqueIdGeneratorInitializer
 import com.intermarche.moninter.system.LinkDispatcherActivity
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
@@ -170,6 +171,7 @@ import javax.inject.Singleton
         DomainModule::class,
         MkpSellerContactModule::class,
         BarCodeScannerModule::class,
+        AnalyticsModule::class,
     ],
 )
 @Suppress("TooManyFunctions")

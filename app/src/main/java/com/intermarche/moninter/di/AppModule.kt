@@ -7,16 +7,12 @@ import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.android.libraries.places.api.Places
 import com.google.android.libraries.places.api.net.PlacesClient
-import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.analytics.trackers.adjust.AdjustTagManager
-import com.intermarche.moninter.analytics.trackers.contentsquare.ContentSquareTagManager
-import com.intermarche.moninter.analytics.trackers.google.FireBaseTagManager
-import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager
+import com.intermarche.moninter.analytics.trackers.WinePartnerTracker
 import com.intermarche.moninter.app.AndroidNetworkInfoSource
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
@@ -44,7 +40,6 @@ import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.SecuredSharedPref
-import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account.Country
@@ -84,7 +79,6 @@ import com.intermarche.moninter.domain.community.CommunityFamilyUseCase
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
 import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
-import com.intermarche.moninter.domain.dmp.DmpTagUseCase
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.endcap.EndCapUseCase
 import com.intermarche.moninter.domain.faq.FAQRepository
@@ -150,8 +144,8 @@ import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.domain.versionstatus.VersionStatusRepo
 import com.intermarche.moninter.featureflipping.FeatureFlippingRepository
-import com.intermarche.moninter.statup.RemoteConfigSyncer
-import com.intermarche.moninter.statup.RemoteConfigSyncerStartWorker
+import com.intermarche.moninter.startup.RemoteConfigSyncer
+import com.intermarche.moninter.startup.RemoteConfigSyncerStartWorker
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.AppVersionStatusManager
@@ -159,7 +153,6 @@ import com.intermarche.moninter.system.ApplicationInfo
 import com.intermarche.moninter.system.MobileNotificationsManager
 import com.intermarche.moninter.system.UriToIntentMapperFactory
 import com.intermarche.moninter.tools.ABTest
-import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.auth.AuthStateManager.Companion.AUTHSTATE_SHAREDPREF_KEY
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
@@ -1329,12 +1322,6 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    @Singleton
-    fun provideTagTasks(storesManager: UserStoresManager, tagManager: TagManager): TagTasks {
-        return TagTasks(storesManager, tagManager)
-    }
-
-    @Provides
     fun provideProspectusViewModelFactory(
         getProductDetailsInteractor: GetProductDetailsInteractor,
         shoppingCart: ShoppingCart,
@@ -1884,22 +1871,6 @@ class AppModule(private val application: Application) {
     )
 
     @Provides
-    @Singleton
-    fun providePixieTagManager(
-        context: Context,
-        onlinePreferences: OnlinePreferences,
-        gson: Gson,
-        uniqueIdGenerator: UniqueIdGenerator,
-    ): PixieTagManager {
-        return PixieTagManager(
-            context = context,
-            onlinePreferences = onlinePreferences,
-            gson = gson,
-            uniqueIdGenerator = uniqueIdGenerator,
-        )
-    }
-
-    @Provides
     fun provideMkpSellerContactFormViewModelFactory(
         mkpSellerContactUseCases: MkpSellerContactUseCases,
     ) = MkpSellerContactFormViewModelFactory(
@@ -2010,15 +1981,13 @@ class AppModule(private val application: Application) {
         tagManager = tagManager,
     )
 
-    @Provides
-    @Singleton
-    fun provideWinePartnerProvider(
+    private fun buildWineProviderMatcha(
         remoteConfigContract: RemoteConfigContract,
         context: Context,
         userStoresManager: UserStoresManager,
         productSearchRepository: ProductSearchRepository,
         quantityUpdateUseCase: QuantityUpdateUseCase,
-    ): WinePartnerProvider {
+    ): WineProviderMatcha {
         val repository = MatchaRemoteConfigRepository(remoteConfigContract = remoteConfigContract)
         return WineProviderMatcha(
             context = context,
@@ -2031,48 +2000,48 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
+    fun provideWinePartnerProvider(
+        remoteConfigContract: RemoteConfigContract,
+        context: Context,
+        userStoresManager: UserStoresManager,
+        productSearchRepository: ProductSearchRepository,
+        quantityUpdateUseCase: QuantityUpdateUseCase,
+    ): WinePartnerProvider {
+        return buildWineProviderMatcha(
+            remoteConfigContract,
+            context,
+            userStoresManager,
+            productSearchRepository,
+            quantityUpdateUseCase,
+        )
+    }
+
+    @Provides
+    @Singleton
+    fun provideWinePartnerTracker(
+        remoteConfigContract: RemoteConfigContract,
+        context: Context,
+        userStoresManager: UserStoresManager,
+        productSearchRepository: ProductSearchRepository,
+        quantityUpdateUseCase: QuantityUpdateUseCase,
+    ): WinePartnerTracker {
+        return buildWineProviderMatcha(
+            remoteConfigContract,
+            context,
+            userStoresManager,
+            productSearchRepository,
+            quantityUpdateUseCase,
+        )
+    }
+
+    @Provides
+    @Singleton
     fun provideConsentManager(
         application: Application,
         exceptionReporter: ExceptionReporter,
     ): ConsentManager {
         return DidomiConsentManager(application, didomi = Didomi.getInstance(), exceptionReporter)
     }
-
-    @Provides
-    @Singleton
-    fun provideAdjustTagManager(
-        onlinePreferences: OnlinePreferences,
-        context: Context,
-        consentManager: ConsentManager,
-    ): AdjustTagManager {
-        return AdjustTagManager(
-            onlinePreferences,
-            BuildConfig.DEBUG,
-            context = context,
-            consentManager = consentManager,
-        )
-    }
-
-    @Provides
-    @Singleton
-    fun provideFireBaseTagManager(
-        firebaseAnalytics: FirebaseAnalytics,
-        dmpTagUseCase: DmpTagUseCase,
-        context: Context,
-        consentManager: ConsentManager,
-    ): FireBaseTagManager {
-        return FireBaseTagManager(
-            firebaseAnalytics,
-            dmpTagUseCase,
-            consentManager,
-            context = context,
-        )
-    }
-
-    @Provides
-    @Singleton
-    fun provideContentSquareTagManager(consentManger: ConsentManager) =
-        ContentSquareTagManager(consentManger)
 
     @Provides
     fun provideSocialAccountCompletionViewModelFactory(

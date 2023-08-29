@@ -101,11 +101,6 @@ class ProductShelvesActivity :
         }
     }
 
-    override fun onStart() {
-        super.onStart()
-        tagManager.sendUniverseVisited(parentCategory.name)
-    }
-
     override fun onBackPressed() {
         if (isTaskRoot) {
             goTo(ProductUniversesActivity.createIntent(this))

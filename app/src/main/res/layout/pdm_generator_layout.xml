@@ -12,7 +12,7 @@
 
         <variable
             name="type"
-            type="com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate" />
+            type="com.intermarche.moninter.analytics.pdm.GATagTemplate" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout

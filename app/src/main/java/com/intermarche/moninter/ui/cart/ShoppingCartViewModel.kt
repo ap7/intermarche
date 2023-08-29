@@ -5,6 +5,7 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.BackgroundDispatcher
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.BasketType
 import com.intermarche.moninter.analytics.SCREEN_CART
@@ -12,7 +13,6 @@ import com.intermarche.moninter.analytics.SCREEN_CART_EMPTY
 import com.intermarche.moninter.analytics.SCREEN_CART_NO_ECOM
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.BusinessException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession

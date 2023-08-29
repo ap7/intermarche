@@ -2,6 +2,7 @@
 
 package com.intermarche.moninter.tools.consent
 
+import android.app.Activity
 import android.app.Application
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
@@ -52,12 +53,18 @@ class DidomiConsentManager(
         return listenerPurposes[purposes]?.value ?: false
     }
 
-    override fun showPreferenceNotice(activity: BaseActivity) {
-        didomi.takeIf { it.isReady }?.showPreferences(activity)
+    override fun showPreferenceNotice(activity: Activity) {
+        didomi.takeIf { it.isReady }?.showPreferences(activity as? BaseActivity)
     }
 
     override fun onUserConsentChanged(): SharedFlow<Boolean> {
         return userConsentChanged
+    }
+
+    override fun isConsentRequired(): Boolean {
+        return kotlin.runCatching {
+            Didomi.getInstance().isConsentRequired
+        }.getOrDefault(false)
     }
 
     private val globalEventListener: EventListener = object : EventListener() {

@@ -7,7 +7,7 @@ import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.statup.RxStartAppWorker
+import com.intermarche.moninter.startup.RxStartAppWorker
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber

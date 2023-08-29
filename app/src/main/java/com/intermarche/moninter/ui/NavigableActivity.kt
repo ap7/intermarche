@@ -220,7 +220,7 @@ abstract class NavigableActivity(
 
     private fun sendNavigationTag(tab: Tab) {
         (tab.tag as? Type)?.let {
-            tagManager.tagNavigationTab(it)
+            tagManager.tagNavigationTab(it.tagName)
         }
     }
 

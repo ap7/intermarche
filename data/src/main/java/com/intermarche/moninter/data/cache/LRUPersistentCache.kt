@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.cache
 
 import com.google.gson.Gson
-import com.intermarche.moninter.data.util.toSlugify
+import com.intermarche.moninter.toSlugify
 import com.intermarche.moninter.utils.toZonedDateTime
 import com.jakewharton.disklrucache.DiskLruCache
 import timber.log.Timber

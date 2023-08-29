@@ -1,5 +1,6 @@
 package com.intermarche.moninter.di
 
+import com.intermarche.moninter.BackgroundDispatcher
 import dagger.Module
 import dagger.Provides
 import kotlinx.coroutines.CoroutineDispatcher

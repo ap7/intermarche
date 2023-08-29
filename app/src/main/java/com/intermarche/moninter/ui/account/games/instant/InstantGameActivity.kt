@@ -129,6 +129,7 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
                 goTo(AccountActivity.createIntent(this))
                 tagManager.tagEvent(INTERACTION_INSTANT_GAME_CARD_CREATED_ACCOUNT)
             }
+
             InstantGameAction.GoShopping -> {
                 goTo(HomeActivity.createIntent(this))
                 tagManager.tagEvent(INTERACTION_INSTANT_GAME_CARD_SHOPPING)

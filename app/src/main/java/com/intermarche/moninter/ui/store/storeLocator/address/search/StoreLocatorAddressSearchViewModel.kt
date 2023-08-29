@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.store.storeLocator.address.search
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.intermarche.moninter.di.BackgroundDispatcher
+import com.intermarche.moninter.BackgroundDispatcher
 import com.intermarche.moninter.domain.store.storeLocator.SearchAddressSuggestionUsesCase
 import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegate
 import com.intermarche.moninter.ui.store.storeLocator.address.search.model.SearchAutocompleteAddressUiState

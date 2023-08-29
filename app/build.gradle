@@ -286,6 +286,7 @@ dependencies {
     implementation project(':i-annotation')
     implementation(project(':tools:debugger'))
     implementation(project(':design-system'))
+    implementation(project(':core:analytics'))
     implementation platform("com.google.firebase:firebase-bom:$firebase_bom")
     implementation 'com.google.firebase:firebase-database'
     // Partners
@@ -336,12 +337,10 @@ dependencies {
     // KTX for the Maps SDK for Android Utility Library
     implementation "com.google.maps.android:maps-utils-ktx:$android_maps_ktx"
 
-    implementation "com.google.android.gms:play-services-tagmanager:$google_tag_manager_version"
     implementation "com.google.android.gms:play-services-vision:$play_services_vision_version"
     implementation "com.google.android.libraries.places:places:$google_places_version"
     implementation "com.google.android.material:material:$material_version"
     implementation "com.google.dagger:dagger:$dagger_version"
-    implementation "com.google.firebase:firebase-analytics"
 
     implementation "com.google.firebase:firebase-crashlytics"
     implementation "com.google.firebase:firebase-messaging"
@@ -564,8 +563,6 @@ private setupDebugFRBuildConfig(variant, defaultEnvironment) {
 
     variant.buildConfigField "String", "USABILLA_APP_ID", "\"${ext.usabilla_dev_app_id}\""
 
-    variant.buildConfigField "String", "PIXIE_ID", "\"${ext.pixi_id_debug}\""
-
 }
 
 private setupDebugPTBuildConfig(variant, defaultEnvironment) {
@@ -596,7 +593,6 @@ private setupDebugPTBuildConfig(variant, defaultEnvironment) {
     variant.buildConfigField "String", "QUEUE_EVENT_ALIAS", "\"mobiledev\""
 
     variant.buildConfigField "String", "USABILLA_APP_ID", "\"${ext.usabilla_dev_app_id}\""
-    variant.buildConfigField "String", "PIXIE_ID", "\"${ext.pixi_id_debug}\""
 }
 
 private setupReleaseFRBuildConfig(variant) {
@@ -621,7 +617,6 @@ private setupReleaseFRBuildConfig(variant) {
     variant.buildConfigField "String", "QUEUE_EVENT_ALIAS", "\"mobileprod\""
 
     variant.buildConfigField "String", "USABILLA_APP_ID", "\"${ext.usabilla_live_app_id}\""
-    variant.buildConfigField "String", "PIXIE_ID", "\"${ext.pixi_id_release}\""
 }
 
 private setupReleasePTBuildConfig(variant) {
@@ -651,9 +646,6 @@ private setupReleasePTBuildConfig(variant) {
     variant.buildConfigField "String", "QUEUE_EVENT_ALIAS", "\"mobileprod\""
 
     variant.buildConfigField "String", "USABILLA_APP_ID", "\"${ext.usabilla_live_app_id}\""
-
-    variant.buildConfigField "String", "PIXIE_ID", "\"${ext.pixi_id_release}\""
-
 }
 
 private String generateVersion() {

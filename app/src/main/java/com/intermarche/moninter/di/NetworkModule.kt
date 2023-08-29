@@ -5,6 +5,7 @@ import androidx.annotation.Nullable
 import co.datadome.sdk.DataDomeInterceptor
 import co.datadome.sdk.DataDomeSDK
 import com.google.gson.Gson
+import com.intermarche.moninter.BackgroundDispatcher
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.advertisement.LuckyCartApi
@@ -31,7 +32,6 @@ import com.intermarche.moninter.data.network.community.CommunityApi
 import com.intermarche.moninter.data.network.datalayer.DataLayerApi
 import com.intermarche.moninter.data.network.discount.DiscountCodeApi
 import com.intermarche.moninter.data.network.dmp.DmpApi
-import com.intermarche.moninter.data.network.dmp.DmpRepositoryImp
 import com.intermarche.moninter.data.network.favourite.FavouriteListsApi
 import com.intermarche.moninter.data.network.games.GamesApi
 import com.intermarche.moninter.data.network.gasstation.GasStationApi
@@ -62,7 +62,6 @@ import com.intermarche.moninter.data.retailmedia.XanderCookieJar
 import com.intermarche.moninter.data.retailmedia.s2s.network.RetailMediaAdsApi
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UniqueIdGenerator
-import com.intermarche.moninter.domain.dmp.DmpRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
@@ -712,10 +711,6 @@ class NetworkModule {
         return retrofit
             .create(DmpApi::class.java)
     }
-
-    @Provides
-    @Singleton
-    fun provideDmpRepository(dmpApi: DmpApi): DmpRepository = DmpRepositoryImp(dmpApi)
 
     @Provides
     @Singleton

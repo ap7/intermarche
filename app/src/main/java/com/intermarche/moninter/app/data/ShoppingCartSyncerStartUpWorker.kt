@@ -1,7 +1,7 @@
 package com.intermarche.moninter.app.data
 
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
-import com.intermarche.moninter.statup.StartAppWorker
+import com.intermarche.moninter.startup.StartAppWorker
 
 class ShoppingCartSyncerStartUpWorker(val shoppingCartSyncer: ShoppingCartSyncer) :
     StartAppWorker() {

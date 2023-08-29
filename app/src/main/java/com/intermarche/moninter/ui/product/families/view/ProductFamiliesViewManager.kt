@@ -56,7 +56,6 @@ class ProductFamiliesViewManager(
                         tagManager.tagScreenView(
                             appellant = SCREEN_NAME_FAMILIES,
                         )
-                        tagManager.sendFamilyVisited(familiesAdapter.families[position].name)
                     }
                 })
             }
@@ -83,7 +82,6 @@ class ProductFamiliesViewManager(
         }
 
         tagContext.updatePageSubSubCategory(items[viewPager.currentItem].name)
-        tagManager.sendFamilyVisited(items[viewPager.currentItem].name)
     }
 
     fun getCurrentFamilyName(): String = familiesAdapter.families[viewPager.currentItem].name

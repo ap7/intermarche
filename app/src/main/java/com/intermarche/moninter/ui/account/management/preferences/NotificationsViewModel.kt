@@ -235,23 +235,22 @@ class NotificationsViewModel(
         newsletterOptions = NewsletterOptions(
             driveInfo = form.optinDriveInfo?.let {
                 NewsletterOption(
-                    form.optinDriveInfoTitle
-                        ?: "",
+                    form.optinDriveInfoTitle,
                     form.optinDriveInfo ?: false,
                 )
             },
             promo = NewsletterOption(
-                form.optinPromoTitle ?: "",
+                form.optinPromoTitle,
                 form.optinPromo
                     ?: false,
             ),
             fid = NewsletterOption(
-                form.optinFidTitle ?: "",
+                form.optinFidTitle,
                 form.optinFid
                     ?: false,
             ),
             storeNews = NewsletterOption(
-                form.optinStoreNewsTitle ?: "",
+                form.optinStoreNewsTitle,
                 form.optinStoreNews
                     ?: false,
             ),

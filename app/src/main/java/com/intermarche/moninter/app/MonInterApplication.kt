@@ -37,7 +37,6 @@ class MonInterApplication : BuildTypeApplication() {
     companion object {
         const val SHOW_RATING_POPUP = "show_rating_popup"
         const val RATING_POPUP_TITLE = "notation"
-        const val CONSENT_KEY = "IABTCF_TCString"
         const val PROSPECTUS_ENGINE = "prospectus_engine"
 
         internal lateinit var resources: Resources

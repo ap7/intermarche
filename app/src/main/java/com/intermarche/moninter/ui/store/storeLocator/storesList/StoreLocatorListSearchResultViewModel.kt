@@ -3,8 +3,8 @@ package com.intermarche.moninter.ui.store.storeLocator.storesList
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.BackgroundDispatcher
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegate
 import dagger.assisted.Assisted

@@ -8,6 +8,9 @@ import android.view.View
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
+import com.intermarche.moninter.analytics.INNIT_PRODUCT_DETAILS_SCREEN_NAME
+import com.intermarche.moninter.analytics.ITM_PRODUCT_DETAILS_SCREEN_NAME
+import com.intermarche.moninter.analytics.MKP_PRODUCT_DETAILS_SCREEN_NAME
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
 import com.intermarche.moninter.domain.advantages.CustomOffer
 import com.intermarche.moninter.domain.product.Product
@@ -34,10 +37,6 @@ class ProductDetailsActivity :
     ChooseBetweenShoppingListsDialogFragmentCallback {
 
     companion object {
-
-        const val ITM_PRODUCT_DETAILS_SCREEN_NAME = "fiche_produit"
-        const val MKP_PRODUCT_DETAILS_SCREEN_NAME = "fiche_produit_mkp"
-        const val INNIT_PRODUCT_DETAILS_SCREEN_NAME = "fiche_produit_innit"
         const val INNIT_PRODUCT_DETAILS_CUSTOM_SCORE_SCREEN_NAME =
             "fiche_produit_innit_personnalise"
         const val PRODUCT_DETAILS_FRAGMENT_TAG = "ProductDetails"

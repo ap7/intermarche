@@ -3,8 +3,8 @@ package com.intermarche.moninter.ui.account.management.credential
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.BackgroundDispatcher
 import com.intermarche.moninter.R
-import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountIdentityUseCases
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig

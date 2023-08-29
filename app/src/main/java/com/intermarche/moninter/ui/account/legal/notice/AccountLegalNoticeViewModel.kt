@@ -3,8 +3,8 @@ package com.intermarche.moninter.ui.account.legal.notice
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.BackgroundDispatcher
 import com.intermarche.moninter.BuildConfig
-import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.tools.AppVariantConfig
 import com.intermarche.moninter.ui.State

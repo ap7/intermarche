@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.mkp.sellerinfo
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.intermarche.moninter.di.BackgroundDispatcher
+import com.intermarche.moninter.BackgroundDispatcher
 import com.intermarche.moninter.domain.mkpsellerinfo.GetMkpSellerEvaluationsUseCase
 import com.intermarche.moninter.domain.mkpsellerinfo.GetMkpSellerInfoUseCase
 import com.intermarche.moninter.domain.mkpsellerinfo.MkpSellerEvaluationResult

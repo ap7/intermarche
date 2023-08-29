@@ -169,17 +169,27 @@ fun GasStationDetailsOpenings(detailsUiState: GasStationDetailsUi, modifier: Mod
                 if (it.isBold) {
                     TextContentMB(
                         labelString = it.day,
-                        modifier = Modifier.defaultMinSize(minWidth = 72.dp),
+                        modifier = Modifier
+                            .defaultMinSize(minWidth = 72.dp)
+                            .weight(1f),
                     )
-                    Spacer(modifier = Modifier.width(24.dp))
-                    TextContentMB(labelString = it.time)
+                    Row(modifier = Modifier.weight(2f)) {
+                        it.times.forEach {
+                            TextContentMB(labelString = it, modifier = Modifier.weight(1f))
+                        }
+                    }
                 } else {
                     TextContentMR(
                         labelString = it.day,
-                        modifier = Modifier.defaultMinSize(minWidth = 72.dp),
+                        modifier = Modifier
+                            .defaultMinSize(minWidth = 72.dp)
+                            .weight(1f),
                     )
-                    Spacer(modifier = Modifier.width(24.dp))
-                    TextContentMR(labelString = it.time)
+                    Row(modifier = Modifier.weight(2f)) {
+                        it.times.forEach {
+                            TextContentMR(labelString = it, modifier = Modifier.weight(1f))
+                        }
+                    }
                 }
             }
         }

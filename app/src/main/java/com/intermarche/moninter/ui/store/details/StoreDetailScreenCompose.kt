@@ -688,22 +688,31 @@ fun StoreOpeningDaysCompose(
         }
         Spacer(modifier = Modifier.height(16.dp))
         storeDetailUiState.storeOpeningDatesSheetUi?.openingDaysUi?.forEach {
-            Row(
-                horizontalArrangement = Arrangement.SpaceBetween,
-                modifier = Modifier.fillMaxWidth().padding(end = 16.dp),
-            ) {
+            Row(modifier = Modifier.fillMaxWidth()) {
                 if (it.isBold) {
                     TextContentMB(
                         labelString = it.day,
-                        modifier = Modifier.defaultMinSize(minWidth = 72.dp),
+                        modifier = Modifier
+                            .defaultMinSize(minWidth = 72.dp)
+                            .weight(1f),
                     )
-                    TextContentMB(labelString = it.time)
+                    Row(modifier = Modifier.weight(2f)) {
+                        it.times.forEach {
+                            TextContentMB(labelString = it, modifier = Modifier.weight(1f))
+                        }
+                    }
                 } else {
                     TextContentMR(
                         labelString = it.day,
-                        modifier = Modifier.defaultMinSize(minWidth = 72.dp),
+                        modifier = Modifier
+                            .defaultMinSize(minWidth = 72.dp)
+                            .weight(1f),
                     )
-                    TextContentMR(labelString = it.time)
+                    Row(modifier = Modifier.weight(2f)) {
+                        it.times.forEach {
+                            TextContentMR(labelString = it, modifier = Modifier.weight(1f))
+                        }
+                    }
                 }
             }
         }

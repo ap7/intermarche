@@ -27,6 +27,7 @@ import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.getLabel
 import com.intermarche.moninter.utils.now
+import com.intermarche.moninter.utils.toList
 import com.intermarche.moninter.utils.toZonedDateTime
 import com.intermarche.moninter.utils.uiFormat
 import org.threeten.bp.LocalDateTime
@@ -126,39 +127,35 @@ class StoreDetailUiMapperImpl(private val context: Context) : StoreDetailUiMappe
         }
     }
 
-    private fun getTimeSlotUiLabel(
+    private fun getTimeSlotsUiLabel(
         context: Context,
         openingDay: Store.OpeningDay,
         exceptionalClosureDates: List<Store.ExceptionalDate>?,
         exceptionalOpeningDates: List<Store.ExceptionalDate>?,
-    ): String = exceptionalClosureDates?.currentWeekDaysList()?.firstOrNull {
+    ): List<String> = exceptionalClosureDates?.currentWeekDaysList()?.firstOrNull {
         it.dayOfWeek == openingDay.dayOfWeek
     }?.let {
-        context.getString(R.string.closed)
+        context.getString(R.string.closed).toList()
     } ?: kotlin.run {
         exceptionalOpeningDates?.currentWeekDaysList()?.firstOrNull {
             it.dayOfWeek == openingDay.dayOfWeek
         }?.let {
-            it.exceptionalDate.slots.getSlotLabel().takeUnless { it.isNullOrBlank() }
-                ?: ""
+            it.exceptionalDate.slots.getSlotLabel().orEmpty()
         } ?: if (openingDay.slots.isEmpty()) {
-            context.getString(R.string.closed)
+            context.getString(R.string.closed).toList()
         } else {
-            openingDay.slots.getSlotLabel()
-                ?: ""
+            openingDay.slots.getSlotLabel().orEmpty()
         }
     }
 
-    private fun List<Store.TimeSlot?>?.getSlotLabel() = this?.sortedBy { it?.from }
-        ?.joinToString(
-            separator = "   ",
-            transform = { "${it?.from?.uiFormat()} - ${it?.to?.uiFormat()}" },
-        )
+    private fun List<Store.TimeSlot?>?.getSlotLabel() = this?.sortedBy { it?.from }?.map {
+        "${it?.from?.uiFormat()} - ${it?.to?.uiFormat()}"
+    }
 
     fun Store.OpeningDay.convertToOpeningDayUi(store: Store, context: Context) =
         OpeningDayUi(
             dayOfWeek.getLabel(),
-            getTimeSlotUiLabel(
+            getTimeSlotsUiLabel(
                 context,
                 this,
                 store.getExceptionalClosings(),

@@ -91,7 +91,7 @@ data class StoreProspectusUi(
 @Keep
 data class OpeningDayUi(
     val day: String,
-    val time: String,
+    val times: List<String>,
     val isBold: Boolean = false,
 )
 

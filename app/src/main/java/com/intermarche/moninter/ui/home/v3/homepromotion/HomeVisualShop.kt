@@ -24,7 +24,6 @@ import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLSB
 import com.intermarche.moninter.ui.home.v3.homepromotion.SHOP_CARD_HEIGHT
 import com.intermarche.moninter.ui.home.v3.homepromotion.SHOP_CARD_WIDTH
-import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 
 @Composable
 fun HomeVisualShop(
@@ -37,15 +36,9 @@ fun HomeVisualShop(
         modifier = Modifier
             .width(SHOP_CARD_WIDTH)
             .then(
-                if (!CellProductRenderChooser.isProductCellRedesignEnabled) {
-                    Modifier.height(
-                        SHOP_CARD_HEIGHT,
-                    )
-                } else {
-                    Modifier.defaultMinSize(
-                        minHeight = SHOP_CARD_HEIGHT,
-                    )
-                },
+                Modifier.defaultMinSize(
+                    minHeight = SHOP_CARD_HEIGHT,
+                ),
             ),
         withElevation = true,
 

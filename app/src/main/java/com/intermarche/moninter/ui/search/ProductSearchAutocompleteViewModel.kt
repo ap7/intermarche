@@ -16,7 +16,6 @@ import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.core.quantityLabel
 import com.intermarche.moninter.data.local.product.category.LocalProductCategoryRepository
 import com.intermarche.moninter.data.local.product.category.ProductCategoryEntity
 import com.intermarche.moninter.data.local.product.category.toCategory
@@ -27,6 +26,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.search.Family
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.SearchSuggestions
@@ -43,7 +43,6 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -55,11 +54,16 @@ import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.util.concurrent.TimeUnit.MILLISECONDS
 
@@ -78,6 +82,8 @@ class ProductSearchAutocompleteViewModel(
     private val shoppingCart: ShoppingCart,
     private val userSession: UserSession,
     private val tagManager: TagManager,
+    private val scope: CoroutineScope,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel(), DefaultLifecycleObserver {
 
     companion object {
@@ -94,7 +100,6 @@ class ProductSearchAutocompleteViewModel(
     val lastUserSearchQueryViewModels = ObservableArrayList<AutobindedViewModel>()
     val categories: MutableList<ProductCategoryEntity> = mutableListOf()
     val suggestionConfig: MutableList<SuggestionConfig> = mutableListOf()
-    var productCellListener: ProductRegularListener? = null
     var productItems: Collection<Item> = mutableListOf()
 
     var productSuggestionList: List<Product>? = null
@@ -151,32 +156,36 @@ class ProductSearchAutocompleteViewModel(
         compositeDisposable += shoppingCart.observeItems(ALL)
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
-            .subscribe({
-                productItems = it
-                updateProductQuantity()
+            .map { items ->
+                val lastSuggestions = suggestions.value
+                val newList = mutableListOf<AutobindedViewModel>()
+                lastSuggestions?.forEach {
+                    if (it is ProductItemViewModel) {
+                        val product = it.cellModel.product
+                        newList.add(
+                            it.copy(
+                                cellModel = it.cellModel.product.toCellModel(
+                                    item = items.firstOrNull {
+                                        it.product.getIdProduct() == product.getIdProduct()
+                                    },
+                                    resources = androidResources,
+                                ),
+                            ),
+                        )
+                    } else {
+                        newList.add(it)
+                    }
+                }
+                productItems = items
+                newList.toList()
+            }
+            .subscribe({ newSuggestions ->
+                suggestions.update {
+                    newSuggestions
+                }
             }, {
                 Timber.e(it)
             })
-    }
-
-    private fun updateProductQuantity() {
-        suggestions.value?.filterIsInstance<ProductItemViewModel>()?.forEach { holder ->
-            productItems.firstOrNull { it.product.idProduit == holder.cellModel.product.idProduit }
-                ?.let {
-                    holder.isProductInCart.set(it.quantityIncrementCount > 0)
-                    holder.quantityInCart.set(it.quantityIncrementCount)
-                    holder.quantityLabel.set(
-                        quantityLabel(
-                            holder.cellModel.product,
-                            it.quantityIncrementCount,
-                            countryLocale,
-                        ),
-                    )
-                } ?: kotlin.run {
-                holder.quantityInCart.set(0)
-                holder.isProductInCart.set(false)
-            }
-        }
     }
 
     private fun loadConfig() {
@@ -209,55 +218,50 @@ class ProductSearchAutocompleteViewModel(
     }
 
     private fun loadUserQueries() {
-        val accountId = onlinePreferences.getAuthProfile()?.accountId
-        if (accountId != null) {
-            compositeDisposable += lastSearchQueriesRepository.getLastUserQueries(accountId)
-                .doOnSubscribe {
-                    Timber.e("clear viewModels")
-                    lastUserSearchQueryViewModels.clear()
-                }
-                .subscribe(
-                    { lastSearchQuery ->
-                        Timber.e(lastSearchQuery.query)
-
-                        if (lastUserSearchQueryViewModels.isEmpty()) {
-                            lastUserSearchQueryViewModels.add(
-                                LastQueryHeaderViewHolder(
-                                    allRemoveUserQueriesClicked = {
-                                        lastUserSearchQueryViewModels.clear()
-                                        lastSearchQueriesRepository.removeAllUserQueries(accountId)
-                                    },
-                                ),
-                            )
-                        }
-                        lastUserSearchQueryViewModels.add(
-                            LastQueryViewHolder(
-                                lastSearchQuery = lastSearchQuery,
-                                accountId = accountId,
-                                queryClicked = { query ->
-                                    onClickLastQueryBehaviorSubject.value = query
-                                },
-                                queryRemoveClicked = { id ->
-                                    idsToRemove.add(id)
-                                    val indexToRemove = lastUserSearchQueryViewModels
-                                        .indexOfFirst {
-                                            it is LastQueryViewHolder && it.lastSearchQuery.id == id
-                                        }
-                                    if (indexToRemove != -1) {
-                                        lastUserSearchQueryViewModels.removeAt(indexToRemove)
-                                        if (lastUserSearchQueryViewModels.size == 1) {
-                                            lastUserSearchQueryViewModels.clear()
-                                        }
+        scope.launch(backgroundDispatcher) {
+            val accountId = onlinePreferences.getAuthProfile()?.accountId
+            if (accountId != null) {
+                val lastQueryViewHolders =
+                    lastSearchQueriesRepository.getLastUserQueries(accountId).map {
+                        LastQueryViewHolder(
+                            lastSearchQuery = it,
+                            accountId = accountId,
+                            queryClicked = { query ->
+                                onClickLastQueryBehaviorSubject.value = query
+                            },
+                            queryRemoveClicked = { id ->
+                                idsToRemove.add(id)
+                                val indexToRemove = lastUserSearchQueryViewModels
+                                    .indexOfFirst {
+                                        it is LastQueryViewHolder && it.lastSearchQuery.id == id
                                     }
+                                if (indexToRemove != -1) {
+                                    lastUserSearchQueryViewModels.removeAt(indexToRemove)
+                                    if (lastUserSearchQueryViewModels.size == 1) {
+                                        lastUserSearchQueryViewModels.clear()
+                                    }
+                                }
+                            },
+                            tagManager = tagManager,
+                        )
+                    }
+                withContext(Dispatchers.Main) {
+                    lastUserSearchQueryViewModels.clear()
+                    if (lastQueryViewHolders.isNotEmpty()) {
+                        lastUserSearchQueryViewModels.add(
+                            LastQueryHeaderViewHolder(
+                                allRemoveUserQueriesClicked = {
+                                    lastUserSearchQueryViewModels.clear()
+                                    lastSearchQueriesRepository.removeAllUserQueries(accountId)
                                 },
-                                tagManager = tagManager,
                             ),
                         )
-                    },
-                    {
-                        Timber.e(it.toString())
-                    },
-                )
+                    }
+                }
+                lastUserSearchQueryViewModels.addAll(lastQueryViewHolders)
+            } else {
+                lastUserSearchQueryViewModels.clear()
+            }
         }
     }
 
@@ -322,7 +326,6 @@ class ProductSearchAutocompleteViewModel(
         suggestions.update {
             addDividers(models)
         }
-        updateProductQuantity()
     }
 
     private fun addDividers(models: List<AutobindedViewModel>): List<AutobindedViewModel> {
@@ -383,9 +386,10 @@ class ProductSearchAutocompleteViewModel(
                 cellModel = product.toCellModel(
                     locale = countryLocale,
                     resources = androidResources,
+                    item = shoppingCart[product.getIdProduct()],
                 ),
                 resources = androidResources,
-                listener = productCellListener,
+                listener = null,
                 isUserConnected = userSession.isSignedIn(),
             )
         }
@@ -427,9 +431,11 @@ class ProductSearchAutocompleteViewModel(
                     SUGGESTION -> {
                         propositionsModels?.take(it.limit)
                     }
+
                     SHELF -> {
                         categoriesModels?.take(it.limit)
                     }
+
                     PRODUCT -> {
                         productsModels?.take(it.limit)
                     }
@@ -643,7 +649,7 @@ class ProductSearchAutocompleteViewModelFactory(
     private val userSession: UserSession,
     private val tagManager: TagManager,
 ) {
-    fun supply() = ProductSearchAutocompleteViewModel(
+    fun supply(scope: CoroutineScope) = ProductSearchAutocompleteViewModel(
         productSearchRepository,
         storesManager,
         lastSearchQueriesRepository,
@@ -654,5 +660,6 @@ class ProductSearchAutocompleteViewModelFactory(
         shoppingCart,
         userSession,
         tagManager = tagManager,
+        scope,
     )
 }

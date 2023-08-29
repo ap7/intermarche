@@ -1,4 +1,4 @@
-<?xml version="1.0" ?>
+<?xml version='1.0' encoding='UTF-8'?>
 <SmellBaseline>
   <ManuallySuppressedIssues></ManuallySuppressedIssues>
   <CurrentIssues>
@@ -15,7 +15,7 @@
     <ID>CastToNullableType:ProductDetailsActivity.kt$ProductDetailsActivity$as</ID>
     <ID>CastToNullableType:ProductFamilyFragment.kt$ProductFamilyFragment$as</ID>
     <ID>CastToNullableType:ProductRules.kt$as</ID>
-    <ID>CastToNullableType:RecyclerViewExtensions.kt$&lt;no name provided&gt;$as</ID>
+    <ID>CastToNullableType:RecyclerViewExtensions.kt$&lt;no name provided>$as</ID>
     <ID>CastToNullableType:RxJava2ErrorHandlingCallAdapterFactory.kt$RxJava2ErrorHandlingCallAdapterFactory$as</ID>
     <ID>ClassNaming:CHECKOUT_STEP.kt$CHECKOUT_STEP</ID>
     <ID>ClassNaming:DynamicUiRepository.kt$DYNAMIC_UI_TYPE</ID>
@@ -54,7 +54,7 @@
     <ID>CollapsibleIfStatements:NavigableActivity.kt$NavigableActivity$if (typeTag == Type.SHELVES) { if (Type.SHELVES == type) tagManager.sendCancelDisplayProductsByCategory() }</ID>
     <ID>CollapsibleIfStatements:ProductDetailsViewModel.kt$ProductDetailsViewModel$if (productDetails.getScoreInnitType() == STANDARD) { if (productScoreInnit.isBio) { productInnitLabelsKeys.add(BIO_KEY_JSON) } }</ID>
     <ID>CollapsibleIfStatements:SearchViewModel.kt$SearchViewModel$if (FeatureFlippingConfig.isLuckyCartSearchEnabled()) { if (newValue.isNotBlank()) { luckyCartDisposable.clear() luckyCartDisposable += loadLuckyCartBanner(newValue) .subscribeOn(ItmSchedulers.io()) .observeOn(ItmSchedulers.mainThread()) .subscribe({ _luckyCartAd.value = it }, { Timber.e(it) _luckyCartAd.value = null }) } }</ID>
-    <ID>CollapsibleIfStatements:TextViewExtension.kt$if (event.action == MotionEvent.ACTION_UP) { if (event.rawX &gt;= this.right - this.compoundDrawables[2].bounds.width()) { onDrawableClick() return@OnTouchListener true } }</ID>
+    <ID>CollapsibleIfStatements:TextViewExtension.kt$if (event.action == MotionEvent.ACTION_UP) { if (event.rawX >= this.right - this.compoundDrawables[2].bounds.width()) { onDrawableClick() return@OnTouchListener true } }</ID>
     <ID>ComplexCondition:AddToCartRulesJson.kt$addToCart != null &amp;&amp; isApplicable != null &amp;&amp; hasSamePrice != null &amp;&amp; isInStock != null &amp;&amp; isAvailableInStore != null</ID>
     <ID>ComplexCondition:CheckoutConflictViewModel.kt$CheckoutConflictViewModel$conflict.invalidAdvantagesProducts.isNotEmpty() &amp;&amp; conflict.noStockProducts.isEmpty() &amp;&amp; conflict.unavailableProducts.isEmpty() &amp;&amp; !it.isNull()</ID>
     <ID>ComplexCondition:HighlightUtils.kt$HighlightUtils$viewbounds.isShown &amp;&amp; viewbounds.isFullyVisible() &amp;&amp; (title != null || desc != null)</ID>
@@ -65,7 +65,7 @@
     <ID>ComplexCondition:RecyclerViewExtensions.kt$recycler.getTag(R.id.binding_init_was_done) as? Boolean != true &amp;&amp; (firstPositionChangedEvent != null || lastPositionChangedEvent != null || lastPositionReached != null)</ID>
     <ID>ComplexCondition:SmartConsoPreferencesQuestionEntryViewHolder.kt$SmartConsoPreferencesQuestionEntryViewModel$smartConsoPreferencesQuestionEntry.hasExlusiveAnswer() &amp;&amp; !answer.exclusive &amp;&amp; smartConsoPreferencesQuestionEntry.answers?.any { it.getChosenValue() &amp;&amp; it.exclusive } ?: false</ID>
     <ID>ComplexCondition:SmartConsoPreferencesQuestionnaireViewModel.kt$SmartConsoPreferencesQuestionnaireViewModel$cardsRemaining &amp;&amp; ((!penultimatePos || hasQuestionsRemaining()) || (penultimatePos &amp;&amp; finished.seen))</ID>
-    <ID>ComplexCondition:StickersUseCase.kt$StickersUseCase$(banner.startDate == null || banner.startDate &lt;= today) &amp;&amp; (banner.endDate == null || banner.endDate &gt;= today)</ID>
+    <ID>ComplexCondition:StickersUseCase.kt$StickersUseCase$(banner.startDate == null || banner.startDate &lt;= today) &amp;&amp; (banner.endDate == null || banner.endDate >= today)</ID>
     <ID>ConstructorParameterNaming:ProductDetails.kt$ProductNutritionSectionValue$val InnitRating: INNIT_NUTRITION_RATING? = null</ID>
     <ID>ConstructorParameterNaming:ProductDetailsJson.kt$ProductDetailsJson$@SerializedName("venteFlash") val FlashSaleJson: FlashSaleJson? = null</ID>
     <ID>CyclomaticComplexMethod:AccountContactFormDetailsActivity.kt$AccountContactFormDetailsActivity$private fun initViews()</ID>
@@ -82,7 +82,7 @@
     <ID>CyclomaticComplexMethod:LoyaltyViewModel.kt$LoyaltyViewModel$fun refreshData(force: Boolean)</ID>
     <ID>CyclomaticComplexMethod:Mapping.kt$fun Benefit.toDescription(locale: Locale): String</ID>
     <ID>CyclomaticComplexMethod:Mapping.kt$internal fun DeliveryMethodJson.toDeliveryMethod( accessMode: AccessMode, metadata: SynchronizeCartResponseJson.ShoppingCartJson.MetaDataJson? ): DeliveryMethod</ID>
-    <ID>CyclomaticComplexMethod:Mapping.kt$internal fun ProductJson.toProduct( scoreLevel: List&lt;ScoreLevel&gt; = emptyList(), provider: String? = null, isRecommended: Boolean = false ): Product</ID>
+    <ID>CyclomaticComplexMethod:Mapping.kt$internal fun ProductJson.toProduct( scoreLevel: List&lt;ScoreLevel> = emptyList(), provider: String? = null, isRecommended: Boolean = false ): Product</ID>
     <ID>CyclomaticComplexMethod:OrderPlacedExtensions.kt$fun ORDER_STATUS.toStatusLabel( remoteOrderStatusConfig: RemoteOrderStatusConfig?, resources: AndroidResources ): String</ID>
     <ID>CyclomaticComplexMethod:OrderPlacedExtensions.kt$fun OrderPlaced.toStatusColorRes( androidResources: AndroidResources, remoteOrderStatusConfig: RemoteOrderStatusConfig? )</ID>
     <ID>CyclomaticComplexMethod:OrderPlacedExtensions.kt$fun OrderPlaced.toStatusLabel(remoteOrderStatusConfig: RemoteOrderStatusConfig?)</ID>
@@ -91,7 +91,7 @@
     <ID>CyclomaticComplexMethod:ProductDetailsFragment.kt$ProductDetailsFragment$override fun onCreateView( inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle? ): View?</ID>
     <ID>CyclomaticComplexMethod:ProductDetailsViewModel.kt$ProductDetailsViewModel$private fun setDetails(productDetails: ProductDetails)</ID>
     <ID>CyclomaticComplexMethod:ReadOnlyProductView.kt$ReadOnlyProductView$override fun bindItem(item: UiReadOnlyProduct)</ID>
-    <ID>CyclomaticComplexMethod:RecyclerViewExtensions.kt$@BindingAdapter( "autobind", "layoutManager", "firstPosition", "lastPosition", "firstPositionChangedEvent", "lastPositionChangedEvent", "lastPositionReached", "adaptPagingUpdate", "forceLayoutManager", "onItemClick", "itemsAnimationRes", "layoutManagerType", requireAll = false ) fun autobind( recycler: RecyclerView, autobindedViewModels: List&lt;AutobindedViewModel&gt;?, layoutManager: LayoutManager?, firstPosition: Int?, lastPosition: Int?, firstPositionChangedEvent: InverseBindingListener?, lastPositionChangedEvent: InverseBindingListener?, lastPositionReachedEvent: InverseBindingListener?, adaptPagingUpdate: Boolean?, forceLayoutManager: Boolean? = false, onItemClickListener: OnItemClickListener&lt;AutobindedViewModel&gt;? = null, itemsAnimationRes: Int? = null, layoutManagerType: LayoutManagerTypes? = null )</ID>
+    <ID>CyclomaticComplexMethod:RecyclerViewExtensions.kt$@BindingAdapter( "autobind", "layoutManager", "firstPosition", "lastPosition", "firstPositionChangedEvent", "lastPositionChangedEvent", "lastPositionReached", "adaptPagingUpdate", "forceLayoutManager", "onItemClick", "itemsAnimationRes", "layoutManagerType", requireAll = false ) fun autobind( recycler: RecyclerView, autobindedViewModels: List&lt;AutobindedViewModel>?, layoutManager: LayoutManager?, firstPosition: Int?, lastPosition: Int?, firstPositionChangedEvent: InverseBindingListener?, lastPositionChangedEvent: InverseBindingListener?, lastPositionReachedEvent: InverseBindingListener?, adaptPagingUpdate: Boolean?, forceLayoutManager: Boolean? = false, onItemClickListener: OnItemClickListener&lt;AutobindedViewModel>? = null, itemsAnimationRes: Int? = null, layoutManagerType: LayoutManagerTypes? = null )</ID>
     <ID>CyclomaticComplexMethod:StoreExtensions.kt$private fun Store.openTimeSlot(currentTime: LocalDateTime): TimeSlot?</ID>
     <ID>CyclomaticComplexMethod:StoreServiceIcons.kt$@DrawableRes fun Store.Service.getIcon(): Int</ID>
     <ID>DataClassContainsFunctions:CartHeaderViewModel.kt$CartHeaderViewModel$fun getHeaderSellerName(context: Context)</ID>
@@ -156,11 +156,11 @@
     <ID>DataClassShouldBeImmutable:AccountProfileViewModel.kt$AccountProfileViewModel.FormModel$var isProfessionnal: Boolean</ID>
     <ID>DataClassShouldBeImmutable:AccountProfileViewModel.kt$AccountProfileViewModel.FormModel$var nif: String? = null</ID>
     <ID>DataClassShouldBeImmutable:AccountProfileViewModel.kt$AccountProfileViewModel.FormModel$var phone: String? = null</ID>
-    <ID>DataClassShouldBeImmutable:CheckoutData.kt$CheckoutData$var cartItems: List&lt;Item&gt;? = emptyList()</ID>
+    <ID>DataClassShouldBeImmutable:CheckoutData.kt$CheckoutData$var cartItems: List&lt;Item>? = emptyList()</ID>
     <ID>DataClassShouldBeImmutable:CheckoutData.kt$CheckoutData$var chosenAccessMode: AccessMode? = null</ID>
     <ID>DataClassShouldBeImmutable:CheckoutData.kt$CheckoutData$var chosenDeliveryProviderId: String? = null</ID>
     <ID>DataClassShouldBeImmutable:CheckoutData.kt$CheckoutData$var chosenSlotId: Int? = null</ID>
-    <ID>DataClassShouldBeImmutable:CheckoutData.kt$CheckoutData$var commercialGameIds: List&lt;Int&gt;? = null</ID>
+    <ID>DataClassShouldBeImmutable:CheckoutData.kt$CheckoutData$var commercialGameIds: List&lt;Int>? = null</ID>
     <ID>DataClassShouldBeImmutable:CheckoutData.kt$CheckoutData$var deliveries: Deliveries</ID>
     <ID>DataClassShouldBeImmutable:CheckoutData.kt$CheckoutData$var deliveryInstructions: String? = null</ID>
     <ID>DataClassShouldBeImmutable:CheckoutData.kt$CheckoutData$var isDeliveryConfirmationOn: Boolean = false</ID>
@@ -203,7 +203,7 @@
     <ID>DataClassShouldBeImmutable:LuckyCartEventJson.kt$LuckyCartEventJson.PayloadJson$@SerializedName("finalTfAmount") var finalTfAmount: Double? = null</ID>
     <ID>DataClassShouldBeImmutable:LuckyCartEventJson.kt$LuckyCartEventJson.PayloadJson$@SerializedName("lang") var lang: String? = null</ID>
     <ID>DataClassShouldBeImmutable:LuckyCartEventJson.kt$LuckyCartEventJson.PayloadJson$@SerializedName("paymentType") var paymentType: String? = null</ID>
-    <ID>DataClassShouldBeImmutable:LuckyCartEventJson.kt$LuckyCartEventJson.PayloadJson$@SerializedName("products") var products: List&lt;ProductJson&gt;? = null</ID>
+    <ID>DataClassShouldBeImmutable:LuckyCartEventJson.kt$LuckyCartEventJson.PayloadJson$@SerializedName("products") var products: List&lt;ProductJson>? = null</ID>
     <ID>DataClassShouldBeImmutable:LuckyCartEventJson.kt$LuckyCartEventJson.PayloadJson$@SerializedName("storeId") var storeId: String? = null</ID>
     <ID>DataClassShouldBeImmutable:LuckyCartEventJson.kt$LuckyCartEventJson.PayloadJson$@SerializedName("storeTypeId") var storeTypeId: String? = null</ID>
     <ID>DataClassShouldBeImmutable:LuckyCartEventJson.kt$LuckyCartEventJson.PayloadJson$@SerializedName("totalDiscountAtiAmount") var totalDiscountAtiAmount: Double? = null</ID>
@@ -233,7 +233,7 @@
     <ID>DataClassShouldBeImmutable:LuckyCartExperiencesJson.kt$LuckyCartExperiencesJson.PayloadJson$@SerializedName("currentEligibleProductQuantity") var currentEligibleProductQuantity: Int? = null</ID>
     <ID>DataClassShouldBeImmutable:LuckyCartExperiencesJson.kt$LuckyCartExperiencesJson.PayloadJson$@SerializedName("desktopUrl") var desktopUrl: String? = null</ID>
     <ID>DataClassShouldBeImmutable:LuckyCartExperiencesJson.kt$LuckyCartExperiencesJson.PayloadJson$@SerializedName("eligibleProductLeft") var eligibleProductLeft: Int? = null</ID>
-    <ID>DataClassShouldBeImmutable:LuckyCartExperiencesJson.kt$LuckyCartExperiencesJson.PayloadJson$@SerializedName("eligibleProducts", alternate = ["eligibleProducts:"]) var eligibleProducts: List&lt;String&gt;? = null</ID>
+    <ID>DataClassShouldBeImmutable:LuckyCartExperiencesJson.kt$LuckyCartExperiencesJson.PayloadJson$@SerializedName("eligibleProducts", alternate = ["eligibleProducts:"]) var eligibleProducts: List&lt;String>? = null</ID>
     <ID>DataClassShouldBeImmutable:LuckyCartExperiencesJson.kt$LuckyCartExperiencesJson.PayloadJson$@SerializedName("mobileUrl") var mobileUrl: String? = null</ID>
     <ID>DataClassShouldBeImmutable:LuckyCartExperiencesJson.kt$LuckyCartExperiencesJson.PayloadJson$@SerializedName("priority") var priority: Double? = null</ID>
     <ID>DataClassShouldBeImmutable:LuckyCartExperiencesJson.kt$LuckyCartExperiencesJson.PayloadJson$@SerializedName("threshold") var threshold: Int? = null</ID>
@@ -253,14 +253,14 @@
     <ID>DataClassShouldBeImmutable:PDMJsonParser.kt$TagAnalyticsResponseJson.ScreenTAG$@SerializedName("name") var name: String</ID>
     <ID>DataClassShouldBeImmutable:PixieModels.kt$OrderPixieTag$@SerializedName("currency") var currency: String? = null</ID>
     <ID>DataClassShouldBeImmutable:PixieModels.kt$OrderPixieTag$@SerializedName("order_id") var orderId: String? = null</ID>
-    <ID>DataClassShouldBeImmutable:PixieModels.kt$OrderPixieTag$@SerializedName("products") var products: List&lt;ProductOrderPixie&gt; = arrayListOf()</ID>
+    <ID>DataClassShouldBeImmutable:PixieModels.kt$OrderPixieTag$@SerializedName("products") var products: List&lt;ProductOrderPixie> = arrayListOf()</ID>
     <ID>DataClassShouldBeImmutable:PixieModels.kt$OrderPixieTag$@SerializedName("user_id") var userId: String? = null</ID>
     <ID>DataClassShouldBeImmutable:PixieModels.kt$ProductOrderPixie$@SerializedName("id") var id: String? = null</ID>
     <ID>DataClassShouldBeImmutable:PixieModels.kt$ProductOrderPixie$@SerializedName("price") var price: Double? = null</ID>
     <ID>DataClassShouldBeImmutable:PixieModels.kt$ProductOrderPixie$@SerializedName("quantity") var quantity: Int? = null</ID>
     <ID>DataClassShouldBeImmutable:Product.kt$Product$var isMarketPlace: Boolean = false</ID>
     <ID>DataClassShouldBeImmutable:Product.kt$Product$var marketPlace: ProductMarketPlace? = null</ID>
-    <ID>DataClassShouldBeImmutable:Product.kt$Product$var offers: List&lt;SimilarOffer&gt;? = emptyList()</ID>
+    <ID>DataClassShouldBeImmutable:Product.kt$Product$var offers: List&lt;SimilarOffer>? = emptyList()</ID>
     <ID>DataClassShouldBeImmutable:Product.kt$Product$var pricePerUnit: Double?</ID>
     <ID>DataClassShouldBeImmutable:Product.kt$Product$var privateData: String?</ID>
     <ID>DataClassShouldBeImmutable:Product.kt$Product$var stock: Int</ID>
@@ -273,22 +273,22 @@
     <ID>DataClassShouldBeImmutable:ProductItemViewModel.kt$ProductItemViewModel$var isAddToShoppingListVisible = ObservableBoolean( !cellModel.product.isMarketPlace &amp;&amp; isUserConnected &amp;&amp; !isProductReplace &amp;&amp; cellModel.product.idProduit.isNotBlank() )</ID>
     <ID>DataClassShouldBeImmutable:ProductItemViewModel.kt$ProductItemViewModel$var isAvailable = cellModel.product.productInfoUnavailableType == null</ID>
     <ID>DataClassShouldBeImmutable:ProductItemViewModel.kt$ProductItemViewModel$var isProductInCart: ObservableBoolean = ObservableBoolean(cellModel.quantity != 0)</ID>
-    <ID>DataClassShouldBeImmutable:ProductItemViewModel.kt$ProductItemViewModel$var quantityLabel: ObservableField&lt;String&gt; = ObservableField(cellModel.quantityLabel)</ID>
-    <ID>DataClassShouldBeImmutable:ProductItemViewModel.kt$ProductItemViewModel$var quantityLabelState: MutableStateFlow&lt;String&gt; = MutableStateFlow(cellModel.quantityLabel)</ID>
+    <ID>DataClassShouldBeImmutable:ProductItemViewModel.kt$ProductItemViewModel$var quantityLabel: ObservableField&lt;String> = ObservableField(cellModel.quantityLabel)</ID>
+    <ID>DataClassShouldBeImmutable:ProductItemViewModel.kt$ProductItemViewModel$var quantityLabelState: MutableStateFlow&lt;String> = MutableStateFlow(cellModel.quantityLabel)</ID>
     <ID>DataClassShouldBeImmutable:Prospectus.kt$Prospectus$@SerializedName("hasFilter") var hasFilter: Boolean = false</ID>
     <ID>DataClassShouldBeImmutable:Prospectus.kt$Prospectus$@SerializedName("products_filters") var prospectusProducts: ProspectusProducts? = null</ID>
     <ID>DataClassShouldBeImmutable:Query.kt$Query.Filter$var lastUpdateTimeStamp: Long = 0</ID>
     <ID>DataClassShouldBeImmutable:Query.kt$Query.Filter$var state: FilterState = FilterState.ENABLED</ID>
-    <ID>DataClassShouldBeImmutable:QueryParams.kt$QueryParamsProducts$override var filters: List&lt;Query.Filter&gt; = emptyList()</ID>
+    <ID>DataClassShouldBeImmutable:QueryParams.kt$QueryParamsProducts$override var filters: List&lt;Query.Filter> = emptyList()</ID>
     <ID>DataClassShouldBeImmutable:QueryParams.kt$QueryParamsProducts$override var page: Int = 1</ID>
     <ID>DataClassShouldBeImmutable:QueryParams.kt$QueryParamsProducts$override var sort: Sort = Sort.DEFAULT</ID>
     <ID>DataClassShouldBeImmutable:QueryParams.kt$QueryParamsProducts$var categoryId: Int? = null</ID>
-    <ID>DataClassShouldBeImmutable:QueryParams.kt$QueryParamsSearch$override var filters: List&lt;Query.Filter&gt; = emptyList()</ID>
+    <ID>DataClassShouldBeImmutable:QueryParams.kt$QueryParamsSearch$override var filters: List&lt;Query.Filter> = emptyList()</ID>
     <ID>DataClassShouldBeImmutable:QueryParams.kt$QueryParamsSearch$override var page: Int = 1</ID>
     <ID>DataClassShouldBeImmutable:QueryParams.kt$QueryParamsSearch$override var sort: Sort = Sort.DEFAULT</ID>
     <ID>DataClassShouldBeImmutable:QueryParams.kt$QueryParamsSearch$var searchText: String = ""</ID>
     <ID>DataClassShouldBeImmutable:QueryParams.kt$QueryParamsSearch$var totalPages: Int = 1</ID>
-    <ID>DataClassShouldBeImmutable:QueryParams.kt$QueryParamsShop$override var filters: List&lt;Query.Filter&gt; = emptyList()</ID>
+    <ID>DataClassShouldBeImmutable:QueryParams.kt$QueryParamsShop$override var filters: List&lt;Query.Filter> = emptyList()</ID>
     <ID>DataClassShouldBeImmutable:QueryParams.kt$QueryParamsShop$override var page: Int = 1</ID>
     <ID>DataClassShouldBeImmutable:QueryParams.kt$QueryParamsShop$override var sort: Sort = Sort.DEFAULT</ID>
     <ID>DataClassShouldBeImmutable:QueryParams.kt$QueryParamsShop$var categoryId: String? = null</ID>
@@ -296,26 +296,26 @@
     <ID>DataClassShouldBeImmutable:ScoreLevel.kt$ScoreLevel$var color: String?</ID>
     <ID>DataClassShouldBeImmutable:Shop.kt$HomeShops$var failedToRefresh: Boolean = false</ID>
     <ID>DataClassShouldBeImmutable:ShopAnimations.kt$ShopAnimation$var consentChecked: Boolean = false</ID>
-    <ID>DataClassShouldBeImmutable:SmartConsoPreferencesAnsweredValue.kt$SmartConsoPreferencesAnsweredValue$var answersChosen: List&lt;Int&gt;? = null</ID>
+    <ID>DataClassShouldBeImmutable:SmartConsoPreferencesAnsweredValue.kt$SmartConsoPreferencesAnsweredValue$var answersChosen: List&lt;Int>? = null</ID>
     <ID>DataClassShouldBeImmutable:SmartConsoPreferencesAnsweredValue.kt$SmartConsoPreferencesAnsweredValue$var text: String? = null</ID>
     <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaire.kt$SmartConsoPreferencesQuestion$var answeredValue: String = ""</ID>
     <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaire.kt$SmartConsoPreferencesQuestion$var temporaryAnsweredValue: String? = null</ID>
     <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaire.kt$SmartConsoPreferencesQuestionAnswer$var exclusive: Boolean = false</ID>
     <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaire.kt$SmartConsoPreferencesQuestionAnswer$var selected: Boolean = false</ID>
     <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaire.kt$SmartConsoPreferencesQuestionAnswer$var temporarySelected: Boolean? = null</ID>
-    <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaire.kt$SmartConsoPreferencesQuestionnaire$var smartConsoPreferencesQuestions: List&lt;SmartConsoPreferencesQuestion&gt;</ID>
+    <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaire.kt$SmartConsoPreferencesQuestionnaire$var smartConsoPreferencesQuestions: List&lt;SmartConsoPreferencesQuestion></ID>
     <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaireFilters.kt$SmartConsoPreferencesQuestionnaireFilters$var filteredQuestionsType: SmartConsoPreferencesFilterQuestionsType = SmartConsoPreferencesFilterQuestionsType.ALL</ID>
     <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaireFilters.kt$SmartConsoPreferencesQuestionnaireFilters$var orientation: SmartConsoPreferencesFilterOrientation = SmartConsoPreferencesFilterOrientation.HORIZONTAL</ID>
-    <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaireFilters.kt$SmartConsoPreferencesQuestionnaireFilters$var themesSelected: ArrayList&lt;Int&gt; = arrayListOf()</ID>
-    <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaireJson.kt$ConsoMieuxPrefsFormJson$@SerializedName("steps") var steps: List&lt;ConsoMieuxPrefsFormStepJson&gt;</ID>
-    <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaireJson.kt$ConsoMieuxPrefsFormStepJson$@SerializedName("questions") var questions: List&lt;SmartConsoPreferencesQuestionJson&gt;</ID>
-    <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaireJson.kt$SmartConsoPreferencesQuestionnaireJson$@SerializedName("questions") var questions: List&lt;SmartConsoPreferencesQuestionJson&gt;</ID>
+    <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaireFilters.kt$SmartConsoPreferencesQuestionnaireFilters$var themesSelected: ArrayList&lt;Int> = arrayListOf()</ID>
+    <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaireJson.kt$ConsoMieuxPrefsFormJson$@SerializedName("steps") var steps: List&lt;ConsoMieuxPrefsFormStepJson></ID>
+    <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaireJson.kt$ConsoMieuxPrefsFormStepJson$@SerializedName("questions") var questions: List&lt;SmartConsoPreferencesQuestionJson></ID>
+    <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaireJson.kt$SmartConsoPreferencesQuestionnaireJson$@SerializedName("questions") var questions: List&lt;SmartConsoPreferencesQuestionJson></ID>
     <ID>DataClassShouldBeImmutable:StickersOperation.kt$StickersOperation$var balance: Int = 0</ID>
-    <ID>DataClassShouldBeImmutable:Store.kt$Store$var storeNewsList: List&lt;StoreNews&gt;? = emptyList()</ID>
+    <ID>DataClassShouldBeImmutable:Store.kt$Store$var storeNewsList: List&lt;StoreNews>? = emptyList()</ID>
     <ID>DataClassShouldBeImmutable:StoreJson.kt$StoreJson.StoreNewsJson$@SerializedName("endDate") var endDate: String?</ID>
     <ID>DataClassShouldBeImmutable:TagContext.kt$OrderPurchaseTag$var orderId: String? = null</ID>
     <ID>DataClassShouldBeImmutable:TagContext.kt$OrderTag$var orderId: String? = null</ID>
-    <ID>DataClassShouldBeImmutable:TimeSlotInfo.kt$TimeSlotInfo$var fees: List&lt;UiFee&gt;</ID>
+    <ID>DataClassShouldBeImmutable:TimeSlotInfo.kt$TimeSlotInfo$var fees: List&lt;UiFee></ID>
     <ID>DataClassShouldBeImmutable:UiData.kt$StoreMapPin$var isSelected: Boolean = false</ID>
     <ID>DataClassShouldBeImmutable:UiReadOnlyProduct.kt$UiReadOnlyProduct$var status: String?</ID>
     <ID>DataClassShouldBeImmutable:UiTimeSlotItem.kt$UiTimeSlotItem$var selected: Boolean = false</ID>
@@ -341,58 +341,58 @@
     <ID>EmptyFunctionBlock:AccountEditBillingAddressActivity.kt$AccountEditBillingAddressActivity${ }</ID>
     <ID>EmptyFunctionBlock:AccountEditShippingAddressActivity.kt$AccountEditShippingAddressActivity${ }</ID>
     <ID>EmptyFunctionBlock:AppLifecycleTracker.kt$AppLifecycleTracker${}</ID>
-    <ID>EmptyFunctionBlock:BaseActivity.kt$BaseActivity.&lt;no name provided&gt;${}</ID>
+    <ID>EmptyFunctionBlock:BaseActivity.kt$BaseActivity.&lt;no name provided>${}</ID>
     <ID>EmptyFunctionBlock:BaseEditTextActivity.kt$BaseEditTextActivity${ }</ID>
     <ID>EmptyFunctionBlock:BasePlacesFragment.kt$BasePlacesFragment${ }</ID>
-    <ID>EmptyFunctionBlock:BasePlacesFragment.kt$BasePlacesFragment.&lt;no name provided&gt;${ }</ID>
+    <ID>EmptyFunctionBlock:BasePlacesFragment.kt$BasePlacesFragment.&lt;no name provided>${ }</ID>
     <ID>EmptyFunctionBlock:BatchTagManager.kt$BatchTagManager${ }</ID>
     <ID>EmptyFunctionBlock:BilanConsoReportsActivity.kt$BilanConsoReportsActivity${ }</ID>
-    <ID>EmptyFunctionBlock:BilanConsoReportsActivity.kt$BilanConsoReportsActivity.&lt;no name provided&gt;${}</ID>
+    <ID>EmptyFunctionBlock:BilanConsoReportsActivity.kt$BilanConsoReportsActivity.&lt;no name provided>${}</ID>
     <ID>EmptyFunctionBlock:BilanConsoReportsFragment.kt$BilanConsoReportsFragment${ }</ID>
     <ID>EmptyFunctionBlock:BilanConsoReportsFragmentViewModel.kt$BilanConsoReportsFragmentViewModel${}</ID>
     <ID>EmptyFunctionBlock:BilanConsoSavingsActivity.kt$BilanConsoSavingsActivity${ }</ID>
     <ID>EmptyFunctionBlock:BilanConsoSpendableActivity.kt$BilanConsoSpendableActivity${ }</ID>
     <ID>EmptyFunctionBlock:CheckoutSignUpTypeActivity.kt$CheckoutSignUpTypeActivity${ }</ID>
-    <ID>EmptyFunctionBlock:DownloadableVouchersActivity.kt$DownloadableVouchersActivity.&lt;no name provided&gt;${ }</ID>
-    <ID>EmptyFunctionBlock:DrawerLayoutExtensions.kt$&lt;no name provided&gt;${ }</ID>
-    <ID>EmptyFunctionBlock:FavouriteProductsActivity.kt$FavouriteProductsActivity.&lt;no name provided&gt;${ }</ID>
-    <ID>EmptyFunctionBlock:FiltrableProductListUseCaseTest.kt$FiltrableProductListUseCaseTest.&lt;no name provided&gt;${}</ID>
-    <ID>EmptyFunctionBlock:FormTextCounterLayout.kt$FormTextCounterLayout.&lt;no name provided&gt;${ }</ID>
+    <ID>EmptyFunctionBlock:DownloadableVouchersActivity.kt$DownloadableVouchersActivity.&lt;no name provided>${ }</ID>
+    <ID>EmptyFunctionBlock:DrawerLayoutExtensions.kt$&lt;no name provided>${ }</ID>
+    <ID>EmptyFunctionBlock:FavouriteProductsActivity.kt$FavouriteProductsActivity.&lt;no name provided>${ }</ID>
+    <ID>EmptyFunctionBlock:FiltrableProductListUseCaseTest.kt$FiltrableProductListUseCaseTest.&lt;no name provided>${}</ID>
+    <ID>EmptyFunctionBlock:FormTextCounterLayout.kt$FormTextCounterLayout.&lt;no name provided>${ }</ID>
     <ID>EmptyFunctionBlock:FullFormFragment.kt$FullFormFragment${ }</ID>
     <ID>EmptyFunctionBlock:GrayscaleTransformation.kt$GrayscaleTransformation${}</ID>
-    <ID>EmptyFunctionBlock:HeadCollapsing.kt$HeadCollapsing.&lt;no name provided&gt;${}</ID>
-    <ID>EmptyFunctionBlock:HomeGasPricesViewModel.kt$HomeGasPricesViewModel.&lt;no name provided&gt;${}</ID>
+    <ID>EmptyFunctionBlock:HeadCollapsing.kt$HeadCollapsing.&lt;no name provided>${}</ID>
+    <ID>EmptyFunctionBlock:HomeGasPricesViewModel.kt$HomeGasPricesViewModel.&lt;no name provided>${}</ID>
     <ID>EmptyFunctionBlock:KotlinExtension.kt${}</ID>
     <ID>EmptyFunctionBlock:LocalEnvironmentSwitch.kt$LocalEnvironmentSwitch${}</ID>
-    <ID>EmptyFunctionBlock:MonInterApplication.kt$MonInterApplication.&lt;no name provided&gt;${ }</ID>
+    <ID>EmptyFunctionBlock:MonInterApplication.kt$MonInterApplication.&lt;no name provided>${ }</ID>
     <ID>EmptyFunctionBlock:NoCache.kt$NoCache${ }</ID>
     <ID>EmptyFunctionBlock:NoCache.kt$NoCache${}</ID>
-    <ID>EmptyFunctionBlock:OnboardingActivity.kt$OnboardingActivity.&lt;no name provided&gt;${ }</ID>
-    <ID>EmptyFunctionBlock:OnboardingActivity.kt$OnboardingActivity.&lt;no name provided&gt;${}</ID>
-    <ID>EmptyFunctionBlock:PagerViewBaseActivity.kt$PagerViewBaseActivity.&lt;no name provided&gt;${ }</ID>
-    <ID>EmptyFunctionBlock:ProductDetailsFragment.kt$ProductDetailsFragment.&lt;no name provided&gt;${ }</ID>
-    <ID>EmptyFunctionBlock:ProductFamiliesViewManager.kt$ProductFamiliesViewManager.&lt;no name provided&gt;${ }</ID>
+    <ID>EmptyFunctionBlock:OnboardingActivity.kt$OnboardingActivity.&lt;no name provided>${ }</ID>
+    <ID>EmptyFunctionBlock:OnboardingActivity.kt$OnboardingActivity.&lt;no name provided>${}</ID>
+    <ID>EmptyFunctionBlock:PagerViewBaseActivity.kt$PagerViewBaseActivity.&lt;no name provided>${ }</ID>
+    <ID>EmptyFunctionBlock:ProductDetailsFragment.kt$ProductDetailsFragment.&lt;no name provided>${ }</ID>
+    <ID>EmptyFunctionBlock:ProductFamiliesViewManager.kt$ProductFamiliesViewManager.&lt;no name provided>${ }</ID>
     <ID>EmptyFunctionBlock:ProductReplacementLegacyFragment.kt$ProductReplacementLegacyFragment${ }</ID>
     <ID>EmptyFunctionBlock:ProspectusProductsUseCase.kt$ProspectusProductsUseCase${}</ID>
     <ID>EmptyFunctionBlock:RecapDeliveryViewModel.kt$RecapDeliveryViewModel${}</ID>
-    <ID>EmptyFunctionBlock:RecommendationMainViewModel.kt$RecommendationMainViewModel.&lt;no name provided&gt;${ }</ID>
-    <ID>EmptyFunctionBlock:SearchActivity.kt$SearchActivity.&lt;no name provided&gt;${ }</ID>
-    <ID>EmptyFunctionBlock:ShoppingCart.kt$ShoppingCart.&lt;no name provided&gt;${ }</ID>
+    <ID>EmptyFunctionBlock:RecommendationMainViewModel.kt$RecommendationMainViewModel.&lt;no name provided>${ }</ID>
+    <ID>EmptyFunctionBlock:SearchActivity.kt$SearchActivity.&lt;no name provided>${ }</ID>
+    <ID>EmptyFunctionBlock:ShoppingCart.kt$ShoppingCart.&lt;no name provided>${ }</ID>
     <ID>EmptyFunctionBlock:SignUpTypeActivity.kt$SignUpTypeActivity${ }</ID>
     <ID>EmptyFunctionBlock:SmartConsoMilestoneActivity.kt$SmartConsoMilestoneActivity${ }</ID>
     <ID>EmptyFunctionBlock:SmartConsoOnBoardingFragment.kt$SmartConsoOnBoardingFragment${ }</ID>
     <ID>EmptyFunctionBlock:SmartConsoPrefencesRecapActivity.kt$SmartConsoPrefencesRecapActivity${ }</ID>
-    <ID>EmptyFunctionBlock:SmartConsoPrefencesRecapActivity.kt$SmartConsoPrefencesRecapActivity.&lt;no name provided&gt;${ }</ID>
-    <ID>EmptyFunctionBlock:SmartConsoPrefencesRecapViewModel.kt$SmartConsoRecapViewModel.&lt;no name provided&gt;${ }</ID>
-    <ID>EmptyFunctionBlock:SpinnerExtensions.kt$&lt;no name provided&gt;${}</ID>
-    <ID>EmptyFunctionBlock:StoreListLayoutManager.kt$StoreListLayoutManager.&lt;no name provided&gt;.&lt;no name provided&gt;${ }</ID>
-    <ID>EmptyFunctionBlock:SwipeIndicator.kt$SwipeIndicator.&lt;no name provided&gt;${ }</ID>
+    <ID>EmptyFunctionBlock:SmartConsoPrefencesRecapActivity.kt$SmartConsoPrefencesRecapActivity.&lt;no name provided>${ }</ID>
+    <ID>EmptyFunctionBlock:SmartConsoPrefencesRecapViewModel.kt$SmartConsoRecapViewModel.&lt;no name provided>${ }</ID>
+    <ID>EmptyFunctionBlock:SpinnerExtensions.kt$&lt;no name provided>${}</ID>
+    <ID>EmptyFunctionBlock:StoreListLayoutManager.kt$StoreListLayoutManager.&lt;no name provided>.&lt;no name provided>${ }</ID>
+    <ID>EmptyFunctionBlock:SwipeIndicator.kt$SwipeIndicator.&lt;no name provided>${ }</ID>
     <ID>EmptyFunctionBlock:TagManager.kt$TagManager${ }</ID>
     <ID>EmptyFunctionBlock:TimeSlotsView.kt$TimeSlotsView.BonusExpirationErrorMessageView${}</ID>
     <ID>EmptyFunctionBlock:TimeSlotsView.kt$TimeSlotsView.ClosedRayonErrorMessageView${}</ID>
-    <ID>EmptyFunctionBlock:ToolbarShoppingCartSummary.kt$ToolbarShoppingCartSummary.&lt;no name provided&gt;${ }</ID>
-    <ID>EmptyFunctionBlock:ViewExtension.kt$&lt;no name provided&gt;${ }</ID>
-    <ID>EmptyFunctionBlock:ViewExtensions.kt$&lt;no name provided&gt;${ }</ID>
+    <ID>EmptyFunctionBlock:ToolbarShoppingCartSummary.kt$ToolbarShoppingCartSummary.&lt;no name provided>${ }</ID>
+    <ID>EmptyFunctionBlock:ViewExtension.kt$&lt;no name provided>${ }</ID>
+    <ID>EmptyFunctionBlock:ViewExtensions.kt$&lt;no name provided>${ }</ID>
     <ID>EmptyKtFile:LocalFeatureFlipping.kt$.LocalFeatureFlipping.kt</ID>
     <ID>EqualsNullCall:OrderPlacedTest.kt$OrderPlacedTest$equals(null)</ID>
     <ID>EqualsWithHashCodeExist:NotificationItemViewModel.kt$NotificationItemViewModel : AutobindedViewModel</ID>
@@ -412,7 +412,7 @@
     <ID>GlobalCoroutineUsage:FavouriteProductsViewModel.kt$FavouriteProductsViewModel$GlobalScope.launch(backgroundDispatcher) { quantityUpdateUseCase.addAllToCart(products.map { it to 1 }) products.forEach { val itemQuantity = quantityUpdateUseCase.getShoppingCartItemQuantity(it) ?: 0 tagManager.tagAddToCart( it, itemQuantity + 1, itemQuantity, form = TagManager.ADD_TO_CART_FROM.SHOPPING_LIST_ALL ) } }</ID>
     <ID>GlobalCoroutineUsage:MKPOrderDetailViewModel.kt$MKPOrderDetailViewModel$GlobalScope.launch(backgroundDispatcher) { lastInvoiceUri?.let { localStorageDelegate.deleteFile(it) } }</ID>
     <ID>GlobalCoroutineUsage:OrderDetailViewModel.kt$OrderDetailViewModel$GlobalScope.launch(backgroundDispatcher) { lastInvoiceUri?.let { localStorageDelegate.deleteFile(it) } }</ID>
-    <ID>GlobalCoroutineUsage:TagManager.kt$TagManager$GlobalScope.launch { withContext(Dispatchers.IO) { val eComBundle = Bundle() eComBundle.putString( EVENT_LABEL_KEY, tagContext.getScreenVariable(PAGE_TYPE_KEY).toString() ) eComBundle.putString( EVENT_ACTION_KEY, eventAction ) eComBundle.putString( EVENT_CATEGORY_KEY, "ecommerce" ) eComBundle.putString( EVENT_SCREEN_KEY, tagContext.getScreenVariable(PAGE_NAME_KEY).toString() ) eComBundle.putParcelableArrayList( FirebaseAnalytics.Param.ITEMS, products.mapIndexed { index, product -&gt; product.toBundle( quantity = product.itemId?.let { itemId -&gt; shoppingCart[itemId]?.quantityIncrementCount ?: 0 } ?: 0, index = firstIndex + index + 1, keyword = tagContext.getSearchQuery(), isInDetails = false, productNutrition = null ) }.toJavaArrayList() ) fireBaseTagManager.sendEcomTag(EComTag(eComBundle, "view_item")) } }</ID>
+    <ID>GlobalCoroutineUsage:TagManager.kt$TagManager$GlobalScope.launch { withContext(Dispatchers.IO) { val eComBundle = Bundle() eComBundle.putString( EVENT_LABEL_KEY, tagContext.getScreenVariable(PAGE_TYPE_KEY).toString() ) eComBundle.putString( EVENT_ACTION_KEY, eventAction ) eComBundle.putString( EVENT_CATEGORY_KEY, "ecommerce" ) eComBundle.putString( EVENT_SCREEN_KEY, tagContext.getScreenVariable(PAGE_NAME_KEY).toString() ) eComBundle.putParcelableArrayList( FirebaseAnalytics.Param.ITEMS, products.mapIndexed { index, product -> product.toBundle( quantity = product.itemId?.let { itemId -> shoppingCart[itemId]?.quantityIncrementCount ?: 0 } ?: 0, index = firstIndex + index + 1, keyword = tagContext.getSearchQuery(), isInDetails = false, productNutrition = null ) }.toJavaArrayList() ) fireBaseTagManager.sendEcomTag(EComTag(eComBundle, "view_item")) } }</ID>
     <ID>GlobalCoroutineUsage:TagManager.kt$TagManager$GlobalScope.launch(Dispatchers.IO) { fireBaseTagManager.sendUserPropriety(tagContext.userProperties) }</ID>
     <ID>GlobalCoroutineUsage:TagManager.kt$TagManager$GlobalScope.launch(Dispatchers.IO) { if (!isPdmParsed) { kotlin.runCatching { initPDMData().awaitFirst() } } sendScreenNameTag( appellant = appellant, contentSquareScreenName = contentSquareScreenName, overrideTagName = overrideTagName ) }</ID>
     <ID>GlobalCoroutineUsage:TagManager.kt$TagManager$GlobalScope.launch(Dispatchers.IO) { tagEvent(INTERACTION_MORE_MENU_MON_COMPTE, action.key) }</ID>
@@ -748,18 +748,18 @@
     <ID>LongMethod:BuildTypeActivity.kt$BuildTypeActivity$private fun initializeFeatureToggleSection(debugContainerView: View)</ID>
     <ID>LongMethod:CheckoutConflictActivity.kt$CheckoutConflictActivity$override fun onCreate(savedInstanceState: Bundle?)</ID>
     <ID>LongMethod:CheckoutConflictAdapter.kt$CheckoutConflictViewHolder$fun bind( item: UiConflictCartItem, callbacks: CheckOutConflictCallbacks, nbrIndipoProducts: Int )</ID>
-    <ID>LongMethod:FavouriteProductsViewModel.kt$FavouriteProductsViewModel$private fun computeItemList( productCellModels: List&lt;CellProductModel&gt;, universes: List&lt;ProductCategory&gt; ): MutableList&lt;AutobindedViewModel&gt;</ID>
+    <ID>LongMethod:FavouriteProductsViewModel.kt$FavouriteProductsViewModel$private fun computeItemList( productCellModels: List&lt;CellProductModel>, universes: List&lt;ProductCategory> ): MutableList&lt;AutobindedViewModel></ID>
     <ID>LongMethod:FilterStoreLocatorFragment.kt$FilterStoreLocatorFragment$fun setActivatedFilters(activatedFilters: Int, nbrPDV: Int)</ID>
     <ID>LongMethod:FiltersViewModel.kt$FiltersViewModel$fun submitAction(userAction: Action)</ID>
     <ID>LongMethod:GroceryMemoViewModel.kt$GroceryMemoViewModel$fun dispatchUserIntent(userIntent: UserIntent)</ID>
     <ID>LongMethod:HomeActivity.kt$HomeActivity$override fun onCreate(savedInstanceState: Bundle?)</ID>
-    <ID>LongMethod:LocalShoppingCartRepository.kt$LocalShoppingCartRepository$override fun addMkpProductToCart( product: Product, offerId: String, quantityDiff: Int, onSuccess: (() -&gt; Unit)?, isUserConnected: Boolean ): Item</ID>
+    <ID>LongMethod:LocalShoppingCartRepository.kt$LocalShoppingCartRepository$override fun addMkpProductToCart( product: Product, offerId: String, quantityDiff: Int, onSuccess: (() -> Unit)?, isUserConnected: Boolean ): Item</ID>
     <ID>LongMethod:LocalShoppingCartRepositoryTest.kt$LocalShoppingCartRepositoryTest$@Test fun should_squash_dao_contents_when_set_snapshot_after_sync()</ID>
     <ID>LongMethod:LoyaltyFormActivity.kt$LoyaltyFormActivity$private fun initFormFields()</ID>
     <ID>LongMethod:LoyaltyStoreActivity.kt$LoyaltyStoreActivity$override fun onCreate(savedInstanceState: Bundle?)</ID>
     <ID>LongMethod:LoyaltyViewModel.kt$LoyaltyViewModel$fun refreshData(force: Boolean)</ID>
     <ID>LongMethod:LoyaltyViewModelTest.kt$LoyaltyViewModelTest$@Test fun should_try_and_reload_data_when_data_is_already_present_but_for_another_account()</ID>
-    <ID>LongMethod:Mapping.kt$internal fun ProductJson.toProduct( scoreLevel: List&lt;ScoreLevel&gt; = emptyList(), provider: String? = null, isRecommended: Boolean = false ): Product</ID>
+    <ID>LongMethod:Mapping.kt$internal fun ProductJson.toProduct( scoreLevel: List&lt;ScoreLevel> = emptyList(), provider: String? = null, isRecommended: Boolean = false ): Product</ID>
     <ID>LongMethod:MappingTest.kt$MappingTest$@Test fun should_map_delivery_method_with_null_values()</ID>
     <ID>LongMethod:MappingTest.kt$MappingTest$@Test fun should_map_valorization_success()</ID>
     <ID>LongMethod:NetworkProspectusRepositoryTest.kt$NetworkProspectusRepositoryTest$@Test fun should_use_different_keys_for_cache_when_queries_change()</ID>
@@ -767,7 +767,7 @@
     <ID>LongMethod:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$@Test fun should_abort_previous_sync_when_starting_new_one_is_not_connected()</ID>
     <ID>LongMethod:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$@Test fun should_call_force_synch_and_save_and_return_valorisation_when_force_sync()</ID>
     <ID>LongMethod:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$@Test fun should_group_and_limit_API_calls_when_multiple_calls_happen_at_the_same_time()</ID>
-    <ID>LongMethod:NetworkVoucherRepository.kt$NetworkVoucherRepository$override fun getAvailableVouchers( storeId: String, loyaltyCardId: String, force: Boolean ): Single&lt;DownloadableVouchers&gt;</ID>
+    <ID>LongMethod:NetworkVoucherRepository.kt$NetworkVoucherRepository$override fun getAvailableVouchers( storeId: String, loyaltyCardId: String, force: Boolean ): Single&lt;DownloadableVouchers></ID>
     <ID>LongMethod:NetworkVoucherRepositoryTest.kt$NetworkVoucherRepositoryTest$@Test fun should_consider_loaded_vouchers_when_some_exist()</ID>
     <ID>LongMethod:OrderRecapActivity.kt$OrderRecapActivity$private fun tagItmOrder()</ID>
     <ID>LongMethod:PaymentActivity.kt$PaymentActivity$override fun injectAndInit(savedInstanceState: Bundle?)</ID>
@@ -784,8 +784,8 @@
     <ID>LongMethod:SearchViewModelTest.kt$SearchViewModelTest$@Test fun should_get_next_pages_when_requesting_next_page()</ID>
     <ID>LongMethod:SearchViewModelTest.kt$SearchViewModelTest$@Test fun should_reset_paging_when_new_query_text()</ID>
     <ID>LongMethod:ShopProductListViewModelTest.kt$ShopProductListViewModelTest$@Test fun should_add_pages_when_invoking_next_page()</ID>
-    <ID>LongMethod:SmartConsoPreferencesQuestionEntryViewHolder.kt$SmartConsoPreferencesQuestionEntryViewModel$private fun createProperAnswerViewHolder(list: ObservableArrayList&lt;AutobindedViewModel&gt;)</ID>
-    <ID>LongMethod:SmartConsoPresencesRepositoryImp.kt$SmartConsoPresencesRepositoryImp$@SuppressLint("CheckResult") override fun sendSmartConsoPreferencesResponse( accountId: String, questionnaireId: Int, questionnaireAnsweredValue: List&lt;SmartConsoPreferencesAnsweredValue&gt; ): Single&lt;SmartConsoPreferences&gt;</ID>
+    <ID>LongMethod:SmartConsoPreferencesQuestionEntryViewHolder.kt$SmartConsoPreferencesQuestionEntryViewModel$private fun createProperAnswerViewHolder(list: ObservableArrayList&lt;AutobindedViewModel>)</ID>
+    <ID>LongMethod:SmartConsoPresencesRepositoryImp.kt$SmartConsoPresencesRepositoryImp$@SuppressLint("CheckResult") override fun sendSmartConsoPreferencesResponse( accountId: String, questionnaireId: Int, questionnaireAnsweredValue: List&lt;SmartConsoPreferencesAnsweredValue> ): Single&lt;SmartConsoPreferences></ID>
     <ID>LongMethod:StickersActivity.kt$StickersActivity$override fun onCreate(savedInstanceState: Bundle?)</ID>
     <ID>LongMethod:StickersUseCaseTest.kt$StickersUseCaseTest$@Test fun should_not_get_banner_when_dates_mismatch()</ID>
     <ID>LongMethod:StickersUseCaseTest.kt$StickersUseCaseTest$@Test fun should_parse_share_stickers_errors()</ID>
@@ -796,12 +796,12 @@
     <ID>LongMethod:SubstitutionViewModelTest.kt$SubstitutionViewModelTest$@Test fun should_substitutable_all_click_update_all_items_to_false()</ID>
     <ID>LongMethod:SubstitutionViewModelTest.kt$SubstitutionViewModelTest$@Test fun should_substitutable_all_click_update_all_items_to_true()</ID>
     <ID>LongMethod:TotalCommandUseCaseTest.kt$TotalCommandUseCaseTest$@Test fun should_add_delivery_fees()</ID>
-    <ID>LongParameterList:AccountContactFormDetailsViewModel.kt$AccountContactFormDetailsViewModel$( private val savRepository: SavRepository, localStoreRepository: UserLocalStoreRepository, private val userProfile: UserProfile, placeSearch: PlaceSearch, locationSource: LocationSource, private val contactFormTypesList: List&lt;ContactFormType&gt;, private val theme: SavContactFormThemeType )</ID>
-    <ID>LongParameterList:LoyaltyRepository.kt$LoyaltyRepository$( accountNumber: String, attachCard: Boolean, activeCard: Boolean, optins: LoyaltyActivationOptin?, birthDate: LocalDate?, firstName: String?, lastName: String?, pdvId: String?, fidNumber: String?, email: String?, gender: Int?, address1: String?, address2: String?, address3: String?, address4: String?, tel: String?, mob: String?, tosData: List&lt;LoyaltyTosData&gt;? )</ID>
+    <ID>LongParameterList:AccountContactFormDetailsViewModel.kt$AccountContactFormDetailsViewModel$( private val savRepository: SavRepository, localStoreRepository: UserLocalStoreRepository, private val userProfile: UserProfile, placeSearch: PlaceSearch, locationSource: LocationSource, private val contactFormTypesList: List&lt;ContactFormType>, private val theme: SavContactFormThemeType )</ID>
+    <ID>LongParameterList:LoyaltyRepository.kt$LoyaltyRepository$( accountNumber: String, attachCard: Boolean, activeCard: Boolean, optins: LoyaltyActivationOptin?, birthDate: LocalDate?, firstName: String?, lastName: String?, pdvId: String?, fidNumber: String?, email: String?, gender: Int?, address1: String?, address2: String?, address3: String?, address4: String?, tel: String?, mob: String?, tosData: List&lt;LoyaltyTosData>? )</ID>
     <ID>LongParameterList:LoyaltyViewModel.kt$LoyaltyViewModelFactory$( private val loyaltyRepository: LoyaltyRepository, private val userProfile: UserProfile, private val accountService: AccountService, private val getUserVouchersInteractor: GetUserVouchersInteractor, private val localPreferences: LocalPreferences, private val userSession: UserSession, private val stickersUseCase: StickersUseCase, private val storesManager: UserStoresManager, private val paramsUseCase: RemoteParamsUseCase )</ID>
-    <ID>LongParameterList:Mapping.kt$( attachCard: Boolean, activeCard: Boolean, optins: LoyaltyActivationOptin?, birthDate: LocalDate?, firstName: String?, lastName: String?, pdvId: String?, fidNumber: String?, email: String?, gender: Int?, address1: String?, address2: String?, address3: String?, address4: String?, tel: String?, mob: String?, tosData: List&lt;LoyaltyTosData&gt;? )</ID>
-    <ID>LongParameterList:NotificationItemViewModel.kt$NotificationItemViewModel$( val resources: Resources, val notificationId: String, val title: String?, val body: String?, val source: String? = null, val notificationDate: Date, var unread: Boolean, override val layout: Int = R.layout.item_notification_center, val shouldShowIndicator: Boolean, override val variable: Int = BR.model, val clickAction: (NotificationItemViewModel) -&gt; Unit, val deleteAction: (NotificationItemViewModel) -&gt; Unit, val markAsReadAction: (NotificationItemViewModel) -&gt; Unit )</ID>
-    <ID>LongParameterList:SignUpModule.kt$SignUpModule$( accountService: AccountService, verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase, userProfile: UserProfile, termsOfServiceApi: TermsOfServiceApi, urlEnvConfig: UrlEnvConfig, countries: List&lt;Country&gt;, storesManager: UserStoresManager, genders: List&lt;Gender&gt;, tagManager: TagManager, loyaltyRepository: LoyaltyRepository, localPreferences: LocalPreferences )</ID>
+    <ID>LongParameterList:Mapping.kt$( attachCard: Boolean, activeCard: Boolean, optins: LoyaltyActivationOptin?, birthDate: LocalDate?, firstName: String?, lastName: String?, pdvId: String?, fidNumber: String?, email: String?, gender: Int?, address1: String?, address2: String?, address3: String?, address4: String?, tel: String?, mob: String?, tosData: List&lt;LoyaltyTosData>? )</ID>
+    <ID>LongParameterList:NotificationItemViewModel.kt$NotificationItemViewModel$( val resources: Resources, val notificationId: String, val title: String?, val body: String?, val source: String? = null, val notificationDate: Date, var unread: Boolean, override val layout: Int = R.layout.item_notification_center, val shouldShowIndicator: Boolean, override val variable: Int = BR.model, val clickAction: (NotificationItemViewModel) -> Unit, val deleteAction: (NotificationItemViewModel) -> Unit, val markAsReadAction: (NotificationItemViewModel) -> Unit )</ID>
+    <ID>LongParameterList:SignUpModule.kt$SignUpModule$( accountService: AccountService, verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase, userProfile: UserProfile, termsOfServiceApi: TermsOfServiceApi, urlEnvConfig: UrlEnvConfig, countries: List&lt;Country>, storesManager: UserStoresManager, genders: List&lt;Gender>, tagManager: TagManager, loyaltyRepository: LoyaltyRepository, localPreferences: LocalPreferences )</ID>
     <ID>LongParameterList:StickersUseCase.kt$StickersUseCase$( private val pdvPilotRepo: RemotePilotPdvRepo, private val onlinePreferences: OnlinePreferences, private val mobileLandingRepository: MobileLandingRepository, private val stickersOperationsRepository: StickersOperationsRepository, private val loyaltyRepository: LoyaltyRepository, private val remoteBannersRepository: RemoteBannersRepository, private val userLocalStoreRepository: UserLocalStoreRepository )</ID>
     <ID>LongParameterList:StoreLocatorViewModel.kt$StoreLocatorViewModel$( locationSource: LocationSource, private val placeSearch: PlaceSearch, private val storeRepository: StoreRepository, private val locale: Locale, private val userProfile: UserProfile, private val storesManager: UserStoresManager, private val storesFromOrFavoriteInteractor: StoresFromSearchOrFavoritesInteractor, private val saveUserDriveStoreInteractor: SaveUserDriveStoreInteractor, private val saveUserLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor, private val syncAccountInteractor: SyncAccountInteractor, private val usualProductsRepository: ProductSearchRepository, private val userStoreType: StoreType, private val shoppingCart: ShoppingCart )</ID>
     <ID>LongParameterList:TextViewExtensions.kt$( view: TextView, @DrawableRes start: Int?, @DrawableRes top: Int?, @DrawableRes end: Int?, @DrawableRes bottom: Int?, @ColorInt color: Int?, @ColorRes colorRes: Int?, totalPaddingStart: Float?, totalPaddingTop: Float?, totalPaddingEnd: Float?, totalPaddingBottom: Float?, drawableStartWidthDp: Int?, drawableTopHeightDp: Int?, drawableEndWidthDp: Int?, drawableBottomHeightDp: Int? )</ID>
@@ -853,7 +853,7 @@
     <ID>MagicNumber:DistanceFormatter.kt$DistanceFormatter$1000</ID>
     <ID>MagicNumber:EditCityViewModel.kt$5</ID>
     <ID>MagicNumber:FavouriteProductsViewModel.kt$FavouriteProductsViewModel$100</ID>
-    <ID>MagicNumber:FeedbackActivity.kt$FeedbackActivity.&lt;no name provided&gt;$200</ID>
+    <ID>MagicNumber:FeedbackActivity.kt$FeedbackActivity.&lt;no name provided>$200</ID>
     <ID>MagicNumber:Field.kt$Field.PasswordField$64</ID>
     <ID>MagicNumber:Field.kt$Field.PasswordField$8</ID>
     <ID>MagicNumber:FilterDrawerManager.kt$FilterDrawerManager$10</ID>
@@ -873,7 +873,7 @@
     <ID>MagicNumber:HighlightUtils.kt$HighlightUtils$20</ID>
     <ID>MagicNumber:HighlightUtils.kt$HighlightUtils$44</ID>
     <ID>MagicNumber:HomeNextTimeSlotPreview.kt$10</ID>
-    <ID>MagicNumber:HomeRemoteContainer.kt$&lt;no name provided&gt;$100</ID>
+    <ID>MagicNumber:HomeRemoteContainer.kt$&lt;no name provided>$100</ID>
     <ID>MagicNumber:HomeViewModel.kt$HomeViewModel$18</ID>
     <ID>MagicNumber:HomeViewModel.kt$HomeViewModel$3</ID>
     <ID>MagicNumber:ITmMigration_13_14.kt$ITmMigration_13_14$13</ID>
@@ -965,7 +965,7 @@
     <ID>MagicNumber:ProductDetailsViewModel.kt$ProductDetailsViewModel$4</ID>
     <ID>MagicNumber:ProductExtensions.kt$1000</ID>
     <ID>MagicNumber:ProductListAdapter.kt$ProductListAdapter$6</ID>
-    <ID>MagicNumber:ProductListAdapter.kt$ProductListAdapter.Companion.&lt;no name provided&gt;$1000</ID>
+    <ID>MagicNumber:ProductListAdapter.kt$ProductListAdapter.Companion.&lt;no name provided>$1000</ID>
     <ID>MagicNumber:ProductListViewManager.kt$ProductListViewManager.HeaderViewManager$8</ID>
     <ID>MagicNumber:ProductRules.kt$100.0</ID>
     <ID>MagicNumber:ProductRules.kt$1000.0</ID>
@@ -996,8 +996,8 @@
     <ID>MagicNumber:StoreExtensions.kt$100</ID>
     <ID>MagicNumber:StoreExtensions.kt$30</ID>
     <ID>MagicNumber:StoreListLayoutManager.kt$StoreListLayoutManager$50</ID>
-    <ID>MagicNumber:StoreListLayoutManager.kt$StoreListLayoutManager.&lt;no name provided&gt;.&lt;no name provided&gt;$200</ID>
-    <ID>MagicNumber:StoreListLayoutManager.kt$StoreListLayoutManager.&lt;no name provided&gt;.&lt;no name provided&gt;$50</ID>
+    <ID>MagicNumber:StoreListLayoutManager.kt$StoreListLayoutManager.&lt;no name provided>.&lt;no name provided>$200</ID>
+    <ID>MagicNumber:StoreListLayoutManager.kt$StoreListLayoutManager.&lt;no name provided>.&lt;no name provided>$50</ID>
     <ID>MagicNumber:StoreLocatorActivity.kt$StoreLocatorActivity$10</ID>
     <ID>MagicNumber:StoreServiceFilter.kt$StoreServiceFilter.StoreService.DELIVERY$8</ID>
     <ID>MagicNumber:StoreServiceFilter.kt$StoreServiceFilter.StoreService.FUEL$16</ID>
@@ -1006,7 +1006,7 @@
     <ID>MagicNumber:TagManager.kt$TagManager$1000</ID>
     <ID>MagicNumber:TextViewExtensions.kt$3</ID>
     <ID>MagicNumber:TimeSlotsView.kt$TimeSlotsView$3</ID>
-    <ID>MagicNumber:TimeSlotsView.kt$TimeSlotsView.&lt;no name provided&gt;$3</ID>
+    <ID>MagicNumber:TimeSlotsView.kt$TimeSlotsView.&lt;no name provided>$3</ID>
     <ID>MagicNumber:TimeSlotsViewManager.kt$TimeSlotsViewManager$3</ID>
     <ID>MagicNumber:TotalCommandUseCase.kt$100</ID>
     <ID>MagicNumber:UriToIntentMapper.kt$UriToIntentMapper$3</ID>
@@ -1024,25 +1024,25 @@
     <ID>MaxLineLength:AccountAddressesViewModelTest.kt$AccountAddressesViewModelTest$assertThat((viewModel.addressItems[0] as ListHeaderViewModel).title).isEqualTo(R.string.account_addresses_billing_address)</ID>
     <ID>MaxLineLength:AccountAddressesViewModelTest.kt$AccountAddressesViewModelTest$assertThat((viewModel.addressItems[2] as ActionListHeaderViewModel).title).isEqualTo(R.string.account_addresses_delivery_addresses)</ID>
     <ID>MaxLineLength:AccountAddressesViewModelTest.kt$AccountAddressesViewModelTest$fun</ID>
-    <ID>MaxLineLength:AccountContactFormDetailsActivity.kt$AccountContactFormDetailsActivity$private val fidNumberTextInput by bindView&lt;FormTextInputLayout&gt;(R.id.account_contact_form_detail_textinput_fid_number)</ID>
-    <ID>MaxLineLength:AccountContactFormDetailsActivity.kt$AccountContactFormDetailsActivity$private val operationNameTextInput by bindView&lt;FormTextInputLayout&gt;(R.id.account_contact_form_detail_textinput_operation)</ID>
-    <ID>MaxLineLength:AccountContactFormDetailsActivity.kt$AccountContactFormDetailsActivity$private val orderNumberTextInput by bindView&lt;FormTextInputLayout&gt;(R.id.account_contact_form_detail_textinput_order_number)</ID>
-    <ID>MaxLineLength:AccountContactFormDetailsActivity.kt$AccountContactFormDetailsActivity$private val productBarcodeTextInput by bindView&lt;FormTextInputLayout&gt;(R.id.account_contact_form_detail_textinput_product_barcode)</ID>
-    <ID>MaxLineLength:AccountContactFormDetailsActivity.kt$AccountContactFormDetailsActivity$private val productBatchNumberTextInput by bindView&lt;FormTextInputLayout&gt;(R.id.account_contact_form_detail_textinput_product_batch_number)</ID>
-    <ID>MaxLineLength:AccountContactFormDetailsActivity.kt$AccountContactFormDetailsActivity$private val productExpirationDateTextInput by bindView&lt;FormTextInputLayout&gt;(R.id.account_contact_form_detail_textinput_product_expiration_date)</ID>
-    <ID>MaxLineLength:AccountContactFormDetailsActivity.kt$AccountContactFormDetailsActivity$private val productNameTextInput by bindView&lt;FormTextInputLayout&gt;(R.id.account_contact_form_detail_textinput_product_name)</ID>
+    <ID>MaxLineLength:AccountContactFormDetailsActivity.kt$AccountContactFormDetailsActivity$private val fidNumberTextInput by bindView&lt;FormTextInputLayout>(R.id.account_contact_form_detail_textinput_fid_number)</ID>
+    <ID>MaxLineLength:AccountContactFormDetailsActivity.kt$AccountContactFormDetailsActivity$private val operationNameTextInput by bindView&lt;FormTextInputLayout>(R.id.account_contact_form_detail_textinput_operation)</ID>
+    <ID>MaxLineLength:AccountContactFormDetailsActivity.kt$AccountContactFormDetailsActivity$private val orderNumberTextInput by bindView&lt;FormTextInputLayout>(R.id.account_contact_form_detail_textinput_order_number)</ID>
+    <ID>MaxLineLength:AccountContactFormDetailsActivity.kt$AccountContactFormDetailsActivity$private val productBarcodeTextInput by bindView&lt;FormTextInputLayout>(R.id.account_contact_form_detail_textinput_product_barcode)</ID>
+    <ID>MaxLineLength:AccountContactFormDetailsActivity.kt$AccountContactFormDetailsActivity$private val productBatchNumberTextInput by bindView&lt;FormTextInputLayout>(R.id.account_contact_form_detail_textinput_product_batch_number)</ID>
+    <ID>MaxLineLength:AccountContactFormDetailsActivity.kt$AccountContactFormDetailsActivity$private val productExpirationDateTextInput by bindView&lt;FormTextInputLayout>(R.id.account_contact_form_detail_textinput_product_expiration_date)</ID>
+    <ID>MaxLineLength:AccountContactFormDetailsActivity.kt$AccountContactFormDetailsActivity$private val productNameTextInput by bindView&lt;FormTextInputLayout>(R.id.account_contact_form_detail_textinput_product_name)</ID>
     <ID>MaxLineLength:AccountContactFormDetailsActivity.kt$AccountContactFormDetailsActivity$viewModel.uploadFileSectionViewModel.get()?.fileName?.set(resources.getString(R.string.account_contact_form_detail_upload_file))</ID>
     <ID>MaxLineLength:AddToCartRulesJson.kt$if</ID>
     <ID>MaxLineLength:AlternativesProductUseCase.kt$AlternativesProductUseCase$if (productDetails.isPresent) productDetails.get().alternativesProducts else arrayListOf()</ID>
     <ID>MaxLineLength:AppModule.kt$AppModule$fun</ID>
     <ID>MaxLineLength:AppVersionStatusManager.kt$AppVersionStatusManager$// App version can contain a suffix, this method checks that the received version is equal or is part of the current version.</ID>
-    <ID>MaxLineLength:BaseActivity.kt$MandatoryUpdateDialog$setPositiveButton(R.string.splash_dialog_update_ok) { _, _ -&gt; /* Nothing to do : see workaround in onResume() */ }</ID>
+    <ID>MaxLineLength:BaseActivity.kt$MandatoryUpdateDialog$setPositiveButton(R.string.splash_dialog_update_ok) { _, _ -> /* Nothing to do : see workaround in onResume() */ }</ID>
     <ID>MaxLineLength:BaseFragment.kt$BaseFragment$// Once Usabilla has the tools to display correctly the fragment, we hide the toolbar (only view being above the BS, and so, visible during Usabilla Form)</ID>
     <ID>MaxLineLength:BaseFragment.kt$BaseFragment$// We need to change the Usabilla fragment transaction by using the childFragmentManager and by using a different FrameLayout</ID>
     <ID>MaxLineLength:BilanConsoReportsViewModel.kt$BilanConsoReportsViewModel$if (scorePerso.get()) R.string.interaction_details_conso_pref_modify else R.string.interaction_details_conso_pref_fill</ID>
     <ID>MaxLineLength:ButtonExtensions.kt$setDrawableRight(if (targetView.visibility == View.VISIBLE) R.drawable.ic_keyboard_arrow_up else R.drawable.ic_keyboard_arrow_down)</ID>
     <ID>MaxLineLength:ButtonExtensions.kt$setImageResource(if (targetView.visibility == View.VISIBLE) R.drawable.ic_keyboard_arrow_up else R.drawable.ic_keyboard_arrow_down)</ID>
-    <ID>MaxLineLength:CashbackViewModel.kt$CashbackViewModel.Companion$if (maxCashbackAmount &gt;= 2.0) R.string.cashback_balance else R.string.cashback_balance_under_2</ID>
+    <ID>MaxLineLength:CashbackViewModel.kt$CashbackViewModel.Companion$if (maxCashbackAmount >= 2.0) R.string.cashback_balance else R.string.cashback_balance_under_2</ID>
     <ID>MaxLineLength:CellProductComposePreview.kt$imageUrl = "https://driveimg1.intermarche.com/fr/Content/images/boitmal/produit/zoom/4012579E5B6D43A5471FDD156DA15200.jpg"</ID>
     <ID>MaxLineLength:CheckoutAuthenticationViewModelTest.kt$CheckoutAuthenticationViewModelTest$fun</ID>
     <ID>MaxLineLength:CheckoutConflictAdapter.kt$CheckoutConflictViewHolder$item.cartItem.product.pictograms.firstOrNull { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id }</ID>
@@ -1076,7 +1076,7 @@
     <ID>MaxLineLength:Data.kt$Data.Json$shopHeader = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header12477.png"</ID>
     <ID>MaxLineLength:Data.kt$Data.Json$shopHeader = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header12552.png"</ID>
     <ID>MaxLineLength:Data.kt$Data.Json$shopHeader = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header9725.png"</ID>
-    <ID>MaxLineLength:DeliverySlotsViewManager.kt$DeliverySlotsViewManager$private val slotPickerList: RecyclerView by unsafeLazy { view.findViewById&lt;RecyclerView&gt;(R.id.time_slot_picker_list) }</ID>
+    <ID>MaxLineLength:DeliverySlotsViewManager.kt$DeliverySlotsViewManager$private val slotPickerList: RecyclerView by unsafeLazy { view.findViewById&lt;RecyclerView>(R.id.time_slot_picker_list) }</ID>
     <ID>MaxLineLength:DownloadableVouchersActivity.kt$DownloadableVouchersActivity$if</ID>
     <ID>MaxLineLength:EditCityViewModel.kt$EditCityViewModel$.</ID>
     <ID>MaxLineLength:ExceptionReporter.kt$ExceptionReporter$* An interface to provide error reports in production, to declare grave unexpected errors happening when we cannot have logs for this.</ID>
@@ -1109,13 +1109,13 @@
     <ID>MaxLineLength:LocalShoppingCartRepositoryTest.kt$LocalShoppingCartRepositoryTest$it.productId == defaultProduct.idProduit &amp;&amp; it.itemId == defaultProduct.itemId &amp;&amp; it.quantityDiff == 2 &amp;&amp; it.type == QUANTITY &amp;&amp; it.sellerId == ITM_SELLER_ID</ID>
     <ID>MaxLineLength:LocalShoppingCartRepositoryTest.kt$LocalShoppingCartRepositoryTest$it.productId == defaultProduct.idProduit &amp;&amp; it.itemId == defaultProduct.itemId &amp;&amp; it.quantityDiff == 3 &amp;&amp; it.type == QUANTITY &amp;&amp; it.sellerId == ITM_SELLER_ID &amp;&amp; it.lastQuantity == 0</ID>
     <ID>MaxLineLength:LocalUserQueryRepository.kt$LocalUserQueryRepository$return</ID>
-    <ID>MaxLineLength:LoyaltyActivity.kt$LoyaltyActivity$R.string.loyalty_state_waiting_association_title, R.string.loyalty_pending_title -&gt; LOYALTY_PENDING_SCREEN_NAME</ID>
+    <ID>MaxLineLength:LoyaltyActivity.kt$LoyaltyActivity$R.string.loyalty_state_waiting_association_title, R.string.loyalty_pending_title -> LOYALTY_PENDING_SCREEN_NAME</ID>
     <ID>MaxLineLength:LoyaltyLinkingActivityTest.kt$LoyaltyLinkingActivityTest$.</ID>
     <ID>MaxLineLength:LoyaltyViewModelTest.kt$LoyaltyViewModelTest$verify(accountService).fetchAccount(eq(authProfile.accountId))</ID>
     <ID>MaxLineLength:LuckyCartRepositoryImpl.kt$LuckyCartRepositoryImpl$PAGE_CATEGORIES</ID>
     <ID>MaxLineLength:Mapping.kt$?:</ID>
     <ID>MaxLineLength:Mapping.kt$BundleDiscount.Type.UNIT</ID>
-    <ID>MaxLineLength:Mapping.kt$STATUS_BLOCKED -&gt; if (installedVersion == lastAvailableVersion) AppVersionInfos.Status.BLOCKED else AppVersionInfos.Status.MANDATORY_UPDATE</ID>
+    <ID>MaxLineLength:Mapping.kt$STATUS_BLOCKED -> if (installedVersion == lastAvailableVersion) AppVersionInfos.Status.BLOCKED else AppVersionInfos.Status.MANDATORY_UPDATE</ID>
     <ID>MaxLineLength:Mapping.kt$fun</ID>
     <ID>MaxLineLength:Mapping.kt$leftTextWidth = resources.getDimension(if (type == BundleDiscount.Type.UNIT) R.dimen.benefit_text_left_width_bundle_discount_unit else R.dimen.benefit_text_left_width_bundle_discount)</ID>
     <ID>MaxLineLength:Mapping.kt$totalDiscount = if (valorization?.discountStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalDiscount else null</ID>
@@ -1123,15 +1123,15 @@
     <ID>MaxLineLength:MappingTest.kt$MappingTest$imageUrl = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11835.jpg"</ID>
     <ID>MaxLineLength:MappingTest.kt$MappingTest$imageUrl = "http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/CDC468EC5CD0ED83B4A164FCAC6D9A27.jpg"</ID>
     <ID>MaxLineLength:MappingTest.kt$MappingTest$imageUrls = listOf("http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/CDC468EC5CD0ED83B4A164FCAC6D9A27.jpg")</ID>
-    <ID>MaxLineLength:NetworkDiscountCodeRepository.kt$NetworkDiscountCodeRepository$* Intercept 400, 404 service errors and map them to [com.intermarche.moninter.domain.discount.InvalidBenefitCodeException]</ID>
+    <ID>MaxLineLength:NetworkDiscountCodeRepository.kt$NetworkDiscountCodeRepository$* Intercept 400, 404 service errors and map them to [com.intermarche.moninter.domain.discount.InvalidBenefitCodeException&#x5d;</ID>
     <ID>MaxLineLength:NetworkModule.kt$NetworkModule$fun</ID>
     <ID>MaxLineLength:NetworkShopRepository.kt$NetworkShopRepository$// Compute total count of product based on total of each filter product count in type "BRAND" (type ==1)</ID>
     <ID>MaxLineLength:NetworkShopRepository.kt$NetworkShopRepository$// Si un/des filtre/s brand est/sont selectionné/s on ne prend pour total que la somme des productcounts du/des filtre/s selectionné/s</ID>
     <ID>MaxLineLength:NetworkShopRepository.kt$NetworkShopRepository$if</ID>
     <ID>MaxLineLength:NetworkShopRepository.kt$NetworkShopRepository$newTotalCountProduct</ID>
     <ID>MaxLineLength:NetworkShopRepositoryTest.kt$NetworkShopRepositoryTest$fun</ID>
-    <ID>MaxLineLength:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$(it.events[0] as QuantityEventJson).modificationDate &gt; lastSyncDate</ID>
-    <ID>MaxLineLength:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$argThat&lt;FilledSynchronizedItems&gt; { it.carts?.get(0)?.numberItems == shoppingCartData.responseCart1.numberItems }</ID>
+    <ID>MaxLineLength:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$(it.events[0] as QuantityEventJson).modificationDate > lastSyncDate</ID>
+    <ID>MaxLineLength:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$argThat&lt;FilledSynchronizedItems> { it.carts?.get(0)?.numberItems == shoppingCartData.responseCart1.numberItems }</ID>
     <ID>MaxLineLength:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$it is FilledSynchronizedItems</ID>
     <ID>MaxLineLength:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$request.events.size == 1 &amp;&amp; request.events[0].let { it is QuantityEventJson &amp;&amp; it.itemId == "itemId1" }</ID>
     <ID>MaxLineLength:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$request.events.size == 1 &amp;&amp; request.events[0].let { it is QuantityEventJson &amp;&amp; it.itemId == "itemId2" }</ID>
@@ -1153,8 +1153,8 @@
     <ID>MaxLineLength:NetworkVoucherRepositoryTest.kt$NetworkVoucherRepositoryTest$it.available.size == 1 &amp;&amp; it.loaded.isEmpty() &amp;&amp; it.available[0].headline == "headline" &amp;&amp; it.available[0].description == "description"</ID>
     <ID>MaxLineLength:NotificationCenterViewModel.kt$NotificationCenterViewModel$infoRes = if (notificationEnabled) R.string.empty_notification_msg else R.string.empty_notification_disabled_msg</ID>
     <ID>MaxLineLength:OngoingVisitsView.kt$OngoingVisitsView$return</ID>
-    <ID>MaxLineLength:OptInsUseCases.kt$UpdateOptInsUseCase$status.accountOptins.sms == account.optins?.sms -&gt; false</ID>
-    <ID>MaxLineLength:OptInsUseCases.kt$UpdateOptInsUseCase$status.accountOptins.sms == true &amp;&amp; !account.hasMobilePhone() -&gt; true</ID>
+    <ID>MaxLineLength:OptInsUseCases.kt$UpdateOptInsUseCase$status.accountOptins.sms == account.optins?.sms -> false</ID>
+    <ID>MaxLineLength:OptInsUseCases.kt$UpdateOptInsUseCase$status.accountOptins.sms == true &amp;&amp; !account.hasMobilePhone() -> true</ID>
     <ID>MaxLineLength:OptionalSpinner.kt$OptionalSpinner$if (isRequired) R.string.optional_spinner_required_content_desc else R.string.optional_spinner_content_desc</ID>
     <ID>MaxLineLength:OrderRecapActivity.kt$OrderRecapActivity$orderPaymentOption = if (recapViewModel.paymentMethodUseCase.getSelectedPaymentOption()?.type == ONLINE) "CB" else "borne"</ID>
     <ID>MaxLineLength:OrderRecapActivity.kt$OrderRecapActivity$pickedDeliveryPartner = recapViewModel.chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas()?.label</ID>
@@ -1174,11 +1174,11 @@
     <ID>MaxLineLength:ProductSearchApiTest.kt$ProductSearchApiTest$"http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/23AB506D93A0137E7A12B129C0FB7FC6.jpg"</ID>
     <ID>MaxLineLength:ProductSearchApiTest.kt$ProductSearchApiTest$"http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/8E527070109DEF4C54388C4DE1192AB9.jpg"</ID>
     <ID>MaxLineLength:ProductSearchApiTest.kt$ProductSearchApiTest$"http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/E40EB69A4A04D12619C366068D966ACD.jpg"</ID>
-    <ID>MaxLineLength:ProductSearchExtensions.kt$sortCriteria == Query.SortCriteria.PRICE_PER_KILO &amp;&amp; sortOrder == Query.SortOrder.ASCENDING -&gt; Sort.PRICE_PER_KILO_ASCENDING</ID>
-    <ID>MaxLineLength:ProductSearchExtensions.kt$sortCriteria == Query.SortCriteria.PRICE_PER_KILO &amp;&amp; sortOrder == Query.SortOrder.DESCENDING -&gt; Sort.PRICE_PER_KILO_DESCENDING</ID>
+    <ID>MaxLineLength:ProductSearchExtensions.kt$sortCriteria == Query.SortCriteria.PRICE_PER_KILO &amp;&amp; sortOrder == Query.SortOrder.ASCENDING -> Sort.PRICE_PER_KILO_ASCENDING</ID>
+    <ID>MaxLineLength:ProductSearchExtensions.kt$sortCriteria == Query.SortCriteria.PRICE_PER_KILO &amp;&amp; sortOrder == Query.SortOrder.DESCENDING -> Sort.PRICE_PER_KILO_DESCENDING</ID>
     <ID>MaxLineLength:RecapAddressViewModel.kt$RecapAddressViewModel$isDeliveryInstructionsOn.set(!instructions.isNullOrBlank() || !recapUseCase.deliveryInstructions.isNullOrBlank())</ID>
     <ID>MaxLineLength:RecyclerViewExtensions.kt$if</ID>
-    <ID>MaxLineLength:RecyclerViewExtensions.kt$is StaggeredGridLayoutManager -&gt; if (new is StaggeredGridLayoutManager) new.orientation == old.orientation &amp;&amp; new.spanCount == old.spanCount else false</ID>
+    <ID>MaxLineLength:RecyclerViewExtensions.kt$is StaggeredGridLayoutManager -> if (new is StaggeredGridLayoutManager) new.orientation == old.orientation &amp;&amp; new.spanCount == old.spanCount else false</ID>
     <ID>MaxLineLength:RemoteHomeRowRepoImpl.kt$RemoteHomeRowRepoImpl$override</ID>
     <ID>MaxLineLength:ReportsUseCase.kt$ReportsUseCase$currentReports.getReportType(BilanConsoReports.ReportType.SCORE).reports.first { it.id == score.key }</ID>
     <ID>MaxLineLength:ReportsUseCase.kt$ReportsUseCase$fun</ID>
@@ -1187,17 +1187,17 @@
     <ID>MaxLineLength:ScoreInnitExplanationViewModel.kt$ScoreInnitExplanationViewModel$if (customScore) R.string.score_innit_custom_know_more_desc_1 else R.string.score_innit_standard_know_more_desc_1</ID>
     <ID>MaxLineLength:ScoreInnitExplanationViewModel.kt$ScoreInnitExplanationViewModel$if (customScore) R.string.score_innit_custom_know_more_desc_2 else R.string.score_innit_standard_know_more_desc_2</ID>
     <ID>MaxLineLength:ScoreInnitExplanationViewModel.kt$ScoreInnitExplanationViewModel$if (customScore) R.string.score_innit_custom_know_more_desc_3 else R.string.score_innit_standard_know_more_desc_3</ID>
-    <ID>MaxLineLength:ScoreInnitViewModel.kt$ScoreInnitViewModel$qualifcations.firstOrNull { item -&gt; innitLabel.key == item.key }?.details</ID>
-    <ID>MaxLineLength:ScoreInnitViewModel.kt$ScoreInnitViewModel$qualificationViewModels.filterIsInstance&lt;ProductInnitQualificationViewModel&gt;()</ID>
+    <ID>MaxLineLength:ScoreInnitViewModel.kt$ScoreInnitViewModel$qualifcations.firstOrNull { item -> innitLabel.key == item.key }?.details</ID>
+    <ID>MaxLineLength:ScoreInnitViewModel.kt$ScoreInnitViewModel$qualificationViewModels.filterIsInstance&lt;ProductInnitQualificationViewModel>()</ID>
     <ID>MaxLineLength:SearchViewModelTest.kt$SearchViewModelTest$.</ID>
     <ID>MaxLineLength:SearchViewModelTest.kt$SearchViewModelTest$argThat { it.text == "query" &amp;&amp; it.sortCriteria == Query.SortCriteria.PRICE &amp;&amp; it.sortOrder == Query.SortOrder.ASCENDING }</ID>
     <ID>MaxLineLength:SearchViewModelTest.kt$SearchViewModelTest$argThat { it.text == "query" &amp;&amp; it.sortCriteria == Query.SortCriteria.PRICE_PER_KILO &amp;&amp; it.sortOrder == Query.SortOrder.DESCENDING }</ID>
     <ID>MaxLineLength:ShareStickersViewModelTest.kt$ShareStickersViewModelTest$"https://images.ctfassets.net/26cqtpvnd0cd/SdqZ1GWMwOYINEux0ugmh/445ac1490d36a014a2b3b260719ce971/pyrexx80.png"</ID>
     <ID>MaxLineLength:ShippingPackageItemViewModels.kt$ShippingPackageItemViewModel$context.getString(if (isOrderRecapView) R.string.order_recap_mkp_drive_fee_title else R.string.recap_mkp_drive_fee_title)</ID>
     <ID>MaxLineLength:ShippingPackageItemViewModels.kt$ShippingPackageItemViewModel$}</ID>
-    <ID>MaxLineLength:ShoppingCart.kt$ShoppingCart$else -&gt; throw IllegalStateException("All snapshot items should be at least contained in the cart at that step, so quantityInSnapshot cannot be superior to quantity in cart !")</ID>
+    <ID>MaxLineLength:ShoppingCart.kt$ShoppingCart$else -> throw IllegalStateException("All snapshot items should be at least contained in the cart at that step, so quantityInSnapshot cannot be superior to quantity in cart !")</ID>
     <ID>MaxLineLength:SignUpTypeActivity.kt$SignUpTypeActivity$tagManager.apply { if (tabLayout.selectedTabPosition == 1) sendStep1ProAccountCreationViewTag() else sendPartAccountCreationPartViewTag() }</ID>
-    <ID>MaxLineLength:SignUpTypeProFragment.kt$SignUpTypeProFragment$setPositiveButton(R.string.signup_email_error_dialog_already_exist_action) { dialog, _ -&gt; dialog.dismiss() }</ID>
+    <ID>MaxLineLength:SignUpTypeProFragment.kt$SignUpTypeProFragment$setPositiveButton(R.string.signup_email_error_dialog_already_exist_action) { dialog, _ -> dialog.dismiss() }</ID>
     <ID>MaxLineLength:SmartConsoAnswerDateEntryViewHolder.kt$SmartConsoAnswerDateEntryViewModel$ObservableString(if (question.answeredValue.isNotEmpty()) question.answeredValue else "Votre année de naissance")</ID>
     <ID>MaxLineLength:SmartConsoMilestoneViewModel.kt$SmartConsoMilestoneDialogViewModel$return if (type == SmartConsoQuestionnaireMilestone.FINISHED) SCREEN_QUESTIONNAIRE_100 else SCREEN_QUESTIONNAIRE_50</ID>
     <ID>MaxLineLength:SmartConsoPrefencesRecapActivity.kt$SmartConsoPrefencesRecapActivity$this</ID>
@@ -1213,7 +1213,7 @@
     <ID>MaxLineLength:SmartConsoPreferencesQuestionnaireViewModel.kt$SmartConsoPreferencesQuestionnaireViewModel$// We need to inform each of our adapter items the main scroll orientation of the Recyclerview so that they can properly compute their margins</ID>
     <ID>MaxLineLength:SmartConsoPreferencesQuestionnaireViewModel.kt$SmartConsoPreferencesQuestionnaireViewModel$ObservableBoolean(refreshFilters.value?.orientation ?: SmartConsoPreferencesFilterOrientation.HORIZONTAL == SmartConsoPreferencesFilterOrientation.HORIZONTAL)</ID>
     <ID>MaxLineLength:SmartConsoPreferencesQuestionnaireViewModel.kt$SmartConsoPreferencesQuestionnaireViewModel$if</ID>
-    <ID>MaxLineLength:SmartConsoPreferencesQuestionnaireViewModel.kt$SmartConsoPreferencesQuestionnaireViewModel$question.answeredValue.isNotEmpty() || question.answers?.any { answers -&gt; answers.selected } ?: false</ID>
+    <ID>MaxLineLength:SmartConsoPreferencesQuestionnaireViewModel.kt$SmartConsoPreferencesQuestionnaireViewModel$question.answeredValue.isNotEmpty() || question.answers?.any { answers -> answers.selected } ?: false</ID>
     <ID>MaxLineLength:SmartConsoPreferencesQuestionnaireViewModel.kt$SmartConsoPreferencesQuestionnaireViewModel$return rawDisplayedQuestionsEntriesList.indexOf(rawDisplayedQuestionsEntriesList.firstOrNull { it.questionId == smartConsoPreferencesQuestion.questionId })</ID>
     <ID>MaxLineLength:SmartConsoPresencesRepositoryImp.kt$SmartConsoPresencesRepositoryImp$// Empty list from server means our local saved answers are not up to date, and we need to delete them</ID>
     <ID>MaxLineLength:SmartConsoQuestionsFilterViewModel.kt$SmartConsoQuestionsFilterViewModel$alphaHorizontal.set(if (actualFilters.orientation == SmartConsoPreferencesFilterOrientation.HORIZONTAL) 1f else 0.5f)</ID>
@@ -1227,7 +1227,7 @@
     <ID>MaxLineLength:StoreLocatorViewModelTest.kt$StoreLocatorViewModelTest$.</ID>
     <ID>MaxLineLength:StoreOpeningViewModel.kt$StoreOpeningDayViewModel$if (now.dayOfWeek == day.dayOfWeek) "AppTheme.TextAppearance.OpeningDay.Bold" else "AppTheme.TextAppearance.OpeningDay"</ID>
     <ID>MaxLineLength:StoreServiceFilter.kt$StoreServiceFilter.StoreService.Companion$mask or if (it.find { it.serviceCode == StoreService.FUEL.code } != null) StoreService.FUEL.value else 0</ID>
-    <ID>MaxLineLength:StoreServiceIcons.kt$"KOURSAVELO", "FR_IM_GSA_2", "BE_IM_A_JBC_BEIM", "FR_IM_SERVICE_IM", "KIT-DE-DEMENAGEMENT", "GARANTIE-SERENITE" -&gt; 0</ID>
+    <ID>MaxLineLength:StoreServiceIcons.kt$"KOURSAVELO", "FR_IM_GSA_2", "BE_IM_A_JBC_BEIM", "FR_IM_SERVICE_IM", "KIT-DE-DEMENAGEMENT", "GARANTIE-SERENITE" -> 0</ID>
     <ID>MaxLineLength:TagManager.kt$TagManager$// We stop using the screen.name value as a page_name since it is now only the business name (column B of the PDM)</ID>
     <ID>MaxLineLength:TimeSlotDividerItemDecoration.kt$TimeSlotDividerItemDecoration$"@android:attr/listDivider was not set in the theme used for this " + "TimeSlotDividerItemDecoration. Please set that attribute all call setDrawable()"</ID>
     <ID>MaxLineLength:UiFee.kt$androidResources.getString(if (FeatureFlippingConfig.isLadEnabled()) R.string.delivery_methods_fee_delivery_label else R.string.delivery_methods_fee_delivery_label_legacy)</ID>
@@ -1236,7 +1236,7 @@
     <ID>MaxLineLength:UriToIntentMapper.kt$UriToIntentMapper$it.matches(FAVOURITE_SHOPPING_LIST_DETAILS_PATH.toRegex())</ID>
     <ID>MaxLineLength:UriToIntentMapperTest.kt$UriToIntentMapperTest$thumbnailUrl = "https://www.intermarche.com/home/prospectus.html/proximite/uploads/catalog/3255/images/3/0.jpg"</ID>
     <ID>MaxLineLength:UserStoresManagerTest.kt$UserStoresManagerTest$fun</ID>
-    <ID>MaxLineLength:UserVouchersViewModel.kt$UserVouchersViewModel$vouchers.available.isEmpty() -&gt; availableContents.add(EmptyStateViewModel(titleRes = string.voucher_none_available_title))</ID>
+    <ID>MaxLineLength:UserVouchersViewModel.kt$UserVouchersViewModel$vouchers.available.isEmpty() -> availableContents.add(EmptyStateViewModel(titleRes = string.voucher_none_available_title))</ID>
     <ID>MaxLineLength:UserVouchersViewModelTest.kt$UserVouchersViewModelTest$assertThat((viewModel.availableContents[0] as EmptyStateViewModel).infoRes).isEqualTo(R.string.voucher_max_loaded_reached_desc)</ID>
     <ID>MaxLineLength:UserVouchersViewModelTest.kt$UserVouchersViewModelTest$assertThat((viewModel.availableContents[0] as EmptyStateViewModel).titleRes).isEqualTo(R.string.voucher_max_loaded_reached_title)</ID>
     <ID>MaxLineLength:UserVouchersViewModelTest.kt$UserVouchersViewModelTest$assertThat((viewModel.availableContents[0] as EmptyStateViewModel).titleRes).isEqualTo(R.string.voucher_none_available_title)</ID>
@@ -2276,26 +2276,26 @@
     <ID>NestedBlockDepth:BaseEditTextActivity.kt$BaseEditTextActivity$override fun onTextChanged(comment: CharSequence?, start: Int, before: Int, count: Int)</ID>
     <ID>NestedBlockDepth:BilanConsoReportsFragmentViewModel.kt$BilanConsoReportsFragmentViewModel$private fun prepareDetailList()</ID>
     <ID>NestedBlockDepth:ErrorMappings.kt$fun generateMessage( error: NetworkBaseException, resources: Resources, writeOperation: Boolean, specificMessageRes: Int?, showServiceMessage: Boolean ): String</ID>
-    <ID>NestedBlockDepth:FavouriteProductsViewModel.kt$FavouriteProductsViewModel$private fun computeItemList( productCellModels: List&lt;CellProductModel&gt;, universes: List&lt;ProductCategory&gt; ): MutableList&lt;AutobindedViewModel&gt;</ID>
+    <ID>NestedBlockDepth:FavouriteProductsViewModel.kt$FavouriteProductsViewModel$private fun computeItemList( productCellModels: List&lt;CellProductModel>, universes: List&lt;ProductCategory> ): MutableList&lt;AutobindedViewModel></ID>
     <ID>NestedBlockDepth:FiltersViewModel.kt$FiltersViewModel$fun submitAction(userAction: Action)</ID>
     <ID>NestedBlockDepth:GATagView.kt$GaClickListener$override fun onClick(v: View?)</ID>
     <ID>NestedBlockDepth:GroceryMemoActivity.kt$GroceryMemoActivity$override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?)</ID>
     <ID>NestedBlockDepth:GroceryMemoViewModel.kt$GroceryMemoViewModel$fun dispatchUserIntent(userIntent: UserIntent)</ID>
     <ID>NestedBlockDepth:LinkDispatcherActivity.kt$LinkDispatcherActivity$override fun onCreate(savedInstanceState: Bundle?)</ID>
     <ID>NestedBlockDepth:LoyaltyActivity.kt$LoyaltyActivity$override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?)</ID>
-    <ID>NestedBlockDepth:Mapping.kt$fun String.toFlutterMultiFontColor( defaultTextSize: Double = 13.0, defaultTextColor: String = "#FFFFFF" ): List&lt;FlutterMultiFontColor&gt;</ID>
+    <ID>NestedBlockDepth:Mapping.kt$fun String.toFlutterMultiFontColor( defaultTextSize: Double = 13.0, defaultTextColor: String = "#FFFFFF" ): List&lt;FlutterMultiFontColor></ID>
     <ID>NestedBlockDepth:MigrationTestHelper.kt$MigrationHelper$private fun validateMigration( expectedDatabase: DatabaseBundle, validateDroppedTables: Boolean )</ID>
     <ID>NestedBlockDepth:OCRViewModel.kt$OCRViewModel$fun addItemMemo()</ID>
     <ID>NestedBlockDepth:OrderErrorMapper.kt$OrderErrorMapper$override fun getErrorFromException(throwable: Throwable): Throwable</ID>
-    <ID>NestedBlockDepth:ProductListViewManager.kt$ProductListViewManager.HeaderViewManager$private fun bindFilterChips(selectedFilters: List&lt;Query.Filter&gt;)</ID>
+    <ID>NestedBlockDepth:ProductListViewManager.kt$ProductListViewManager.HeaderViewManager$private fun bindFilterChips(selectedFilters: List&lt;Query.Filter>)</ID>
     <ID>NestedBlockDepth:QuantityRecyclerViewAdapter.kt$QuantityRecyclerViewAdapter$override fun onBindViewHolder(holder: ViewHolder, position: Int)</ID>
     <ID>NestedBlockDepth:ReadOnlyProductView.kt$ReadOnlyProductView$override fun bindItem(item: UiReadOnlyProduct)</ID>
     <ID>NestedBlockDepth:RecapDeliveryItemItm.kt$RecapDeliveryItemItm$fun onDeliveryPartnerClicked(context: Context)</ID>
     <ID>NestedBlockDepth:SlotInfoView.kt$SlotInfoView$private fun managePartnerSection()</ID>
     <ID>NestedBlockDepth:SmartConsoPreferencesQuestionnaireViewModel.kt$SmartConsoPreferencesQuestionnaireViewModel$private fun setQuestionsSelection()</ID>
-    <ID>NestedBlockDepth:SubstitutionViewModel.kt$SubstitutionViewModel$private fun computeItemList( shoppingCart: Collection&lt;Item&gt;, universes: List&lt;ProductCategory&gt;, isCartSubstitutionEnabled: Boolean ): MutableList&lt;AutobindedViewModel&gt;</ID>
+    <ID>NestedBlockDepth:SubstitutionViewModel.kt$SubstitutionViewModel$private fun computeItemList( shoppingCart: Collection&lt;Item>, universes: List&lt;ProductCategory>, isCartSubstitutionEnabled: Boolean ): MutableList&lt;AutobindedViewModel></ID>
     <ID>NestedBlockDepth:TagManager.kt$TagManager$fun sendOrderPurchaseTag(orderPurchaseTag: OrderPurchaseTag, isMkpOrder: Boolean = false)</ID>
-    <ID>NestedBlockDepth:TagManager.kt$TagManager$private fun getEComTag( appellant: String, extra: ArrayList&lt;Bundle&gt;?, eventLabel: String?, singleElement: Boolean = false ): EComTag?</ID>
+    <ID>NestedBlockDepth:TagManager.kt$TagManager$private fun getEComTag( appellant: String, extra: ArrayList&lt;Bundle>?, eventLabel: String?, singleElement: Boolean = false ): EComTag?</ID>
     <ID>NestedBlockDepth:TagManager.kt$TagManager$private fun getScreenTAG(name: String): ScreenTAG?</ID>
     <ID>NestedBlockDepth:TimeSlotItemView.kt$TimeSlotItemView$override fun bindItem(item: UiTimeSlotItem)</ID>
     <ID>PackageNaming:ConfigBuilder.kt$package com.intermarche.moninter.iprocessor</ID>
@@ -2307,11 +2307,11 @@
     <ID>ReturnCount:AccountDiscountCodeViewModel.kt$AccountDiscountCodeViewModel$fun getTitle(context: Context): String</ID>
     <ID>ReturnCount:AccountProfileViewModel.kt$AccountProfileViewModel$fun updateAccount(removeLoyaltyOnConflict: Boolean = false): Completable</ID>
     <ID>ReturnCount:EmailActivationService.kt$private fun Throwable.checkIfMailIsAlreadyActivated(): Boolean</ID>
-    <ID>ReturnCount:Field.kt$Field.PhoneField$override fun validate(value: String?, required: Boolean): Either&lt;Boolean, Int&gt;</ID>
+    <ID>ReturnCount:Field.kt$Field.PhoneField$override fun validate(value: String?, required: Boolean): Either&lt;Boolean, Int></ID>
     <ID>ReturnCount:InMemoryCache.kt$InMemoryCache$override fun get(key: String): T?</ID>
     <ID>ReturnCount:LRUPersistentCache.kt$LRUPersistentCache$override fun get(key: String): T?</ID>
-    <ID>ReturnCount:MonInterApplication.kt$MonInterApplication.&lt;no name provided&gt;$override fun onBatchInAppMessageReady(inApp: BatchInAppMessage): Boolean</ID>
-    <ID>ReturnCount:NetworkNewsletterService.kt$NetworkNewsletterService$override fun getNewsletterOptions(force: Boolean): Single&lt;NewsletterOptions&gt;</ID>
+    <ID>ReturnCount:MonInterApplication.kt$MonInterApplication.&lt;no name provided>$override fun onBatchInAppMessageReady(inApp: BatchInAppMessage): Boolean</ID>
+    <ID>ReturnCount:NetworkNewsletterService.kt$NetworkNewsletterService$override fun getNewsletterOptions(force: Boolean): Single&lt;NewsletterOptions></ID>
     <ID>ReturnCount:NetworkNewsletterService.kt$NetworkNewsletterService$override fun updateNewsletterIfNecessary(options: NewsletterOptions): Completable</ID>
     <ID>ReturnCount:NotificationItemViewModel.kt$NotificationItemViewModel$fun getDate(): String</ID>
     <ID>ReturnCount:OptionalSpinnerAdapter.kt$OptionalSpinnerAdapter$fun indexOf(item: Any?): Int?</ID>
@@ -2320,12 +2320,12 @@
     <ID>ReturnCount:ProductSearchFilterJson.kt$ProductSearchFilterJson$fun isEqualsTo(other: Any?): Boolean</ID>
     <ID>ReturnCount:QuantityContent.kt$QuantityContent$private fun getProductStock(product: Product, offerId: String?): Int</ID>
     <ID>ReturnCount:RecyclerViewExtensions.kt$fun SnapHelper.getSnapPosition(recyclerView: RecyclerView): Int</ID>
-    <ID>ReturnCount:ShoppingCart.kt$fun Collection&lt;Item&gt;.isEqualTo(other: Collection&lt;Item&gt;): Boolean</ID>
+    <ID>ReturnCount:ShoppingCart.kt$fun Collection&lt;Item>.isEqualTo(other: Collection&lt;Item>): Boolean</ID>
     <ID>ReturnCount:ShoppingCart.kt$fun Item.isEqualTo(other: Item): Boolean</ID>
-    <ID>ReturnCount:StoreExtensions.kt$fun Store.computeState(now: Long): Triple&lt;StoreState, TimeSlot, String&gt;</ID>
+    <ID>ReturnCount:StoreExtensions.kt$fun Store.computeState(now: Long): Triple&lt;StoreState, TimeSlot, String></ID>
     <ID>ReturnCount:StoreExtensions.kt$private fun Store.openTimeSlot(currentTime: LocalDateTime): TimeSlot?</ID>
-    <ID>ReturnCount:VoucherInteractors.kt$GetUserVouchersInteractor$fun getUserVouchers(force: Boolean = false): Single&lt;DownloadableVouchers&gt;</ID>
-    <ID>ReturnCount:VoucherInteractors.kt$SubmitUserVouchersInteractor$fun loadVouchers(vouchers: Collection&lt;DownloadableVoucher&gt;): Completable</ID>
+    <ID>ReturnCount:VoucherInteractors.kt$GetUserVouchersInteractor$fun getUserVouchers(force: Boolean = false): Single&lt;DownloadableVouchers></ID>
+    <ID>ReturnCount:VoucherInteractors.kt$SubmitUserVouchersInteractor$fun loadVouchers(vouchers: Collection&lt;DownloadableVoucher>): Completable</ID>
     <ID>SerialVersionUIDInSerializableClass:PDMJsonParser.kt$TagAnalyticsResponseJson$FieldJson : Serializable</ID>
     <ID>SerialVersionUIDInSerializableClass:PDMJsonParser.kt$TagAnalyticsResponseJson$ParamJson : Serializable</ID>
     <ID>SerialVersionUIDInSerializableClass:PDMJsonParser.kt$TagAnalyticsResponseJson$ScreenTAG : Serializable</ID>
@@ -2375,8 +2375,8 @@
     <ID>ThrowingExceptionsWithoutMessageOrCause:Mapping.kt$Exception()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:NetworkProductCategoryRepository.kt$NetworkProductCategoryRepository$Exception()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:SignUpTypeFragmentPagerAdapter.kt$SignUpTypeFragmentPagerAdapter$IllegalStateException()</ID>
-    <ID>ThrowsCount:NetworkDiscountCodeRepository.kt$NetworkDiscountCodeRepository$private fun handleInvalidDiscount(exception: Throwable): SingleSource&lt;out BenefitCode&gt;</ID>
-    <ID>ThrowsCount:NetworkLoyaltyRepository.kt$NetworkLoyaltyRepository$private fun handleLoyaltyStateResponse(response: Response&lt;out LoyaltyResponse&gt;): LoyaltyState</ID>
+    <ID>ThrowsCount:NetworkDiscountCodeRepository.kt$NetworkDiscountCodeRepository$private fun handleInvalidDiscount(exception: Throwable): SingleSource&lt;out BenefitCode></ID>
+    <ID>ThrowsCount:NetworkLoyaltyRepository.kt$NetworkLoyaltyRepository$private fun handleLoyaltyStateResponse(response: Response&lt;out LoyaltyResponse>): LoyaltyState</ID>
     <ID>TooGenericExceptionCaught:AuthStateManager.kt$AuthStateManager$e: Exception</ID>
     <ID>TooGenericExceptionCaught:BaseActivity.kt$BaseActivity$e: Exception</ID>
     <ID>TooGenericExceptionCaught:BatchTagSender.kt$BatchTagSender.Companion$e: Exception</ID>
@@ -2528,13 +2528,13 @@
     <ID>UnusedPrivateMember:NotificationsViewModel.kt$NotificationsFormModel$unused: Boolean?</ID>
     <ID>UnusedPrivateMember:OrderPlacedItemViewHolder.kt$OrderPlacedItemViewHolder$view: View</ID>
     <ID>UnusedPrivateMember:OrderRecapActivity.kt$OrderRecapActivity$private fun goToShoppingCart()</ID>
-    <ID>UnusedPrivateMember:OrderRecapViewModel.kt$private fun List&lt;ShopAnimation&gt;.toShopAnimationsViewModel(onAnimationClick: (url: String) -&gt; Unit)</ID>
+    <ID>UnusedPrivateMember:OrderRecapViewModel.kt$private fun List&lt;ShopAnimation>.toShopAnimationsViewModel(onAnimationClick: (url: String) -> Unit)</ID>
     <ID>UnusedPrivateMember:OwnBagsDialogViewModel.kt$OwnBagsDialogViewModel$view: View?</ID>
     <ID>UnusedPrivateMember:PaymentActivity.kt$PaymentActivity.Companion$private const val ONLINE_PAYMENT_REQUEST_CODE = 2</ID>
     <ID>UnusedPrivateMember:PaymentMethodViewModel.kt$PaymentMethodViewModel$private val parentViewModel: PaymentViewModel</ID>
     <ID>UnusedPrivateMember:PaymentMethodViewModel.kt$PaymentMethodViewModel$view: View?</ID>
     <ID>UnusedPrivateMember:ProductSearchExtensions.kt$/** * For now, consider that the unique identifier of a filter is its id. */ private val Filter.uniqueIdentifier: String get() = this.id</ID>
-    <ID>UnusedPrivateMember:RecyclerViewAdapter.kt$ViewHolder$payloads: List&lt;Any&gt;? = null</ID>
+    <ID>UnusedPrivateMember:RecyclerViewAdapter.kt$ViewHolder$payloads: List&lt;Any>? = null</ID>
     <ID>UnusedPrivateMember:ScoreInnitViewModel.kt$ScoreInnitViewModel$view: View</ID>
     <ID>UnusedPrivateMember:ScrollingWithFooterBehavior.kt$ScrollingWithFooterBehavior$attributeSet: AttributeSet? = null</ID>
     <ID>UnusedPrivateMember:ScrollingWithFooterBehavior.kt$ScrollingWithFooterBehavior$context: Context? = null</ID>
@@ -2549,13 +2549,13 @@
     <ID>UnusedPrivateMember:StoreDetailViewModel.kt$StoreDetailViewModel$view: View</ID>
     <ID>UnusedPrivateMember:StoreExtensionsTest.kt$StoreExtensionsTest$private val _9_00 = LocalTime.of(9, 0)</ID>
     <ID>UnusedPrivateMember:StoreFeedbackViewModel.kt$StoreFeedbackViewModel$view: View</ID>
-    <ID>UnusedPrivateMember:StoreOpeningViewModel.kt$StoreOpeningViewModel$private val lineBreak = if (store.hasExceptionalDates()) "&lt;br&gt;" else ""</ID>
+    <ID>UnusedPrivateMember:StoreOpeningViewModel.kt$StoreOpeningViewModel$private val lineBreak = if (store.hasExceptionalDates()) "&lt;br>" else ""</ID>
     <ID>UnusedPrivateMember:SubstitutionViewModelTest.kt$SubstitutionViewModelTest$private val context = RuntimeEnvironment.application</ID>
     <ID>UnusedPrivateMember:SynchronizedItems.kt$ShippingTypeEnum$type: String</ID>
     <ID>UnusedPrivateMember:TagManager.kt$TagManager$adjustData: JSONObject</ID>
     <ID>UnusedPrivateMember:TagManager.kt$TagManager$benefitCodeWasUsed: Boolean</ID>
     <ID>UnusedPrivateMember:TagManager.kt$TagManager$cartId: String?</ID>
-    <ID>UnusedPrivateMember:TagManager.kt$TagManager$cartItems: List&lt;Item&gt;</ID>
+    <ID>UnusedPrivateMember:TagManager.kt$TagManager$cartItems: List&lt;Item></ID>
     <ID>UnusedPrivateMember:TagManager.kt$TagManager$cartTotalQuantity: Int</ID>
     <ID>UnusedPrivateMember:TagManager.kt$TagManager$cartType: CartType</ID>
     <ID>UnusedPrivateMember:TagManager.kt$TagManager$cashbackWasUsed: Boolean</ID>
@@ -2576,7 +2576,7 @@
     <ID>UnusedPrivateMember:TagManager.kt$TagManager$method: Store.AccessMode</ID>
     <ID>UnusedPrivateMember:TagManager.kt$TagManager$name: String</ID>
     <ID>UnusedPrivateMember:TagManager.kt$TagManager$paymentMethod: PaymentOption?</ID>
-    <ID>UnusedPrivateMember:TagManager.kt$TagManager$pickupModes: List&lt;Store.AccessMode&gt;</ID>
+    <ID>UnusedPrivateMember:TagManager.kt$TagManager$pickupModes: List&lt;Store.AccessMode></ID>
     <ID>UnusedPrivateMember:TagManager.kt$TagManager$position: Int</ID>
     <ID>UnusedPrivateMember:TagManager.kt$TagManager$price: Double</ID>
     <ID>UnusedPrivateMember:TagManager.kt$TagManager$product: Product</ID>

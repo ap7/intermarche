@@ -356,8 +356,7 @@ private fun PreviewRenderings() {
                 Box(modifier = Modifier.fillMaxSize()) {
                     CellProduct(
                         state = buildCellProductModel(it),
-                        listener = { _, _ -> },
-                    )
+                    ) { _, _ -> }
                 }
             }
         }

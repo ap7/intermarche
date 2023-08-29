@@ -1000,7 +1000,6 @@
         <item quantity="other">Apenas %d disponíveis</item>
     </plurals>
     <string name="quantity_picker_title">Quantidade</string>
-    <string name="quantity_picker_benefit_bundle_discount"><![CDATA[<font color="#fff35f">%s</font><br />DE DESCONTO]]></string>
     <string name="benefit_bundle_discount_right1">NO\n</string>
     <string name="benefit_bundle_discount_right2">.ºE</string>
 
@@ -3063,7 +3062,7 @@
     <string name="payment_error_payment_refused_title">O pagamento falhou.</string>
     <string name="payment_error_payment_refused_message">Tente novamente. Se o problema persistir, por favor, volte mais tarde para finalizar a sua encomenda.</string>
     <string name="payment_error_payment_refused_check_card_message">Verifique as informações do seu cartão. Se o problema persistir, por favor, utilize outro cartão.</string>
-    <string name="quantity_picker_benefit_bundle_discount_new"><![CDATA[
+    <string name="quantity_picker_benefit_bundle_discount"><![CDATA[
     <font color="#1D1D1D">%s</font><br />DE DESCONTO
     ]]></string>
     <string name="productsfilters_local_producer">Mostrar apenas os produtos “Producteurs d’ici”</string>

@@ -22,7 +22,6 @@ import com.intermarche.moninter.ui.shared.views.product.filter.FabMiddleScreenBu
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
-import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.inflateStub
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
@@ -50,7 +49,7 @@ class SearchViewManager(
     private val listener: (CellProductActions, CellProductModel) -> Unit,
 ) {
 
-    private val completionLayout by rootView.bindView<RecyclerView>(R.id.search_completion_layout)
+    private val completionLayout by rootView.bindView<ComposeView>(R.id.search_completion_layout)
     private val recyclerView by rootView.bindView<RecyclerView>(R.id.search_recyclerview)
     private val emptyView by rootView.bindView<View>(R.id.search_emptyview)
     private val headerView by rootView.bindView<View>(R.id.product_list_header)
@@ -93,10 +92,6 @@ class SearchViewManager(
         }
 
     init {
-        completionLayout.setOnTouchListener { _, _ ->
-            completionLayout.hideKeyboard()
-            false
-        }
         observeEvents()
     }
 

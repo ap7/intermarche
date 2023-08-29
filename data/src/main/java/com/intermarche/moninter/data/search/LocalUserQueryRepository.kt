@@ -9,9 +9,15 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 
-class LocalUserQueryRepository(private val userQueryDao: UserQueryDao) :
+class LocalUserQueryRepository(
+    private val userQueryDao: UserQueryDao,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
+) :
     UserLastSearchQueriesRepository {
     override fun addToLastUserQueries(accountId: String, query: String): Completable {
         return userQueryDao.findUserQueryByQuery(query = query, accountId = accountId)
@@ -46,17 +52,13 @@ class LocalUserQueryRepository(private val userQueryDao: UserQueryDao) :
             .observeOn(AndroidSchedulers.mainThread())
     }
 
-    override fun getLastUserQueries(accountId: String): Observable<LastSearchQuery> {
-        return userQueryDao.loadFiveUserQueryByUser(accountId)
-            .subscribeOn(ItmSchedulers.io())
-            .flatMapObservable {
-                Timber.e("getLastUserQueries ${it.size}")
-                Observable.fromIterable(it)
-            }
-            .map {
-                it.toLastSearchQuery()
-            }
-            .observeOn(AndroidSchedulers.mainThread())
+    override suspend fun getLastUserQueries(accountId: String): List<LastSearchQuery> {
+        return withContext(backgroundDispatcher) {
+            userQueryDao.loadFiveUserQueryByUser(accountId)
+                .map {
+                    it.toLastSearchQuery()
+                }
+        }
     }
 
     override fun removeExtrasLastUserQueries(accountId: String): Single<Int> {

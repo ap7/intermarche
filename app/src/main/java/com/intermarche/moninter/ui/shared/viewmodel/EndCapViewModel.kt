@@ -69,10 +69,10 @@ class EndCapViewModel(
                 productListener?.onShoppingCartQuantityClick(model, null)
             }
 
-            override fun onAddToFavouriteListClick(
+            override fun onAddToShoppingListClick(
                 product: Product,
             ) {
-                productListener?.onAddToFavouriteListClick(
+                productListener?.onAddToShoppingListClick(
                     product = product,
                 )
             }
@@ -82,7 +82,7 @@ class EndCapViewModel(
             }
 
             override fun onShowDetails(
-                productItemViewModel: ProductItemViewModel,
+                product: Product,
             ) {
                 onOpenDetailClicked()
             }

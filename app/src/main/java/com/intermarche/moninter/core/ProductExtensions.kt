@@ -12,7 +12,6 @@ import com.intermarche.moninter.domain.product.computeInitialPrice
 import com.intermarche.moninter.domain.product.discount
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 import com.intermarche.moninter.utils.CapacityFormatter
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toSpannable
@@ -158,7 +157,8 @@ fun decoratePriceBeforeDiscountForShopping(
     currency: Currency,
     strikethroughPrice: Double,
 ): Spannable {
-    return PriceFormatter.format(locale, currency, strikethroughPrice).toSpannable().withStrikethrough()
+    return PriceFormatter.format(locale, currency, strikethroughPrice).toSpannable()
+        .withStrikethrough()
 }
 
 fun Product.decoratePriceBeforeDiscount(
@@ -176,23 +176,8 @@ fun Product.decoratePriceBeforeDiscount(
 const val NUMBER_OF_PICTO = 3
 fun Product.pictosToQuickView(): List<String> {
     val result = mutableListOf<String>()
-    if (CellProductRenderChooser.isProductCellRedesignEnabled) {
-        result.addAll(pictograms.map { it.imageUrl }.filter { it.isNotBlank() }.take(NUMBER_OF_PICTO))
-    } else {
-        this.pictograms.firstOrNull {
-            it.idCategory ==
-                Product.Pictogram.CategoryType.QUALITY.id
-        }?.let {
-            result.add(it.imageUrl)
-        }
-        this.pictograms.firstOrNull {
-            it.idCategory ==
-                Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER.id
-        }
-            ?.let {
-                result.add(it.imageUrl)
-            }
-    }
+
+    result.addAll(pictograms.map { it.imageUrl }.filter { it.isNotBlank() }.take(NUMBER_OF_PICTO))
 
     return result.toList()
 }

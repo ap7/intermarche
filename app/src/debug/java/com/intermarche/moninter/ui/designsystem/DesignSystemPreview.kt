@@ -42,7 +42,8 @@ import com.intermarche.moninter.ui.designsystem.organisms.PresentMoreMenu
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.designsystem.utils.ChipsState
 import com.intermarche.moninter.ui.product.productcell.PresentAlternativeHistoryCellProduct
-import com.intermarche.moninter.ui.product.productcell.PresentBenefits
+import com.intermarche.moninter.ui.product.productcell.PresentBenefitsCompact
+import com.intermarche.moninter.ui.product.productcell.PresentBenefitsFragmented
 import com.intermarche.moninter.ui.product.productcell.PresentCartCellProduct
 import com.intermarche.moninter.ui.product.productcell.PresentCumbersomeCellProduct
 
@@ -316,10 +317,17 @@ fun MainDesignSystemView(
                                 }
 
                                 SecondaryDesignSystemView(
-                                    title = "Badge Promotion",
+                                    title = "Badge Promotion Compact",
                                     view = view,
                                 ) {
-                                    PresentBenefits()
+                                    PresentBenefitsCompact()
+                                }
+
+                                SecondaryDesignSystemView(
+                                    title = "Badge Promotion Framgmented",
+                                    view = view,
+                                ) {
+                                    PresentBenefitsFragmented()
                                 }
                             }
                         }

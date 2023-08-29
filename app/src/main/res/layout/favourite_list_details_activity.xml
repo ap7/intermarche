@@ -81,31 +81,28 @@
                     layout="@layout/usual_product_list_header"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/value_40dp"
-                    android:visibility="@{(model.emptyStateViewModel == null || !model.productsViewModel.isEmpty()) ? View.VISIBLE : View.GONE}"
+                    android:visibility="@{(model.emptyStateViewModel == null || !model.listItems.isEmpty()) ? View.VISIBLE : View.GONE}"
                     app:layout_behavior="@string/appbar_scrolling_view_behavior"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     bind:model="@{model.headerListViewModel}"
-
                     tools:visibility="gone" />
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/products_lists"
-                    autobind="@{model.productsViewModel}"
+                    autobind="@{model.listItems}"
                     itemDecoration="@{model.itemDecoration}"
                     lastPositionReached="@{() -> model.onLastPositionReached()}"
                     visible="@{model.listDetailsVisibility}"
-                    adaptPagingUpdate="@{true}"
                     android:layout_width="match_parent"
+                    adaptPagingUpdate="@{true}"
                     android:layout_height="0dp"
                     android:clipChildren="false"
-                    android:transitionGroup="false"
                     app:layout_constraintBottom_toTopOf="@+id/add_all_items_section"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/headerContainer"
-                    tools:listitem="@layout/product_list_item_old" />
+                    app:layout_constraintTop_toBottomOf="@+id/headerContainer"/>
 
                 <include
                     android:id="@+id/add_all_items_section"

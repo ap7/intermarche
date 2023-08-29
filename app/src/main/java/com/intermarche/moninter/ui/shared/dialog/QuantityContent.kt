@@ -13,7 +13,6 @@ import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.getQuantity
-import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.countryLocale
@@ -151,10 +150,12 @@ class QuantityContent(context: Context) {
                 offerId,
             ),
         ) -> UpperLimitType.BENEFIT
+
         getProductStock(
             product,
             offerId,
         ) < product.maxQuantityIncrementCount -> UpperLimitType.STOCK
+
         else -> UpperLimitType.MAX_ALLOWED
     }
 
@@ -200,14 +201,6 @@ private fun createBundleDiscountLabel(
     currency: Currency,
 ) =
     resources.getString(
-        getResourceStringQuantityPicker(),
+        R.string.quantity_picker_benefit_bundle_discount,
         PriceFormatter.format(locale, currency, value, round = true),
     ).toHtmlSpanned()
-
-private fun getResourceStringQuantityPicker(): Int {
-    return if (CellProductRenderChooser.isProductCellRedesignEnabled) {
-        R.string.quantity_picker_benefit_bundle_discount_new
-    } else {
-        R.string.quantity_picker_benefit_bundle_discount
-    }
-}

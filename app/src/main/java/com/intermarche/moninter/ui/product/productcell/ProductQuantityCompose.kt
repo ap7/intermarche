@@ -82,17 +82,9 @@ private fun ShelfQuantity(
             isAvailable ->
                 AddToCart(model = model, listener = listener, modifier = modifier)
 
-            else ->
-                if (
-                    !CellProductRenderChooser.isProductCellRedesignEnabled &&
-                    isSimilarProductAllowed
-                ) {
-                    SimilarProductBtnCompose(
-                        model = model,
-                        listener = listener,
-                        modifier = modifier,
-                    )
-                }
+            else -> {
+                // Nothing to do
+            }
         }
     }
 }

@@ -3,9 +3,7 @@ package com.intermarche.moninter.ui.product.productcell
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.CurrentlyBenefit
@@ -407,14 +405,7 @@ private fun CellProductList(
             ) { model ->
                 CellProduct(
                     state = model,
-                    listener = { _, _ -> },
-                    listActionsOverflow = arrayListOf(
-                        Pair(
-                            stringResource(id = R.string.delete),
-                            {},
-                        ),
-                    ),
-                )
+                ) { _, _ -> }
                 ItmDivider()
             }
         }

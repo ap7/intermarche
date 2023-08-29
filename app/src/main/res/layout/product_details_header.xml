@@ -28,7 +28,6 @@
         <androidx.compose.ui.platform.ComposeView
             android:id="@+id/promo_at_the_moment"
             bindCellPromoAtTheMoment="@{model}"
-            visible="@{model.productCellRedesignEnabled}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/value_8dp"
@@ -39,27 +38,12 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-
-        <include
-            android:id="@+id/flash_sale_container"
-            layout="@layout/binded_flash_sale"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/value_16dp"
-            android:layout_marginStart="@dimen/value_8dp"
-            android:layout_marginTop="@dimen/value_8dp"
-            android:layout_marginEnd="8dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            bind:model="@{model.flashSaleViewModel}" />
-
         <androidx.constraintlayout.widget.Barrier
             android:id="@+id/barrier"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:barrierDirection="bottom"
-            app:constraint_referenced_ids="promo_at_the_moment,flash_sale_container" />
+            app:constraint_referenced_ids="promo_at_the_moment" />
 
         <androidx.viewpager.widget.ViewPager
             android:id="@+id/product_image_pager"

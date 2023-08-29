@@ -11,6 +11,8 @@ import com.intermarche.moninter.analytics.RetailMediaFromCalled
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.retailmedia.Marronniers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
@@ -59,8 +61,11 @@ class MarronniersViewModel(
         stateFlow.update { list }
     }
 
-    fun resolveProductPosition(viewModel: ProductItemViewModel): Int? =
-        stateFlow.value.indexOf(viewModel).takeUnless { it < 0 }
+    fun resolveProductPosition(product: Product): Int? =
+        stateFlow.value.indexOfFirst {
+            it.cellModel.product.getIdProduct() == product.getIdProduct()
+        }
+            .takeUnless { it < 0 }
 
     override fun equals(other: Any?): Boolean =
         other is MarronniersViewModel && other.marronniers == this.marronniers

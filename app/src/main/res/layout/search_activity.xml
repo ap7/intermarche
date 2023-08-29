@@ -103,15 +103,14 @@
                 tools:visibility="visible" />
 
             <!-- Suggestions layer -->
-
-            <androidx.recyclerview.widget.RecyclerView
+            <androidx.compose.ui.platform.ComposeView
                 android:id="@+id/search_completion_layout"
-                autobind="@{autocomplete.suggestions}"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@color/grey400"
                 android:clipToPadding="false"
-                android:nestedScrollingEnabled="false" />
+                android:nestedScrollingEnabled="false"/>
+
 
             <LinearLayout
                 android:layout_width="match_parent"

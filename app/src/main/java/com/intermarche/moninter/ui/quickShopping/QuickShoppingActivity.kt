@@ -126,7 +126,6 @@ class QuickShoppingActivity :
                             null,
                             null,
                             null,
-                            "",
                         ),
                     )
                 }

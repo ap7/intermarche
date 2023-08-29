@@ -28,7 +28,6 @@ import androidx.recyclerview.widget.RecyclerView.State
 import androidx.recyclerview.widget.RecyclerView.VERTICAL
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import androidx.recyclerview.widget.SnapHelper
-import androidx.recyclerview.widget.StaggeredGridLayoutManager
 import com.google.android.material.divider.MaterialDividerItemDecoration
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
@@ -70,7 +69,6 @@ fun setViewAndModels(
     "lastPositionChangedEvent",
     "lastPositionReached",
     "adaptPagingUpdate",
-    "forceLayoutManager",
     "onItemClick",
     "itemsAnimationRes",
     "layoutManagerType",
@@ -86,7 +84,6 @@ fun autobind(
     lastPositionChangedEvent: InverseBindingListener?,
     lastPositionReachedEvent: InverseBindingListener?,
     adaptPagingUpdate: Boolean?,
-    forceLayoutManager: Boolean? = false,
     onItemClickListener: OnItemClickListener<AutobindedViewModel>? = null,
     itemsAnimationRes: Int? = null,
     layoutManagerType: LayoutManagerTypes? = null,
@@ -94,22 +91,17 @@ fun autobind(
     if (recycler.adapter == null || recycler.adapter !is AutobindedViewModelAdapter) {
         recycler.adapter = AutobindedViewModelAdapter(recycler.context)
     }
-
-    layoutManagerType?.let {
-        recycler.layoutManager = when (it) {
-            is GridLayoutManagerType -> GridLayoutManager(recycler.context, it.spanCount)
-            is LinearLayoutManagerType -> LinearLayoutManager(
-                recycler.context,
-                it.orientaion,
-                false,
-            )
-        }
-    } ?: run {
-        if (!sameLayoutManger(
-                new = layoutManager,
-                old = recycler.layoutManager,
-            ) || forceLayoutManager == true
-        ) {
+    if (recycler.layoutManager == null) {
+        layoutManagerType?.let {
+            recycler.layoutManager = when (it) {
+                is GridLayoutManagerType -> GridLayoutManager(recycler.context, it.spanCount)
+                is LinearLayoutManagerType -> LinearLayoutManager(
+                    recycler.context,
+                    it.orientaion,
+                    false,
+                )
+            }
+        } ?: run {
             recycler.layoutManager =
                 layoutManager ?: LinearLayoutManager(recycler.context, VERTICAL, false)
         }
@@ -169,15 +161,6 @@ fun setBasicItemDecoration(recycler: RecyclerView, verticalSapceDp: Int?, horizo
                 }
             }
         })
-    }
-}
-
-private fun sameLayoutManger(new: LayoutManager?, old: LayoutManager?): Boolean {
-    return when (old) {
-        is GridLayoutManager -> if (new is GridLayoutManager) old.spanCount == new.spanCount else false
-        is LinearLayoutManager -> if (new is LinearLayoutManager) new.orientation == old.orientation else false
-        is StaggeredGridLayoutManager -> if (new is StaggeredGridLayoutManager) new.orientation == old.orientation && new.spanCount == old.spanCount else false
-        else -> false
     }
 }
 

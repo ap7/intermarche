@@ -259,12 +259,6 @@
       "isEnabled": false
     },
     {
-      "id": "product_tile_redesign",
-      "name": "nouvelle tuile produit",
-      "description": "",
-      "isEnabled": true
-    },
-    {
       "id": "seller_offer",
       "name": "Nouvelle page offre vendeur",
       "description": "",

@@ -149,7 +149,7 @@ class FavouriteProductsViewModelTest {
 
         given(productLocalPreferences.userHasClosedUsualProductsTutorial).willReturn(true)
         given(shoppingCart.observeItems(ALL)).willReturn(Observable.just(emptyList()))
-        given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(emptyList()))
+        given(shoppingCart.observeChanges(ITM)).willReturn(Observable.just(emptyList()))
 
         viewModel = instantiateUsualProductsViewModel()
         viewModel.isFavouriteListDetails = false
@@ -162,9 +162,9 @@ class FavouriteProductsViewModelTest {
 
         // then
         Shadows.shadowOf(Looper.getMainLooper()).idle()
-        assertThat(viewModel.productsViewModel).hasSize(2)
-        assertThat(viewModel.productsViewModel[1]).isInstanceOf(ProductItemViewModel::class.java)
-        assertThat((viewModel.productsViewModel[1] as ProductItemViewModel).cellModel).isEqualTo(
+        assertThat(viewModel.listItems).hasSize(2)
+        assertThat(viewModel.listItems[1]).isInstanceOf(ProductItemViewModel::class.java)
+        assertThat((viewModel.listItems[1] as ProductItemViewModel).cellModel).isEqualTo(
             productCellModel,
         )
         assertThat(viewModel.emptyStateViewModel.get()).isNull()
@@ -177,9 +177,9 @@ class FavouriteProductsViewModelTest {
 
         // then
         Shadows.shadowOf(Looper.getMainLooper()).idle()
-        assertThat(viewModel.productsViewModel).hasSize(2)
-        assertThat(viewModel.productsViewModel[0]).isInstanceOf(ProductHeaderViewModel::class.java)
-        assertThat((viewModel.productsViewModel[0] as ProductHeaderViewModel).title).isEqualTo(
+        assertThat(viewModel.listItems).hasSize(2)
+        assertThat(viewModel.listItems[0]).isInstanceOf(ProductHeaderViewModel::class.java)
+        assertThat((viewModel.listItems[0] as ProductHeaderViewModel).title).isEqualTo(
             "promotions (1)",
         )
     }
@@ -194,7 +194,7 @@ class FavouriteProductsViewModelTest {
         // then
         Shadows.shadowOf(Looper.getMainLooper()).idle()
         val emptyState = viewModel.emptyStateViewModel.get()!!
-        assertThat(viewModel.productsViewModel).hasSize(0)
+        assertThat(viewModel.listItems).hasSize(0)
         assertThat(emptyState.titleRes).isEqualTo(R.string.usual_products_empty_state_title)
         assertThat(emptyState.imageRes).isEqualTo(R.drawable.img_usual_products)
         assertThat(emptyState.infoRes).isEqualTo(R.string.usual_products_empty_state_msg)
@@ -211,7 +211,7 @@ class FavouriteProductsViewModelTest {
         // when
         viewModel.checkUserSession()
         // then
-        assertThat(viewModel.productsViewModel).hasSize(0)
+        assertThat(viewModel.listItems).hasSize(0)
         val emptyState = viewModel.emptyStateViewModel.get()!!
         assertThat(emptyState.titleRes).isEqualTo(R.string.usual_products_not_signed_state_title)
         assertThat(emptyState.imageRes).isEqualTo(R.drawable.img_usual_products)
@@ -238,7 +238,7 @@ class FavouriteProductsViewModelTest {
         Shadows.shadowOf(Looper.getMainLooper()).idle()
 
         // then
-        assertThat(viewModel.productsViewModel).hasSize(0)
+        assertThat(viewModel.listItems).hasSize(0)
         val emptyState = viewModel.emptyStateViewModel.get()!!
         assertThat(emptyState.titleRes).isEqualTo(R.string.error_unexpected)
         assertThat(emptyState.imageRes).isEqualTo(R.drawable.img_warning_connect)
@@ -309,7 +309,7 @@ class FavouriteProductsViewModelTest {
         viewModel.updateItemQuantity(product, 6)
         // then
         Shadows.shadowOf(Looper.getMainLooper()).idle()
-        assertThat((viewModel.productsViewModel[1] as ProductItemViewModel).quantityLabel).isNotEqualTo(
+        assertThat((viewModel.listItems[1] as ProductItemViewModel).cellModel.quantityLabel).isNotEqualTo(
             "6",
         )
     }
@@ -324,7 +324,7 @@ class FavouriteProductsViewModelTest {
         Shadows.shadowOf(Looper.getMainLooper()).idle()
 
         // Then
-        assertThat(viewModel.productsViewModel[0]).isInstanceOf(TutorialViewModel::class.java)
+        assertThat(viewModel.listItems[0]).isInstanceOf(TutorialViewModel::class.java)
     }
 
     @Test
@@ -334,7 +334,7 @@ class FavouriteProductsViewModelTest {
         viewModel.initContent()
         Shadows.shadowOf(Looper.getMainLooper()).idle()
 
-        val tutorial = viewModel.productsViewModel[0]
+        val tutorial = viewModel.listItems[0]
         assertThat(tutorial).isInstanceOf(TutorialViewModel::class.java)
 
         // When
@@ -342,7 +342,7 @@ class FavouriteProductsViewModelTest {
 
         // Then
         Shadows.shadowOf(Looper.getMainLooper()).idle()
-        assertThat(viewModel.productsViewModel).doesNotContain(tutorial)
+        assertThat(viewModel.listItems).doesNotContain(tutorial)
         verify(productLocalPreferences).userHasClosedUsualProductsTutorial = eq(true)
     }
 

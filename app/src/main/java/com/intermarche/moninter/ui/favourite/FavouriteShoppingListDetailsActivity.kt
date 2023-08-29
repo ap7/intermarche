@@ -27,7 +27,6 @@ import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
@@ -150,18 +149,13 @@ class FavouriteShoppingListDetailsActivity :
     }
 
     override fun onShowDetails(
-        productItemViewModel: ProductItemViewModel,
+        product: Product,
     ) {
         startActivity(
             ProductDetailsActivity.createIntent(
                 this,
-                productItemViewModel.cellModel.product,
+                product,
                 FROM_FAVOURITE,
-                quantityTextInitial = if (productItemViewModel.isProductInCart.get()) {
-                    productItemViewModel.quantityLabel.get() ?: ""
-                } else {
-                    ""
-                },
             ),
         )
     }
@@ -259,7 +253,7 @@ class FavouriteShoppingListDetailsActivity :
         // Nothing to do
     }
 
-    override fun onAddToFavouriteListClick(product: Product) {
+    override fun onAddToShoppingListClick(product: Product) {
         addToShoppingCartList(product)
     }
 

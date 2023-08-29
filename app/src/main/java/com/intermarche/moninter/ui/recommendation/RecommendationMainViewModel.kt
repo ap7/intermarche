@@ -11,7 +11,6 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
-import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 import com.intermarche.moninter.ui.recommendation.RecommendationMainViewModel.SingleEvent.AddToShoppingList
 import com.intermarche.moninter.ui.recommendation.RecommendationMainViewModel.SingleEvent.ShowDetailsProduct
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
@@ -72,7 +71,6 @@ class RecommendationMainViewModel(
     val singleEvent: SharedFlow<SingleEvent> = _singleEvent
 
     val productId = product?.itemId
-    val isProductCellRedesignEnabled = CellProductRenderChooser.isProductCellRedesignEnabled
     val toReplaceItemViewModel = product?.let {
         ProductItemViewModel(
             it.toCellModel(
@@ -91,7 +89,7 @@ class RecommendationMainViewModel(
                 ) {
                 }
 
-                override fun onAddToFavouriteListClick(product: Product) {
+                override fun onAddToShoppingListClick(product: Product) {
                     viewModelScope.launch {
                         _singleEvent.emit(AddToShoppingList(product))
                     }
@@ -101,11 +99,11 @@ class RecommendationMainViewModel(
                 }
 
                 override fun onShowDetails(
-                    productItemViewModel: ProductItemViewModel,
+                    product: Product,
                 ) {
                     viewModelScope.launch {
                         _singleEvent.emit(
-                            ShowDetailsProduct(productItemViewModel.cellModel.product),
+                            ShowDetailsProduct(product),
                         )
                     }
                 }

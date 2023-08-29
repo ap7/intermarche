@@ -7,15 +7,26 @@
     android:layout_marginEnd="@dimen/value_8dp"
     android:layout_marginStart="@dimen/value_8dp"
     android:foreground="?attr/selectableItemBackground"
-    android:gravity="center_vertical"
     android:orientation="horizontal">
 
     <!-- Benefit -->
     <TextView
         android:id="@+id/search_quantity_picker_discount"
-        style="@style/AppTheme.QuantityPicker.Benefit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_benefit"
+        android:backgroundTint="@color/benefit_color"
+        android:fontFamily="@font/intermarche"
+        android:paddingStart="@dimen/value_4dp"
+        android:paddingTop="@dimen/value_2dp"
+        android:paddingEnd="@dimen/value_4dp"
+        android:paddingBottom="@dimen/value_2dp"
+        android:textColor="@color/default_text_color"
+        android:textSize="12sp"
+        android:textStyle="bold"
         android:visibility="invisible"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         tools:text="1,5 €\nDE REMISE"
         tools:visibility="visible" />
@@ -30,7 +41,9 @@
         android:gravity="center"
         android:minWidth="40dp"
         android:textColor="@color/text_normal"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
         tools:text="2" />
 </androidx.constraintlayout.widget.ConstraintLayout>

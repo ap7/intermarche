@@ -79,14 +79,8 @@ fun CellProductSlider(
 ) {
     ItmCard(
         modifier = modifier
-            .width(if (CellProductRenderChooser.isProductCellRedesignEnabled) 360.dp else 350.dp)
-            .then(
-                if (CellProductRenderChooser.isProductCellRedesignEnabled) {
-                    Modifier.fillMaxHeight()
-                } else {
-                    Modifier.height(200.dp)
-                },
-            ),
+            .width(360.dp)
+            .fillMaxHeight(),
         withElevation = true,
     ) {
         // Use Cart Product Card for lucky cart
@@ -104,7 +98,6 @@ fun CellProductSlider(
                     .fillMaxSize(),
                 state = state,
                 listener = listener,
-                listActionsOverflow = listActionsOverflow,
             )
         }
     }
@@ -119,222 +112,212 @@ internal fun CellProduct(
         .wrapContentHeight(),
     state: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
-    listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf(),
 ) {
-    if (CellProductRenderChooser.isProductCellRedesignEnabled) {
-        if (state.renderingMode == CellProductCartRendering.CART) {
-            throw UnsupportedOperationException(
-                "CellProductDecorated is not designed for Cart Items.",
-            )
+    if (state.renderingMode == CellProductCartRendering.CART) {
+        throw UnsupportedOperationException(
+            "CellProductDecorated is not designed for Cart Items.",
+        )
+    }
+    val clickableModifier =
+        if (state.renderingMode == CellProductCartRendering.END_CAPS_SUMMARY) {
+            Modifier
+        } else {
+            Modifier.clickable {
+                listener.invoke(PRODUCT, state)
+            }
         }
-        val clickableModifier =
-            if (state.renderingMode == CellProductCartRendering.END_CAPS_SUMMARY) {
-                Modifier
-            } else {
-                Modifier.clickable {
-                    listener.invoke(PRODUCT, state)
+    Column(
+        modifier = modifier
+            .background(ItmColors.white)
+            .then(clickableModifier)
+            .padding(8.dp),
+        verticalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .wrapContentHeight()
+                .padding(bottom = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            val showBannerBloc = state.renderingMode !in listOf(
+                CellProductCartRendering.QUADRIPTIQUE_SLIDER,
+                CellProductCartRendering.END_CAPS_LIST,
+                CellProductCartRendering.END_CAPS_SUMMARY,
+            )
+            if (showBannerBloc) {
+                val banner = state.customBanner
+                if (banner != null) {
+                    ProductCellHighlightedBloc(
+                        label = banner.title,
+                        backgroundColor = banner.backgroundColor.toComposeColor(
+                            ItmLocalColors.currentlyBenefitColor,
+                        ),
+                        textColor = banner.textColor.toComposeColor(ItmColors.white),
+                    )
+                } else {
+                    FlashSaleBloc(state.highlightBenefit, state.benefit)
                 }
             }
-        Column(
-            modifier = modifier
-                .background(ItmColors.white)
-                .then(clickableModifier)
-                .padding(8.dp),
-            verticalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .wrapContentHeight()
-                    .padding(bottom = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                val showBannerBloc = state.renderingMode !in listOf(
-                    CellProductCartRendering.QUADRIPTIQUE_SLIDER,
-                    CellProductCartRendering.END_CAPS_LIST,
-                    CellProductCartRendering.END_CAPS_SUMMARY,
-                )
-                if (showBannerBloc) {
-                    val banner = state.customBanner
-                    if (banner != null) {
-                        ProductCellHighlightedBloc(
-                            label = banner.title,
-                            backgroundColor = banner.backgroundColor.toComposeColor(
-                                ItmLocalColors.currentlyBenefitColor,
-                            ),
-                            textColor = banner.textColor.toComposeColor(ItmColors.white),
-                        )
-                    } else {
-                        FlashSaleBloc(state.highlightBenefit, state.benefit)
-                    }
-                }
-                val hasTopLeftBloc = state.scoreInnit != null || state.pictos.isNotEmpty()
-                val hasTopRightBloc = state.shoppingListAllowed ||
-                    !state.endCapLabel.isNullOrBlank()
-                if (hasTopRightBloc || hasTopLeftBloc) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .wrapContentHeight(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        ) {
-                            state.scoreInnit?.let {
-                                ProductInnitScoreBadge(scoreInnit = state.scoreInnit)
-                            }
-                            PictosProductCompose(state.pictos)
-                        }
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(4.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            if (!state.endCapLabel.isNullOrBlank()) {
-                                ItmBadge(labelResData = StringData(state.endCapLabel))
-                            }
-                            if (state.shoppingListAllowed && state.idProduit.isNotBlank()) {
-                                Image(
-                                    painter = painterResource(id = R.drawable.ic_add_to_list),
-                                    contentScale = ContentScale.Inside,
-                                    contentDescription = stringResource(
-                                        R.string.product_details_add_to_list_image_content_description,
-                                    ),
-                                    modifier = Modifier
-                                        .size(32.dp)
-                                        .clickable {
-                                            listener.invoke(CellProductActions.SHOPPING_LIST, state)
-                                        },
-                                )
-                            }
-                        }
-                    }
-                }
+            val hasTopLeftBloc = state.scoreInnit != null || state.pictos.isNotEmpty()
+            val hasTopRightBloc = state.shoppingListAllowed ||
+                !state.endCapLabel.isNullOrBlank()
+            if (hasTopRightBloc || hasTopLeftBloc) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .wrapContentHeight(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    with(state) {
-                        ProductImage(state.imageUrl, state.volumeLabel)
-                        Column(
-                            Modifier
-                                .fillMaxWidth()
-                                .wrapContentHeight(),
-                        ) {
-                            if (isSponsored) {
-                                Text(
-                                    text = stringResource(
-                                        id = R.string.product_cell_sponsored_label,
-                                    ),
-                                    style = ItmTextStyles.contentSR,
-                                    color = grey600,
-                                )
-                            }
-                            state.brand?.let {
-                                Text(
-                                    text = state.brand,
-                                    style = marque,
-                                )
-                            }
-                            Text(
-                                state.label,
-                                style = description,
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        state.scoreInnit?.let {
+                            ProductInnitScoreBadge(scoreInnit = state.scoreInnit)
+                        }
+                        PictosProductCompose(state.pictos)
+                    }
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        if (!state.endCapLabel.isNullOrBlank()) {
+                            ItmBadge(labelResData = StringData(state.endCapLabel))
+                        }
+                        if (state.shoppingListAllowed && state.idProduit.isNotBlank()) {
+                            Image(
+                                painter = painterResource(id = R.drawable.ic_add_to_list),
+                                contentScale = ContentScale.Inside,
+                                contentDescription = stringResource(
+                                    R.string.product_details_add_to_list_image_content_description,
+                                ),
+                                modifier = Modifier
+                                    .size(32.dp)
+                                    .clickable {
+                                        listener.invoke(CellProductActions.SHOPPING_LIST, state)
+                                    },
                             )
-
-                            marketPlaceStateProduct?.let {
-                                TextContentLB(
-                                    labelString = it,
-                                    color = ItmColors.grey500,
-                                )
-                            }
-
-                            category?.let {
-                                Text(
-                                    text = stringResource(R.string.product_cell_category, it),
-                                    modifier = Modifier.fillMaxWidth(),
-                                    style = description,
-                                )
-                            }
-                            state.conditioning?.let {
-                                Text(
-                                    it,
-                                    style = conditionnement,
-                                )
-                            }
-                            Spacer(Modifier.height(16.dp))
-                            state.productOrigin.takeIf { it.isNotBlank() }?.let {
-                                Text(
-                                    text = it,
-                                    style = paysOrigine24,
-                                )
-                            }
-                            if (!isAvailable && isAddToCartEnabled) {
-                                UnavailableProductText()
-                            } else {
-                                collector?.let {
-                                    PictoCollector(it)
-                                }
-                            }
-
-                            marketPlaceSeller?.let {
-                                MarketPlaceSeller(it)
-                            }
-
-                            marketPlaceDelivery?.let {
-                                MarketPlaceDelivery(text = it)
-                            }
-
-                            marketPlaceDeliveryMinDays?.let {
-                                MarketPlaceDelivery(text = it)
-                            }
                         }
                     }
                 }
             }
-
-            Column(
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .wrapContentHeight(),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                if (state.renderingMode == CellProductCartRendering.ALTERNATIVES_HISTORY) {
-                    AlternativeHistoryBlocCompose(model = state, listener = listener)
-                } else {
-                    BenefitPrice(state = state, listener = listener)
-                    if (state.isSimilarProductAllowed) {
-                        SimilarProductCellBlocCompose(
-                            modifier = Modifier.fillMaxWidth(),
-                            model = state,
-                            listener = listener,
+                with(state) {
+                    ProductImage(state.imageUrl, state.volumeLabel)
+                    Column(
+                        Modifier
+                            .fillMaxWidth()
+                            .wrapContentHeight(),
+                    ) {
+                        if (isSponsored) {
+                            Text(
+                                text = stringResource(
+                                    id = R.string.product_cell_sponsored_label,
+                                ),
+                                style = ItmTextStyles.contentSR,
+                                color = grey600,
+                            )
+                        }
+                        state.brand?.let {
+                            Text(
+                                text = state.brand,
+                                style = marque,
+                            )
+                        }
+                        Text(
+                            state.label,
+                            style = description,
                         )
+
+                        marketPlaceStateProduct?.let {
+                            TextContentLB(
+                                labelString = it,
+                                color = ItmColors.grey500,
+                            )
+                        }
+
+                        category?.let {
+                            Text(
+                                text = stringResource(R.string.product_cell_category, it),
+                                modifier = Modifier.fillMaxWidth(),
+                                style = description,
+                            )
+                        }
+                        state.conditioning?.let {
+                            Text(
+                                it,
+                                style = conditionnement,
+                            )
+                        }
+                        Spacer(Modifier.height(16.dp))
+                        state.productOrigin.takeIf { it.isNotBlank() }?.let {
+                            Text(
+                                text = it,
+                                style = paysOrigine24,
+                            )
+                        }
+                        if (!isAvailable && isAddToCartEnabled) {
+                            UnavailableProductText()
+                        } else {
+                            collector?.let {
+                                PictoCollector(it)
+                            }
+                        }
+
+                        marketPlaceSeller?.let {
+                            MarketPlaceSeller(it)
+                        }
+
+                        marketPlaceDelivery?.let {
+                            MarketPlaceDelivery(text = it)
+                        }
+
+                        marketPlaceDeliveryMinDays?.let {
+                            MarketPlaceDelivery(text = it)
+                        }
                     }
-                }
-                if (state.customOffer) {
-                    Text(
-                        modifier = Modifier.padding(start = NEW_IMAGE_SIZE),
-                        text = stringResource(R.string.advantages_custom_offer_subtext),
-                        color = defaultTextColor,
-                        fontFamily = opensansFont,
-                        fontWeight = FontWeight.Normal,
-                        fontSize = 10.sp,
-                    )
-                }
-                if (state.showProspectusMention && !state.customOffer) {
-                    ProspectusMentionCompose()
                 }
             }
         }
-    } else {
-        CartCellProduct(
-            state = state,
-            listener = listener,
-            listActionsOverflow = listActionsOverflow,
-            modifier = modifier,
-        )
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .wrapContentHeight(),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            if (state.renderingMode == CellProductCartRendering.ALTERNATIVES_HISTORY) {
+                AlternativeHistoryBlocCompose(model = state, listener = listener)
+            } else {
+                BenefitPrice(state = state, listener = listener)
+                if (state.isSimilarProductAllowed) {
+                    SimilarProductCellBlocCompose(
+                        modifier = Modifier.fillMaxWidth(),
+                        model = state,
+                        listener = listener,
+                    )
+                }
+            }
+            if (state.customOffer) {
+                Text(
+                    modifier = Modifier.padding(start = NEW_IMAGE_SIZE),
+                    text = stringResource(R.string.advantages_custom_offer_subtext),
+                    color = defaultTextColor,
+                    fontFamily = opensansFont,
+                    fontWeight = FontWeight.Normal,
+                    fontSize = 10.sp,
+                )
+            }
+            if (state.showProspectusMention && !state.customOffer) {
+                ProspectusMentionCompose()
+            }
+        }
     }
 }
 

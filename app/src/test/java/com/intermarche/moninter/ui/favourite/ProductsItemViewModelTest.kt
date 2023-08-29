@@ -4,14 +4,16 @@ import android.content.SharedPreferences
 import android.os.Build
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering
+import com.intermarche.moninter.ui.product.productcell.toCellProductUiState
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
-import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.once
 import org.junit.Before
 import org.junit.Test
@@ -27,7 +29,7 @@ import com.intermarche.moninter.ui.product.Data as ProductData
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
-class FavouriteProductsItemViewModelTest {
+class ProductsItemViewModelTest {
 
     @Mock
     private lateinit var listener: FavouriteProductsViewModel.FavouriteProductsListener
@@ -57,7 +59,8 @@ class FavouriteProductsItemViewModelTest {
     @Test
     fun should_product_be_in_cart() {
         // given
-        val productCellModel = productCellModel.copy(quantity = 2)
+        val productCellModel =
+            product.toCellModel(ShoppingCart.Item(product, 2, false, true), resources = resources)
         // when
         viewModel = ProductItemViewModel(
             cellModel = productCellModel,
@@ -65,7 +68,20 @@ class FavouriteProductsItemViewModelTest {
             listener = listener,
         )
         // then
-        assertThat(viewModel.isProductInCart.get()).isTrue()
+        assertThat(viewModel.cellModel.quantityLabel).isEqualTo("2")
+        assertThat(
+            viewModel.cellModel.toCellProductUiState(
+                cartRendering = CellProductCartRendering.SHELF,
+                shoppingListAllowed = true,
+            ).quantityLabel,
+        ).isEqualTo("2")
+        assertThat(viewModel.cellModel.quantity).isEqualTo(2)
+        assertThat(
+            viewModel.cellModel.toCellProductUiState(
+                cartRendering = CellProductCartRendering.SHELF,
+                shoppingListAllowed = true,
+            ).quantity,
+        ).isEqualTo(2)
     }
 
     @Test
@@ -80,7 +96,8 @@ class FavouriteProductsItemViewModelTest {
             listener = listener,
         )
         // then
-        assertThat(viewModel.isProductInCart.get()).isFalse()
+        assertThat(viewModel.cellModel.quantity).isEqualTo(0)
+        assertThat(viewModel.cellModel.quantityLabel).isEqualTo("")
     }
 
     @Test
@@ -95,7 +112,12 @@ class FavouriteProductsItemViewModelTest {
             listener = listener,
         )
         // then
-        assertThat(viewModel.hasVolume).isTrue()
+        assertThat(
+            viewModel.cellModel.toCellProductUiState(
+                cartRendering = CellProductCartRendering.SHELF,
+                shoppingListAllowed = false,
+            ).volumeLabel,
+        ).isNotEmpty()
     }
 
     @Test
@@ -109,7 +131,12 @@ class FavouriteProductsItemViewModelTest {
             listener = listener,
         )
         // then
-        assertThat(viewModel.hasVolume).isFalse()
+        assertThat(
+            viewModel.cellModel.toCellProductUiState(
+                cartRendering = CellProductCartRendering.SHELF,
+                shoppingListAllowed = false,
+            ).volumeLabel,
+        ).isNull()
     }
 
     @Test
@@ -138,102 +165,6 @@ class FavouriteProductsItemViewModelTest {
         viewModel.onShoppingCartQuantityClick()
         // then
         verify(listener, once()).onShoppingCartQuantityClick(productCellModel, null)
-    }
-
-    @Test
-    fun should_fill_url_and_shown_if_has_1picto_and_extends() {
-        // given
-        val qualityPictogram = Product.Pictogram(
-            10946,
-            6,
-            "Qualité",
-            "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",
-            1,
-            "100% Lait Français",
-        )
-        val notQualityPictogram = Product.Pictogram(
-            11377,
-            26,
-            "Capacité",
-            "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",
-            1,
-            "",
-        )
-        val productWithPictoQuality =
-            product.copy(pictograms = listOf(qualityPictogram, notQualityPictogram))
-        val productCellModelWithQuality: CellProductModel = productWithPictoQuality.toCellModel(
-            locale = Locale.FRANCE,
-            resources = AndroidResources(RuntimeEnvironment.application),
-        )
-
-        viewModel = ProductItemViewModel(
-            cellModel = productCellModelWithQuality,
-            resources = resources,
-            listener = listener,
-        )
-
-        // when
-        viewModel.onProductClicked(mock())
-
-        // then
-        assertThat(viewModel.urlPicto1).isEqualTo(qualityPictogram.imageUrl)
-        assertThat(viewModel.urlPicto1).isNotEqualTo(notQualityPictogram.imageUrl)
-        assertThat(viewModel.urlPicto2).isEqualTo("")
-        assertThat(viewModel.urlPicto3).isEqualTo("")
-    }
-
-    @Test
-    fun should_fill_url_if_has_2picto_quantity() {
-        // given
-        val qualityPictogram = Product.Pictogram(
-            10946,
-            6,
-            "Qualité",
-            "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",
-            1,
-            "100% Lait Français",
-        )
-        val qualityPictogram2 = Product.Pictogram(
-            10946,
-            6,
-            "Qualité",
-            "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/abcde.png",
-            1,
-            "100% Lait Français",
-        )
-
-        val notQualityPictogram = Product.Pictogram(
-            11377,
-            26,
-            "Capacité",
-            "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",
-            1,
-            "",
-        )
-        val productWithPictoQuality = product.copy(
-            pictograms = listOf(
-                qualityPictogram,
-                notQualityPictogram,
-                qualityPictogram2,
-            ),
-        )
-        val productCellModelWithQuality: CellProductModel = productWithPictoQuality.toCellModel(
-            locale = Locale.FRANCE,
-            resources = AndroidResources(RuntimeEnvironment.application),
-        )
-
-        viewModel = ProductItemViewModel(
-            cellModel = productCellModelWithQuality,
-            resources = resources,
-            listener = listener,
-        )
-
-        // when
-
-        // then
-        assertThat(viewModel.urlPicto1).isEqualTo(qualityPictogram.imageUrl)
-        assertThat(viewModel.urlPicto2).isEqualTo("")
-        assertThat(viewModel.urlPicto3).isEqualTo("")
     }
 
     @Test
@@ -285,80 +216,19 @@ class FavouriteProductsItemViewModelTest {
             resources = AndroidResources(RuntimeEnvironment.application),
         )
 
-        viewModel = ProductItemViewModel(
+        val uiState = ProductItemViewModel(
             cellModel = productCellModelWithQuality,
             resources = resources,
             listener = listener,
+        ).cellModel.toCellProductUiState(
+            cartRendering = CellProductCartRendering.SHELF,
+            shoppingListAllowed = true,
         )
 
         // when
 
         // then
-        assertThat(viewModel.urlPicto1).isEqualTo(qualityPictogram.imageUrl)
-        assertThat(viewModel.urlPicto2).isEqualTo("")
-        assertThat(viewModel.urlPicto3).isEqualTo("")
-    }
-
-    @Test
-    fun should_fill_url_if_has_4picto_quantity() {
-        // given
-        val qualityPictogram = Product.Pictogram(
-            10946,
-            6,
-            "Qualité",
-            "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",
-            1,
-            "100% Lait Français",
-        )
-        val qualityPictogram2 = Product.Pictogram(
-            10946,
-            6,
-            "Qualité",
-            "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/abcde.png",
-            1,
-            "100% Lait Français",
-        )
-        val qualityPictogram3 = Product.Pictogram(
-            10946,
-            6,
-            "Qualité",
-            "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/12345.png",
-            1,
-            "100% Lait Français",
-        )
-
-        val notQualityPictogram = Product.Pictogram(
-            11377,
-            26,
-            "Capacité",
-            "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",
-            1,
-            "",
-        )
-        val productWithPictoQuality = product.copy(
-            pictograms = listOf(
-                qualityPictogram,
-                notQualityPictogram,
-                qualityPictogram2,
-                qualityPictogram3,
-            ),
-        )
-        val productCellModelWithQuality: CellProductModel = productWithPictoQuality.toCellModel(
-            locale = Locale.FRANCE,
-            resources = AndroidResources(RuntimeEnvironment.application),
-        )
-
-        viewModel = ProductItemViewModel(
-            cellModel = productCellModelWithQuality,
-            resources = resources,
-            listener = listener,
-        )
-
-        // when
-
-        // then
-        assertThat(viewModel.urlPicto1).isEqualTo(qualityPictogram.imageUrl)
-        assertThat(viewModel.urlPicto2).isEqualTo("")
-        assertThat(viewModel.urlPicto3).isEqualTo("")
+        assertThat(uiState.pictoUrl1).isEqualTo(qualityPictogram.imageUrl)
+        assertThat(uiState.pictoUrl2).isEqualTo(notQualityPictogram.imageUrl)
     }
 }

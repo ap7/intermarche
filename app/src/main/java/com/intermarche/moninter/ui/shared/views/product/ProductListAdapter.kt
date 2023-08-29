@@ -18,7 +18,6 @@ import com.intermarche.moninter.databinding.ContributionTileBlocLayoutBinding
 import com.intermarche.moninter.databinding.DiptyqueV2LayoutBinding
 import com.intermarche.moninter.databinding.EndcapBlocLayoutBinding
 import com.intermarche.moninter.databinding.MarroniersLayoutBinding
-import com.intermarche.moninter.databinding.ProductListItemOldBinding
 import com.intermarche.moninter.databinding.WineProposalBlocLayoutBinding
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.product.Product
@@ -31,7 +30,6 @@ import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
-import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV2ViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.MarronniersViewModel
@@ -185,15 +183,18 @@ class ProductListAdapter(
                     holder.bind(productNotFoundViewModel)
                 }
             }
+
             is LuckyCartViewHolder -> {
                 holder.bind(luckyCartBanner)
             }
+
             is ComposeCellProductViewHolder -> {
                 val model = getItem(position)
                 if (model is CellProductModel) {
                     holder.bind(productModel = model, isUserConnected)
                 }
             }
+
             is GenericAutobindedViewHolder -> {
                 val item = getItem(position)
                 if (item is CellProductModel) {
@@ -217,7 +218,7 @@ class ProductListAdapter(
                                 listener.invoke(CellProductActions.ADD_CART_QUANTITY, model)
                             }
 
-                            override fun onAddToFavouriteListClick(product: Product) {
+                            override fun onAddToShoppingListClick(product: Product) {
                                 listener.invoke(CellProductActions.SHOPPING_LIST, item)
                             }
 
@@ -225,7 +226,7 @@ class ProductListAdapter(
                                 listener.invoke(CellProductActions.ALTERNATIVES, item)
                             }
 
-                            override fun onShowDetails(productItemViewModel: ProductItemViewModel) {
+                            override fun onShowDetails(product: Product) {
                                 listener.invoke(CellProductActions.PRODUCT, item)
                             }
                         },
@@ -236,15 +237,18 @@ class ProductListAdapter(
                     }
                 }
             }
+
             is DisplayViewHolder -> {
                 holder.bind(displayFormat)
             }
+
             is ErrorHolder -> {
                 val errorModel = getItem(position)
                 if (errorModel is ErrorListItem) {
                     holder.setErrorMessage(message = errorModel.errorString)
                 }
             }
+
             else -> Unit
         }
     }
@@ -271,25 +275,16 @@ class ProductListAdapter(
                     )
                 } ?: createErrorHolder(inflater = inflater, parent = parent)
             }
+
             ViewType.PRODUCT.ordinal -> {
-                if (CellProductRenderChooser.isProductCellRedesignEnabled) {
-                    ComposeCellProductViewHolder(
-                        inflater.inflate(
-                            R.layout.compose_view_container,
-                            parent,
-                            false,
-                        ),
-                        listener,
-                    )
-                } else {
-                    GenericAutobindedViewHolder(
-                        ProductListItemOldBinding.inflate(
-                            inflater,
-                            parent,
-                            false,
-                        ),
-                    )
-                }
+                ComposeCellProductViewHolder(
+                    inflater.inflate(
+                        R.layout.compose_view_container,
+                        parent,
+                        false,
+                    ),
+                    listener,
+                )
             }
             ViewType.DIPTYQUEV2.ordinal -> {
                 GenericAutobindedViewHolder(
@@ -310,6 +305,7 @@ class ProductListAdapter(
                     ),
                 )
             }
+
             ViewType.DISPLAY.ordinal -> {
                 displayFormat?.let {
                     DisplayViewHolder(
@@ -327,6 +323,7 @@ class ProductListAdapter(
                     )
                 } ?: createErrorHolder(inflater = inflater, parent = parent)
             }
+
             ViewType.LOADER.ordinal -> {
                 LoadingHolder(
                     inflater.inflate(
@@ -336,11 +333,13 @@ class ProductListAdapter(
                     ),
                 )
             }
+
             ViewType.MARRONNIERS.ordinal -> {
                 GenericAutobindedViewHolder(
                     MarroniersLayoutBinding.inflate(inflater, parent, false),
                 )
             }
+
             ViewType.SEARCH_ERROR_MESSAGE.ordinal -> {
                 ProductNotFoundViewHolder(
                     inflater.inflate(
@@ -350,21 +349,25 @@ class ProductListAdapter(
                     ),
                 )
             }
+
             ViewType.END_CAP_PRODUCT.ordinal -> {
                 GenericAutobindedViewHolder(
                     EndcapBlocLayoutBinding.inflate(inflater, parent, false),
                 )
             }
+
             ViewType.CONTRIBUTION_TILE.ordinal -> {
                 GenericAutobindedViewHolder(
                     ContributionTileBlocLayoutBinding.inflate(inflater, parent, false),
                 )
             }
+
             ViewType.MATCHA_WINE_PROPOSAL.ordinal -> {
                 GenericAutobindedViewHolder(
                     WineProposalBlocLayoutBinding.inflate(inflater, parent, false),
                 )
             }
+
             else -> {
                 createErrorHolder(inflater = inflater, parent = parent)
             }

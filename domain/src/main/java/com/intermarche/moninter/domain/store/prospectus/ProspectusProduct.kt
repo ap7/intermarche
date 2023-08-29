@@ -35,7 +35,6 @@ data class ProspectusProduct(
     val zoomImageUrl: String?,
     val mentions: String? = null,
     val advantage: Benefit? = null,
-    val benefitUiLegacy: BenefitUiFlutterLegacy? = null,
     val benefitUi: BenefitUiFulter? = null,
     val stock: Int? = null,
     val addToCartRules: AddToCartRules? = null,

@@ -13,7 +13,6 @@ import com.intermarche.moninter.domain.retailmedia.SliderRetailMediaAdFormat
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
-import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
@@ -75,10 +74,10 @@ abstract class SliderProductsRetailMedia(
                                 )
                             }
 
-                            override fun onAddToFavouriteListClick(
+                            override fun onAddToShoppingListClick(
                                 product: Product,
                             ) {
-                                productListener?.onAddToFavouriteListClick(
+                                productListener?.onAddToShoppingListClick(
                                     product = product,
                                 )
                             }
@@ -88,20 +87,16 @@ abstract class SliderProductsRetailMedia(
                             }
 
                             override fun onShowDetails(
-                                productItemViewModel: ProductItemViewModel,
+                                product: Product,
                             ) {
                                 productListener?.onShowDetails(
-                                    productItemViewModel,
+                                    product,
                                 )
                             }
                         },
                         isUserConnected = pair.second,
                         isInSlider = true,
-                        layout = if (CellProductRenderChooser.isProductCellRedesignEnabled) {
-                            R.layout.compose_view_quadriptique_cell_product_binded
-                        } else {
-                            R.layout.quadriptique_list_item
-                        },
+                        layout = R.layout.compose_view_quadriptique_cell_product_binded,
                     )
                 }
             }

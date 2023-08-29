@@ -93,32 +93,8 @@ val benefitAcDevice = LoyaltyCardBenefit(
 )
 
 @Composable
-@Preview
-fun PresentBenefits() {
-    MonInterTheme {
-        Column(
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-            modifier = Modifier.padding(16.dp),
-        ) {
-            listOf(
-                benefitLvPct,
-                benefitLvDevise,
-                benefitLvUnite,
-                benefitRIPct,
-                benefitRiDevise,
-                benefitNow,
-                benefitAcPct,
-                benefitAcDevice,
-            ).forEach {
-                BenefitCardOld(it)
-            }
-        }
-    }
-}
-
-@Composable
 @Preview(name = "Fragmented")
-private fun PresentBenefitsV2Fragmented() {
+fun PresentBenefitsFragmented() {
     MonInterTheme {
         Column(
             verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -142,7 +118,7 @@ private fun PresentBenefitsV2Fragmented() {
 
 @Composable
 @Preview(name = "Compact")
-private fun PresentBenefitsV2Compact() {
+fun PresentBenefitsCompact() {
     MonInterTheme {
         Column(
             verticalArrangement = Arrangement.spacedBy(16.dp),

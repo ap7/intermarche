@@ -10,7 +10,6 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.gson.Gson
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
-import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.databinding.FlutterProspectusActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
@@ -36,7 +35,6 @@ import com.intermarche.moninter.flutter.FlutterConfig.SCREEN_NAME_ARG
 import com.intermarche.moninter.flutter.FlutterConfig.SET_DATA_METHOD
 import com.intermarche.moninter.flutter.FlutterConfig.TAG_SCREEN_METHOD
 import com.intermarche.moninter.flutter.FlutterConfig.UP_DATE_LIST
-import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.addToShoppingCartList
@@ -45,7 +43,6 @@ import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROSPECTUS
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
-import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModelFactory
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
@@ -53,12 +50,10 @@ import com.intermarche.moninter.ui.search.scanResult.ProductQuickViewFragment
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.shared.views.benefit.toFlutter
-import com.intermarche.moninter.ui.shared.views.benefit.toFlutterLegacy
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.shared.views.product.filter.showFilterFragment
 import com.intermarche.moninter.utils.cacheFlutterEngine
-import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.getFlutterEngine
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -143,21 +138,7 @@ class FlutterProspectusActivity :
                             products.add(
                                 product.copy(
                                     advantage = null,
-                                    benefitUiLegacy =
-                                    if (!CellProductRenderChooser.isProductCellRedesignEnabled) {
-                                        advantage?.toFlutterLegacy(
-                                            AndroidResources(this@FlutterProspectusActivity),
-                                            countryLocale,
-                                            currency,
-                                        )
-                                    } else {
-                                        null
-                                    },
-                                    benefitUi = if (CellProductRenderChooser.isProductCellRedesignEnabled) {
-                                        advantage?.toFlutter()
-                                    } else {
-                                        null
-                                    },
+                                    benefitUi = advantage?.toFlutter(),
                                 ),
                             )
                         }
@@ -196,20 +177,8 @@ class FlutterProspectusActivity :
                         products.add(
                             product.copy(
                                 advantage = null,
-                                benefitUiLegacy = if (!CellProductRenderChooser.isProductCellRedesignEnabled) {
-                                    advantage?.toFlutterLegacy(
-                                        AndroidResources(this@FlutterProspectusActivity),
-                                        countryLocale,
-                                        currency,
-                                    )
-                                } else {
-                                    null
-                                },
-                                benefitUi = if (CellProductRenderChooser.isProductCellRedesignEnabled) {
-                                    advantage?.toFlutter()
-                                } else {
-                                    null
-                                },
+                                benefitUi =
+                                advantage?.toFlutter(),
                             ),
                         )
                     }
@@ -268,12 +237,14 @@ class FlutterProspectusActivity :
                             }
                         }
                     }
+
                     CLICK_ZOOM_METHOD -> {
                         call.argument<Number>(ARGUMENT_ZOOMID)?.let {
                             tagManager.tagProspectusZoom()
                             showQuickView(it.toLong())
                         }
                     }
+
                     ADD_TO_SHOPPING_LIST -> {
                         call.argument<String>(ARGUMENT_EAN13)?.let {
                             viewModel.getProductByEan(it)?.let {
@@ -281,9 +252,11 @@ class FlutterProspectusActivity :
                             }
                         }
                     }
+
                     CLOSE_METHOD -> {
                         onBackPressed()
                     }
+
                     CLICK_FILTER_METHOD -> {
                         showFilterFragment(
                             filterUseCase = viewModel.prospectusProductsUseCase,

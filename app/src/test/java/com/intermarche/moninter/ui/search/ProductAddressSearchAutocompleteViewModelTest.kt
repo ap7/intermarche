@@ -32,6 +32,8 @@ import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.once
 import io.reactivex.Observable
 import io.reactivex.Single
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.TestScope
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -65,6 +67,9 @@ class ProductAddressSearchAutocompleteViewModelTest {
     @Mock
     lateinit var localProductCategoryRepository: LocalProductCategoryRepository
 
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val testScope: TestScope = TestScope()
+
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
@@ -80,6 +85,7 @@ class ProductAddressSearchAutocompleteViewModelTest {
             shoppingCart,
             mock(),
             tagManager = mock(),
+            scope = testScope,
         )
         given(suggestionsConfigRepository.getSuggestionConfig()).willReturn(
             Observable.just(listOf()),

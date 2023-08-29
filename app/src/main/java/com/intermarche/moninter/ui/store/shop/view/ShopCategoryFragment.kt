@@ -26,7 +26,6 @@ import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.ui.productList.ShopWineConfig
 import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.shared.retailmedia.MarronniersViewModel
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.AdsPlacementProvider
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_BANNER_SHOP
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_REPEAT_AFTER
@@ -111,7 +110,7 @@ class ShopCategoryFragment :
                 )
             }
 
-            override fun onAddToFavouriteListClick(
+            override fun onAddToShoppingListClick(
                 product: Product,
             ) {
                 this@ShopCategoryFragment.onAddToFavouriteListClick(product)
@@ -122,9 +121,8 @@ class ShopCategoryFragment :
             }
 
             override fun onShowDetails(
-                productItemViewModel: ProductItemViewModel,
+                product: Product,
             ) {
-                val product = productItemViewModel.cellModel.product
                 activity?.goTo(
                     ProductDetailsActivity.createIntent(
                         context = requireContext(),
@@ -132,7 +130,7 @@ class ShopCategoryFragment :
                         from = null,
                     ),
                 )
-                marronniersViewModel?.resolveProductPosition(productItemViewModel)?.let {
+                marronniersViewModel?.resolveProductPosition(product = product)?.let {
                     tagManager.tagEcommerceMarronniersProductSelection(product, it)
                 }
             }

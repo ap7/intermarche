@@ -37,17 +37,9 @@
         </com.google.android.material.appbar.AppBarLayout>
 
 
-        <include
-            layout="@layout/product_list_item_old"
-            model="@{model.toReplaceItemViewModel}"
-            visible="@{!model.isProductCellRedesignEnabled}"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-
         <androidx.compose.ui.platform.ComposeView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            visible="@{model.isProductCellRedesignEnabled}"
             bindCell="@{model.toReplaceItemViewModel}" />
         <!-- TODO style -->
         <TextView

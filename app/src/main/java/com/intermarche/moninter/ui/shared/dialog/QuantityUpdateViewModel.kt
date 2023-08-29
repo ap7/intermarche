@@ -28,7 +28,7 @@ open class QuantityUpdateViewModel(
         return quantityUpdateUseCase.willITMProductCountExceed(product)
     }
 
-    fun getShoppingCartItemQuantity(product: Product, offerId: String? = null): Int? {
-        return quantityUpdateUseCase.getShoppingCartItemQuantity(product, offerId)
+    fun getShoppingCartItemQuantity(product: Product, offerId: String? = null): Int {
+        return quantityUpdateUseCase.getShoppingCartItemQuantity(product, offerId) ?: 0
     }
 }

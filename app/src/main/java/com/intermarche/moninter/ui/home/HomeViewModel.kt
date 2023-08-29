@@ -102,7 +102,6 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.SearchType
 import com.intermarche.moninter.ui.shared.logic.observeSearchType
 import com.intermarche.moninter.ui.shared.retailmedia.RetailFormatInteractionListener
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.AdsPlacementProvider
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.HomePlacement
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.QUADRIPTIQUE_HOME_POSITION
@@ -1098,7 +1097,7 @@ class HomeViewModel(
         onAddToShoppingCart.value = Triple(model, true, auctionId)
     }
 
-    override fun onAddToFavouriteListClick(product: Product) {
+    override fun onAddToShoppingListClick(product: Product) {
         onAddToShoppingList.value = product
     }
 
@@ -1107,9 +1106,9 @@ class HomeViewModel(
     }
 
     override fun onShowDetails(
-        productItemViewModel: ProductItemViewModel,
+        product: Product,
     ) {
-        onShowProductDetails.value = productItemViewModel.cellModel.product
+        onShowProductDetails.value = product
     }
 }
 

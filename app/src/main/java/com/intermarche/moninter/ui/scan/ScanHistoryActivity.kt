@@ -83,7 +83,6 @@ class ScanHistoryActivity :
                             universeName = null,
                             shelfName = null,
                             familyName = null,
-                            quantityTextInitial = "",
                         ),
                     )
                 }

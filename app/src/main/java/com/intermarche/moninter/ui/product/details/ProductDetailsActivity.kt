@@ -1,14 +1,10 @@
 package com.intermarche.moninter.ui.product.details
 
-import android.app.Activity
-import android.app.ActivityOptions
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
-import android.view.View.VISIBLE
-import android.view.ViewGroup
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
@@ -30,7 +26,6 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.into
 import javax.inject.Inject
 
 class ProductDetailsActivity :
@@ -53,7 +48,6 @@ class ProductDetailsActivity :
         private const val EXTRA_UNIVERSE_NAME = "universe_name"
         private const val EXTRA_SHELF_NAME = "shelf_name"
         private const val EXTRA_FAMILY_NAME = "family_name"
-        private const val QUANTITY_IN_CART_NAME = "quantity_in_cart_name"
         private const val CUSTOM_OFFER = "custom_offer"
 
         fun createIntent(
@@ -63,7 +57,6 @@ class ProductDetailsActivity :
             universeName: String? = null,
             shelfName: String? = null,
             familyName: String? = null,
-            quantityTextInitial: String = "",
             customOffer: CustomOffer? = null,
         ): Intent =
             context.intentFor<ProductDetailsActivity>()
@@ -74,7 +67,6 @@ class ProductDetailsActivity :
                     if (shelfName != null) putExtra(EXTRA_SHELF_NAME, shelfName)
                     if (familyName != null) putExtra(EXTRA_FAMILY_NAME, familyName)
                     if (customOffer != null) putExtra(CUSTOM_OFFER, customOffer)
-                    putExtra(QUANTITY_IN_CART_NAME, quantityTextInitial)
                 }
 
         fun createIntent(context: Context, productDetails: ProductDetails): Intent =
@@ -82,58 +74,6 @@ class ProductDetailsActivity :
                 .putExtra(EXTRA_PRODUCTDETAILS, productDetails)
                 .putExtra(EXTRA_PRODUCT, productDetails.product)
                 .putExtra(OPENED_FROM, FROM_SCAN_DEEPLINK)
-
-        // TODO: investigate passing image in the bundle may cause the TransactionTooLargeException
-        fun makeTransitionAnimations(activity: Activity, viewGroup: ViewGroup): ActivityOptions {
-            val ids = listOf(
-                R.id.search_result_cell_description,
-                R.id.search_result_cell_image,
-                R.id.search_result_cell_volume,
-                R.id.cart_item_product_quality_picto,
-                R.id.search_result_cell_conditioning,
-                R.id.tag_unavailable_status_text,
-                R.id.search_result_cell_price,
-                R.id.search_result_cell_origin_price,
-                R.id.search_result_cell_volume_price,
-                R.id.search_result_cell_quantity,
-                R.id.search_result_cell_cart_button,
-            )
-
-            return activity.run {
-                val views = ArrayList<View?>()
-                views.addAll(
-                    ids.map {
-                        try {
-                            viewGroup.findViewById<View>(it)
-                        } catch (e: Exception) {
-                            null
-                        }
-                    },
-                )
-                views.add(
-                    try {
-                        findViewById<View>(R.id.toolbar)
-                    } catch (e: Exception) {
-                        null
-                    },
-                )
-
-                val transitions = views.mapNotNull { view ->
-                    if (view != null && view.transitionName != null &&
-                        view.visibility == VISIBLE
-                    ) {
-                        view into view.transitionName
-                    } else {
-                        null
-                    }
-                }
-
-                ActivityOptions.makeSceneTransitionAnimation(
-                    this,
-                    *transitions.toTypedArray(),
-                )
-            }
-        }
     }
 
     @Inject
@@ -194,8 +134,6 @@ class ProductDetailsActivity :
                 productDetails,
                 tagManager,
                 tagContext,
-                intent.getStringExtra(QUANTITY_IN_CART_NAME)
-                    ?: "",
                 openedFrom = openedFrom,
                 customOffer = customOffer,
             )

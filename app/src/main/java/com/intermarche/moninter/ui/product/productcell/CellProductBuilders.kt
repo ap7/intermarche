@@ -6,7 +6,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.core.currency
@@ -48,8 +47,6 @@ fun CellProduct(
     listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf(),
     cartRendering: CellProductCartRendering = CellProductCartRendering.SHELF,
     customOffer: Boolean = false,
-    quantityLabel: String? = null,
-    quantity: Int? = null,
     isAddToCartEnabled: Boolean = true,
     showProspectusMention: Boolean = false,
     cellProductModifier: Modifier = Modifier
@@ -67,17 +64,12 @@ fun CellProduct(
             )
         }
         overflowActions.addAll(listActionsOverflow)
-        val state = cellModel.product.toCellProductUiState(
+        val state = cellModel.toCellProductUiState(
             cartRendering = cartRendering,
-            quantityLabel = quantityLabel ?: cellModel.quantityLabel,
-            quantity = quantity ?: cellModel.quantity,
-            shoppingListAllowed = shoppingListAllowed,
-            strikeThroughPrice = cellModel.priceOrigin?.toString(),
-            price = cellModel.price.toString(),
             customOffer = customOffer,
-            highlightBenefit = cellModel.highlightBenefit,
             isAddToCartEnabled = isAddToCartEnabled,
             showProspectusMention = showProspectusMention,
+            shoppingListAllowed = shoppingListAllowed,
         )
         if (cartRendering == CellProductCartRendering.SLIDER ||
             cartRendering == QUADRIPTIQUE_SLIDER
@@ -91,9 +83,7 @@ fun CellProduct(
             CellProduct(
                 modifier = cellProductModifier,
                 state = state,
-                listener = { action, _ -> listener(action, cellModel) },
-                listActionsOverflow = overflowActions,
-            )
+            ) { action, _ -> listener(action, cellModel) }
         }
     }
 }
@@ -225,9 +215,6 @@ fun ProductItemViewCompose(
     productItemViewModel: ProductItemViewModel,
     cellProductCartRendering: CellProductCartRendering? = null,
 ) {
-    val quantityLabelState = productItemViewModel.quantityLabelState.collectAsStateWithLifecycle()
-    val quantityInCartState = productItemViewModel.quantityInCartState.collectAsStateWithLifecycle()
-
     val cellRendering = cellProductCartRendering
         ?: if (!productItemViewModel.showSimilarProducts) {
             CellProductCartRendering.ALTERNATIVES_PREVIEW
@@ -238,26 +225,30 @@ fun ProductItemViewCompose(
         }
     CellProduct(
         cellModel = productItemViewModel.cellModel,
-        quantityLabel = quantityLabelState.value,
-        quantity = quantityInCartState.value,
         shoppingListAllowed = productItemViewModel.isUserConnected,
         cartRendering = cellRendering,
         listener = { cellProductActions, cellProductModel ->
             when (cellProductActions) {
                 CellProductActions.PRODUCT ->
                     productItemViewModel.listener?.onShowDetails(
-                        productItemViewModel,
+                        productItemViewModel.cellModel.product,
                     )
+
                 CellProductActions.SHOPPING_LIST ->
                     productItemViewModel.onAddToShoppingListCLick()
+
                 CellProductActions.ADD_CART ->
                     productItemViewModel.onShoppingCartClick()
+
                 CellProductActions.ADD_CART_QUANTITY ->
                     productItemViewModel.onShoppingCartQuantityClick()
+
                 CellProductActions.ALTERNATIVES ->
                     productItemViewModel.onRecommendationClick()
+
                 DELETE -> {
                 }
+
                 COMMENT -> {
                 }
             }
@@ -276,7 +267,6 @@ fun CellProduct(
         modifier = modifier,
         state = viewModel.state,
         listener = viewModel.listener,
-        listActionsOverflow = viewModel.overflowActions,
     )
 }
 
@@ -290,5 +280,26 @@ fun CellProductSlider(
         listener = viewModel.listener,
         modifier = modifier,
         isCartScope = true,
+    )
+}
+
+fun CellProductModel.toCellProductUiState(
+    cartRendering: CellProductCartRendering,
+    showProspectusMention: Boolean = false,
+    shoppingListAllowed: Boolean,
+    customOffer: Boolean = false,
+    isAddToCartEnabled: Boolean = true,
+): CellProductUiState {
+    return this.product.toCellProductUiState(
+        cartRendering = cartRendering,
+        quantityLabel = this.quantityLabel,
+        quantity = this.quantity,
+        shoppingListAllowed = shoppingListAllowed,
+        strikeThroughPrice = this.priceOrigin?.toString(),
+        price = this.price.toString(),
+        customOffer = customOffer,
+        highlightBenefit = this.highlightBenefit,
+        isAddToCartEnabled = isAddToCartEnabled,
+        showProspectusMention = showProspectusMention,
     )
 }

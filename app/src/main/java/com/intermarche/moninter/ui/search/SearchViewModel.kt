@@ -209,6 +209,7 @@ class SearchViewModel(
             null
         }
     }
+
     init {
         cartsStateUseCase.cartsState.map { it.toUiModel() }.onEach { model ->
             _cartSummaryState.update { model }

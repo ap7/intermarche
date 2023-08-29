@@ -4,7 +4,8 @@ import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
-class TutorialViewModel(
+@Suppress("DataClassContainsFunctions")
+data class TutorialViewModel(
     val titleRes: Int,
     val messageRes: Int,
     private val onDismissListener: () -> Unit,

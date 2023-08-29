@@ -37,7 +37,6 @@ import com.intermarche.moninter.ui.home.v3.HomeVisualShop
 import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering
-import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 
 @Suppress("LongMethod")
@@ -95,19 +94,11 @@ fun HomePromotionSliderComposable(
                         CompositionLocalProvider(
                             LocalOverscrollConfiguration provides null,
                         ) {
-                            if (CellProductRenderChooser.isProductCellRedesignEnabled) {
-                                HomePromotionProductListSlider(
-                                    shopsState,
-                                    onHomeShopRedirection,
-                                    listenerCellProduct,
-                                )
-                            } else {
-                                HomePromotionProductListSliderLegacy(
-                                    shopsState,
-                                    onHomeShopRedirection,
-                                    listenerCellProduct,
-                                )
-                            }
+                            HomePromotionProductListSlider(
+                                shopsState,
+                                onHomeShopRedirection,
+                                listenerCellProduct,
+                            )
                         }
                     } else {
                         HomePromotionEmptyState(

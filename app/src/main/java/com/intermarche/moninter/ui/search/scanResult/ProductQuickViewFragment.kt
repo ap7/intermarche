@@ -40,7 +40,6 @@ import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.handleSearchType
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROSPECTUS
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
-import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
@@ -138,11 +137,7 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
         binding =
             DataBindingUtil.inflate(
                 inflater,
-                if (CellProductRenderChooser.isProductCellRedesignEnabled) {
-                    R.layout.product_quick_vew_new_layout
-                } else {
-                    R.layout.product_quick_view_layout
-                },
+                R.layout.product_quick_view_layout,
                 container,
                 false,
             )
@@ -232,6 +227,7 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                                     baseActivity.displayUpAsBack(true)
                                 }
                             }
+
                             STATE_DRAGGING -> {
                                 (activity as? SearchBarCodeScannerActivity)?.onBottomSheetStatusChanged(
                                     newState,
@@ -258,8 +254,10 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
     @Composable
     private fun drawToolbarContentCompose() {
         MonInterTheme {
-            val searchState = shoppingCartToolbarViewModel.searchUiStateFlow.collectAsStateWithLifecycle()
-            val cartUiState = shoppingCartToolbarViewModel.cartSummaryUiState.collectAsStateWithLifecycle()
+            val searchState =
+                shoppingCartToolbarViewModel.searchUiStateFlow.collectAsStateWithLifecycle()
+            val cartUiState =
+                shoppingCartToolbarViewModel.cartSummaryUiState.collectAsStateWithLifecycle()
             ProductQuickViewTopAppbarContent(
                 modifier = Modifier.fillMaxSize(),
                 title = viewModel.brand.orEmpty(),

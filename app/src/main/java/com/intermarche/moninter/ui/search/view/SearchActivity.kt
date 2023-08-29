@@ -5,8 +5,16 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Parcelable
 import android.view.View
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInteropFilter
+import androidx.compose.ui.viewinterop.AndroidViewBinding
+import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -45,10 +53,10 @@ import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFra
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
-import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FAVOURITE
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SEARCH
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
+import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
@@ -77,6 +85,7 @@ import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.clickhandler.handleLuckyCartClick
 import com.intermarche.moninter.ui.utils.clickhandler.onGallerieSelected
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
@@ -95,6 +104,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -173,6 +183,40 @@ class SearchActivity :
     /*     Life cycle    */
     /* ***************** */
 
+    private val defaultProductCellListener: (CellProductActions, CellProductModel) -> Unit =
+        { cellProductActions, cellProductModel ->
+            val listener = getProductCellListener()
+            when (cellProductActions) {
+                CellProductActions.PRODUCT -> {
+                    listener.onShowDetails(cellProductModel.product)
+                }
+
+                CellProductActions.SHOPPING_LIST -> {
+                    listener.onAddToShoppingListClick(product = cellProductModel.product)
+                }
+
+                CellProductActions.ADD_CART -> {
+                    listener.onShoppingCartClick(cellProductModel, null)
+                }
+
+                CellProductActions.ADD_CART_QUANTITY -> {
+                    listener.onShoppingCartQuantityClick(cellProductModel, null)
+                }
+
+                CellProductActions.ALTERNATIVES -> {
+                    listener.onRecommendationClick(cellProductModel.product)
+                }
+
+                CellProductActions.DELETE -> {
+                    // Nothing to Do
+                }
+
+                CellProductActions.COMMENT -> {
+                    // Nothing to Do
+                }
+            }
+        }
+
     @Suppress("LongMethod")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -206,7 +250,6 @@ class SearchActivity :
                 viewModel.onFiltersFabExpanded(dy <= 0)
             }
         })
-
         searchViewManager = SearchViewManager(
             rootView = rootView,
             callbacks = this,
@@ -220,50 +263,11 @@ class SearchActivity :
                 )
             },
             lifecycle = lifecycle,
-        ) { cellProductActions, cellProductModel ->
-            when (cellProductActions) {
-                CellProductActions.PRODUCT -> {
-                    goTo(
-                        ProductDetailsActivity.createIntent(
-                            this,
-                            cellProductModel.product,
-                            null,
-                        ),
-                    )
-                }
+            listener = defaultProductCellListener,
+        )
 
-                CellProductActions.SHOPPING_LIST -> {
-                    addToShoppingCartList(
-                        product = cellProductModel.product,
-                    )
-                }
-
-                CellProductActions.ADD_CART -> {
-                    onShoppingCartClick(cellProductModel, null)
-                }
-
-                CellProductActions.ADD_CART_QUANTITY -> onShoppingCartQuantityClick(
-                    cellProductModel,
-                    null,
-                )
-
-                CellProductActions.ALTERNATIVES -> onRecommendationClick(
-                    cellProductModel.product,
-                )
-
-                CellProductActions.DELETE -> {
-                    // Nothing to Do
-                }
-
-                CellProductActions.COMMENT -> {
-                    // Nothing to Do
-                }
-            }
-        }
-
-        autocompleteViewModel = getViewModel { autocompleteViewModelFactory.supply() }
-        autocompleteViewModel.productCellListener = getProductCellListener()
-
+        autocompleteViewModel =
+            getViewModel { autocompleteViewModelFactory.supply(scope = lifecycleScope) }
         bindings.autocomplete = autocompleteViewModel
         bindings.model = viewModel
         bindings.homeGalleriesViewModel = viewModel.galleries
@@ -310,6 +314,20 @@ class SearchActivity :
         if (intent.hasExtra(ARG_START_SCAN)) {
             goTo(SearchBarCodeScannerActivity.createIntent(this), REQUEST_CODE_BARCODE_SCAN)
             isCommingFromHome = true
+        }
+        bindings.searchCompletionLayout.setContent {
+            val suggestions =
+                autocompleteViewModel.suggestions.collectAsStateWithLifecycle()
+            val autocompleteViewModels = suggestions.value.orEmpty()
+            MonInterTheme {
+                AutoCompleteSuggestionSearch(
+                    suggestions = autocompleteViewModels,
+                    productCellListener = defaultProductCellListener,
+                    hideKeyBoard = {
+                        this.hideKeyBoard()
+                    },
+                )
+            }
         }
         autocompleteViewModel.onClickLastQueryBehaviorSubject.observe(
             this,
@@ -444,7 +462,7 @@ class SearchActivity :
                 )
             }
 
-            override fun onAddToFavouriteListClick(product: Product) {
+            override fun onAddToShoppingListClick(product: Product) {
                 addToShoppingCartList(product = product)
             }
 
@@ -459,26 +477,26 @@ class SearchActivity :
             }
 
             override fun onShowDetails(
-                productItemViewModel: ProductItemViewModel,
+                product: Product,
             ) {
                 tagManager.tagEvent(
                     getString(R.string.interaction_search_product_product_item),
-                    productItemViewModel.cellModel.product.idProduit,
+                    product.idProduit,
                 )
 
                 tagManager.sendSelectedProductSearchAutoCompleteECom(
-                    product = productItemViewModel.cellModel.product,
+                    product = product,
                     searchProductData = SearchProductData(
                         autocompleteViewModel.getCurrentKeyword(),
-                        autocompleteViewModel.getProductPosition(productItemViewModel.cellModel.product),
+                        autocompleteViewModel.getProductPosition(product),
                     ),
                 )
 
                 startActivity(
                     ProductDetailsActivity.createIntent(
                         this@SearchActivity,
-                        productItemViewModel.cellModel.product,
-                        FROM_FAVOURITE,
+                        product,
+                        FROM_SEARCH,
                     ),
                 )
             }
@@ -661,7 +679,7 @@ class SearchActivity :
                 )
             }
 
-            override fun onAddToFavouriteListClick(
+            override fun onAddToShoppingListClick(
                 product: Product,
             ) {
                 this@SearchActivity.onAddToFavouriteListClick(product)
@@ -672,10 +690,10 @@ class SearchActivity :
             }
 
             override fun onShowDetails(
-                productItemViewModel: ProductItemViewModel,
+                product: Product,
             ) {
                 this@SearchActivity.onShowDetails(
-                    productItemViewModel,
+                    product = product,
                 )
             }
         }
@@ -1027,19 +1045,23 @@ class SearchActivity :
     }
 
     fun onShowDetails(
-        productItemViewModel: ProductItemViewModel,
+        product: Product,
     ) {
-        tagManager.sendProductClickECom(
-            productItemViewModel.cellModel.product,
-            productItemViewModel.cellModel.quantity,
-        )
-        startActivity(
-            ProductDetailsActivity.createIntent(
-                this,
-                productItemViewModel.cellModel.product,
-                FROM_SEARCH,
-            ),
-        )
+        lifecycleScope.launch {
+            withContext(Dispatchers.IO) {
+                tagManager.sendProductClickECom(
+                    product,
+                    viewModel.getShoppingCartItemQuantity(product, product.marketPlace?.offerId),
+                )
+            }
+            startActivity(
+                ProductDetailsActivity.createIntent(
+                    this@SearchActivity,
+                    product,
+                    FROM_SEARCH,
+                ),
+            )
+        }
     }
 
     fun onAddToFavouriteListClick(product: Product) {
@@ -1057,4 +1079,51 @@ class SearchActivity :
     override fun onDismiss() {
         setupProductListDisposables()
     }
+}
+
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+fun AutoCompleteSuggestionSearch(
+    suggestions: List<AutobindedViewModel>,
+    productCellListener: (CellProductActions, CellProductModel) -> Unit,
+    hideKeyBoard: () -> Unit,
+) {
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .pointerInteropFilter(onTouchEvent = {
+                hideKeyBoard()
+                false
+            }),
+    ) {
+        items(suggestions) {
+            when (it) {
+                is ProductItemViewModel -> {
+                    CellProduct(
+                        cellModel = it.cellModel,
+                        shoppingListAllowed = it.isAddToShoppingListVisible.value,
+                        listener = productCellListener,
+                    )
+                }
+
+                else -> {
+                    GenericAutoBindCompose(it)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun GenericAutoBindCompose(autoBindedViewModel: AutobindedViewModel) {
+    AndroidViewBinding(factory = { inflater, parent, attachToParent ->
+        DataBindingUtil.inflate(
+            inflater,
+            autoBindedViewModel.layout,
+            parent,
+            false,
+        )
+    }, update = {
+        setVariable(autoBindedViewModel.variable, autoBindedViewModel)
+    })
 }

@@ -72,22 +72,23 @@
                     layout="@layout/usual_product_list_header"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/value_40dp"
-                    android:visibility="@{(model.emptyStateViewModel == null || !model.productsViewModel.isEmpty())? View.VISIBLE : View.GONE}"
+                    android:visibility="@{(model.emptyStateViewModel == null || !model.listItems.isEmpty())? View.VISIBLE : View.GONE}"
                     app:layout_behavior="@string/appbar_scrolling_view_behavior"
                     bind:model="@{model.headerListViewModel}"
                     tools:visibility="gone" />
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/usual_products_lists"
-                    autobind="@{model.productsViewModel}"
+                    autobind="@{model.listItems}"
+                    adaptPagingUpdate="@{true}"
                     itemDecoration="@{model.itemDecoration}"
-                    visible="@{!model.isLoading || model.productsViewModel.isEmpty()}"
+                    layoutManagerType="@{model.layoutManagerType}"
+                    visible="@{!model.isLoading || model.listItems.isEmpty()}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/headerContainer"
                     android:clipChildren="false"
-                    android:transitionGroup="false"
-                    tools:listitem="@layout/product_list_item_old" />
+                    android:transitionGroup="false" />
             </RelativeLayout>
         </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 

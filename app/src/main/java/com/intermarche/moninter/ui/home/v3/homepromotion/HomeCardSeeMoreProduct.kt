@@ -2,12 +2,10 @@ package com.intermarche.moninter.ui.home.v3.homepromotion
 
 import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 
 @Composable
 fun HomeShopCardSeeMoreProduct(
@@ -17,17 +15,7 @@ fun HomeShopCardSeeMoreProduct(
     SliderSeeMoreProductBloc(
         modifier = Modifier
             .width(SHOP_CARD_WIDTH)
-            .then(
-                if (!CellProductRenderChooser.isProductCellRedesignEnabled) {
-                    Modifier.height(
-                        SHOP_CARD_HEIGHT,
-                    )
-                } else {
-                    Modifier.defaultMinSize(
-                        minHeight = SHOP_CARD_HEIGHT,
-                    )
-                },
-            ),
+            .defaultMinSize(SHOP_CARD_WIDTH),
     ) {
         onSeeMoreProductClick(shopId)
     }

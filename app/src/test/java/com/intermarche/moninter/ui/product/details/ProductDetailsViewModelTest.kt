@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
@@ -143,27 +144,25 @@ class ProductDetailsViewModelTest {
     fun should_item_be_in_cart_when_it_was_added() {
         // Given
         val viewModel = viewModel()
-        viewModel.initViewModel()
 
-        val newCart = shoppingCart(
-            items = listOf(
-                ShoppingCart.Item(
-                    product,
-                    1,
-                    product.isSubstitutable,
-                    true,
-                    comment = "",
-                ),
+        given(shoppingCart[product.getIdProduct()]).willReturn(
+            Item(
+                product,
+                1,
+                product.isSubstitutable,
+                true,
+                comment = "",
             ),
         )
 
         // When
-        mockCartObservable.onNext(newCart)
+        viewModel.initViewModel()
 
         // Then
         Shadows.shadowOf(Looper.getMainLooper()).idle()
-        assertThat(viewModel.isInCart.value).isTrue()
-        assertThat(viewModel.currentQuantity.value).isEqualTo("1")
+        assertThat(viewModel.productCellFlow.value?.quantityLabel).isEqualTo("1")
+        assertThat(viewModel.productCellFlow.value?.quantity).isEqualTo(1)
+        assertThat(viewModel.currentQuantityIncrement.value).isEqualTo(1)
     }
 
     @Test
@@ -172,7 +171,7 @@ class ProductDetailsViewModelTest {
         val viewModel = viewModel()
         val newCart = shoppingCart(
             items = listOf(
-                ShoppingCart.Item(
+                Item(
                     product.copy(idProduit = "somethingElse"),
                     1,
                     product.isSubstitutable,
@@ -184,10 +183,8 @@ class ProductDetailsViewModelTest {
 
         // When
         mockCartObservable.onNext(newCart)
-
-        // Then
-        assertThat(viewModel.isInCart.value).isFalse()
-        assertThat(viewModel.currentQuantity.value.toString().isBlank()).isTrue()
+        assertThat(viewModel.productCellFlow.value?.quantity).isEqualTo(null)
+        assertThat(viewModel.currentQuantityIncrement.value).isEqualTo(0)
     }
 
     @Test

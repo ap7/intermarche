@@ -19,7 +19,6 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
-import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -48,15 +47,9 @@ class AlternativeViewModel(
 
     val items: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
     private var incentiveBlockPosition by Delegates.notNull<Int>()
-    private val isProductCellRedesignEnabled = CellProductRenderChooser.isProductCellRedesignEnabled
 
     @LayoutRes
-    private val productCellLayout: Int =
-        if (CellProductRenderChooser.isProductCellRedesignEnabled) {
-            R.layout.compose_view_alternative_cell_product_binded
-        } else {
-            R.layout.product_list_item_old
-        }
+    private val productCellLayout: Int = R.layout.compose_view_alternative_cell_product_binded
 
     fun getAvailableLayoutManager(context: Context) =
         LinearLayoutManager(context, RecyclerView.HORIZONTAL, false)
@@ -70,20 +63,7 @@ class AlternativeViewModel(
                     parent: RecyclerView,
                     state: RecyclerView.State,
                 ) {
-                    if (!isProductCellRedesignEnabled) {
-                        with(outRect) {
-                            val space =
-                                parent.context.resources.getDimensionPixelSize(
-                                    R.dimen.labels_innit_margin,
-                                )
-                            val position = parent.getChildAdapterPosition(view)
-                            val lastPosition = (parent.adapter?.itemCount ?: 0) - 1
-                            left = if (position == 0) space else space / 2
-                            right = if (position == lastPosition) space else space / 2
-                            top = 0
-                            bottom = 0
-                        }
-                    }
+                    // Nothing to do
                 }
             },
         )
@@ -136,7 +116,10 @@ class AlternativeViewModel(
         if (showIncentiveBlock) {
             newItems.add(
                 if (alternativeProductsList.isNotEmpty()) incentiveBlockPosition else 0,
-                IncentiveBlockSmartConso(onIncentiveBlockSmartConsoClicked, tagManager = tagManager),
+                IncentiveBlockSmartConso(
+                    onIncentiveBlockSmartConsoClicked,
+                    tagManager = tagManager,
+                ),
             )
         }
         if (items.isNotEmpty()) items.clear()
@@ -145,28 +128,18 @@ class AlternativeViewModel(
     }
 
     private fun generateProductItemViewModels() = alternativeProductsList.map {
-        if (isProductCellRedesignEnabled) {
-            ProductItemViewModel(
-                cellModel = it.toCellModel(
-                    shoppingCart[it.getIdProduct()],
-                    countryLocale,
-                    resources,
-                ),
-                resources = resources,
-                listener = productListener,
-                isUserConnected = isUserConnected,
-                isInSlider = true,
-                layout = productCellLayout,
-            )
-        } else {
-            ProductItemViewModel(
-                it.toCellModel(shoppingCart[it.getIdProduct()], countryLocale, resources),
-                resources = resources,
-                listener = productListener,
-                isUserConnected = isUserConnected,
-                layout = R.layout.alternative_product_item_old,
-            )
-        }
+        ProductItemViewModel(
+            cellModel = it.toCellModel(
+                shoppingCart[it.getIdProduct()],
+                countryLocale,
+                resources,
+            ),
+            resources = resources,
+            listener = productListener,
+            isUserConnected = isUserConnected,
+            isInSlider = true,
+            layout = productCellLayout,
+        )
     }
 
     fun dispose() {

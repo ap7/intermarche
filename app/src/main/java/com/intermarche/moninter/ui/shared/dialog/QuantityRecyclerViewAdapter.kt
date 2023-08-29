@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.drawable
 import com.intermarche.moninter.R.string
-import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 import com.intermarche.moninter.ui.shared.dialog.QuantityContent.Item
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.FontProvider
@@ -34,11 +33,7 @@ class QuantityRecyclerViewAdapter(
     private var items = arrayListOf<Item>()
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        return if (CellProductRenderChooser.isProductCellRedesignEnabled) {
-            CellViewHolder(context.inflate(R.layout.search_quantity_picker_cell_new, parent))
-        } else {
-            CellViewHolder(context.inflate(R.layout.search_quantity_picker_cell, parent))
-        }
+        return CellViewHolder(context.inflate(R.layout.search_quantity_picker_cell, parent))
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {

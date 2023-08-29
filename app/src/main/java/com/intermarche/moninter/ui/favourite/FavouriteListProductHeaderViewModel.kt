@@ -18,4 +18,25 @@ class FavouriteListProductHeaderViewModel(
             onSeeUniverseClick?.invoke(it)
         }
     }
+
+    override fun isSameItem(other: AutobindedViewModel?): Boolean {
+        return super.isSameItem(other)
+    }
+
+    override fun equals(other: Any?): Boolean {
+        return if (other is FavouriteListProductHeaderViewModel) {
+            other.title == title && isSeeUniverseVisible == other.isSeeUniverseVisible
+        } else {
+            false
+        }
+    }
+
+    override fun hashCode(): Int {
+        var result = title.hashCode()
+        result = 31 * result + isSeeUniverseVisible.hashCode()
+        result = 31 * result + (universe?.hashCode() ?: 0)
+        result = 31 * result + layout
+        result = 31 * result + variable
+        return result
+    }
 }

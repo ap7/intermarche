@@ -89,7 +89,7 @@ abstract class BaseProductInteractionViewModel(
         )
     }
 
-    override fun onAddToFavouriteListClick(product: Product) {
+    override fun onAddToShoppingListClick(product: Product) {
         onAddToShoppingListClick.value = AddToShoppingList(product, null)
     }
 
@@ -98,9 +98,9 @@ abstract class BaseProductInteractionViewModel(
     }
 
     override fun onShowDetails(
-        productItemViewModel: ProductItemViewModel,
+        product: Product,
     ) {
-        onShowDetails.value = productItemViewModel.cellModel.product
+        onShowDetails.value = product
     }
 }
 

@@ -32,7 +32,6 @@ import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.RetailFormatViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ContributionTileViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EndCapViewModel
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.AdsPlacementProvider
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DisplayPlacement
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.FamilyPlacement
@@ -119,7 +118,7 @@ class ProductFamilyFragment :
                 )
             }
 
-            override fun onAddToFavouriteListClick(
+            override fun onAddToShoppingListClick(
                 product: Product,
             ) {
                 this@ProductFamilyFragment.onAddToFavouriteListClick(product)
@@ -130,7 +129,7 @@ class ProductFamilyFragment :
             }
 
             override fun onShowDetails(
-                productItemViewModel: ProductItemViewModel,
+                product: Product,
             ) {
                 showAllEndCapProducts()
             }
@@ -282,7 +281,7 @@ class ProductFamilyFragment :
                 )
             }
 
-            override fun onAddToFavouriteListClick(
+            override fun onAddToShoppingListClick(
                 product: Product,
             ) {
                 this@ProductFamilyFragment.onAddToFavouriteListClick(product)
@@ -293,12 +292,12 @@ class ProductFamilyFragment :
             }
 
             override fun onShowDetails(
-                productItemViewModel: ProductItemViewModel,
+                product: Product,
             ) {
                 activity?.goTo(
                     ProductDetailsActivity.createIntent(
                         requireContext(),
-                        productItemViewModel.cellModel.product,
+                        product,
                         null,
                     ),
                 )

@@ -152,7 +152,7 @@ fun ShoppingCartScreen(
                     onClickAction = onClickSearch,
                 )
             },
-            snackbarHost = { ItmSnackbarHost(snackbarData, Modifier.padding(bottom = 72.dp)) },
+            snackbarHost = { ItmSnackbarHost(snackbarData) },
             scaffoldState = bottomSheetScaffoldState,
             sheetPeekHeight = if (state.eCommerceAvailable && state.carts.isNotEmpty()) 72.dp else 0.dp,
             sheetBackgroundColor = ItmColors.grey50,

@@ -48,10 +48,6 @@ class BatchTagManager(private val sender: BatchTagSender) {
         otherPageView("page_confirmation_commande")
     }
 
-    fun scanFeedback() {
-        otherPageView("scan_smart_conso")
-    }
-
     /* *********************************************
      * Account
      * *********************************************/

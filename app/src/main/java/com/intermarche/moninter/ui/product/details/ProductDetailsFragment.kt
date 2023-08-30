@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.product.details
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Rect
-import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -30,7 +29,6 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.AddToCartFrom.SHOPPING_LIST
 import com.intermarche.moninter.databinding.ProductDetailsFragmentBinding
@@ -274,14 +272,6 @@ open class ProductDetailsFragment : BaseFragment() {
                 }
             }
         })
-        viewModel.scrollToAlternativesObservable.observe(
-            viewLifecycleOwner,
-            Observer {
-                Handler(Looper.getMainLooper()).postDelayed({
-                    scrollToView(binding.productAlternativesContainer, true)
-                }, DELAY_TIME_SCROLL)
-            },
-        )
         binding.customOfferDesc.setContent {
             CustomOfferExplanationDetailScreen(
                 viewModel.customOfferData,
@@ -534,17 +524,6 @@ open class ProductDetailsFragment : BaseFragment() {
                         this.show(context.supportFragmentManager, "EcoExplanationDialogFragment")
                     }
                 }
-            },
-        )
-        viewModel.goMobileLandingInnit.observe(
-            viewLifecycleOwner,
-            Observer { eventLabel ->
-                (activity as? BaseActivity)?.redirect(
-                    Uri.parse(
-                        "${BuildConfig.APP_SCHEME}://" +
-                            "${BuildConfig.APP_HOST}/landing/smartconso",
-                    ),
-                )
             },
         )
 

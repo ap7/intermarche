@@ -246,7 +246,6 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                     }
                 })
             }
-            viewModel.checkFeedbackAvailability()
         }
         return binding.root
     }
@@ -351,10 +350,6 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                 }
             },
         )
-        viewModel.shouldAskFeedbackLiveData.observe(viewLifecycleOwner, {
-            if (it) showFeedbackDialog()
-        })
-
         viewModel.onRecommendationClicked.observe(viewLifecycleOwner) { product ->
             activity?.let {
                 startActivity(
@@ -366,10 +361,6 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                 )
             }
         }
-    }
-
-    private fun showFeedbackDialog() {
-        tagManager.logScanSmartConso()
     }
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {

@@ -20,7 +20,6 @@ import com.intermarche.moninter.ui.SignOutActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.advantages.LoyaltyAdvantagesActivity
 import com.intermarche.moninter.ui.account.consomieux.BilanConsoSavingsActivity
-import com.intermarche.moninter.ui.account.consomieux.BilanConsoSpendableActivity
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.games.GamesHubActivity
@@ -309,7 +308,6 @@ interface AppComponent {
     fun inject(activity: ShareStickersActivity)
     fun inject(activity: LoyaltyAdvantagesActivity)
     fun inject(activity: BilanConsoSavingsActivity)
-    fun inject(activity: BilanConsoSpendableActivity)
     fun inject(activity: GroceryMemoActivity)
     fun inject(activity: MemoInputActivity)
     fun inject(activity: MemoSearchActivity)

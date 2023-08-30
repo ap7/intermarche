@@ -31,35 +31,9 @@ const val SCREEN_EVENT_CHECKOUT_LIVRAISON_DOMICILE_STEP =
 
 const val SCREEN_SAVINGS = "screen_my_savings"
 const val SCREEN_SAVINGS_NO_CARD = "screen_my_savings_no_loyalty"
-const val SCREEN_SPENDABLE_NO_CARD = "screen_my_spendable_money_no_card"
-const val SCREEN_SPENDABLE_NO_MONEY = "screen_my_spendable_money_no_money"
-const val SCREEN_SPENDABLE = "screen_my_spendable_money"
-const val SCREEN_REPORTS_EMPTY = "screen_details_conso_empty"
-const val SCREEN_REPORTS_STANDART = "screen_details_conso_pref"
-const val SCREEN_REPORTS_CUSTOM = "screen_details_conso_pref_custom"
-
-const val SCREEN_REPORTS_DETAILS_CUSTOM = "ma_consommation_en_detail_sans_personnalisation"
-const val SCREEN_REPORTS_DETAILS_0 = "ma_consommation_en_detail_0_conso"
-const val SCREEN_REPORTS_DETAILS_ERROR = "ma_consommation_en_detail_erreur"
-const val SCREEN_REPORTS_DETAILS_PRODUCTS_0 = "ma_consommation_en_detail_produits_0"
-const val SCREEN_REPORTS_DETAILS_PRODUCTS = "ma_consommation_en_detail_produits"
-const val SCREEN_REPORTS_DETAILS_PRODUCTS_ALT =
-    "ma_consommation_en_detail_produits_similaires"
-const val SCREEN_REPORTS_DETAILS_PRODUCTS_ALT_0 =
-    "ma_consommation_en_detail_produits_similaires_0"
 const val SCREEN_SCAN_RESULT_AVAILABLE = "screen_scan_result_available"
 const val SCREEN_SCAN_RESULT_SOON = "screen_scan_result_availablesoon"
 const val SCREEN_SCAN_RESULT_UNAVAILABLE = "screen_scan_result_unavailable"
-const val SCREEN_RECAP_SMART_CONSO_START_QUESTIONNAIRE = "mon_score_innit_commencer"
-const val SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE = "mon_score_innit_continuer"
-const val SCREEN_RECAP_SMART_CONSO_END_QUESTIONNAIRE = "mon_score_innit_modifier"
-const val SCREEN_RECAP_SMART_CONSO_START_QUESTIONNAIRE_EVENT_LABEL = "commencer"
-const val SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE_EVENT_LABEL = "continuer"
-const val SCREEN_RECAP_SMART_CONSO_END_QUESTIONNAIRE_EVENT_LABEL = "modifier"
-const val SCREEN_QUESTIONNAIRE_50 = "mon_score_innit_mi_parcours"
-const val SCREEN_QUESTIONNAIRE_100 = "mon_score_innit_fin_parcours"
-
-const val SCREEN_RECAP_SMART_CONSO_QUESTIONNAIRE_FINISHED_EVENT = "questionnaire_completed"
 
 // Account
 internal const val SCREEN_ACCOUNT_PROFILE = "screen_account_profile"

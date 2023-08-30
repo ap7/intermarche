@@ -17,7 +17,7 @@ class SavingsUseCase(
     val now: Now,
 ) {
 
-    fun getAccountId() = userProfile.getAuthProfile()?.accountId ?: ""
+    private fun getAccountId() = userProfile.getAuthProfile()?.accountId ?: ""
 
     fun canRequestYearSavings(): Boolean {
         val currentMonth = now.localDate().month
@@ -26,10 +26,6 @@ class SavingsUseCase(
                 currentMonth == Month.FEBRUARY ||
                 currentMonth == Month.MARCH
             )
-    }
-
-    fun getSavingsForCurrentTime(): Single<BilanConsoSavings> {
-        return if (canRequestYearSavings()) getSavingsForYear() else getSavingsForTrimester()
     }
 
     fun getSavingsForMonth(): Single<BilanConsoSavings> {

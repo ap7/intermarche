@@ -462,7 +462,6 @@
     <ID>ImportOrdering:com.intermarche.moninter.di.NetworkModule.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.domain.account.AccountInteractors.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.domain.advertisement.TensionCartUseCase.kt:3</ID>
-    <ID>ImportOrdering:com.intermarche.moninter.domain.bilanconso.ReportsUseCase.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.domain.bilanconso.SavingsUseCase.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.domain.cart.CartsStateUseCaseTest.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.domain.cart.QuantityUpdateUseCase.kt:3</ID>
@@ -975,7 +974,6 @@
     <ID>MagicNumber:QuickShoppingCompose.kt$9f</ID>
     <ID>MagicNumber:RadioGroupExtensions.kt$8</ID>
     <ID>MagicNumber:RemoteParamsUseCase.kt$RemoteParamsUseCase$3</ID>
-    <ID>MagicNumber:ReportsUseCase.kt$ReportsUseCase$3</ID>
     <ID>MagicNumber:SavingsUseCase.kt$SavingsUseCase$3</ID>
     <ID>MagicNumber:SearchActivity.kt$SearchActivity$3</ID>
     <ID>MagicNumber:SearchActivity.kt$SearchActivity$30</ID>
@@ -1180,8 +1178,6 @@
     <ID>MaxLineLength:RecyclerViewExtensions.kt$if</ID>
     <ID>MaxLineLength:RecyclerViewExtensions.kt$is StaggeredGridLayoutManager -> if (new is StaggeredGridLayoutManager) new.orientation == old.orientation &amp;&amp; new.spanCount == old.spanCount else false</ID>
     <ID>MaxLineLength:RemoteHomeRowRepoImpl.kt$RemoteHomeRowRepoImpl$override</ID>
-    <ID>MaxLineLength:ReportsUseCase.kt$ReportsUseCase$currentReports.getReportType(BilanConsoReports.ReportType.SCORE).reports.first { it.id == score.key }</ID>
-    <ID>MaxLineLength:ReportsUseCase.kt$ReportsUseCase$fun</ID>
     <ID>MaxLineLength:RxExtension.kt$*</ID>
     <ID>MaxLineLength:RxTestExtensions.kt$*</ID>
     <ID>MaxLineLength:ScoreInnitExplanationViewModel.kt$ScoreInnitExplanationViewModel$if (customScore) R.string.score_innit_custom_know_more_desc_1 else R.string.score_innit_standard_know_more_desc_1</ID>
@@ -1376,11 +1372,6 @@
     <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.score.Mapping.kt:22</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.score.Mapping.kt:36</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.score.Mapping.kt:63</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao.kt:16</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao.kt:20</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao.kt:22</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao.kt:29</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao.kt:45</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.CartsSyncerJobsRepositoryImpl.kt:20</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.Data.kt:130</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.Data.kt:142</ID>
@@ -1491,7 +1482,6 @@
     <ID>MaximumLineLength:com.intermarche.moninter.data.network.remoteconfig.RemoteConfigApi.kt:41</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsNetworkRepositoryTest.kt:104</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsNetworkRepositoryTest.kt:127</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.data.network.smartconso.SmartConsoPreferencesQuestionnaireRepositoryImp.kt:35</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.data.network.smartconso.SmartConsoPresencesRepositoryImp.kt:133</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.data.network.smartconso.SmartConsoPresencesRepositoryImp.kt:47</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.data.network.smartconso.SmartConsoPresencesRepositoryImp.kt:53</ID>
@@ -1592,11 +1582,6 @@
     <ID>MaximumLineLength:com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor.kt:26</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor.kt:25</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.domain.account.UpsertShippingAddressInteractorTest.kt:36</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.domain.bilanconso.AlternativesProductUseCase.kt:50</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.domain.bilanconso.ReportsUseCase.kt:54</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.domain.bilanconso.ReportsUseCase.kt:85</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.domain.bilanconso.ReportsUseCase.kt:93</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.domain.bilanconso.ReportsUseCase.kt:98</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.domain.cart.CartsStateUseCaseTest.kt:100</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.domain.cart.CartsStateUseCaseTest.kt:139</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.domain.cart.CartsStateUseCaseTest.kt:160</ID>
@@ -1686,12 +1671,6 @@
     <ID>MaximumLineLength:com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase.kt:215</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.domain.retailmedia.RetailMediaUseCaseTest.kt:161</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.domain.retailmedia.RetailMediaUseCaseTest.kt:484</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionnaire.kt:138</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionnaire.kt:146</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionnaire.kt:50</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionnaire.kt:56</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireFilters.kt:10</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireFilters.kt:12</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.domain.stickers.Data.kt:47</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.domain.stickers.StickersUseCase.kt:113</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.domain.stickers.StickersUseCaseTest.kt:114</ID>

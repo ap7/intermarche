@@ -191,12 +191,6 @@ class TagManager(
         }
     }
 
-    fun logScanSmartConso() {
-        withBatch {
-            scanFeedback()
-        }
-    }
-
     @DelicateCoroutinesApi
     fun sendOrderConfirmation(
         orderId: String,
@@ -278,10 +272,6 @@ class TagManager(
 
     fun updateLoyaltyInfos(infos: LoyaltyState.Infos?) {
         batchTagManager.updateLoyaltyInfos(infos)
-    }
-
-    fun updateConsoMieuxInfos(nbQuestion: Int, finished: Boolean) {
-        batchTagManager.updateConsoMieuxInfos(nbQuestion, finished)
     }
 
     @SuppressLint("CheckResult")
@@ -792,14 +782,6 @@ class TagManager(
                 }
             }
         }
-    }
-
-    fun sendQuestionnaireFinished() {
-        fireBaseTagManager.sendEventName(SCREEN_RECAP_SMART_CONSO_QUESTIONNAIRE_FINISHED_EVENT)
-    }
-
-    fun sendAlternativeProductsInteraction() {
-        fireBaseTagManager.sendEventName(INTERACT_ALTERNATIVE_PRODUCTS_SECTION_EVENT)
     }
 
     fun tagUsabillaAcccount() {

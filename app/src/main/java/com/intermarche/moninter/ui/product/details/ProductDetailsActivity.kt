@@ -220,7 +220,6 @@ class ProductDetailsActivity :
         SELLER(string.about_seller_title, R.id.about_seller_title),
         INFOS(string.product_details_section_infos, R.id.section_infos),
         NUTRITION(string.product_details_section_nutrition, R.id.section_nutritions),
-        ALTERNATE(string.product_details_section_alternate, R.id.section_alternatives),
         LABELS(string.product_details_section_labels, R.id.section_qualifs),
         INDEXES(string.product_details_section_indexes, R.id.section_qualifs),
         OFFERS(string.similar_offer_title_one, R.id.similar_offer_title),

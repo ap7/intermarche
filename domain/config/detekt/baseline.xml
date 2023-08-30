@@ -126,7 +126,6 @@
     <ID>MagicNumber:ProductRules.kt$100.0</ID>
     <ID>MagicNumber:ProductRules.kt$1000.0</ID>
     <ID>MagicNumber:RemoteParamsUseCase.kt$RemoteParamsUseCase$3</ID>
-    <ID>MagicNumber:ReportsUseCase.kt$ReportsUseCase$3</ID>
     <ID>MagicNumber:SavingsUseCase.kt$SavingsUseCase$3</ID>
     <ID>MagicNumber:TotalCommandUseCase.kt$100</ID>
     <ID>MaxLineLength:AlternativesProductUseCase.kt$AlternativesProductUseCase$if (productDetails.isPresent) productDetails.get().alternativesProducts else arrayListOf()</ID>
@@ -137,8 +136,6 @@
     <ID>MaxLineLength:OptInsUseCases.kt$UpdateOptInsUseCase$status.accountOptins.sms == account.optins?.sms -&gt; false</ID>
     <ID>MaxLineLength:OptInsUseCases.kt$UpdateOptInsUseCase$status.accountOptins.sms == true &amp;&amp; !account.hasMobilePhone() -&gt; true</ID>
     <ID>MaxLineLength:ProductRulesTest.kt$ProductRulesTest$imageUrl = "https://driveimg1.intermarche.com/fr/Ressources/images/produit/zoom/FB28FD39570923E3816018881A475DAE.jpg"</ID>
-    <ID>MaxLineLength:ReportsUseCase.kt$ReportsUseCase$currentReports.getReportType(BilanConsoReports.ReportType.SCORE).reports.first { it.id == score.key }</ID>
-    <ID>MaxLineLength:ReportsUseCase.kt$ReportsUseCase$fun</ID>
     <ID>MaxLineLength:SearchStoresUseCase.kt$SearchStoresUseCase$suspend</ID>
     <ID>MaxLineLength:ShoppingCart.kt$ShoppingCart$else -&gt; throw IllegalStateException("All snapshot items should be at least contained in the cart at that step, so quantityInSnapshot cannot be superior to quantity in cart !")</ID>
     <ID>MaxLineLength:SmartConsoPreferencesQuestionnaire.kt$return (answeredValue.isNotEmpty() || temporaryAnsweredValue != null) || (answers?.any { it.selected } == true || answers?.any { it.temporarySelected != null } == true)</ID>
@@ -187,7 +184,6 @@
     <ID>MaximumLineLength:QuantityUpdateUseCaseTest.kt$QuantityUpdateUseCaseTest$ </ID>
     <ID>MaximumLineLength:RemoteHomeRowRepo.kt$RemoteHomeRowRepo$ </ID>
     <ID>MaximumLineLength:RemoteOrderStatusRepository.kt$ </ID>
-    <ID>MaximumLineLength:ReportsUseCase.kt$ReportsUseCase$ </ID>
     <ID>MaximumLineLength:RetailMediaUseCase.kt$RetailMediaUseCase$ </ID>
     <ID>MaximumLineLength:RetailMediaUseCaseTest.kt$RetailMediaUseCaseTest$ </ID>
     <ID>MaximumLineLength:SearchAddressSuggestionRepository.kt$SearchAddressSuggestionRepository$ </ID>

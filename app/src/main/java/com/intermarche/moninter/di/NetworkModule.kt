@@ -12,7 +12,6 @@ import com.intermarche.moninter.data.advertisement.LuckyCartApi
 import com.intermarche.moninter.data.advertisement.LuckyCartGameApi
 import com.intermarche.moninter.data.advertisement.luckycartevents.LuckyCartShopperEventsApi
 import com.intermarche.moninter.data.advertisement.luckycartshopperexperience.LuckyCartShopperExperienceApi
-import com.intermarche.moninter.data.local.UserCacheService
 import com.intermarche.moninter.data.mkpsellerpinfo.MkpSellerInfoApi
 import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.ItmInterceptor.TokenProvider
@@ -22,7 +21,6 @@ import com.intermarche.moninter.data.network.account.AccountIdentityApi
 import com.intermarche.moninter.data.network.account.management.CouponApi
 import com.intermarche.moninter.data.network.account.orders.TicketsApi
 import com.intermarche.moninter.data.network.account.sav.SavApi
-import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.advantages.AdvantagesAPI
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoApi
@@ -44,9 +42,6 @@ import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.remoteconfig.RemoteConfigApi
 import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsApi
-import com.intermarche.moninter.data.network.smartconso.SmartConsoPreferencesApi
-import com.intermarche.moninter.data.network.smartconso.SmartConsoPreferencesQuestionnaireRepositoryImp
-import com.intermarche.moninter.data.network.smartconso.SmartConsoPresencesRepositoryImp
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.delivery.DeliveryApi
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusITMApi
@@ -63,8 +58,6 @@ import com.intermarche.moninter.data.retailmedia.s2s.network.RetailMediaAdsApi
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
-import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
-import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
 import com.intermarche.moninter.domain.tools.analytics.partner.PartnerTrackingContextCollector
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.auth.AuthStateManager
@@ -642,39 +635,11 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideSmartConsoPreferencesApi(
-        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
-    ): SmartConsoPreferencesApi {
-        return retrofit.create(SmartConsoPreferencesApi::class.java)
-    }
-
-    @Provides
-    @Singleton
     fun provideBilanConsoApi(
         @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): BilanConsoApi {
         return retrofit.create(BilanConsoApi::class.java)
     }
-
-    @Provides
-    fun provideSmartConsoPreferncesRepository(
-        smartConsoPrefrencesApi: SmartConsoPreferencesApi,
-        questionnaireDao: SmartConsoPreferencesQuestionnaireDao,
-        exceptionReporter: ExceptionReporter,
-        userCacheService: UserCacheService,
-    ): SmartConsoPreferencesRepository {
-        return SmartConsoPresencesRepositoryImp(
-            smartConsoPrefrencesApi,
-            questionnaireDao,
-            exceptionReporter,
-            userCacheService,
-        )
-    }
-
-    @Provides
-    @Singleton
-    fun provideQuestionnairePreferencesRepository(remoteConfigContract: RemoteConfigContract): SmartConsoPreferencesQuestionnaireRepository =
-        SmartConsoPreferencesQuestionnaireRepositoryImp(remoteConfigContract)
 
     @Provides
     @Singleton

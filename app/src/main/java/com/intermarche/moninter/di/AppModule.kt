@@ -105,7 +105,6 @@ import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
-import com.intermarche.moninter.domain.product.scan.QuickViewUseCase
 import com.intermarche.moninter.domain.product.scan.ScanHistoryUseCase
 import com.intermarche.moninter.domain.product.search.AutoCompleteUseCase
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
@@ -167,7 +166,6 @@ import com.intermarche.moninter.ui.BarCodeViewModeSearchFactory
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
 import com.intermarche.moninter.ui.account.activation.EmailActivationViewModelFactory
 import com.intermarche.moninter.ui.account.consomieux.BilanConsoSavingsViewModelFactory
-import com.intermarche.moninter.ui.account.consomieux.BilanConsoSpendableViewModelFactory
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailViewModelFactory
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQViewModelFactory
 import com.intermarche.moninter.ui.account.games.GamesHubViewModelFactory
@@ -1228,7 +1226,6 @@ class AppModule(private val application: Application) {
         userSession: UserSession,
         tagContext: TagContext,
         resources: AndroidResources,
-        quickViewUseCase: QuickViewUseCase,
         quantityUpdateUseCase: QuantityUpdateUseCase,
     ): ProductQuickViewViewModelFactory {
         return ProductQuickViewViewModelFactory(
@@ -1237,7 +1234,6 @@ class AppModule(private val application: Application) {
             userSession,
             tagContext,
             resources,
-            quickViewUseCase,
             quantityUpdateUseCase,
         )
     }
@@ -1737,16 +1733,6 @@ class AppModule(private val application: Application) {
         storesManager: UserStoresManager,
     ): BilanConsoSavingsViewModelFactory {
         return BilanConsoSavingsViewModelFactory(savingsUseCase, userProfile, storesManager)
-    }
-
-    @Provides
-    @Singleton
-    fun provideBilanConsoSpendableFactory(
-        savingsUseCase: SavingsUseCase,
-        storesManager: UserStoresManager,
-        userProfile: UserProfile,
-    ): BilanConsoSpendableViewModelFactory {
-        return BilanConsoSpendableViewModelFactory(savingsUseCase, storesManager, userProfile)
     }
 
     @Provides

@@ -311,44 +311,6 @@
 
                         </com.google.android.material.card.MaterialCardView>
 
-                        <TextView
-                            android:id="@+id/section_alternatives"
-                            style="@style/Toggler"
-                            visible="@{model.productAlternativesSectionVisibility}"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:drawableStart="@drawable/ic_alternatives"
-                            android:drawableEnd="@{model.productAlternativesContentVisibility ?@drawable/ic_keyboard_arrow_up:@drawable/ic_keyboard_arrow_down}"
-                            android:drawableTint="@color/default_text_color"
-                            android:onClick="@{()->model.onAlternativesToggleClicked()}"
-                            android:paddingStart="@dimen/value_16dp"
-                            android:paddingTop="@dimen/value_8dp"
-                            android:paddingEnd="@dimen/value_16dp"
-                            android:paddingBottom="@dimen/value_8dp"
-                            android:text="@string/product_alternatives_details_header" />
-
-                        <androidx.constraintlayout.widget.ConstraintLayout
-                            android:id="@+id/product_alternatives_container"
-                            visible="@{model.productAlternativesContentVisibility}"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="@color/bluegrey">
-
-                            <include
-                                android:id="@+id/recommended"
-                                layout="@layout/alternative_layout"
-                                android:layout_width="wrap_content"
-                                android:layout_height="match_parent"
-                                app:layout_constrainedHeight="true"
-                                app:layout_constrainedWidth="true"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintHeight_max="@dimen/value_376dp"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
-                                app:layout_constraintWidth_min="@dimen/value_256dp"
-                                bind:modelRecommended="@{model.productAlternatives}" />
-                        </androidx.constraintlayout.widget.ConstraintLayout>
-
                         <include
                             layout="@layout/product_qualifaction_details_container_layout"
                             bind:model="@{model.productQualificationViewModel}" />

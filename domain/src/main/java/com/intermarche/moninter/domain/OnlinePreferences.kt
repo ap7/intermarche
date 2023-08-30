@@ -39,16 +39,9 @@ interface OnlinePreferences {
     fun getStockChanged(): List<String>
     fun removeStockChanged()
 
-    fun isSmartConsoQuestionnaireOnBoardingShowed(): Boolean
-    fun onSmartConsoQuestionnaireOnBoardingShowed()
-
-    fun isSmartConsoConsetShowed(): Boolean
-    fun onSmartConsoConsetShowed()
-
     fun isHomeRemoteRowHide(id: Int): Boolean
     fun hideHomeRemoteRow(id: Int)
 
-    fun clearSmartConsoPrefences()
     fun reset()
 
     fun getAuthProvider(): String?

@@ -44,7 +44,6 @@ import com.intermarche.moninter.data.incidents.IncidentsRepositoryImp
 import com.intermarche.moninter.data.local.MonInterDatabase
 import com.intermarche.moninter.data.local.SharedPreferenceOnboardingRepository
 import com.intermarche.moninter.data.local.UserCacheService
-import com.intermarche.moninter.data.local.bilanconso.ProductsByScoreDao
 import com.intermarche.moninter.data.local.config.LocalConfigRepository
 import com.intermarche.moninter.data.local.memo.MemoDao
 import com.intermarche.moninter.data.local.memo.MemoDatabase
@@ -69,14 +68,11 @@ import com.intermarche.moninter.data.network.account.resetPassword.ResetPassword
 import com.intermarche.moninter.data.network.account.sav.NetworkSavRepository
 import com.intermarche.moninter.data.network.account.sav.NetworkSavService
 import com.intermarche.moninter.data.network.account.sav.SavApi
-import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao
-import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDataBase
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.account.util.GeolocationRepositoryImpl
 import com.intermarche.moninter.data.network.advantages.AdvantagesAPI
 import com.intermarche.moninter.data.network.advantages.AdvantagesRepositoryImpl
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoApi
-import com.intermarche.moninter.data.network.bilanconso.BilanConsoReportsRepositoryImp
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoSavingsRepositoryImp
 import com.intermarche.moninter.data.network.cart.CartApi
 import com.intermarche.moninter.data.network.cart.CartsSyncerJobsRepositoryImpl
@@ -158,12 +154,10 @@ import com.intermarche.moninter.data.retailmedia.XanderApi
 import com.intermarche.moninter.data.retailmedia.s2s.RetailMediaAdsRepositoryImpl
 import com.intermarche.moninter.data.retailmedia.s2s.network.RetailMediaAdsApi
 import com.intermarche.moninter.data.scan.ScanHistoryDao
-import com.intermarche.moninter.data.scan.ScanInnitFeedbackRepositoryImp
 import com.intermarche.moninter.data.search.LocalUserQueryRepository
 import com.intermarche.moninter.data.search.SuggestionsConfigRepositoryImpl
 import com.intermarche.moninter.data.search.UserQueryDao
 import com.intermarche.moninter.data.wording.WordingRepositoryImp
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
@@ -182,7 +176,6 @@ import com.intermarche.moninter.domain.account.tickets.TicketsRepository
 import com.intermarche.moninter.domain.advantages.AdvantagesRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.auth.AuthStateRepository
-import com.intermarche.moninter.domain.bilanconso.BilanConsoReportsRepository
 import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.CartsSyncerJobsRepository
@@ -222,7 +215,6 @@ import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.domain.product.scan.ScanHistoryRepository
-import com.intermarche.moninter.domain.product.scan.ScanInnitFeedbackRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.recommendation.RecommendationParamsRepository
 import com.intermarche.moninter.domain.recommendation.RecommendationRepository
@@ -353,23 +345,6 @@ class DataModule {
         )
             .addMigrations(*provideSQLiteMigrations().map { it.toRoomMigration() }.toTypedArray())
             .build()
-    }
-
-    @Provides
-    @Singleton
-    fun provideQuestionnaireDataBase(application: Application): SmartConsoPreferencesQuestionnaireDataBase {
-        return Room.databaseBuilder(
-            application,
-            SmartConsoPreferencesQuestionnaireDataBase::class.java,
-            "QuestionnaireDataBase",
-        )
-            .build()
-    }
-
-    @Provides
-    @Singleton
-    fun provideQuestionnaireDao(questionnaireDataBase: SmartConsoPreferencesQuestionnaireDataBase): SmartConsoPreferencesQuestionnaireDao {
-        return questionnaireDataBase.questionnaireDab()
     }
 
     @Provides
@@ -654,27 +629,12 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideBilanConsoReportsRepository(
-        api: BilanConsoApi,
-        dao: ProductsByScoreDao,
-    ): BilanConsoReportsRepository {
-        return BilanConsoReportsRepositoryImp(api, dao)
-    }
-
-    @Provides
-    @Singleton
     fun provideScanHistoryRepository(
         scanHistoryDao: ScanHistoryDao,
         productSearchApi: ProductSearchApi,
         scoreLevelsRepository: ScoreLevelsRepository,
     ): ScanHistoryRepository {
         return ScanHistoryRepositoryImp(scanHistoryDao, productSearchApi, scoreLevelsRepository)
-    }
-
-    @Provides
-    @Singleton
-    fun provideScanInnitFeedbackRepository(preferencesStorage: LocalPreferences): ScanInnitFeedbackRepository {
-        return ScanInnitFeedbackRepositoryImp(preferencesStorage)
     }
 
     @Provides
@@ -973,12 +933,6 @@ class DataModule {
         return ScanHistoryDao(context)
     }
 
-    @Provides
-    @Singleton
-    fun provideProductsByScoreDao(context: Context): ProductsByScoreDao {
-        return ProductsByScoreDao(context)
-    }
-
     @Suppress("LongParameterList")
     @Singleton
     @Provides
@@ -1195,7 +1149,6 @@ class DataModule {
         onlinePreferences: OnlinePreferences,
         preferencesStorage: PreferencesStorage,
         monInterDatabase: MonInterDatabase,
-        smartConsoPreferencesQuestionnaireDataBase: SmartConsoPreferencesQuestionnaireDataBase,
         newsletterOptionsStorage: LocalNewsletterOptionsStorage,
         userLocalStoreRepository: UserLocalStoreRepository,
     ): ResetAppDataManager {
@@ -1203,7 +1156,6 @@ class DataModule {
             onlinePreferences,
             preferencesStorage,
             monInterDatabase,
-            smartConsoPreferencesQuestionnaireDataBase,
             userLocalStoreRepository,
             newsletterOptionsStorage,
         )

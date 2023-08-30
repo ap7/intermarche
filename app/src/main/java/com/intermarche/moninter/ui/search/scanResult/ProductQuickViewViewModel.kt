@@ -4,7 +4,6 @@ import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableFloat
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.analytics.SCREEN_SCAN_RESULT_AVAILABLE
 import com.intermarche.moninter.analytics.SCREEN_SCAN_RESULT_SOON
 import com.intermarche.moninter.analytics.SCREEN_SCAN_RESULT_UNAVAILABLE
@@ -16,7 +15,6 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.getIdProduct
-import com.intermarche.moninter.domain.product.scan.QuickViewUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
@@ -36,8 +34,6 @@ import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.safeGet
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import timber.log.Timber
 
 @Suppress("LongParameterList")
@@ -47,7 +43,6 @@ class ProductQuickViewViewModelFactory(
     private val userSession: UserSession,
     private val tagContext: TagContext,
     private val resources: AndroidResources,
-    private val quickViewUseCase: QuickViewUseCase,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
 ) {
     fun supply(productDetails: ProductDetails): ProductQuickViewViewModel {
@@ -58,7 +53,6 @@ class ProductQuickViewViewModelFactory(
             tagContext,
             resources,
             productDetails,
-            quickViewUseCase,
             quantityUpdateUseCase,
         )
     }
@@ -112,7 +106,6 @@ open class ProductQuickViewViewModel(
     tagContext: TagContext,
     private val resources: AndroidResources,
     val productDetails: ProductDetails,
-    private val quickViewUseCase: QuickViewUseCase,
     quantityUpdateUseCase: QuantityUpdateUseCase,
 ) : BaseProductInteractionViewModel(shoppingCart, quantityUpdateUseCase, tagContext) {
     val priceVisibility: ObservableBoolean =
@@ -142,7 +135,6 @@ open class ProductQuickViewViewModel(
         }
 
     val productQuickView: ObservableField<ProductItemViewModel> = ObservableField()
-    val shouldAskFeedbackLiveData = MutableLiveData(false)
 
     init {
         compositeSubscription += shoppingCart.observeItems(ALL)
@@ -196,13 +188,5 @@ open class ProductQuickViewViewModel(
     override fun onCleared() {
         compositeSubscription.clear()
         super.onCleared()
-    }
-
-    fun checkFeedbackAvailability() {
-        viewModelScope.launch(Dispatchers.IO) {
-            if (quickViewUseCase.canAskForFeedback(productDetails)) {
-                shouldAskFeedbackLiveData.postValue(true)
-            }
-        }
     }
 }

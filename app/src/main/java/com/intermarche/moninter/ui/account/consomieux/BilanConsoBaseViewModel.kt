@@ -7,9 +7,7 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.intermarche.moninter.domain.bilanconso.BilanConsoReports
 import com.intermarche.moninter.domain.bilanconso.BilanConsoSavings
-import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -25,7 +23,6 @@ import java.util.Calendar
 
 abstract class BilanConsoBaseViewModel(
     private val savingsUseCase: SavingsUseCase? = null,
-    private val reportsUseCase: ReportsUseCase? = null,
     private val storesManager: UserStoresManager? = null,
 ) : ViewModel(), DefaultLifecycleObserver {
 
@@ -74,19 +71,6 @@ abstract class BilanConsoBaseViewModel(
                 BilanConsoDateSelected.LAST_THREE_MONTHS -> savingsUseCase?.getSavingsForTrimester()
                 BilanConsoDateSelected.CURRENT_YEAR -> savingsUseCase?.getSavingsForYear()
                 BilanConsoDateSelected.LAST_YEAR -> savingsUseCase?.getSavingsForLastYear()
-            }
-        }
-    }
-
-    fun getReportsRequestForDate(date: BilanConsoDateSelected?): Single<BilanConsoReports>? {
-        return date?.let {
-            lastDateRequested = date
-            when (date) {
-                BilanConsoDateSelected.CURRENT_MONTH -> reportsUseCase?.getReportsForMonth()
-                BilanConsoDateSelected.LAST_THREE_MONTHS -> reportsUseCase?.getReportsForTrimester()
-                BilanConsoDateSelected.CURRENT_YEAR -> reportsUseCase?.getReportsForYear()
-                BilanConsoDateSelected.LAST_YEAR -> reportsUseCase?.getReportsForLastYear()
-                else -> null
             }
         }
     }

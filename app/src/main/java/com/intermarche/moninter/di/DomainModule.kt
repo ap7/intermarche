@@ -53,11 +53,7 @@ import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.advertisement.TensionCartUseCase
 import com.intermarche.moninter.domain.auth.AuthStateRepository
-import com.intermarche.moninter.domain.bilanconso.AlternativesProductUseCase
-import com.intermarche.moninter.domain.bilanconso.BilanConsoReportsRepository
 import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
-import com.intermarche.moninter.domain.bilanconso.ProductsByScoreUseCase
-import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.cart.CartsStateUseCase
 import com.intermarche.moninter.domain.cart.CartsSyncerJobsRepository
@@ -125,10 +121,8 @@ import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
-import com.intermarche.moninter.domain.product.scan.QuickViewUseCase
 import com.intermarche.moninter.domain.product.scan.ScanHistoryRepository
 import com.intermarche.moninter.domain.product.scan.ScanHistoryUseCase
-import com.intermarche.moninter.domain.product.scan.ScanInnitFeedbackRepository
 import com.intermarche.moninter.domain.product.search.AutoCompleteUseCase
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.quickShopping.QuickShoppingUseCase
@@ -155,9 +149,6 @@ import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
 import com.intermarche.moninter.domain.retailmedia.s2s.RetailMediaAdsRepository
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
-import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
-import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
-import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesUseCase
 import com.intermarche.moninter.domain.stickers.StickersOperationsRepository
 import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
@@ -561,20 +552,6 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideSmartConsoPreferencesUseCase(
-        userProfile: UserProfile,
-        accountService: AccountService,
-        repository: SmartConsoPreferencesRepository,
-        questionnaireRepository: SmartConsoPreferencesQuestionnaireRepository,
-    ) = SmartConsoPreferencesUseCase(
-        userProfile,
-        accountService,
-        repository,
-        questionnaireRepository,
-    )
-
-    @Provides
-    @Singleton
     fun provideOrderPlacedPageUseCase(
         userProfile: UserProfile,
         pagedOrderPlacedRepository: PagedOrderPlacedRepository,
@@ -596,36 +573,6 @@ class DomainModule {
         now: Now,
     ) =
         SavingsUseCase(repository, userProfile, pdvPiloteRepo, onlinePreferences, now)
-
-    @Provides
-    @Singleton
-    fun provideReportsUseCase(
-        repository: BilanConsoReportsRepository,
-        userProfile: UserProfile,
-        smartConsoPreferencesRepository: SmartConsoPreferencesRepository,
-        scoreLevelsRepository: ScoreLevelsRepository,
-        questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
-    ) = ReportsUseCase(
-        repository,
-        userProfile,
-        scoreLevelsRepository,
-        smartConsoPreferencesRepository,
-        questionnairePreferencesRepository,
-    )
-
-    @Provides
-    @Singleton
-    fun provideProductsByScoreUseCase(
-        repository: BilanConsoReportsRepository,
-        userProfile: UserProfile,
-        scoreLevelsRepository: ScoreLevelsRepository,
-        storesManager: UserStoresManager,
-    ) = ProductsByScoreUseCase(
-        repository,
-        userProfile,
-        scoreLevelsRepository,
-        storesManager,
-    )
 
     @Provides
     @Singleton
@@ -656,23 +603,6 @@ class DomainModule {
         productSearchRepository,
         shoppingListRepository,
         userLocalStoreRepository,
-        storesManager,
-        userProfile,
-    )
-
-    @Provides
-    fun provideQuickViewUseCase(repo: ScanInnitFeedbackRepository) = QuickViewUseCase(repo)
-
-    @Provides
-    @Singleton
-    fun provideAlternativesProductsUseCase(
-        productRepository: ProductDetailsRepository,
-        scoreLevelsRepository: ScoreLevelsRepository,
-        storesManager: UserStoresManager,
-        userProfile: UserProfile,
-    ) = AlternativesProductUseCase(
-        productRepository,
-        scoreLevelsRepository,
         storesManager,
         userProfile,
     )

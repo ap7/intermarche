@@ -32,6 +32,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -384,10 +385,12 @@ fun StoreOpeningStateEntryCardCompose(
                 )
                 when (state.state) {
                     StoreOpenTillMessageUi.StoreState.CLOSED_WILL_OPEN_SAME_DAY -> {
-                        TagLightenError(
-                            text = state.hourMessage,
-                            modifier = Modifier.padding(4.dp),
-                        )
+                        if (state.hourMessage.isNotBlank()) {
+                            TagLightenError(
+                                text = state.hourMessage,
+                                modifier = Modifier.padding(4.dp),
+                            )
+                        }
                     }
 
                     StoreOpenTillMessageUi.StoreState.CLOSED_WILL_OPEN_NEXT_DAY -> {
@@ -406,10 +409,12 @@ fun StoreOpeningStateEntryCardCompose(
                     }
 
                     StoreOpenTillMessageUi.StoreState.OPEN -> {
-                        TagLightenPositive(
-                            text = state.hourMessage,
-                            modifier = Modifier.padding(4.dp),
-                        )
+                        if (state.hourMessage.isNotBlank()) {
+                            TagLightenPositive(
+                                text = state.hourMessage,
+                                modifier = Modifier.padding(4.dp),
+                            )
+                        }
                     }
                 }
             }
@@ -464,20 +469,25 @@ fun GasStationOpeningStateEntryCardCompose(
                         stringResource(id = R.string.store_locator_list_item_store_closed)
                     } else {
                         state.openingMessage?.hourMessage
+                    } ?: ""
+                    if (wording.isNotBlank()) {
+                        TagLightenError(
+                            text = wording,
+                            modifier = Modifier.padding(4.dp),
+                        )
                     }
-                    TagLightenError(
-                        text = wording ?: "",
-                        modifier = Modifier.padding(4.dp),
-                    )
                 } else {
-                    TagLightenPositive(
-                        text = if (state.is24) {
-                            stringResource(id = R.string.store_locator_list_item_gas_station_type)
-                        } else {
-                            state.openingMessage?.hourMessage ?: ""
-                        },
-                        modifier = Modifier.padding(4.dp),
-                    )
+                    val wording = if (state.is24) {
+                        stringResource(id = R.string.store_locator_list_item_gas_station_type)
+                    } else {
+                        state.openingMessage?.hourMessage ?: ""
+                    }
+                    if (wording.isNotBlank()) {
+                        TagLightenPositive(
+                            text = wording,
+                            modifier = Modifier.padding(4.dp),
+                        )
+                    }
                 }
             }
             Icon(
@@ -550,6 +560,11 @@ fun StoreOnlineServiceItemCompose(
                 verticalArrangement = Arrangement.Bottom,
                 modifier = Modifier
                     .fillMaxSize()
+                    .background(
+                        brush = Brush.verticalGradient(
+                            colors = listOf(Color.Transparent, ItmColors.shadeBlack55),
+                        ),
+                    )
                     .padding(16.dp),
             ) {
                 TextDisplay(

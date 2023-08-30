@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
@@ -17,10 +18,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,6 +47,7 @@ fun GasStationDetailsCompose(
         modifier = Modifier
             .background(ItmColors.white)
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(vertical = 16.dp, horizontal = 24.dp),
     ) {
         Row(
@@ -107,17 +107,19 @@ fun GasStationDetailsPrices(
     onAction: (StoreDetailActions) -> Unit,
 ) {
     Column(
-        verticalArrangement = spacedBy(24.dp),
+        verticalArrangement = spacedBy(16.dp),
     ) {
         TextTitle1(labelRes = R.string.home_gas_prices_title)
-        LazyVerticalGrid(
-            verticalArrangement = spacedBy(16.dp),
-            columns = GridCells.Adaptive(168.dp),
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = spacedBy(16.dp),
+            maxItemsInEachRow = 2,
         ) {
-            items(gasPricesForStation.gasPrices) { gasPrice ->
+            gasPricesForStation.gasPrices.forEach { gasPrice ->
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = spacedBy(8.dp),
+                    modifier = Modifier.padding(vertical = 4.dp),
                 ) {
                     TagGasPrice(
                         text = gasPrice.label,
@@ -163,31 +165,33 @@ fun GasStationDetailsOpenings(detailsUiState: GasStationDetailsUi, modifier: Mod
             )
         }
     }
-    if (!detailsUiState.is24 && detailsUiState.isOpen) {
-        detailsUiState.openingDaysUi.forEach {
-            Row(Modifier.fillMaxWidth()) {
-                if (it.isBold) {
-                    TextContentMB(
-                        labelString = it.day,
-                        modifier = Modifier
-                            .defaultMinSize(minWidth = 72.dp)
-                            .weight(1f),
-                    )
-                    Row(modifier = Modifier.weight(2f)) {
-                        it.times.forEach {
-                            TextContentMB(labelString = it, modifier = Modifier.weight(1f))
+    Column {
+        if (!detailsUiState.is24 && detailsUiState.isOpen) {
+            detailsUiState.openingDaysUi.forEach {
+                Row(Modifier.fillMaxWidth()) {
+                    if (it.isBold) {
+                        TextContentMB(
+                            labelString = it.day,
+                            modifier = Modifier
+                                .defaultMinSize(minWidth = 72.dp)
+                                .weight(1f),
+                        )
+                        Row(modifier = Modifier.weight(2f)) {
+                            it.times.forEach {
+                                TextContentMB(labelString = it, modifier = Modifier.weight(1f))
+                            }
                         }
-                    }
-                } else {
-                    TextContentMR(
-                        labelString = it.day,
-                        modifier = Modifier
-                            .defaultMinSize(minWidth = 72.dp)
-                            .weight(1f),
-                    )
-                    Row(modifier = Modifier.weight(2f)) {
-                        it.times.forEach {
-                            TextContentMR(labelString = it, modifier = Modifier.weight(1f))
+                    } else {
+                        TextContentMR(
+                            labelString = it.day,
+                            modifier = Modifier
+                                .defaultMinSize(minWidth = 72.dp)
+                                .weight(1f),
+                        )
+                        Row(modifier = Modifier.weight(2f)) {
+                            it.times.forEach {
+                                TextContentMR(labelString = it, modifier = Modifier.weight(1f))
+                            }
                         }
                     }
                 }

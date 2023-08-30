@@ -1085,7 +1085,7 @@
 
     <string name="signup_create_account_cta">Criar uma conta</string>
     <string name="signup_terms_of_service"><![CDATA[
-    Ao criar a minha conta, confirmo ter mais de 18 anos e aceito <a href="https://www.intermarche.com/informations-legales/mentions-legales">as condições gerais de utilização</a> do serviço.
+    Ao criar a minha conta, confirmo ter mais de 18 anos e aceito <a href="https://www.loja-online.intermarche.pt/legal-informations/legal-notices">as condições gerais de utilização</a> do serviço.
     ]]></string>
 
     <string name="signup_account_creation_with_google">com o Google</string>

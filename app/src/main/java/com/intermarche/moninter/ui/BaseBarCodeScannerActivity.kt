@@ -33,7 +33,7 @@ import com.google.common.util.concurrent.ListenableFuture
 import com.google.mlkit.vision.barcode.BarcodeScanner
 import com.google.mlkit.vision.common.InputImage
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.core.analytics.TagContext
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails

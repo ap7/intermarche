@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.appcompat.app.AppCompatActivity
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.domain.store.Store.AccessMode

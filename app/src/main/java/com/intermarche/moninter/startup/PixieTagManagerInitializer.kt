@@ -2,7 +2,7 @@ package com.intermarche.moninter.startup
 
 import android.content.Context
 import androidx.startup.Initializer
-import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager
+import com.intermarche.moninter.core.analytics.trackers.pixie.PixieTagManager
 import com.intermarche.moninter.di.DaggerComponentInjector
 import javax.inject.Inject
 

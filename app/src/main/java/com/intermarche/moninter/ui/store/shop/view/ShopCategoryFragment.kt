@@ -3,8 +3,8 @@ package com.intermarche.moninter.ui.store.shop.view
 import android.os.Bundle
 import androidx.fragment.app.activityViewModels
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.AddToCartFrom
-import com.intermarche.moninter.analytics.RetailMediaFromCalled
+import com.intermarche.moninter.core.analytics.AddToCartFrom
+import com.intermarche.moninter.core.analytics.RetailMediaFromCalled
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product

@@ -4,7 +4,7 @@ import android.app.Application
 import android.content.Context
 import androidx.startup.Initializer
 import com.intermarche.moninter.BuildConfig
-import com.intermarche.moninter.analytics.di.AnalyticsModule
+import com.intermarche.moninter.core.analytics.di.AnalyticsModule
 import com.intermarche.moninter.di.AppModule
 import com.intermarche.moninter.di.CoroutineDispatcherModule
 import com.intermarche.moninter.di.DaggerAppComponent

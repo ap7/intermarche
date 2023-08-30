@@ -2,9 +2,9 @@ package com.intermarche.moninter.ui.shared.retailmedia
 
 import androidx.databinding.ObservableArrayList
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.RetailMediaFromCalled
-import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager.Direction
+import com.intermarche.moninter.core.analytics.RetailMediaFromCalled
+import com.intermarche.moninter.core.analytics.TagManager
+import com.intermarche.moninter.core.analytics.trackers.pixie.PixieTagManager.Direction
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product

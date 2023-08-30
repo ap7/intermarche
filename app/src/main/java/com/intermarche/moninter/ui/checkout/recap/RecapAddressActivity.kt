@@ -10,7 +10,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.CheckoutStep
+import com.intermarche.moninter.core.analytics.CheckoutStep
 import com.intermarche.moninter.databinding.ActivityRecapAddressBinding
 import com.intermarche.moninter.domain.account.address.BillingAddress
 import com.intermarche.moninter.domain.account.address.UserAddress

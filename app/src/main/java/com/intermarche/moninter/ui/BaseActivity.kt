@@ -45,10 +45,10 @@ import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
-import com.intermarche.moninter.analytics.ALERT_CARD_CANCELED
-import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication
+import com.intermarche.moninter.core.analytics.ALERT_CARD_CANCELED
+import com.intermarche.moninter.core.analytics.TagContext
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ResetAppDataUseCase
 import com.intermarche.moninter.domain.incidents.GlobalIncidentSeverity

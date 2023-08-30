@@ -2,8 +2,8 @@ package com.intermarche.moninter.ui.favourite.memo.search
 
 import android.os.Bundle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.TagContext
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase

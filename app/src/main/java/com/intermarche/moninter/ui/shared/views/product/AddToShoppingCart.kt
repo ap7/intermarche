@@ -4,11 +4,11 @@ import android.content.Context
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.AddToCartFrom
-import com.intermarche.moninter.analytics.AddToCartFrom.CLASSIC
-import com.intermarche.moninter.analytics.AddToCartFrom.POP_DISCOUNT
-import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.analytics.TagManager.SearchProductData
+import com.intermarche.moninter.core.analytics.AddToCartFrom
+import com.intermarche.moninter.core.analytics.AddToCartFrom.CLASSIC
+import com.intermarche.moninter.core.analytics.AddToCartFrom.POP_DISCOUNT
+import com.intermarche.moninter.core.analytics.TagManager
+import com.intermarche.moninter.core.analytics.TagManager.SearchProductData
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.Product

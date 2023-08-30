@@ -4,8 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.BackgroundDispatcher
-import com.intermarche.moninter.analytics.SCREEN_WINNING_CHALLENGES
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.SCREEN_WINNING_CHALLENGES
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
 import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.domain.games.GamesUseCase

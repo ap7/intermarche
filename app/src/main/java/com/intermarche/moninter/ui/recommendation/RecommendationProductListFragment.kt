@@ -9,7 +9,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.AddToCartFrom
+import com.intermarche.moninter.core.analytics.AddToCartFrom
 import com.intermarche.moninter.databinding.FragmentRecommendationProductListBinding
 import com.intermarche.moninter.domain.recommendation.RecommendationScope
 import com.intermarche.moninter.ui.BaseActivity

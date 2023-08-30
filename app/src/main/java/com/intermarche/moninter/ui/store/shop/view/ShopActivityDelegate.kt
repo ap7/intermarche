@@ -2,7 +2,7 @@ package com.intermarche.moninter.ui.store.shop.view
 
 import androidx.fragment.app.FragmentManager
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.core.analytics.TagContext
 import com.intermarche.moninter.databinding.ProductShopActivityBinding
 import com.intermarche.moninter.ui.store.shop.ShopViewModel
 

@@ -5,7 +5,7 @@ import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.viewModels
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.AddToCartFrom
+import com.intermarche.moninter.core.analytics.AddToCartFrom
 import com.intermarche.moninter.databinding.ProductShopActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.tools.databinding.bind

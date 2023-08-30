@@ -11,7 +11,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentManager
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogViewModel.ShoppingListChooserPopupListener
 import com.intermarche.moninter.ui.favourite.ShoppingListEditTextDialogFragment.PopupContext.CREATE_LIST

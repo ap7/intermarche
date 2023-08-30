@@ -13,7 +13,7 @@ import androidx.annotation.Keep
 import androidx.fragment.app.DialogFragment
 import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.databinding.CommonsLoaderBinding
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity

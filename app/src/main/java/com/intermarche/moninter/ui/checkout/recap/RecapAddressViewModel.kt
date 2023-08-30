@@ -5,7 +5,7 @@ import androidx.databinding.Observable.OnPropertyChangedCallback
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableInt
 import androidx.lifecycle.viewModelScope
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.address.UserAddress
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase

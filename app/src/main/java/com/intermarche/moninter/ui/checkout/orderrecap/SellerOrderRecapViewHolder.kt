@@ -6,8 +6,8 @@ import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableInt
 import androidx.databinding.library.baseAdapters.BR
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication.Companion.resources
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller

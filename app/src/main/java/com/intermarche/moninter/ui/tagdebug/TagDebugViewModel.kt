@@ -7,8 +7,8 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
-import com.intermarche.moninter.analytics.TagDebug
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.TagDebug
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 

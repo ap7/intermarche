@@ -2,8 +2,8 @@ package com.intermarche.moninter.ui.home
 
 import android.content.SharedPreferences
 import android.os.Build
-import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.core.analytics.TagContext
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard

@@ -5,8 +5,8 @@ import androidx.annotation.WorkerThread
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
-import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.TagContext
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.addPage
 import com.intermarche.moninter.domain.LocalPreferences

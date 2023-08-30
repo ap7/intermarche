@@ -2,7 +2,7 @@ package com.intermarche.moninter.startup
 
 import android.content.Context
 import androidx.startup.Initializer
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.di.DaggerComponentInjector
 import javax.inject.Inject
 

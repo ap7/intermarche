@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.product.families
 
 import androidx.lifecycle.MediatorLiveData
-import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.core.analytics.TagContext
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart

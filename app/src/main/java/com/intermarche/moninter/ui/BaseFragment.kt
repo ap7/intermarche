@@ -3,8 +3,8 @@ package com.intermarche.moninter.ui
 import android.graphics.Bitmap
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.TagContext
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.utils.HighlightUtils
 import kotlinx.coroutines.launch
 import timber.log.Timber

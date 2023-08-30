@@ -1,6 +1,6 @@
 package com.intermarche.moninter.di
 
-import com.intermarche.moninter.analytics.di.AnalyticsModule
+import com.intermarche.moninter.core.analytics.di.AnalyticsModule
 import com.intermarche.moninter.di.marketplace.MkpSellerContactModule
 import com.intermarche.moninter.startup.ABTestInitializer
 import com.intermarche.moninter.startup.ConsentManagerInitializer

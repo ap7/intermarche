@@ -13,7 +13,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.INTERACTION_GAME_CHOICE
+import com.intermarche.moninter.core.analytics.INTERACTION_GAME_CHOICE
 import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.BaseActivity

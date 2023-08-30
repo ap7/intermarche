@@ -11,7 +11,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.DialogFragment
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.databinding.InnitExplanationsDialogBinding
 import com.intermarche.moninter.databinding.InnitExplanationsNutritionDialogBinding
 import com.intermarche.moninter.utils.getViewModel

@@ -24,10 +24,10 @@ import androidx.recyclerview.widget.DefaultItemAnimator
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.AddToCartFrom.AUTO_COMPLETE
-import com.intermarche.moninter.analytics.GalleriesFromCalled
-import com.intermarche.moninter.analytics.RetailMediaFromCalled
-import com.intermarche.moninter.analytics.TagManager.SearchProductData
+import com.intermarche.moninter.core.analytics.AddToCartFrom.AUTO_COMPLETE
+import com.intermarche.moninter.core.analytics.GalleriesFromCalled
+import com.intermarche.moninter.core.analytics.RetailMediaFromCalled
+import com.intermarche.moninter.core.analytics.TagManager.SearchProductData
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.databinding.SearchActivityBinding
 import com.intermarche.moninter.domain.product.Product

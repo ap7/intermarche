@@ -3,8 +3,8 @@ package com.intermarche.moninter.ui.mkp.selleroffer.products
 import android.os.Bundle
 import androidx.fragment.app.activityViewModels
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.TagContext
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.data.network.mkp.seller.offer.MkpSellerOfferRepository
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserSession

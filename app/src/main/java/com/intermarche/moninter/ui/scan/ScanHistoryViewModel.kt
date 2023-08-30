@@ -4,7 +4,7 @@ import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.core.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase

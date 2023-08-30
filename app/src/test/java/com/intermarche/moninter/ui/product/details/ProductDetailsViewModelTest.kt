@@ -6,8 +6,8 @@ import android.os.Looper
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase

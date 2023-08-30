@@ -6,8 +6,8 @@ import androidx.databinding.BindingAdapter
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.AddToCartFrom
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.AddToCartFrom
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.ShoppingCart

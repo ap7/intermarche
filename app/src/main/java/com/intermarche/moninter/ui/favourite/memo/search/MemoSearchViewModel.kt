@@ -2,7 +2,7 @@ package com.intermarche.moninter.ui.favourite.memo.search
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.core.analytics.TagContext
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 

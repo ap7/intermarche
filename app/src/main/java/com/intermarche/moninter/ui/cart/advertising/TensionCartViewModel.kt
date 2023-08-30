@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.cart.advertising
 
 import android.graphics.Color.parseColor
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.domain.DisabledException
 import com.intermarche.moninter.domain.advertisement.TensionCartUseCase
 import com.intermarche.moninter.domain.cart.SynchronizedItems

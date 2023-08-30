@@ -30,10 +30,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.BLOC_LOYALTY
-import com.intermarche.moninter.analytics.ConsumerLoyaltyCardType.WITHOUT_LOYALTY_CARD
-import com.intermarche.moninter.analytics.ConsumerLoyaltyCardType.WITH_LOYALTY_CARD
-import com.intermarche.moninter.analytics.SCREEN_IMPRESSION_BLOC_HOME_RECEIPT
+import com.intermarche.moninter.core.analytics.BLOC_LOYALTY
+import com.intermarche.moninter.core.analytics.ConsumerLoyaltyCardType.WITHOUT_LOYALTY_CARD
+import com.intermarche.moninter.core.analytics.ConsumerLoyaltyCardType.WITH_LOYALTY_CARD
+import com.intermarche.moninter.core.analytics.SCREEN_IMPRESSION_BLOC_HOME_RECEIPT
 import com.intermarche.moninter.tools.analytics.LocalTagManager
 import com.intermarche.moninter.tools.analytics.impression
 import com.intermarche.moninter.ui.account.management.discount.HomeLoyaltyNoCard

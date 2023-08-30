@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.checkout.newdelivery.choosedeliverymode
 
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.domain.UnexpectedException
 import com.intermarche.moninter.domain.account.address.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase

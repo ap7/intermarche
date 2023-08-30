@@ -2,8 +2,8 @@ package com.intermarche.moninter.ui.checkout.recap
 
 import androidx.databinding.ObservableArrayList
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication.Companion.resources
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.ui.checkout.packages.SellerRecapDeliveryItemViewHolder

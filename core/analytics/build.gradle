@@ -9,7 +9,7 @@ def pixi_id_debug = "f96c649d-d6ec-4afc-b8ff-41f65dfd309a"
 def pixi_id_release = "37dbe41a-7007-4f45-b60f-8bfa4f2ef5fa"
 
 android {
-    namespace 'com.intermarche.moninter'
+    namespace 'com.intermarche.moninter.core.analytics'
     compileSdk compile_sdk_version
 
     defaultConfig {

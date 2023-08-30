@@ -9,7 +9,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.intermarche.moninter.BackgroundDispatcher
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.data.network.account.management.AccountNotFoundException
 import com.intermarche.moninter.domain.NetworkUnavailableException
 import com.intermarche.moninter.domain.OnlinePreferences

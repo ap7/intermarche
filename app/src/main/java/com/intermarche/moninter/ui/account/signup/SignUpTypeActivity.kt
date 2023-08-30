@@ -7,8 +7,8 @@ import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.SCREEN_EVENT_PARTICULAR_STEP
-import com.intermarche.moninter.analytics.SCREEN_EVENT_PROFESSIONAL_STEP
+import com.intermarche.moninter.core.analytics.SCREEN_EVENT_PARTICULAR_STEP
+import com.intermarche.moninter.core.analytics.SCREEN_EVENT_PROFESSIONAL_STEP
 import com.intermarche.moninter.ui.PagerViewBaseActivity
 import com.intermarche.moninter.ui.account.signout.SocialAccountSignoutDelegate
 import com.intermarche.moninter.ui.account.signout.SocialAccountSignoutDelegateImpl

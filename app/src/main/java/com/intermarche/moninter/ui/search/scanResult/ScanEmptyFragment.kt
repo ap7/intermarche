@@ -9,7 +9,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.Observer
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.databinding.ScanNoResultViewBinding
 import com.intermarche.moninter.ui.CornerStatus
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity

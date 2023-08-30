@@ -6,7 +6,7 @@ import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.SCREEN_COMMUNITIES_BUDGET_SUCCESS
+import com.intermarche.moninter.core.analytics.SCREEN_COMMUNITIES_BUDGET_SUCCESS
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase
 import com.intermarche.moninter.domain.community.CommunityStatus
 import com.intermarche.moninter.domain.community.CommunityStatusType

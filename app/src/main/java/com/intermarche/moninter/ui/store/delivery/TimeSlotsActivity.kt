@@ -4,9 +4,9 @@ import android.content.Context
 import android.os.Bundle
 import android.os.Parcelable
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.SCREEN_EVENT_DRIVE_STEP
-import com.intermarche.moninter.analytics.SCREEN_EVENT_LIVRAISON_DOMICILE_STEP
-import com.intermarche.moninter.analytics.SCREEN_EVENT_LIVRAISON_STEP
+import com.intermarche.moninter.core.analytics.SCREEN_EVENT_DRIVE_STEP
+import com.intermarche.moninter.core.analytics.SCREEN_EVENT_LIVRAISON_DOMICILE_STEP
+import com.intermarche.moninter.core.analytics.SCREEN_EVENT_LIVRAISON_STEP
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.PagerViewBaseActivity

@@ -9,8 +9,8 @@ import com.batch.android.PushNotificationType.LIGHTS
 import com.batch.android.PushNotificationType.NONE
 import com.batch.android.PushNotificationType.SOUND
 import com.batch.android.PushNotificationType.VIBRATE
-import com.intermarche.moninter.data.batch.BatchTagSender
-import com.intermarche.moninter.data.batch.BatchTagSender.Companion.BATCH_PUSH_OPTIN
+import com.intermarche.moninter.core.analytics.data.batch.BatchTagSender
+import com.intermarche.moninter.core.analytics.data.batch.BatchTagSender.Companion.BATCH_PUSH_OPTIN
 import java.util.EnumSet
 
 /**

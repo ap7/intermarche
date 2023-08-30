@@ -8,8 +8,8 @@ import android.view.Menu
 import android.view.MenuItem
 import androidx.activity.viewModels
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.INTERACTION_ADVANTAGES
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.INTERACTION_ADVANTAGES
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.databinding.GenericActivityNocartComposeBinding
 import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig

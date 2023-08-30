@@ -2,7 +2,7 @@ package com.intermarche.moninter.ui.shared.dialog
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.core.analytics.TagContext
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.product.Product
 import kotlinx.coroutines.CoroutineDispatcher

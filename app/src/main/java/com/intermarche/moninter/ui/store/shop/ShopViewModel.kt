@@ -8,7 +8,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.core.analytics.TagContext
 import com.intermarche.moninter.domain.advertisement.LuckyCartPageType.PAGE_DISCOUNT
 import com.intermarche.moninter.domain.advertisement.LuckyCartPageType.PAGE_SHOP
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase

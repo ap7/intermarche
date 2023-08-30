@@ -3,11 +3,11 @@ package com.intermarche.moninter.ui.shared.retailmedia
 import androidx.viewpager2.widget.ViewPager2
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.RetailMediaFromCalled
-import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager.Direction
-import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager.Direction.LEFT
-import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager.Direction.RIGHT
+import com.intermarche.moninter.core.analytics.RetailMediaFromCalled
+import com.intermarche.moninter.core.analytics.TagManager
+import com.intermarche.moninter.core.analytics.trackers.pixie.PixieTagManager.Direction
+import com.intermarche.moninter.core.analytics.trackers.pixie.PixieTagManager.Direction.LEFT
+import com.intermarche.moninter.core.analytics.trackers.pixie.PixieTagManager.Direction.RIGHT
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.retailmedia.DiptyqueV2

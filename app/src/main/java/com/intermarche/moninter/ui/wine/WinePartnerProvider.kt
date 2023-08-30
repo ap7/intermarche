@@ -4,7 +4,7 @@ import android.os.Parcelable
 import androidx.annotation.Keep
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.trackers.WinePartnerTracker
+import com.intermarche.moninter.core.analytics.trackers.WinePartnerTracker
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.product.productcell.WineProposalUiData
 import com.intermarche.moninter.ui.wine.BeverageConfigWorld.BEER

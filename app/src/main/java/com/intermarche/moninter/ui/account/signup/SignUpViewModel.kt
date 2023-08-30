@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.account.signup
 import androidx.annotation.Keep
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.viewModelScope
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountService

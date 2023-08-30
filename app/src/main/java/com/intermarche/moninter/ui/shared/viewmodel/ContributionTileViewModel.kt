@@ -7,7 +7,7 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.databinding.BindingAdapter
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.LocalImpressionState
 import com.intermarche.moninter.tools.analytics.LocalTagManager
 import com.intermarche.moninter.tools.analytics.rememberDefaultImpressionState

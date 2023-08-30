@@ -12,8 +12,8 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.RetailMediaFromCalled
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.RetailMediaFromCalled
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.databinding.ContributionTileBlocLayoutBinding
 import com.intermarche.moninter.databinding.DiptyqueV2LayoutBinding
 import com.intermarche.moninter.databinding.EndcapBlocLayoutBinding

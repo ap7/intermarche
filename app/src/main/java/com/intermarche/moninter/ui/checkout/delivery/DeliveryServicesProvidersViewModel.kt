@@ -7,8 +7,8 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.INTERACTION_CHOOSE_PARTNER_CLICK
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.INTERACTION_CHOOSE_PARTNER_CLICK
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID

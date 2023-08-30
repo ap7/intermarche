@@ -7,9 +7,9 @@ import android.view.Menu
 import android.view.MenuItem
 import androidx.activity.result.contract.ActivityResultContracts
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.SCREEN_COMMUNITIES_BABY_UNSUB
-import com.intermarche.moninter.analytics.SCREEN_COMMUNITIES_BUDGET_UNSUB
-import com.intermarche.moninter.analytics.SCREEN_COMMUNITIES_FAM_UNSUB
+import com.intermarche.moninter.core.analytics.SCREEN_COMMUNITIES_BABY_UNSUB
+import com.intermarche.moninter.core.analytics.SCREEN_COMMUNITIES_BUDGET_UNSUB
+import com.intermarche.moninter.core.analytics.SCREEN_COMMUNITIES_FAM_UNSUB
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase.Companion.COMMUNITY_TYPE_BABY
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase.Companion.COMMUNITY_TYPE_BUDGET
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase.Companion.COMMUNITY_TYPE_FAMILY

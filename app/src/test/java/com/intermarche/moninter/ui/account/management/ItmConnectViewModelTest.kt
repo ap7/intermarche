@@ -5,8 +5,8 @@ import android.content.SharedPreferences
 import android.os.Build
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import androidx.browser.customtabs.CustomTabsIntent
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests

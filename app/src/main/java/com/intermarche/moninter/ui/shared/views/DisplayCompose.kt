@@ -10,8 +10,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.intermarche.moninter.analytics.RetailMediaFromCalled
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.RetailMediaFromCalled
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
 import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton

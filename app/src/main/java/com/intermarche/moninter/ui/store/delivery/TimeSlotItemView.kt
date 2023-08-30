@@ -5,7 +5,7 @@ import android.widget.TextView
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.databinding.DeliverySlotListItemBinding
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate

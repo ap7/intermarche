@@ -13,8 +13,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.AddToCartFrom
-import com.intermarche.moninter.analytics.CheckoutStep
+import com.intermarche.moninter.core.analytics.AddToCartFrom
+import com.intermarche.moninter.core.analytics.CheckoutStep
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 import com.intermarche.moninter.domain.onboarding.ActionOnAddToCart

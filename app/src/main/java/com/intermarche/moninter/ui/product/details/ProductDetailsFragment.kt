@@ -30,7 +30,7 @@ import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.AddToCartFrom.SHOPPING_LIST
+import com.intermarche.moninter.core.analytics.AddToCartFrom.SHOPPING_LIST
 import com.intermarche.moninter.databinding.ProductDetailsFragmentBinding
 import com.intermarche.moninter.domain.landing.MobileLandingUseCase
 import com.intermarche.moninter.ui.BaseActivity

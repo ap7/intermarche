@@ -10,10 +10,10 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.INTERACTION_CONSENTEMENT_CIBLAGE_PUB
-import com.intermarche.moninter.analytics.INTERACTION_CONSENTEMENT_COMMUNICATION
-import com.intermarche.moninter.analytics.INTERACTION_CONSENTEMENT_NAVIGATION
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.INTERACTION_CONSENTEMENT_CIBLAGE_PUB
+import com.intermarche.moninter.core.analytics.INTERACTION_CONSENTEMENT_COMMUNICATION
+import com.intermarche.moninter.core.analytics.INTERACTION_CONSENTEMENT_NAVIGATION
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.domain.account.Account.OptOuts
 import com.intermarche.moninter.domain.account.Account.Optins
 import com.intermarche.moninter.domain.account.GetOptInsUseCase

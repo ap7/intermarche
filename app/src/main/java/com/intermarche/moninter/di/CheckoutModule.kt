@@ -1,8 +1,8 @@
 package com.intermarche.moninter.di
 
 import com.google.gson.Gson
-import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.TagContext
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.data.checkout.CheckoutInfosLocalRepository
 import com.intermarche.moninter.data.network.checkout.CheckoutTunnelApi
 import com.intermarche.moninter.data.network.checkout.OrderRepositoryImpl

@@ -5,7 +5,7 @@ import androidx.databinding.BindingAdapter
 import androidx.lifecycle.Observer
 import androidx.viewpager.widget.ViewPager
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagDebug
+import com.intermarche.moninter.core.analytics.TagDebug
 import com.intermarche.moninter.databinding.ActivityTagDebugBinding
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity

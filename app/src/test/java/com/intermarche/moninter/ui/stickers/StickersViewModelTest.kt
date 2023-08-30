@@ -4,8 +4,8 @@ import android.os.Build
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.drawable
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.domain.onboarding.Highlights.STICKERS_HIGHLIGHT_ONBOARDING
 import com.intermarche.moninter.domain.onboarding.Highlights.STICKERS_MANUAL
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase

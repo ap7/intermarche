@@ -25,10 +25,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.BLOC_HOME_PROMO_IMPRESSION_PREFIX
-import com.intermarche.moninter.analytics.BLOC_PROMO
-import com.intermarche.moninter.analytics.ConsumerPromotionType
-import com.intermarche.moninter.analytics.HOME_PROMOTION_SLIDER_IMPRESSION
+import com.intermarche.moninter.core.analytics.BLOC_HOME_PROMO_IMPRESSION_PREFIX
+import com.intermarche.moninter.core.analytics.BLOC_PROMO
+import com.intermarche.moninter.core.analytics.ConsumerPromotionType
+import com.intermarche.moninter.core.analytics.HOME_PROMOTION_SLIDER_IMPRESSION
 import com.intermarche.moninter.tools.analytics.LocalImpressionState
 import com.intermarche.moninter.tools.analytics.LocalTagManager
 import com.intermarche.moninter.tools.analytics.ProvideImpressionState

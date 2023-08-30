@@ -5,7 +5,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager.widget.PagerAdapter
-import com.intermarche.moninter.analytics.TagDebug
+import com.intermarche.moninter.core.analytics.TagDebug
 import com.intermarche.moninter.ui.tagdebug.TagDebugModel.TagDebugClickListener
 import com.intermarche.moninter.ui.utils.databinding.autobind
 

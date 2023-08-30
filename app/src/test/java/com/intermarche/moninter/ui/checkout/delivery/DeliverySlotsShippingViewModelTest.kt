@@ -3,8 +3,8 @@ package com.intermarche.moninter.ui.checkout.delivery
 import android.content.SharedPreferences
 import android.os.Build
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.domain.account.address.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig

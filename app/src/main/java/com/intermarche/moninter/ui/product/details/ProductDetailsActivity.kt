@@ -8,9 +8,9 @@ import android.view.View
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
-import com.intermarche.moninter.analytics.INNIT_PRODUCT_DETAILS_SCREEN_NAME
-import com.intermarche.moninter.analytics.ITM_PRODUCT_DETAILS_SCREEN_NAME
-import com.intermarche.moninter.analytics.MKP_PRODUCT_DETAILS_SCREEN_NAME
+import com.intermarche.moninter.core.analytics.INNIT_PRODUCT_DETAILS_SCREEN_NAME
+import com.intermarche.moninter.core.analytics.ITM_PRODUCT_DETAILS_SCREEN_NAME
+import com.intermarche.moninter.core.analytics.MKP_PRODUCT_DETAILS_SCREEN_NAME
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
 import com.intermarche.moninter.domain.advantages.CustomOffer
 import com.intermarche.moninter.domain.product.Product

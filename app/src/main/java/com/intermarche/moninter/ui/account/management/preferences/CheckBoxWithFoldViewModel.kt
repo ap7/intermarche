@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.account.management.preferences
 
 import androidx.databinding.ObservableBoolean
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.ui.shared.views.toOpt
 
 class CheckBoxWithFoldViewModel(

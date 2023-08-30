@@ -7,7 +7,7 @@ import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.SCREEN_TICKETS_LIST
+import com.intermarche.moninter.core.analytics.SCREEN_TICKETS_LIST
 import com.intermarche.moninter.domain.account.tickets.StoreTicket
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.isFrFlavor

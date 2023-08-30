@@ -8,8 +8,8 @@ import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.analytics.pdm.GATagTemplate
+import com.intermarche.moninter.core.analytics.TagManager
+import com.intermarche.moninter.core.analytics.pdm.GATagTemplate
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.safeCreateFile

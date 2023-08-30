@@ -5,8 +5,8 @@ import androidx.databinding.Bindable
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import com.intermarche.moninter.BR
-import com.intermarche.moninter.analytics.INTERACTION_CONSENTEMENT_COMMUNICATION
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.analytics.INTERACTION_CONSENTEMENT_COMMUNICATION
+import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender

@@ -10,27 +10,21 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.LinearLayout
-import android.widget.TextView
 import androidx.compose.ui.platform.ComposeView
-import androidx.core.view.doOnLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.system.USABILLA_FORM_ID_SES_SURVEY
-import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.management.offline.OfflineScreenActionDelegate
 import com.intermarche.moninter.ui.account.management.offline.OfflineScreenActionDelegateImpl
 import com.intermarche.moninter.ui.account.management.offline.OfflineScreenCompose
 import com.intermarche.moninter.ui.account.signup.credentials.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.splash.view.LoginProvider
-import com.intermarche.moninter.ui.usabilla.UsabillaViewWrapper
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.launchSignInFragment
 import com.intermarche.moninter.utils.show
-import kotlin.math.abs
 
 class AccountNotConnectedFragment :
     BaseFragment(),
@@ -53,7 +47,6 @@ class AccountNotConnectedFragment :
     private val signInButton by bindView<Button>(R.id.sign_in_button)
     private val signUpButton by bindView<Button>(R.id.sign_up_button)
     private val goToHelpButton by bindView<Button>(R.id.sign_in_go_to_help_button)
-    private val usabillaCta by bindView<TextView>(R.id.usabilla_cta)
 
     // ================================================
     // Lifecycle
@@ -76,25 +69,6 @@ class AccountNotConnectedFragment :
         super.onViewCreated(view, savedInstanceState)
         initViews()
         setHasOptionsMenu(true)
-        if (FeatureFlippingConfig.isUsabillaIdEnabled()) {
-            usabillaCta.doOnLayout {
-                it.apply {
-                    rotation = 270.toFloat()
-                    translationX = ((abs(width - height) / 2)).toFloat()
-                    if (visibility != View.VISIBLE) {
-                        visibility = View.GONE
-                    }
-                }
-            }
-            addUsabillaVerticalCta()
-        }
-    }
-
-    private fun addUsabillaVerticalCta() {
-        (requireActivity() as? BaseActivity)?.let {
-            it.usabillaCta = UsabillaViewWrapper(usabillaCta)
-            it.loadUsabilla(USABILLA_FORM_ID_SES_SURVEY)
-        }
     }
 
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {

@@ -11,23 +11,6 @@
         android:orientation="horizontal"
         app:layout_constraintGuide_percent="0.1" />
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintTop_toTopOf="@+id/guideline"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:id="@+id/usabilla_cta"
-        android:paddingTop="10dp"
-        android:paddingBottom="10dp"
-        android:paddingStart="@dimen/value_16dp"
-        android:paddingEnd="@dimen/value_16dp"
-        style="@style/buttonM"
-        android:rotation="-90"
-        android:visibility="invisible"
-        android:textColor="@color/white"
-        android:text="@string/usabilla_button_title"
-        android:background="@drawable/bg_floating_button" />
-
     <LinearLayout
         android:id="@+id/authentication_container"
         android:layout_width="match_parent"

@@ -18,6 +18,7 @@ import com.intermarche.moninter.ui.account.management.socialAccount.SocialAccoun
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.splash.view.LoginProvider
 import com.intermarche.moninter.ui.store.data.StoreType
+import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorLauncherParams
 import com.intermarche.moninter.utils.goTo
@@ -143,6 +144,12 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
         super.onSignOut()
         goTo(createAutoCloseIntent(this))
     }
+
+    override fun shouldAskForCartsMerging() {
+        lifecycleScope.launch {
+            viewModel.manageCarts()
+        }
+    }
 // ================================================
 // Private
 // ================================================
@@ -182,6 +189,10 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
                 storeLocatorActivityResultLauncher.launch(
                     StoreLocatorLauncherParams(StoreType.DRIVE),
                 )
+            }
+
+            is ItmConnectViewModel.SingleEvent.ChooseStore -> {
+                handleStoreStatus(redirection.storeStatus)
             }
         }
     }

@@ -21,6 +21,10 @@ import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase.MergeOptions
 import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase.MergeOptions.FUSION
 import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase.MergeOptions.KEEP_LOCAL
 import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase.MergeOptions.KEEP_REMOTE
+import com.intermarche.moninter.domain.store.user.StoreStatus
+import com.intermarche.moninter.domain.store.user.StoreStatusException
+import com.intermarche.moninter.domain.store.user.UserShouldChooseBetween
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.isPtFlavor
 import com.intermarche.moninter.tools.auth.AuthStateManager
@@ -66,6 +70,7 @@ class ItmConnectViewModel(
     private val loginProvider: LoginProvider,
     private val onlinePreferences: OnlinePreferences,
     private val tagManager: TagManager,
+    private val userStoreManager: UserStoresManager,
     @BackgroundDispatcher private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
     private val _state: MutableStateFlow<ItmConnectUiState> = MutableStateFlow(
@@ -83,6 +88,7 @@ class ItmConnectViewModel(
         object FinishWithSuccess : SingleEvent()
         object FinishWithFailure : SingleEvent()
         object FinishWithCanceled : SingleEvent()
+        class ChooseStore(val storeStatus: StoreStatus) : SingleEvent()
     }
 
     private val _singleEvent = MutableSharedFlow<SingleEvent>()
@@ -273,12 +279,7 @@ class ItmConnectViewModel(
                 manageAuthUseCase.loadDataOnConnect().await()
             }.mapCatching {
                 fetchedAccount = it
-                if (FeatureFlippingConfig.isAnonymousCartEnabled()) {
-                    handleCarts()
-                } else {
-                    mergeCartsOnAuthUseCase.syncCarts()
-                    manageAuthSuccess()
-                }
+                handleStores()
             }.onSuccess {
                 _state.update {
                     it.copy(
@@ -311,6 +312,31 @@ class ItmConnectViewModel(
                         )
                     }
                 }
+            }
+        }
+    }
+
+    private suspend fun handleStores() {
+        runSuspendCatching {
+            userStoreManager.getStoreOrError().await()
+        }.onSuccess {
+            manageCarts()
+        }.onFailure {
+            if (it is StoreStatusException && it.storeStatus is UserShouldChooseBetween) {
+                _singleEvent.emit(SingleEvent.ChooseStore(it.storeStatus))
+            } else {
+                manageAuthSuccess()
+            }
+        }
+    }
+
+    suspend fun manageCarts() {
+        withContext(backgroundDispatcher) {
+            if (FeatureFlippingConfig.isAnonymousCartEnabled()) {
+                handleCarts()
+            } else {
+                mergeCartsOnAuthUseCase.syncCarts()
+                manageAuthSuccess()
             }
         }
     }
@@ -494,6 +520,7 @@ class ItmConnectViewModelFactory(
     private val mergeCartsOnAuthUseCase: MergeCartsOnAuthUseCase,
     private val manageAuthSuccessUseCase: ManageAuthSuccessUseCase,
     private val onlinePreferences: OnlinePreferences,
+    private val userStoreManager: UserStoresManager,
     private val tagManager: TagManager,
 ) : Factory {
 
@@ -509,6 +536,7 @@ class ItmConnectViewModelFactory(
             loginProvider = extras[DEFAULT_ARGS_KEY]
                 ?.parcelable(LOGIN_PROVIDER_KEY) ?: LoginProvider.ITM(),
             tagManager = tagManager,
+            userStoreManager = userStoreManager,
         ) as T
     }
 }

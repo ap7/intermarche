@@ -104,6 +104,7 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
             if (shouldShowLoyaltyCanceled) {
                 baseActivity.showLoyaltyCardCanceled()
             }
+            baseActivity.shouldAskForCartsMerging()
         }
         dismiss()
     }

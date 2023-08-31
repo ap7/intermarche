@@ -743,6 +743,7 @@ class AppModule(private val application: Application) {
         manageAuthSuccessUseCase: ManageAuthSuccessUseCase,
         onlinePreferences: OnlinePreferences,
         tagManager: TagManager,
+        userStoreManager: UserStoresManager,
     ): ItmConnectViewModelFactory {
         return ItmConnectViewModelFactory(
             manageAuthUseCase = manageAuthUseCase,
@@ -753,6 +754,7 @@ class AppModule(private val application: Application) {
             manageAuthSuccessUseCase = manageAuthSuccessUseCase,
             onlinePreferences = onlinePreferences,
             tagManager = tagManager,
+            userStoreManager = userStoreManager,
         )
     }
 

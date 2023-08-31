@@ -463,6 +463,8 @@ abstract class BaseActivity(
         }
     }
 
+    open fun shouldAskForCartsMerging() {}
+
     fun showBusinessExceptionDialog(
         title: String?,
         message: String? = null,

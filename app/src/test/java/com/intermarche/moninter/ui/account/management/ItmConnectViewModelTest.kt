@@ -8,6 +8,7 @@ import androidx.browser.customtabs.CustomTabsIntent
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -69,6 +70,7 @@ class ItmConnectViewModelTest {
     private lateinit var exceptionReporter: ExceptionReporter
     private lateinit var mergeCartsOnAuthUseCase: MergeCartsOnAuthUseCase
     private lateinit var tagManager: TagManager
+    private lateinit var userStoresManager: UserStoresManager
 
     private var config = mock<AuthorizationServiceConfiguration>()
 
@@ -95,6 +97,7 @@ class ItmConnectViewModelTest {
         mergeCartsOnAuthUseCase = mock()
         sharedPreferences = mock()
         tagManager = mock()
+        userStoresManager = mock()
 
         FeatureFlippingLocal.init(sharedPreferences)
 
@@ -115,6 +118,7 @@ class ItmConnectViewModelTest {
             LoginProvider.ITM(),
             mock(),
             tagManager,
+            userStoresManager,
             testDispatcher,
         )
     }

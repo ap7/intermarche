@@ -50,7 +50,7 @@ class MergeCartsOnAuthUseCase(
         val connectedCarts = getConnectedCarts(shoppingCartRepository.snapshot)
 
         return when {
-            shoppingCartRepository.anonymousCartId == null || anonymousCartsAmount == 0.0 -> {
+            anonymousCartsAmount == 0.0 -> {
                 connectedCarts?.let { applyConnectedCart(it) }
                 null
             }

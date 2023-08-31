@@ -623,7 +623,7 @@ private setupReleasePTBuildConfig(variant) {
     variant.buildConfigField "String", "GAMES_URL", "\"https://www.intermarche.com/avantages-fidelite/jeux-concours-app/\""
 
     variant.buildConfigField "String", "CDN_URL", "\"https://cdn.intermarche.com/mobileAppAssets/\""
-    variant.buildConfigField "String", "CDN_URL_BASE_URL", "\"https://cdn.intermarche.com/\""
+    variant.buildConfigField "String", "CDN_URL_BASE_URL", "\"https://cdn.intermarche.pt/\""
 
     variant.buildConfigField "String", "ADJUST_TOKEN", "\"c9b3thpi11xc\""
 

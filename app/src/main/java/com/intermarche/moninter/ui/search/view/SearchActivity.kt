@@ -5,16 +5,23 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Parcelable
 import android.view.View
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInteropFilter
-import androidx.compose.ui.viewinterop.AndroidViewBinding
-import androidx.databinding.DataBindingUtil
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -48,7 +55,10 @@ import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
@@ -67,6 +77,8 @@ import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel.Listener
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModelFactory
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
+import com.intermarche.moninter.ui.search.SearchSuggestionCategoriesViewHolder
+import com.intermarche.moninter.ui.search.SearchSuggestionPropositionsViewHolder
 import com.intermarche.moninter.ui.search.SearchViewModelFactory
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
@@ -87,6 +99,7 @@ import com.intermarche.moninter.ui.utils.clickhandler.handleLuckyCartClick
 import com.intermarche.moninter.ui.utils.clickhandler.onGallerieSelected
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.utils.DividerViewHolder
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.getXanderUserAgent
@@ -1106,8 +1119,16 @@ fun AutoCompleteSuggestionSearch(
                     )
                 }
 
-                else -> {
-                    GenericAutoBindCompose(it)
+                is SearchSuggestionPropositionsViewHolder -> {
+                    SearchSuggestionPropositionsComposable(it)
+                }
+
+                is SearchSuggestionCategoriesViewHolder -> {
+                    SearchSuggestionCategoriesCompose(it)
+                }
+
+                is DividerViewHolder -> {
+                    ItmDivider(modifier = Modifier.fillMaxWidth())
                 }
             }
         }
@@ -1115,15 +1136,46 @@ fun AutoCompleteSuggestionSearch(
 }
 
 @Composable
-fun GenericAutoBindCompose(autoBindedViewModel: AutobindedViewModel) {
-    AndroidViewBinding(factory = { inflater, parent, attachToParent ->
-        DataBindingUtil.inflate(
-            inflater,
-            autoBindedViewModel.layout,
-            parent,
-            false,
-        )
-    }, update = {
-        setVariable(autoBindedViewModel.variable, autoBindedViewModel)
-    })
+fun SearchSuggestionPropositionsComposable(state: SearchSuggestionPropositionsViewHolder) {
+    TextContentMR(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(ItmColors.white)
+            .clickable {
+                state.onSuggestionSelected()
+            }
+            .padding(16.dp),
+        labelString = state.suggestion,
+    )
+}
+
+@Composable
+fun SearchSuggestionCategoriesCompose(state: SearchSuggestionCategoriesViewHolder) {
+    TextContentMR(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(ItmColors.white)
+            .clickable { state.onSuggestionSelected() }
+            .padding(16.dp),
+        labelAnnotatedString = buildAnnotatedString {
+            val separator = LocalContext.current.getString(R.string.suggestion_shelves_separator)
+            val categories = state.family.name.split(">")
+            categories.forEachIndexed { index, category ->
+                if (index > 0) {
+                    append(separator)
+                }
+
+                val isLastCategory = index == categories.size - 1
+                val style = if (isLastCategory) {
+                    SpanStyle(fontWeight = FontWeight.Bold)
+                } else {
+                    SpanStyle()
+                }
+
+                withStyle(style) {
+                    append(category)
+                }
+            }
+        },
+    )
 }

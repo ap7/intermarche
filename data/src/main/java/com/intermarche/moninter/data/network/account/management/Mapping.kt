@@ -105,11 +105,9 @@ internal fun AccountRequest.toNewAccountJson(
     localStoreId: String? = null,
 ) = NewAccountJson(
     storeId = localStoreId ?: storeId,
-    profileType = isPro?.let { if (it) Account.ProfileType.LEGAL else Account.ProfileType.NATURAL },
     gender = gender?.value?.toString(),
     firstName = firstName,
     lastName = lastName,
-    email = email,
     phoneNumber = phone,
     mobileNumber = cellPhone,
     birthdate = birthDate?.toLocalDate(formatter)?.format(communityDateFormatter),

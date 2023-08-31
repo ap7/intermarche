@@ -25,10 +25,12 @@ import com.intermarche.moninter.domain.account.wallet.MeansOfPaymentRequestJson
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.isPtFlavor
 import com.intermarche.moninter.utils.runSuspendCatching
 import io.reactivex.Single
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.rx2.await
 import kotlinx.coroutines.withContext
 import retrofit2.HttpException
 
@@ -112,18 +114,31 @@ class NetworkAccountService(
             throw throwable
         }
     }
-
     override suspend fun updateAccountNew(
         accountId: String,
         accountRequest: AccountRequest,
     ): Result<Unit> {
+        if (isPtFlavor()) {
+            return withContext(backgroundDispatcher) {
+                executeSafeApiCall {
+                    accountApi.updateAccountLegacy(
+                        accountId,
+                        accountRequest.toJson().copy(email = null),
+                    )
+                }.mapCatching {
+                    val accountJson =
+                        accountApi.getAccount(accountId).await()
+                    onlinePreferences.saveAccount(accountJson.toDomain(genders, countries))
+                }
+            }
+        }
         return executeSafeApiCall {
             accountApi.updateAccountNew(
                 accountId,
                 accountRequest.toNewAccountJson(),
             )
         }.mapCatching {
-            val account = it.toDomain(genders, countries)
+            val account = accountApi.getAccount(accountId).await().toDomain(genders, countries)
             onlinePreferences.saveAccount(account)
         }.recoverCatching {
             val throwable = wrapUpdateError(it)

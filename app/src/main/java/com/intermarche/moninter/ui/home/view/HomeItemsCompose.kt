@@ -96,6 +96,7 @@ fun StoreAndLastOrderCompose(
                     modifier = Modifier.padding(horizontal = HOME_HORIZONTAL_PADDING),
                     store = store,
                     ladTimeSlot = ladTimeSlot,
+                    driveTimeSlot = driveTimeSlot,
                     onClick = onClickStoreDetails,
                     onClickChangeStore = onClickChangeStore,
                     onClickTimeSlots = onClickTimeSlots,

@@ -60,6 +60,7 @@ fun StoreInformationView(
     modifier: Modifier = Modifier,
     store: Store?,
     ladTimeSlot: NextTimeSlot?,
+    driveTimeSlot: NextTimeSlot? = null,
     onClick: () -> Unit,
     onClickChangeStore: () -> Unit,
     onClickTimeSlots: () -> Unit,
@@ -91,26 +92,30 @@ fun StoreInformationView(
                     )
                 }
                 ItmDivider()
-                if (ladTimeSlot != null) {
-                    TextContentMSB(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable {
-                                onClickTimeSlots.invoke()
-                            }
-                            .padding(vertical = 8.dp),
-                        labelRes = R.string.home_see_next_slots_message,
-                        textAlign = TextAlign.Center,
-                    )
-                } else {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 8.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        TextContentMB(labelRes = R.string.home_next_timeslot_error_title)
-                        TextContentMR(labelRes = R.string.home_next_timeslot_error_message)
+                when {
+                    ladTimeSlot != null || driveTimeSlot != null -> {
+                        TextContentMSB(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    onClickTimeSlots.invoke()
+                                }
+                                .padding(vertical = 8.dp),
+                            labelRes = R.string.home_see_next_slots_message,
+                            textAlign = TextAlign.Center,
+                        )
+                    }
+
+                    else -> {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 8.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            TextContentMB(labelRes = R.string.home_next_timeslot_error_title)
+                            TextContentMR(labelRes = R.string.home_next_timeslot_error_message)
+                        }
                     }
                 }
             }
@@ -305,22 +310,31 @@ private fun FreeDelivery(timeSlot: NextTimeSlot, modifier: Modifier = Modifier) 
             val res = when {
                 firstOrderFreeDelivery && hasTreshold ->
                     R.string.home_store_free_delivery_first_order_cart_threshold
+
                 firstOrderFreeDelivery ->
                     R.string.home_store_free_delivery_first_order
+
                 existExtraCost && existIncreasedPricing && hasTreshold ->
                     R.string.home_store_free_delivery_extra_costs_depend_timeslot_cart_threshold
+
                 existExtraCost && existIncreasedPricing ->
                     R.string.home_store_free_delivery_extra_costs_depend_timeslot
+
                 existExtraCost && hasTreshold ->
                     R.string.home_store_free_delivery_extra_costs_cart_threshold
+
                 existExtraCost ->
                     R.string.home_store_free_delivery_extra_costs
+
                 existIncreasedPricing && hasTreshold ->
                     R.string.home_store_free_delivery_depend_timeslot_cart_threshold
+
                 existIncreasedPricing ->
                     R.string.home_store_free_delivery_depend_timeslot
+
                 hasTreshold ->
                     R.string.home_store_free_delivery_cart_threshold
+
                 else ->
                     R.string.home_store_free_delivery
             }

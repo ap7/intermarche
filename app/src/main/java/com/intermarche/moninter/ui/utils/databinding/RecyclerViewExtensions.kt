@@ -60,6 +60,7 @@ fun setViewAndModels(
     }
 }
 
+@Suppress("CyclomaticComplexMethod")
 @BindingAdapter(
     "autobind",
     "layoutManager",
@@ -91,7 +92,10 @@ fun autobind(
     if (recycler.adapter == null || recycler.adapter !is AutobindedViewModelAdapter) {
         recycler.adapter = AutobindedViewModelAdapter(recycler.context)
     }
-    if (recycler.layoutManager == null) {
+    val currentLayoutManager = recycler.layoutManager
+    // even if we define layoutManager in xml, the system calls ,the first time,  this methode
+    // with a null in the layoutManager parameter
+    if (currentLayoutManager == null) {
         layoutManagerType?.let {
             recycler.layoutManager = when (it) {
                 is GridLayoutManagerType -> GridLayoutManager(recycler.context, it.spanCount)
@@ -105,8 +109,22 @@ fun autobind(
             recycler.layoutManager =
                 layoutManager ?: LinearLayoutManager(recycler.context, VERTICAL, false)
         }
+    } else {
+        //  when the second time  this methode is called by the system automatically ,
+        // we have the value of the layoutManager parameter so we check
+        // if the layout manager is the same as the already set
+        // the check is based on the type and the orientation(in case they are LinearLayoutManagers)
+        layoutManager?.let {
+            if (!(
+                    currentLayoutManager is LinearLayoutManager &&
+                        layoutManager is LinearLayoutManager &&
+                        layoutManager.orientation == currentLayoutManager.orientation
+                    )
+            ) {
+                recycler.layoutManager = layoutManager
+            }
+        }
     }
-
     (recycler.adapter as? AutobindedViewModelAdapter)?.apply {
         onItemClickListener?.let { setOnItemClickListener(it) }
         setItemsAnimation(

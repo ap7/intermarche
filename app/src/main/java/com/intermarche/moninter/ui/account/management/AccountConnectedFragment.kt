@@ -324,7 +324,6 @@ class AccountConnectedFragment : BaseFragment() {
     private enum class InteractionTags(val label: String) {
         ORDERS("mes_commandes"),
         ADVANTAGES("mes_avantages"),
-        CONSOMIEUX("consomieux"),
         INFORMATIONS("mes_informations"),
         LEGAL_NOTICE("mentions_légales"),
         SAV("aide_et_contact"),

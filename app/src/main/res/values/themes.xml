@@ -163,7 +163,7 @@
         <item name="colorControlActivated">#81B606</item>
     </style>
 
-    <style name="bilanConsoSpinner" parent="Widget.AppCompat.Spinner">
+    <style name="savingsDateSpinner" parent="Widget.AppCompat.Spinner">
         <item name="android:textAppearance">@style/AppTheme.TextAppearance</item>
         <item name="android:paddingEnd">15dp</item>
     </style>

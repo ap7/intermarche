@@ -8,7 +8,7 @@
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.account.consomieux.BilanConsoSavingsViewModel" />
+            type="com.intermarche.moninter.ui.account.savings.SavingsViewModel" />
 
     </data>
 
@@ -70,7 +70,7 @@
                         tools:text="183$" />
 
                     <androidx.appcompat.widget.AppCompatSpinner
-                        style="@style/bilanConsoSpinner"
+                        style="@style/savingsDateSpinner"
                         reportDate="@{model.getDateSpinnerEntries(context, true)}"
                         selectedReportDate="@={model.dateSelected}"
                         android:layout_width="wrap_content"

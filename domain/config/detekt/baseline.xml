@@ -85,17 +85,6 @@
     <ID>DataClassShouldBeImmutable:ScoreLevel.kt$ScoreLevel$var color: String?</ID>
     <ID>DataClassShouldBeImmutable:Shop.kt$HomeShops$var failedToRefresh: Boolean = false</ID>
     <ID>DataClassShouldBeImmutable:ShopAnimations.kt$ShopAnimation$var consentChecked: Boolean = false</ID>
-    <ID>DataClassShouldBeImmutable:SmartConsoPreferencesAnsweredValue.kt$SmartConsoPreferencesAnsweredValue$var answersChosen: List&lt;Int&gt;? = null</ID>
-    <ID>DataClassShouldBeImmutable:SmartConsoPreferencesAnsweredValue.kt$SmartConsoPreferencesAnsweredValue$var text: String? = null</ID>
-    <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaire.kt$SmartConsoPreferencesQuestion$var answeredValue: String = ""</ID>
-    <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaire.kt$SmartConsoPreferencesQuestion$var temporaryAnsweredValue: String? = null</ID>
-    <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaire.kt$SmartConsoPreferencesQuestionAnswer$var exclusive: Boolean = false</ID>
-    <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaire.kt$SmartConsoPreferencesQuestionAnswer$var selected: Boolean = false</ID>
-    <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaire.kt$SmartConsoPreferencesQuestionAnswer$var temporarySelected: Boolean? = null</ID>
-    <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaire.kt$SmartConsoPreferencesQuestionnaire$var smartConsoPreferencesQuestions: List&lt;SmartConsoPreferencesQuestion&gt;</ID>
-    <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaireFilters.kt$SmartConsoPreferencesQuestionnaireFilters$var filteredQuestionsType: SmartConsoPreferencesFilterQuestionsType = SmartConsoPreferencesFilterQuestionsType.ALL</ID>
-    <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaireFilters.kt$SmartConsoPreferencesQuestionnaireFilters$var orientation: SmartConsoPreferencesFilterOrientation = SmartConsoPreferencesFilterOrientation.HORIZONTAL</ID>
-    <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaireFilters.kt$SmartConsoPreferencesQuestionnaireFilters$var themesSelected: ArrayList&lt;Int&gt; = arrayListOf()</ID>
     <ID>DataClassShouldBeImmutable:StickersOperation.kt$StickersOperation$var balance: Int = 0</ID>
     <ID>DataClassShouldBeImmutable:Store.kt$Store$var storeNewsList: List&lt;StoreNews&gt;? = emptyList()</ID>
     <ID>EmptyDefaultConstructor:RequestState.kt$RequestState.Loading$()</ID>
@@ -138,7 +127,6 @@
     <ID>MaxLineLength:ProductRulesTest.kt$ProductRulesTest$imageUrl = "https://driveimg1.intermarche.com/fr/Ressources/images/produit/zoom/FB28FD39570923E3816018881A475DAE.jpg"</ID>
     <ID>MaxLineLength:SearchStoresUseCase.kt$SearchStoresUseCase$suspend</ID>
     <ID>MaxLineLength:ShoppingCart.kt$ShoppingCart$else -&gt; throw IllegalStateException("All snapshot items should be at least contained in the cart at that step, so quantityInSnapshot cannot be superior to quantity in cart !")</ID>
-    <ID>MaxLineLength:SmartConsoPreferencesQuestionnaire.kt$return (answeredValue.isNotEmpty() || temporaryAnsweredValue != null) || (answers?.any { it.selected } == true || answers?.any { it.temporarySelected != null } == true)</ID>
     <ID>MaxLineLength:StoreSearchAddressRepository.kt$StoreSearchAddressRepository$suspend fun enhanceAddress(baseAddress: StoreAutoCompleteAddress, scope: SupplementScope): Result&lt;StoreAutoCompleteAddress&gt;</ID>
     <ID>MaxLineLength:UserStoresManagerTest.kt$UserStoresManagerTest$fun</ID>
     <ID>MaximumLineLength:AccountAdvantagesUseCase.kt$AccountAdvantagesUseCase$ </ID>
@@ -194,9 +182,6 @@
     <ID>MaximumLineLength:ShoppingCartTest.kt$ShoppingCartTest$ </ID>
     <ID>MaximumLineLength:ShoppingCartsUseCase.kt$ShoppingCartsUseCase$ </ID>
     <ID>MaximumLineLength:ShoppingCartsUseCaseTest.kt$ShoppingCartsUseCaseTest$ </ID>
-    <ID>MaximumLineLength:SmartConsoPreferencesQuestionnaire.kt$ </ID>
-    <ID>MaximumLineLength:SmartConsoPreferencesQuestionnaire.kt$fun</ID>
-    <ID>MaximumLineLength:SmartConsoPreferencesQuestionnaireFilters.kt$SmartConsoPreferencesQuestionnaireFilters$ </ID>
     <ID>MaximumLineLength:StickersUseCase.kt$StickersUseCase$ </ID>
     <ID>MaximumLineLength:StickersUseCaseTest.kt$StickersUseCaseTest$ </ID>
     <ID>MaximumLineLength:StoreNextTimeSlotInteractorTest.kt$StoreNextTimeSlotInteractorTest$ </ID>
@@ -233,7 +218,5 @@
     <ID>UseLet:IncidentsUseCase.kt$IncidentsUseCase$if (globalIncident != null) { if (!globalIncident.specificStores.isNullOrEmpty()) { runSuspendCatching { val storeId = userStoresManager.getStoreOrError().await().id if (globalIncident.specificStores?.contains(storeId) == true) globalIncident else null }.getOrNull() } else { globalIncident } } else { null }</ID>
     <ID>UseLet:PaymentUseCase.kt$PaymentUseCase$if (customerInfo != null) { Pair(customerInfo, storeId) } else { null }</ID>
     <ID>UtilityClassWithPublicConstructor:GetRemotePilotPdvUseCase.kt$GetRemotePilotPdvUseCase</ID>
-    <ID>Wrapping:SmartConsoPreferencesQuestionnaire.kt$it.selected</ID>
-    <ID>Wrapping:SmartConsoPreferencesQuestionnaire.kt$it.temporarySelected != null</ID>
   </CurrentIssues>
 </SmellBaseline>

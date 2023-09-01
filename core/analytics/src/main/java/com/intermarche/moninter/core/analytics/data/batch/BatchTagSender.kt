@@ -15,17 +15,14 @@ class BatchTagSender {
     companion object {
         const val BATCH_PUSH_OPTIN = "is_optin_push"
         const val BATCH_ECOM_ATTRIBUTE_NAME = "magasin_ecommerce"
-        const val BATCH_SMART_CONSO_IN = "consentement_smartconso"
         const val BATCH_RC_ID = "rc_id"
         const val BATCH_USER_LOGGED_IN = "utilisateur_connecte"
         const val BATCH_USER_LAST_ORDER_DATE = "date_derniere_commande"
         const val BATCH_ORDERS_IN_MONTH = "nb_commandes_mois"
-        const val BATCH_FORM_CONSOMIEUX_QUESTIONS = "nb_question_smartconso"
         const val BATCH_CHOSEN_STORE_ID = "id_magasin_choisi"
         const val BATCH_USER_FIRSTNAME = "prenom"
         const val BATCH_USER_BIRTHDATE = "date_anniversaire"
         const val BATCH_USER_LOYALTY_CARD = "a_carte_fidelite"
-        const val BATCH_FORM_CONSOMIEUX_FILLED = "question_conso_complet"
         const val BATCH_USER_LOYALTY_AMOUNT = "montant_solde"
         const val BATCH_USER_LOYALTY_AMOUNT_TEMP = "montant_fin_validite_solde"
         const val BATCH_USER_LOYALTY_VISITS = "nbe_visite_pour_bonus"
@@ -82,12 +79,6 @@ class BatchTagSender {
         saveAttribute(BATCH_PUSH_OPTIN, isNotificationEnabled)
     }
 
-    fun sendSmartConsoOptin(isOptin: Boolean?) {
-        isOptin?.let {
-            saveAttribute(BATCH_SMART_CONSO_IN, isOptin)
-        } ?: Batch.User.editor().removeAttribute(BATCH_SMART_CONSO_IN).save()
-    }
-
     fun sendClientIdentifier(rcuId: String) {
         Batch.User.editor().setIdentifier(rcuId).save()
     }
@@ -106,14 +97,6 @@ class BatchTagSender {
 
     fun sendUserOrdersInMonth(number: Int) {
         saveAttribute(BATCH_ORDERS_IN_MONTH, number)
-    }
-
-    fun sendUserQuestionsAnswered(number: Int) {
-        saveAttribute(BATCH_FORM_CONSOMIEUX_QUESTIONS, number)
-    }
-
-    fun sendUserQuestionsFinished(finished: Boolean) {
-        saveAttribute(BATCH_FORM_CONSOMIEUX_FILLED, finished)
     }
 
     fun sendUserChosenStoreId(storeId: String) {

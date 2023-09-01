@@ -73,7 +73,6 @@ data class NewAccountJson(
         @SerializedName("emailItm") val emailItm: Boolean?,
         @SerializedName("smsPartners") val smsPartners: Boolean?,
         @SerializedName("emailPartners") val emailPartners: Boolean?,
-        @SerializedName("prefSES") val prefSES: Boolean?,
         @SerializedName("mail") val mail: Boolean?,
     )
 

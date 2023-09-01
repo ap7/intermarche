@@ -10,14 +10,6 @@ import com.intermarche.moninter.utils.DivideOperatorHundred
 @Suppress("TooManyFunctions")
 class BatchTagManager(private val sender: BatchTagSender) {
 
-    fun sendSmartConsoOptin(optin: Boolean?) {
-        optin?.let {
-            sender.sendSmartConsoOptin(optin)
-        } ?: kotlin.run {
-            sender.sendSmartConsoOptin(null)
-        }
-    }
-
     private val batchDebug = object : TagDebug<Pair<String, String>>() {
         override val debugger: String = "BATCH"
         override fun Pair<String, String>.format(): Pair<String, List<String>> =
@@ -78,11 +70,6 @@ class BatchTagManager(private val sender: BatchTagSender) {
         } ?: kotlin.run {
             sender.resetLoyaltyAmount()
         }
-    }
-
-    fun updateConsoMieuxInfos(nbQuestions: Int, finished: Boolean) {
-        sender.sendUserQuestionsAnswered(nbQuestions)
-        sender.sendUserQuestionsFinished(finished)
     }
 
     /* *********************************************

@@ -23,7 +23,6 @@ import com.intermarche.moninter.data.network.account.orders.TicketsApi
 import com.intermarche.moninter.data.network.account.sav.SavApi
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.advantages.AdvantagesAPI
-import com.intermarche.moninter.data.network.bilanconso.BilanConsoApi
 import com.intermarche.moninter.data.network.cart.CartApi
 import com.intermarche.moninter.data.network.checkout.CheckoutTunnelApi
 import com.intermarche.moninter.data.network.community.CommunityApi
@@ -41,6 +40,7 @@ import com.intermarche.moninter.data.network.order.marketplace.rating.MkpSellerR
 import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.remoteconfig.RemoteConfigApi
+import com.intermarche.moninter.data.network.savings.SavingsApi
 import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsApi
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.delivery.DeliveryApi
@@ -635,10 +635,10 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideBilanConsoApi(
+    fun provideSavingsApi(
         @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
-    ): BilanConsoApi {
-        return retrofit.create(BilanConsoApi::class.java)
+    ): SavingsApi {
+        return retrofit.create(SavingsApi::class.java)
     }
 
     @Provides

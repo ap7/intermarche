@@ -75,9 +75,6 @@
     <ID>DataClassShouldBeImmutable:LuckyCartExperiencesJson.kt$LuckyCartExperiencesJson.PayloadJson$@SerializedName("priority") var priority: Double? = null</ID>
     <ID>DataClassShouldBeImmutable:LuckyCartExperiencesJson.kt$LuckyCartExperiencesJson.PayloadJson$@SerializedName("threshold") var threshold: Int? = null</ID>
     <ID>DataClassShouldBeImmutable:LuckyCartExperiencesJson.kt$LuckyCartExperiencesJson.PayloadJson$@SerializedName("webmobileUrl") var webmobileUrl: String? = null</ID>
-    <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaireJson.kt$ConsoMieuxPrefsFormJson$@SerializedName("steps") var steps: List&lt;ConsoMieuxPrefsFormStepJson&gt;</ID>
-    <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaireJson.kt$ConsoMieuxPrefsFormStepJson$@SerializedName("questions") var questions: List&lt;SmartConsoPreferencesQuestionJson&gt;</ID>
-    <ID>DataClassShouldBeImmutable:SmartConsoPreferencesQuestionnaireJson.kt$SmartConsoPreferencesQuestionnaireJson$@SerializedName("questions") var questions: List&lt;SmartConsoPreferencesQuestionJson&gt;</ID>
     <ID>DataClassShouldBeImmutable:StoreJson.kt$StoreJson.StoreNewsJson$@SerializedName("endDate") var endDate: String?</ID>
     <ID>DestructuringDeclarationWithTooManyEntries:LocalShoppingCartRepository.kt$LocalShoppingCartRepository$val (newEvents, lastSnapshotDate, isSubstitutable, snapshotPrice, detailsPanier: DetailsPaniers?, isPresentAlcoholProduct) = when (synchronizedItems) { is Empty -&gt; tuple( emptyList&lt;DaoCartEvent&gt;(), null, false, null, null, false, ) is FilledSynchronizedItems -&gt; { synchronizedItems.conflict?.exceededQuantities?.let(::saveExceededQuantities) val eventsV2 = getNewSnapshotEvents(synchronizedItems) tuple( eventsV2, synchronizedItems.lastSynchronizedDateTime, synchronizedItems.acceptsSubstitution, synchronizedItems.amount, synchronizedItems.detailPaniers, synchronizedItems.isPresentAlcoholProduct, ) } }</ID>
     <ID>EmptyDefaultConstructor:CheckoutRequestJson.kt$CheckoutRequestJson.CartJson.RequestDeliveryJson$()</ID>
@@ -100,7 +97,6 @@
     <ID>LongMethod:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$@Test fun should_group_and_limit_API_calls_when_multiple_calls_happen_at_the_same_time()</ID>
     <ID>LongMethod:ProductSearchApiTest.kt$ProductSearchApiTest$@Test fun should_parse_search_response()</ID>
     <ID>LongMethod:ProductSearchApiTest.kt$ProductSearchApiTest$@Test fun should_parse_usual_products_response()</ID>
-    <ID>LongMethod:SmartConsoPresencesRepositoryImp.kt$SmartConsoPresencesRepositoryImp$@SuppressLint("CheckResult") override fun sendSmartConsoPreferencesResponse( accountId: String, questionnaireId: Int, questionnaireAnsweredValue: List&lt;SmartConsoPreferencesAnsweredValue&gt;, ): Single&lt;SmartConsoPreferences&gt;</ID>
     <ID>MagicNumber:FlashSaleJson.kt$200</ID>
     <ID>MagicNumber:GasStationPricesJson.kt$GasStationPricesJson$3</ID>
     <ID>MagicNumber:GasStationPricesJson.kt$GasStationPricesJson$4</ID>
@@ -222,7 +218,6 @@
     <ID>MaxLineLength:ProductSearchApiTest.kt$ProductSearchApiTest$"http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/8E527070109DEF4C54388C4DE1192AB9.jpg"</ID>
     <ID>MaxLineLength:ProductSearchApiTest.kt$ProductSearchApiTest$"http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/E40EB69A4A04D12619C366068D966ACD.jpg"</ID>
     <ID>MaxLineLength:RemoteHomeRowRepoImpl.kt$RemoteHomeRowRepoImpl$override</ID>
-    <ID>MaxLineLength:SmartConsoPresencesRepositoryImp.kt$SmartConsoPresencesRepositoryImp$// Empty list from server means our local saved answers are not up to date, and we need to delete them</ID>
     <ID>MaximumLineLength:AccountApi.kt$AccountApi$ </ID>
     <ID>MaximumLineLength:AccountMappingTest.kt$AccountMappingTest$ </ID>
     <ID>MaximumLineLength:AddToCartRulesJson.kt$ </ID>
@@ -286,8 +281,6 @@
     <ID>MaximumLineLength:RxJava2ErrorHandlingCallAdapterFactory.kt$RxJava2ErrorHandlingCallAdapterFactory.RxCallAdapterWrapper$ </ID>
     <ID>MaximumLineLength:ServerCartsRepositoryImplTest.kt$ServerCartsRepositoryImplTest$ </ID>
     <ID>MaximumLineLength:ShopAnimationsNetworkRepositoryTest.kt$ShopAnimationsNetworkRepositoryTest$ </ID>
-    <ID>MaximumLineLength:SmartConsoPreferencesQuestionnaireDao.kt$SmartConsoPreferencesQuestionnaireDao$ </ID>
-    <ID>MaximumLineLength:SmartConsoPresencesRepositoryImp.kt$SmartConsoPresencesRepositoryImp$ </ID>
     <ID>MayBeConst:NetworkLoyaltyRepository.kt$NetworkLoyaltyRepository.Companion$private val LOYALTY_INFO_ENDPOINT_MAINSTREAM = "loyalty_card/infos"</ID>
     <ID>MemberNameEqualsClassName:MemoDatabase.kt$MemoDatabase$abstract fun memoDatabase(): MemoDao</ID>
     <ID>NestedBlockDepth:MigrationTestHelper.kt$MigrationHelper$private fun validateMigration( expectedDatabase: DatabaseBundle, validateDroppedTables: Boolean, )</ID>
@@ -300,8 +293,6 @@
     <ID>ParameterListWrapping:NetworkLoyaltyRepository.kt$NetworkLoyaltyRepository$(response: Response&lt;LoyaltyResponseExtendedJson&gt;)</ID>
     <ID>ParameterListWrapping:PaymentApi.kt$PaymentApi$(@Body orderValidationRequestBody: OrderValidationRequestBody)</ID>
     <ID>ParameterListWrapping:ProspectusITMApi.kt$ProspectusITMApi$(@Path("storeId") storeId: String)</ID>
-    <ID>ParameterListWrapping:SmartConsoPreferencesQuestionnaireDao.kt$SmartConsoPreferencesQuestionnaireDao$(accountId: String)</ID>
-    <ID>ParameterListWrapping:SmartConsoPreferencesQuestionnaireDao.kt$SmartConsoPreferencesQuestionnaireDao$(questionnaireAnsweredEvent: SmartConsoPreferencesQuestionnaireAnsweredEvent)</ID>
     <ID>RethrowCaughtException:NetworkDiscountCodeRepository.kt$NetworkDiscountCodeRepository$throw e</ID>
     <ID>ReturnCount:InMemoryCache.kt$InMemoryCache$override fun get(key: String): T?</ID>
     <ID>ReturnCount:LRUPersistentCache.kt$LRUPersistentCache$override fun get(key: String): T?</ID>
@@ -309,8 +300,6 @@
     <ID>ReturnCount:NetworkNewsletterService.kt$NetworkNewsletterService$override fun updateNewsletterIfNecessary(options: NewsletterOptions): Completable</ID>
     <ID>ReturnCount:OrderErrorMapper.kt$OrderErrorMapper$override fun getErrorFromException(throwable: Throwable): Throwable</ID>
     <ID>ReturnCount:ProductSearchFilterJson.kt$ProductSearchFilterJson$fun isEqualsTo(other: Any?): Boolean</ID>
-    <ID>SpreadOperator:SmartConsoPresencesRepositoryImp.kt$SmartConsoPresencesRepositoryImp$(*arrayItem)</ID>
-    <ID>SpreadOperator:SmartConsoPresencesRepositoryImp.kt$SmartConsoPresencesRepositoryImp$(*it.toTypedArray())</ID>
     <ID>SpreadOperator:UserMemoRepositoryImp.kt$UserMemoRepositoryImp$(*memoItems.map { it.toEntity() }.toTypedArray())</ID>
     <ID>SwallowedException:CheckoutRequestJson.kt$e: Exception</ID>
     <ID>SwallowedException:ErrorJson.kt$e: Exception</ID>

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account.consomieux
+package com.intermarche.moninter.ui.account.savings
 
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableDouble
@@ -9,7 +9,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.analytics.SCREEN_SAVINGS
 import com.intermarche.moninter.core.analytics.SCREEN_SAVINGS_NO_CARD
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
+import com.intermarche.moninter.domain.savings.SavingsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
@@ -19,21 +19,21 @@ import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-class BilanConsoSavingsViewModelFactory(
+class SavingsViewModelFactory(
     private val savingsUseCase: SavingsUseCase,
     private val userProfile: UserProfile,
     private val storesManager: UserStoresManager,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return BilanConsoSavingsViewModel(savingsUseCase, userProfile, storesManager) as T
+        return SavingsViewModel(savingsUseCase, userProfile, storesManager) as T
     }
 }
 
-class BilanConsoSavingsViewModel(
+class SavingsViewModel(
     private val savingsUseCase: SavingsUseCase,
     private val userProfile: UserProfile,
     storesManager: UserStoresManager,
-) : BilanConsoBaseViewModel(savingsUseCase, storesManager = storesManager) {
+) : SavingsBaseViewModel(savingsUseCase, storesManager = storesManager) {
 
     init {
         dateSelected.value = getDefaultDateSelected()
@@ -148,5 +148,4 @@ class BilanConsoSavingsViewModel(
 enum class SavingsRedirection {
     SHOPPING,
     FID,
-    QUESTIONNAIRE,
 }

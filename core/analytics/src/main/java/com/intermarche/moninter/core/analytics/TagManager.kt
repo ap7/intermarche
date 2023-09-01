@@ -1470,16 +1470,6 @@ class TagManager(
 
     override fun startupWork() {
         tagContext.updateUserPropertiesListener = this
-
-        compositeDisposable += userProfile.observeAccount()
-            .subscribe({
-                Timber.e("send optin smart conso ${it.value?.optins?.smartConso}")
-                val optin = it.value?.optins?.smartConso ?: false
-                tagContext.userProperties[USER_SES_OPTIN] = optin.toFormattedIntGa()
-                batchTagManager.sendSmartConsoOptin(optin)
-            }, {
-                Timber.e(it.toString())
-            })
     }
 
     init {

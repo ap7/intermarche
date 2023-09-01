@@ -53,7 +53,6 @@ class AccountRequestBuilder private constructor() {
         var smsItm: Boolean? = null
         var emailPartner: Boolean? = null
         var smsPartner: Boolean? = null
-        var smartConso: Boolean? = null
         var storeNews: Boolean? = null
     }
 
@@ -153,7 +152,6 @@ class AccountRequestBuilder private constructor() {
             smsItm = optinsBuilder.smsItm,
             emailPartner = optinsBuilder.emailPartner,
             smsPartner = optinsBuilder.smsPartner,
-            smartConso = optinsBuilder.smartConso,
         )
     }
 

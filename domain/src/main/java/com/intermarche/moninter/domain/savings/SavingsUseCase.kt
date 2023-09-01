@@ -1,4 +1,4 @@
-package com.intermarche.moninter.domain.bilanconso
+package com.intermarche.moninter.domain.savings
 
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
@@ -10,7 +10,7 @@ import org.threeten.bp.Month
 import java.util.Calendar
 
 class SavingsUseCase(
-    val repository: BilanConsoSavingsRepository,
+    val repository: SavingsRepository,
     val userProfile: UserProfile,
     val pdvsPilot: RemotePilotPdvRepo,
     val onlinePreferences: OnlinePreferences,
@@ -28,24 +28,24 @@ class SavingsUseCase(
             )
     }
 
-    fun getSavingsForMonth(): Single<BilanConsoSavings> {
+    fun getSavingsForMonth(): Single<LoyaltySavings> {
         return repository.getSavingsByMonths(getAccountId(), 1).subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
     }
 
-    fun getSavingsForTrimester(): Single<BilanConsoSavings> {
+    fun getSavingsForTrimester(): Single<LoyaltySavings> {
         return repository.getSavingsByMonths(getAccountId(), 3).subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
     }
 
-    fun getSavingsForYear(): Single<BilanConsoSavings> {
+    fun getSavingsForYear(): Single<LoyaltySavings> {
         return repository.getSavingsByYears(
             getAccountId(),
             Calendar.getInstance().get(Calendar.YEAR),
         ).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
     }
 
-    fun getSavingsForLastYear(): Single<BilanConsoSavings> {
+    fun getSavingsForLastYear(): Single<LoyaltySavings> {
         return repository.getSavingsByYears(
             getAccountId(),
             Calendar.getInstance().get(Calendar.YEAR) - 1,

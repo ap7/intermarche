@@ -41,7 +41,6 @@ class GetOptInsUseCase(
                 null,
                 null,
                 null,
-                null,
             )
             val optouts = it.optOuts ?: OptOuts(null, null, null)
             Pair(optins, optouts)

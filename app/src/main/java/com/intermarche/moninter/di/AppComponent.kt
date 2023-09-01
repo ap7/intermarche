@@ -19,7 +19,6 @@ import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.SignOutActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.advantages.LoyaltyAdvantagesActivity
-import com.intermarche.moninter.ui.account.consomieux.BilanConsoSavingsActivity
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.games.GamesHubActivity
@@ -62,6 +61,7 @@ import com.intermarche.moninter.ui.account.sav.AccountContactFormThemesActivity
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
 import com.intermarche.moninter.ui.account.sav.OrdersListSavActivity
 import com.intermarche.moninter.ui.account.sav.SendMessageSavActivity
+import com.intermarche.moninter.ui.account.savings.SavingsActivity
 import com.intermarche.moninter.ui.account.signup.SignUpSuccessActivity
 import com.intermarche.moninter.ui.cart.cartitemcomment.CartItemCommentActivity
 import com.intermarche.moninter.ui.cart.recommendation.CartRecommendationFragment
@@ -307,7 +307,7 @@ interface AppComponent {
     fun inject(activity: StickersActivity)
     fun inject(activity: ShareStickersActivity)
     fun inject(activity: LoyaltyAdvantagesActivity)
-    fun inject(activity: BilanConsoSavingsActivity)
+    fun inject(activity: SavingsActivity)
     fun inject(activity: GroceryMemoActivity)
     fun inject(activity: MemoInputActivity)
     fun inject(activity: MemoSearchActivity)

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account.consomieux
+package com.intermarche.moninter.ui.account.savings
 
 import android.content.Context
 import android.os.Bundle
@@ -6,7 +6,7 @@ import android.view.MenuItem
 import androidx.activity.viewModels
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
-import com.intermarche.moninter.databinding.BilanSavingsActivityBinding
+import com.intermarche.moninter.databinding.SavingsActivityBinding
 import com.intermarche.moninter.toSlugify
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
@@ -18,17 +18,17 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class BilanConsoSavingsActivity : BaseActivity(R.layout.bilan_savings_activity) {
+class SavingsActivity : BaseActivity(R.layout.savings_activity) {
 
     companion object {
-        fun createIntent(source: Context) = source.intentFor<BilanConsoSavingsActivity>()
+        fun createIntent(source: Context) = source.intentFor<SavingsActivity>()
     }
 
     @Inject
-    lateinit var factory: BilanConsoSavingsViewModelFactory
-    private val viewModel by viewModels<BilanConsoSavingsViewModel> { factory }
+    lateinit var factory: SavingsViewModelFactory
+    private val viewModel by viewModels<SavingsViewModel> { factory }
 
-    private val bindings by bind<BilanSavingsActivityBinding>(R.id.bilan_saved_layout)
+    private val bindings by bind<SavingsActivityBinding>(R.id.bilan_saved_layout)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,7 +49,6 @@ class BilanConsoSavingsActivity : BaseActivity(R.layout.bilan_savings_activity) 
                         SavingsRedirection.FID -> {
                             goTo(AccountAdvantagesActivity.createIntent(this))
                         }
-                        SavingsRedirection.QUESTIONNAIRE -> Unit
                     }
                 }
             },

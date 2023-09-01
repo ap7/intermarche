@@ -635,7 +635,7 @@
 
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".ui.account.consomieux.BilanConsoSavingsActivity"
+            android:name=".ui.account.savings.SavingsActivity"
             android:label="@string/conso_mieux_saved"
             android:screenOrientation="sensorPortrait"
             android:theme="@style/AppTheme.NavigableActivity" />

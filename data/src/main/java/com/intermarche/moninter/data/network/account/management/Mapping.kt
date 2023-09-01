@@ -138,7 +138,6 @@ private fun AccountRequest.hasOptinChange() =
         optins?.emailItm != null ||
         optins?.smsPartner != null ||
         optins?.emailPartner != null ||
-        optins?.smartConso != null ||
         optins?.mail != null
 
 internal fun AccountRequest.prepareOptinsJson() =
@@ -148,7 +147,6 @@ internal fun AccountRequest.prepareOptinsJson() =
             emailItm = optins?.emailItm,
             smsPartners = optins?.smsPartner,
             emailPartners = optins?.emailPartner,
-            prefSES = optins?.smartConso,
             mail = optins?.mail,
         )
     } else {
@@ -227,7 +225,6 @@ internal fun AccountRequest.toJson() = AccountJson(
             smsItm?.let { AccountJson.OptinJson(OPTIN_SMS_ITM, it) },
             emailPartner?.let { AccountJson.OptinJson(OPTIN_EMAIL_PARTNER, it) },
             smsPartner?.let { AccountJson.OptinJson(OPTIN_SMS_PARTNER, it) },
-            smartConso?.let { AccountJson.OptinJson(OPTIN_SMART_CONSO, it) },
         )
     },
     optOuts = optouts?.run {
@@ -304,7 +301,6 @@ internal fun AccountRequest.toAccountCreationRequestJson() = AccountCreationRequ
         emailItm = optins?.emailItm,
         smsPartners = optins?.smsPartner,
         emailPartners = optins?.emailPartner,
-        prefSES = optins?.smartConso,
         mail = optins?.mail,
     ),
     optouts = NewAccountJson.OptoutsJson(
@@ -510,7 +506,6 @@ internal fun NewAccountJson.OptinsJson.toOptIns() =
         smsItm = smsItm,
         emailPartner = emailPartners,
         smsPartner = smsPartners,
-        smartConso = prefSES,
     )
 
 internal fun NewAccountJson.OptoutsJson.toOptouts() = Account.OptOuts(
@@ -530,7 +525,6 @@ const val OPTIN_SMS = "mobile"
 const val OPTIN_GROUPEMENT = "optIn2"
 const val OPTIN_SHARE = "partenaires"
 const val OPTIN_PHONE = "fixe"
-const val OPTIN_SMART_CONSO = "prefSES"
 
 const val OPTIN_EMAIL_ITM = "emailITM"
 const val OPTIN_SMS_ITM = "smsITM"

@@ -1,19 +1,19 @@
-package com.intermarche.moninter.data.network.bilanconso
+package com.intermarche.moninter.data.network.savings
 
-import com.intermarche.moninter.domain.bilanconso.BilanConsoSavings
-import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
+import com.intermarche.moninter.domain.savings.LoyaltySavings
+import com.intermarche.moninter.domain.savings.SavingsRepository
 import io.reactivex.Single
 
-class BilanConsoSavingsRepositoryImp(private val bilanConsoApi: BilanConsoApi) :
-    BilanConsoSavingsRepository {
+class SavingsRepositoryImp(private val savingsApi: SavingsApi) :
+    SavingsRepository {
 
     override fun getSavingsByMonths(
         accountId: String,
         previousMonths: Int,
-    ): Single<BilanConsoSavings> {
-        return bilanConsoApi.getSavings(accountId, previousMonths, year = null)
+    ): Single<LoyaltySavings> {
+        return savingsApi.getSavings(accountId, previousMonths, year = null)
             .map {
-                BilanConsoSavings(
+                LoyaltySavings(
                     it.totalSavedAmount,
                     it.loyaltyCardEarnedAmount,
                     it.immediateDiscountAmount,
@@ -25,10 +25,10 @@ class BilanConsoSavingsRepositoryImp(private val bilanConsoApi: BilanConsoApi) :
             }
     }
 
-    override fun getSavingsByYears(accountId: String, year: Int): Single<BilanConsoSavings> {
-        return bilanConsoApi.getSavings(accountId, previousMonths = null, year = year)
+    override fun getSavingsByYears(accountId: String, year: Int): Single<LoyaltySavings> {
+        return savingsApi.getSavings(accountId, previousMonths = null, year = year)
             .map {
-                BilanConsoSavings(
+                LoyaltySavings(
                     it.totalSavedAmount,
                     it.loyaltyCardEarnedAmount,
                     it.immediateDiscountAmount,

@@ -30,7 +30,6 @@ import com.intermarche.moninter.core.decoratePriceMkp
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
-import com.intermarche.moninter.domain.DynamicPositionsRepository
 import com.intermarche.moninter.domain.NetworkBaseException
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.advantages.CustomOffer
@@ -148,7 +147,6 @@ class ProductDetailsViewModelFactory(
     private val resources: AndroidResources,
     private val productDetailsInteractor: GetProductDetailsInteractor,
     private val scoreLevelsRepository: ScoreLevelsRepository,
-    private val dynamicPositionsRepository: DynamicPositionsRepository,
     private val mobileLandingUseCase: MobileLandingUseCase,
     private val now: Now,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
@@ -173,7 +171,6 @@ class ProductDetailsViewModelFactory(
             userSession = userSession,
             tagContext = tagContext,
             scoreLevelsRepository = scoreLevelsRepository,
-            dynamicPositionsRepository = dynamicPositionsRepository,
             openedFrom = openedFrom,
             mobileLandingUseCase = mobileLandingUseCase,
             customOffer = customOffer,
@@ -196,7 +193,6 @@ open class ProductDetailsViewModel(
     private val productDetails: ProductDetails?,
     tagContext: TagContext,
     private val scoreLevelsRepository: ScoreLevelsRepository,
-    private val dynamicPositionsRepository: DynamicPositionsRepository,
     private val openedFrom: OpenedFrom?,
     private val mobileLandingUseCase: MobileLandingUseCase,
     private val customOffer: CustomOffer?,

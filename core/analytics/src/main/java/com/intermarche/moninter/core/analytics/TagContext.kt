@@ -229,11 +229,6 @@ class TagContext(
         updateUserPropertiesListener?.onUpdateUserProperties()
     }
 
-    fun updateUserConsoMieuxProperties(flag: Boolean) {
-        userProperties[USER_CONSOMIEUX_OPTIN] = flag.toFormattedIntGa()
-        updateUserPropertiesListener?.onUpdateUserProperties()
-    }
-
     private suspend fun checkUserProvider(account: Account?) {
         withContext(backgroundDispatcher) {
             account?.let {

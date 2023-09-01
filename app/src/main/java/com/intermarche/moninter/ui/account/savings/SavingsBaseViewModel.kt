@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account.consomieux
+package com.intermarche.moninter.ui.account.savings
 
 import android.content.Context
 import androidx.databinding.ObservableBoolean
@@ -7,8 +7,8 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.intermarche.moninter.domain.bilanconso.BilanConsoSavings
-import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
+import com.intermarche.moninter.domain.savings.LoyaltySavings
+import com.intermarche.moninter.domain.savings.SavingsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.shared.logic.SearchType
@@ -21,7 +21,7 @@ import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 import java.util.Calendar
 
-abstract class BilanConsoBaseViewModel(
+abstract class SavingsBaseViewModel(
     private val savingsUseCase: SavingsUseCase? = null,
     private val storesManager: UserStoresManager? = null,
 ) : ViewModel(), DefaultLifecycleObserver {
@@ -37,11 +37,11 @@ abstract class BilanConsoBaseViewModel(
     val trackingScreen = MutableLiveData<String>()
     val trackingInteraction = MutableLiveData<Pair<Int, String>>()
 
-    var savingsTotal: BilanConsoSavings? = null
+    var savingsTotal: LoyaltySavings? = null
     var hasCard = ObservableBoolean(false)
 
     val dateSelected = MutableLiveData(getDefaultDateSelected())
-    var lastDateRequested: BilanConsoDateSelected? = null
+    var lastDateRequested: SavingsDateSelected? = null
 
     override fun onStart(owner: LifecycleOwner) {
         super.onStart(owner)
@@ -55,22 +55,22 @@ abstract class BilanConsoBaseViewModel(
         super.onCleared()
     }
 
-    protected fun getDefaultDateSelected(): BilanConsoDateSelected {
+    protected fun getDefaultDateSelected(): SavingsDateSelected {
         return if (savingsUseCase?.canRequestYearSavings() == true) {
-            BilanConsoDateSelected.CURRENT_YEAR
+            SavingsDateSelected.CURRENT_YEAR
         } else {
-            BilanConsoDateSelected.LAST_THREE_MONTHS
+            SavingsDateSelected.LAST_THREE_MONTHS
         }
     }
 
-    fun getSavingsRequestForDate(date: BilanConsoDateSelected?): Single<BilanConsoSavings>? {
+    fun getSavingsRequestForDate(date: SavingsDateSelected?): Single<LoyaltySavings>? {
         return date?.let {
             lastDateRequested = date
             when (date) {
-                BilanConsoDateSelected.CURRENT_MONTH -> savingsUseCase?.getSavingsForMonth()
-                BilanConsoDateSelected.LAST_THREE_MONTHS -> savingsUseCase?.getSavingsForTrimester()
-                BilanConsoDateSelected.CURRENT_YEAR -> savingsUseCase?.getSavingsForYear()
-                BilanConsoDateSelected.LAST_YEAR -> savingsUseCase?.getSavingsForLastYear()
+                SavingsDateSelected.CURRENT_MONTH -> savingsUseCase?.getSavingsForMonth()
+                SavingsDateSelected.LAST_THREE_MONTHS -> savingsUseCase?.getSavingsForTrimester()
+                SavingsDateSelected.CURRENT_YEAR -> savingsUseCase?.getSavingsForYear()
+                SavingsDateSelected.LAST_YEAR -> savingsUseCase?.getSavingsForLastYear()
             }
         }
     }
@@ -88,19 +88,19 @@ abstract class BilanConsoBaseViewModel(
 
     //region Date region
     /**
-     * Construct spinner adapter entries based off the Enum BilanConsoDateSelected
+     * Construct spinner adapter entries based off the Enum SavingsDateSelected
      */
     fun getDateSpinnerEntries(context: Context, previousYearEnabled: Boolean): ArrayList<String> {
         return arrayListOf<String>().apply {
-            BilanConsoDateSelected.values()
+            SavingsDateSelected.values()
                 .filter {
-                    if (it == BilanConsoDateSelected.LAST_YEAR) {
+                    if (it == SavingsDateSelected.LAST_YEAR) {
                         previousYearEnabled
                     } else {
                         true
                     }
                 }.forEach {
-                    if (it == BilanConsoDateSelected.LAST_YEAR) {
+                    if (it == SavingsDateSelected.LAST_YEAR) {
                         add(context.getString(it.wording, it.dateAssociated.get(Calendar.YEAR)))
                     } else {
                         add(context.getString(it.wording))

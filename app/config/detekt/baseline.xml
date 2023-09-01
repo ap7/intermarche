@@ -2,7 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues></ManuallySuppressedIssues>
   <CurrentIssues>
-    <ID>BracesOnIfStatements:ConsoMieuxPrefsViewModel.kt$ConsoMieuxPrefsViewModel$if</ID>
     <ID>BracesOnIfStatements:LoyaltyCardChoicesDelegate.kt$LoyaltyCardChoicesDelegateImpl$else</ID>
     <ID>BracesOnIfStatements:LoyaltyCardChoicesDelegate.kt$LoyaltyCardChoicesDelegateImpl$if</ID>
     <ID>BracesOnWhenStatements:AccountAddressesViewModel.kt$AccountAddressesViewModel$-&gt;</ID>
@@ -29,9 +28,6 @@
     <ID>BracesOnWhenStatements:BaseSmartConsoActivity.kt$BaseSmartConsoActivity$-&gt;</ID>
     <ID>BracesOnWhenStatements:BaseViewModelProductList.kt$BaseViewModelProductList$-&gt;</ID>
     <ID>BracesOnWhenStatements:BenefitsCompose.kt$-&gt;</ID>
-    <ID>BracesOnWhenStatements:BilanConsoReportsActivity.kt$BilanConsoReportsActivity$-&gt;</ID>
-    <ID>BracesOnWhenStatements:BilanConsoSavingsActivity.kt$BilanConsoSavingsActivity$-&gt;</ID>
-    <ID>BracesOnWhenStatements:BilanConsoSpendableActivity.kt$BilanConsoSpendableActivity$-&gt;</ID>
     <ID>BracesOnWhenStatements:CartHeaderViewModel.kt$CartHeaderViewModel$-&gt;</ID>
     <ID>BracesOnWhenStatements:CartItemCommentActivity.kt$CartItemCommentActivity$-&gt;</ID>
     <ID>BracesOnWhenStatements:CartRecommendationFragment.kt$CartRecommendationFragment$-&gt;</ID>
@@ -47,8 +43,6 @@
     <ID>BracesOnWhenStatements:CommunityBabyActivity.kt$CommunityBabyActivity$-&gt;</ID>
     <ID>BracesOnWhenStatements:CommunityBudgetActivity.kt$CommunityBudgetActivity$-&gt;</ID>
     <ID>BracesOnWhenStatements:CommunityFamilyAttachmentActivity.kt$CommunityFamilyAttachmentActivity$-&gt;</ID>
-    <ID>BracesOnWhenStatements:ConsoMieuxPrefsActivity.kt$ConsoMieuxPrefsActivity$-&gt;</ID>
-    <ID>BracesOnWhenStatements:ConsoMieuxRecapActivity.kt$ConsoMieuxRecapActivity$-&gt;</ID>
     <ID>BracesOnWhenStatements:CustomOfferProductsActivity.kt$CustomOfferProductsActivity$-&gt;</ID>
     <ID>BracesOnWhenStatements:CustomOfferProductsCompose.kt$-&gt;</ID>
     <ID>BracesOnWhenStatements:CustomOffersCompose.kt$-&gt;</ID>
@@ -167,9 +161,6 @@
     <ID>BracesOnWhenStatements:SignUpTypePartFragment.kt$SignUpTypePartFragment$-&gt;</ID>
     <ID>BracesOnWhenStatements:SignUpTypeProFragment.kt$SignUpTypeProFragment$-&gt;</ID>
     <ID>BracesOnWhenStatements:SignUpViewModel.kt$SignUpViewModel$-&gt;</ID>
-    <ID>BracesOnWhenStatements:SmartConsoOptinActivity.kt$SmartConsoOptinActivity$-&gt;</ID>
-    <ID>BracesOnWhenStatements:SmartConsoPrefencesRecapActivity.kt$SmartConsoPrefencesRecapActivity$-&gt;</ID>
-    <ID>BracesOnWhenStatements:SmartConsoPreferencesQuestionnaireActivity.kt$SmartConsoPreferencesQuestionnaireActivity$-&gt;</ID>
     <ID>BracesOnWhenStatements:SocialAccountCompletionActivity.kt$SocialAccountCompletionActivity$-&gt;</ID>
     <ID>BracesOnWhenStatements:SocialAccountCompletionViewModel.kt$SocialAccountCompletionViewModel$-&gt;</ID>
     <ID>BracesOnWhenStatements:StickersActivity.kt$StickersActivity$-&gt;</ID>
@@ -209,8 +200,6 @@
     <ID>ComplexCondition:CheckoutConflictViewModel.kt$CheckoutConflictViewModel$conflict.invalidAdvantagesProducts.isNotEmpty() &amp;&amp; conflict.noStockProducts.isEmpty() &amp;&amp; conflict.unavailableProducts.isEmpty() &amp;&amp; !it.isNull()</ID>
     <ID>ComplexCondition:HighlightUtils.kt$HighlightUtils$viewbounds.isShown &amp;&amp; viewbounds.isFullyVisible() &amp;&amp; (title != null || desc != null)</ID>
     <ID>ComplexCondition:RecyclerViewExtensions.kt$recycler.getTag(R.id.binding_init_was_done) as? Boolean != true &amp;&amp; (firstPositionChangedEvent != null || lastPositionChangedEvent != null || lastPositionReached != null)</ID>
-    <ID>ComplexCondition:SmartConsoPreferencesQuestionEntryViewHolder.kt$SmartConsoPreferencesQuestionEntryViewModel$smartConsoPreferencesQuestionEntry.hasExlusiveAnswer() &amp;&amp; !answer.exclusive &amp;&amp; smartConsoPreferencesQuestionEntry.answers?.any { it.getChosenValue() &amp;&amp; it.exclusive } ?: false</ID>
-    <ID>ComplexCondition:SmartConsoPreferencesQuestionnaireViewModel.kt$SmartConsoPreferencesQuestionnaireViewModel$cardsRemaining &amp;&amp; ((!penultimatePos || hasQuestionsRemaining()) || (penultimatePos &amp;&amp; finished.seen))</ID>
     <ID>CyclomaticComplexMethod:AccountContactFormDetailsActivity.kt$AccountContactFormDetailsActivity$private fun initViews()</ID>
     <ID>CyclomaticComplexMethod:BuildTypeActivity.kt$BuildTypeActivity$private fun initializeFeatureToggleSection(debugContainerView: View)</ID>
     <ID>CyclomaticComplexMethod:CheckoutConflictAdapter.kt$CheckoutConflictViewHolder$fun bind( item: UiConflictCartItem, callbacks: CheckOutConflictCallbacks, nbrIndipoProducts: Int, )</ID>
@@ -335,12 +324,7 @@
     <ID>EmptyFunctionBlock:BasePlacesFragment.kt$BasePlacesFragment${ }</ID>
     <ID>EmptyFunctionBlock:BasePlacesFragment.kt$BasePlacesFragment.&lt;no name provided&gt;${ }</ID>
     <ID>EmptyFunctionBlock:BatchTagManager.kt$BatchTagManager${ }</ID>
-    <ID>EmptyFunctionBlock:BilanConsoReportsActivity.kt$BilanConsoReportsActivity${ }</ID>
-    <ID>EmptyFunctionBlock:BilanConsoReportsActivity.kt$BilanConsoReportsActivity.&lt;no name provided&gt;${}</ID>
-    <ID>EmptyFunctionBlock:BilanConsoReportsFragment.kt$BilanConsoReportsFragment${ }</ID>
-    <ID>EmptyFunctionBlock:BilanConsoReportsFragmentViewModel.kt$BilanConsoReportsFragmentViewModel${}</ID>
-    <ID>EmptyFunctionBlock:BilanConsoSavingsActivity.kt$BilanConsoSavingsActivity${ }</ID>
-    <ID>EmptyFunctionBlock:BilanConsoSpendableActivity.kt$BilanConsoSpendableActivity${ }</ID>
+    <ID>EmptyFunctionBlock:SavingsActivity.kt$SavingsActivity${ }</ID>
     <ID>EmptyFunctionBlock:CheckoutSignUpTypeActivity.kt$CheckoutSignUpTypeActivity${ }</ID>
     <ID>EmptyFunctionBlock:DrawerLayoutExtensions.kt$&lt;no name provided&gt;${ }</ID>
     <ID>EmptyFunctionBlock:FormTextCounterLayout.kt$FormTextCounterLayout.&lt;no name provided&gt;${ }</ID>
@@ -358,20 +342,13 @@
     <ID>EmptyFunctionBlock:RecapDeliveryViewModel.kt$RecapDeliveryViewModel${}</ID>
     <ID>EmptyFunctionBlock:RecommendationMainViewModel.kt$RecommendationMainViewModel.&lt;no name provided&gt;${ }</ID>
     <ID>EmptyFunctionBlock:SignUpTypeActivity.kt$SignUpTypeActivity${ }</ID>
-    <ID>EmptyFunctionBlock:SmartConsoMilestoneActivity.kt$SmartConsoMilestoneActivity${ }</ID>
-    <ID>EmptyFunctionBlock:SmartConsoOnBoardingFragment.kt$SmartConsoOnBoardingFragment${ }</ID>
-    <ID>EmptyFunctionBlock:SmartConsoPrefencesRecapActivity.kt$SmartConsoPrefencesRecapActivity${ }</ID>
-    <ID>EmptyFunctionBlock:SmartConsoPrefencesRecapActivity.kt$SmartConsoPrefencesRecapActivity.&lt;no name provided&gt;${ }</ID>
-    <ID>EmptyFunctionBlock:SmartConsoPrefencesRecapViewModel.kt$SmartConsoRecapViewModel.&lt;no name provided&gt;${ }</ID>
     <ID>EmptyFunctionBlock:SpinnerExtensions.kt$&lt;no name provided&gt;${}</ID>
     <ID>EmptyFunctionBlock:SwipeIndicator.kt$SwipeIndicator.&lt;no name provided&gt;${ }</ID>
     <ID>EmptyFunctionBlock:TimeSlotsView.kt$TimeSlotsView.BonusExpirationErrorMessageView${}</ID>
     <ID>EmptyFunctionBlock:TimeSlotsView.kt$TimeSlotsView.ClosedRayonErrorMessageView${}</ID>
     <ID>EmptyFunctionBlock:ViewExtensions.kt$&lt;no name provided&gt;${ }</ID>
     <ID>EmptyKtFile:LocalFeatureFlipping.kt$.LocalFeatureFlipping.kt</ID>
-    <ID>ExplicitItLambdaParameter:BaseSmartConsoOptinViewModel.kt$BaseSmartConsoOptinViewModel.&lt;no name provided&gt;${ it -&gt; redirectionLiveData.value = if (it == "tos") CGU else URL(Uri.parse(it)) }</ID>
     <ID>ExplicitItLambdaParameter:GooglePlaceSearch.kt$GooglePlaceSearch${ it -&gt; emitter.onNext(it.autocompletePredictions.map { it.toAutoCompletePrediction() }) }</ID>
-    <ID>ExplicitItLambdaParameter:SmartConsoPrefencesRecapActivity.kt$SmartConsoPrefencesRecapActivity${ it -&gt; val params = binding.thumb.layoutParams as ConstraintLayout.LayoutParams params.horizontalBias = it binding.thumb.layoutParams = params }</ID>
     <ID>ForEachOnRange:ViewExtension.kt$0 until childCount</ID>
     <ID>ForbiddenComment:CheckoutModule.kt$CheckoutModule$// TODO: 20211216 - start timer when entering tunnel.</ID>
     <ID>ForbiddenComment:ProductDetailsActivity.kt$ProductDetailsActivity.Companion$// TODO: investigate passing image in the bundle may cause the TransactionTooLargeException</ID>
@@ -444,7 +421,6 @@
     <ID>LateinitUsage:BaseListProductFragment.kt$BaseListProductFragment$protected lateinit var productListViewManager: ProductListViewManager</ID>
     <ID>LateinitUsage:BaseListProductFragment.kt$BaseListProductFragment$protected lateinit var recyclerView: EmptyRecyclerView</ID>
     <ID>LateinitUsage:BasePlacesFragment.kt$BasePlacesFragment$lateinit var addressSearchViewModel: PlacesViewModel</ID>
-    <ID>LateinitUsage:BilanConsoReportsFragment.kt$BilanConsoReportsFragment$private lateinit var bindings: BilanReportsFragmentBinding</ID>
     <ID>LateinitUsage:CheckoutConflictActivity.kt$CheckoutConflictActivity$lateinit var viewModel: CheckoutConflictViewModel</ID>
     <ID>LateinitUsage:ChooseBetweenShoppingListsDialogFragment.kt$ChooseBetweenShoppingListsDialogFragment$lateinit var bindings: com.intermarche.moninter.databinding.ShoppingListDialogFragmentBinding</ID>
     <ID>LateinitUsage:ChooseBetweenShoppingListsDialogFragment.kt$ChooseBetweenShoppingListsDialogFragment$lateinit var product: Product</ID>
@@ -543,12 +519,6 @@
     <ID>LateinitUsage:ShoppingListEditTextDialogFragment.kt$ShoppingListEditTextDialogFragment$lateinit var viewModel: ShoppingListEditTextDialogViewModel</ID>
     <ID>LateinitUsage:SignUpCredentialsBaseActivity.kt$SignUpCredentialsBaseActivity$private lateinit var disposable: CompositeDisposable</ID>
     <ID>LateinitUsage:SignUpTypeProFragment.kt$SignUpTypeProFragment$private lateinit var binding: SignupIdentityFormProFragmentBinding</ID>
-    <ID>LateinitUsage:SmartConsoMilestoneActivity.kt$SmartConsoMilestoneActivity$lateinit var questionnaire: SmartConsoPreferencesQuestionnaire</ID>
-    <ID>LateinitUsage:SmartConsoMilestoneActivity.kt$SmartConsoMilestoneActivity$lateinit var type: SmartConsoQuestionnaireMilestone</ID>
-    <ID>LateinitUsage:SmartConsoMilestoneActivity.kt$SmartConsoMilestoneActivity$lateinit var viewModel: SmartConsoMilestoneDialogViewModel</ID>
-    <ID>LateinitUsage:SmartConsoPrefencesRecapActivity.kt$SmartConsoPrefencesRecapActivity$lateinit var viewModel: SmartConsoRecapViewModel</ID>
-    <ID>LateinitUsage:SmartConsoPreferencesQuestionnaireActivity.kt$SmartConsoPreferencesQuestionnaireActivity$lateinit var viewModel: SmartConsoPreferencesQuestionnaireViewModel</ID>
-    <ID>LateinitUsage:SmartConsoQuestionsFilterActivity.kt$SmartConsoQuestionsFilterActivity$lateinit var viewModel: SmartConsoQuestionsFilterViewModel</ID>
     <ID>LateinitUsage:StickersActivity.kt$StickersActivity$private lateinit var binding: StickersActivityBinding</ID>
     <ID>LateinitUsage:StickersManualFragment.kt$StickersManualFragment$private lateinit var binding: StickersManualFragmentBinding</ID>
     <ID>LateinitUsage:StoreCellLayout.kt$StoreCellLayout$private lateinit var accessModeViews: LinkedList&lt;TextView&gt;</ID>
@@ -568,8 +538,7 @@
     <ID>LateinitUsage:ViewPort.kt$ViewPort$private lateinit var portContainer: FrameLayout</ID>
     <ID>LateinitUsage:ViewPort.kt$ViewPort$private lateinit var portRect: RectF</ID>
     <ID>LongMethod:AccountContactFormDetailsActivity.kt$AccountContactFormDetailsActivity$private fun initViews()</ID>
-    <ID>LongMethod:BilanConsoReportsActivity.kt$BilanConsoReportsActivity$override fun onCreate(savedInstanceState: Bundle?)</ID>
-    <ID>LongMethod:BilanConsoSavingsActivity.kt$BilanConsoSavingsActivity$override fun onCreate(savedInstanceState: Bundle?)</ID>
+    <ID>LongMethod:SavingsActivity.kt$SavingsActivity$override fun onCreate(savedInstanceState: Bundle?)</ID>
     <ID>LongMethod:BuildTypeActivity.kt$BuildTypeActivity$private fun initializeFeatureToggleSection(debugContainerView: View)</ID>
     <ID>LongMethod:CheckoutConflictActivity.kt$CheckoutConflictActivity$override fun onCreate(savedInstanceState: Bundle?)</ID>
     <ID>LongMethod:CheckoutConflictAdapter.kt$CheckoutConflictViewHolder$fun bind( item: UiConflictCartItem, callbacks: CheckOutConflictCallbacks, nbrIndipoProducts: Int, )</ID>
@@ -594,7 +563,6 @@
     <ID>LongMethod:SearchViewModelTest.kt$SearchViewModelTest$@Test fun should_reset_paging_when_new_query_text()</ID>
     <ID>LongMethod:ShopProductListViewModelTest.kt$ShopProductListViewModelTest$@Test fun should_add_pages_when_invoking_next_page()</ID>
     <ID>LongMethod:ShoppingCartViewModel.kt$ShoppingCartViewModel$@Suppress("ComplexCondition") private fun mapToUiState( universes: List&lt;ProductCategory&gt;, filledCart: FilledSynchronizedItems, )</ID>
-    <ID>LongMethod:SmartConsoPreferencesQuestionEntryViewHolder.kt$SmartConsoPreferencesQuestionEntryViewModel$private fun createProperAnswerViewHolder(list: ObservableArrayList&lt;AutobindedViewModel&gt;)</ID>
     <ID>LongMethod:StickersActivity.kt$StickersActivity$override fun onCreate(savedInstanceState: Bundle?)</ID>
     <ID>LongMethod:StoreExtensions.kt$@Suppress("CyclomaticComplexMethod", "NestedBlockDepth") private fun ItmOpeningsData.nextOpenTimeSlot(): Pair&lt;TimeSlot?, String&gt;</ID>
     <ID>LongMethod:StoreServiceIcons.kt$@DrawableRes fun Store.Service.getIcon(): Int</ID>
@@ -624,12 +592,7 @@
     <ID>MagicNumber:BatchTagManagerOld.kt$BatchTagManagerOld$9</ID>
     <ID>MagicNumber:BenefitView.kt$BenefitView$21</ID>
     <ID>MagicNumber:BenefitView.kt$BenefitView$96</ID>
-    <ID>MagicNumber:BilanConsoDateSelected.kt$BilanConsoDateSelected.LAST_THREE_MONTHS$2</ID>
-    <ID>MagicNumber:BilanConsoProductByScoreViewModel.kt$BilanConsoProductByScoreViewModel$3</ID>
-    <ID>MagicNumber:BilanConsoReportsFragment.kt$BilanConsoReportsFragment$65f</ID>
-    <ID>MagicNumber:BilanConsoReportsFragmentViewModel.kt$BilanConsoReportsFragmentViewModel$100</ID>
-    <ID>MagicNumber:BilanConsoSpendableViewModel.kt$BilanConsoSpendableViewModel$0.1f</ID>
-    <ID>MagicNumber:BilanConsoSpendableViewModel.kt$BilanConsoSpendableViewModel$1000</ID>
+    <ID>MagicNumber:SavingsDateSelected.kt$SavingsDateSelected.LAST_THREE_MONTHS$2</ID>
     <ID>MagicNumber:BuildTypeActivity.kt$BuildTypeActivity$300</ID>
     <ID>MagicNumber:ButtonExtensions.kt$70</ID>
     <ID>MagicNumber:CheckoutFlowViewModel.kt$CheckoutFlowViewModel$1000</ID>
@@ -706,16 +669,6 @@
     <ID>MagicNumber:SearchBarCodeScannerActivity.kt$SearchBarCodeScannerActivity$500</ID>
     <ID>MagicNumber:ShoppingCartExtensions.kt$1000</ID>
     <ID>MagicNumber:SignUpCredentialsBaseActivity.kt$SignUpCredentialsBaseActivity$200</ID>
-    <ID>MagicNumber:SmartConsoMilestoneViewModel.kt$SmartConsoMilestoneDialogViewModel$100f</ID>
-    <ID>MagicNumber:SmartConsoOnBoardingActivity.kt$SmartConsoOnBoardingActivity$3</ID>
-    <ID>MagicNumber:SmartConsoOnBoardingActivity.kt$SmartConsoOnBoardingActivity$8</ID>
-    <ID>MagicNumber:SmartConsoPrefencesRecapViewModel.kt$SmartConsoRecapViewModel$404</ID>
-    <ID>MagicNumber:SmartConsoPreferencesQuestionEntryViewHolder.kt$SmartConsoPreferencesQuestionEntryViewModel$3</ID>
-    <ID>MagicNumber:SmartConsoPreferencesQuestionEntryViewHolder.kt$SmartConsoPreferencesQuestionEntryViewModel$4</ID>
-    <ID>MagicNumber:SmartConsoPreferencesQuestionnaireViewModel.kt$SmartConsoPreferencesQuestionnaireViewModel$3</ID>
-    <ID>MagicNumber:SmartConsoQuestionsFilterViewModel.kt$SmartConsoQuestionsFilterViewModel$0.5f</ID>
-    <ID>MagicNumber:SmartConsoThemeItemTextViewModel.kt$10</ID>
-    <ID>MagicNumber:SmartConsoThemeItemTextViewModel.kt$4</ID>
     <ID>MagicNumber:StickersActivity.kt$StickersActivity$16</ID>
     <ID>MagicNumber:StoreExtensions.kt$100</ID>
     <ID>MagicNumber:StoreExtensions.kt$30</ID>
@@ -749,7 +702,6 @@
     <ID>MaxLineLength:AppVersionStatusManager.kt$AppVersionStatusManager$// App version can contain a suffix, this method checks that the received version is equal or is part of the current version.</ID>
     <ID>MaxLineLength:BaseFragment.kt$BaseFragment$// Once Usabilla has the tools to display correctly the fragment, we hide the toolbar (only view being above the BS, and so, visible during Usabilla Form)</ID>
     <ID>MaxLineLength:BaseFragment.kt$BaseFragment$// We need to change the Usabilla fragment transaction by using the childFragmentManager and by using a different FrameLayout</ID>
-    <ID>MaxLineLength:BilanConsoReportsViewModel.kt$BilanConsoReportsViewModel$if (scorePerso.get()) R.string.interaction_details_conso_pref_modify else R.string.interaction_details_conso_pref_fill</ID>
     <ID>MaxLineLength:ButtonExtensions.kt$setDrawableRight(if (targetView.visibility == View.VISIBLE) R.drawable.ic_keyboard_arrow_up else R.drawable.ic_keyboard_arrow_down)</ID>
     <ID>MaxLineLength:ButtonExtensions.kt$setImageResource(if (targetView.visibility == View.VISIBLE) R.drawable.ic_keyboard_arrow_up else R.drawable.ic_keyboard_arrow_down)</ID>
     <ID>MaxLineLength:CashbackViewModel.kt$CashbackViewModel.Companion$if (maxCashbackAmount &gt;= 2.0) R.string.cashback_balance else R.string.cashback_balance_under_2</ID>
@@ -820,27 +772,6 @@
     <ID>MaxLineLength:ShippingPackageItemViewModels.kt$ShippingPackageItemViewModel$context.getString(if (isOrderRecapView) R.string.order_recap_mkp_shipping_fee_title else R.string.recap_mkp_shipping_fee_title)</ID>
     <ID>MaxLineLength:SignUpModule.kt$SignUpModule$fun</ID>
     <ID>MaxLineLength:SignUpTypeProFragment.kt$SignUpTypeProFragment$setPositiveButton(R.string.signup_email_error_dialog_already_exist_action) { dialog, _ -&gt; dialog.dismiss() }</ID>
-    <ID>MaxLineLength:SmartConsoAnswerDateEntryViewHolder.kt$SmartConsoAnswerDateEntryViewModel$ObservableString(if (question.answeredValue.isNotEmpty()) question.answeredValue else "Votre année de naissance")</ID>
-    <ID>MaxLineLength:SmartConsoMilestoneViewModel.kt$SmartConsoMilestoneDialogViewModel$return if (type == SmartConsoQuestionnaireMilestone.FINISHED) SCREEN_QUESTIONNAIRE_100 else SCREEN_QUESTIONNAIRE_50</ID>
-    <ID>MaxLineLength:SmartConsoPrefencesRecapActivity.kt$SmartConsoPrefencesRecapActivity$this</ID>
-    <ID>MaxLineLength:SmartConsoPrefencesRecapViewModel.kt$SmartConsoRecapViewModel$// In this case we have to delete all the local synced answers (server data is fresher than our data) and remove the optin</ID>
-    <ID>MaxLineLength:SmartConsoPreferencesQuestionEntryViewHolder.kt$SmartConsoPreferencesQuestionEntryViewModel$*</ID>
-    <ID>MaxLineLength:SmartConsoPreferencesQuestionEntryViewHolder.kt$SmartConsoPreferencesQuestionEntryViewModel$if</ID>
-    <ID>MaxLineLength:SmartConsoPreferencesQuestionEntryViewHolder.kt$SmartConsoPreferencesQuestionEntryViewModel$return !((smartConsoPreferencesQuestionEntry.mandatory &amp;&amp; !smartConsoPreferencesQuestionEntry.hasAnswer()) || questionsSize == indexQuestionDisplayed + 1)</ID>
-    <ID>MaxLineLength:SmartConsoPreferencesQuestionEntryViewHolder.kt$SmartConsoPreferencesQuestionEntryViewModel$return if (smartConsoPreferencesQuestionEntry.hasAnswer()) R.string.smart_conso_modify else R.string.smart_conso_validate</ID>
-    <ID>MaxLineLength:SmartConsoPreferencesQuestionEntryViewHolder.kt$SmartConsoPreferencesQuestionEntryViewModel$smartConsoPreferencesQuestionEntry.answers?.firstOrNull { it.getChosenValue() &amp;&amp; it.exclusive }?.temporarySelected</ID>
-    <ID>MaxLineLength:SmartConsoPreferencesQuestionnaireViewModel.kt$SmartConsoPreferencesQuestionnaireViewModel$// If the question we swiped had temporary answers, we ignore them and refresh the cell through livedata</ID>
-    <ID>MaxLineLength:SmartConsoPreferencesQuestionnaireViewModel.kt$SmartConsoPreferencesQuestionnaireViewModel$// We auto scroll to the next card only if we have remaining cards AND if we won't trigger the "confetti" screen (either if we skipped some question or if we are modifying an already filled questionnaire)</ID>
-    <ID>MaxLineLength:SmartConsoPreferencesQuestionnaireViewModel.kt$SmartConsoPreferencesQuestionnaireViewModel$// We need to inform each of our adapter items the main scroll orientation of the Recyclerview so that they can properly compute their margins</ID>
-    <ID>MaxLineLength:SmartConsoPreferencesQuestionnaireViewModel.kt$SmartConsoPreferencesQuestionnaireViewModel$ObservableBoolean(refreshFilters.value?.orientation ?: SmartConsoPreferencesFilterOrientation.HORIZONTAL == SmartConsoPreferencesFilterOrientation.HORIZONTAL)</ID>
-    <ID>MaxLineLength:SmartConsoPreferencesQuestionnaireViewModel.kt$SmartConsoPreferencesQuestionnaireViewModel$if</ID>
-    <ID>MaxLineLength:SmartConsoPreferencesQuestionnaireViewModel.kt$SmartConsoPreferencesQuestionnaireViewModel$question.answeredValue.isNotEmpty() || question.answers?.any { answers -&gt; answers.selected } ?: false</ID>
-    <ID>MaxLineLength:SmartConsoPreferencesQuestionnaireViewModel.kt$SmartConsoPreferencesQuestionnaireViewModel$return rawDisplayedQuestionsEntriesList.indexOf(rawDisplayedQuestionsEntriesList.firstOrNull { it.questionId == smartConsoPreferencesQuestion.questionId })</ID>
-    <ID>MaxLineLength:SmartConsoQuestionsFilterViewModel.kt$SmartConsoQuestionsFilterViewModel$alphaHorizontal.set(if (actualFilters.orientation == SmartConsoPreferencesFilterOrientation.HORIZONTAL) 1f else 0.5f)</ID>
-    <ID>MaxLineLength:SmartConsoQuestionsFilterViewModel.kt$SmartConsoQuestionsFilterViewModel$alphaVertical.set(if (actualFilters.orientation == SmartConsoPreferencesFilterOrientation.VERTICAL) 1f else 0.5f)</ID>
-    <ID>MaxLineLength:SmartConsoQuestionsFilterViewModel.kt$SmartConsoQuestionsFilterViewModel$if (actualFilters.orientation == SmartConsoPreferencesFilterOrientation.HORIZONTAL) defaultSelectedColorTint else defaultUnselectedColorTint</ID>
-    <ID>MaxLineLength:SmartConsoQuestionsFilterViewModel.kt$SmartConsoQuestionsFilterViewModel$if (actualFilters.orientation == SmartConsoPreferencesFilterOrientation.VERTICAL) defaultSelectedColorTint else defaultUnselectedColorTint</ID>
-    <ID>MaxLineLength:SmartConsoRecapViewModelTest.kt$SmartConsoRecapViewModelTest$fun</ID>
     <ID>MaxLineLength:StoreExtensions.kt$if (withFont) R.string.store_locator_cell_closed_will_open_next_days_msg_with_font else R.string.store_locator_cell_closed_will_open_next_days_msg</ID>
     <ID>MaxLineLength:StoreExtensions.kt$if (withFont) R.string.store_locator_cell_closed_will_open_same_day_msg_with_font else R.string.store_locator_cell_closed_will_open_same_day_msg</ID>
     <ID>MaxLineLength:StoreExtensions.kt$if (withFont) R.string.store_locator_cell_open_till_msg_with_font else R.string.store_locator_cell_open_till_msg</ID>
@@ -866,19 +797,12 @@
     <ID>MaximumLineLength:AccountProfileViewModelTest.kt$AccountProfileViewModelTest$ </ID>
     <ID>MaximumLineLength:AddressFreeEntryViewModel.kt$AddressFreeEntryViewModel$ </ID>
     <ID>MaximumLineLength:AdjustTagManager.kt$AdjustTagManager$ </ID>
-    <ID>MaximumLineLength:AlternativeViewModel.kt$AlternativeViewModel$ </ID>
-    <ID>MaximumLineLength:AlternativeViewModel.kt$IncentiveBlockSmartConso$ </ID>
     <ID>MaximumLineLength:AppModule.kt$AppModule$ </ID>
     <ID>MaximumLineLength:ArchitectureExtensions.kt$internal</ID>
     <ID>MaximumLineLength:BaseActivity.kt$BaseActivity$ </ID>
     <ID>MaximumLineLength:BaseViewModelProductList.kt$BaseViewModelProductList$ </ID>
     <ID>MaximumLineLength:BenefitUiState.kt$ </ID>
     <ID>MaximumLineLength:BenefitView.kt$BindableBenefitView$ </ID>
-    <ID>MaximumLineLength:BilanConsoProductByScoreActivity.kt$BilanConsoProductByScoreActivity$ </ID>
-    <ID>MaximumLineLength:BilanConsoProductsGaugeViewHolder.kt$BilanConsoProductsGaugeViewHolder$ </ID>
-    <ID>MaximumLineLength:BilanConsoReportsActivity.kt$BilanConsoReportsActivity$ </ID>
-    <ID>MaximumLineLength:BilanConsoReportsViewModel.kt$BilanConsoReportsViewModel$ </ID>
-    <ID>MaximumLineLength:BilanConsoSpendableViewModel.kt$BilanConsoSpendableViewModel$ </ID>
     <ID>MaximumLineLength:ButtonExtensions.kt$ </ID>
     <ID>MaximumLineLength:CartItemCommentViewModel.kt$CartItemCommentViewModel$ </ID>
     <ID>MaximumLineLength:CartRecommendationViewModel.kt$CartRecommendationViewModel$ </ID>
@@ -901,8 +825,6 @@
     <ID>MaximumLineLength:CommunityFamilyAttachmentActivity.kt$CommunityFamilyAttachmentActivity$ </ID>
     <ID>MaximumLineLength:CommunityFamilyAttachmentCompose.kt$ </ID>
     <ID>MaximumLineLength:CommunityFamilyCompose.kt$ </ID>
-    <ID>MaximumLineLength:ConsoMieuxPrefsCompose.kt$ </ID>
-    <ID>MaximumLineLength:ConsoMieuxPrefsViewModel.kt$ConsoMieuxPrefsViewModel$ </ID>
     <ID>MaximumLineLength:ContextExtension.kt$ </ID>
     <ID>MaximumLineLength:ContextExtension.kt$fun</ID>
     <ID>MaximumLineLength:CountryFieldTest.kt$CountryFieldTest$ </ID>
@@ -1086,18 +1008,6 @@
     <ID>MaximumLineLength:SignUpModule.kt$SignUpModule$ </ID>
     <ID>MaximumLineLength:SignUpTypeProFragment.kt$SignUpTypeProFragment$ </ID>
     <ID>MaximumLineLength:SlotInfoView.kt$SlotInfoView$ </ID>
-    <ID>MaximumLineLength:SmartConsoAnswerDateEntryViewHolder.kt$SmartConsoAnswerDateEntryViewModel$ </ID>
-    <ID>MaximumLineLength:SmartConsoMilestoneViewModel.kt$SmartConsoMilestoneDialogViewModel$ </ID>
-    <ID>MaximumLineLength:SmartConsoOptinActivity.kt$SmartConsoOptinActivity$ </ID>
-    <ID>MaximumLineLength:SmartConsoPrefencesRecapActivity.kt$SmartConsoPrefencesRecapActivity$ </ID>
-    <ID>MaximumLineLength:SmartConsoPrefencesRecapViewModel.kt$SmartConsoRecapViewModel$ </ID>
-    <ID>MaximumLineLength:SmartConsoPreferencesQuestionEntryViewHolder.kt$SmartConsoPreferencesQuestionEntryViewModel$ </ID>
-    <ID>MaximumLineLength:SmartConsoPreferencesQuestionnaireActivity.kt$SmartConsoPreferencesQuestionnaireActivity$ </ID>
-    <ID>MaximumLineLength:SmartConsoPreferencesQuestionnaireViewModel.kt$SmartConsoPreferencesQuestionnaireViewModel$ </ID>
-    <ID>MaximumLineLength:SmartConsoQuestionsFilterActivity.kt$SmartConsoQuestionsFilterActivity$ </ID>
-    <ID>MaximumLineLength:SmartConsoQuestionsFilterViewModel.kt$SmartConsoQuestionsFilterViewModel$ </ID>
-    <ID>MaximumLineLength:SmartConsoRadioButton.kt$SmartConsoRadioButton$ </ID>
-    <ID>MaximumLineLength:SmartConsoRecapViewModelTest.kt$SmartConsoRecapViewModelTest$ </ID>
     <ID>MaximumLineLength:SpinnerExtensions.kt$ </ID>
     <ID>MaximumLineLength:StateProductMapper.kt$ </ID>
     <ID>MaximumLineLength:StateProductMapper.kt$const</ID>
@@ -1144,7 +1054,6 @@
     <ID>MayBeConst:UrlEnvConfig.kt$UrlEnvConfig.Companion$val defautTermsOfServiceUrl = "https://www.loja-online.intermarche.pt/stores/tos"</ID>
     <ID>NestedBlockDepth:AccountContactFormDetailsActivity.kt$AccountContactFormDetailsActivity$private fun setPickedFile(data: Intent?)</ID>
     <ID>NestedBlockDepth:BaseEditTextActivity.kt$BaseEditTextActivity$override fun onTextChanged(comment: CharSequence?, start: Int, before: Int, count: Int)</ID>
-    <ID>NestedBlockDepth:BilanConsoReportsFragmentViewModel.kt$BilanConsoReportsFragmentViewModel$private fun prepareDetailList()</ID>
     <ID>NestedBlockDepth:ErrorMappings.kt$fun generateMessage( error: NetworkBaseException, resources: Resources, writeOperation: Boolean, specificMessageRes: Int?, showServiceMessage: Boolean, ): String</ID>
     <ID>NestedBlockDepth:FavouriteProductsViewModel.kt$FavouriteProductsViewModel$private fun computeItemList( productCellModels: List&lt;CellProductModel&gt;, universes: List&lt;ProductCategory&gt;, ): MutableList&lt;AutobindedViewModel&gt;</ID>
     <ID>NestedBlockDepth:FiltersViewModel.kt$FiltersViewModel$fun submitAction(userAction: Action)</ID>
@@ -1158,7 +1067,6 @@
     <ID>NestedBlockDepth:ReadOnlyProductView.kt$ReadOnlyProductView$override fun bindItem(item: UiReadOnlyProduct)</ID>
     <ID>NestedBlockDepth:RecapDeliveryItemItm.kt$RecapDeliveryItemItm$fun onDeliveryPartnerClicked(context: Context)</ID>
     <ID>NestedBlockDepth:SlotInfoView.kt$SlotInfoView$private fun managePartnerSection()</ID>
-    <ID>NestedBlockDepth:SmartConsoPreferencesQuestionnaireViewModel.kt$SmartConsoPreferencesQuestionnaireViewModel$private fun setQuestionsSelection()</ID>
     <ID>NestedBlockDepth:SubstitutionViewModel.kt$SubstitutionViewModel$private fun computeItemList( shoppingCart: Collection&lt;Item&gt;, universes: List&lt;ProductCategory&gt;, isCartSubstitutionEnabled: Boolean, ): MutableList&lt;AutobindedViewModel&gt;</ID>
     <ID>NestedBlockDepth:TimeSlotItemView.kt$TimeSlotItemView$override fun bindItem(item: UiTimeSlotItem)</ID>
     <ID>ParameterListWrapping:AppModule.kt$AppModule$(favouriteListsRepository: FavouriteListsRepository)</ID>
@@ -1173,7 +1081,6 @@
     <ID>ParameterListWrapping:DataModule.kt$DataModule$(application: Application)</ID>
     <ID>ParameterListWrapping:DataModule.kt$DataModule$(mobileNotificationsManager: MobileNotificationsManager)</ID>
     <ID>ParameterListWrapping:DataModule.kt$DataModule$(preferencesStorage: LocalPreferences)</ID>
-    <ID>ParameterListWrapping:DataModule.kt$DataModule$(questionnaireDataBase: SmartConsoPreferencesQuestionnaireDataBase)</ID>
     <ID>ParameterListWrapping:DataModule.kt$DataModule$(remoteConfigContract: RemoteConfigContract)</ID>
     <ID>ParameterListWrapping:DataModule.kt$DataModule$(userQueryDao: UserQueryDao)</ID>
     <ID>ParameterListWrapping:DomainModule.kt$DomainModule$(emailActivationRepository: EmailActivationRepository)</ID>
@@ -1262,9 +1169,6 @@
     <ID>TooManyFunctions:RecyclerViewExtensions.kt$com.intermarche.moninter.ui.utils.databinding.RecyclerViewExtensions.kt</ID>
     <ID>TooManyFunctions:SearchBarCodeScannerActivity.kt$SearchBarCodeScannerActivity : BaseBarCodeScannerActivityOnDialogInteractionListener</ID>
     <ID>TooManyFunctions:SignUpComponent.kt$SignUpComponent</ID>
-    <ID>TooManyFunctions:SmartConsoPreferencesQuestionEntryViewHolder.kt$SmartConsoPreferencesQuestionEntryViewModel : AutobindedViewModel</ID>
-    <ID>TooManyFunctions:SmartConsoPreferencesQuestionnaireViewModel.kt$SmartConsoPreferencesQuestionnaireViewModel : BaseBetaSmartConsoViewModelLifecycleObserver</ID>
-    <ID>TooManyFunctions:SmartConsoQuestionsFilterViewModel.kt$SmartConsoQuestionsFilterViewModel : ViewModelLifecycleObserver</ID>
     <ID>TooManyFunctions:StoreExtensions.kt$com.intermarche.moninter.core.StoreExtensions.kt</ID>
     <ID>TooManyFunctions:TextViewExtensions.kt$com.intermarche.moninter.ui.utils.databinding.TextViewExtensions.kt</ID>
     <ID>TooManyFunctions:UriToIntentMapper.kt$UriToIntentMapper</ID>
@@ -1274,7 +1178,6 @@
     <ID>UnnecessaryParenthesesBeforeTrailingLambda:BenefitsRecapItemCompose.kt$()</ID>
     <ID>UnnecessaryParenthesesBeforeTrailingLambda:CheckoutFlowActivity.kt$CheckoutFlowActivity$()</ID>
     <ID>UnnecessaryParenthesesBeforeTrailingLambda:ColorsPreview.kt$()</ID>
-    <ID>UnnecessaryParenthesesBeforeTrailingLambda:ConsoMieuxPrefsCompose.kt$()</ID>
     <ID>UnnecessaryParenthesesBeforeTrailingLambda:DeliveryMethodsActivity.kt$DeliveryMethodsActivity$()</ID>
     <ID>UnnecessaryParenthesesBeforeTrailingLambda:OrderRecapViewModel.kt$()</ID>
     <ID>UnnecessaryParenthesesBeforeTrailingLambda:PackagesSellerActivity.kt$PackagesSellerActivity$()</ID>
@@ -1368,7 +1271,5 @@
     <ID>Wrapping:OngoingVisitsView.kt$OngoingVisitsView$paddingTop + (drawableSpacing * 2 + it.intrinsicHeight + textHeight.roundToInt()) * nbVerticalCadis + paddingBottom</ID>
     <ID>Wrapping:SearchViewModelTest.kt$SearchViewModelTest$it.text == "query" &amp;&amp; it.sortCriteria == Query.SortCriteria.PRICE &amp;&amp; it.sortOrder == Query.SortOrder.ASCENDING</ID>
     <ID>Wrapping:SearchViewModelTest.kt$SearchViewModelTest$it.text == "query" &amp;&amp; it.sortCriteria == Query.SortCriteria.PRICE_PER_KILO &amp;&amp; it.sortOrder == Query.SortOrder.DESCENDING</ID>
-    <ID>Wrapping:SmartConsoPreferencesQuestionEntryViewHolder.kt$SmartConsoPreferencesQuestionEntryViewModel$it.getChosenValue() &amp;&amp; it.exclusive</ID>
-    <ID>Wrapping:SmartConsoPreferencesQuestionnaireViewModel.kt$SmartConsoPreferencesQuestionnaireViewModel$it.questionId == smartConsoPreferencesQuestion.questionId</ID>
   </CurrentIssues>
 </SmellBaseline>

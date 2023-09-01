@@ -42,7 +42,6 @@ data class Account(
         val smsItm: Boolean?,
         val emailPartner: Boolean?,
         val smsPartner: Boolean?,
-        val smartConso: Boolean? = null,
     )
 
     data class OptOuts(

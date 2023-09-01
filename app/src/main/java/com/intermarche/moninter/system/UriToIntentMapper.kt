@@ -22,7 +22,6 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
-import com.intermarche.moninter.ui.account.consomieux.BilanConsoSavingsActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.games.GameHubEntry
 import com.intermarche.moninter.ui.account.games.GamesHubActivity
@@ -37,6 +36,7 @@ import com.intermarche.moninter.ui.account.management.preferences.NotificationsA
 import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActivity
 import com.intermarche.moninter.ui.account.resetPassword.NewPasswordActivity
 import com.intermarche.moninter.ui.account.resetPassword.PasswordResetRequestActivity
+import com.intermarche.moninter.ui.account.savings.SavingsActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.communities.CommunitiesActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
@@ -193,7 +193,7 @@ class UriToIntentMapper(
                         )
 
                     it.startsWith(SAVINGS_PATH, ignoreCase = true) ->
-                        manageSignedInFeature(BilanConsoSavingsActivity.createIntent(activity))
+                        manageSignedInFeature(SavingsActivity.createIntent(activity))
 
                     it.startsWith(GAMES_HUB_PATH, ignoreCase = true) ->
                         manageSignedInFeature(GamesHubActivity.createIntent(activity))

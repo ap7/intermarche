@@ -1,9 +1,7 @@
 package com.intermarche.moninter.di
 
 import android.content.Context
-import com.google.gson.Gson
 import com.intermarche.moninter.data.UniqueIdGeneratorImp
-import com.intermarche.moninter.data.network.DynamicPositionsRepositoryImp
 import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.account.activation.NetworkEmailActivationService
 import com.intermarche.moninter.data.network.account.newsletter.LocalNewsletterOptionsStorage
@@ -11,7 +9,6 @@ import com.intermarche.moninter.data.network.account.newsletter.NetworkNewslette
 import com.intermarche.moninter.data.network.faq.FAQRepositoryImp
 import com.intermarche.moninter.data.network.mobileLanding.MobileLandingImp
 import com.intermarche.moninter.data.network.product.details.ScoreLevelsRepositoryImp
-import com.intermarche.moninter.domain.DynamicPositionsRepository
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ResetAppDataManager
@@ -53,8 +50,6 @@ import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.advertisement.TensionCartUseCase
 import com.intermarche.moninter.domain.auth.AuthStateRepository
-import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
-import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.cart.CartsStateUseCase
 import com.intermarche.moninter.domain.cart.CartsSyncerJobsRepository
 import com.intermarche.moninter.domain.cart.CartsSyncerUseCase
@@ -147,6 +142,8 @@ import com.intermarche.moninter.domain.retailmedia.OldRetailMediaUseCase
 import com.intermarche.moninter.domain.retailmedia.RetailMediaGatewayUseCases
 import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
 import com.intermarche.moninter.domain.retailmedia.s2s.RetailMediaAdsRepository
+import com.intermarche.moninter.domain.savings.SavingsRepository
+import com.intermarche.moninter.domain.savings.SavingsUseCase
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.stickers.StickersOperationsRepository
@@ -473,15 +470,6 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideDynamicPositionRepository(
-        remoteConfigContract: RemoteConfigContract,
-        gson: Gson,
-    ): DynamicPositionsRepository {
-        return DynamicPositionsRepositoryImp(remoteConfigContract, gson)
-    }
-
-    @Provides
-    @Singleton
     fun provideGetDeliveriesUseCase(
         deliveriesRepository: DeliveriesRepository,
         userStoreManager: UserStoresManager,
@@ -566,7 +554,7 @@ class DomainModule {
 
     @Provides
     fun provideSavingsUseCase(
-        repository: BilanConsoSavingsRepository,
+        repository: SavingsRepository,
         userProfile: UserProfile,
         pdvPiloteRepo: RemotePilotPdvRepo,
         onlinePreferences: OnlinePreferences,

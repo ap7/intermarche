@@ -1,10 +1,10 @@
-package com.intermarche.moninter.data.network.bilanconso
+package com.intermarche.moninter.data.network.savings
 
 import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 
 @Keep
-data class BilanConsoSavingsJson(
+data class LoyaltySavingsJson(
     @SerializedName("totalSavedAmount") val totalSavedAmount: Double,
     @SerializedName("loyaltyCardEarnedAmount") val loyaltyCardEarnedAmount: Double?,
     @SerializedName("immediateDiscountAmount") val immediateDiscountAmount: Double,

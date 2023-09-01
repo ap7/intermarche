@@ -22,8 +22,6 @@ class GraphicCharterViewModel(private var context: Context?) {
         R.color.red_innit_avoid,
         R.color.grey_init,
         R.color.grey_init_background,
-        R.color.smart_conso_progression_start_color,
-        R.color.smart_conso_progression_end_color,
         R.color.orange_dark_innit,
         R.color.ext_innit,
         R.color.green_dark_innit,

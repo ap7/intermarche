@@ -72,8 +72,6 @@ import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.account.util.GeolocationRepositoryImpl
 import com.intermarche.moninter.data.network.advantages.AdvantagesAPI
 import com.intermarche.moninter.data.network.advantages.AdvantagesRepositoryImpl
-import com.intermarche.moninter.data.network.bilanconso.BilanConsoApi
-import com.intermarche.moninter.data.network.bilanconso.BilanConsoSavingsRepositoryImp
 import com.intermarche.moninter.data.network.cart.CartApi
 import com.intermarche.moninter.data.network.cart.CartsSyncerJobsRepositoryImpl
 import com.intermarche.moninter.data.network.cart.ServerCartsRepositoryImpl
@@ -130,6 +128,8 @@ import com.intermarche.moninter.data.network.remoteconfig.RemoteBannersRepositor
 import com.intermarche.moninter.data.network.remoteconfig.RemoteOnboardingTemplatesImpl
 import com.intermarche.moninter.data.network.remoteconfig.RemoteOrderStatusRepositoryImpl
 import com.intermarche.moninter.data.network.remoteconfig.RemotePilotPdvRepoImpl
+import com.intermarche.moninter.data.network.savings.SavingsApi
+import com.intermarche.moninter.data.network.savings.SavingsRepositoryImp
 import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsApi
 import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsNetworkRepository
 import com.intermarche.moninter.data.network.store.NetworkStoreRepository
@@ -176,7 +176,6 @@ import com.intermarche.moninter.domain.account.tickets.TicketsRepository
 import com.intermarche.moninter.domain.advantages.AdvantagesRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.auth.AuthStateRepository
-import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.CartsSyncerJobsRepository
 import com.intermarche.moninter.domain.cart.ServerCartsRepository
@@ -234,6 +233,7 @@ import com.intermarche.moninter.domain.sav.ContactFormTheme
 import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.sav.SavService
 import com.intermarche.moninter.domain.sav.SavTheme
+import com.intermarche.moninter.domain.savings.SavingsRepository
 import com.intermarche.moninter.domain.search.SuggestionsConfigRepository
 import com.intermarche.moninter.domain.search.UserLastSearchQueriesRepository
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
@@ -623,8 +623,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideBilanConsoSavingsRepository(api: BilanConsoApi): BilanConsoSavingsRepository {
-        return BilanConsoSavingsRepositoryImp(api)
+    fun provideSavingsRepository(api: SavingsApi): SavingsRepository {
+        return SavingsRepositoryImp(api)
     }
 
     @Provides

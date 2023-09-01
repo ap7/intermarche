@@ -265,18 +265,6 @@
       "isEnabled": true
     },
     {
-      "id": "consomieux_form_v2",
-      "name": "ConsoMieux Form V2",
-      "description": "",
-      "isEnabled": true
-    },
-    {
-      "id": "consomieux_data_legacy",
-      "name": "ConsoMieux Form Data Legacy",
-      "description": "",
-      "isEnabled": true
-    },
-    {
       "id": "lame_marronniers",
       "name": "Lame marrronniers",
       "description": "Affichage de la lame marronniers",

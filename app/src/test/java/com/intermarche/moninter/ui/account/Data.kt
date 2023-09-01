@@ -95,7 +95,6 @@ object Data {
             emailPartner = false,
             smsItm = false,
             smsPartner = false,
-            smartConso = false,
         ),
         corporation = Account.Corporation("companyName", "siren"),
         storeId = "storeId",

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account.consomieux
+package com.intermarche.moninter.ui.account.savings
 
 import android.R.layout
 import android.widget.ArrayAdapter
@@ -15,7 +15,7 @@ import com.intermarche.moninter.ui.utils.databinding.setSpinnerListener
 fun setReportsDate(
     spinner: Spinner,
     reportDate: ArrayList<String>?,
-    selectedDate: BilanConsoDateSelected,
+    selectedDate: SavingsDateSelected,
     listener: InverseBindingListener,
 ) {
     if (reportDate == null) return

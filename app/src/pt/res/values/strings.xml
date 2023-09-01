@@ -57,12 +57,6 @@
     <string name="account_deletion_action">Eliminar a minha conta</string>
     <string name="account_deletion_title">Eliminação da sua conta</string>
     <string name="account_item_preferences_subtitle">Contacto e notificações</string>
-    <string name="account_consomieux_incentive_title">Complete o seu perfil ConsoMieux.</string>
-    <string name="account_consomieux_incentive_desc">Por partilhar as suas preferências alimentares, usufrua de pontuações personalizadas e de recomendações sobre produtos.</string>
-    <string name="account_consomieux_incentive_cta">Introduzir as minhas preferências.</string>
-    <string name="account_item_score_title">ConsoMieux</string>
-    <string name="account_item_beta_test_title">Teste beta</string>
-    <string name="account_item_beta_test_subtitle">Comentários, perguntas e tutoriais</string>
 
     <string name="account_menu_delete">Eliminar a minha conta</string>
     <string name="account_menu_general_sales_conditions_itm">CGV Intermarché</string>
@@ -1579,9 +1573,6 @@
     <string name="account_dashboard_entry_loyalty_default_desc">Saldo do cartão de poupança e muito mais</string>
     <string name="account_dashboard_entry_loyalty_pro_desc">Vales de compras e códigos de desconto</string>
     <string name="account_dashboard_entry_loyalty_desc">Disponivel a %s</string>
-    <string name="account_dashboard_entry_conso_title">CONSOMIEUX</string>
-    <string name="account_dashboard_entry_conso_default_desc">Acompanhamento personalizado</string>
-    <string name="account_dashboard_entry_conso_desc">€ poupados a %s</string>
     <string name="account_dashboard_entry_time">a %s</string>
     <string name="account_dashboard_entry_infos_title">As minhas informações</string>
     <string name="account_dashboard_entry_sav_title">Ajuda e contacto</string>
@@ -2247,33 +2238,6 @@
     <string name="shortcut_basket_label_short">Carrinho</string>
     <string name="shortcut_basket_label_long">Abrir o meu carrinho</string>
     <!--init_score-->
-    <string name="personalize_smartconso_preferences">Saber mais</string>
-    <string name="personalize_smartconso_incentive">Personalize a sua pontuação Innit</string>
-    <string name="personalize_smartconso_incentive_copyright">©</string>
-    <string name="score_indication_bold">%s pontos em 100</string>
-
-    <string name="score_innit_know_more_title">Saber mais sobre a pontuação</string>
-    <string name="score_innit_know_more_title_1">Que pontuação é esta?</string>
-    <string name="score_innit_know_more_title_2">E o que significa?</string>
-    <string name="score_innit_know_more_title_3">OK, mas como é que funciona?</string>
-
-    <string name="score_innit_explanation_bilan_header">Os meus produtos com pontuação Innit</string>
-    <string name="score_innit_explanation_bilan_title">Que produtos são apresentados aqui?</string>
-    <string name="score_innit_explanation_bilan_message">Todos os produtos alimentares com pontuação Innit que comprou online, ou em loja digitalizando o seu cartão de poupança Intermarché.\n\nÉ bom saber: Os produtos alimentares provenientes de determinadas secções (produtos a granel como fruta e legumes, produtos ao corte, bebidas alcoólicas, especiarias, etc.) não têm pontuação Innit e não aparecem aqui.</string>
-
-    <string name="score_innit_standard_know_more_desc_1">É uma avaliação da qualidade nutricional dos produtos alimentares. O Intermarché, em parceria com a Innit, especialista independente em nutrição, apresenta este novo serviço para que possa escolher melhor os seus produtos e, assim, comer melhor.</string>
-    <string name="score_innit_standard_know_more_desc_2">Através dos códigos de cor da pontuação, pode identificar num instante os produtos mais bem pontuados.</string>
-    <string name="score_innit_standard_know_more_desc_3">A classificação, calculada até 100, tem em conta os valores nutricionais do produto (60 pontos), mas também a presença de aditivos (30 pontos) e a certificação biológica (10 pontos). Já terá percebido, quanto mais alta é a classificação, mais recomendado é o produto.</string>
-
-    <string name="score_innit_custom_know_more_desc_1">O Intermarché, em parceria com a Innit, especialista independente em nutrição, apresenta-lhe uma pontuação personalizada numa grande quantidade de produtos alimentares para que os possa escolher melhor e, assim, comer melhor. Trata-se de uma pontuação que tem por base as preferências que definiu no espaço dedicado da sua área pessoal. ​</string>
-    <string name="score_innit_custom_know_more_desc_2">Através dos códigos de cor, pode identificar, num piscar de olhos, os produtos que correspondem melhor às suas preferências.</string>
-    <string name="score_innit_custom_know_more_desc_3">A classificação é calculada até 100. Tem em conta as suas preferências pessoais, bem como a sua idade e sexo, além dos valores nutricionais do produto e a presença de aditivos. Por outras palavras, quanto mais elevada é a pontuação, mais o produto corresponde às suas necessidades.</string>
-
-    <string name="score_innit_nutrition_title">COMPREENDER MELHOR OS VALORES\nNUTRICIONAIS COM A INNIT</string>
-    <string name="score_innit_nutrition_title_2">O que significa?</string>
-    <string name="score_innit_nutrition_desc">A Innit, especialista independente em nutrição, permite-lhe ver com clareza todos os valores nutricionais de um produto.\n\nCada nutriente apresenta uma barra com um código de cor. A cor indica se o teor desse nutriente é bom ou menos bom em função dos limites recomendados.\n\nDeste modo, pode avaliar, num piscar de olhos, a qualidade nutricional de um produto.</string>
-
-    <string name="score_innit_eco_score_explanation">A pontuação ambiental indica o impacto ambiental do produto, desde a sua produção até à reciclagem da embalagem. Os produtos são classificados de A (impacto – elevado) a E (impacto + elevado).\nEsta pontuação é apresentada a título experimental.</string>
     <string name="eco_score_dialog_title">QUAL É A ECO-PONTUAÇÃO?</string>
     <string name="eco_score_dialog_text_1">O Eco-Score indica o impacto ambiental dos produtos alimentares na biosfera e na poluição do ar, solo, água, …</string>
     <string name="eco_score_dialog_text_2">O Eco-Score é calculado em 2 etapas:</string>
@@ -2305,68 +2269,19 @@
     <string name="none_additive_text">Não foram reconhecidos aditivos neste produto</string>
 
     <!--smart_conso-->
-    <string name="smart_conso_validate">Validar</string>
-    <string name="smart_conso_modify">Alterar</string>
-    <string name="smart_conso_optin_uncheck_dialog_title">Tem a certeza de que pretende recusar a utilização dos seus dados?</string>
-    <string name="smart_conso_preferences_delet_dialog_title">Tem a certeza de que pretende apagar as suas respostas?</string>
-    <string name="smart_conso_preferences_fetch_fail">Ocorreu um erro, tente novamente.</string>
-    <string name="smart_conso_optin_uncheck_dialog_message">Ao não aceitar que os seus dados relativos a preferências alimentares sejam utilizados, perderá todas as respostas já dadas e, por conseguinte, a personalização da sua pontuação.</string>
-    <string name="smart_conso_preferences_delet_dialog_message">Ao confirmar a reposição das perguntas, perderá todas as respostas já dadas e, por conseguinte, a personalização da sua pontuação.</string>
-    <string name="smart_conso_optin_uncheck_dialog_button_text">Confirmar</string>
-    <string name="smart_conso_preferences_delet_dialog_button_text">Confirmar</string>
-    <string name="smart_conso_delete_ok">As suas respostas foram apagadas com sucesso.</string>
-    <string name="smart_progession_text">%1s/%2s perguntas</string>
-    <string name="smart_questionnaire_quitting_title">Tem a certeza de que pretende sair?</string>
-    <string name="smart_questionnaire_quitting_message">É necessário responder às 3 primeiras perguntas para usufruir de uma pontuação personalizada nos produtos.</string>
-    <string name="smart_conso_recap_top_text">Escolha os produtos que melhor correspondem às suas expectativas com o serviço ConsoMieux. \n\nPara isso, responda a algumas questões. Com as suas respostas, a Innit, especialista independente em nutrição, poderá adaptar a pontuação dos produtos às suas preferências alimentares.\n\nE não só! Ao introduzir as suas preferências, beneficia ainda de recomendações e informações personalizadas sobre produtos. \n\nVisto que as suas necessidades evoluem ao longo do tempo, pode alterar ou completar as suas preferências a qualquer momento.</string>
-    <string name="conset_smart_conso_text">Aceito que os meus dados relativos a preferências alimentares sejam utilizados pelo Intermarché para efeitos de personalização da minha experiência de cliente.</string>
-    <string name="conset_smart_conso_text_html"><![CDATA[Consulte <font color="#5B8D5E"> <a href="tos"> <b> as condições gerais de utilização</b></a></font> e a <font color="#5B8D5E"><b><a href="https://www.loja-online.intermarche.pt/sign/magazine/politica-de-privacidade">política de dados pessoais e cookies</a></b></font>]]></string>
     <string name="accept">Aceito</string>
     <string name="decline">Não aceito</string>
-    <string name="milestone_continue">Continuar</string>
-    <string name="milestone_back">Voltar</string>
-    <string name="milestone_fourth_title">Continue, vai no bom caminho!</string>
-    <string name="milestone_fourth_message">A sua pontuação já está a ser personalizada. Continue a responder às perguntas para obter uma pontuação perfeitamente adaptada às suas necessidades.</string>
-    <string name="milestone_finished_title_cta">Voltar às minhas compras</string>
-    <string name="milestone_finished_title">Parabéns!</string>
-    <string name="milestone_finished_message">Obrigado por ter respondido a todas as nossas perguntas. Usufrua agora de uma pontuação perfeitamente adaptada às suas necessidades.\n\nPode alterar as suas respostas a qualquer momento.</string>
 
     <string name="unavailable_similar_product_list_empty">Não existem produtos semelhantes para este artigo</string>
 
-    <string name="smart_conso_beta_title">Uma antevisão só para si.</string>
-    <string name="smart_conso_shake_title">A sua opinião conta para nós!</string>
-    <string name="smart_conso_shake_message_1">Pode dar-nos a sua opinião durante as perguntas.</string>
-    <string name="smart_conso_shake_message_2">Se detetar algum problema, pode partilhá-lo diretamente connosco abanando o telemóvel. Não se esqueça de anexar uma captura de ecrã à sua mensagem. ​</string>
-    <string name="smart_conso_beta_text_1">Responda agora às perguntas para poder usufruir rapidamente de uma pontuação personalizada, em função do seu perfil e preferências.</string>
-    <string name="smart_conso_beta_text_2">E como se trata de uma antevisão, contamos consigo para partilhar a sua opinião!</string>
-    <string name="smart_conso_scroll">Como funciona?</string>
-    <string name="scroll_smart_conso_text_1">Vá percorrendo as perguntas para responder. É fácil!</string>
-    <string name="scroll_smart_conso_text_2">Pode responder às perguntas que quiser, pela ordem que quiser.</string>
-    <string name="smart_conso_theme">De que estamos a falar?</string>
     <string name="c_est_parti">Vamos lá!</string>
-    <string name="smart_conso_recap_faq_deeplink"><![CDATA[Tem questões sobre o serviço ConsoMieux?\n<b><font color="#EF1033" >Consultar as nossas FAQ</font></b>]]> </string>
     <string name="faq">Consultar as FAQ</string>
     <string name="scan_history_delete">Eliminar do meu histórico</string>
     <string name="scan_history_delete_confirm">Pretende realmente eliminar o histórico?</string>
     <string name="scan_history_empty">Eliminar o histórico</string>
     <string name="scan_history_add_list">Adicionar a uma lista de compras</string>
     <string name="customise_innit_score_empty">Personalize a sua pontuação!</string>
-    <string name="recap_smart_conso_cookies">Política de dados pessoais</string>
-    <string name="recap_smart_conso_delet_preferences">Repor as minhas respostas</string>
     <string name="consentements">Consentimentos</string>
-    <string name="smart_conso_start_questionnaire">Começar</string>
-    <string name="smart_conso_continu_questionnaire">Continuar</string>
-    <string name="smart_conso_modify_questionnaire">Alterar as minhas respostas</string>
-    <string name="smart_conso_review_dialog_message">Diga-nos tudo! Pode até anexar uma captura de ecrã à sua mensagem.</string>
-    <string name="smart_conso_review_dialog_title">Alguma observação ou problema a assinalar?</string>
-    <string name="smart_conso_review_positive_button">Enviar um comentário</string>
-    <string name="smart_conso_cgu_more_menu">@string/account_menu_terms_of_service</string>
-    <string name="smart_conso_end_questions_title">Fim do questionário</string>
-    <string name="smart_conso_end_questions_text">Já não há mais perguntas!\n\nNão se esqueça de que pode alterar as suas respostas a qualquer momento</string>
-    <string name="questionnaire_completed_title">Todas as suas preferências alimentares serão tidas em conta!</string>
-    <string name="questionnaire_start_title">Introduza as suas preferências alimentares!</string>
-    <string name="questionnaire_continue_before_mandatory_title">Continue a introduzir as suas preferências alimentares!</string>
-    <string name="questionnaire_continue_after_mandatory_title">Continue a introduzir as suas preferências alimentares!</string>
     <!-- Optins-->
     <!-- Account creation -->
     <string name="optin_account_creation_form_title">Usufrua de ofertas e novidades</string>
@@ -2533,8 +2448,6 @@
     <string name="cta_change_pdv_force">Percebi</string>
 
     <!--ConsoMieux Account Entries -->
-    <string name="conso_mieux_prefs">As minhas preferências alimentares</string>
-    <string name="conso_mieux_prefs_details">Recomendações e informações personalizadas sobre os produtos.</string>
     <string name="conso_mieux_savings_card_no_card">É o montante total em euros que acumulou em saldo com o cartão de poupança nas suas compras online (excluindo regularizações).</string>
     <string name="conso_mieux_savings_card_money">É o montante total em euros que acumulou em saldo com o cartão de poupança nas suas compras online e em loja (excluindo regularizações).</string>
     <string name="conso_mieux_savings_card_no_money">É o montante total em euros que acumulou em saldo com o cartão de poupança nas suas compras online e em loja (excluindo regularizações).</string>
@@ -2549,93 +2462,14 @@
     <string name="conso_mieux_savings_pro_title_not_ecommerce">As vantagens em cartão estão reservadas a particulares.</string>
     <string name="conso_mieux_savings_pro_message_not_ecommerce">Mas, ainda assim, pode aproveitar todas as promoções do momento em loja!</string>
     <string name="conso_mieux_savings_alert_pdv">A poupança que conseguiu na sua loja habitual ainda não está incluída no total apresentado.</string>
-    <string name="conso_mieux_reports_date_last_update">A atualizar*</string>
-    <string name="conso_mieux_reports_date_explanation">* Os seus dados são atualizados no dia seguinte à alteração das suas preferências.</string>
-    <string name="conso_mieux_reports_empty_title">Há muito tempo que não nos víamos!</string>
-    <string name="conso_mieux_reports_empty_message">A partir das próximas compras, veja aqui um balanço do seu consumo por mês, por trimestre ou por ano.</string>
-    <string name="conso_mieux_reports_shopping">Quero fazer compras!</string>
     <string name="conso_mieux_saved">Os € que poupei</string>
     <string name="conso_mieux_saved_desc">Total de descontos imediatos e de descontos em cartão acumulados nas suas compras.</string>
     <string name="conso_mieux_savings_part_card">Descontos em cartão acumulados</string>
     <string name="conso_mieux_savings_part_ri">Descontos imediatos</string>
-    <string name="conso_mieux_spendable">Os € disponíveis</string>
-    <string name="conso_mieux_spendable_part_card">O meu saldo em cartão</string>
-    <string name="conso_mieux_products">O meu consumo ao detalhe</string>
-    <string name="conso_mieux_products_details">Balanço de consumo por mês, por trimestre ou por ano.</string>
-    <string name="conso_mieux_spendable_cta_money">Quero aproveitar</string>
-    <string name="conso_mieux_spendable_cta_no_money">Conseguir o máximo de vantagens</string>
-    <string name="conso_mieux_spendable_amount_reset">%1$s a gastar até %2$s</string>
-    <string name="conso_mieux_spendable_amount_calcul_date">(saldo calculado a %1$s)</string>
     <string name="conso_mieux_date_month">Este mês</string>
     <string name="conso_mieux_date_trimester">3 últimos meses</string>
     <string name="conso_mieux_date_year">Este ano</string>
     <string name="conso_mieux_date_last_year">Ano %1$s</string>
-    <string name="conso_mieux_reports_questionnaire_fill_standard">Responda a algumas perguntas e fique a conhecer as suas pontuações personalizadas com a Innit, especialista independente em nutrição.</string>
-    <string name="conso_mieux_reports_questionnaire_fill_perso">Visto que as suas necessidades evoluem, pode alterar ou completar as suas preferências a qualquer momento.</string>
-    <string name="conso_mieux_reports_questionnaire_fill_cta_standard">Completar as minhas preferências</string>
-    <string name="conso_mieux_reports_questionnaire_fill_cta_perso">Alterar as minhas preferências</string>
-    <string name="conso_mieux_reports_section_title">Os meus produtos</string>
-    <string name="conso_mieux_reports_section_score">com pontuação Innit</string>
-    <string name="conso_mieux_reports_tab_score">Pontuação Innit</string>
-    <string name="conso_mieux_reports_tab_france">Franceses</string>
-    <string name="conso_mieux_reports_tab_france_desc">Produtos franceses</string>
-    <string name="conso_mieux_reports_tab_bio">Biológicos</string>
-    <string name="conso_mieux_reports_tab_bio_desc">Produtos biológicos</string>
-    <string name="conso_mieux_reports_tab_environment">Ambiente</string>
-    <string name="conso_mieux_reports_tab_environment_desc">Produtos com impacto ambiental reduzido</string>
-    <string name="conso_mieux_reports_tab_animal">Bem-estar animal</string>
-    <string name="conso_mieux_reports_tab_animal_desc">Produtos que respeitam o bem-estar animal</string>
-    <string name="conso_mieux_reports_tab_fair_trade">Comércio justo</string>
-    <string name="conso_mieux_reports_tab_fair_trade_desc">Produtos provenientes de comércio justo</string>
-    <string name="conso_mieux_reports_tab_additives">Sem aditivos</string>
-    <string name="conso_mieux_reports_tab_additives_desc">Produtos sem aditivos</string>
-    <string name="conso_mieux_reports_tab_other_desc">Outros produtos</string>
-
-    <string name="conso_mieux_reports_tab_dialog_2_title">OK, mas que produtos são apresentados aqui?</string>
-
-    <string name="conso_mieux_reports_tab_france_subtext">%1$s %% dos seus produtos com pontuação Innit são franceses.</string>
-
-    <string name="conso_mieux_reports_tab_france_dialog_title">OS MEUS PRODUTOS FRANCESES</string>
-    <string name="conso_mieux_reports_tab_france_dialog_1_title">O que é um produto francês?</string>
-    <string name="conso_mieux_reports_tab_france_dialog_1_message">Trata-se de um produto cujos ingredientes são provenientes de França ou que foi preparado em França (recolhido, fabricado, transformado, acondicionado, etc.).</string>
-    <string name="conso_mieux_reports_tab_france_dialog_2_message">Veja aqui os produtos alimentares franceses que comprou online ou em loja com o seu cartão de poupança, exceto secções como fruta e legumes a granel, produtos ao corte, etc.</string>
-
-    <string name="conso_mieux_reports_tab_bio_dialog_title">OS MEUS PRODUTOS BIOLÓGICOS</string>
-    <string name="conso_mieux_reports_tab_bio_dialog_1_title">O que é um produto biológico?</string>
-    <string name="conso_mieux_reports_tab_bio_dialog_1_message">Trata-se de um produto com um dos seguintes rótulos biológicos: AB (em França) e Bio (na Europa).\nEstes rótulos certificam alimentos cuja produção visa respeitar melhor o ambiente, o bem-estar animal e a biodiversidade.</string>
-    <string name="conso_mieux_reports_tab_bio_dialog_2_message">Veja aqui os produtos alimentares biológicos que comprou online ou em loja com o seu cartão de poupança, exceto secções como fruta e legumes a granel, produtos ao corte, etc.</string>
-
-    <string name="conso_mieux_reports_tab_additives_dialog_title">OS MEUS PRODUTOS SEM ADITIVOS</string>
-    <string name="conso_mieux_reports_tab_additives_dialog_1_title">O que é um produto sem aditivos?</string>
-    <string name="conso_mieux_reports_tab_additives_dialog_1_message">Trata-se de um produto em cuja lista de ingredientes não foi reconhecido nenhum aditivo.</string>
-    <string name="conso_mieux_reports_tab_additives_dialog_2_message">Veja aqui os produtos alimentares sem aditivos que comprou online ou em loja com o seu cartão de poupança, exceto secções como fruta e legumes a granel, produtos ao corte, etc.</string>
-
-    <string name="conso_mieux_reports_tab_environment_dialog_title">OS MEUS PRODUTOS QUE REDUZEM O IMPACTO NO AMBIENTE</string>
-    <string name="conso_mieux_reports_tab_environment_dialog_1_title">O que é um produto que reduz o impacto no ambiente?</string>
-    <string name="conso_mieux_reports_tab_environment_dialog_1_message">Trata-se de um produto com, pelo menos, um rótulo que valoriza modos de produção responsáveis ou a reciclagem das embalagens.</string>
-    <string name="conso_mieux_reports_tab_environment_dialog_2_message">Veja aqui os produtos alimentares com impacto ambiental reduzido que comprou online ou em loja com o seu cartão de poupança, exceto secções como fruta e legumes a granel, produtos ao corte, etc.</string>
-
-    <string name="conso_mieux_reports_tab_animal_dialog_title">OS MEUS PRODUTOS QUE RESPEITAM O BEM-ESTAR ANIMAL</string>
-    <string name="conso_mieux_reports_tab_animal_dialog_1_title">O que é um produto que respeita o bem-estar animal?</string>
-    <string name="conso_mieux_reports_tab_animal_dialog_1_message">Trata-se de um produto com, pelo menos, um rótulo que garante práticas de criação que respeitam os animais (ar livre, pastagem).</string>
-    <string name="conso_mieux_reports_tab_animal_dialog_2_message">Veja aqui os produtos alimentares que respeitam o bem-estar animal que comprou online ou em loja com o seu cartão de poupança, exceto secções como fruta e legumes a granel, produtos ao corte, etc.</string>
-
-    <string name="conso_mieux_reports_tab_fair_trade_dialog_title">OS MEUS PRODUTOS PROVENIENTES DE COMÉRCIO JUSTO</string>
-    <string name="conso_mieux_reports_tab_fair_trade_dialog_1_title">O que é um produto proveniente de comércio justo?</string>
-    <string name="conso_mieux_reports_tab_fair_trade_dialog_1_message">Trata-se de um produto com, pelo menos, um rótulo que garante o respeito dos direitos fundamentais dos trabalhadores e dos produtores, bem como a sua remuneração adequada, tanto em França como no estrangeiro.</string>
-    <string name="conso_mieux_reports_tab_fair_trade_dialog_2_message">Veja aqui os produtos provenientes de comércio justo que comprou online ou em loja com o seu cartão de poupança, exceto secções como fruta e legumes a granel, produtos ao corte, etc.</string>
-
-    <string name="conso_mieux_reports_tab_bio_subtext">%1$s %% dos seus produtos com pontuação Innit são biológicos.</string>
-    <string name="conso_mieux_reports_tab_environment_subtext">%1$s %% dos seus produtos com pontuação Innit têm um impacto reduzido no ambiente.</string>
-    <string name="conso_mieux_reports_tab_animal_subtext">%1$s %% dos seus produtos com pontuação Innit respeitam o bem-estar animal.</string>
-    <string name="conso_mieux_reports_tab_fair_trade_subtext">%1$s %% dos seus produtos com pontuação Innit são provenientes de comércio justo.</string>
-    <string name="conso_mieux_reports_tab_additives_subtext">%1$s %% dos seus produtos com pontuação Innit não têm aditivos.</string>
-    <string name="conso_mieux_reports_detail_2">Informamos que a fruta e legumes a granel não são contabilizados aqui!</string>
-    <string name="conso_mieux_reports_gauge_percent">%1$s %%</string>
-
-    <!-- Reports Products By Score-->
-    <string name="products_by_score_header_explanation">Fique a conhecer as nossas recomendações de produtos com melhor classificação (dos quais 1 mais barato)!\nPara isso, clique no botão vermelho com duas setas.\n</string>
-    <string name="products_by_score_explanation_validate">Percebi</string>
 
     <!-- Product Alternatives -->
     <string name="alternatives_product_subtitle">Produtos alternativos</string>
@@ -3111,19 +2945,6 @@
     <string name="marketplace_state_used_as_new_explanation">Designa um produto que funciona na perfeição, considerando uma utilização muito limitada.</string>
     <string name="marketplace_state_used_very_good_explanation">Designa um produto que funciona muito bem, mas que pode apresentar ligeiros sinais de desgaste.</string>
     <string name="marketplace_state_used_good_explanation">Designa um produto que funciona corretamente, apesar dos sinais de desgaste.</string>
-    <string name="consomieux_recap_title">Fazer as compras nunca foi tão fácil</string>
-    <string name="consomieux_recap_questions_bold">Responda a estas 5 perguntas</string>
-    <string name="consomieux_recap_questions_regular">\nsobre os seus hábitos alimentares</string>
-    <string name="consomieux_recap_shelves_bold">Visite as secções</string>
-    <string name="consomieux_recap_shelves_regular">\nou digitalize diretamente os produtos.</string>
-    <string name="consomieux_recap_score_bold">Usufrua de pontuações personalizadas</string>
-    <string name="consomieux_recap_score_regular">\ne de recomendações para escolher melhor os seus produtos.</string>
-    <string name="consomieux_recap_faq">Consulte as nossas FAQ</string>
-    <string name="consomieux_recap_cgu">Condições Gerais de Utilização</string>
-    <string name="consomieux_recap_cookies">Política de Dados Pessoais e Cookies</string>
-    <string name="consomieux_recap_optin">Aceito que os meus dados relativos a preferências alimentares sejam utilizados pelo Intermarché para efeitos de personalização da minha experiência de cliente.</string>
-    <string name="questionnaire_end_title">Todas as suas preferências alimentares serão tidas em conta!</string>
-    <string name="questionnaire_fill_incentive">Complete o seu perfil A Minha Alimentação!</string>
     <string name="account_legal_notice_cgv_title">Condições Gerais de Venda</string>
     <string name="account_legal_notice_market_place_title">Condições Gerais Marketplace</string>
     <string name="account_legal_notice_cgu_fid_title">Condições Gerais de Utilização do cartão de poupança</string>

@@ -1,9 +1,9 @@
-package com.intermarche.moninter.ui.account.consomieux
+package com.intermarche.moninter.ui.account.savings
 
 import com.intermarche.moninter.R
 import java.util.Calendar
 
-enum class BilanConsoDateSelected(val dateAssociated: Calendar, val wording: Int) {
+enum class SavingsDateSelected(val dateAssociated: Calendar, val wording: Int) {
 
     CURRENT_MONTH(
         Calendar.getInstance().apply {

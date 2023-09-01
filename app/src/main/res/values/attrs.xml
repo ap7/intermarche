@@ -86,13 +86,6 @@
         <attr name="port_margins" format="dimension" />
     </declare-styleable>
 
-    <declare-styleable name="SmartConsoRadioButton">
-        <attr name="radioLabel" format="reference" />
-        <attr name="radioCheck" format="boolean" />
-        <attr name="radioLogo" format="reference" />
-        <attr name="radioTintColor" format="reference" />
-    </declare-styleable>
-
     <declare-styleable name="HighlightFeature">
         <attr name="nameFeature" format="reference" />
         <attr name="orientationArrowFeature" format="enum">

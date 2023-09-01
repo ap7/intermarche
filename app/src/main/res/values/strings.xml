@@ -1848,9 +1848,6 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="account_dashboard_entry_loyalty_default_desc">Solde de fidélité et bien plus</string>
     <string name="account_dashboard_entry_loyalty_pro_desc">Bons d’achat et codes de réduction</string>
     <string name="account_dashboard_entry_loyalty_desc">Solde de fidélité au %s</string>
-    <string name="account_dashboard_entry_conso_title">MON ALIMENTATION</string>
-    <string name="account_dashboard_entry_conso_default_desc">Suivi personnalisé</string>
-    <string name="account_dashboard_entry_conso_desc">€ économisés au %s</string>
     <string name="account_dashboard_entry_games_title">MES JEUX</string>
     <string name="account_dashboard_entry_games_default_desc">Jouez et relevez des défis avec vos marques préférées</string>
     <string name="account_dashboard_entry_time">au %s</string>
@@ -2664,7 +2661,6 @@ en cours</string>
     <string name="score_innit_know_more_title_2">Et, comment se repérer ?</string>
     <string name="score_innit_know_more_title_3">Ok, mais ça marche comment ?</string>
 
-    <string name="score_innit_explanation_bilan_header">Mes produits avec score Innit</string>
     <string name="score_innit_explanation_bilan_title">Quels produits sont affichés ici ?</string>
     <string name="score_innit_explanation_bilan_message">Il s’agit de tous les produits alimentaires avec un score Innit que vous avez achetés en ligne, ou en magasin en scannant votre carte de fidélité Intermarché.\n\nBon à savoir : Les produits alimentaires issus de certains rayons (produits en vrac comme les fruits et légumes, produits à la coupe, alcools, épices, etc.) n’ont pas de score Innit et n’apparaissent donc pas ici.</string>
 
@@ -2713,15 +2709,12 @@ en cours</string>
     <string name="none_additive_text">Pas d’additifs reconnus dans ce produit</string>
 
     <!--smart_conso-->
-    <string name="smart_conso_validate">Valider</string>
     <string name="unavailable_similar_product_list_empty">Aucun produit similaire n’est disponible pour ce produit</string>
-    <string name="smart_conso_modify">Modifier</string>
     <string name="faq">Consulter la FAQ</string>
     <string name="scan_history_delete">Supprimer de mon historique</string>
     <string name="scan_history_delete_confirm">Voulez-vous vraiment supprimer l\'historique ?</string>
     <string name="scan_history_empty">Supprimer l\'historique</string>
     <string name="scan_history_add_list">Ajouter à une liste de courses</string>
-    <string name="recap_smart_conso_cookies">Politique des données personnelles</string>
     <string name="consentements">Consentements</string>
     <string name="smart_conso_review_dialog_message">Dites-nous tout ! Vous pouvez même nous joindre une capture d’écran à votre message.</string>
     <string name="smart_conso_review_dialog_title">Une remarque ou un problème à signaler ?</string>

@@ -33,7 +33,6 @@ import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.delivery.DeliveryApi
 import com.intermarche.moninter.data.network.store.delivery.NetworkDeliveryRepository
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
-import com.intermarche.moninter.domain.DynamicPositionsRepository
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfoSource
 import com.intermarche.moninter.domain.NetworkInfoStream
@@ -65,7 +64,6 @@ import com.intermarche.moninter.domain.account.wallet.AccountWalletUseCase
 import com.intermarche.moninter.domain.advantages.CustomOffersUseCase
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.advertisement.TensionCartUseCase
-import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.cart.CartsStateUseCase
 import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
 import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase
@@ -120,6 +118,7 @@ import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteO
 import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
 import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.sav.SavService
+import com.intermarche.moninter.domain.savings.SavingsUseCase
 import com.intermarche.moninter.domain.search.SuggestionsConfigRepository
 import com.intermarche.moninter.domain.search.UserLastSearchQueriesRepository
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
@@ -165,7 +164,6 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.BarCodeViewModeSearchFactory
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
 import com.intermarche.moninter.ui.account.activation.EmailActivationViewModelFactory
-import com.intermarche.moninter.ui.account.consomieux.BilanConsoSavingsViewModelFactory
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailViewModelFactory
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQViewModelFactory
 import com.intermarche.moninter.ui.account.games.GamesHubViewModelFactory
@@ -196,6 +194,7 @@ import com.intermarche.moninter.ui.account.sav.AccountContactFormDetailsViewMode
 import com.intermarche.moninter.ui.account.sav.AccountSavContactFormThemesViewModelFactory
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesViewModelFactory
 import com.intermarche.moninter.ui.account.sav.SendMessageViewModelFactory
+import com.intermarche.moninter.ui.account.savings.SavingsViewModelFactory
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModelFactory
 import com.intermarche.moninter.ui.cart.cartitemcomment.CartItemCommentViewModelFactory
 import com.intermarche.moninter.ui.cart.recommendation.CartRecommendationViewModelFactory
@@ -1200,7 +1199,6 @@ class AppModule(private val application: Application) {
         androidResources: AndroidResources,
         userSession: UserSession,
         scoreLevelsRepository: ScoreLevelsRepository,
-        dynamicPositionsRepository: DynamicPositionsRepository,
         mobileLandingUsecase: MobileLandingUseCase,
         now: Now,
         quantityUpdateUseCase: QuantityUpdateUseCase,
@@ -1212,7 +1210,6 @@ class AppModule(private val application: Application) {
             productDetailsInteractor = productDetailsInteractor,
             userSession = userSession,
             scoreLevelsRepository = scoreLevelsRepository,
-            dynamicPositionsRepository = dynamicPositionsRepository,
             mobileLandingUseCase = mobileLandingUsecase,
             now = now,
             quantityUpdateUseCase = quantityUpdateUseCase,
@@ -1727,12 +1724,12 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideBilanConsoSavingsFactory(
+    fun provideSavingsFactory(
         savingsUseCase: SavingsUseCase,
         userProfile: UserProfile,
         storesManager: UserStoresManager,
-    ): BilanConsoSavingsViewModelFactory {
-        return BilanConsoSavingsViewModelFactory(savingsUseCase, userProfile, storesManager)
+    ): SavingsViewModelFactory {
+        return SavingsViewModelFactory(savingsUseCase, userProfile, storesManager)
     }
 
     @Provides

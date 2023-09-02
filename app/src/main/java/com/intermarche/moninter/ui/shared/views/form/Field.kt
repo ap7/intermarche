@@ -38,6 +38,7 @@ sealed class Field<T> {
                     f(value!!)
                 }
             }
+
             else -> {
                 value?.let { f(it) }
                     ?: if (required) {
@@ -91,6 +92,7 @@ sealed class Field<T> {
                         false,
                         R.string.signup_error_invalid_password,
                     )
+
                     else -> Either.OK
                 }
             }
@@ -116,22 +118,27 @@ sealed class Field<T> {
                         false,
                         R.string.signup_error_password_too_short,
                     )
+
                     !StrongPasswordConditions.UPPERCASE.isValid(it) -> Either(
                         false,
                         R.string.signup_error_invalid_password,
                     )
+
                     !StrongPasswordConditions.LOWERCASE.isValid(it) -> Either(
                         false,
                         R.string.signup_error_invalid_password,
                     )
+
                     !StrongPasswordConditions.NUMERIC.isValid(it) -> Either(
                         false,
                         R.string.signup_error_invalid_password,
                     )
+
                     !StrongPasswordConditions.SPECIALCHAR.isValid(it) -> Either(
                         false,
                         R.string.signup_error_invalid_password,
                     )
+
                     else -> Either.OK
                 }
             }
@@ -211,6 +218,7 @@ sealed class Field<T> {
             }
         }
     }
+
     class Company
 
     @Suppress("MagicNumber")
@@ -224,7 +232,7 @@ sealed class Field<T> {
                         listOf("1", "2")
                     }
                     if (it[0].toString() in startDigitPossible) {
-                        val sum = it.subSequence(0, 7).mapIndexed { index, c ->
+                        val sum = it.subSequence(0, 8).mapIndexed { index, c ->
                             c.toString().toInt() * (9 - index)
                         }.sum()
                         val module = sum % 11
@@ -350,9 +358,11 @@ sealed class Field<T> {
                             Either.OK
                         }
                     }
+
                     null -> {
                         Either(false, R.string.signup_error_field_required)
                     }
+
                     else -> {
                         if (!Pattern.matches("\\p{Alnum}{1,10}", it)) {
                             Either(false, R.string.signup_error_postcode_international)

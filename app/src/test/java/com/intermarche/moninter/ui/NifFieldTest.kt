@@ -48,6 +48,16 @@ class NifFieldTest {
     }
 
     @Test
+    fun should_be_ok_when_nif_is_valid_user_pro_2() {
+        Truth.assertThat(
+            Field.NifField {
+                true
+            }.validate("504499777", false)
+        )
+            .isEqualTo(Either.OK)
+    }
+
+    @Test
     fun should_be_ko_when_nif_is_not_valid_user_pro() {
         Truth.assertThat(
             Field.NifField {

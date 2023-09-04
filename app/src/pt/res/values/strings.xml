@@ -1976,7 +1976,7 @@
     <string name="account_coupon_reduction">Código de desconto</string>
     <string name="account_discounts_codes_all_access_modes">Todas as modalidades de entrega</string>
     <string name="prospectus_filters_brands">Marcas</string>
-    <string name="prospectus_filters_universes">Produtos</string>
+    <string name="prospectus_filters_universes">Secções</string>
     <string name="prospectus_filter_cta">Filtrar</string>
     <string name="products_list_empty_list">Lamentamos, mas não existem produtos nesta secção</string>
 
@@ -2229,7 +2229,7 @@
     <!--App Shortcuts-->
     <string name="shortcut_fid_label_short">poupança</string>
     <string name="shortcut_fid_label_long">Aceder à minha poupança</string>
-    <string name="shortcut_shelf_label_short">Produtos</string>
+    <string name="shortcut_shelf_label_short">Secções</string>
     <string name="shortcut_shelf_label_long">Aceder às secções</string>
     <string name="shortcut_promo_label_short">Promoções</string>
     <string name="shortcut_promo_label_long">Ver as minhas promoções</string>

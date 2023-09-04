@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.store.storeLocator.storesList
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.runtime.Immutable
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.LatLngBounds
 import com.google.maps.android.clustering.ClusterItem
@@ -15,7 +16,6 @@ import com.intermarche.moninter.domain.store.hasGasStation24
 import com.intermarche.moninter.ui.designsystem.utils.ChipsState
 import com.intermarche.moninter.ui.store.storeLocator.address.search.model.StoreLocatorQuery
 import com.intermarche.moninter.ui.store.toLatLng
-import javax.annotation.concurrent.Immutable
 
 @Immutable
 data class UiStore(

@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.view.View
 import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.databinding.BindingAdapter
@@ -72,7 +73,6 @@ import proguard.annotation.Keep
 import timber.log.Timber
 import java.util.Currency
 import java.util.Locale
-import javax.annotation.concurrent.Immutable
 
 class SubstitutionViewModel(
     private val resources: AndroidResources,

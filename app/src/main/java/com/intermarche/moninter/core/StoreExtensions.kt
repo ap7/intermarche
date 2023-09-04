@@ -10,6 +10,7 @@ import android.text.style.StyleSpan
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.annotation.Keep
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.resources
@@ -39,7 +40,6 @@ import org.threeten.bp.format.DateTimeFormatter
 import org.threeten.bp.format.TextStyle
 import org.threeten.bp.temporal.ChronoUnit.DAYS
 import org.threeten.bp.temporal.WeekFields
-import javax.annotation.concurrent.Immutable
 import kotlin.math.abs
 
 private const val TIME_VALUE_BEFORE_WARNING = 30L

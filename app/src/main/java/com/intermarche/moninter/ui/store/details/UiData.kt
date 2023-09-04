@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.store.details
 import androidx.annotation.DrawableRes
 import androidx.annotation.Keep
 import androidx.annotation.StringRes
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.StoreOpenTillMessageUi
@@ -12,7 +13,6 @@ import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ui.designsystem.foundations.GazColors
 import com.intermarche.moninter.ui.home.UiHomeProspectus
-import javax.annotation.concurrent.Immutable
 
 @Keep
 data class StoreDetailUiState(

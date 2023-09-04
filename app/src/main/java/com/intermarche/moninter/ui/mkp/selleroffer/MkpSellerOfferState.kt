@@ -1,11 +1,11 @@
 package com.intermarche.moninter.ui.mkp.selleroffer
 
 import androidx.annotation.Keep
+import androidx.compose.runtime.Immutable
 import com.intermarche.moninter.domain.mkpsellerinfo.MkpSellerInfo
 import com.intermarche.moninter.utils.countryLocale
 import java.math.RoundingMode
 import java.text.DecimalFormat
-import javax.annotation.concurrent.Immutable
 
 @Immutable
 @Keep

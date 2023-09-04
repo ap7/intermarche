@@ -1,10 +1,10 @@
 package com.intermarche.moninter.ui.product.productcell
 
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
-import javax.annotation.concurrent.Immutable
 
 @Immutable
 data class CellProductUiState(

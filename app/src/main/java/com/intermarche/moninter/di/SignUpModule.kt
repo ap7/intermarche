@@ -85,7 +85,6 @@ class SignUpModule {
         genders: List<Gender>,
         tagManager: TagManager,
         loyaltyRepository: LoyaltyRepository,
-        updateAccountInformationsUseCase: UpdateAccountInformationsUseCase,
     ): LoyaltyFlowViewModel {
         val form =
             FullFormModel(
@@ -104,7 +103,6 @@ class SignUpModule {
             form,
             storesManager,
             loyaltyRepository,
-            updateAccountInformationsUseCase,
         )
     }
 

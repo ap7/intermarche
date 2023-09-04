@@ -169,6 +169,7 @@ import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQViewModelFacto
 import com.intermarche.moninter.ui.account.games.GamesHubViewModelFactory
 import com.intermarche.moninter.ui.account.games.instant.InstantGameViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardViewModelFactory
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountConnectedViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountViewModelFactory
@@ -1436,6 +1437,19 @@ class AppModule(private val application: Application) {
         tagManager: TagManager,
     ): InstantGameViewModelFactory {
         return InstantGameViewModelFactory(useCase, advantagesUseCase, loyaltyUseCase, tagManager)
+    }
+
+    @Provides
+    fun provideLoyaltyLinkingViewModelFactory(
+        userProfile: UserProfile,
+        createLoyaltyCardUseCase: CreateLoyaltyCardUseCase,
+        updateAccountInformationsUseCase: UpdateAccountInformationsUseCase,
+    ): LoyaltyLinkingViewModelFactory {
+        return LoyaltyLinkingViewModelFactory(
+            userProfile,
+            createLoyaltyCardUseCase,
+            updateAccountInformationsUseCase,
+        )
     }
 
     @Provides

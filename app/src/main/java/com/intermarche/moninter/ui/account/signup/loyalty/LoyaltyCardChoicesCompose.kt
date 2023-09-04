@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.signup.loyalty
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -116,51 +117,53 @@ fun LoyaltyCardCreationOptionCompose(
                         labelRes = R.string.signup_loyalty_user_card_creation_title,
                     )
                     Spacer(modifier = Modifier.height(8.dp))
-                    ItmCheckBoxWithClickableText(
-                        checked = cardOption.isCGUAccepted == true,
-                        onCheckedChange = {
-                            event(
-                                LoyaltySingleEvent.OnCheckCGU(
-                                    cardOption.isCGUAccepted?.not() ?: true,
-                                ),
-                            )
-                        },
-                        labelAnnotatedString = buildAnnotatedString {
-                            val text = stringResource(
-                                id =
-                                R.string.signup_loyalty_user_card_creation_description,
-                            )
-                            val styledText =
-                                stringResource(
-                                    id = R.string.signup_loyalty_user_card_creation_link,
-                                )
-                            append(text)
-                            addStyle(
-                                SpanStyle(
-                                    fontFamily = opensansFont,
-                                    fontWeight = FontWeight.Bold,
-                                    textDecoration = TextDecoration.Underline,
-                                ),
-                                start = text.indexOf(styledText),
-                                end = text.indexOf(styledText) + styledText.length,
-                            )
-                        },
-                        onTextClick = {
-                            event(
-                                LoyaltySingleEvent.ShowCGU,
-                            )
-                        },
+                    LoyaltyCardCreationTOSCompose(
+                        cardOption.isCGUAccepted,
+                        { event.invoke(LoyaltySingleEvent.OnCheckCGU(it)) },
+                        { event.invoke(LoyaltySingleEvent.ShowCGU) },
                     )
-                    if (cardOption.isError == true) {
-                        Spacer(modifier = Modifier.height(8.dp))
-                        TextContentMR(
-                            labelRes = R.string.signup_loyalty_user_card_creation_warning,
-                            color = ItmColors.errorColor,
-                        )
-                    }
                 }
             }
             Spacer(modifier = Modifier.height(16.dp))
+        }
+    }
+}
+
+@Composable
+fun LoyaltyCardCreationTOSCompose(
+    cguAccepted: Boolean?,
+    checkCGU: (Boolean) -> Unit,
+    seeTOS: () -> Unit,
+) {
+    Column(
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        ItmCheckBoxWithClickableText(
+            checked = cguAccepted == true,
+            onCheckedChange = { checkCGU(cguAccepted?.not() ?: true) },
+            labelAnnotatedString = buildAnnotatedString {
+                val text =
+                    stringResource(id = R.string.signup_loyalty_user_card_creation_description)
+                val styledText =
+                    stringResource(id = R.string.signup_loyalty_user_card_creation_link)
+                append(text)
+                addStyle(
+                    SpanStyle(
+                        fontFamily = opensansFont,
+                        fontWeight = FontWeight.Bold,
+                        textDecoration = TextDecoration.Underline,
+                    ),
+                    start = text.indexOf(styledText),
+                    end = text.indexOf(styledText) + styledText.length,
+                )
+            },
+            onTextClick = { seeTOS() },
+        )
+        if (cguAccepted == false) {
+            TextContentMR(
+                labelRes = R.string.signup_loyalty_user_card_creation_warning,
+                color = ItmColors.errorColor,
+            )
         }
     }
 }
@@ -221,8 +224,8 @@ fun LoyaltyAttachCardOptionCompose(
                     LoyaltySingleEvent.OnLoyaltyChoice(
                         attachCardOption.copy(
                             isChecked = true,
-                            error = AttachCardOptionErrors.EmptyCardNumber,
-                            isError = true,
+                            cardNumberError = AttachCardOptionErrors.EmptyCardNumber,
+                            isError = attachCardOption.isCGUAccepted != true,
                         ),
                     ),
                 )
@@ -267,10 +270,11 @@ fun LoyaltyAttachCardOptionCompose(
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
                 )
-                attachCardOption.error?.let {
+                attachCardOption.cardNumberError?.let {
                     val warningText = when (it) {
                         AttachCardOptionErrors.EmptyCardNumber ->
                             R.string.signup_loyalty_empty_card_number_warning
+
                         AttachCardOptionErrors.InvalidCardNumber ->
                             R.string.signup_loyalty_invalid_card_number_warning
                     }
@@ -280,6 +284,12 @@ fun LoyaltyAttachCardOptionCompose(
                         color = ItmColors.errorColor,
                     )
                 }
+                Spacer(modifier = Modifier.height(8.dp))
+                LoyaltyCardCreationTOSCompose(
+                    attachCardOption.isCGUAccepted,
+                    { event.invoke(LoyaltySingleEvent.OnCheckCGU(it)) },
+                    { event.invoke(LoyaltySingleEvent.ShowCGU) },
+                )
             }
             Spacer(modifier = Modifier.height(16.dp))
         }

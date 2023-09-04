@@ -27,9 +27,11 @@ class LoyaltyCardChoicesDelegateImpl : LoyaltyCardChoicesDelegate {
             is UiLoyaltyChoiceState.AttachCardOption -> {
                 newState.copy(attachCardOption = uiLoyaltyChoiceState)
             }
+
             is UiLoyaltyChoiceState.CardCreationOption -> {
                 newState.copy(createCardOption = uiLoyaltyChoiceState)
             }
+
             is UiLoyaltyChoiceState.NoCardOption -> {
                 newState.copy(noCardOption = uiLoyaltyChoiceState)
             }
@@ -40,24 +42,38 @@ class LoyaltyCardChoicesDelegateImpl : LoyaltyCardChoicesDelegate {
     }
 
     override fun updateLoyaltyStateWithCGUResult(value: Boolean) {
-        val option = _loyaltyCreationState.value.createCardOption.copy(
-            isCGUAccepted = value,
-            isError = value.not(),
-        )
-        _loyaltyCreationState.update { state ->
-            state.copy(createCardOption = option, isError = false)
+        val currentUiState = getSelectedChoice()
+
+        if (currentUiState is UiLoyaltyChoiceState.CardCreationOption) {
+            val option = _loyaltyCreationState.value.createCardOption.copy(
+                isCGUAccepted = value,
+                isError = value.not(),
+            )
+            _loyaltyCreationState.update { state ->
+                state.copy(createCardOption = option, isError = false)
+            }
+        } else if (currentUiState is UiLoyaltyChoiceState.AttachCardOption) {
+            val option = _loyaltyCreationState.value.attachCardOption.copy(
+                isCGUAccepted = value,
+            )
+            _loyaltyCreationState.update { state ->
+                state.copy(attachCardOption = option)
+            }
+            checkAndUpdateCardNumber(option.cardNumber ?: "")
         }
     }
 
     override fun checkAndUpdateCardNumber(number: String) {
         _loyaltyCreationState.update {
-            val error = checkLoyaltyCardNumber(number)
-            val option = _loyaltyCreationState.value.attachCardOption.copy(
+            val cardError = checkLoyaltyCardNumber(number)
+            val attachOptions = _loyaltyCreationState.value.attachCardOption
+            val isError = cardError != null || !(attachOptions.isCGUAccepted ?: false)
+            val option = attachOptions.copy(
                 cardNumber = number,
-                error = error,
-                isError = error != null,
+                cardNumberError = cardError,
+                isError = isError,
             )
-            it.copy(attachCardOption = option, isError = false)
+            it.copy(attachCardOption = option, isError = isError)
         }
     }
 

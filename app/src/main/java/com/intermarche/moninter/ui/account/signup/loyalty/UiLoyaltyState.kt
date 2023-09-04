@@ -18,11 +18,12 @@ sealed class UiLoyaltyChoiceState(
     open val isChecked: Boolean,
     open val isError: Boolean?,
     open val choiceTag: String,
+    open val isCGUAccepted: Boolean? = null,
 ) {
     @Keep
     data class CardCreationOption(
         override val isChecked: Boolean = false,
-        val isCGUAccepted: Boolean? = null,
+        override val isCGUAccepted: Boolean? = null,
         override val isError: Boolean? = null,
     ) : UiLoyaltyChoiceState(isChecked, isError, choiceTag = "2")
 
@@ -34,7 +35,8 @@ sealed class UiLoyaltyChoiceState(
     data class AttachCardOption(
         override val isChecked: Boolean = false,
         val cardNumber: String? = null,
-        val error: AttachCardOptionErrors? = null,
+        val cardNumberError: AttachCardOptionErrors? = null,
+        override val isCGUAccepted: Boolean? = null,
         override val isError: Boolean? = null,
     ) : UiLoyaltyChoiceState(isChecked, isError, choiceTag = "1")
 }

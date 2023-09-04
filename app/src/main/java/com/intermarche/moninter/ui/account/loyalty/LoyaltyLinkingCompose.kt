@@ -20,6 +20,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkUiConfig.CARD_LENGTH
+import com.intermarche.moninter.ui.account.signup.loyalty.LoyaltyCardCreationTOSCompose
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
@@ -29,7 +31,7 @@ import com.intermarche.moninter.ui.designsystem.molecules.ItmOutlinedTextField
 
 @Composable
 fun LoyaltyLinkingCompose(
-    viewModel: LoyaltyFlowViewModel,
+    viewModel: LoyaltyLinkingViewModel,
     listener: (LoyaltyLinkingAction) -> Unit,
 ) {
     val uiState = viewModel.loyaltyFieldsState.collectAsState().value
@@ -42,7 +44,7 @@ fun LoyaltyLinkingCompose(
             .padding(16.dp),
     ) {
         ItmOutlinedTextField(
-            value = uiState.cardNumber,
+            value = uiState.cardNumber.value,
             onValueChange = { viewModel.updateCard(it) },
             labelRes = R.string.loyalty_linking_card_number,
             modifier = Modifier.fillMaxWidth(),
@@ -50,8 +52,8 @@ fun LoyaltyLinkingCompose(
             imeAction = ImeAction.Next,
             maxChars = CARD_LENGTH,
             singleLine = true,
-            isError = uiState.cardNumberError.first,
-            errorMessageRes = uiState.cardNumberError.second,
+            isError = uiState.cardNumber.isError,
+            errorMessageRes = uiState.cardNumber.errorMessage,
             trailingIcon = {
                 Icon(
                     painterResource(R.drawable.ic_search_barcode_scan),
@@ -62,39 +64,43 @@ fun LoyaltyLinkingCompose(
             },
         )
         ItmOutlinedTextField(
-            value = uiState.firstName,
+            value = uiState.firstName.value,
             onValueChange = { viewModel.updateFirstName(it) },
             labelRes = R.string.full_form_field_firstname,
             modifier = Modifier.fillMaxWidth(),
             keyboardType = KeyboardType.Text,
             imeAction = ImeAction.Next,
             singleLine = true,
-            isError = uiState.firstNameError.first,
-            errorMessageRes = uiState.firstNameError.second,
+            isError = uiState.firstName.isError,
+            errorMessageRes = uiState.firstName.errorMessage,
         )
         ItmOutlinedTextField(
-            value = uiState.lastName,
+            value = uiState.lastName.value,
             onValueChange = { viewModel.updateLastName(it) },
             labelRes = R.string.full_form_field_lastname,
             modifier = Modifier.fillMaxWidth(),
             keyboardType = KeyboardType.Text,
             imeAction = ImeAction.Next,
             singleLine = true,
-            isError = uiState.lastNameError.first,
-            errorMessageRes = uiState.lastNameError.second,
+            isError = uiState.lastName.isError,
+            errorMessageRes = uiState.lastName.errorMessage,
         )
         ItmOutlinedTextField(
-            value = uiState.birthDateReadable,
+            value = uiState.birthDate.value,
             onValueChange = { },
             readOnly = true,
             onClick = { listener.invoke(LoyaltyLinkingAction.BirthDateChange) },
             labelRes = R.string.full_form_field_birthdate,
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
-            isError = uiState.birthDateError.first,
-            errorMessageRes = uiState.birthDateError.second,
+            isError = uiState.birthDate.isError,
+            errorMessageRes = uiState.birthDate.errorMessage,
         )
-        Spacer(modifier = Modifier.height(16.dp))
+        LoyaltyCardCreationTOSCompose(
+            uiState.tosChecked,
+            { listener.invoke(LoyaltyLinkingAction.CheckTOS(it)) },
+            { listener.invoke(LoyaltyLinkingAction.SeeTOS) },
+        )
         ItmCard(
             modifier = Modifier,
             containerColor = ItmColors.grey100,
@@ -120,5 +126,10 @@ fun LoyaltyLinkingCompose(
             modifier = Modifier.fillMaxWidth(),
             isLoading = uiState.ctaLoading,
         )
+        Spacer(modifier = Modifier.height(8.dp))
     }
+}
+
+object LoyaltyLinkUiConfig {
+    const val CARD_LENGTH = 19
 }

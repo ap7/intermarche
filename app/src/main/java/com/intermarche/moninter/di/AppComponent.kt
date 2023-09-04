@@ -25,6 +25,7 @@ import com.intermarche.moninter.ui.account.games.GamesHubActivity
 import com.intermarche.moninter.ui.account.games.instant.InstantGameActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
 import com.intermarche.moninter.ui.account.loyalty.SimpleBarCodeScannerActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
@@ -193,6 +194,7 @@ interface AppComponent {
     fun inject(fragment: StoresMapFragment)
     fun inject(activity: SearchActivity)
     fun inject(activity: LoyaltyDeleteActivity)
+    fun inject(activity: LoyaltyLinkingActivity)
     fun inject(activity: AccountActivity)
     fun inject(activity: AccountNotConnectedFragment)
     fun inject(activity: AccountDeletionActivity)

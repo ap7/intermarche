@@ -509,7 +509,7 @@ private setupDefaultPTBuildConfig(variant) {
     variant.buildConfigField "String", "RECALL_PRODUCTS_URL", "\"https://www.loja-online.intermarche.pt/sign/magazine/recolha-de-produtos\""
 
     variant.buildConfigField "String", "COOKIES_URL", "\"https://www.loja-online.intermarche.pt/sign/magazine/politica-de-privacidade\""
-    variant.buildConfigField "String", "PERSONAL_DATA_URL", "\"https://ppr-www.dev.intermarche.pt/legal-informations/personal-data-and-cookies\""
+    variant.buildConfigField "String", "PERSONAL_DATA_URL", "\"https://www.loja-online.intermarche.pt/legal-informations/personal-data-and-cookies\""
 
     variant.buildConfigField "String", "FEEDBACK_URL", "\"https://fr.surveymonkey.com/r\""
 

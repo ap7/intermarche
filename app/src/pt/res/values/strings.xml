@@ -629,7 +629,7 @@
     <string name="nav_bar_account">Conta</string>
     <string name="nav_bar_promo">Promoções</string>
     <string name="nav_bar_quick_shopping">As minhas listas</string>
-    <string name="nav_bar_shelves">Secções</string>
+    <string name="nav_bar_shelves">Produtos</string>
     <string name="nav_bar_home_page">Loja</string>
 
     <!-- Communities -->
@@ -2229,7 +2229,7 @@
     <!--App Shortcuts-->
     <string name="shortcut_fid_label_short">poupança</string>
     <string name="shortcut_fid_label_long">Aceder à minha poupança</string>
-    <string name="shortcut_shelf_label_short">Secções</string>
+    <string name="shortcut_shelf_label_short">Produtos</string>
     <string name="shortcut_shelf_label_long">Aceder às secções</string>
     <string name="shortcut_promo_label_short">Promoções</string>
     <string name="shortcut_promo_label_long">Ver as minhas promoções</string>

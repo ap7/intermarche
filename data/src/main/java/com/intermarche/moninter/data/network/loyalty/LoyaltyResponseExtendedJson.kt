@@ -54,7 +54,7 @@ data class LoyaltyResponseExtendedJson(
 
     @Keep
     data class DeferredBalances(
-        @SerializedName("soldeAtt") val balance: Long?,
+        @SerializedName("soldeAtt", alternate = ["soldeDiff"]) val balance: Long?,
         @SerializedName("dateDebutUtil") val startDate: String?,
         @SerializedName("dateFinUtil") val endDate: String?,
         @SerializedName("codeCanalDecagnot") val channelCode: String?,

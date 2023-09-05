@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
+import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -13,6 +14,7 @@ import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
@@ -69,6 +71,7 @@ class AuthenticationActivity :
     private val signUpDescription by bindView<TextView>(R.id.sign_up_description)
     private val toolbarVisibility by bindView<AppBarLayout>(R.id.account_not_connected_toolbar)
     private val goToHelpButton by bindView<Button>(R.id.sign_in_go_to_help_button)
+    private val helpCenterContainer by bindView<LinearLayout>(R.id.help_center_container)
 
     @Inject
     lateinit var factory: CheckoutAuthenticationViewModelFactory
@@ -112,7 +115,12 @@ class AuthenticationActivity :
             goTo(CheckoutSignUpCredentialsActivity.createIntent(this))
             finish()
         }
-        goToHelpButton.setOnClickListener { goTo(AccountHelpActivity.createIntent(this, true)) }
+        if (!FeatureFlippingConfig.isGlobalHelpCenterEnabled()) {
+            helpCenterContainer.visibility = View.GONE
+        } else {
+            helpCenterContainer.visibility = View.VISIBLE
+            goToHelpButton.setOnClickListener { goTo(AccountHelpActivity.createIntent(this, true)) }
+        }
     }
 
     private fun checkForStoreAndCartUpdates() {
@@ -172,6 +180,7 @@ class AuthenticationActivity :
                 onBackPressed()
                 true
             }
+
             else -> {
                 super.onOptionsItemSelected(item)
             }

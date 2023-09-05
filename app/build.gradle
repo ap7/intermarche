@@ -625,7 +625,7 @@ private setupReleasePTBuildConfig(variant) {
     variant.buildConfigField "String", "CDN_URL", "\"https://cdn.intermarche.com/mobileAppAssets/\""
     variant.buildConfigField "String", "CDN_URL_BASE_URL", "\"https://cdn.intermarche.pt/\""
 
-    variant.buildConfigField "String", "ADJUST_TOKEN", "\"c9b3thpi11xc\""
+    variant.buildConfigField "String", "ADJUST_TOKEN", "\"adjustTokenPtDebug\""
 
     variant.buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
     variant.buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "true"

@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Divider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -55,6 +56,7 @@ import com.intermarche.moninter.ui.home.LoyaltyCardUiData
 import com.intermarche.moninter.ui.home.LoyaltyPortugalUiState
 import com.intermarche.moninter.ui.home.UndefinedHomeLoyaltyUiData
 import com.intermarche.moninter.ui.home.UndefinedLoyaltyPortugalUiData
+import com.intermarche.moninter.ui.home.UserProLoyaltyUiData
 import com.intermarche.moninter.ui.home.view.HOME_HORIZONTAL_PADDING
 import com.intermarche.moninter.ui.home.view.ReceiptHomePageBlocCompose
 import com.intermarche.moninter.ui.home.view.bloc.HomeLoyaltyUiConfig.LOYALTY_BLOC_WIDTH_WEIGHT
@@ -83,26 +85,44 @@ fun HomeLoyaltyAndReceiptBlocCompose(
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            HomeLoyaltyItemCompose(
-                modifier = Modifier
-                    .impression(key = loyaltyUiData) { data ->
-                        val type = when (data) {
-                            EmptyLoyaltyUiData -> WITHOUT_LOYALTY_CARD
-                            is LoyaltyCardUiData -> WITH_LOYALTY_CARD
-                            UndefinedHomeLoyaltyUiData -> null
-                        }
-                        type?.let {
-                            tagManager?.tagScreenBlocView(
-                                technicalLabel = BLOC_LOYALTY,
-                                overrideTagName = it.value,
-                            )
-                        }
-                    }
-                    .weight(LOYALTY_BLOC_WIDTH_WEIGHT)
-                    .fillMaxHeight(),
-                loyaltyUiData = loyaltyUiData,
-                onClickLoyaltyBenefitsBloc = onLoyaltyClick,
-            )
+            when (loyaltyUiData) {
+                UserProLoyaltyUiData -> {
+                    UserProLoyaltyItemCompose(
+                        modifier = Modifier
+                            .weight(LOYALTY_BLOC_WIDTH_WEIGHT)
+                            .impression(key = loyaltyUiData) { _ ->
+                                tagManager?.tagScreenBlocView(
+                                    technicalLabel = BLOC_LOYALTY,
+                                    overrideTagName = WITHOUT_LOYALTY_CARD.value,
+                                )
+                            }
+                            .fillMaxHeight(),
+                        onClick = { onLoyaltyClick(loyaltyUiData) },
+                    )
+                }
+                else -> {
+                    HomeLoyaltyItemCompose(
+                        modifier = Modifier
+                            .impression(key = loyaltyUiData) { data ->
+                                val type = when (data) {
+                                    EmptyLoyaltyUiData -> WITHOUT_LOYALTY_CARD
+                                    is LoyaltyCardUiData -> WITH_LOYALTY_CARD
+                                    UserProLoyaltyUiData, UndefinedHomeLoyaltyUiData -> null
+                                }
+                                type?.let {
+                                    tagManager?.tagScreenBlocView(
+                                        technicalLabel = BLOC_LOYALTY,
+                                        overrideTagName = it.value,
+                                    )
+                                }
+                            }
+                            .weight(LOYALTY_BLOC_WIDTH_WEIGHT)
+                            .fillMaxHeight(),
+                        loyaltyUiData = loyaltyUiData,
+                        onClickLoyaltyBenefitsBloc = onLoyaltyClick,
+                    )
+                }
+            }
             ReceiptHomePageBlocCompose(
                 modifier = Modifier
                     .impression(SCREEN_IMPRESSION_BLOC_HOME_RECEIPT) {
@@ -136,8 +156,7 @@ private fun HomeLoyaltyItemCompose(
         ) {
             HomeUserLoyaltyCardBlocCompose(uiData = loyaltyUiData)
         }
-
-        UndefinedHomeLoyaltyUiData -> Unit
+        UserProLoyaltyUiData, UndefinedHomeLoyaltyUiData -> Unit
     }
 }
 
@@ -165,6 +184,41 @@ private fun BaseHomeHomeLoyaltyItemCompose(
             horizontalAlignment = Alignment.CenterHorizontally,
             content = content,
         )
+    }
+}
+
+@Composable
+private fun UserProLoyaltyItemCompose(
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+) {
+    ItmCard(
+        modifier = modifier.defaultMinSize(minHeight = 80.dp),
+        withElevation = true,
+        containerColor = ItmColors.white,
+        onClick = onClick,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(DP_16),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_pro_stars),
+                contentDescription = null,
+                modifier = Modifier.size(32.dp),
+                tint = ItmColors.loyaltyColor,
+            )
+            Spacer(modifier = Modifier.size(2.dp))
+            SubtitleB(
+                modifier = Modifier.align(alignment = Alignment.CenterHorizontally),
+                labelRes = R.string.home_pro_no_loyalty_desc_regular_new_bloc,
+                textAlign = TextAlign.Center,
+                color = ItmColors.defaultTextColor,
+            )
+        }
     }
 }
 

@@ -76,6 +76,7 @@ import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.LoyaltyCardUiData
 import com.intermarche.moninter.ui.home.PromotionType
 import com.intermarche.moninter.ui.home.UndefinedHomeLoyaltyUiData
+import com.intermarche.moninter.ui.home.UserProLoyaltyUiData
 import com.intermarche.moninter.ui.home.v3.homepromotion.ConsumerPromotionProductBottomSheetContent
 import com.intermarche.moninter.ui.home.v3.homepromotion.HomePromotionSliderComposable
 import com.intermarche.moninter.ui.home.view.StoreAndLastOrderCompose
@@ -424,6 +425,13 @@ class HomeActivity :
                                     goTo(AccountAdvantagesActivity.createIntent(this))
                                     tagManager.tagInteractionLoyaltyBloc(
                                         type = ConsumerLoyaltyCardType.WITH_LOYALTY_CARD,
+                                    )
+                                }
+
+                                is UserProLoyaltyUiData -> {
+                                    goTo(AccountAdvantagesActivity.createIntent(this))
+                                    tagManager.tagInteractionLoyaltyBloc(
+                                        type = ConsumerLoyaltyCardType.WITHOUT_LOYALTY_CARD,
                                     )
                                 }
 

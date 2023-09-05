@@ -2984,6 +2984,7 @@
     <string name="closed">T_Fermé</string>
     <string name="home_no_loyalty_desc_bold_new_bloc">T_Profitez des avantages fidélité</string>
     <string name="home_no_loyalty_desc_regular_new_bloc">T_Créez ou associez votre carte</string>
+    <string name="home_pro_no_loyalty_desc_regular_new_bloc">T_Mes avantages</string>
     <string name="home_games_bloc_item_title">T_Mes jeux</string>
     <string name="home_receipt_bloc_item_title">T_Mes achats</string>
     <string name="store_detail_msg_store_title">T_L\'actu de votre Intermarché</string>

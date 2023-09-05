@@ -600,6 +600,7 @@
     <string name="home_no_loyalty_desc_regular">ou renseignant une carte.</string>
     <string name="home_no_loyalty_desc_bold_new_bloc">Profitez des\n avantages fidélité</string>
     <string name="home_no_loyalty_desc_regular_new_bloc">Créez ou associez votre carte</string>
+    <string name="home_pro_no_loyalty_desc_regular_new_bloc">Mes avantages</string>
     <string name="home_deeplink_title">Accueil</string>
     <string name="home_gas_prices_title">Prix des carburants</string>
     <string name="home_gas_prices_open_247">24h/24 - 7j/7</string>

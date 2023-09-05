@@ -51,6 +51,7 @@ sealed class HomeLoyaltyUiData
 data class LoyaltyCardUiData(val balance: String, val lastUpdateDate: String) : HomeLoyaltyUiData()
 object EmptyLoyaltyUiData : HomeLoyaltyUiData()
 object UndefinedHomeLoyaltyUiData : HomeLoyaltyUiData()
+object UserProLoyaltyUiData : HomeLoyaltyUiData()
 
 enum class PromotionType {
     PROMOTION_PRODUCT,

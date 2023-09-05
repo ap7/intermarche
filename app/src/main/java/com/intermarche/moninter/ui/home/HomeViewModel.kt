@@ -645,10 +645,10 @@ class HomeViewModel(
                     )
                 }
                 .subscribe { (loyaltyBalance, dateTime, status) ->
-                    val nextLoyaltyState = if (status == LoyaltyState.Status.OK) {
-                        LoyaltyCardUiData(balance = loyaltyBalance, lastUpdateDate = dateTime)
-                    } else {
-                        EmptyLoyaltyUiData
+                    val nextLoyaltyState = when (status) {
+                        LoyaltyState.Status.INELIGIBLE -> UserProLoyaltyUiData
+                        LoyaltyState.Status.OK -> LoyaltyCardUiData(balance = loyaltyBalance, lastUpdateDate = dateTime)
+                        else -> EmptyLoyaltyUiData
                     }
                     _state.update { it.copy(loyaltyUiData = nextLoyaltyState) }
                 }

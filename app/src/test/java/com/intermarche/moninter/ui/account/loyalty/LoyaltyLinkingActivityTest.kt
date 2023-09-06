@@ -29,7 +29,7 @@ class LoyaltyLinkingActivityTest {
     fun should_map_bad_matching_exception() {
         Truth.assertThat(LoyaltyException(LoyaltyException.Type.BAD_MATCHING).toMessage())
             .isEqualTo(
-                R.string.loyalty_error_dialog_user_info_incorrect,
+                R.string.loyalty_error_dialog_user_info_incorrect_link,
             )
     }
 

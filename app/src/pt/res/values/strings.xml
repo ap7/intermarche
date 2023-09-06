@@ -3110,9 +3110,14 @@
     <string name="store_detail_gas_update_url">T_https://www.prix-carburants.gouv.fr</string>
     <string name="store_detail_online_services_title">T_Découvrez nos services en ligne</string>
 
-    <string name="loyalty_linking_info_title">T_Vous avez une carte déjà activée :</string>
-    <string name="loyalty_linking_info_message">T_Votre carte est déjà associée à “une identité” veillez à ce que les informations “affichées ci-dessus” correspondent bien à celles “déjà saisie lors passage en point de vente.”</string>
     <string name="loyalty_linking_faq_redirection">T_Besoin d\'aide ? Rendez-vous dans la FAQ.</string>
     <string name="loyalty_linking_validate">T_Valider</string>
+
+    <string name="loyalty_error_dialog_title">T_Nous n’avons pas pu associer votre carte de fidélité à votre compte.</string>
+    <string name="loyalty_error_dialog_user_info_incorrect_link">T_Vos nom, prénom et date de naissance ne correspondent pas à ceux de votre carte de fidélité. Merci de les vérifier. En cas de difficultés, contactez le service client.</string>
+    <string name="loyalty_linking_info_title">T_Vous avez déjà activé votre carte à la borne de votre magasin ?</string>
+    <string name="loyalty_linking_info_message">T_Assurez-vous que les nom, prénom, et date de naissance affichés ci-dessus correspondent bien à ceux que vous avez renseignés à la borne de votre magasin.</string>
+    <string name="loyalty_linking_info_mandatory">T_Tous les champs sont obligatoires.</string>
+
 </resources>
 

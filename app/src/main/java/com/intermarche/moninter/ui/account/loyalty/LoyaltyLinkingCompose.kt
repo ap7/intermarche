@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account.loyalty
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -18,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkUiConfig.CARD_LENGTH
@@ -27,6 +29,7 @@ import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.molecules.ItmOutlinedTextField
 
 @Composable
@@ -101,22 +104,34 @@ fun LoyaltyLinkingCompose(
             { listener.invoke(LoyaltyLinkingAction.CheckTOS(it)) },
             { listener.invoke(LoyaltyLinkingAction.SeeTOS) },
         )
-        ItmCard(
-            modifier = Modifier,
-            containerColor = ItmColors.grey100,
-            withElevation = false,
+        Column(
+            verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            Column(
-                verticalArrangement = spacedBy(8.dp),
-                modifier = Modifier.padding(16.dp),
+            ItmCard(
+                modifier = Modifier,
+                containerColor = ItmColors.grey100,
+                withElevation = false,
             ) {
-                TextContentMB(labelRes = R.string.loyalty_linking_info_title)
-                TextContentMR(labelRes = R.string.loyalty_linking_info_message)
-                TextContentMB(
-                    labelRes = R.string.loyalty_linking_faq_redirection,
-                    modifier = Modifier.clickable { listener.invoke(LoyaltyLinkingAction.GoToFaq) },
-                )
+                Column(
+                    verticalArrangement = spacedBy(8.dp),
+                    modifier = Modifier.padding(16.dp),
+                ) {
+                    TextContentMB(labelRes = R.string.loyalty_linking_info_title)
+                    TextContentMR(labelRes = R.string.loyalty_linking_info_message)
+                    TextContentMB(
+                        labelRes = R.string.loyalty_linking_faq_redirection,
+                        modifier = Modifier.clickable {
+                            listener.invoke(LoyaltyLinkingAction.GoToFaq)
+                        },
+                    )
+                }
             }
+            TextContentSR(
+                labelRes = R.string.loyalty_linking_info_mandatory,
+                textAlign = TextAlign.End,
+                color = ItmColors.grey700,
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
         Spacer(modifier = Modifier.height(8.dp))
         ItmFilledButton(

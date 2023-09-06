@@ -633,8 +633,10 @@
     <string name="loyalty_form_error_card_format">Veuillez saisir 19 chiffres</string>
     <string name="loyalty_form_link_cta">Associer ma carte</string>
     <string name="loyalty_form_error_dialog_verify_msg">La vérification de la carte a échoué</string>
+    <string name="loyalty_error_dialog_title">Nous n’avons pas pu associer votre carte de fidélité à votre compte.</string>
     <string name="loyalty_error_dialog_verify_msg_unavailable">Cette opération est momentanément indisponible. Veuillez réessayer ultérieurement.</string>
     <string name="loyalty_error_dialog_user_info_incorrect">Les informations de votre compte ne correspondent pas à celles de votre carte fidélité. Merci de les vérifier dans votre espace compte. En cas de difficultés, contactez le service client.</string>
+    <string name="loyalty_error_dialog_user_info_incorrect_link">Vos nom, prénom et date de naissance ne correspondent pas à ceux de votre carte de fidélité. Merci de les vérifier. En cas de difficultés, contactez le service client.</string>
     <string name="loyalty_error_dialog_card_resiliated">Votre carte de fidélité est résiliée. Pour plus d’informations, contactez le service client.</string>
     <string name="loyalty_error_dialog_card_expired">Votre carte a expiré. La carte doit être associée à un compte dans les deux mois suivant sa première utilisation.</string>
     <string name="loyalty_error_dialog_card_already_associated">La carte est actuellement associée à un autre compte. Pour profiter de la fidélité Intermarché, créez ou associez une autre carte.</string>
@@ -650,8 +652,9 @@
     <string name="loyalty_form_error_dialog_unkown_title">@string/error_ws</string>
     <string name="loyalty_form_title">Nouvelle carte</string>
     <string name="loyalty_validate_error_already_associated_title">La carte est déjà associée à un autre compte, veuillez contacter le service client.</string>
-    <string name="loyalty_linking_info_title">Vous avez une carte déjà activée :</string>
-    <string name="loyalty_linking_info_message">Votre carte est déjà associée à “une identité” veillez à ce que les informations “affichées ci-dessus” correspondent bien à celles “déjà saisie lors passage en point de vente.”</string>
+    <string name="loyalty_linking_info_title">Vous avez déjà activé votre carte à la borne de votre magasin ?</string>
+    <string name="loyalty_linking_info_message">Assurez-vous que les nom, prénom, et date de naissance affichés ci-dessus correspondent bien à ceux que vous avez renseignés à la borne de votre magasin.</string>
+    <string name="loyalty_linking_info_mandatory">Tous les champs sont obligatoires.</string>
     <string name="loyalty_linking_faq_redirection">Besoin d\'aide ? Rendez-vous dans la FAQ.</string>
     <string name="loyalty_linking_validate">Valider</string>
     <string name="loyalty_linking_button">@string/validate</string>

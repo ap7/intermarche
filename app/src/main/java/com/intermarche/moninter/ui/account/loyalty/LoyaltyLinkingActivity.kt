@@ -74,7 +74,7 @@ class LoyaltyLinkingActivity : BaseActivity(R.layout.generic_activity_nocart_com
                     when (it) {
                         is LoyaltyLinkingEvent.ErrorAPI -> {
                             showAlertDialog {
-                                setTitle(R.string.error_title)
+                                setTitle(it.throwable.toTitle())
                                 setMessage(it.throwable.toMessage())
                                 setPositiveButton(R.string.understood) { dialog, _ ->
                                     dialog.dismiss()
@@ -150,11 +150,30 @@ class LoyaltyLinkingActivity : BaseActivity(R.layout.generic_activity_nocart_com
     }
 }
 
+internal fun Throwable.toTitle(): Int {
+    return if (this is LoyaltyException) {
+        R.string.loyalty_error_dialog_title
+    } else {
+        R.string.error_title
+    }
+}
+
 internal fun Throwable.toMessage(): Int {
     return when (this) {
-        is LoyaltyException -> this.toMessageRes()
-        is ServiceUnavailableException -> R.string.loyalty_error_dialog_verify_msg_unavailable
-        else -> R.string.loyalty_error_dialog_general_error
+        is LoyaltyException -> {
+            if (type == LoyaltyException.Type.BAD_MATCHING) {
+                R.string.loyalty_error_dialog_user_info_incorrect_link
+            } else {
+                toMessageRes()
+            }
+        }
+
+        is ServiceUnavailableException -> {
+            R.string.loyalty_error_dialog_verify_msg_unavailable
+        }
+        else -> {
+            R.string.loyalty_error_dialog_general_error
+        }
     }
 }
 

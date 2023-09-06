@@ -1,6 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <SmellBaseline>
-  <ManuallySuppressedIssues></ManuallySuppressedIssues>
+  <ManuallySuppressedIssues>
+    <ID>FunctionNaming:HomeStateShowTimeSlot.kt$HomeStateShowTimeSlot$@Test fun should_get_false_in_showTimeSlots_when_neither_lad_time_slot_present_nor_drive()</ID>
+    <ID>FunctionNaming:HomeStateShowTimeSlot.kt$HomeStateShowTimeSlot$@Test fun should_get_true_in_showTimeSlots_when_there_is_a_lad_time_slot_but_no_drive()</ID>
+    <ID>FunctionNaming:HomeStateShowTimeSlot.kt$HomeStateShowTimeSlot$@Test fun should_get_true_in_showTimeSlots_when_there_is_a_drive_time_slot_but_no_lad()</ID>
+  </ManuallySuppressedIssues>
   <CurrentIssues>
     <ID>CastToNullableType:CommunityBabyActivity.kt$CommunityBabyActivity$as</ID>
     <ID>CastToNullableType:CommunityBaseActivity.kt$CommunityBaseActivity$as</ID>
@@ -93,12 +97,12 @@
     <ID>DataClassContainsFunctions:CheckoutData.kt$CheckoutData$fun getChosenProvider(): ServiceProvider?</ID>
     <ID>DataClassContainsFunctions:CheckoutData.kt$CheckoutData$fun getDeliveryType(accessMode: Store.AccessMode? = chosenAccessMode): DeliveryType?</ID>
     <ID>DataClassContainsFunctions:CheckoutData.kt$CheckoutData$fun getMethod(am: Store.AccessMode? = this.chosenAccessMode): DeliveryMethod?</ID>
-    <ID>DataClassContainsFunctions:CheckoutData.kt$CheckoutData$fun getPickedPackages(sellerId: String?): List&lt;SynchronizedItems.Delivery.Package&gt;?</ID>
-    <ID>DataClassContainsFunctions:CheckoutData.kt$CheckoutData$fun getSellerPackages(sellerId: String?): List&lt;SynchronizedItems.Delivery.Package&gt;?</ID>
+    <ID>DataClassContainsFunctions:CheckoutData.kt$CheckoutData$fun getPickedPackages(sellerId: String?): List&lt;SynchronizedItems.Delivery.Package>?</ID>
+    <ID>DataClassContainsFunctions:CheckoutData.kt$CheckoutData$fun getSellerPackages(sellerId: String?): List&lt;SynchronizedItems.Delivery.Package>?</ID>
     <ID>DataClassContainsFunctions:CheckoutData.kt$CheckoutData$fun getSlot( id: Int? = this.chosenSlotId, am: Store.AccessMode? = this.chosenAccessMode ): TimeSlot?</ID>
     <ID>DataClassContainsFunctions:CheckoutData.kt$CheckoutData$fun getVouchersAmount(): Double</ID>
-    <ID>DataClassContainsFunctions:DeliveryMethods.kt$DeliveryMethod$fun availableTimeslots(): List&lt;TimeSlot&gt;</ID>
-    <ID>DataClassContainsFunctions:DeliveryMethods.kt$DeliveryMethod.Day$fun getClosedRayons(): List&lt;RayonTimeSlot&gt;</ID>
+    <ID>DataClassContainsFunctions:DeliveryMethods.kt$DeliveryMethod$fun availableTimeslots(): List&lt;TimeSlot></ID>
+    <ID>DataClassContainsFunctions:DeliveryMethods.kt$DeliveryMethod.Day$fun getClosedRayons(): List&lt;RayonTimeSlot></ID>
     <ID>DataClassContainsFunctions:DeliveryMethodsUiState.kt$CheckoutFooterUiState$fun copyTotalCommand(totalCommand: TotalCommand): CheckoutFooterUiState</ID>
     <ID>DataClassContainsFunctions:DialogUIState.kt$DialogUIState$fun formatSupportErrorCode()</ID>
     <ID>DataClassContainsFunctions:GasStationPricesJson.kt$GasStationPricesJson$private fun gasNameToType(gasId: Int): GasPrice.Type</ID>

@@ -60,7 +60,7 @@ fun StoreInformationView(
     modifier: Modifier = Modifier,
     store: Store?,
     ladTimeSlot: NextTimeSlot?,
-    driveTimeSlot: NextTimeSlot? = null,
+    showTimeSlots: Boolean = true,
     onClick: () -> Unit,
     onClickChangeStore: () -> Unit,
     onClickTimeSlots: () -> Unit,
@@ -93,7 +93,7 @@ fun StoreInformationView(
                 }
                 ItmDivider()
                 when {
-                    ladTimeSlot != null || driveTimeSlot != null -> {
+                    showTimeSlots -> {
                         TextContentMSB(
                             modifier = Modifier
                                 .fillMaxWidth()

@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
+import com.intermarche.moninter.isPtFlavor
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 
 data class HomeUiState(
@@ -15,7 +16,14 @@ data class HomeUiState(
     val loyaltyUiData: HomeLoyaltyUiData = UndefinedHomeLoyaltyUiData,
     val portugalLoyaltyUiData: HomePortugalLoyaltyUiData = UndefinedLoyaltyPortugalUiData,
     val consumerPromotionProductUiData: ConsumerPromotionProductUiData? = null,
-)
+) {
+    val showTimeSlots: Boolean
+        get() = if (isPtFlavor()) {
+            driveTimeSlot != null || ladTimeSlot != null
+        } else {
+            ladTimeSlot != null
+        }
+}
 
 data class HomeHeaderState(
     val userName: String = "",

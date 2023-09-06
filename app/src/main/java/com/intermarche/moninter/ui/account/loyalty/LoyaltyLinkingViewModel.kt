@@ -149,8 +149,8 @@ class LoyaltyLinkingViewModel(
                     _loyaltyFieldsState.update {
                         it.copy(
                             cardNumber = toFieldUiState(it.cardNumber.value, cardError),
-                            firstName = toFieldUiState(it.firstName.value, cardError),
-                            lastName = toFieldUiState(it.lastName.value, cardError),
+                            firstName = toFieldUiState(it.firstName.value, firstNameError),
+                            lastName = toFieldUiState(it.lastName.value, lastNameError),
                             tosChecked = tosChecked,
                         )
                     }

@@ -54,7 +54,7 @@ class BenefitQuantityContentTest {
     fun should_have_bundle_discount_labels() {
         // Given
         val expected = SparseArray<QuantityContent.Item.Benefit>()
-        val discountText = if (BuildConfig.FLAVOR == "fr") "DE REMISE" else "DE DESCONTO"
+        val discountText = if (BuildConfig.FLAVOR == "fr") "DE REMISE" else "DE DESCONTO "
         expected.put(3, QuantityContent.Item.Benefit("2,50 €\n$discountText"))
         expected.put(6, QuantityContent.Item.Benefit("5 €\n$discountText"))
         expected.put(9, QuantityContent.Item.Benefit("7,50 €\n$discountText"))

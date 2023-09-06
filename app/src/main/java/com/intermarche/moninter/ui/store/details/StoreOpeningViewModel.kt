@@ -14,26 +14,26 @@ import com.intermarche.moninter.core.toOpenings
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.ExceptionalDate
 import com.intermarche.moninter.domain.store.Store.OpeningDay
-import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.android.toHtmlSpanned
+import com.intermarche.moninter.utils.localZone
 import com.intermarche.moninter.utils.uiFormat
 import org.threeten.bp.Clock
 import org.threeten.bp.LocalDateTime
+import org.threeten.bp.ZonedDateTime
 
 /**
  * ViewModel for a store opening
  */
 class StoreOpeningViewModel(
     private val store: Store,
-    private val clock: Clock = Clock.system(ZONE_ID_PARIS),
+    private val clock: Clock = Clock.system(localZone),
 ) {
 
     private val lineBreak = if (store.hasExceptionalDates()) "<br>" else ""
     fun getCurrentOpenings(
         context: Context,
         withFont: Boolean = false,
-        now: Long = System.currentTimeMillis(),
-    ) = store.toOpenings(now).computeOpenTillMessage(context, withFont)
+    ) = store.toOpenings(ZonedDateTime.now(clock)).computeOpenTillMessage(context, withFont)
 
     fun getCurrentOpeningsWithFont(context: Context): Spanned? {
         var label = getCurrentOpenings(context, true)

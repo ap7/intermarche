@@ -101,7 +101,9 @@ class AccountProfileActivity : BaseActivity(R.layout.account_profile_activity) {
 
         formValidator.setFormRootView(findViewById(R.id.account_profil_container))
         if (isFrFlavor()) {
-            rootView.findViewById<FormTextInputLayout>(R.id.account_profil_textinput_nif).visibility =
+            rootView.findViewById<FormTextInputLayout>(
+                R.id.account_profil_textinput_nif,
+            ).visibility =
                 View.GONE
         }
         viewManager = if (viewModel.form.isProfessionnal) {

@@ -150,7 +150,7 @@ class NetworkAccountServiceTest {
             """,
             )
         }
-        val result = accountService.updateAccountNew(
+        val result = accountService.updateAccount(
             "idAccount",
             AccountRequestBuilder.createAccountRequest { },
         )
@@ -162,7 +162,7 @@ class NetworkAccountServiceTest {
         mockServer.setDispatcher {
             MockResponse().setResponseCode(401)
         }
-        val result = accountService.updateAccountNew(
+        val result = accountService.updateAccount(
             "idAccount",
             AccountRequestBuilder.createAccountRequest { },
         )
@@ -211,7 +211,7 @@ class NetworkAccountServiceTest {
             }
 
             // When
-            val result = accountService.updateAccountNew("accountId", accountRequest)
+            val result = accountService.updateAccount("accountId", accountRequest)
 
             // Then
             assertThat(result.exceptionOrNull()).isInstanceOf(UpdateAccountException::class.java)
@@ -235,7 +235,7 @@ class NetworkAccountServiceTest {
             }
 
             // When
-            val result = accountService.updateAccountNew("accountId", accountRequest)
+            val result = accountService.updateAccount("accountId", accountRequest)
 
             // Then
             assertThat(result.exceptionOrNull()).isInstanceOf(UpdateAccountException::class.java)

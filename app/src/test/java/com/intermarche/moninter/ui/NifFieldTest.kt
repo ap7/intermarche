@@ -52,7 +52,7 @@ class NifFieldTest {
         Truth.assertThat(
             Field.NifField {
                 true
-            }.validate("504499777", false)
+            }.validate("504499777", false),
         )
             .isEqualTo(Either.OK)
     }

@@ -10,7 +10,7 @@ interface AccountService {
     ): Result<Unit>
 
     suspend fun createAccount(account: AccountRequest, captchaToken: String? = null): Result<Unit>
-    suspend fun updateAccountNew(
+    suspend fun updateAccount(
         accountId: String,
         accountRequest: AccountRequest,
     ): Result<Unit>

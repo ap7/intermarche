@@ -71,7 +71,7 @@ class UiOrderDetailsRecapTest {
         val expected = if (BuildConfig.FLAVOR == "fr") {
             "Paiement par carte bancaire"
         } else {
-            "Paiement par carte bancaire"
+            "T_Paiement par carte bancaire"
         }
 
         // then

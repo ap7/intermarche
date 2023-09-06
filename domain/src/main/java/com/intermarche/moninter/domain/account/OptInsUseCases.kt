@@ -115,7 +115,7 @@ class UpdateOptInsUseCase(
                 }
             }
             rxCompletable {
-                accountService.updateAccountNew(accountId, accountRequest).getOrThrow()
+                accountService.updateAccount(accountId, accountRequest).getOrThrow()
             }
         } else {
             Completable.complete()

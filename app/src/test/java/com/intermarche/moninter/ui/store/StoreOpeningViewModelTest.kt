@@ -16,6 +16,7 @@ import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.localZone
 import com.intermarche.moninter.utils.mock
 import org.junit.Before
 import org.junit.Test
@@ -95,7 +96,7 @@ class StoreOpeningViewModelTest {
             ),
         ).willReturn("Open sentence")
 
-        val clock = Clock.fixed(dateTime.toInstant(ZoneOffset.UTC), ZONE_ID_PARIS)
+        val clock = Clock.fixed(dateTime.toInstant(ZoneOffset.UTC), localZone)
 
         // When
         val viewModel = StoreOpeningViewModel(store, clock)
@@ -105,7 +106,6 @@ class StoreOpeningViewModelTest {
         assertThat(
             viewModel.getCurrentOpenings(
                 context,
-                now = clock.millis(),
             ),
         ).isEqualTo("Open sentence")
     }
@@ -150,7 +150,6 @@ class StoreOpeningViewModelTest {
         assertThat(
             viewModel.getCurrentOpenings(
                 context,
-                now = clock.millis(),
             ),
         ).isEqualTo("Open next day sentence")
     }

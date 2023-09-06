@@ -114,12 +114,13 @@ class NetworkAccountService(
             throw throwable
         }
     }
-    override suspend fun updateAccountNew(
+
+    override suspend fun updateAccount(
         accountId: String,
         accountRequest: AccountRequest,
     ): Result<Unit> {
-        if (isPtFlavor()) {
-            return withContext(backgroundDispatcher) {
+        return withContext(backgroundDispatcher) {
+            if (isPtFlavor()) {
                 executeSafeApiCall {
                     accountApi.updateAccountLegacy(
                         accountId,
@@ -130,19 +131,21 @@ class NetworkAccountService(
                         accountApi.getAccount(accountId).await()
                     onlinePreferences.saveAccount(accountJson.toDomain(genders, countries))
                 }
+            } else {
+                executeSafeApiCall {
+                    accountApi.updateAccountNew(
+                        accountId,
+                        accountRequest.toNewAccountJson(),
+                    )
+                }.mapCatching {
+                    val account = it.toDomain(genders, countries)
+                    onlinePreferences.saveAccount(account)
+                }
             }
-        }
-        return executeSafeApiCall {
-            accountApi.updateAccountNew(
-                accountId,
-                accountRequest.toNewAccountJson(),
-            )
-        }.mapCatching {
-            val account = accountApi.getAccount(accountId).await().toDomain(genders, countries)
-            onlinePreferences.saveAccount(account)
-        }.recoverCatching {
-            val throwable = wrapUpdateError(it)
-            throw throwable
+                .recoverCatching {
+                    val throwable = wrapUpdateError(it)
+                    throw throwable
+                }
         }
     }
 

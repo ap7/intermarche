@@ -103,7 +103,7 @@ class UpdateProfileInteractor(
                     account.loyaltyCard?.cardNumber,
                 ).getOrThrow()
             }
-            accountService.updateAccountNew(accountId, accountRequest).getOrThrow()
+            accountService.updateAccount(accountId, accountRequest).getOrThrow()
         }
     }
 

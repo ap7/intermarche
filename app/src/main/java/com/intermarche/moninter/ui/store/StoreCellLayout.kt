@@ -29,7 +29,6 @@ import com.intermarche.moninter.utils.setDrawableLeftRes
 import com.intermarche.moninter.utils.setDrawableTop
 import com.intermarche.moninter.utils.setDrawableTopAlpha
 import com.intermarche.moninter.utils.show
-import java.lang.System.currentTimeMillis
 import java.util.LinkedList
 
 class StoreCellLayout(context: Context, attrs: AttributeSet? = null) :
@@ -70,7 +69,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) :
             storeNameTextView.wording = storeName
         }
 
-        storeDetail.wording = model.store.toOpenings(currentTimeMillis())
+        storeDetail.wording = model.store.toOpenings()
             .computeOpenTillMessage(context).let {
                 if (it == null) {
                     model.storeDetail

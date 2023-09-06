@@ -20,6 +20,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.store.Data
 import com.intermarche.moninter.utils.deepMock
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.localZone
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.now
 import org.junit.Test
@@ -30,6 +31,7 @@ import org.robolectric.annotation.Config
 import org.threeten.bp.DayOfWeek.TUESDAY
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
+import org.threeten.bp.ZonedDateTime
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -327,7 +329,7 @@ class StoreExtensionsTest {
     }
 
     @Test
-    fun computeStateTest() {
+    fun computeStateTest1() {
         FeatureFlippingLocal.init(mockPreferences)
 
         val store = data.domain.store.copy(
@@ -340,19 +342,69 @@ class StoreExtensionsTest {
         )
 
         // Tuesday, January 28, 2020 1:00:00 AM GMT+01:00
-        Truth.assertThat(store.toOpenings(1580169600000).computeState())
+        val testZone1 = ZonedDateTime.of(2020, 1, 28, 1, 0, 0, 0, localZone)
+        Truth.assertThat(
+            store.toOpenings(testZone1)
+                .computeState(),
+        )
             .isEqualTo(Triple(StoreState.CLOSED_WILL_OPEN_SAME_DAY, TimeSlot(_8_00, _12_45), ""))
+    }
+
+    @Test
+    fun computeStateTest2() {
+        FeatureFlippingLocal.init(mockPreferences)
+
+        val store = data.domain.store.copy(
+            openingDays = listOf(
+                OpeningDay(
+                    TUESDAY,
+                    listOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _20_00)),
+                ),
+            ),
+        )
 
         // Tuesday, January 28, 2020 7:00:00 AM GMT+01:00
-        Truth.assertThat(store.toOpenings(1580191200000).computeState())
+        val testZone2 = ZonedDateTime.of(2020, 1, 28, 7, 0, 0, 0, localZone)
+        Truth.assertThat(store.toOpenings(testZone2).computeState())
             .isEqualTo(Triple(StoreState.CLOSED_WILL_OPEN_SAME_DAY, TimeSlot(_8_00, _12_45), ""))
+    }
+
+    @Test
+    fun computeStateTest3() {
+        FeatureFlippingLocal.init(mockPreferences)
+
+        val store = data.domain.store.copy(
+            openingDays = listOf(
+                OpeningDay(
+                    TUESDAY,
+                    listOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _20_00)),
+                ),
+            ),
+        )
 
         // Tuesday, January 28, 2020 1:00:00 PM GMT+01:00
-        Truth.assertThat(store.toOpenings(1580212800000).computeState())
+        val testZone3 = ZonedDateTime.of(2020, 1, 28, 13, 0, 0, 0, localZone)
+        Truth.assertThat(store.toOpenings(testZone3).computeState())
             .isEqualTo(Triple(StoreState.CLOSED_WILL_OPEN_SAME_DAY, TimeSlot(_14_00, _20_00), ""))
+    }
+
+    @Test
+    fun computeStateTest4() {
+        FeatureFlippingLocal.init(mockPreferences)
+
+        val store = data.domain.store.copy(
+            openingDays = listOf(
+                OpeningDay(
+                    TUESDAY,
+                    listOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _20_00)),
+                ),
+            ),
+        )
 
         // Tuesday, January 28, 2020 9:00:00 PM GMT+01:00
-        Truth.assertThat(store.toOpenings(1580241600000).computeState())
+        val testZone4 = ZonedDateTime.of(2020, 1, 28, 21, 0, 0, 0, localZone)
+
+        Truth.assertThat(store.toOpenings(testZone4).computeState())
             .isIn(
                 listOf(
                     Triple(

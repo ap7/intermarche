@@ -8,8 +8,9 @@ import com.intermarche.moninter.domain.gasstation.GasPrice.Type.SP98
 import com.intermarche.moninter.domain.gasstation.GasPricesForStation
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.utils.localZone
 import org.threeten.bp.Instant
-import java.util.Calendar
+import org.threeten.bp.ZonedDateTime
 
 class Data {
 
@@ -43,21 +44,21 @@ class Data {
         )
     }
 
-    private val cal = Calendar.getInstance()
+    private val cal = ZonedDateTime.of(
+        2020,
+        9,
+        5,
+        0,
+        0,
+        0,
+        0,
+        localZone,
+    )
 
-    init {
-        cal.set(Calendar.YEAR, 2020)
-        cal.set(Calendar.MONTH, 8)
-        cal.set(Calendar.DAY_OF_MONTH, 5)
-        cal.set(Calendar.HOUR_OF_DAY, 0)
-        cal.set(Calendar.MINUTE, 0)
-        cal.set(Calendar.SECOND, 0)
-        cal.set(Calendar.MILLISECOND, 0)
-    }
+    private val instant = Instant.from(
+        cal,
+    )
 
-    private val instant = Instant.ofEpochMilli(cal.time.time)
-
-    val gasPricesUpdateDate = cal.time
     val gasPrices = GasPricesForStation(
         instant,
         listOf(

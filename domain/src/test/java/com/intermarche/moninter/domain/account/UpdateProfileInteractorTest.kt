@@ -40,7 +40,7 @@ class UpdateProfileInteractorTest {
     fun should_update_account_when_pro() = runTest {
         // Given
         given(userProfile.getAuthProfile()).willReturn(Data.authProfile)
-        given(accountService.updateAccountNew(eq(Data.authProfile.accountId), any())).willReturn(
+        given(accountService.updateAccount(eq(Data.authProfile.accountId), any())).willReturn(
             Result.success(Unit),
         )
         given(userProfile.getAccount()).willReturn(Data.proAccount)
@@ -63,7 +63,7 @@ class UpdateProfileInteractorTest {
         test.assertComplete()
             .assertNoErrors()
 
-        verify(accountService).updateAccountNew(
+        verify(accountService).updateAccount(
             eq(Data.authProfile.accountId),
             argThat {
                 it.phone == "PHONE" && it.cellPhone == "CELLPHONE" && it.birthDate == "01/01/2018" &&
@@ -76,7 +76,7 @@ class UpdateProfileInteractorTest {
     fun should_update_account_when_part_without_card() = runTest {
         // Given
         given(userProfile.getAuthProfile()).willReturn(Data.authProfile)
-        given(accountService.updateAccountNew(eq(Data.authProfile.accountId), any())).willReturn(
+        given(accountService.updateAccount(eq(Data.authProfile.accountId), any())).willReturn(
             Result.success(Unit),
         )
         given(userProfile.getAccount()).willReturn(
@@ -105,7 +105,7 @@ class UpdateProfileInteractorTest {
         test.assertComplete()
             .assertNoErrors()
 
-        verify(accountService).updateAccountNew(
+        verify(accountService).updateAccount(
             eq(Data.authProfile.accountId),
             argThat {
                 it.phone == "PHONE" && it.cellPhone == "CELLPHONE" && it.birthDate == "01/01/2018" &&
@@ -144,7 +144,7 @@ class UpdateProfileInteractorTest {
         ).test()
 
         // Then
-        verify(accountService, never()).updateAccountNew(any(), any())
+        verify(accountService, never()).updateAccount(any(), any())
         test.assertError(WarningOnLostLoyaltyException::class.java)
     }
 
@@ -154,7 +154,7 @@ class UpdateProfileInteractorTest {
             // Given
             given(userProfile.getAuthProfile()).willReturn(Data.authProfile)
             given(
-                accountService.updateAccountNew(
+                accountService.updateAccount(
                     eq(Data.authProfile.accountId),
                     any(),
                 ),
@@ -201,7 +201,7 @@ class UpdateProfileInteractorTest {
                 eq(accountFixture.lastName),
                 eq(Data.loyaltyCard.cardNumber),
             )
-            verify(accountService).updateAccountNew(
+            verify(accountService).updateAccount(
                 eq(Data.authProfile.accountId),
                 argThat {
                     it.phone == "PHONE" && it.cellPhone == "CELLPHONE" && it.birthDate == "01/01/2018" &&

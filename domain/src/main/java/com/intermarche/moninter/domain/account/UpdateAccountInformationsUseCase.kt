@@ -9,7 +9,7 @@ class UpdateAccountInformationsUseCase(
 ) {
     suspend fun execute(accountRequest: AccountRequest): Result<Unit> {
         return onlinePreferences.getAuthProfile()?.accountId?.let { accountId ->
-            accountService.updateAccountNew(accountId, accountRequest)
+            accountService.updateAccount(accountId, accountRequest)
         } ?: Result.failure(NoAccountFound())
     }
 }

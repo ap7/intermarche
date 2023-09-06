@@ -213,7 +213,7 @@ private fun HomeStoreNameCompose(store: Store) {
 
 @Composable
 private fun storeOpenUntilText(store: Store): AnnotatedString {
-    val (state, timeSlot, wording) = store.toOpenings(System.currentTimeMillis()).computeState()
+    val (state, timeSlot, wording) = store.toOpenings().computeState()
     val closureTimeLabel = TimeFormatter.format(timeSlotCloseDate(timeSlot))
     val openingTimeLabel = TimeFormatter.format(timeSlotOpenDate(timeSlot))
     return when (state) {

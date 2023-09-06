@@ -95,7 +95,7 @@ class UpdateOptInsUseCaseTest {
         given(onlinePreferences.getAccount()).willReturn(account)
         given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
         val toUpdate = optins.copy(mail = false)
-        given(accountService.updateAccountNew(any(), any())).willReturn(Result.success(Unit))
+        given(accountService.updateAccount(any(), any())).willReturn(Result.success(Unit))
 
         // When
         val test =
@@ -106,7 +106,7 @@ class UpdateOptInsUseCaseTest {
         test.assertComplete()
             .assertNoErrors()
 
-        verify(accountService).updateAccountNew(
+        verify(accountService).updateAccount(
             eq("accountId"),
             argThat {
                 it.optins?.emailItm == false
@@ -147,7 +147,7 @@ class UpdateOptInsUseCaseTest {
         test.assertComplete()
             .assertNoErrors()
 
-        verify(accountService, never()).updateAccountNew(any(), any())
+        verify(accountService, never()).updateAccount(any(), any())
         verify(newsletterService).updateNewsletterIfNecessary(eq(newsletterOptions))
     }
 

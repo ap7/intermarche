@@ -50,7 +50,10 @@ interface AccountApi {
     fun getAccount(@Path("accountId") accountId: String): Single<NewAccountJson>
 
     @PUT("gestiondecompte/v1/moncompte/{accountId}")
-    suspend fun updateAccountLegacy(@Path("accountId") accountId: String, @Body account: AccountJson)
+    suspend fun updateAccountLegacy(
+        @Path("accountId") accountId: String,
+        @Body account: AccountJson,
+    )
 
     @PUT("profile/v1/profiles/{accountId}")
     suspend fun updateSocialAccount(

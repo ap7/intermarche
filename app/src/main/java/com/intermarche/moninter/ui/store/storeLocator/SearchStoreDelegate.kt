@@ -362,9 +362,18 @@ class SearchStoreDelegateImpl(
                     searchResult
                 } else {
                     val result = searchResult.storesList.filter {
-                        it.eCommerceServices.any { service ->
+                        val matchFilter = it.eCommerceServices.any { service ->
                             service.accessMode.value in activeFilters
                         }
+                        val matchDelivery = if (
+                            FeatureFlippingConfig.isCourbeIsoStorelocatorEnabled() &&
+                            activeFilters.contains(Store.AccessMode.SHIPPING.value)
+                        ) {
+                            it.deliversCoordinates
+                        } else {
+                            true
+                        }
+                        matchFilter && matchDelivery
                     }
                     searchResult.copy(storesList = result)
                 }

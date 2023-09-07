@@ -92,7 +92,7 @@ class AccountAdvantagesActivity :
                 openCustomTab(urlEnvConfig.loyaltyAdvantagesUrl)
             }
             FidelityActions.EvouchersLink -> {
-                openWebView(viewModel.eVouchersUrl.value, R.string.advantages_tile_evouchers)
+                openWebView(viewModel.eVouchersUrl.value, R.string.advantages_title_generic)
             }
             else -> {
                 it.action(this)

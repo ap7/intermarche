@@ -3080,7 +3080,7 @@
         <item quantity="other">Eliminar estes produtos</item>
     </plurals>
 
-  <string name="advantages_tile_evouchers">T_Mon exclu appli</string>
+  <string name="advantages_tile_evouchers">T_Les e-coupons de la semaine</string>
   <string name="advantages_tile_evouchers_text"></string>
 
   <!-- Courbe iso -->
@@ -3120,5 +3120,6 @@
     <string name="loyalty_linking_info_message">T_Assurez-vous que les nom, prénom, et date de naissance affichés ci-dessus correspondent bien à ceux que vous avez renseignés à la borne de votre magasin.</string>
     <string name="loyalty_linking_info_mandatory">T_Tous les champs sont obligatoires.</string>
 
+    <string name="advantages_title_generic">T_Mes avantages</string>
 </resources>
 

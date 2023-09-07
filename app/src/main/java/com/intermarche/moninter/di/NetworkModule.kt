@@ -60,6 +60,7 @@ import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.tools.analytics.partner.PartnerTrackingContextCollector
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.tools.analytics.relevanc.TrackingRetailMediaAdsApi
 import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.auth.ItmConnectTokenProvider
 import com.intermarche.moninter.tools.debugger.DebugNetworkProviderFactory
@@ -105,6 +106,7 @@ class NetworkModule {
         const val RETROFIT_LUCKY_CART_EVENT_SHOPPER_PROVIDER_NAME = "retrofit_event_shopper"
         const val RETROFIT_LUCKY_CART_EXPERIENCE_SHOPPER_PROVIDER_NAME =
             "retrofit_lucky_cart_experience_shoper_provider"
+        const val RETROFIT_RELEVANC_TRACKING_PROVIDER_NAME = "retrofit_revelanc_client"
 
         const val Retrofit_DMP_NAME =
             "retrofit_dmp_name"
@@ -144,7 +146,6 @@ class NetworkModule {
             uniqueIdGenerator = uniqueIdGenerator,
             authorizationDomain = urlEnvConfig.baseAuthorizationDomain,
             partnerTrackingProvider = PartnerTrackingContextCollector.defaultTrackingProvider,
-
         )
 
     @Provides
@@ -749,5 +750,27 @@ class NetworkModule {
         @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit,
     ): ConsumerPromotionProductApi {
         return retrofit.create(ConsumerPromotionProductApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    @Named(RETROFIT_RELEVANC_TRACKING_PROVIDER_NAME)
+    fun provideRelevancTrackingRetrofitClient(
+        @Named("defaultHttpClient") okHttpClient: OkHttpClient,
+        urlEnvConfig: UrlEnvConfig,
+        gsonConverterFactory: GsonConverterFactory,
+    ): Retrofit {
+        return buildRetrofit(
+            okHttpClient,
+            urlEnvConfig.retailMediaAdsServerUrl,
+            gsonConverterFactory,
+        )
+    }
+
+    @Provides
+    fun provideTrackingRetailMediaAdsApi(
+        @Named(RETROFIT_RELEVANC_TRACKING_PROVIDER_NAME) retrofit: Retrofit,
+    ): TrackingRetailMediaAdsApi {
+        return retrofit.create(TrackingRetailMediaAdsApi::class.java)
     }
 }

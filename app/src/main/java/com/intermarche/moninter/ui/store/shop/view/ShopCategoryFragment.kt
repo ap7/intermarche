@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.PROMO_SHOP_ID
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.domain.retailmedia.DiptyqueV2
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
 import com.intermarche.moninter.domain.retailmedia.Marronniers
@@ -89,9 +90,9 @@ class ShopCategoryFragment :
 
             override fun onShoppingCartClick(
                 model: CellProductModel,
-                auctionId: String?,
+                adTrackingMetaData: AdTrackingMetaData?,
             ) {
-                (this@ShopCategoryFragment).onShoppingCartClick(model, auctionId)
+                (this@ShopCategoryFragment).onShoppingCartClick(model, adTrackingMetaData)
                 tagManager.tagAddToCart(
                     product = model.product,
                     newQuantity = 1,
@@ -102,11 +103,11 @@ class ShopCategoryFragment :
 
             override fun onShoppingCartQuantityClick(
                 model: CellProductModel,
-                auctionId: String?,
+                adTrackingMetaData: AdTrackingMetaData?,
             ) {
                 this@ShopCategoryFragment.onShoppingCartQuantityClick(
-                    model,
-                    auctionId,
+                    model = model,
+                    adTrackingMetaData = adTrackingMetaData,
                 )
             }
 

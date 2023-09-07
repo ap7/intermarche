@@ -1,6 +1,8 @@
-package com.intermarche.moninter.domain.retailmedia
+package com.intermarche.moninter.domain.retailmedia.legacy
 
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
+import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
 import io.reactivex.Completable
 import io.reactivex.Single
 

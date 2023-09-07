@@ -4,14 +4,15 @@ import com.intermarche.moninter.data.network.product.toProducts
 import com.intermarche.moninter.data.retailmedia.s2s.network.model.AdImageJson.AdImageTypeJson.APP
 import com.intermarche.moninter.data.retailmedia.s2s.network.model.AdImageJson.AdImageTypeJson.APP_BACKGROUND
 import com.intermarche.moninter.data.retailmedia.s2s.network.model.AdImageJson.AdImageTypeJson.APP_FOREGROUND
-import com.intermarche.moninter.data.retailmedia.s2s.network.model.AdsDeviceJson
 import com.intermarche.moninter.data.retailmedia.s2s.network.model.AdsPlacementJson
 import com.intermarche.moninter.data.retailmedia.s2s.network.model.AdsQueryJson
+import com.intermarche.moninter.data.retailmedia.s2s.network.model.AdsTrackingMetaDataJson
 import com.intermarche.moninter.data.retailmedia.s2s.network.model.CallToActionJson
 import com.intermarche.moninter.data.retailmedia.s2s.network.model.S2SAdJson
 import com.intermarche.moninter.data.retailmedia.s2s.network.model.SearchAdsRequestJson
 import com.intermarche.moninter.data.retailmedia.s2s.network.model.SearchAdsResponseJson
 import com.intermarche.moninter.domain.product.ScoreLevel
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.domain.retailmedia.CallToActionRetailMedia
 import com.intermarche.moninter.domain.retailmedia.DiptyqueV2
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
@@ -31,7 +32,7 @@ internal const val MIN_PRODUCT_AVAILABLE_IN_SHOP = 3
 fun RetailMediaRequest.toSearchAdsRequestJson(idfa: String): SearchAdsRequestJson {
     return SearchAdsRequestJson(
         placements = listOf(mapToPlacement()),
-        device = AdsDeviceJson(ifa = idfa),
+        ifa = idfa,
         query = mapToQuery(),
     )
 }
@@ -43,13 +44,13 @@ fun List<RetailMediaRequest>.toSearchAdsRequestJson(idfa: String): SearchAdsRequ
     }
     return SearchAdsRequestJson(
         placements = placements,
-        device = AdsDeviceJson(ifa = idfa),
+        ifa = idfa,
         query = first().mapToQuery(),
     )
 }
 
 internal fun RetailMediaRequest.mapToPlacement() =
-    AdsPlacementJson(id = placementID.toString(), showShop = checkShopRedirection)
+    AdsPlacementJson(id = placementID.toString())
 
 internal fun RetailMediaRequest.mapToQuery() = AdsQueryJson(
     keyword = searchKeyword?.trim(),
@@ -61,7 +62,7 @@ internal fun RetailMediaRequest.mapToQuery() = AdsQueryJson(
 
 fun SearchAdsResponseJson.toDomainQuadriptique(scoreLevels: List<ScoreLevel>): Quadriptique? {
     return this.ads.find { it.template == QUADRIPTIQUE }?.let { adsJson ->
-        val retailMediaAd = adsJson.toRetailMedia()
+        val retailMediaAd = adsJson.toRetailMedia(adsTrackingMetadata)
         if (retailMediaAd == null || retailMediaAd.brandImageUrl.isNullOrBlank()) {
             null
         } else {
@@ -77,7 +78,7 @@ fun SearchAdsResponseJson.toDomainQuadriptique(scoreLevels: List<ScoreLevel>): Q
     }
 }
 
-fun S2SAdJson.toRetailMedia(): RetailMediaAd? {
+fun S2SAdJson.toRetailMedia(adsTrackingMetaData: AdsTrackingMetaDataJson): RetailMediaAd? {
     return if (template == null || auctionId == null) {
         null
     } else {
@@ -86,21 +87,26 @@ fun S2SAdJson.toRetailMedia(): RetailMediaAd? {
             this.images?.find { it.type == APP_BACKGROUND }
                 ?: this.images?.find { it.type == APP }
             )?.url
-        val impressionTrackers: List<String>? =
-            this.trackers?.impression?.let { listOf(it) }
-        val clickTrackers: List<String>? = this.trackers?.click?.let { listOf(it) }
+        val impressionToken = this.trackers?.impression.orEmpty()
+        val clickToken = this.trackers?.click.orEmpty()
         val borderColor: String? = this.content?.borderColor
         val callToAction: CallToActionRetailMedia? =
             this.content?.callToAction?.toCallToActionRetailMedia()
         RetailMediaAd(
             brandImageUrl = brandImageUrl,
             bannerImageUrl = bannerImageUrl,
-            impressionTrackers = impressionTrackers,
-            clickTrackers = clickTrackers,
+            impressionTrackers = null,
+            clickTrackers = null,
             template = template,
             borderColor = borderColor,
             callToAction = callToAction,
             auctionId = auctionId,
+            adTrackingMetaData = mapAdTrackingMetaData(
+                adsTrackingMetaDataJson = adsTrackingMetaData,
+                impressionToken = impressionToken,
+                clickToken = clickToken,
+                auctionId = auctionId,
+            ),
         )
     }
 }
@@ -125,7 +131,7 @@ fun SearchAdsResponseJson.toDomainRetailMediaAdFormat(
     scoreLevels: List<ScoreLevel>,
 ): List<RetailMediaAdFormat> {
     return this.ads.mapNotNull { adsJson ->
-        val retailMediaAd = adsJson.toRetailMedia()
+        val retailMediaAd = adsJson.toRetailMedia(adsTrackingMetadata)
         when (retailMediaAd?.template) {
             DISPLAY -> {
                 mapToDisplay(retailMediaAd = retailMediaAd)
@@ -197,5 +203,28 @@ private fun S2SAdJson.mapToMarronniers(
         } else {
             Marronniers(retailMediaAd = retailMediaAd, products = products)
         }
+    }
+}
+
+internal fun mapAdTrackingMetaData(
+    adsTrackingMetaDataJson: AdsTrackingMetaDataJson,
+    impressionToken: String?,
+    clickToken: String?,
+    auctionId: String,
+): AdTrackingMetaData? {
+    val deviceHash = adsTrackingMetaDataJson.deviceHash
+    return if (impressionToken.isNullOrBlank() || clickToken.isNullOrBlank() ||
+        deviceHash.isNullOrBlank()
+    ) {
+        null
+    } else {
+        AdTrackingMetaData(
+            deviceHash = deviceHash,
+            retailerId = adsTrackingMetaDataJson.retailerId.orEmpty(),
+            referer = adsTrackingMetaDataJson.referer.orEmpty(),
+            impressionToken = impressionToken,
+            clickToken = clickToken,
+            auctionId = auctionId,
+        )
     }
 }

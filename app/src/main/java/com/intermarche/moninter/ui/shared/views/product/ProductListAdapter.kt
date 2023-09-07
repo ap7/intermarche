@@ -23,6 +23,7 @@ import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.FlashSale
 import com.intermarche.moninter.domain.product.details.FlashSaleType.PLUSIEURS_JOURS
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.LuckyCartBannerCompose
@@ -206,14 +207,14 @@ class ProductListAdapter(
                             FavouriteProductsViewModel.ProductRegularListener {
                             override fun onShoppingCartClick(
                                 model: CellProductModel,
-                                auctionId: String?,
+                                adTrackingMetaData: AdTrackingMetaData?,
                             ) {
                                 listener.invoke(CellProductActions.ADD_CART, model)
                             }
 
                             override fun onShoppingCartQuantityClick(
                                 model: CellProductModel,
-                                auctionId: String?,
+                                adTrackingMetaData: AdTrackingMetaData?,
                             ) {
                                 listener.invoke(CellProductActions.ADD_CART_QUANTITY, model)
                             }

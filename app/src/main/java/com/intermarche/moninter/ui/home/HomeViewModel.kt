@@ -56,6 +56,7 @@ import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
 import com.intermarche.moninter.domain.remoteconfig.TemplateHomeRow
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
 import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
@@ -217,7 +218,7 @@ class HomeViewModel(
 
     private val uiLifeCycleDisposable = CompositeDisposable()
     private val homeShopAnimationDisposable = CompositeDisposable()
-    val onAddToShoppingCart: MutableLiveData<Triple<CellProductModel, Boolean, String?>> =
+    val onAddToShoppingCart: MutableLiveData<Triple<CellProductModel, Boolean, AdTrackingMetaData?>> =
         MutableLiveData()
     val onShowProductDetails: MutableLiveData<Product> =
         MutableLiveData()
@@ -888,7 +889,6 @@ class HomeViewModel(
                                     placementID = adsPlacementProvider.resolvePlacementId(
                                         HomePlacement,
                                     ),
-                                    checkShopRedirection = HomePlacement.checkShopCta,
                                 ),
                                 storeStatus.store.id,
                             )
@@ -1090,12 +1090,18 @@ class HomeViewModel(
         quadriptiqueViewModel?.dispose()
     }
 
-    override fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {
-        onAddToShoppingCart.value = Triple(model, false, auctionId)
+    override fun onShoppingCartClick(
+        model: CellProductModel,
+        adTrackingMetaData: AdTrackingMetaData?,
+    ) {
+        onAddToShoppingCart.value = Triple(model, false, adTrackingMetaData)
     }
 
-    override fun onShoppingCartQuantityClick(model: CellProductModel, auctionId: String?) {
-        onAddToShoppingCart.value = Triple(model, true, auctionId)
+    override fun onShoppingCartQuantityClick(
+        model: CellProductModel,
+        adTrackingMetaData: AdTrackingMetaData?,
+    ) {
+        onAddToShoppingCart.value = Triple(model, true, adTrackingMetaData)
     }
 
     override fun onAddToShoppingListClick(product: Product) {
@@ -1133,12 +1139,10 @@ interface HomeItemViewModel : AutobindedViewModel {
     @Keep
     sealed class HomeItems(val position: Int) {
         companion object {
-            const val PROMO_SHOPS_POSITION = 0
             const val GALLERIES_POSITION = 1
             const val GAS_PRICES_POSITION = 2
         }
 
-        object PromoShops : HomeItems(PROMO_SHOPS_POSITION)
         object Gallerie : HomeItems(GALLERIES_POSITION)
         object GasPrices : HomeItems(GAS_PRICES_POSITION)
     }

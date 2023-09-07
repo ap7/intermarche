@@ -8,6 +8,7 @@ import com.intermarche.moninter.core.analytics.AddToCartFrom
 import com.intermarche.moninter.databinding.ProductShopActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.PROMO_SHOP_ID
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
@@ -66,13 +67,20 @@ class PromoShopActivity :
         handleBack()
     }
 
-    override fun showQuantityPicker(product: Product, offerId: String?, auctionId: String?) {
+    override fun showQuantityPicker(
+        product: Product,
+        offerId: String?,
+        adTrackingMetaData: AdTrackingMetaData?,
+    ) {
         QuantityPickerDialog.show(
-            this,
-            product,
-            viewModel.getShoppingCartItemQuantity(product = product, offerId = offerId),
+            activity = this,
+            product = product,
+            quantityIncrementCount = viewModel.getShoppingCartItemQuantity(
+                product = product,
+                offerId = offerId,
+            ),
             offerId = offerId,
-            auctionId = null,
+            adTrackingMetaData = adTrackingMetaData,
         )
     }
 
@@ -81,14 +89,15 @@ class PromoShopActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?,
+        adTrackingMetaData: AdTrackingMetaData?,
+        from: AddToCartFrom?,
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
         tagManager.tagAddToCart(
             product = product,
             newQuantity = 1,
             oldQuantity = 0,
-            auctionId = null,
+            adTrackingMetaData = adTrackingMetaData,
             from = AddToCartFrom.CLASSIC,
         )
     }

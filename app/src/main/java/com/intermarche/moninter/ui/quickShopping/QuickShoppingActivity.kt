@@ -5,8 +5,10 @@ import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.viewModels
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.analytics.AddToCartFrom
 import com.intermarche.moninter.databinding.QuickShoppingActivityBinding
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.addToShoppingCartList
@@ -73,9 +75,15 @@ class QuickShoppingActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?,
+        adTrackingMetaData: AdTrackingMetaData?,
+        from: AddToCartFrom?,
     ) {
-        viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
+        viewModel.updateItemQuantity(
+            product,
+            newQuantity,
+            oldQuantity,
+            offerId = offerId,
+        )
     }
 
     private val listenerQuickShopping: (actions: QuickShoppingActions) -> Unit = { action ->

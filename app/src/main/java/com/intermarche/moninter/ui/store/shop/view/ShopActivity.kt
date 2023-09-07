@@ -4,10 +4,12 @@ import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.viewModels
+import androidx.core.os.BundleCompat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.analytics.AddToCartFrom
 import com.intermarche.moninter.databinding.ProductShopActivityBinding
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
@@ -39,7 +41,7 @@ class ShopActivity :
     companion object {
         internal const val ARG_SHOP_ID = "x-shop_id"
         internal const val ARG_SHOP_IMAGE_URL = "x-image_url"
-        internal const val ARG_AUCTION_ID = "x-auction-id"
+        internal const val ARG_AD_TRACKING_META_DATA_KEY = "x-tracking-meta-data-key"
 
         fun createIntent(
             source: Context,
@@ -48,23 +50,29 @@ class ShopActivity :
             auctionId: String? = null,
         ) = source.intentFor<ShopActivity>().apply {
             putExtra(ARG_SHOP_ID, shopId)
-            putExtra(ARG_AUCTION_ID, auctionId)
+            putExtra(ARG_AD_TRACKING_META_DATA_KEY, auctionId)
             imageUrl?.let { putExtra(ARG_SHOP_IMAGE_URL, it) }
         }
     }
 
-    var auctionId: String? = null
+    private var adTrackingMetaData: AdTrackingMetaData? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         val shopId = intent.extras?.getString(ARG_SHOP_ID) ?: ""
         val shopImageUrl = intent.extras?.getString(ARG_SHOP_IMAGE_URL)
-        auctionId = intent.extras?.getString(ARG_AUCTION_ID) ?: ""
+        adTrackingMetaData = intent.extras?.let {
+            BundleCompat.getParcelable(
+                it,
+                ARG_AD_TRACKING_META_DATA_KEY,
+                AdTrackingMetaData::class.java,
+            )
+        }
         shopActivityDelegate.onCreate(
             shopId,
             shopImageUrl,
-            auctionId,
+            adTrackingMetaData,
             viewModel,
             bindings,
             supportFragmentManager,
@@ -89,13 +97,17 @@ class ShopActivity :
     }
 
     override fun onSupportNavigateUp() = finish().let { true }
-    override fun showQuantityPicker(product: Product, offerId: String?, auctionId: String?) {
+    override fun showQuantityPicker(
+        product: Product,
+        offerId: String?,
+        adTrackingMetaData: AdTrackingMetaData?,
+    ) {
         QuantityPickerDialog.show(
             this,
             product,
             viewModel.getShoppingCartItemQuantity(product = product, offerId = offerId),
             offerId = offerId,
-            auctionId = this@ShopActivity.auctionId,
+            adTrackingMetaData = this@ShopActivity.adTrackingMetaData,
         )
     }
 
@@ -104,14 +116,15 @@ class ShopActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?,
+        adTrackingMetaData: AdTrackingMetaData?,
+        from: AddToCartFrom?,
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
         tagManager.tagAddToCart(
             product = product,
             newQuantity = 1,
             oldQuantity = 0,
-            auctionId = this.auctionId,
+            adTrackingMetaData = adTrackingMetaData ?: this.adTrackingMetaData,
             from = AddToCartFrom.CLASSIC,
         )
     }

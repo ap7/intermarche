@@ -15,6 +15,7 @@ import com.intermarche.moninter.databinding.ActivityRecommendationBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.recommendation.RecommendationScope.PRODUCT
 import com.intermarche.moninter.domain.recommendation.RecommendationScope.PRODUCT_CART
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.addToShoppingCartList
@@ -175,13 +176,14 @@ class RecommendationActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?,
+        adTrackingMetaData: AdTrackingMetaData?,
+        from: AddToCartFrom?,
     ) {
         tagManager.tagAddToCart(
-            product,
+            product = product,
             newQuantity = newQuantity,
             oldQuantity = oldQuantity,
-            AddToCartFrom.RECOMMENDATION_UNAVAILABLE,
+            from = AddToCartFrom.RECOMMENDATION_UNAVAILABLE,
         )
         if (isReplaceScope) {
             viewModel.replaceItmProduct(
@@ -198,11 +200,18 @@ class RecommendationActivity :
         displayConfirmationSnackBar(this, shoppingListItem)
     }
 
-    override fun showQuantityPicker(product: Product, offerId: String?, auctionId: String?) {
+    override fun showQuantityPicker(
+        product: Product,
+        offerId: String?,
+        adTrackingMetaData: AdTrackingMetaData?,
+    ) {
         QuantityPickerDialog.show(
-            this,
-            product,
-            viewModel.getShoppingCartItemQuantity(product = product, offerId = offerId),
+            activity = this,
+            product = product,
+            quantityIncrementCount = viewModel.getShoppingCartItemQuantity(
+                product = product,
+                offerId = offerId,
+            ),
             offerId = offerId,
             isProductReplace = true,
         )

@@ -4,8 +4,10 @@ import android.app.Activity
 import android.os.Bundle
 import androidx.activity.viewModels
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.analytics.AddToCartFrom
 import com.intermarche.moninter.databinding.GenericActivityComposeBinding
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.addToShoppingCartList
@@ -49,7 +51,8 @@ class ScanHistoryActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?,
+        adTrackingMetaData: AdTrackingMetaData?,
+        from: AddToCartFrom?,
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
     }

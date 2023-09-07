@@ -6,7 +6,6 @@ import com.intermarche.moninter.data.retailmedia.s2s.network.toDomainQuadriptiqu
 import com.intermarche.moninter.data.retailmedia.s2s.network.toDomainRetailMediaAdFormat
 import com.intermarche.moninter.data.retailmedia.s2s.network.toSearchAdsRequestJson
 import com.intermarche.moninter.domain.UniqueIdGenerator
-import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.retailmedia.Quadriptique
 import com.intermarche.moninter.domain.retailmedia.RetailMediaAdFormat
@@ -53,20 +52,5 @@ class RetailMediaAdsRepositoryImpl(
                 scoreLevelsRepository.getScoreLevels().onErrorReturnItem(emptyList()).await()
             it.toDomainRetailMediaAdFormat(scoreLevels = scoreLevels)
         }
-    }
-
-    override suspend fun sendOrderTag(
-        isDebug: Boolean,
-        orderId: String,
-        orderAmount: Double,
-        items: List<Item>,
-    ): Result<Unit> {
-        // implementation will be added with  SHOP-4586
-        return Result.success(Unit)
-    }
-
-    override suspend fun sendUrlsTag(urls: List<String?>): Result<Unit> {
-        // implementation will be added with  SHOP-4586
-        return Result.success(Unit)
     }
 }

@@ -1,38 +1,30 @@
 package com.intermarche.moninter.data.network
 
 import com.intermarche.moninter.data.network.utils.GlobalNetworkErrorMapper
+import com.intermarche.moninter.tools.network.executeRetrofitNoBodyApiResponse
+import com.intermarche.moninter.tools.network.executeSafeRetrofitApiCall
+import com.intermarche.moninter.tools.network.executeSafeRetrofitApiResponse
 import com.intermarche.moninter.utils.recoverSuspendCatching
-import com.intermarche.moninter.utils.runSuspendCatching
-import retrofit2.HttpException
 import retrofit2.Response
 import kotlin.contracts.ExperimentalContracts
 
 @OptIn(ExperimentalContracts::class)
-suspend inline fun <T> executeSafeApiResponse(crossinline apiResponse: suspend () -> Response<T>): Result<T> = runSuspendCatching {
-    val response = apiResponse()
-    if (response.isSuccessful) {
-        response.body()!!
-    } else {
-        throw HttpException(response)
-    }
-}.recoverSuspendCatching {
-    throw GlobalNetworkErrorMapper.handleError(it)
-}
-
-@OptIn(ExperimentalContracts::class)
-suspend inline fun <T> executeSafeApiCall(crossinline apiCall: suspend () -> T): Result<T> =
-    runSuspendCatching {
-        apiCall()
-    }.recoverSuspendCatching {
+suspend inline fun <T> executeSafeApiResponse(
+    crossinline apiResponse: suspend () -> Response<T>,
+): Result<T> =
+    executeSafeRetrofitApiResponse(apiResponse).recoverSuspendCatching {
         throw GlobalNetworkErrorMapper.handleError(it)
     }
 
 @OptIn(ExperimentalContracts::class)
-suspend inline fun executeNoBodyApiResponse(crossinline apiResponse: suspend () -> Response<Unit>): Result<Unit> = runSuspendCatching {
-    val response = apiResponse()
-    if (!response.isSuccessful) {
-        throw HttpException(response)
+suspend inline fun <T> executeSafeApiCall(crossinline apiCall: suspend () -> T): Result<T> =
+    executeSafeRetrofitApiCall(apiCall).recoverSuspendCatching {
+        throw GlobalNetworkErrorMapper.handleError(it)
     }
-}.recoverSuspendCatching {
+
+@OptIn(ExperimentalContracts::class)
+suspend inline fun executeNoBodyApiResponse(
+    crossinline apiResponse: suspend () -> Response<Unit>,
+): Result<Unit> = executeRetrofitNoBodyApiResponse(apiResponse).recoverSuspendCatching {
     throw GlobalNetworkErrorMapper.handleError(it)
 }

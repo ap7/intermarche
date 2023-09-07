@@ -1,5 +1,7 @@
 package com.intermarche.moninter.core.analytics
 
+import androidx.annotation.Keep
+
 enum class GalleriesFromCalled(val tagValue: String) {
     HOME(GALLERY_FROM_HOME), RAYON(GALLERY_FROM_RAYON)
 }
@@ -39,6 +41,7 @@ enum class HomeSliderBlocType(val value: String) {
 }
 
 @Suppress("ClassNaming")
+@Keep
 enum class AddToCartFrom(val tagEcomEvent: String) {
     CLASSIC("ecom_add_to_cart"),
     HISTORIC("ecom_add_to_cart_from_order"),
@@ -58,4 +61,10 @@ enum class AddToCartFrom(val tagEcomEvent: String) {
 
 enum class BasketType(val value: String) {
     ITM("0"), MIXTE("1"), MKP("2")
+}
+
+@Keep
+enum class Direction(val label: String) {
+    LEFT("LEFT"),
+    RIGHT("RIGHT"),
 }

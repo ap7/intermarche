@@ -109,11 +109,11 @@ class LuckyCartRepositoryImpl(
     override suspend fun sendCart(
         userId: String,
         storeId: String,
-        carts: SynchronizedItems.FilledSynchronizedItems,
+        cart: SynchronizedItems.FilledSynchronizedItems,
     ): Result<Unit> = withContext(backgroundDispatcher) {
         executeNoBodyApiResponse {
             shopperEventsApi.sendCart(
-                carts.toLuckyCartEvent(
+                cart.toLuckyCartEvent(
                     siteKey = siteKey,
                     userId = userId,
                     storeId = storeId,

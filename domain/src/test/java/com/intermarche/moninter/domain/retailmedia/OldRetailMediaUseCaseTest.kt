@@ -3,6 +3,8 @@ package com.intermarche.moninter.domain.retailmedia
 import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.retailmedia.legacy.OldRetailMediaRepository
+import com.intermarche.moninter.domain.retailmedia.legacy.OldRetailMediaUseCase
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.utils.CoroutinesTestRule

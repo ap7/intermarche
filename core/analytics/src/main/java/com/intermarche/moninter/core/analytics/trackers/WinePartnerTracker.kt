@@ -1,6 +1,6 @@
 package com.intermarche.moninter.core.analytics.trackers
 
-import com.intermarche.moninter.core.analytics.pdm.OrderPurchaseTagInfos
+import com.intermarche.moninter.core.analytics.OrderPurchaseTagInfos
 
 interface WinePartnerTracker {
     fun trackWineProposalImpression()

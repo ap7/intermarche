@@ -2,11 +2,11 @@ package com.intermarche.moninter.core.analytics.trackers.pixie
 
 import android.annotation.SuppressLint
 import android.content.Context
-import androidx.annotation.Keep
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.google.gson.Gson
 import com.intermarche.moninter.core.analytics.BuildConfig
+import com.intermarche.moninter.core.analytics.Direction
 import com.intermarche.moninter.core.analytics.data.pixie.AddToCartPixie
 import com.intermarche.moninter.core.analytics.data.pixie.OrderPixieTag
 import com.intermarche.moninter.core.analytics.data.pixie.toProductOrderPixie
@@ -39,6 +39,7 @@ import timber.log.Timber
  * https://docs.xandr.com/bundle/mobile-sdk/page/universal-pixel-sdk-for-android.html
  */
 
+@Deprecated("This class is kept only for FF. will be removed with FF S2S cleaning.")
 class PixieTagManager(
     private val context: Context,
     private val onlinePreferences: OnlinePreferences,
@@ -57,12 +58,6 @@ class PixieTagManager(
         private const val USER_ACTION_KEY = "user_action"
         private const val AUCTION_ID_KEY = "auction_id"
         private const val USER_ACTION_TYPE_KEY = "user_action_type"
-    }
-
-    @Keep
-    enum class Direction(val label: String) {
-        LEFT("LEFT"),
-        RIGHT("RIGHT"),
     }
 
     private var isPixieInitialized = false

@@ -32,11 +32,13 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.drawable
+import com.intermarche.moninter.core.analytics.AddToCartFrom
 import com.intermarche.moninter.databinding.ScanBarcodeActivityBinding
 import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -279,7 +281,8 @@ class SearchBarCodeScannerActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?,
+        adTrackingMetaData: AdTrackingMetaData?,
+        from: AddToCartFrom?,
     ) {
         barCodeviewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
     }

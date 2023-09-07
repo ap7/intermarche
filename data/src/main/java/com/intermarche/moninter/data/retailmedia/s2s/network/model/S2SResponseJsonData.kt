@@ -9,6 +9,8 @@ import com.intermarche.moninter.domain.retailmedia.TemplateRetailMediaFormat
 data class SearchAdsResponseJson(
     @SerializedName("ads")
     val ads: List<S2SAdJson>,
+    @SerializedName("adsParam")
+    val adsTrackingMetadata: AdsTrackingMetaDataJson,
 )
 
 @Keep
@@ -84,4 +86,14 @@ data class CallToActionJson(
     val textColor: String?,
     @SerializedName("textHoverColor")
     val textHoverColor: String?,
+)
+
+@Keep
+data class AdsTrackingMetaDataJson(
+    @SerializedName("deviceId")
+    val deviceHash: String?,
+    @SerializedName("retailerId")
+    val retailerId: String?,
+    @SerializedName("referer")
+    val referer: String?,
 )

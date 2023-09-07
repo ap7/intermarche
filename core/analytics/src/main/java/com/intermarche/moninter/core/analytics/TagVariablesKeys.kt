@@ -152,3 +152,4 @@ const val INTERACTION_BUTTON_SEE_ALL_RESULT_SEARCH =
 const val PRODUCT_CATEGORY_ID = "dimension137"
 const val PRODUCT_LABELS_KEY = "dimension110"
 const val PRODUCT_CATEGORY_ID_KEY = "product_category_id"
+const val ADS_TRACKING_META_DATA_KEY = "adsTrackingMetaDataKey"

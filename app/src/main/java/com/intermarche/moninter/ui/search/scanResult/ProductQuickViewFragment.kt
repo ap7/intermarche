@@ -338,9 +338,9 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                 (activity as? BaseActivity)?.let { context ->
                     params?.let {
                         tagManager.tagAddToCart(
-                            it.product,
-                            1,
-                            0,
+                            product = it.product,
+                            newQuantity = 1,
+                            oldQuantity = 0,
                             from = SHOPPING_LIST,
                             isInDetails = true,
                             productNutrition = it.productNutrition,

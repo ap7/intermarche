@@ -46,3 +46,22 @@ data class OrderTag(
     val orderCoupon: String?,
     val shoppingCartItems: List<ShoppingCart.Item> = emptyList(),
 )
+
+data class OrderPurchaseTagInfos(
+    val orderId: String? = null,
+    val orderTotalValue: Double?,
+    val orderPreparationFee: Double?,
+    val orderDeliveryValue: Double?,
+    val orderDeliveryExtraCost: Double,
+    val orderDiscountCodeValue: Double,
+    val orderCouponValue: Double?,
+    val orderRefundValue: Double?,
+    val orderPaymentOption: String,
+    val orderSlotTime: String?,
+    val orderServiceType: String?,
+    val orderProductQuantity: Int,
+    val orderItemQuantity: Int,
+    val pickedDeliveryPartner: String? = null,
+    val shoppingCartItems: List<ShoppingCart.Item> = emptyList(),
+    val hasEarnedStickers: Boolean = false,
+)

@@ -10,6 +10,7 @@ import com.intermarche.moninter.core.analytics.RetailMediaFromCalled
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.SimplifiedProductCategory
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.domain.retailmedia.DiptyqueV2
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
 import com.intermarche.moninter.domain.retailmedia.Marronniers
@@ -103,18 +104,21 @@ class ProductFamilyFragment :
 
             override fun onShoppingCartClick(
                 model: CellProductModel,
-                auctionId: String?,
+                adTrackingMetaData: AdTrackingMetaData?,
             ) {
-                (this@ProductFamilyFragment).onShoppingCartClick(model, auctionId)
+                (this@ProductFamilyFragment).onShoppingCartClick(
+                    model = model,
+                    adTrackingMetaData = adTrackingMetaData,
+                )
             }
 
             override fun onShoppingCartQuantityClick(
                 model: CellProductModel,
-                auctionId: String?,
+                adTrackingMetaData: AdTrackingMetaData?,
             ) {
                 this@ProductFamilyFragment.onShoppingCartQuantityClick(
                     model,
-                    auctionId,
+                    adTrackingMetaData,
                 )
             }
 
@@ -266,18 +270,18 @@ class ProductFamilyFragment :
 
             override fun onShoppingCartClick(
                 model: CellProductModel,
-                auctionId: String?,
+                adTrackingMetaData: AdTrackingMetaData?,
             ) {
-                (this@ProductFamilyFragment).onShoppingCartClick(model, auctionId)
+                (this@ProductFamilyFragment).onShoppingCartClick(model, adTrackingMetaData)
             }
 
             override fun onShoppingCartQuantityClick(
                 model: CellProductModel,
-                auctionId: String?,
+                adTrackingMetaData: AdTrackingMetaData?,
             ) {
                 this@ProductFamilyFragment.onShoppingCartQuantityClick(
-                    model,
-                    auctionId,
+                    model = model,
+                    adTrackingMetaData = adTrackingMetaData,
                 )
             }
 
@@ -386,5 +390,5 @@ class ProductFamilyFragment :
         viewModel.setCategory(family.id, universeId, autoSelectedFilterIds)
     }
 
-    override val recommendationScreenTag: RecommendationScreenTag? = RecommendationScreenTag.RAYON
+    override val recommendationScreenTag: RecommendationScreenTag = RecommendationScreenTag.RAYON
 }

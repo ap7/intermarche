@@ -1,8 +1,7 @@
 package com.intermarche.moninter.domain.retailmedia
 
-import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.retailmedia.legacy.OldRetailMediaUseCase
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
 
@@ -42,45 +41,6 @@ class RetailMediaGatewayUseCases(
                 newUsesCase.fetchAds(retailMediaRequest = retailMediaRequest)
             } else {
                 oldUseCase.fetchAds(retailMediaRequest = retailMediaRequest)
-            }
-        }
-    }
-
-    override fun sendOrderTag(
-        isDebug: Boolean,
-        orderId: String,
-        orderAmount: Double,
-        items: List<Item>,
-    ): Completable {
-        return Single.fromCallable {
-            FeatureFlippingConfig.isS2sRetailMediaEnabled()
-        }.flatMapCompletable { isServerToServerActivated ->
-            if (isServerToServerActivated) {
-                newUsesCase.sendOrderTag(
-                    isDebug = isDebug,
-                    orderId = orderId,
-                    orderAmount = orderAmount,
-                    items = items,
-                )
-            } else {
-                oldUseCase.sendOrderTag(
-                    isDebug = isDebug,
-                    orderId = orderId,
-                    orderAmount = orderAmount,
-                    items = items,
-                )
-            }
-        }
-    }
-
-    override fun sendUrlsTag(urls: List<String?>): Completable {
-        return Single.fromCallable {
-            FeatureFlippingConfig.isS2sRetailMediaEnabled()
-        }.flatMapCompletable { isServerToServerActivated ->
-            if (isServerToServerActivated) {
-                newUsesCase.sendUrlsTag(urls)
-            } else {
-                oldUseCase.sendUrlsTag(urls)
             }
         }
     }

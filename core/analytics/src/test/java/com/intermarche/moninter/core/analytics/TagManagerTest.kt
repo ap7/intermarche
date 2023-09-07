@@ -90,8 +90,7 @@ class TagManagerTest {
             fireBaseTagManager = mock(),
             userProfile = userProfile,
             tagContext = mock(),
-            retailMediaUseCase = mock(),
-            pixieTagManager = mock(),
+            adsRetailMediaTracker = mock(),
             winePartnerTracker = mock(),
             pdmParser = mock(),
         )

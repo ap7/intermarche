@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.getIdProduct
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
@@ -71,15 +72,21 @@ abstract class BaseProductInteractionViewModel(
     val onTrackingProductReady: MutableLiveData<String> = MutableLiveData()
     val onRecommendationClicked: MutableLiveData<Product> = MutableLiveData()
 
-    override fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {
+    override fun onShoppingCartClick(
+        model: CellProductModel,
+        adTrackingMetaData: AdTrackingMetaData?,
+    ) {
         onAddToCart.value = AddToCartParams(model.product, null, null)
     }
 
-    override fun onShoppingCartQuantityClick(model: CellProductModel, auctionId: String?) {
+    override fun onShoppingCartQuantityClick(
+        model: CellProductModel,
+        adTrackingMetaData: AdTrackingMetaData?,
+    ) {
         onOpenQuantityPicker.value = QuantityUpdateParams(
-            model.product,
-            getShoppingCartItemQuantity(model.product) ?: 0,
-            null,
+            product = model.product,
+            quantityIncrementCount = getShoppingCartItemQuantity(model.product) ?: 0,
+            offerId = null,
         )
     }
 

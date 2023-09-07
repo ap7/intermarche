@@ -10,6 +10,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.analytics.AddToCartFrom
 import com.intermarche.moninter.databinding.FavouriteProductsActivityBinding
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
@@ -112,7 +113,8 @@ class FavouriteProductsActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?,
+        adTrackingMetaData: AdTrackingMetaData?,
+        from: AddToCartFrom?,
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
         tagManager.tagAddToCart(product, newQuantity, oldQuantity)
@@ -185,7 +187,10 @@ class FavouriteProductsActivity :
             // do nothing.
         }
 
-        override fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {
+        override fun onShoppingCartClick(
+            model: CellProductModel,
+            adTrackingMetaData: AdTrackingMetaData?,
+        ) {
             dialog = addToShoppingCart(
                 model.product,
                 tagManager = tagManager,
@@ -199,7 +204,10 @@ class FavouriteProductsActivity :
             )
         }
 
-        override fun onShoppingCartQuantityClick(model: CellProductModel, auctionId: String?) {
+        override fun onShoppingCartQuantityClick(
+            model: CellProductModel,
+            adTrackingMetaData: AdTrackingMetaData?,
+        ) {
             showQuantityPicker(model.product)
         }
 

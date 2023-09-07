@@ -18,6 +18,7 @@ class UrlEnvConfig private constructor(
     val baseAuthorizationDomain: String = "intermarche.pt",
     val itmConnectWithSocialLoginBaseUrl: String,
     val courbeIsoCoordinatesUrl: String = STUB_URL,
+    val retailMediaAdsServerUrl: String = STUB_URL,
 ) {
 
     companion object {

@@ -10,8 +10,10 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.gson.Gson
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
+import com.intermarche.moninter.core.analytics.AddToCartFrom
 import com.intermarche.moninter.databinding.FlutterProspectusActivityBinding
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
 import com.intermarche.moninter.flutter.FlutterConfig.ADD_TO_CART_METHOD
 import com.intermarche.moninter.flutter.FlutterConfig.ADD_TO_SHOPPING_LIST
@@ -368,7 +370,8 @@ class FlutterProspectusActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?,
+        adTrackingMetaData: AdTrackingMetaData?,
+        from: AddToCartFrom?,
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
     }

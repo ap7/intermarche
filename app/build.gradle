@@ -287,6 +287,8 @@ dependencies {
     implementation(project(':tools:debugger'))
     implementation(project(':design-system'))
     implementation(project(':core:analytics'))
+    implementation(project(':tools:analytics:relevanc'))
+
     implementation platform("com.google.firebase:firebase-bom:$firebase_bom")
     implementation 'com.google.firebase:firebase-database'
     // Partners

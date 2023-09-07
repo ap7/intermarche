@@ -17,6 +17,7 @@ import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -161,18 +162,22 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
                         ),
                     )
                 }
+
                 CellProductActions.SHOPPING_LIST -> {
                     (activity as? BaseActivity)?.addToShoppingCartList(
                         product = cellProductModel.product,
                     )
                 }
+
                 CellProductActions.ADD_CART -> {
                     onShoppingCartClick(cellProductModel, null)
                 }
+
                 CellProductActions.ADD_CART_QUANTITY -> onShoppingCartQuantityClick(
                     cellProductModel,
                     null,
                 )
+
                 CellProductActions.ALTERNATIVES -> onRecommendationClick(
                     cellProductModel.product,
                 )
@@ -308,7 +313,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
         productListViewManager.onError(getString(error.toCommonErrorStringRes()))
     }
 
-    fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {
+    fun onShoppingCartClick(model: CellProductModel, adTrackingMetaData: AdTrackingMetaData?) {
         dialog = activity?.addToShoppingCart(
             model.product,
             tagManager = tagManager,
@@ -322,12 +327,19 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
             isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
                 model.product,
             ),
-            auctionId = auctionId,
+            adTrackingMetaData = adTrackingMetaData,
         )
     }
 
-    fun onShoppingCartQuantityClick(model: CellProductModel, auctionId: String?) {
-        delegate?.showQuantityPicker(model.product, model.offerId, auctionId = auctionId)
+    fun onShoppingCartQuantityClick(
+        model: CellProductModel,
+        adTrackingMetaData: AdTrackingMetaData?,
+    ) {
+        delegate?.showQuantityPicker(
+            product = model.product,
+            offerId = model.offerId,
+            adTrackingMetaData = adTrackingMetaData,
+        )
     }
 
     override fun onFlashSaleFinished(productId: String) {
@@ -367,6 +379,10 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
     /* ***************** */
 
     interface Delegate {
-        fun showQuantityPicker(product: Product, offerId: String?, auctionId: String?)
+        fun showQuantityPicker(
+            product: Product,
+            offerId: String?,
+            adTrackingMetaData: AdTrackingMetaData?,
+        )
     }
 }

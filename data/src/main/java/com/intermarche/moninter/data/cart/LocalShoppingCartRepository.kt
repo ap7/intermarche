@@ -176,9 +176,9 @@ class LocalShoppingCartRepository(
                                             product.marketPlace?.seller?.id?.let { sellerId ->
                                                 product.itemId?.let { itemId ->
                                                     cart.putElement(
-                                                        sellerId,
-                                                        itemId,
-                                                        Item(
+                                                        key1 = sellerId,
+                                                        key2 = itemId,
+                                                        element = Item(
                                                             product = productConverter.fromJson(
                                                                 event.productJson,
                                                             ),
@@ -187,10 +187,7 @@ class LocalShoppingCartRepository(
                                                             acceptsSubstitution = false,
                                                             isSynced = true,
                                                             price = event.amount
-                                                                ?: (
-                                                                    it.price
-                                                                        ?: 0.0
-                                                                    ) * event.quantityDiff,
+                                                                ?: ((it.price) * event.quantityDiff),
                                                             comment = "",
                                                             seller = CartSeller(
                                                                 sellerId,
@@ -229,6 +226,7 @@ class LocalShoppingCartRepository(
                                     }
                                     snapshotItems.add(event.toItem(product.marketPlace))
                                 }
+
                                 QUANTITY -> {
                                     if (event.catalog == PDV) {
                                         val existing = cart[ITM_SELLER_ID]?.get(event.itemId)
@@ -281,6 +279,7 @@ class LocalShoppingCartRepository(
                                         }
                                     }
                                 }
+
                                 SUBSTITUTION -> {
                                     cart[ITM_SELLER_ID]?.get(event.itemId)?.let { existing ->
                                         event.itemId?.let { itemId ->
@@ -297,6 +296,7 @@ class LocalShoppingCartRepository(
                                         }
                                     }
                                 }
+
                                 COMMENT -> {
                                     cart[ITM_SELLER_ID]?.get(event.itemId)?.let {
                                         event.itemId?.let { itemId ->
@@ -645,8 +645,10 @@ class LocalShoppingCartRepository(
                         )
                     }
                 }
+
             ITM -> cart[ITM_SELLER_ID]?.values?.filter { it.quantityIncrementCount != 0 }
                 ?.toCollection(collection)
+
             ALL -> getAllCartItems().values.map { itemsPerSeller ->
                 collection.addAll(
                     itemsPerSeller.filter { it.quantityIncrementCount != 0 },
@@ -801,6 +803,7 @@ class LocalShoppingCartRepository(
                 null,
                 false,
             )
+
             is FilledSynchronizedItems -> {
                 synchronizedItems.conflict?.exceededQuantities?.let(::saveExceededQuantities)
 

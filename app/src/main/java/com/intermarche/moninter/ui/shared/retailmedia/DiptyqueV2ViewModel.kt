@@ -3,11 +3,9 @@ package com.intermarche.moninter.ui.shared.retailmedia
 import androidx.viewpager2.widget.ViewPager2
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.analytics.Direction
 import com.intermarche.moninter.core.analytics.RetailMediaFromCalled
 import com.intermarche.moninter.core.analytics.TagManager
-import com.intermarche.moninter.core.analytics.trackers.pixie.PixieTagManager.Direction
-import com.intermarche.moninter.core.analytics.trackers.pixie.PixieTagManager.Direction.LEFT
-import com.intermarche.moninter.core.analytics.trackers.pixie.PixieTagManager.Direction.RIGHT
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.retailmedia.DiptyqueV2
@@ -53,8 +51,8 @@ class DiptyqueV2ViewModel(
             diptyqueV2.retailMediaAd.auctionId.takeUnless { it.isNullOrBlank() }?.let { auctionId ->
                 val scrollDirection: Direction? = when {
                     currentPagePosition == position -> null
-                    currentPagePosition < position -> RIGHT
-                    else -> LEFT
+                    currentPagePosition < position -> Direction.RIGHT
+                    else -> Direction.LEFT
                 }
                 scrollDirection?.let {
                     sendUserSlideInteraction(it)

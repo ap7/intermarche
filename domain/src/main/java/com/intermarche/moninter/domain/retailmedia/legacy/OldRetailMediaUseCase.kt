@@ -1,10 +1,20 @@
-package com.intermarche.moninter.domain.retailmedia
+package com.intermarche.moninter.domain.retailmedia.legacy
 
 import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.retailmedia.DiptyqueV2
+import com.intermarche.moninter.domain.retailmedia.DisplayFormat
+import com.intermarche.moninter.domain.retailmedia.Marronniers
+import com.intermarche.moninter.domain.retailmedia.Quadriptique
+import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
+import com.intermarche.moninter.domain.retailmedia.RetailMediaAdFormat
+import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
+import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
+import com.intermarche.moninter.domain.retailmedia.TemplateRetailMediaFormat.DIPTYQUEV2
+import com.intermarche.moninter.domain.retailmedia.TemplateRetailMediaFormat.DISPLAY
 import com.intermarche.moninter.domain.retailmedia.TemplateRetailMediaFormat.MARRONNIERS
 import com.intermarche.moninter.domain.retailmedia.TemplateRetailMediaFormat.QUADRIPTIQUE
 import com.intermarche.moninter.domain.store.shop.ShopRepository
@@ -25,6 +35,7 @@ import timber.log.Timber
  * Old uses case witch use retail media service and retrieve product by ean.
  * This is the old implementation used before 9.7.0.
  */
+@Deprecated("Only used for FF, will be deleted with S2S FF")
 class OldRetailMediaUseCase(
     private val repository: OldRetailMediaRepository,
     private val productSearchRepository: ProductSearchRepository,
@@ -32,7 +43,7 @@ class OldRetailMediaUseCase(
     private val shopRepository: ShopRepository,
     private val uniqueIdGenerator: UniqueIdGenerator,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
-) : RetailMediaUseCase {
+) : RetailMediaUseCase, LegacyRetailMediaAdsPartnerTracker {
     companion object {
         internal const val MIN_PRODUCT_AVAILABLE_IN_SHOP = 3
         internal const val MAX_NUMBER_OF_PRODUCTS_IN_DIPTYQUE_V_2 = 6
@@ -122,7 +133,7 @@ class OldRetailMediaUseCase(
             Observable.fromIterable(it)
         }.flatMap { retailMediaAd ->
             when (retailMediaAd.template) {
-                TemplateRetailMediaFormat.DIPTYQUEV2 -> {
+                DIPTYQUEV2 -> {
                     if (retailMediaAd.brandImageUrl == null) {
                         Observable.just(empty())
                     } else {
@@ -146,7 +157,7 @@ class OldRetailMediaUseCase(
                     }
                 }
 
-                TemplateRetailMediaFormat.DISPLAY -> {
+                DISPLAY -> {
                     return@flatMap Observable.just(
                         if (retailMediaAd.bannerImageUrl == null ||
                             retailMediaAd.callToAction == null

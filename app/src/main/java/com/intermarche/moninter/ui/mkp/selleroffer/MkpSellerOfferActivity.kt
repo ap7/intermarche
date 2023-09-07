@@ -10,9 +10,11 @@ import androidx.fragment.app.commit
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.analytics.AddToCartFrom
 import com.intermarche.moninter.databinding.SellerOfferActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Seller
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.State.Error
@@ -134,28 +136,41 @@ class MkpSellerOfferActivity :
         return true
     }
 
-/* ***************** */
-/*  Quantity Picker  */
-/* ***************** */
+    /* ***************** */
+    /*  Quantity Picker  */
+    /* ***************** */
 
     override fun onQuantityItemPicked(
         product: Product,
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?,
+        adTrackingMetaData: AdTrackingMetaData?,
+        from: AddToCartFrom?,
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
-        tagManager.tagAddToCart(product, newQuantity, oldQuantity, auctionId = auctionId)
+        tagManager.tagAddToCart(
+            product = product,
+            newQuantity = newQuantity,
+            oldQuantity = oldQuantity,
+            adTrackingMetaData = adTrackingMetaData,
+        )
     }
 
-    override fun showQuantityPicker(product: Product, offerId: String?, auctionId: String?) {
+    override fun showQuantityPicker(
+        product: Product,
+        offerId: String?,
+        adTrackingMetaData: AdTrackingMetaData?,
+    ) {
         QuantityPickerDialog.show(
-            this,
-            product,
-            viewModel.getShoppingCartItemQuantity(product, offerId = offerId),
+            activity = this,
+            product = product,
+            quantityIncrementCount = viewModel.getShoppingCartItemQuantity(
+                product,
+                offerId = offerId,
+            ),
             offerId = offerId,
-            auctionId = auctionId,
+            adTrackingMetaData = adTrackingMetaData,
         )
     }
 

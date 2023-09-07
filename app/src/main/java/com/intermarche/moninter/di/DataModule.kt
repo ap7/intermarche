@@ -21,6 +21,9 @@ import com.intermarche.moninter.core.analytics.trackers.batch.BatchTagManager
 import com.intermarche.moninter.core.analytics.trackers.contentsquare.ContentSquareTagManager
 import com.intermarche.moninter.core.analytics.trackers.google.FireBaseTagManager
 import com.intermarche.moninter.core.analytics.trackers.pixie.PixieTagManager
+import com.intermarche.moninter.core.analytics.trackers.retailmedia.AdsRetailMediaTracker
+import com.intermarche.moninter.core.analytics.trackers.retailmedia.RetailMediaTrackerGateway
+import com.intermarche.moninter.core.analytics.trackers.retailmedia.legacy.OldRetailMediaTracker
 import com.intermarche.moninter.data.AppLifecycleRouter
 import com.intermarche.moninter.data.DataProductCategoryRepository
 import com.intermarche.moninter.data.ItmUserSession
@@ -226,8 +229,8 @@ import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
 import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.RemoteOnboardingTemplatesRepo
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.RemoteOrderStatusRepository
-import com.intermarche.moninter.domain.retailmedia.OldRetailMediaRepository
-import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
+import com.intermarche.moninter.domain.retailmedia.legacy.OldRetailMediaRepository
+import com.intermarche.moninter.domain.retailmedia.legacy.OldRetailMediaUseCase
 import com.intermarche.moninter.domain.retailmedia.s2s.RetailMediaAdsRepository
 import com.intermarche.moninter.domain.sav.ContactFormTheme
 import com.intermarche.moninter.domain.sav.SavRepository
@@ -266,6 +269,8 @@ import com.intermarche.moninter.domain.wording.WordingCache
 import com.intermarche.moninter.domain.wording.WordingRepository
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingRepository
+import com.intermarche.moninter.tools.analytics.relevanc.RevelancAdsRetailMediaTracker
+import com.intermarche.moninter.tools.analytics.relevanc.TrackingRetailMediaAdsApi
 import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.auth.NetworkSyncAccountService
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
@@ -875,7 +880,9 @@ class DataModule {
     }
 
     @Provides
-    fun provideAccountIdentityRepository(accountIdentityApi: AccountIdentityApi): AccountIdentityRepository {
+    fun provideAccountIdentityRepository(
+        accountIdentityApi: AccountIdentityApi,
+    ): AccountIdentityRepository {
         return AccountIdentityRepositoryImpl(accountIdentityApi)
     }
 
@@ -944,11 +951,21 @@ class DataModule {
         fireBaseTagManager: FireBaseTagManager,
         tagContext: TagContext,
         userProfile: UserProfile,
-        retailMediaUseCase: RetailMediaUseCase,
+        adsRetailMediaTracker: AdsRetailMediaTracker,
+        oldRetailMediaUseCase: OldRetailMediaUseCase,
         pixieTagManager: PixieTagManager,
         winePartnerTracker: WinePartnerTracker,
         pdmParser: PDMParser,
     ): TagManager {
+        val oldRetailMediaTracker = OldRetailMediaTracker(
+            legacyRetailMediaAdsPartnerTracker = oldRetailMediaUseCase,
+            pixieTagManager = pixieTagManager,
+        )
+        val adsTracker = RetailMediaTrackerGateway(
+            oldRetailMediaTracker = oldRetailMediaTracker,
+            s2sAdsRetailMediaTracker = adsRetailMediaTracker,
+        )
+
         return TagManager(
             tagLooper = tagLooper,
             batchTagManager = batchTagManager,
@@ -957,8 +974,7 @@ class DataModule {
             fireBaseTagManager = fireBaseTagManager,
             userProfile = userProfile,
             tagContext = tagContext,
-            retailMediaUseCase = retailMediaUseCase,
-            pixieTagManager = pixieTagManager,
+            adsRetailMediaTracker = adsTracker,
             winePartnerTracker = winePartnerTracker,
             pdmParser = pdmParser,
         )
@@ -972,7 +988,9 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideUserLastSearchQueriesRepository(userQueryDao: UserQueryDao): UserLastSearchQueriesRepository {
+    fun provideUserLastSearchQueriesRepository(
+        userQueryDao: UserQueryDao,
+    ): UserLastSearchQueriesRepository {
         return LocalUserQueryRepository(userQueryDao)
     }
 
@@ -1060,7 +1078,9 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideFeatureFlippgingRepository(remoteConfigContract: RemoteConfigContract): FeatureFlippingRepository =
+    fun provideFeatureFlippgingRepository(
+        remoteConfigContract: RemoteConfigContract,
+    ): FeatureFlippingRepository =
         FeatureFlippingRepositoryImp(remoteConfigContract)
 
     @Provides
@@ -1096,7 +1116,9 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideSuggestionsRemoteRepository(remoteConfigContract: RemoteConfigContract): SuggestionsConfigRepository {
+    fun provideSuggestionsRemoteRepository(
+        remoteConfigContract: RemoteConfigContract,
+    ): SuggestionsConfigRepository {
         return SuggestionsConfigRepositoryImpl(remoteConfigContract)
     }
 
@@ -1130,7 +1152,9 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideDynamicUiRepository(remoteConfigContract: RemoteConfigContract): DynamicUiRepository {
+    fun provideDynamicUiRepository(
+        remoteConfigContract: RemoteConfigContract,
+    ): DynamicUiRepository {
         return DynamicUiRepositoryImp(remoteConfigContract)
     }
 
@@ -1163,7 +1187,9 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideRemoteActionsRepository(remoteConfigContract: RemoteConfigContract): RemoteActionsRepository {
+    fun provideRemoteActionsRepository(
+        remoteConfigContract: RemoteConfigContract,
+    ): RemoteActionsRepository {
         return RemoteActionsRepositoryImp(remoteConfigContract)
     }
 
@@ -1201,7 +1227,9 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideRemoteOrderStatusRepository(remoteConfigContract: RemoteConfigContract): RemoteOrderStatusRepository {
+    fun provideRemoteOrderStatusRepository(
+        remoteConfigContract: RemoteConfigContract,
+    ): RemoteOrderStatusRepository {
         return RemoteOrderStatusRepositoryImpl(remoteConfigContract)
     }
 
@@ -1227,13 +1255,17 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideOnboardingTemplatesRepo(remoteConfigContract: RemoteConfigContract): RemoteOnboardingTemplatesRepo {
+    fun provideOnboardingTemplatesRepo(
+        remoteConfigContract: RemoteConfigContract,
+    ): RemoteOnboardingTemplatesRepo {
         return RemoteOnboardingTemplatesImpl(remoteConfigContract)
     }
 
     @Provides
     @Singleton
-    fun provideRemoteParamsRepository(remoteConfigContract: RemoteConfigContract): RemoteParamsRepository {
+    fun provideRemoteParamsRepository(
+        remoteConfigContract: RemoteConfigContract,
+    ): RemoteParamsRepository {
         return RemoteParamsRepositoryImp(remoteConfigContract)
     }
 
@@ -1420,5 +1452,13 @@ class DataModule {
     @Singleton
     fun provideDmpRepository(dmpApi: DmpApi): DmpRepository {
         return DmpRepositoryImp(dmpApi)
+    }
+
+    @Provides
+    fun provideAdsRetailMediaTracker(
+        api: TrackingRetailMediaAdsApi,
+        exceptionReporter: ExceptionReporter,
+    ): AdsRetailMediaTracker {
+        return RevelancAdsRetailMediaTracker(api = api, exceptionReporter = exceptionReporter)
     }
 }

@@ -41,10 +41,10 @@ internal fun Iterable<ProductCategoryJson>.toEntities(
     parentId: Int? = null,
     destination: MutableList<ProductCategoryEntity> = mutableListOf(),
 ): List<ProductCategoryEntity> =
-    destination.also { destination ->
+    destination.also { destinationList ->
         var order = 0
         forEach {
-            destination.add(it.toEntity(order++, parentId))
-            it.categories?.toEntities(it.categoryId, destination)
+            destinationList.add(it.toEntity(order++, parentId))
+            it.categories?.toEntities(it.categoryId, destinationList)
         }
     }

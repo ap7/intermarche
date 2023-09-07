@@ -22,6 +22,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.batch.android.Batch
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.analytics.AddToCartFrom
 import com.intermarche.moninter.core.analytics.AddToCartFrom.CONSUMER_PROMOTION_PRODUCT
 import com.intermarche.moninter.core.analytics.ConsumerLoyaltyCardType
 import com.intermarche.moninter.core.analytics.ConsumerPromotionType
@@ -39,6 +40,7 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.domain.store.user.StorePresent
@@ -136,13 +138,14 @@ class HomeActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?,
+        adTrackingMetaData: AdTrackingMetaData?,
+        from: AddToCartFrom?,
     ) {
         tagManager.tagAddToCart(
-            product,
+            product = product,
             newQuantity = newQuantity,
             oldQuantity = oldQuantity,
-            auctionId = auctionId,
+            from = from ?: AddToCartFrom.CLASSIC,
         )
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
     }
@@ -460,8 +463,9 @@ class HomeActivity :
                     retryFetch = {
                         viewModel.retryFetchHomeShopProductList()
                     },
-                    listenerCellProduct = { action: CellProductActions,
-                                            cell: CellProductModel,
+                    listenerCellProduct = {
+                            action: CellProductActions,
+                            cell: CellProductModel,
                         ->
                         when (action) {
                             CellProductActions.PRODUCT -> {
@@ -734,14 +738,18 @@ class HomeActivity :
         displayConfirmationSnackBar(this, shoppingListItem)
     }
 
-    private fun addToShoppingCart(product: Product, isInCart: Boolean, auctionId: String?) {
+    private fun addToShoppingCart(
+        product: Product,
+        isInCart: Boolean,
+        adTrackingMetaData: AdTrackingMetaData? = null,
+    ) {
         if (isInCart) {
             QuantityPickerDialog.show(
                 this@HomeActivity,
                 product,
                 viewModel.shoppingCart[product.getIdProduct()]?.quantityIncrementCount,
                 offerId = null,
-                auctionId = auctionId,
+                adTrackingMetaData = adTrackingMetaData,
             )
         } else {
             addToShoppingCart(
@@ -753,7 +761,7 @@ class HomeActivity :
                 isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
                     product,
                 ),
-                auctionId = auctionId,
+                adTrackingMetaData = adTrackingMetaData,
             )?.show()
         }
     }

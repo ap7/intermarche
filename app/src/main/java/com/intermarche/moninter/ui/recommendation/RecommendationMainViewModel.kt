@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.recommendation.RecommendationMainViewModel.SingleEvent.AddToShoppingList
@@ -36,13 +37,13 @@ class RecommendationMainViewModelFactoryBuilder(
         return object : ViewModelProvider.Factory {
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 return RecommendationMainViewModel(
-                    product,
-                    shoppingCart,
-                    userSession,
-                    tagContext,
-                    androidResources,
-                    isReplaceScope,
-                    quantityUpdateUseCase,
+                    product = product,
+                    shoppingCart = shoppingCart,
+                    userSession = userSession,
+                    tagContext = tagContext,
+                    androidResources = androidResources,
+                    isReplaceScope = isReplaceScope,
+                    quantityUpdateUseCase = quantityUpdateUseCase,
                 ) as T
             }
         }
@@ -80,12 +81,15 @@ class RecommendationMainViewModel(
             ),
             resources = androidResources,
             listener = object : FavouriteProductsViewModel.ProductRegularListener {
-                override fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {
+                override fun onShoppingCartClick(
+                    model: CellProductModel,
+                    adTrackingMetaData: AdTrackingMetaData?,
+                ) {
                 }
 
                 override fun onShoppingCartQuantityClick(
                     model: CellProductModel,
-                    auctionId: String?,
+                    adTrackingMetaData: AdTrackingMetaData?,
                 ) {
                 }
 

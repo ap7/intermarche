@@ -1,9 +1,7 @@
 package com.intermarche.moninter.domain.retailmedia
 
-import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.retailmedia.s2s.RetailMediaAdsRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import io.reactivex.Completable
 import io.reactivex.Observable
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -38,19 +36,4 @@ class EmbeddedRetailMediaUsesCase(
                     .getOrThrow()
             }
         }.flattenAsObservable { it }
-
-    override fun sendOrderTag(
-        isDebug: Boolean,
-        orderId: String,
-        orderAmount: Double,
-        items: List<Item>,
-    ): Completable {
-        // Will be added with SHOP-4586
-        return Completable.complete()
-    }
-
-    override fun sendUrlsTag(urls: List<String?>): Completable {
-        // Will be added with SHOP-4586
-        return Completable.complete()
-    }
 }

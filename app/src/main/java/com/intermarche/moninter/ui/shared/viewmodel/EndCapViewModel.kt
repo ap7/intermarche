@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
@@ -51,7 +52,7 @@ class EndCapViewModel(
         object : FavouriteProductsViewModel.ProductRegularListener {
             override fun onShoppingCartClick(
                 model: CellProductModel,
-                auctionId: String?,
+                adTrackingMetaData: AdTrackingMetaData?,
             ) {
                 productListener?.onShoppingCartClick(model, null)
                 tagManager.tagAddToCart(
@@ -64,9 +65,12 @@ class EndCapViewModel(
 
             override fun onShoppingCartQuantityClick(
                 model: CellProductModel,
-                auctionId: String?,
+                adTrackingMetaData: AdTrackingMetaData?,
             ) {
-                productListener?.onShoppingCartQuantityClick(model, null)
+                productListener?.onShoppingCartQuantityClick(
+                    model = model,
+                    adTrackingMetaData = adTrackingMetaData,
+                )
             }
 
             override fun onAddToShoppingListClick(

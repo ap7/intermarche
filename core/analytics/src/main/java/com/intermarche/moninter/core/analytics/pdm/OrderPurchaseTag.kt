@@ -17,11 +17,11 @@ import com.intermarche.moninter.core.analytics.ORDER_SERVICE_TYPE_KEY
 import com.intermarche.moninter.core.analytics.ORDER_SLOT_TIME_KEY
 import com.intermarche.moninter.core.analytics.ORDER_TOTAL_VALUE_KEY
 import com.intermarche.moninter.core.analytics.ORDER_VOUCHER_CODE_VALUE_KEY
+import com.intermarche.moninter.core.analytics.OrderPurchaseTagInfos
 import com.intermarche.moninter.core.analytics.PREFIX_GA
 import com.intermarche.moninter.core.analytics.TagContext
 import com.intermarche.moninter.core.analytics.UNDEFINED
 import com.intermarche.moninter.core.analytics.data.pdm.TagAnalyticsResponseJson
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.round
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -76,22 +76,3 @@ internal fun OrderPurchaseTagInfos.toBundlePurchase(): Bundle = Bundle().apply {
         putString(ORDER_DELIVERY_PARTNER_KEY, it)
     }
 }
-
-data class OrderPurchaseTagInfos(
-    val orderId: String? = null,
-    val orderTotalValue: Double?,
-    val orderPreparationFee: Double?,
-    val orderDeliveryValue: Double?,
-    val orderDeliveryExtraCost: Double,
-    val orderDiscountCodeValue: Double,
-    val orderCouponValue: Double?,
-    val orderRefundValue: Double?,
-    val orderPaymentOption: String,
-    val orderSlotTime: String?,
-    val orderServiceType: String?,
-    val orderProductQuantity: Int,
-    val orderItemQuantity: Int,
-    val pickedDeliveryPartner: String? = null,
-    val shoppingCartItems: List<ShoppingCart.Item> = emptyList(),
-    val hasEarnedStickers: Boolean = false,
-)

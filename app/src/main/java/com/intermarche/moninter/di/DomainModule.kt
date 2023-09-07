@@ -137,10 +137,10 @@ import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteO
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.RemoteOrderStatusRepository
 import com.intermarche.moninter.domain.remoteconfig.remotePilotPdv.GetRemotePilotPdvUseCase
 import com.intermarche.moninter.domain.retailmedia.EmbeddedRetailMediaUsesCase
-import com.intermarche.moninter.domain.retailmedia.OldRetailMediaRepository
-import com.intermarche.moninter.domain.retailmedia.OldRetailMediaUseCase
 import com.intermarche.moninter.domain.retailmedia.RetailMediaGatewayUseCases
 import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
+import com.intermarche.moninter.domain.retailmedia.legacy.OldRetailMediaRepository
+import com.intermarche.moninter.domain.retailmedia.legacy.OldRetailMediaUseCase
 import com.intermarche.moninter.domain.retailmedia.s2s.RetailMediaAdsRepository
 import com.intermarche.moninter.domain.savings.SavingsRepository
 import com.intermarche.moninter.domain.savings.SavingsUseCase

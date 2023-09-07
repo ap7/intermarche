@@ -31,6 +31,7 @@ import androidx.recyclerview.widget.DefaultItemAnimator
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.analytics.AddToCartFrom
 import com.intermarche.moninter.core.analytics.AddToCartFrom.AUTO_COMPLETE
 import com.intermarche.moninter.core.analytics.GalleriesFromCalled
 import com.intermarche.moninter.core.analytics.RetailMediaFromCalled
@@ -41,6 +42,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.search.Query.Filter
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.domain.retailmedia.DiptyqueV2
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
@@ -443,7 +445,10 @@ class SearchActivity :
 
     private fun getProductCellListener(): ProductRegularListener {
         return object : ProductRegularListener {
-            override fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {
+            override fun onShoppingCartClick(
+                model: CellProductModel,
+                adTrackingMetaData: AdTrackingMetaData?,
+            ) {
                 addToShoppingCart(
                     model.product,
                     tagManager = tagManager,
@@ -458,20 +463,20 @@ class SearchActivity :
                         autocompleteViewModel.getCurrentKeyword(),
                         autocompleteViewModel.getProductPosition(model.product),
                     ),
-                    auctionId = auctionId,
+                    adTrackingMetaData = adTrackingMetaData,
                 )
             }
 
             override fun onShoppingCartQuantityClick(
                 model: CellProductModel,
-                auctionId: String?,
+                adTrackingMetaData: AdTrackingMetaData?,
             ) {
                 QuantityPickerDialog.show(
                     activity = this@SearchActivity,
                     product = model.product,
                     quantityIncrementCount = viewModel.getShoppingCartItemQuantity(model.product),
                     offerId = null,
-                    auctionId = auctionId,
+                    adTrackingMetaData = adTrackingMetaData,
                 )
             }
 
@@ -677,18 +682,18 @@ class SearchActivity :
             ProductRegularListener {
             override fun onShoppingCartClick(
                 model: CellProductModel,
-                auctionId: String?,
+                adTrackingMetaData: AdTrackingMetaData?,
             ) {
-                (this@SearchActivity).onShoppingCartClick(model, auctionId)
+                (this@SearchActivity).onShoppingCartClick(model, adTrackingMetaData)
             }
 
             override fun onShoppingCartQuantityClick(
                 model: CellProductModel,
-                auctionId: String?,
+                adTrackingMetaData: AdTrackingMetaData?,
             ) {
                 this@SearchActivity.onShoppingCartQuantityClick(
                     model,
-                    auctionId,
+                    adTrackingMetaData,
                 )
             }
 
@@ -946,7 +951,8 @@ class SearchActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?,
+        adTrackingMetaData: AdTrackingMetaData?,
+        from: AddToCartFrom?,
     ) {
         viewModel.updateItemQuantity(
             product,
@@ -955,19 +961,19 @@ class SearchActivity :
             offerId = product.marketPlace?.offerId,
         )
         tagManager.tagAddToCart(
-            product,
-            newQuantity,
-            oldQuantity,
-            AUTO_COMPLETE,
+            product = product,
+            newQuantity = newQuantity,
+            oldQuantity = oldQuantity,
+            from = AUTO_COMPLETE,
             searchProductData = SearchProductData(
                 autocompleteViewModel.getCurrentKeyword(),
                 autocompleteViewModel.getProductPosition(product),
             ),
-            auctionId = auctionId,
+            adTrackingMetaData = adTrackingMetaData,
         )
     }
 
-    private fun showQuantityPicker(product: Product, auctionId: String?) {
+    private fun showQuantityPicker(product: Product, adTrackingMetaData: AdTrackingMetaData?) {
         product.marketPlace?.let {
             val offerId = it.offerId
             if (offerId != null) {
@@ -979,16 +985,16 @@ class SearchActivity :
                         offerId = offerId,
                     )?.quantityIncrementCount,
                     offerId = it.offerId,
-                    auctionId = auctionId,
+                    adTrackingMetaData = adTrackingMetaData,
                 )
             }
         } ?: kotlin.run {
             QuantityPickerDialog.show(
-                this,
+                activity = this,
                 product = product,
                 quantityIncrementCount = viewModel.getShoppingCartItemQuantity(product),
                 offerId = null,
-                auctionId = auctionId,
+                adTrackingMetaData = adTrackingMetaData,
             )
         }
     }
@@ -1017,7 +1023,7 @@ class SearchActivity :
         )
     }
 
-    fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {
+    fun onShoppingCartClick(model: CellProductModel, adTrackingMetaData: AdTrackingMetaData?) {
         updateMarketPlacePriceLocal(model.product)
         dialog = addToShoppingCart(
             model.product,
@@ -1037,12 +1043,15 @@ class SearchActivity :
                 autocompleteViewModel.getCurrentKeyword(),
                 autocompleteViewModel.getProductPosition(model.product),
             ),
-            auctionId = auctionId,
+            adTrackingMetaData = adTrackingMetaData,
         )
     }
 
-    fun onShoppingCartQuantityClick(model: CellProductModel, auctionId: String?) {
-        showQuantityPicker(model.product, auctionId)
+    fun onShoppingCartQuantityClick(
+        model: CellProductModel,
+        adTrackingMetaData: AdTrackingMetaData?,
+    ) {
+        showQuantityPicker(model.product, adTrackingMetaData)
     }
 
     override fun onNextPageRequested() {

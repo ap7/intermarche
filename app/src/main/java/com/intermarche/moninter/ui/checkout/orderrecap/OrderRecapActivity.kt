@@ -8,9 +8,9 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
+import com.intermarche.moninter.core.analytics.OrderPurchaseTagInfos
 import com.intermarche.moninter.core.analytics.OrderTag
 import com.intermarche.moninter.core.analytics.USER_ECUSTOMER_STAT_KEY
-import com.intermarche.moninter.core.analytics.pdm.OrderPurchaseTagInfos
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.databinding.OrderRecapActivityBinding
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID

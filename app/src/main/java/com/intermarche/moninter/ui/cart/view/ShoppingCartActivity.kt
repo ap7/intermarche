@@ -21,6 +21,7 @@ import com.intermarche.moninter.domain.onboarding.ActionOnAddToCart
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -77,7 +78,6 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.toast
-import com.intermarche.moninter.utils.valueOf
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.coroutines.Dispatchers
@@ -435,7 +435,7 @@ class ShoppingCartActivity :
             item.product,
             item.quantityIncrementCount,
             offerId = item.offerId,
-            auctionId = from.name,
+            from = from,
         )
 
     override fun onQuantityItemPicked(
@@ -443,13 +443,14 @@ class ShoppingCartActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?,
+        adTrackingMetaData: AdTrackingMetaData?,
+        from: AddToCartFrom?,
     ) {
         tagManager.tagAddToCart(
-            product,
-            newQuantity,
-            oldQuantity,
-            from = valueOf(auctionId, AddToCartFrom.CLASSIC),
+            product = product,
+            newQuantity = newQuantity,
+            oldQuantity = oldQuantity,
+            from = from ?: AddToCartFrom.CLASSIC,
         )
         if (newQuantity == 0) {
             viewModel.removeFromCart(product, oldQuantity)
@@ -665,14 +666,14 @@ class ShoppingCartActivity :
 
                 CellProductActions.ADD_CART ->
                     onQuantityItemPicked(
-                        item.product,
-                        1,
-                        0,
-                        auctionId = AddToCartFrom.CLASSIC.name,
+                        product = item.product,
+                        newQuantity = 1,
+                        oldQuantity = 0,
+                        from = AddToCartFrom.CLASSIC,
                     )
 
                 CellProductActions.ADD_CART_QUANTITY -> showQuantityPicker(
-                    item,
+                    item = item,
                     from = AddToCartFrom.CLASSIC,
                 )
 
@@ -704,14 +705,14 @@ class ShoppingCartActivity :
 
                 CellProductActions.ADD_CART ->
                     onQuantityItemPicked(
-                        item.product,
-                        1,
-                        0,
-                        auctionId = AddToCartFrom.LUCKY_CART.name,
+                        product = item.product,
+                        newQuantity = 1,
+                        oldQuantity = 0,
+                        from = AddToCartFrom.LUCKY_CART,
                     )
 
                 CellProductActions.ADD_CART_QUANTITY -> showQuantityPicker(
-                    item,
+                    item = item,
                     from = AddToCartFrom.LUCKY_CART,
                 )
 

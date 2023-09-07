@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductNutrition
 import com.intermarche.moninter.domain.product.discount
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.views.benefit.toText
 import com.intermarche.moninter.ui.showAddProductLimitationDialog
@@ -29,17 +30,17 @@ fun Fragment.addToShoppingCart(
     isInDetails: Boolean = false,
     productNutrition: ProductNutrition? = null,
     from: AddToCartFrom = CLASSIC,
-    auctionId: String? = null,
+    adTrackingMetaData: AdTrackingMetaData? = null,
 ): AlertDialog? {
     return activity?.addToShoppingCart(
-        product,
-        action,
-        tagManager,
-        isLimitationExceeded,
-        isInDetails,
-        productNutrition,
-        from,
-        auctionId = auctionId,
+        product = product,
+        action = action,
+        tagManager = tagManager,
+        isLimitationExceeded = isLimitationExceeded,
+        isInDetails = isInDetails,
+        productNutrition = productNutrition,
+        from = from,
+        adTrackingMetaData = adTrackingMetaData,
     )
 }
 
@@ -52,7 +53,7 @@ fun Context.addToShoppingCart(
     productNutrition: ProductNutrition? = null,
     from: AddToCartFrom = CLASSIC,
     searchProductData: SearchProductData? = null,
-    auctionId: String? = null,
+    adTrackingMetaData: AdTrackingMetaData? = null,
 ): AlertDialog? {
     return if (isLimitationExceeded) {
         showAddProductLimitationDialog(this)
@@ -60,8 +61,8 @@ fun Context.addToShoppingCart(
         with(product.discount) {
             return if (this is BundleDiscount) {
                 showBundleDiscountDialog(
-                    this,
-                    action,
+                    discount = this,
+                    addToShoppingCart = action,
                     tagManager = tagManager,
                     product = product,
                     isInDetails = isInDetails,
@@ -70,14 +71,14 @@ fun Context.addToShoppingCart(
             } else {
                 action(1)
                 tagManager.tagAddToCart(
-                    product,
-                    1,
-                    0,
+                    product = product,
+                    newQuantity = 1,
+                    oldQuantity = 0,
                     from = from,
                     isInDetails = isInDetails,
                     productNutrition = productNutrition,
                     searchProductData = searchProductData,
-                    auctionId = auctionId,
+                    adTrackingMetaData = adTrackingMetaData,
                 )
                 null
             }
@@ -105,9 +106,9 @@ private fun Context.showBundleDiscountDialog(
     setPositiveButton(R.string.shopping_cart_add_bundle_dialog_button_yes) { dialog, _ ->
         addToShoppingCart(discount.bundleSize)
         tagManager.tagAddToCart(
-            product,
-            discount.bundleSize,
-            0,
+            product = product,
+            newQuantity = discount.bundleSize,
+            oldQuantity = 0,
             from = POP_DISCOUNT,
             isInDetails = isInDetails,
             productNutrition = productNutrition,
@@ -117,9 +118,9 @@ private fun Context.showBundleDiscountDialog(
     setNegativeButton(R.string.shopping_cart_add_bundle_dialog_button_no) { dialog, _ ->
         addToShoppingCart(1)
         tagManager.tagAddToCart(
-            product,
-            1,
-            0,
+            product = product,
+            newQuantity = 1,
+            oldQuantity = 0,
             from = POP_DISCOUNT,
             isInDetails = isInDetails,
             productNutrition = productNutrition,

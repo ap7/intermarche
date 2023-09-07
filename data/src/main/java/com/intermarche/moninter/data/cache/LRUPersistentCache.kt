@@ -92,8 +92,8 @@ class LRUPersistentCache<T>(
     private fun String.toLruCacheKey(): String {
         val keyToHash = "${type.canonicalName}:$this"
 
-        return MessageDigest.getInstance("sha256").digest(keyToHash.toByteArray())!!.let {
-            BigInteger(1, it).toString(16)
+        return MessageDigest.getInstance("sha256").digest(keyToHash.toByteArray()).run {
+            BigInteger(1, this).toString(16)
         }
     }
 

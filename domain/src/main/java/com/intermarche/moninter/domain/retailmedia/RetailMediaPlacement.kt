@@ -1,8 +1,10 @@
 package com.intermarche.moninter.domain.retailmedia
 
+import android.os.Parcelable
 import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.product.Product
+import kotlinx.parcelize.Parcelize
 
 @Keep
 sealed class RetailMediaAdFormat(
@@ -43,7 +45,9 @@ data class Marronniers(
 data class RetailMediaAd(
     val brandImageUrl: String?,
     val bannerImageUrl: String?,
+    @Deprecated("UsedOnly For FF")
     val impressionTrackers: List<String>?,
+    @Deprecated("used only For FF")
     val clickTrackers: List<String>?,
     val template: TemplateRetailMediaFormat,
     val borderColor: String?,
@@ -51,6 +55,8 @@ data class RetailMediaAd(
     @Deprecated("used only by old retail media implementation")
     val productsRetailMedia: List<ProductRetailMedia> = emptyList(),
     val auctionId: String? = null,
+    // Make field not null after deleting the FF.
+    val adTrackingMetaData: AdTrackingMetaData? = null,
 )
 
 @Keep
@@ -92,3 +98,14 @@ enum class TemplateRetailMediaFormat(val trackingValue: String) {
     @SerializedName("NATIVE_MARRONNIER_WEB_APP")
     MARRONNIERS("marronniers"),
 }
+
+@Keep
+@Parcelize
+data class AdTrackingMetaData(
+    val auctionId: String,
+    val deviceHash: String = "",
+    val retailerId: String = "",
+    val referer: String = "",
+    val impressionToken: String = "",
+    val clickToken: String = "",
+) : Parcelable

@@ -7,14 +7,18 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import androidx.core.os.BundleCompat
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.divider.MaterialDividerItemDecoration
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.analytics.AddToCartFrom
+import com.intermarche.moninter.core.analytics.AddToCartFrom.CLASSIC
 import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.ui.shared.dialog.QuantityContent.Item
 import com.intermarche.moninter.ui.shared.dialog.QuantityRecyclerViewAdapter.OnQuantityPickerListener
 import com.intermarche.moninter.ui.shared.views.SmoothScrollLinearLayoutManager
@@ -22,6 +26,7 @@ import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.toJavaArrayList
 import com.intermarche.moninter.utils.unsafeLazy
+import com.intermarche.moninter.utils.valueOf
 import javax.inject.Inject
 
 class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
@@ -32,14 +37,16 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
             newQuantity: Int,
             oldQuantity: Int,
             offerId: String? = null,
-            auctionId: String? = null,
+            adTrackingMetaData: AdTrackingMetaData? = null,
+            from: AddToCartFrom?,
         )
     }
 
     private lateinit var product: Product
     private var offerId: String? = null
     private var selectedQuantityIncrementCount: Int = 0
-    private var auctionId: String? = null
+    private var adTrackingMetaData: AdTrackingMetaData? = null
+    private var addToCartFrom: AddToCartFrom = CLASSIC
 
     @Inject
     lateinit var tagManager: TagManager
@@ -64,7 +71,8 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         private const val ARG_PRODUCT = "product"
         private const val ARG_PRODUCT_QUANTITY_SELECTED = "quantity_selected"
         private const val ARG_OFFER_ID = "offer_id"
-        private const val ARG_AUCTION_ID = "auction_id"
+        private const val ARG_AD_TRACKING_META_DATA_ID = "arg_ad_tracking_meta_data_id_key"
+        private const val ARG_AD_TO_CART_FROM = "arg_arg_ad_to_cart_from_key"
         private const val IS_PRODUCT_REPLACE = "is_product_replace"
 
         private fun newInstance(
@@ -72,7 +80,8 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
             quantityIncrementCount: Int?,
             isProductReplace: Boolean,
             offerId: String?,
-            auctionId: String?,
+            adTrackingMetaData: AdTrackingMetaData?,
+            from: AddToCartFrom? = null,
         ): QuantityPickerDialog {
             val fragment = QuantityPickerDialog()
 
@@ -83,8 +92,11 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
                 offerId?.let {
                     putString(ARG_OFFER_ID, offerId)
                 }
-                auctionId?.let {
-                    putString(ARG_AUCTION_ID, it)
+                adTrackingMetaData?.let {
+                    putParcelable(ARG_AD_TRACKING_META_DATA_ID, it)
+                }
+                from?.let {
+                    putString(ARG_AD_TO_CART_FROM, from.name)
                 }
             }
             return fragment
@@ -96,7 +108,8 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
             quantityIncrementCount: Int?,
             isProductReplace: Boolean = false,
             offerId: String?,
-            auctionId: String? = null,
+            from: AddToCartFrom? = null,
+            adTrackingMetaData: AdTrackingMetaData? = null,
         ) {
             val ft = activity.supportFragmentManager.beginTransaction()
             val prev = activity.supportFragmentManager.findFragmentByTag(TAG)
@@ -106,11 +119,12 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
             ft.commit()
 
             val newFragment = newInstance(
-                product,
-                quantityIncrementCount,
-                isProductReplace,
-                offerId,
-                auctionId = auctionId,
+                product = product,
+                quantityIncrementCount = quantityIncrementCount,
+                isProductReplace = isProductReplace,
+                offerId = offerId,
+                adTrackingMetaData = adTrackingMetaData,
+                from = from,
             )
             newFragment.show(activity.supportFragmentManager, TAG)
         }
@@ -120,11 +134,16 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         requiredArguments {
-            product = getParcelable(ARG_PRODUCT)!!
+            product = BundleCompat.getParcelable(this, ARG_PRODUCT, Product::class.java)!!
             offerId = getString(ARG_OFFER_ID, null)
             selectedQuantityIncrementCount = getInt(ARG_PRODUCT_QUANTITY_SELECTED)
             isProductReplace = getBoolean(IS_PRODUCT_REPLACE, false)
-            auctionId = getString(ARG_AUCTION_ID, null)
+            adTrackingMetaData = BundleCompat.getParcelable(
+                this,
+                ARG_AD_TRACKING_META_DATA_ID,
+                AdTrackingMetaData::class.java,
+            )
+            addToCartFrom = valueOf(getString(ARG_AD_TO_CART_FROM, null), CLASSIC)
         }
     }
 
@@ -182,11 +201,12 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
 
     override fun onQuantityItemPicked(item: Item) {
         listener?.onQuantityItemPicked(
-            product,
-            item.units,
-            selectedQuantityIncrementCount,
-            offerId,
-            auctionId = auctionId,
+            product = product,
+            newQuantity = item.units,
+            oldQuantity = selectedQuantityIncrementCount,
+            offerId = offerId,
+            adTrackingMetaData = adTrackingMetaData,
+            from = addToCartFrom,
         )
         dismiss()
     }

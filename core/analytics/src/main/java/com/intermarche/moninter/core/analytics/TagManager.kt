@@ -22,7 +22,6 @@ import com.intermarche.moninter.core.analytics.pdm.EcomTagMapper
 import com.intermarche.moninter.core.analytics.pdm.EventTagMapper
 import com.intermarche.moninter.core.analytics.pdm.GATagTemplate
 import com.intermarche.moninter.core.analytics.pdm.OrderPurchaseMapper
-import com.intermarche.moninter.core.analytics.pdm.OrderPurchaseTagInfos
 import com.intermarche.moninter.core.analytics.pdm.PDMParser
 import com.intermarche.moninter.core.analytics.pdm.ScreenTagMapper
 import com.intermarche.moninter.core.analytics.trackers.WinePartnerTracker
@@ -30,8 +29,7 @@ import com.intermarche.moninter.core.analytics.trackers.adjust.AdjustTagManager
 import com.intermarche.moninter.core.analytics.trackers.batch.BatchTagManager
 import com.intermarche.moninter.core.analytics.trackers.contentsquare.ContentSquareTagManager
 import com.intermarche.moninter.core.analytics.trackers.google.FireBaseTagManager
-import com.intermarche.moninter.core.analytics.trackers.pixie.PixieTagManager
-import com.intermarche.moninter.core.analytics.trackers.pixie.PixieTagManager.Direction
+import com.intermarche.moninter.core.analytics.trackers.retailmedia.AdsRetailMediaTracker
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.tickets.detail.ReceiptType
 import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase
@@ -45,17 +43,14 @@ import com.intermarche.moninter.domain.product.details.ProductNutrition
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.product.search.Query.Filter
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
-import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.shop.Shop
-import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.isFrFlavor
 import com.intermarche.moninter.startup.RxStartAppWorker
 import com.intermarche.moninter.toSlugify
 import com.intermarche.moninter.utils.toJavaArrayList
 import com.usabilla.sdk.ubform.Usabilla
-import io.reactivex.rxkotlin.plusAssign
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.DelicateCoroutinesApi
@@ -78,8 +73,7 @@ class TagManager(
     private val fireBaseTagManager: FireBaseTagManager,
     private val userProfile: UserProfile,
     val tagContext: TagContext,
-    private val retailMediaUseCase: RetailMediaUseCase,
-    private val pixieTagManager: PixieTagManager,
+    private val adsRetailMediaTracker: AdsRetailMediaTracker,
     private val winePartnerTracker: WinePartnerTracker,
     private val coroutineScope: CoroutineScope = ProcessLifecycleOwner.get().lifecycleScope,
     private val pdmParser: PDMParser,
@@ -182,6 +176,7 @@ class TagManager(
             appLaunch(isNotficationEnabled)
         }
     }
+
     fun sendSignInSuccess() = withAdjust { signInSuccess() }
     fun logOrderRecap(
         totalPrice: Double,
@@ -215,82 +210,66 @@ class TagManager(
                 itmOrderId,
             )
         }
-        if (items.isNotEmpty()) {
-            sendOrderFloodlight(orderId, totalPrice = itmOrderValue, items)
-        }
-        pixieTagManager.sendPurchase(orderId = orderId, items = items)
-    }
-
-    @SuppressLint("CheckResult")
-    private fun sendOrderFloodlight(orderId: String, totalPrice: Double, items: List<Item>) {
-        if (isFrFlavor()) {
-            retailMediaUseCase.sendOrderTag(
-                BuildConfig.DEBUG,
-                orderId = orderId,
-                orderAmount = totalPrice,
-                items = items,
-            )
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                    Timber.d("Floodlight sent")
-                }, {
-                    Timber.e("Floodlight error $it")
-                })
-        }
+        val adTrackingMetaData: AdTrackingMetaData? =
+            tagContext.getScreenVariable(ADS_TRACKING_META_DATA_KEY) as? AdTrackingMetaData?
+        adsRetailMediaTracker.sendOrderConfirmation(
+            orderId = orderId,
+            totalPrice = totalPrice,
+            orderType = orderType,
+            itmOrderValue = itmOrderValue,
+            itmOrderId = itmOrderId,
+            items = items,
+            adTrackingMetaData = adTrackingMetaData,
+        )
     }
 
     fun sendRetailMediaImpression(
         retailMediaAd: RetailMediaAd,
         from: RetailMediaFromCalled,
     ) {
-        sendRetailMediaUrlTags(retailMediaAd.impressionTrackers)
-        sendRetailMediaPrintEcom(
-            retailMediaPlacement = retailMediaAd,
-            from = from,
-        )
+        coroutineScope.launch(backgroundDispatcher) {
+            sendRetailMediaPrintEcom(
+                retailMediaPlacement = retailMediaAd,
+                from = from,
+            )
+            updateAddTrackingContext(retailMediaAd.adTrackingMetaData)
+            adsRetailMediaTracker.sendRetailMediaImpression(retailMediaAd)
+        }
     }
 
     fun sendRetailMediaInteraction(
-        auctionId: String,
+        adTrackingMetaData: AdTrackingMetaData,
         direction: Direction,
     ) {
-        pixieTagManager.sendUserAdsInteraction(auctionId, direction)
+        coroutineScope.launch(backgroundDispatcher) {
+            updateAddTrackingContext(adTrackingMetaData)
+            adsRetailMediaTracker.sendRetailMediaInteraction(
+                adTrackingMetaData = adTrackingMetaData,
+                direction = direction,
+            )
+        }
     }
 
     fun sendRetailMediaClick(
         retailMediaAd: RetailMediaAd,
         from: RetailMediaFromCalled,
-        enableRetailMediaTags: Boolean = true,
     ) {
-        if (enableRetailMediaTags) {
-            sendRetailMediaUrlTags(retailMediaAd.clickTrackers)
+        coroutineScope.launch(backgroundDispatcher) {
+            updateAddTrackingContext(retailMediaAd.adTrackingMetaData)
+            adsRetailMediaTracker.sendRetailMediaClick(retailMediaAd = retailMediaAd)
+            sendFireBaseRetailMediaClickEcom(
+                retailMediaPlacement = retailMediaAd,
+                from = from,
+            )
+            sendFireBaseRetailMediaClickInteraction(
+                retailMediaPlacement = retailMediaAd,
+                from = from,
+            )
         }
-        sendRetailMediaClickEcom(
-            retailMediaPlacement = retailMediaAd,
-            from = from,
-        )
-        sendRetailMediaClickInteraction(
-            retailMediaPlacement = retailMediaAd,
-            from = from,
-        )
     }
 
     fun updateLoyaltyInfos(infos: LoyaltyState.Infos?) {
         batchTagManager.updateLoyaltyInfos(infos)
-    }
-
-    @SuppressLint("CheckResult")
-    private fun sendRetailMediaUrlTags(urls: List<String>?) {
-        if (urls.isNullOrEmpty()) return
-        retailMediaUseCase.sendUrlsTag(urls)
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.io())
-            .subscribe({
-                Timber.d("retail media url sent")
-            }, {
-                Timber.e("retail media url $it")
-            })
     }
 
     fun sendShopVisited(shop: Shop) {
@@ -469,7 +448,7 @@ class TagManager(
         isInDetails: Boolean = false,
         productNutrition: ProductNutrition? = null,
         searchProductData: SearchProductData? = null,
-        auctionId: String? = null,
+        adTrackingMetaData: AdTrackingMetaData? = null,
     ) {
         sendAdjustAddToCartEvent(
             oldQuantity = oldQuantity,
@@ -478,9 +457,18 @@ class TagManager(
             productId = product.ean13.orEmpty(),
         )
         coroutineScope.launch(backgroundDispatcher) {
-            if (auctionId != null && newQuantity > 0) {
-                pixieTagManager.sendAddToCart(product, auctionId, newQuantity)
-            }
+            updateAddTrackingContext(adTrackingMetaData)
+            adsRetailMediaTracker.tagAddToCart(
+                product = product,
+                newQuantity = newQuantity,
+                oldQuantity = oldQuantity,
+                from = from,
+                isInDetails = isInDetails,
+                productNutrition = productNutrition,
+                searchProductData = searchProductData,
+                adTrackingMetaData = adTrackingMetaData,
+            )
+
             if (newQuantity > oldQuantity) {
                 val bundleArray = ArrayList<Bundle>()
                 bundleArray.add(
@@ -508,6 +496,12 @@ class TagManager(
                     },
                 )
             }
+        }
+    }
+
+    private fun updateAddTrackingContext(adTrackingMetaData: AdTrackingMetaData?) {
+        if (adTrackingMetaData != null) {
+            tagContext.updateScreenVariables(ADS_TRACKING_META_DATA_KEY, adTrackingMetaData)
         }
     }
 
@@ -579,7 +573,7 @@ class TagManager(
         )
     }
 
-    private fun sendRetailMediaClickInteraction(
+    private fun sendFireBaseRetailMediaClickInteraction(
         retailMediaPlacement: RetailMediaAd,
         from: RetailMediaFromCalled,
     ) {
@@ -602,7 +596,7 @@ class TagManager(
         }
     }
 
-    private fun sendRetailMediaClickEcom(
+    private fun sendFireBaseRetailMediaClickEcom(
         retailMediaPlacement: RetailMediaAd,
         from: RetailMediaFromCalled,
     ) {

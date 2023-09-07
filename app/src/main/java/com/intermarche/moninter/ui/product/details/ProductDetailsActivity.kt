@@ -8,6 +8,7 @@ import android.view.View
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
+import com.intermarche.moninter.core.analytics.AddToCartFrom
 import com.intermarche.moninter.core.analytics.INNIT_PRODUCT_DETAILS_SCREEN_NAME
 import com.intermarche.moninter.core.analytics.ITM_PRODUCT_DETAILS_SCREEN_NAME
 import com.intermarche.moninter.core.analytics.MKP_PRODUCT_DETAILS_SCREEN_NAME
@@ -16,6 +17,7 @@ import com.intermarche.moninter.domain.advantages.CustomOffer
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ScoreInnitType.STANDARD
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
@@ -184,18 +186,19 @@ class ProductDetailsActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?,
+        adTrackingMetaData: AdTrackingMetaData?,
+        from: AddToCartFrom?,
     ) {
         viewModel.updateItemQuantity(
-            product,
-            newQuantity,
-            oldQuantity,
+            product = product,
+            newQuantity = newQuantity,
+            oldQuantity = oldQuantity,
             offerId = viewModel.currentOfferId,
         )
         tagManager.tagAddToCart(
-            product,
-            newQuantity,
-            oldQuantity,
+            product = product,
+            newQuantity = newQuantity,
+            oldQuantity = oldQuantity,
             isInDetails = true,
             productNutrition = productDetails?.nutrition,
         )

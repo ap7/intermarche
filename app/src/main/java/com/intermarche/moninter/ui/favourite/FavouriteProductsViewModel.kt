@@ -33,6 +33,7 @@ import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
@@ -116,8 +117,12 @@ class FavouriteProductsViewModel(
     }
 
     interface ProductRegularListener : BaseProductsListListener {
-        fun onShoppingCartClick(model: CellProductModel, auctionId: String?)
-        fun onShoppingCartQuantityClick(model: CellProductModel, auctionId: String?)
+        fun onShoppingCartClick(model: CellProductModel, adTrackingMetaData: AdTrackingMetaData?)
+        fun onShoppingCartQuantityClick(
+            model: CellProductModel,
+            adTrackingMetaData: AdTrackingMetaData?,
+        )
+
         fun onAddToShoppingListClick(product: Product)
         fun onRecommendationClick(product: Product)
     }
@@ -760,9 +765,9 @@ class FavouriteProductsViewModel(
             products.forEach {
                 val itemQuantity = quantityUpdateUseCase.getShoppingCartItemQuantity(it) ?: 0
                 tagManager.tagAddToCart(
-                    it,
-                    itemQuantity + 1,
-                    itemQuantity,
+                    product = it,
+                    newQuantity = itemQuantity + 1,
+                    oldQuantity = itemQuantity,
                     from = AddToCartFrom.SHOPPING_LIST_ALL,
                 )
             }

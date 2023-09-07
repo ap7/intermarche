@@ -16,6 +16,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ProductShopFragmentBinding
 import com.intermarche.moninter.domain.ServiceNotFoundException
+import com.intermarche.moninter.domain.retailmedia.AdTrackingMetaData
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.domain.store.shop.hasValidCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -52,6 +53,7 @@ import kotlinx.parcelize.Parcelize
 import proguard.annotation.Keep
 import timber.log.Timber
 import javax.inject.Inject
+import kotlin.properties.Delegates
 
 class ShopFragment :
     BaseShoppingCartToolbarFragment() {
@@ -61,7 +63,7 @@ class ShopFragment :
         fun newInstance(
             shopId: String,
             shopImage: String?,
-            auctionId: String?,
+            adTrackingMetaData: AdTrackingMetaData?,
             showBackAsUp: Boolean,
             expandToolbar: Boolean,
         ): ShopFragment {
@@ -70,11 +72,11 @@ class ShopFragment :
                     putParcelable(
                         ARG_SHOP_FRAGMENT_KEY,
                         ProductShopFragmentArguments(
-                            shopId,
-                            shopImage,
-                            auctionId,
-                            showBackAsUp,
-                            expandToolbar,
+                            shopId = shopId,
+                            shopImage = shopImage,
+                            adTrackingMetaData = adTrackingMetaData,
+                            showBackAsUp = showBackAsUp,
+                            toolbarExpended = expandToolbar,
                         ),
                     )
                 }
@@ -83,9 +85,10 @@ class ShopFragment :
         }
     }
 
-    lateinit var shopId: String
+    private var shopId: String = ""
     private var shopImage: String? = null
-    private var auctionId: String? = null
+    private var productShopFragmentArguments: ProductShopFragmentArguments by Delegates.notNull()
+    private var adTrackingMetaData: AdTrackingMetaData? = null
     private var showBackAsUp: Boolean = false
     override var isToolbarExpanded: Boolean = false
 
@@ -102,9 +105,10 @@ class ShopFragment :
         if (productShopFragmentArguments == null) {
             activity?.finish()
         } else {
+            this.productShopFragmentArguments = productShopFragmentArguments
             shopId = productShopFragmentArguments.shopId
             shopImage = productShopFragmentArguments.shopImage
-            auctionId = productShopFragmentArguments.auctionId
+            adTrackingMetaData = productShopFragmentArguments.adTrackingMetaData
             isToolbarExpanded = productShopFragmentArguments.toolbarExpended
             showBackAsUp = productShopFragmentArguments.showBackAsUp
         }
@@ -246,6 +250,7 @@ class ShopFragment :
                     state.error -> {
                         onErrorGetShop(state.asError().throwable)
                     }
+
                     else -> {
                         if (!isEcomAvailable) {
                             bindings.noEcommerceViewHolder?.visible?.set(true)
@@ -337,7 +342,7 @@ class ShopFragment :
 data class ProductShopFragmentArguments(
     val shopId: String,
     val shopImage: String?,
-    val auctionId: String?,
+    val adTrackingMetaData: AdTrackingMetaData?,
     val showBackAsUp: Boolean,
     val toolbarExpended: Boolean,
 ) : Parcelable

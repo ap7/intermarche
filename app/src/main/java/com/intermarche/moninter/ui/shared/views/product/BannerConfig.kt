@@ -36,7 +36,6 @@ object BannerConfig {
     sealed class AdPlacement(
         val debugId: Int,
         val releaseId: Int,
-        val checkShopCta: Boolean = false,
     )
 
     object SearchPlacement : AdPlacement(
@@ -52,7 +51,6 @@ object BannerConfig {
     object DisplayPlacement : AdPlacement(
         debugId = DISPLAY_PLACEMENT_ID_DEBUG,
         releaseId = DISPLAY_PLACEMENT_ID_RELEASE,
-        checkShopCta = true,
     )
 
     object ShopPlacement :
@@ -65,7 +63,6 @@ object BannerConfig {
         AdPlacement(
             debugId = HOME_PLACEMENT_V2_ID_DEBUG,
             releaseId = HOME_PLACEMENT_V2_ID_RELEASE,
-            checkShopCta = true,
         )
 
     class AdsPlacementProvider {

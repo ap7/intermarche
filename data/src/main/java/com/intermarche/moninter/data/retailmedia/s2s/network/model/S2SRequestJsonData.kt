@@ -11,12 +11,6 @@ data class SearchAdsRequestJson(
     val placements: List<AdsPlacementJson>? = null,
     @SerializedName("query")
     val query: AdsQueryJson? = null,
-    @SerializedName("device")
-    val device: AdsDeviceJson? = null,
-)
-
-@Keep
-data class AdsDeviceJson(
     @SerializedName("brand")
     val brand: String? = getDeviceBrandName(),
     @SerializedName("model")
@@ -45,6 +39,4 @@ data class AdsQueryJson(
 data class AdsPlacementJson(
     @SerializedName("id")
     val id: String,
-    @SerializedName("showShop")
-    val showShop: Boolean = false,
 )

@@ -4,9 +4,9 @@ import com.google.gson.Gson
 import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.price
-import com.intermarche.moninter.domain.retailmedia.OldRetailMediaRepository
 import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
+import com.intermarche.moninter.domain.retailmedia.legacy.OldRetailMediaRepository
 import io.reactivex.Completable
 import io.reactivex.Single
 import okhttp3.OkHttpClient

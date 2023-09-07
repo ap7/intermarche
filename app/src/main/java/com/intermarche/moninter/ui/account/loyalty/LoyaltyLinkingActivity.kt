@@ -6,22 +6,21 @@ import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.ServiceUnavailableException
-import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyTosData
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
+import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.sav.AccountContactFormThemesActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.shared.entities.parcelable
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.ui.utils.error.toMessageRes
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -72,11 +71,23 @@ class LoyaltyLinkingActivity : BaseActivity(R.layout.generic_activity_nocart_com
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.event.collect {
                     when (it) {
-                        is LoyaltyLinkingEvent.ErrorAPI -> {
+                        is LoyaltyLinkingEvent.ErrorMessage -> {
                             showAlertDialog {
-                                setTitle(it.throwable.toTitle())
-                                setMessage(it.throwable.toMessage())
-                                setPositiveButton(R.string.understood) { dialog, _ ->
+                                setTitle(it.title)
+                                setMessage(it.message)
+                                if (it.redirectToSAV) {
+                                    setNegativeButton(
+                                        R.string.loyalty_error_dialog_cta_contact,
+                                    ) { dialog, _ ->
+                                        dialog.dismiss()
+                                        goTo(
+                                            AccountHelpActivity.createIntent(
+                                                this@LoyaltyLinkingActivity,
+                                            ),
+                                        )
+                                    }
+                                }
+                                setPositiveButton(R.string.close_dialog) { dialog, _ ->
                                     dialog.dismiss()
                                 }
                             }
@@ -150,33 +161,6 @@ class LoyaltyLinkingActivity : BaseActivity(R.layout.generic_activity_nocart_com
     }
 }
 
-internal fun Throwable.toTitle(): Int {
-    return if (this is LoyaltyException) {
-        R.string.loyalty_error_dialog_title
-    } else {
-        R.string.error_title
-    }
-}
-
-internal fun Throwable.toMessage(): Int {
-    return when (this) {
-        is LoyaltyException -> {
-            if (type == LoyaltyException.Type.BAD_MATCHING) {
-                R.string.loyalty_error_dialog_user_info_incorrect_link
-            } else {
-                toMessageRes()
-            }
-        }
-
-        is ServiceUnavailableException -> {
-            R.string.loyalty_error_dialog_verify_msg_unavailable
-        }
-        else -> {
-            R.string.loyalty_error_dialog_general_error
-        }
-    }
-}
-
 sealed class LoyaltyLinkingAction {
     object GoToFaq : LoyaltyLinkingAction()
     object BirthDateChange : LoyaltyLinkingAction()
@@ -187,6 +171,11 @@ sealed class LoyaltyLinkingAction {
 }
 
 sealed class LoyaltyLinkingEvent {
-    data class ErrorAPI(val throwable: Throwable) : LoyaltyLinkingEvent()
+    data class ErrorMessage(
+        @StringRes val title: Int,
+        @StringRes val message: Int,
+        val redirectToSAV: Boolean = false,
+    ) : LoyaltyLinkingEvent()
+
     object CardLinked : LoyaltyLinkingEvent()
 }

@@ -4,14 +4,17 @@ import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.ServiceUnavailableException
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.UpdateAccountInformationsUseCase
 import com.intermarche.moninter.domain.loyalty.CreateLoyaltyCardUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyTosData
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.views.form.Field
+import com.intermarche.moninter.ui.utils.error.toMessageRes
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.Either
 import kotlinx.coroutines.CoroutineDispatcher
@@ -48,6 +51,7 @@ class LoyaltyLinkingViewModel(
                         birthDate = LoyaltyLinkingFieldUiState(
                             account.birthDate?.let { DateFormatter.format(it) }.orEmpty(),
                         ),
+                        globalHelpAllowed = FeatureFlippingConfig.isGlobalHelpCenterEnabled(),
                     )
                 }
             }
@@ -132,13 +136,17 @@ class LoyaltyLinkingViewModel(
                 if (inputFieldsValidity && tosChecked) {
                     _loyaltyFieldsState.update { it.copy(ctaLoading = true) }
                     if (it.fieldsModified) {
-                        val accountRequest = buildAccountRequest()
+                        val accountRequest = AccountRequestBuilder.createAccountRequest {
+                            firstName = _loyaltyFieldsState.value.firstName.value
+                            lastName = _loyaltyFieldsState.value.lastName.value
+                            birthDate = _loyaltyFieldsState.value.birthDateValue
+                        }
                         val updateRequest = updateAccountInformationsUseCase.execute(accountRequest)
                         if (updateRequest.isSuccess) {
                             linkCard(it.cardNumber.value)
                         } else {
                             updateRequest.exceptionOrNull()?.let {
-                                _event.emit(LoyaltyLinkingEvent.ErrorAPI(it))
+                                _event.emit(createMessageFromError(it))
                             }
                             _loyaltyFieldsState.update { it.copy(ctaLoading = false) }
                         }
@@ -159,14 +167,6 @@ class LoyaltyLinkingViewModel(
         }
     }
 
-    private fun buildAccountRequest(): AccountRequest {
-        return AccountRequestBuilder.createAccountRequest {
-            firstName = _loyaltyFieldsState.value.firstName.value
-            lastName = _loyaltyFieldsState.value.lastName.value
-            birthDate = _loyaltyFieldsState.value.birthDateValue
-        }
-    }
-
     private fun linkCard(card: String) {
         viewModelScope.launch(backgroundDispatcher) {
             val request = createLoyaltyCardUseCase.attachLoyaltyCard(
@@ -176,9 +176,7 @@ class LoyaltyLinkingViewModel(
             if (request.isSuccess) {
                 _event.emit(LoyaltyLinkingEvent.CardLinked)
             } else {
-                (request.exceptionOrNull() as? LoyaltyException)?.let {
-                    _event.emit(LoyaltyLinkingEvent.ErrorAPI(it))
-                }
+                request.exceptionOrNull()?.let { _event.emit(createMessageFromError(it)) }
             }
             _loyaltyFieldsState.update { it.copy(ctaLoading = false) }
         }
@@ -190,6 +188,35 @@ class LoyaltyLinkingViewModel(
             !error.value,
             if (error.message != 0) error.message else null,
         )
+
+    fun createMessageFromError(throwable: Throwable) = when (throwable) {
+        is LoyaltyException -> {
+            val badMatching = throwable.type == LoyaltyException.Type.BAD_MATCHING
+            LoyaltyLinkingEvent.ErrorMessage(
+                R.string.loyalty_error_dialog_title,
+                if (badMatching) {
+                    R.string.loyalty_error_dialog_user_info_incorrect_link
+                } else {
+                    throwable.toMessageRes()
+                },
+                badMatching && FeatureFlippingConfig.isGlobalHelpCenterEnabled(),
+            )
+        }
+
+        is ServiceUnavailableException -> {
+            LoyaltyLinkingEvent.ErrorMessage(
+                R.string.error_title,
+                R.string.loyalty_error_dialog_verify_msg_unavailable,
+            )
+        }
+
+        else -> {
+            LoyaltyLinkingEvent.ErrorMessage(
+                R.string.error_title,
+                R.string.loyalty_error_dialog_general_error,
+            )
+        }
+    }
 }
 
 data class LoyaltyLinkingUiState(
@@ -203,6 +230,7 @@ data class LoyaltyLinkingUiState(
     val ctaEnabled: Boolean = true,
     val ctaLoading: Boolean = false,
     val fieldsModified: Boolean = false,
+    val globalHelpAllowed: Boolean = true,
 )
 
 data class LoyaltyLinkingFieldUiState(

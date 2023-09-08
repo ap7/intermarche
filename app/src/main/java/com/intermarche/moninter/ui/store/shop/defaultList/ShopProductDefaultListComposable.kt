@@ -14,6 +14,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
+import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryOutlinedButtonBlack
 import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
@@ -59,6 +60,7 @@ fun ConsumerPromotionProductListScreen(
     listState: LazyListState? = null,
     cellRenderingMode: CellProductCartRendering = CellProductCartRendering.SHELF,
     onClickUsualProduct: () -> Unit = {},
+    onClickPromotionShop: () -> Unit = {},
 ) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -80,11 +82,24 @@ fun ConsumerPromotionProductListScreen(
         }
 
         item {
+            ItmFilledButton(
+                labelString =
+                stringResource(id = R.string.home_bottom_sheet_title_first_button),
+                isLarge = true,
+                onClick = { onClickPromotionShop() },
+                modifier = Modifier
+                    .padding(start = 16.dp, end = 16.dp, top = 16.dp)
+                    .fillMaxWidth(),
+            )
+        }
+        item {
             SecondaryOutlinedButtonBlack(
-                label = stringResource(id = R.string.home_bottom_sheet_title_button),
+                label = stringResource(id = R.string.home_bottom_sheet_title_second_button),
                 isLarge = true,
                 onClick = { onClickUsualProduct() },
-                modifier = Modifier.padding(16.dp).fillMaxWidth(),
+                modifier = Modifier
+                    .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp)
+                    .fillMaxWidth(),
             )
         }
     }

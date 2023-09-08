@@ -123,7 +123,7 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
 
-@Suppress("TooManyFunctions")
+@Suppress("TooManyFunctions", "LargeClass")
 class HomeActivity :
     NavigableShoppingCartToolbarActivity(
         layoutId = R.layout.home_activity,
@@ -522,28 +522,39 @@ class HomeActivity :
             if (listProductCell.value.list.isEmpty()) {
                 viewModel.hideAllConsumerProducts()
             }
-            RoundModalBottomSheetCompose(
-                sheetOpeningState = viewModel.consumerPromotionProductBottomSheetState,
-                onContentVisible = {
-                    viewModel.tagEcommerceConsumerPromotionProductImpression(
-                        listProductCell.value.list,
-                        viewModel.shoppingCart,
-                    )
-                    tagManager.tagScreenView(HOME_PROMOTION_LIST_SCREEN)
-                },
-            ) {
-                val subtitle = quantityStringRes(
-                    R.plurals.home_high_light_message_connected_user_product_number,
-                    listProductCell.value.list.size,
-                    listProductCell.value.list.size,
-                )
-                ConsumerPromotionProductBottomSheetContent(
-                    subTitle = subtitle,
-                    data = listProductCell.value,
-                    listener = consumerProductListListener,
+            MonInterTheme {
+                RoundModalBottomSheetCompose(
+                    sheetOpeningState = viewModel.consumerPromotionProductBottomSheetState,
+                    onContentVisible = {
+                        viewModel.tagEcommerceConsumerPromotionProductImpression(
+                            listProductCell.value.list,
+                            viewModel.shoppingCart,
+                        )
+                        tagManager.tagScreenView(HOME_PROMOTION_LIST_SCREEN)
+                    },
                 ) {
-                    goTo(FavouriteProductsActivity.createIntent(applicationContext))
-                    tagManager.tagInteractionUsualProductBottomSheet()
+                    val subtitle = quantityStringRes(
+                        R.plurals.home_high_light_message_connected_user_product_number,
+                        listProductCell.value.list.size,
+                        listProductCell.value.list.size,
+                    )
+                    ConsumerPromotionProductBottomSheetContent(
+                        subTitle = subtitle,
+                        data = listProductCell.value,
+                        listener = consumerProductListListener,
+                        onClickUsualProduct = {
+                            goTo(FavouriteProductsActivity.createIntent(applicationContext))
+                            tagManager.tagInteractionUsualProductBottomSheet()
+                        },
+                        onClickPromotionShop = {
+                            goTo(
+                                ShopActivity.createIntent(
+                                    source = applicationContext,
+                                    shopId = PROMOTION_SHOP_ID,
+                                ),
+                            )
+                        },
+                    )
                 }
             }
         }

@@ -30,6 +30,7 @@ fun ConsumerPromotionProductBottomSheetContent(
     data: ProductListData,
     listener: (CellProductActions, CellProductModel) -> Unit = { _, _ -> },
     onClickUsualProduct: () -> Unit = {},
+    onClickPromotionShop: () -> Unit = {},
 ) {
     Column(
         modifier = Modifier
@@ -63,6 +64,7 @@ fun ConsumerPromotionProductBottomSheetContent(
             shoppingListAllowed = data.isUserSignIn,
             listener = listener,
             onClickUsualProduct = onClickUsualProduct,
+            onClickPromotionShop = onClickPromotionShop,
         )
     }
 }

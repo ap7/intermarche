@@ -2530,7 +2530,8 @@ en cours</string>
     <string name="home_high_light_message_connected_user_whithout_product_number">Les promotions</string>
     <string name="home_secondary_message_connected_user">sur vos achats passés</string>
     <string name="home_high_light_message_disconnected_user">Toutes nos promotions</string>
-    <string name="home_bottom_sheet_title_button">Tous mes produits habituels</string>
+    <string name="home_bottom_sheet_title_first_button">Toutes nos promotions</string>
+    <string name="home_bottom_sheet_title_second_button">Tous mes produits habituels</string>
     <string name="home_high_light_message_connected_user_fid">Solde de fidélité</string>
     <string name="home_secondary_message_connected_user_fid">Mis à jour le %s</string>
 

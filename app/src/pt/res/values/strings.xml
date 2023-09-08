@@ -3018,7 +3018,8 @@
     <string name="home_secondary_message_connected_user">em produtos que já comprou</string>
     <string name="home_high_light_message_disconnected_user">Descobrir as nossas\npromoções</string>
     <string name="home_secondary_message_disconnected_user">numa grande seleção de produtos</string>
-    <string name="home_bottom_sheet_title_button">Todos os meus produtos habituais</string>
+    <string name="home_bottom_sheet_title_first_button">Descobrir as nossas\npromoções</string>
+    <string name="home_bottom_sheet_title_second_button">Todos os meus produtos habituais</string>
 
     <string name="description_label">Rótulo que certifica que se trata de um produto da agricultura biológica, tal como praticada em território europeu. Este novo rótulo foi selecionado pelos europeus em resultado de uma votação pública. É aplicável a todos os produtos biológicos da União Europeia desde julho de 2010.</string>
 

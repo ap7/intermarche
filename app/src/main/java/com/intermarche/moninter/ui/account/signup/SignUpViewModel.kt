@@ -272,6 +272,11 @@ class SignUpViewModel(
         }
     }
 
+    override fun displayErrorFields() {
+        super.displayErrorFields()
+        updateTOSError()
+    }
+
     private fun isLoyaltySectionEnabled(): Boolean =
         !form.isPro && FeatureFlippingConfig.isLoyaltyInAccountCreationEnabled()
 

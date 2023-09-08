@@ -470,6 +470,27 @@ class SignUpViewModelTest {
                 isError = false,
                 isChecked = true,
                 cardNumber = "cardNumber",
+                isCGUAccepted = true,
+            ),
+        )
+
+        // When
+        val res = viewModel.isLoyaltySectionValid()
+
+        // Then
+        Assert.assertTrue(res)
+    }
+
+    @Test
+    fun should_return_false_when_tos_section_is_invalid() {
+        // Given
+        viewModel.form.isPro = false
+        viewModel.updateLoyaltyChoice(
+            UiLoyaltyChoiceState.AttachCardOption(
+                isError = false,
+                isChecked = true,
+                cardNumber = "cardNumber",
+                isCGUAccepted = false,
             ),
         )
 

@@ -55,19 +55,16 @@ abstract class FullFormViewModel(
     val isLoading = ObservableBoolean()
 
     @UiThread
-    private fun isFormValid(): Boolean = if (!form.validator.validateForm() ||
-        !isLoyaltySectionValid()
-    ) {
-        listener?.onMissingMandatoryInfoError()
-        false
-    } else {
-        true
-    }
+    private fun isFormValid() = form.validator.validateForm() && isLoyaltySectionValid()
 
     abstract fun isLoyaltySectionValid(): Boolean
+    open fun displayErrorFields() {
+        listener?.onMissingMandatoryInfoError()
+    }
 
     fun submitForm() {
         if (!isFormValid()) {
+            displayErrorFields()
             return
         }
         onValidateFormCLick()

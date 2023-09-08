@@ -13,6 +13,7 @@ interface LoyaltyCardChoicesDelegate {
     fun checkAndUpdateCardNumber(number: String)
     fun getSelectedChoice(): UiLoyaltyChoiceState?
     fun resetSelectedChoice()
+    fun updateTOSError()
 }
 
 class LoyaltyCardChoicesDelegateImpl : LoyaltyCardChoicesDelegate {
@@ -101,9 +102,10 @@ class LoyaltyCardChoicesDelegateImpl : LoyaltyCardChoicesDelegate {
                 }
                 false
             } else {
-                checkOptionValid(_loyaltyCreationState.value.attachCardOption) ||
+                val fieldValid = checkOptionValid(_loyaltyCreationState.value.attachCardOption) ||
                     checkOptionValid(_loyaltyCreationState.value.createCardOption) ||
                     checkOptionValid(_loyaltyCreationState.value.noCardOption)
+                fieldValid && checkTosValid()
             }
         }
     }
@@ -123,5 +125,31 @@ class LoyaltyCardChoicesDelegateImpl : LoyaltyCardChoicesDelegate {
 
     private fun checkOptionValid(option: UiLoyaltyChoiceState): Boolean {
         return option.isChecked && option.isError == false
+    }
+
+    private fun checkTosValid(): Boolean {
+        val selectedChoice = getSelectedChoice()
+        return if (selectedChoice is UiLoyaltyChoiceState.AttachCardOption ||
+            selectedChoice is UiLoyaltyChoiceState.CardCreationOption
+        ) {
+            selectedChoice.isCGUAccepted != null
+        } else {
+            true
+        }
+    }
+
+    override fun updateTOSError() {
+        if (!checkTosValid()) {
+            val selectedChoice = getSelectedChoice()
+            if (selectedChoice is UiLoyaltyChoiceState.AttachCardOption) {
+                _loyaltyCreationState.update { state ->
+                    state.copy(attachCardOption = selectedChoice.copy(isCGUAccepted = false))
+                }
+            } else if (selectedChoice is UiLoyaltyChoiceState.CardCreationOption) {
+                _loyaltyCreationState.update { state ->
+                    state.copy(createCardOption = selectedChoice.copy(isCGUAccepted = false))
+                }
+            }
+        }
     }
 }

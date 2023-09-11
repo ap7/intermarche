@@ -242,8 +242,8 @@ class StickersActivity : BaseActivity(
         appendDrawable(builder, R.drawable.ic_time_remaining_error)
         builder.append(getString(R.string.stickers_highlight_countdown_red))
 
-        binding.carousel.getChildAt(getVisibleItemPosition())
-            ?.findViewById<TextView>(R.id.remaining_value)
+        binding.carousel.findViewHolderForAdapterPosition(getVisibleItemPosition())
+            ?.itemView?.findViewById<TextView>(R.id.remaining_value)
             ?.let { viewbounds ->
                 highlightUtils.showHighlightView(
                     this,
@@ -269,7 +269,11 @@ class StickersActivity : BaseActivity(
     }
 
     private fun showOnboardingCounter() {
-        binding.carousel.getChildAt(0)?.findViewById<TextView>(R.id.counter_value)?.let { view ->
+        binding.carousel.findViewHolderForAdapterPosition(
+            getVisibleItemPosition(),
+        )?.itemView?.findViewById<TextView>(
+            R.id.counter_value,
+        )?.let { view ->
             if (view.isVisible) {
                 highlightUtils.showHighlightView(this, view, null, viewModel.highlightBalanceDesc)
             }

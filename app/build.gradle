@@ -545,11 +545,9 @@ private setupDefaultPTBuildConfig(variant) {
 
 private setupDebugFRBuildConfig(variant, defaultEnvironment) {
     variant.buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${defaultEnvironment}\""
-    variant.buildConfigField "String", "ADJUST_TOKEN", "\"zfmu3g7ap7gg\""
     variant.buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "false"
     variant.buildConfigField "String", "BATCH_API_KEY", "\"${ext.batch_dev_api_key}\""
     variant.buildConfigField "String", "DATA_DOME_API_KEY", "\"${ext.data_dome_dev_api_key}\""
-    variant.buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "false"
 
     variant.buildConfigField "Integer", "AT_SITE_ID", "591721"
     variant.buildConfigField "String", "AT_LOG", "\"logc187\""
@@ -576,11 +574,9 @@ private setupDebugPTBuildConfig(variant, defaultEnvironment) {
 
     variant.buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${defaultEnvironment}\""
 
-    variant.buildConfigField "String", "ADJUST_TOKEN", "\"adjustTokenPtDebug\""
     variant.buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "false"
     variant.buildConfigField "String", "BATCH_API_KEY", "\"${ext.batch_pt_dev_api_key}\""
     variant.buildConfigField "String", "DATA_DOME_API_KEY", "\"${ext.data_dome_dev_api_key}\""
-    variant.buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "false"
     variant.buildConfigField "String", "SAFETYNET_KEY", "\"6LdD7TccAAAAAFe3HN177kHruh3G97aaUigKDOKh\""
 
     variant.buildConfigField "Integer", "AT_SITE_ID", "591721"
@@ -598,10 +594,7 @@ private setupDebugPTBuildConfig(variant, defaultEnvironment) {
 }
 
 private setupReleaseFRBuildConfig(variant) {
-    variant.buildConfigField "String", "ADJUST_TOKEN", "\"c9b3thpi11xc\""
-
     variant.buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
-    variant.buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "true"
 
     variant.buildConfigField "Integer", "AT_SITE_ID", "599091"
     variant.buildConfigField "String", "AT_LOG", "\"logc410\""
@@ -626,12 +619,7 @@ private setupReleasePTBuildConfig(variant) {
 
     variant.buildConfigField "String", "CDN_URL", "\"https://cdn.intermarche.com/mobileAppAssets/\""
     variant.buildConfigField "String", "CDN_URL_BASE_URL", "\"https://cdn.intermarche.pt/\""
-
-    variant.buildConfigField "String", "ADJUST_TOKEN", "\"adjustTokenPtDebug\""
-
     variant.buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
-    variant.buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "true"
-
     variant.buildConfigField "Integer", "AT_SITE_ID", "599091"
     variant.buildConfigField "String", "AT_LOG", "\"logc410\""
     variant.buildConfigField "String", "AT_SECURED_LOG", "\"logs1409\""

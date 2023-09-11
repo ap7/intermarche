@@ -26,30 +26,30 @@ android {
             buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "false"
 
         }
-        auto { initWith(buildTypes.debug) }
-        rc { initWith(buildTypes.release) }
-        ct { initWith(buildTypes.debug) }
         release {
             buildConfigField "String", "PIXIE_ID", "\"${pixi_id_release}\""
             buildConfigField "String", "ADJUST_TOKEN", "\"c9b3thpi11xc\""
 
-            buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "true"
-
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
+
+        auto { initWith(buildTypes.debug) }
+        ct { initWith(buildTypes.debug) }
+        rc { initWith(buildTypes.release) }
+
     }
 
     flavorDimensions += "country"
     productFlavors {
         fr {
             dimension "country"
+            buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "true"
         }
 
         pt {
             dimension "country"
             buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "false"
-
         }
     }
 

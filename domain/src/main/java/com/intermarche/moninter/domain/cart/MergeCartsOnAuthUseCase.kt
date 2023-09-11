@@ -48,9 +48,12 @@ class MergeCartsOnAuthUseCase(
     suspend fun shouldAskForMergeChoice(): MergeCartsInfos? {
         val anonymousCartsAmount = shoppingCartRepository.snapshot?.price ?: 0.0
         val connectedCarts = getConnectedCarts(shoppingCartRepository.snapshot)
+        val isSameCarts = shoppingCartRepository.snapshot?.price == connectedCarts?.amount &&
+            shoppingCartRepository.snapshot?.syncedItems?.map { it.productId }?.toSortedSet() ==
+            connectedCarts?.carts?.flatMap { it.items.map { item -> item.product.idProduit } }?.toSortedSet()
 
         return when {
-            anonymousCartsAmount == 0.0 -> {
+            anonymousCartsAmount == 0.0 || isSameCarts -> {
                 connectedCarts?.let { applyConnectedCart(it) }
                 null
             }

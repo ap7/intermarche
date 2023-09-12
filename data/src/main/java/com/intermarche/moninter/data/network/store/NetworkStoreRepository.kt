@@ -34,6 +34,7 @@ class NetworkStoreRepository(
                 query.latLon?.latitude,
                 query.latLon?.longitude,
                 query.radius,
+                query.zipCode,
             )
         }.mapCatching { response ->
             val resultList = response.results.map { it.toStore() }

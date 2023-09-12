@@ -120,7 +120,7 @@ fun CityWarningDelivery(
     currentSearchState: StateFlow<StoreLocatorSearch>,
 ) {
     val searchResult = currentSearchState.collectAsStateWithLifecycle().value
-    if (searchResult is StoreLocatorSearch.AddressSearch && searchResult.searchingCity) {
+    if (searchResult is StoreLocatorSearch.AddressSearch && searchResult.warningDeliveryCity) {
         ItmCard(
             modifier = Modifier.padding(16.dp),
             containerColor = warningLightColor,

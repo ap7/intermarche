@@ -23,6 +23,7 @@ interface StoreApi {
         @Query("lat") lat: Double?,
         @Query("lon") long: Double?,
         @Query("r") radius: Int?,
+        @Query("postalCode") postalCode: String?,
     ): StoresSearchResponseJson
 
     @GET("pdvs/v4/pdvs/zone")

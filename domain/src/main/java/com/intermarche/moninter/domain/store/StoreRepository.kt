@@ -23,6 +23,7 @@ interface StoreRepository {
         val minResult: Int? = null,
         val zone: LatLonBounds? = null,
         val radius: Int? = null,
+        val zipCode: String? = null,
     )
 
     data class StoresSearchResult(

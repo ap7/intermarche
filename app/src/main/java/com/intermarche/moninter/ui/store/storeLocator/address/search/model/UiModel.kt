@@ -60,6 +60,7 @@ sealed class StoreLocatorSearch : Parcelable {
         val zipCode: String,
         val city: String,
         val searchingCity: Boolean,
+        val warningDeliveryCity: Boolean,
     ) : StoreLocatorSearch()
 
     @Keep

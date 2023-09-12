@@ -17,10 +17,20 @@ class SearchStoresUseCase(private val storeRepository: StoreRepository) {
             )
         }, zipCode = zipCode, city = city)
 
-    suspend fun fetchStoresFromLocation(latLon: LatLon, city: String, zipCode: String): Result<StoreRepository.StoresSearchResult> =
+    suspend fun fetchStoresFromLocation(
+        latLon: LatLon,
+        city: String,
+        zipCode: String,
+        searchingCity: Boolean,
+    ): Result<StoreRepository.StoresSearchResult> =
         handleStoreSearchResult(storeSource = {
             storeRepository.fetchStores(
-                query = StoreRepository.Query(latLon = latLon, minResult = 10, radius = 10000),
+                query = StoreRepository.Query(
+                    latLon = latLon,
+                    minResult = 10,
+                    radius = 10000,
+                    zipCode = if (searchingCity) zipCode else null,
+                ),
             )
         }, zipCode = zipCode, city = city)
 

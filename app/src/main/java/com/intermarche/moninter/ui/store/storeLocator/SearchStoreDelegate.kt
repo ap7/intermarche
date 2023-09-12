@@ -54,9 +54,19 @@ interface SearchStoreDelegate {
     fun currentUserSearch(): StateFlow<StoreLocatorSearch>
     fun lastSearchResult(): StateFlow<StoresResultListState>
     fun enqueueUserSearchQuery(query: StoreLocatorQuery)
-    suspend fun saveStore(store: Store, storeType: StoreType, force: Boolean = false): Flow<SaveStoreState>
+    suspend fun saveStore(
+        store: Store,
+        storeType: StoreType,
+        force: Boolean = false,
+    ): Flow<SaveStoreState>
 
-    fun searchStores(position: LatLon, zipCode: String, city: String)
+    fun enqueueSearchStoreRequest(
+        position: LatLon,
+        zipCode: String,
+        city: String,
+        searchingCity: Boolean = false,
+    )
+
     fun enhanceQueryAddress(query: StoreLocatorQuery)
     fun updateFilter(filter: UiStoreQuickFilter)
     fun resetFilters()
@@ -99,10 +109,11 @@ class SearchStoreDelegateImpl(
         _currentUserSearch.mapLatest { search ->
             when (search) {
                 StoreLocatorSearch.None -> Unit
-                is StoreLocatorSearch.AddressSearch -> searchStores(
+                is StoreLocatorSearch.AddressSearch -> enqueueSearchStoreRequest(
                     position = search.position,
                     city = search.city,
                     zipCode = search.zipCode,
+                    searchingCity = search.searchingCity,
                 )
 
                 is StoreLocatorSearch.SearchByZone -> searchStoresByZone(
@@ -111,7 +122,7 @@ class SearchStoreDelegateImpl(
                     city = search.city,
                 )
 
-                is StoreLocatorSearch.AroundMeSearch -> searchStores(
+                is StoreLocatorSearch.AroundMeSearch -> enqueueSearchStoreRequest(
                     position = search.position,
                     city = search.city.orEmpty(),
                     zipCode = search.zipCode.orEmpty(),
@@ -136,13 +147,19 @@ class SearchStoreDelegateImpl(
     override fun isAccountCreationFlow(): Boolean =
         flowType == StoreLocFlowType.ACCOUNT_CREATION
 
-    override fun searchStores(position: LatLon, zipCode: String, city: String) {
+    override fun enqueueSearchStoreRequest(
+        position: LatLon,
+        zipCode: String,
+        city: String,
+        searchingCity: Boolean,
+    ) {
         executeStoreSearch(
             storeSource = {
                 searchStoresUseCase.fetchStoresFromLocation(
                     latLon = position,
                     city = city,
                     zipCode = zipCode,
+                    searchingCity = searchingCity,
                 )
             },
             errorAction = { throwable ->
@@ -270,12 +287,14 @@ class SearchStoreDelegateImpl(
         is StoreLocatorQuery.TextAddress -> enhanceAddressForQuery(query)?.takeIf {
             it.latLon != null
         }?.let {
+            val citySearch = it.type == StoreAutoCompleteAddressType.MUNICIPALITY
             StoreLocatorSearch.AddressSearch(
                 address = it.shortName,
                 position = it.latLon!!,
                 zipCode = it.zipCode.orEmpty(),
                 city = it.city.orEmpty(),
-                searchingCity = it.type == StoreAutoCompleteAddressType.MUNICIPALITY &&
+                searchingCity = citySearch,
+                warningDeliveryCity = citySearch &&
                     FeatureFlippingConfig.isCourbeIsoStorelocatorEnabled(),
             )
         }

@@ -88,7 +88,7 @@ class StoresListFragment :
             is StoresResultUiActions.RetryCall -> {
                 tagManager.tagInteractionRetrySearchCall()
                 when (val error = it.errorType) {
-                    is ErrorType.StoresSearchApiError -> searchDelegate.searchStores(
+                    is ErrorType.StoresSearchApiError -> searchDelegate.enqueueSearchStoreRequest(
                         position = error.position,
                         zipCode = error.zipCode,
                         city = error.city,

@@ -21,6 +21,7 @@ import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.signup.FieldValidationException
 import com.intermarche.moninter.domain.account.wallet.MeansOfPaymentRequestJson
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
@@ -228,9 +229,6 @@ class NetworkAccountService(
             else -> throwable
         }
     }
-
-    @Keep
-    data class FieldValidationException(val code: String) : Exception()
 
     override suspend fun getPELWalletUrl(
         firstName: String,

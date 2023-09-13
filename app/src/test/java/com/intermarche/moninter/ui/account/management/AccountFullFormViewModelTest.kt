@@ -9,7 +9,7 @@ import com.intermarche.moninter.domain.account.UpdateAccountInformationsUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
-import com.intermarche.moninter.ui.account.signup.FullFormModel
+import com.intermarche.moninter.ui.account.signup.legacy.FullFormModel
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock

@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".ui.account.signup.SignUpCredentialsBaseActivity">
+    tools:context=".ui.account.signup.legacy.SignUpCredentialsBaseActivity">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"

@@ -3,8 +3,9 @@ package com.intermarche.moninter.ui.account.management
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.UpdateAccountInformationsUseCase
-import com.intermarche.moninter.ui.account.signup.FullFormModel
-import com.intermarche.moninter.ui.account.signup.FullFormViewModel
+import com.intermarche.moninter.domain.account.signup.AccountSignupErrorHandler
+import com.intermarche.moninter.ui.account.signup.legacy.FullFormModel
+import com.intermarche.moninter.ui.account.signup.legacy.FullFormViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -69,7 +70,7 @@ class AccountCompletionViewModel(
             }
                 .onFailure {
                     isLoading.set(false)
-                    val error = handleError(it)
+                    val error = AccountSignupErrorHandler.handleSignupError(it)
                     _singleEvent.emit(SingleEvent.AccountCreationFailure(error))
                 }
         }

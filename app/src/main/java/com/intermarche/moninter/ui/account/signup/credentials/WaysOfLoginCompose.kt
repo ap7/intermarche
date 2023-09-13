@@ -24,15 +24,15 @@ import com.intermarche.moninter.ui.designsystem.foundations.SubtitleB
 import com.intermarche.moninter.ui.splash.view.LoginProvider
 
 @Composable
-fun SignUpCredentialsScreenCompose(
+fun WaysOfLoginCompose(
+    modifier: Modifier = Modifier,
     providers: List<LoginProvider>,
     onLoginWithProviderClick: (LoginProvider) -> Unit,
 ) {
     MonInterTheme {
         Column(
-            Modifier.fillMaxWidth()
-                .wrapContentHeight()
-                .padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 0.dp),
+            modifier.fillMaxWidth()
+                .wrapContentHeight(),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             providers.forEach {
@@ -116,7 +116,8 @@ fun DividerWithWordingCompose(
 private fun DividerWithWordingPreview() {
     MonInterTheme {
         Column(Modifier.fillMaxWidth()) {
-            SignUpCredentialsScreenCompose(
+            WaysOfLoginCompose(
+                Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 0.dp),
                 listOf(
                     LoginProvider.Google(isActivated = true),
                     LoginProvider.Apple(isActivated = true),

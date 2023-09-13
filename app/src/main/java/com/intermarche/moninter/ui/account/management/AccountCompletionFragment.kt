@@ -7,7 +7,7 @@ import android.view.View
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.intermarche.moninter.ui.account.signup.FullFormFragment
+import com.intermarche.moninter.ui.account.signup.legacy.FullFormFragment
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector

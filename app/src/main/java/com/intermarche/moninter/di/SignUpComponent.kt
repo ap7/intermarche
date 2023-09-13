@@ -13,10 +13,10 @@ import com.intermarche.moninter.ui.account.management.credential.AccountChangeMa
 import com.intermarche.moninter.ui.account.management.credential.AccountChangePasswordActivity
 import com.intermarche.moninter.ui.account.management.credential.AccountCredentialsInfosActivity
 import com.intermarche.moninter.ui.account.management.profile.AccountProfileActivity
-import com.intermarche.moninter.ui.account.signup.SignUpCredentialsBaseActivity
-import com.intermarche.moninter.ui.account.signup.SignUpTypeActivity
-import com.intermarche.moninter.ui.account.signup.SignUpTypePartFragment
-import com.intermarche.moninter.ui.account.signup.SignUpTypeProFragment
+import com.intermarche.moninter.ui.account.signup.legacy.SignUpCredentialsBaseActivity
+import com.intermarche.moninter.ui.account.signup.legacy.SignUpTypeActivity
+import com.intermarche.moninter.ui.account.signup.legacy.SignUpTypePartFragment
+import com.intermarche.moninter.ui.account.signup.legacy.SignUpTypeProFragment
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpTypeActivity
 import dagger.Subcomponent
 

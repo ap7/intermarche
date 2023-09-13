@@ -3123,5 +3123,22 @@
     <string name="loyalty_linking_info_mandatory">T_Tous les champs sont obligatoires.</string>
 
     <string name="advantages_title_generic">T_Mes avantages</string>
+
+    <string name="signup_credentials_pdp_title">T_Politique de données personnelles</string>
+    <string name="signup_credentials_pdp_text">T_Les champs marqués d\'un astérisque sont obligatoires. À défaut, votre demande d\'inscription ne pourra pas être prise en compte. Le responsable de traitement est ITM ALIMENTAIRE INTERNATIONAL, dont le siège social est situé 24 rue Auguste Chabrières 75015 PARIS.\nVos données à caractère personnel sont traitées pour la création de votre compte, l\'exécution de vos commandes passées via l\'application mobile, la gestion de la facturation, la communication et l\'échange d\'informations entre nous, le suivi de la relation-client, la gestion de vos commentaires sur nos produits ou services, la participation à des jeux-concours, la prospection commerciale (y compris personnalisée en fonction de vos préférences) et la gestion de vos demandes d’exercice de droits.\nNous utilisons le service reCAPTCHA de Google pour protéger le site contre les logiciels automatiques et les risques d\'intrusion sur le site. Il s\'agit d\'un service de protection des entrées des formulaires sur notre site. À cette fin, certaines données vous concernant sont susceptibles d\'être transmises à Google. Pour plus d\'informations, vous pouvez consulter les règles de confidentialité de Google.\nVous disposez d\'un droit d’accès, de rectification, d\'effacement de vos données à caractère personnel, d\'un droit à la limitation du traitement, d\'un droit d’opposition, d\'un droit à la portabilité de vos données et du droit de définir des directives relatives à la conservation, à l\'effacement et à la communication de vos données à caractère personnel après votre décès.\nEn savoir plus sur le traitements de vos données et sur la gestion de vos droits</string>
+    <string name="signup_credentials_pdp_google_link">T_règles de confidentialité</string>
+    <string name="signup_credentials_pdp_google_link_url">https://policies.google.com/privacy?hl=fr</string>
+    <string name="signup_credentials_pdp_link">T_En savoir plus sur le traitements de vos données et sur la gestion de vos droits</string>
+    <string name="signup_credentials_pdp_link_url">https://www.intermarche.com/informations-legales/donnees-personnelles-et-cookies</string>
+    <string name="signup_credentials_see_more">T_Voir le détail</string>
+    <string name="signup_credentials_see_less">T_Voir moins</string>
+    <string name="signup_credentials_password_conditions_title">T_Votre mot de passe doit contenir au moins :</string>
+    <string name="signup_credentials_password_condition_length_title">T_8 caractères</string>
+    <string name="signup_credentials_password_condition_uppercase_title">T_1 majuscule</string>
+    <string name="signup_credentials_password_condition_lowercase_title">T_1 minuscule</string>
+    <string name="signup_credentials_password_condition_number_title">T_1 chiffre</string>
+    <string name="signup_credentials_password_condition_special_character_title">T_1 caractère spécial (@,!, &amp; …)</string>
+    <string name="signup_credentials_title">T_Mes identifiants</string>
+
 </resources>
 

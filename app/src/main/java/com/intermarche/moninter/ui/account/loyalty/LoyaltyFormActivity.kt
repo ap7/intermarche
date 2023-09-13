@@ -15,7 +15,7 @@ import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.isPtFlavor
 import com.intermarche.moninter.ui.account.configureForPostalCode
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
-import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
+import com.intermarche.moninter.ui.account.signup.legacy.legalSubscriptionBirthDate
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.views.DateInputView

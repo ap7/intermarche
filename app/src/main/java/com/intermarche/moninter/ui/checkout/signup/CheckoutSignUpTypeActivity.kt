@@ -7,7 +7,7 @@ import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.PagerViewBaseActivity
-import com.intermarche.moninter.ui.account.signup.SignUpViewModel
+import com.intermarche.moninter.ui.account.signup.legacy.SignUpViewModel
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor

@@ -11,7 +11,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.SignOutActivity
-import com.intermarche.moninter.ui.account.signup.SignUpTypeActivity
+import com.intermarche.moninter.ui.account.signup.legacy.SignUpTypeActivity
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.store.data.StoreType

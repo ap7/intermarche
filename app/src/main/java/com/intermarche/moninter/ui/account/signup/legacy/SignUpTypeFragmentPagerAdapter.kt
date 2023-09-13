@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account.signup
+package com.intermarche.moninter.ui.account.signup.legacy
 
 import android.content.Context
 import androidx.fragment.app.Fragment

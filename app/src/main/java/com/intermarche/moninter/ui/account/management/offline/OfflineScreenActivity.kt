@@ -11,9 +11,9 @@ import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.account.signup.credentials.SignUpCredentialsActivity
+import com.intermarche.moninter.ui.account.signup.FlowType
+import com.intermarche.moninter.ui.account.signup.SignUpFlowActivity
 import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
-import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpCredentialsActivity
 import com.intermarche.moninter.ui.shared.entities.parcelable
 import com.intermarche.moninter.ui.splash.view.LoginProvider
 import com.intermarche.moninter.ui.splash.view.SignInDialog
@@ -165,18 +165,13 @@ class OfflineScreenActionDelegateImpl : OfflineScreenActionDelegate {
             }
 
             OfflineScreenActions.CreateAccount -> {
-                if (isFromCart) {
-                    activity.goTo(
-                        CheckoutSignUpCredentialsActivity.createIntent(activity),
-                    )
-                } else {
-                    activity.goTo(
-                        SignUpCredentialsActivity.createIntent(
-                            activity,
-                            isFirstStartup = isFreshVisitor,
-                        ),
-                    )
-                }
+                activity.goTo(
+                    SignUpFlowActivity.createIntent(
+                        source = activity,
+                        isFirstStartup = isFreshVisitor,
+                        flowType = if (isFromCart) FlowType.CHECKOUT else FlowType.ACCOUNT,
+                    ),
+                )
             }
 
             OfflineScreenActions.ConnectWithApple -> {

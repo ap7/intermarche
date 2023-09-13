@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account.signup
+package com.intermarche.moninter.ui.account.signup.legacy
 
 import android.os.Bundle
 import android.os.Handler
@@ -12,7 +12,10 @@ import android.widget.ScrollView
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AlertDialog
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.unit.dp
 import androidx.core.widget.doOnTextChanged
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -25,6 +28,8 @@ import com.intermarche.moninter.domain.CaptchaErrorException
 import com.intermarche.moninter.domain.account.EmailAlreadyUsedWithSocialAccountException
 import com.intermarche.moninter.domain.account.EmailDomainNotAcceptedException
 import com.intermarche.moninter.domain.account.InvalidEmailException
+import com.intermarche.moninter.domain.account.signup.EmailAlreadyExistException
+import com.intermarche.moninter.domain.account.signup.InactiveAccountException
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreNotSelectedException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -34,7 +39,9 @@ import com.intermarche.moninter.ui.PagerViewBaseActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationManager
 import com.intermarche.moninter.ui.account.recaptcha.RecaptchaManager
 import com.intermarche.moninter.ui.account.recaptcha.RecaptchaMangerImpl
-import com.intermarche.moninter.ui.account.signup.credentials.SignUpCredentialsScreenCompose
+import com.intermarche.moninter.ui.account.signup.SignUpFlowActivity.Companion.ARG_IS_FIRST_STARTUP
+import com.intermarche.moninter.ui.account.signup.credentials.SingleEvent
+import com.intermarche.moninter.ui.account.signup.credentials.WaysOfLoginCompose
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.shared.views.form.Field.EmailField
 import com.intermarche.moninter.ui.shared.views.form.Field.StrongPasswordField
@@ -68,11 +75,6 @@ abstract class SignUpCredentialsBaseActivity :
     override var id: Int? = null
     override var screenNamesList: List<String>? =
         listOf(SignUpCredentialsBaseActivity::class.java.simpleName)
-
-    companion object {
-        const val ARG_FROM_LOYALTY = "arg_from_loyalty"
-        const val ARG_IS_FIRST_STARTUP = "arg-is-first-startup"
-    }
 
     private val backPressedCallback = object : OnBackPressedCallback(true) {
         override fun handleOnBackPressed() {
@@ -111,7 +113,6 @@ abstract class SignUpCredentialsBaseActivity :
     lateinit var viewModel: SignUpViewModel
     private val bindings by bind<SignupEmailActivityBinding>(R.id.signup_email_layout)
     private var isFirstStartup = false
-    protected var isFromLoyalty = false
 
     // ================================================
     // Lifecycle
@@ -126,7 +127,6 @@ abstract class SignUpCredentialsBaseActivity :
         toolbar?.setNavigationOnClickListener { finish() }
 
         isFirstStartup = intent.getBooleanExtra(ARG_IS_FIRST_STARTUP, isFirstStartup)
-        isFromLoyalty = intent.getBooleanExtra(ARG_FROM_LOYALTY, false)
         initConnectWithSocialProviderSection()
         initForm()
         onBackPressedDispatcher.addCallback(this, backPressedCallback)
@@ -143,7 +143,12 @@ abstract class SignUpCredentialsBaseActivity :
                 FeatureFlippingConfig.isSocialLoginWithAppleEnabled()
             ) {
                 setContent {
-                    SignUpCredentialsScreenCompose(
+                    WaysOfLoginCompose(
+                        modifier = Modifier.padding(
+                            start = 16.dp,
+                            end = 16.dp,
+                            top = 24.dp,
+                        ),
                         providers = listOf(
                             LoginProvider.Google(),
                             LoginProvider.Apple(),
@@ -406,10 +411,12 @@ abstract class SignUpCredentialsBaseActivity :
                     onValidationCallback()
                 }
 
-                is SignUpViewModel.SingleEvent.ShowResendActivationMailError,
-                SignUpViewModel.SingleEvent.ShowResendActivationMailSuccess,
-                -> {
-                    handleNewActivationMailResponseEvent(this, it) {
+                SignUpViewModel.SingleEvent.ShowResendActivationMailSuccess -> {
+                    handleNewActivationMailResponseEvent(this)
+                }
+
+                is SignUpViewModel.SingleEvent.ShowResendActivationMailError -> {
+                    handleNewActivationMailResponseEvent(this, it.throwable) {
                         viewModel.requestNewActivationLink()
                     }
                 }

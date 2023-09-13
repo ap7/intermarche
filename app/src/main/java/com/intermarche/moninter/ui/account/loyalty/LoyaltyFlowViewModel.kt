@@ -25,7 +25,7 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LsCardFlow
-import com.intermarche.moninter.ui.account.signup.FullFormModel
+import com.intermarche.moninter.ui.account.signup.legacy.FullFormModel
 import com.intermarche.moninter.ui.tos.TosViewModel
 import io.reactivex.Observable
 import io.reactivex.Single

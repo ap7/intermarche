@@ -7,7 +7,6 @@ import com.intermarche.moninter.data.network.HttpApiFactory
 import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
 import com.intermarche.moninter.data.network.account.entity.NewAccountJson
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService
-import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldValidationException
 import com.intermarche.moninter.data.network.account.management.willInvalidateToken
 import com.intermarche.moninter.data.utils.MockServer
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -18,6 +17,7 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.UpdateAccountException
+import com.intermarche.moninter.domain.account.signup.FieldValidationException
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.CoroutinesTestRule

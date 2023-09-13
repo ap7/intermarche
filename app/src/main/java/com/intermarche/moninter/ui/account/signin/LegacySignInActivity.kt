@@ -11,7 +11,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UnauthorizedException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.account.signup.credentials.SignUpCredentialsActivity
+import com.intermarche.moninter.ui.account.signup.SignUpFlowActivity
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
@@ -79,7 +79,7 @@ class LegacySignInActivity : BaseActivity(R.layout.signin_activity) {
         formValidator.setFormRootView(formContainer)
 
         signInNextButton.setOnClickListener { attemptSignIn() }
-        createSignUpCta.setOnClickListener { goTo(SignUpCredentialsActivity.createIntent(this)) }
+        createSignUpCta.setOnClickListener { goTo(SignUpFlowActivity.createIntent(this)) }
 
         emailInputLayout.validator = Field.EmailField::validate
 

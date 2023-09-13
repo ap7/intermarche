@@ -2,10 +2,13 @@ package com.intermarche.moninter.ui.account.signup
 
 import android.content.SharedPreferences
 import app.cash.turbine.test
-import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldValidationException
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.UpdateSocialAccountUseCase
+import com.intermarche.moninter.domain.account.signup.EmailAlreadyExistException
+import com.intermarche.moninter.domain.account.signup.FieldValidationException
+import com.intermarche.moninter.domain.account.signup.InactiveAccountException
+import com.intermarche.moninter.domain.account.signup.UnexpectedAccountException
 import com.intermarche.moninter.domain.loyalty.CreateLoyaltyCardUseCase
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.domain.store.user.UserShouldChoose
@@ -13,6 +16,8 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.ui.account.Data.store
+import com.intermarche.moninter.ui.account.signup.legacy.FullFormModel
+import com.intermarche.moninter.ui.account.signup.legacy.SignUpViewModel
 import com.intermarche.moninter.ui.account.signup.loyalty.UiLoyaltyChoiceState
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any

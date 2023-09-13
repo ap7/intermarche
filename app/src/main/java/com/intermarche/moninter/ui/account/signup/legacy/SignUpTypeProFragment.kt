@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account.signup
+package com.intermarche.moninter.ui.account.signup.legacy
 
 import android.app.Activity
 import android.content.Context
@@ -17,6 +17,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.SignupIdentityFormProFragmentBinding
 import com.intermarche.moninter.domain.CaptchaErrorException
 import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.signup.EmailAlreadyExistException
+import com.intermarche.moninter.domain.account.signup.InactiveAccountException
 import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.ui.BasePlacesFragment
 import com.intermarche.moninter.ui.OnAddressResolved
@@ -116,15 +118,6 @@ class SignUpTypeProFragment :
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 viewModel.singleEvent.collectLatest {
-                    handleNewActivationMailResponseEvent(requireActivity(), it) {
-                        viewModel.requestNewActivationLink()
-                    }
-                }
-            }
-        }
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                viewModel.singleEvent.collectLatest {
                     when (it) {
                         is SignUpViewModel.SingleEvent.AccountCreationFailure -> {
                             onAccountCreationError(it.throwable)
@@ -168,6 +161,16 @@ class SignUpTypeProFragment :
                                     }
                                 },
                             )
+                        }
+
+                        SignUpViewModel.SingleEvent.ShowResendActivationMailSuccess -> {
+                            handleNewActivationMailResponseEvent(requireActivity())
+                        }
+
+                        is SignUpViewModel.SingleEvent.ShowResendActivationMailError -> {
+                            handleNewActivationMailResponseEvent(requireActivity(), it.throwable) {
+                                viewModel.requestNewActivationLink()
+                            }
                         }
 
                         else -> Unit

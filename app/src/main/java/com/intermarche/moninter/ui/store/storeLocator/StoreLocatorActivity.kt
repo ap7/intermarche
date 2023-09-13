@@ -14,7 +14,7 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.signout.SocialAccountSignoutDelegate
 import com.intermarche.moninter.ui.account.signout.SocialAccountSignoutDelegateImpl
-import com.intermarche.moninter.ui.account.signup.SignUpTypeActivity
+import com.intermarche.moninter.ui.account.signup.legacy.SignUpTypeActivity
 import com.intermarche.moninter.ui.loadingDialog
 import com.intermarche.moninter.ui.shared.entities.serializable
 import com.intermarche.moninter.ui.showAlertDialog

@@ -26,6 +26,7 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
@@ -69,6 +70,7 @@ fun ItmOutlinedTextField(
     imeAction: ImeAction = ImeAction.Done,
     singleLine: Boolean = false,
     maxLines: Int = Int.MAX_VALUE,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
     keyboardActions: KeyboardActions? = null,
 ) {
     val colors = TextFieldDefaults.textFieldColors(
@@ -160,9 +162,11 @@ fun ItmOutlinedTextField(
                 imeAction = imeAction,
                 keyboardType = keyboardType,
             ),
-            keyboardActions = keyboardActions ?: KeyboardActions(onDone = { keyboardController?.hide() }),
+            keyboardActions = keyboardActions
+                ?: KeyboardActions(onDone = { keyboardController?.hide() }),
             singleLine = singleLine,
             maxLines = maxLines,
+            visualTransformation = visualTransformation,
             modifier = Modifier.fillMaxWidth(),
         )
         if (bottomLabel != null || counterLabel != null) {

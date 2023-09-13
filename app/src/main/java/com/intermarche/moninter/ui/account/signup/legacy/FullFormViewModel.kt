@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account.signup
+package com.intermarche.moninter.ui.account.signup.legacy
 
 import androidx.annotation.UiThread
 import androidx.databinding.ObservableBoolean
@@ -6,15 +6,9 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
-import com.intermarche.moninter.data.network.account.management.NetworkAccountService
-import com.intermarche.moninter.domain.CaptchaErrorException
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
-import com.intermarche.moninter.domain.account.EmailAlreadyUsedWithSocialAccountException
-import com.intermarche.moninter.domain.account.EmailDomainNotAcceptedException
-import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.account.isMobilePhone
-import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.isPtFlavor
 import kotlinx.coroutines.CoroutineDispatcher
@@ -23,11 +17,6 @@ abstract class FullFormViewModel(
     val form: FullFormModel,
     val backgroundDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
-    companion object {
-        private const val USER_NOT_ACTIVATED_ERROR_CODE = "USER_NOT_ACTIVATED"
-        private const val EMAIL_ALREADY_USED_ERROR_CODE = "EMAIL_ALREADY_USED"
-        private const val NOT_ACTIVE_ACCOUNT_ERROR_CODE = "erreur.compte.inactif"
-    }
 
     abstract val isCreation: Boolean
 
@@ -126,41 +115,4 @@ abstract class FullFormViewModel(
             communication = form.optoutCommunications?.not() ?: true
         }
     }
-
-    protected fun handleError(throwable: Throwable): Throwable {
-        return when (throwable) {
-            is NetworkAccountService.FieldValidationException -> {
-                when (throwable.code) {
-                    EMAIL_ALREADY_USED_ERROR_CODE -> {
-                        EmailAlreadyExistException()
-                    }
-
-                    InvalidEmailException.ERROR_CODE -> {
-                        InvalidEmailException()
-                    }
-
-                    EmailAlreadyUsedWithSocialAccountException.ERROR_CODE -> {
-                        EmailAlreadyUsedWithSocialAccountException()
-                    }
-
-                    NOT_ACTIVE_ACCOUNT_ERROR_CODE, USER_NOT_ACTIVATED_ERROR_CODE -> {
-                        InactiveAccountException()
-                    }
-
-                    EmailDomainNotAcceptedException.ERROR_CODE -> {
-                        EmailDomainNotAcceptedException()
-                    }
-
-                    else -> UnexpectedAccountException()
-                }
-            }
-
-            is LoyaltyException, is CaptchaErrorException -> throwable
-            else -> UnexpectedAccountException()
-        }
-    }
 }
-
-class EmailAlreadyExistException : Exception()
-class InactiveAccountException : Exception()
-class UnexpectedAccountException(message: String? = null) : Exception(message)

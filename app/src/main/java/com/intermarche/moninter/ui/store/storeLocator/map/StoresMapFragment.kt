@@ -13,7 +13,7 @@ import androidx.navigation.fragment.navArgs
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.signout.SocialAccountSignoutDelegate
 import com.intermarche.moninter.ui.account.signout.SocialAccountSignoutDelegateImpl
-import com.intermarche.moninter.ui.account.signup.SignUpTypeActivity
+import com.intermarche.moninter.ui.account.signup.legacy.SignUpTypeActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.utils.ChipsState
 import com.intermarche.moninter.ui.store.details.StoreDetailsActivityResultContract

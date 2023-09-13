@@ -17,7 +17,7 @@ import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.management.offline.OfflineScreenActionDelegate
 import com.intermarche.moninter.ui.account.management.offline.OfflineScreenActionDelegateImpl
 import com.intermarche.moninter.ui.account.management.offline.OfflineScreenCompose
-import com.intermarche.moninter.ui.account.signup.credentials.SignUpCredentialsActivity
+import com.intermarche.moninter.ui.account.signup.SignUpFlowActivity
 import com.intermarche.moninter.ui.splash.view.LoginProvider
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
@@ -135,8 +135,8 @@ class AccountNotConnectedFragment :
             signUpButton.setOnClickListener {
                 context?.run {
                     goTo(
-                        SignUpCredentialsActivity.createIntent(
-                            this,
+                        SignUpFlowActivity.createIntent(
+                            source = this,
                         ),
                     )
                 }

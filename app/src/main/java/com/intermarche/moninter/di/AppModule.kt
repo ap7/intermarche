@@ -196,6 +196,7 @@ import com.intermarche.moninter.ui.account.sav.AccountSavContactFormThemesViewMo
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesViewModelFactory
 import com.intermarche.moninter.ui.account.sav.SendMessageViewModelFactory
 import com.intermarche.moninter.ui.account.savings.SavingsViewModelFactory
+import com.intermarche.moninter.ui.account.signup.credentials.SignUpWithCredentialsViewModelFactory
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModelFactory
 import com.intermarche.moninter.ui.cart.cartitemcomment.CartItemCommentViewModelFactory
 import com.intermarche.moninter.ui.cart.recommendation.CartRecommendationViewModelFactory
@@ -2095,5 +2096,16 @@ class AppModule(private val application: Application) {
         now,
         prospectusProviderUseCase,
         tagManager,
+    )
+
+    @Provides
+    fun provideSignUpWithCredentialsViewModelFactory(
+        accountService: AccountService,
+        emailActivationService: EmailActivationService,
+        keyEnvConfig: KeyEnvConfig,
+    ) = SignUpWithCredentialsViewModelFactory(
+        accountService,
+        emailActivationService,
+        keyEnvConfig.recaptchaEnterpriseKey,
     )
 }

@@ -12,7 +12,7 @@ import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.account.management.offline.OfflineScreenActionDelegate
 import com.intermarche.moninter.ui.account.management.offline.OfflineScreenActionDelegateImpl
 import com.intermarche.moninter.ui.account.management.offline.OfflineScreenCompose
-import com.intermarche.moninter.ui.account.signup.credentials.SignUpCredentialsActivity
+import com.intermarche.moninter.ui.account.signup.SignUpFlowActivity
 import com.intermarche.moninter.ui.favourite.FavouriteCallback.HandleStoreState
 import com.intermarche.moninter.ui.favourite.FavouriteCallback.LaunchFavouriteListsActivity
 import com.intermarche.moninter.ui.favourite.FavouriteCallback.LaunchFavouriteProductsActivity
@@ -85,7 +85,7 @@ class FavouriteActivity :
                         launchSignInFragment()
                     }
 
-                    OnSignUpClick -> goTo(SignUpCredentialsActivity.createIntent(this))
+                    OnSignUpClick -> goTo(SignUpFlowActivity.createIntent(this))
                     LaunchMemoActivity -> goTo(GroceryMemoActivity.createIntent(this))
                     FavouriteCallback.LaunchScanHistoryActivity -> goTo(
                         ScanHistoryActivity.createIntent(

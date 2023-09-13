@@ -4,7 +4,7 @@ import com.intermarche.moninter.domain.account.Account.Country.Companion.FRANCE_
 import com.intermarche.moninter.domain.account.Account.Country.Companion.PORTUGAL_CODE
 import com.intermarche.moninter.isFrFlavor
 import com.intermarche.moninter.isPtFlavor
-import com.intermarche.moninter.ui.account.signup.CompanyIdType
+import com.intermarche.moninter.ui.account.signup.legacy.CompanyIdType
 
 object AppVariantConfig {
     val companyIdType = if (isFrFlavor()) {

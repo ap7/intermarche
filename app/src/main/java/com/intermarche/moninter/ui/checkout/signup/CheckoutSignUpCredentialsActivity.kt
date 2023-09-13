@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.checkout.signup
 
 import android.content.Context
-import com.intermarche.moninter.ui.account.signup.SignUpCredentialsBaseActivity
+import com.intermarche.moninter.ui.account.signup.legacy.SignUpCredentialsBaseActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.intentFor
 

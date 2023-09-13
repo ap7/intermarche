@@ -1,13 +1,13 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    tools:context=".ui.account.signup.SignUpCredentialsBaseActivity">
+    tools:context=".ui.account.signup.legacy.SignUpCredentialsBaseActivity">
 
     <data>
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.account.signup.SignUpViewModel" />
+            type="com.intermarche.moninter.ui.account.signup.legacy.SignUpViewModel" />
     </data>
 
     <LinearLayout

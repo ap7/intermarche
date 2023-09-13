@@ -40,8 +40,8 @@ import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.account.signup.hintSubscriptionBirthDate
-import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
+import com.intermarche.moninter.ui.account.signup.legacy.hintSubscriptionBirthDate
+import com.intermarche.moninter.ui.account.signup.legacy.legalSubscriptionBirthDate
 import com.intermarche.moninter.ui.home.UiHomeProspectus
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.prospectus.view.FlutterProspectusActivity

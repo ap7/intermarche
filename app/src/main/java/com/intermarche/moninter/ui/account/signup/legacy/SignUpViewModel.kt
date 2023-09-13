@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account.signup
+package com.intermarche.moninter.ui.account.signup.legacy
 
 import androidx.annotation.Keep
 import androidx.databinding.ObservableBoolean
@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.account.UpdateSocialAccountUseCase
 import com.intermarche.moninter.domain.account.asMailInput
 import com.intermarche.moninter.domain.account.isAccountIncomplete
+import com.intermarche.moninter.domain.account.signup.AccountSignupErrorHandler
 import com.intermarche.moninter.domain.cart.CartsSyncerUseCase
 import com.intermarche.moninter.domain.loyalty.CreateLoyaltyCardUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyTosData
@@ -71,7 +72,7 @@ class SignUpViewModel(
                 accountService.validateCredentials(it, form.password, captchaToken).onSuccess {
                     _singleEvent.emit(SingleEvent.EmailValidationSuccess)
                 }.onFailure { throwable ->
-                    val error = handleError(throwable)
+                    val error = AccountSignupErrorHandler.handleSignupError(throwable)
                     _singleEvent.emit(
                         SingleEvent.EmailValidationError(error),
                     )
@@ -155,7 +156,7 @@ class SignUpViewModel(
                     withContext(Dispatchers.Main) {
                         isLoading.set(false)
                     }
-                    val error = handleError(it)
+                    val error = AccountSignupErrorHandler.handleSignupError(it)
                     _singleEvent.emit(SingleEvent.SocialLoginFinalisationFailure(error))
                 }
         }
@@ -176,7 +177,7 @@ class SignUpViewModel(
                     withContext(Dispatchers.Main) {
                         isLoading.set(false)
                     }
-                    val error = handleError(it)
+                    val error = AccountSignupErrorHandler.handleSignupError(it)
                     _singleEvent.emit(SingleEvent.AccountCreationFailure(error))
                 }
         }

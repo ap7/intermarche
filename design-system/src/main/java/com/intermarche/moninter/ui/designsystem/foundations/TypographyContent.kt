@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.defaultTextColor
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
@@ -198,6 +199,7 @@ fun TextContentSR(
     color: Color = defaultTextColor,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
+    textDecoration: TextDecoration = TextDecoration.None,
     softWrap: Boolean = true,
     maxLines: Int = Int.MAX_VALUE,
     inlineContent: Map<String, InlineTextContent> = mapOf(),
@@ -214,6 +216,7 @@ fun TextContentSR(
         maxLines = maxLines,
         inlineContent = inlineContent,
         onTextLayout = onTextLayout,
+        textDecoration = textDecoration,
     )
 }
 

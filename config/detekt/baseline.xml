@@ -502,8 +502,8 @@
     <ID>ImportOrdering:com.intermarche.moninter.ui.account.sav.AccountContactFormDetailsViewModel.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.account.sav.SendMessageSavActivity.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.account.signin.LegacySignInActivity.kt:3</ID>
-    <ID>ImportOrdering:com.intermarche.moninter.ui.account.signup.SignUpCredentialsBaseActivity.kt:3</ID>
-    <ID>ImportOrdering:com.intermarche.moninter.ui.account.signup.SignUpTypeProFragment.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.ui.account.signup.legacy.SignUpCredentialsBaseActivity.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.ui.account.signup.legacy.SignUpTypeProFragment.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.cart.UiCartItemTest.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.cart.cartitemcomment.CartItemCommentActivity.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.cart.recommendation.CartRecommendationFragment.kt:3</ID>
@@ -1776,10 +1776,10 @@
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.sav.AccountContactFormThemesActivity.kt:40</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.sav.OrdersListSavActivity.kt:111</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.signin.SignInViewModel.kt:15</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.signup.SignUpCredentialsBaseActivity.kt:303</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.signup.legacy.SignUpCredentialsBaseActivity.kt:303</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.signup.SignUpFlowActivity.kt:21</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.signup.SignUpTypeActivity.kt:87</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.signup.SignUpTypeProFragment.kt:127</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.signup.legacy.SignUpTypeActivity.kt:87</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.signup.legacy.SignUpTypeProFragment.kt:127</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.signup.SignUpViewModelTest.kt:45</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModelTest.kt:28</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModelTest.kt:42</ID>

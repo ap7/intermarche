@@ -5,8 +5,8 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseFragmentPagerAdapter
-import com.intermarche.moninter.ui.account.signup.SignUpTypePartFragment
-import com.intermarche.moninter.ui.account.signup.SignUpTypeProFragment
+import com.intermarche.moninter.ui.account.signup.legacy.SignUpTypePartFragment
+import com.intermarche.moninter.ui.account.signup.legacy.SignUpTypeProFragment
 
 class CheckoutSignUpTypeFragmentPagerAdapter(private val context: Context, fm: FragmentManager) :
     BaseFragmentPagerAdapter(fm) {

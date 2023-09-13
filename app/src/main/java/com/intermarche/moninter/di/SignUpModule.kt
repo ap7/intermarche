@@ -28,8 +28,8 @@ import com.intermarche.moninter.ui.account.management.credential.AccountChangeMa
 import com.intermarche.moninter.ui.account.management.credential.AccountChangePasswordViewModelFactory
 import com.intermarche.moninter.ui.account.management.credential.AccountCredentialInfosViewModelFactory
 import com.intermarche.moninter.ui.account.management.profile.AccountProfileViewModelFactory
-import com.intermarche.moninter.ui.account.signup.FullFormModel
-import com.intermarche.moninter.ui.account.signup.SignUpViewModel
+import com.intermarche.moninter.ui.account.signup.legacy.FullFormModel
+import com.intermarche.moninter.ui.account.signup.legacy.SignUpViewModel
 import dagger.Module
 import dagger.Provides
 

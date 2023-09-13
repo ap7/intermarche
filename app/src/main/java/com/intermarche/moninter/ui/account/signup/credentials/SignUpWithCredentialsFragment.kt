@@ -13,6 +13,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
@@ -160,6 +161,9 @@ class SignUpWithCredentialsFragment :
                     when (it) {
                         SingleEvent.EmailValidationSuccess -> {
                             viewModel.updateLoading(false)
+                            findNavController().navigate(
+                                SignUpWithCredentialsFragmentDirections.fromCredentialsToLoyalty(),
+                            )
                             // store form values into activity shared VM
                             // go to next step in the signup tunnel
                             Toast.makeText(

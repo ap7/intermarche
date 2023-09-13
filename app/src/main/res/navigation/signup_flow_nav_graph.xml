@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<navigation
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/signup_flow_nav_graph"
     app:startDestination="@id/signup_with_credentials_fragment">
@@ -10,11 +9,27 @@
         android:name="com.intermarche.moninter.ui.account.signup.credentials.SignUpWithCredentialsFragment">
         <argument
             android:name="isFirstStartup"
-            app:argType="boolean"
-            android:defaultValue="false" />
+            android:defaultValue="false"
+            app:argType="boolean" />
         <argument
             android:name="flowType"
             app:argType="com.intermarche.moninter.ui.account.signup.FlowType" />
+        <action
+            android:id="@+id/from_credentials_to_loyalty"
+            app:destination="@id/signup_loyalty_fragment"
+            app:launchSingleTop="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/signup_loyalty_fragment"
+        android:name="com.intermarche.moninter.ui.account.signup.loyalty.SignUpLoyaltyFragment">
+        <action
+            android:id="@+id/from_loyalty_to_credentials"
+            app:destination="@id/signup_with_credentials_fragment"
+            app:launchSingleTop="true"
+            app:popUpTo="@+id/signup_loyalty_fragment"
+            app:popUpToInclusive="true" />
+
     </fragment>
 
 

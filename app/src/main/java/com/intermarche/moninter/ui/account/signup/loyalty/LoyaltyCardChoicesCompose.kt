@@ -41,12 +41,13 @@ import kotlinx.coroutines.flow.StateFlow
 fun LoyaltyCardChoicesCompose(
     state: StateFlow<UiLoyaltyState>,
     event: (LoyaltySingleEvent) -> Unit,
+    hideSubtitle: Boolean = false,
 ) {
     val uiLoyaltyState = state.collectAsStateWithLifecycle().value
     Column(Modifier.fillMaxWidth()) {
-        SubtitleB(
-            labelRes = R.string.signup_loyalty_card_section_title,
-        )
+        if (!hideSubtitle) {
+            SubtitleB(labelRes = R.string.signup_loyalty_card_section_title)
+        }
         Spacer(modifier = Modifier.height(16.dp))
         LoyaltyAttachCardOptionCompose(
             uiLoyaltyState.attachCardOption,

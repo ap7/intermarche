@@ -2,27 +2,20 @@ package com.intermarche.moninter.ui.account.signup.credentials
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.ClickableText
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -50,118 +43,77 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.account.signup.FormUiState
+import com.intermarche.moninter.ui.account.signup.SignUpBaseScreenCompose
+import com.intermarche.moninter.ui.account.signup.SignUpStepCompose
 import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
-import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
-import com.intermarche.moninter.ui.designsystem.atoms.StepsProgressBar
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
-import com.intermarche.moninter.ui.designsystem.foundations.TextTitle1
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
-import com.intermarche.moninter.ui.designsystem.molecules.ItmDialog
 import com.intermarche.moninter.ui.designsystem.molecules.ItmOutlinedTextField
-import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.splash.view.LoginProvider
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SignUpWithCredentialsScreenCompose(
     uiState: UiState,
     formUiState: FormUiState,
     onUserAction: (SignUpCredentialsInteraction) -> Unit,
 ) {
-    Scaffold(
-        topBar = {
-            TopAppBarBack(
-                titleRes = R.string.signup_email_title,
-                onBack = { onUserAction(SignUpCredentialsInteraction.OnBackPressed) },
-            )
-        },
-        modifier = Modifier.fillMaxSize(),
-    ) {
-        Column(
-            modifier = Modifier
-                .padding(it),
-        ) {
-            Column(
-                modifier = Modifier
-                    .weight(1F)
-                    .verticalScroll(rememberScrollState())
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                StepsProgressBar(
-                    modifier = Modifier.fillMaxWidth(),
-                    numberOfSteps = uiState.numberOfSteps,
-                    currentStep = 1,
+    SignUpBaseScreenCompose(
+        step = SignUpStepCompose.CREDS,
+        content = {
+            if (uiState.isSocialLoginEnabled) {
+                WaysOfLoginCompose(
+                    providers = listOf(
+                        LoginProvider.Google(),
+                        LoginProvider.Apple(),
+                    ).filter { it.isActivated },
+                    onLoginWithProviderClick = { provider ->
+                        onUserAction(SignUpCredentialsInteraction.LoginWithProvider(provider))
+                    },
                 )
-                TextTitle1(
-                    modifier = Modifier.align(CenterHorizontally),
-                    labelRes = R.string.signup_credentials_title,
-                )
-                if (uiState.isSocialLoginEnabled) {
-                    WaysOfLoginCompose(
-                        providers = listOf(
-                            LoginProvider.Google(),
-                            LoginProvider.Apple(),
-                        ).filter { it.isActivated },
-                        onLoginWithProviderClick = { provider ->
-                            onUserAction(SignUpCredentialsInteraction.LoginWithProvider(provider))
-                        },
-                    )
-                }
-                formUiState.formList.forEach {
-                    when (val item = it) {
-                        is FormItem.EmailItem -> {
-                            EmailFieldComposable(
-                                modifier = Modifier.fillMaxWidth(),
-                                fieldState = item,
-                            ) {
-                                onUserAction(SignUpCredentialsInteraction.OnEmailModification(it))
-                            }
-                        }
-
-                        is FormItem.PasswordItem -> {
-                            PasswordFieldCompose(
-                                modifier = Modifier.fillMaxWidth(),
-                                fieldState = item,
-                                onUserInputChange = {
-                                    onUserAction(
-                                        SignUpCredentialsInteraction.OnPasswordModification(
-                                            it,
-                                        ),
-                                    )
-                                },
-                            )
+            }
+            formUiState.formList.forEach {
+                when (val item = it) {
+                    is FormItem.EmailItem -> {
+                        EmailFieldComposable(
+                            modifier = Modifier.fillMaxWidth(),
+                            fieldState = item,
+                        ) {
+                            onUserAction(SignUpCredentialsInteraction.OnEmailModification(it))
                         }
                     }
-                }
 
-                PdpSectionCompose(modifier = Modifier.padding(vertical = 24.dp))
+                    is FormItem.PasswordItem -> {
+                        PasswordFieldCompose(
+                            modifier = Modifier.fillMaxWidth(),
+                            fieldState = item,
+                            onUserInputChange = {
+                                onUserAction(
+                                    SignUpCredentialsInteraction.OnPasswordModification(
+                                        it,
+                                    ),
+                                )
+                            },
+                        )
+                    }
+                }
             }
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shadowElevation = 8.dp,
-            ) {
-                ItmFilledButton(
-                    modifier = Modifier
-                        .align(CenterHorizontally)
-                        .fillMaxWidth()
-                        .padding(24.dp),
-                    labelRes = R.string.next,
-                    isLoading = uiState.isLoading,
-                    onClick = { onUserAction(SignUpCredentialsInteraction.ValidateForm) },
-                )
-            }
-        }
-    }
-    uiState.dialogUIState?.let {
-        ItmDialog(error = it)
-    }
+            PdpSectionCompose(modifier = Modifier.padding(vertical = 24.dp))
+        },
+        dialogUiState = uiState.dialogUIState,
+        ctaLoading = uiState.isLoading,
+        onBackPressed = {
+            onUserAction(SignUpCredentialsInteraction.OnBackPressed)
+        },
+        onValidateStep = {
+            onUserAction(SignUpCredentialsInteraction.ValidateForm)
+        },
+    )
 }
 
 @Composable

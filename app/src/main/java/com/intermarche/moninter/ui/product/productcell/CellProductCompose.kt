@@ -84,7 +84,7 @@ fun CellProductSlider(
         withElevation = true,
     ) {
         // Use Cart Product Card for lucky cart
-        if (isCartScope) {
+        if (isCartScope && !CellProductReworkHelper.isCellProductReworkEnabled) {
             CartCellProduct(
                 modifier = Modifier
                     .fillMaxSize(),
@@ -113,7 +113,9 @@ internal fun CellProduct(
     state: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
 ) {
-    if (state.renderingMode == CellProductCartRendering.CART) {
+    if (state.renderingMode == CellProductCartRendering.CART &&
+        !CellProductReworkHelper.isCellProductReworkEnabled
+    ) {
         throw UnsupportedOperationException(
             "CellProductDecorated is not designed for Cart Items.",
         )

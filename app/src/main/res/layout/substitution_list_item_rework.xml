@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.substitution.SubstitutableProductViewModel" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clickable="true"
+        android:focusable="true"
+        android:minHeight="@dimen/product_cell_min_height"
+        android:onClick="@{() -> model.onProductClick()}"
+		android:alpha="@{model.isSubstitutable ? 1.0f : 0.5f}"
+        tools:context=".ui.cart.view.ShoppingCartActivity">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/item_info_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="@dimen/value_4dp"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <com.google.android.material.checkbox.MaterialCheckBox
+                android:id="@+id/cart_item_substitution_check"
+                visible="@{model.isSubstitutable}"
+                whenNotVisible='@{"gone"}'
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/value_4dp"
+                android:checked="@={model.isChecked}"
+				android:enabled="@{model.isSubstitutable}"
+				android:alpha="@{model.isSubstitutable ? 1.0f : 0.5f}"
+				android:onClick="@{()->model.onCheckClick()}"
+                android:clickable="false"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+            <!-- Product Cell -->
+            <androidx.compose.ui.platform.ComposeView
+                android:id="@+id/cart_item"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:visibility="visible"
+                bindProduct="@{model}"
+                app:layout_constraintStart_toEndOf="@id/cart_item_substitution_check"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView
+            visible="@{!model.isSubstitutable}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/value_8dp"
+            android:drawableStart="@drawable/ic_info"
+            android:drawablePadding="@dimen/value_8dp"
+            android:text="@string/substitution_not_substitutable"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/item_info_layout" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

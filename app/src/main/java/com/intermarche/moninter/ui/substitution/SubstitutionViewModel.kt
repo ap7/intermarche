@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.substitution
 import android.annotation.SuppressLint
 import android.content.Context
 import android.view.View
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
@@ -26,6 +27,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.calculatePriceBeforeDiscount
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.decoratePrice
+import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.cart.CartType.ITM
@@ -43,11 +45,15 @@ import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.cart.decoratePriceBeforeDiscount
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.product.productcell.BenefitCard
 import com.intermarche.moninter.ui.product.productcell.CellPrice
+import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering
+import com.intermarche.moninter.ui.product.productcell.CellProductReworkHelper
 import com.intermarche.moninter.ui.product.productcell.ProductPriceModel
+import com.intermarche.moninter.ui.product.productcell.toCellProductUiState
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
@@ -56,6 +62,7 @@ import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsVi
 import com.intermarche.moninter.ui.shared.views.product.formatOrigin
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toCategoryFormat
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.formatPrice
@@ -71,7 +78,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import proguard.annotation.Keep
 import timber.log.Timber
-import java.util.Currency
 import java.util.Locale
 
 class SubstitutionViewModel(
@@ -235,7 +241,6 @@ class SubstitutionViewModel(
             SubstitutableProductViewModel(
                 cartItem = it,
                 locale = locale,
-                currency = currency,
                 resources = resources,
                 onCheckChange = {
                     val countChecked = viewModels.filterIsInstance<SubstitutableProductViewModel>()
@@ -335,6 +340,7 @@ class SubstitutionHeaderViewModel(
                     count,
                 ),
             )
+
             else -> productNumber.set(
                 resources.getString(
                     R.string.substitution_product_number_title_singular,
@@ -357,11 +363,16 @@ class SubstitutableProductViewModel(
     val cartItem: Item,
     val onCheckChange: () -> Unit,
     locale: Locale,
-    currency: Currency,
     resources: AndroidResources,
-    override val layout: Int = R.layout.substitution_list_item,
+    override val layout: Int = if (CellProductReworkHelper.isCellProductReworkEnabled) {
+        R.layout.substitution_list_item_rework
+    } else {
+        R.layout.substitution_list_item
+    },
     override val variable: Int = BR.model,
 ) : AutobindedViewModel {
+    private val _item: MutableStateFlow<Item?> = MutableStateFlow(null)
+    val item: StateFlow<Item?> = _item
 
     private val product = cartItem.product
 
@@ -377,6 +388,9 @@ class SubstitutableProductViewModel(
     // ================================================
 
     init {
+        if (CellProductReworkHelper.isCellProductReworkEnabled) {
+            _item.update { cartItem }
+        }
         // Provide Benefit Binding
         _benefitStateFlow.update {
             BenefitUiState(
@@ -476,6 +490,35 @@ fun bindPrice(
                     CellPrice(
                         priceModel = uiState,
                         cellRenderingMode = CellProductCartRendering.CART,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@BindingAdapter("bindProduct", requireAll = false)
+fun bindProduct(
+    view: View?,
+    viewModel: SubstitutableProductViewModel?,
+) {
+    if (view is ComposeView && viewModel != null) {
+        view.setContent {
+            MonInterTheme {
+                val cartItem = viewModel.item.collectAsStateWithLifecycle()
+                cartItem.value?.let {
+                    CellProduct(
+                        state = it.product.toCellProductUiState(
+                            cartRendering = CellProductCartRendering.CART,
+                            quantityLabel = it.getQuantityLabel(),
+                            quantity = it.quantityIncrementCount,
+                            strikeThroughPrice = it
+                                .decoratePriceBeforeDiscount(countryLocale, currency)?.toString(),
+                            price = PriceFormatter.itmPriceFormat(price = it.price),
+                            hasComment = !it.comment.isNullOrBlank(),
+                        ),
+                        listener = { _, _ -> },
+                        modifier = Modifier.fillMaxWidth(),
                     )
                 }
             }

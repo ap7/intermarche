@@ -451,6 +451,12 @@
       "name": "nouvelle creation de compte",
       "description": "",
       "isEnabled": false
+    },
+    {
+      "id": "tech_cell_product_rework",
+      "name": "Refonte Tuile Produit",
+      "description": "",
+      "isEnabled": false
     }
   ]
 }

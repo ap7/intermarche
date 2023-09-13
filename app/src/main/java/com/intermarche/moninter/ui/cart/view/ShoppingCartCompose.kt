@@ -48,6 +48,8 @@ import com.google.accompanist.swiperefresh.SwipeRefresh
 import com.google.accompanist.swiperefresh.rememberSwipeRefreshState
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.databinding.ShoppingCartAnimationsBinding
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -59,6 +61,7 @@ import com.intermarche.moninter.ui.cart.ShoppingCartAnimationsViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartUiState
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.advertising.TensionCartBanner
+import com.intermarche.moninter.ui.cart.decoratePriceBeforeDiscount
 import com.intermarche.moninter.ui.cart.uncategorized
 import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
@@ -81,10 +84,16 @@ import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 import com.intermarche.moninter.ui.product.productcell.CartCellProduct
+import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
+import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering
+import com.intermarche.moninter.ui.product.productcell.CellProductReworkHelper
+import com.intermarche.moninter.ui.product.productcell.toCellProductUiState
 import com.intermarche.moninter.ui.shared.views.benefitsrecap.BenefitsRecap
 import com.intermarche.moninter.ui.utils.ItmSnackbarHost
 import com.intermarche.moninter.ui.utils.SnackBarComposeDataHolder
+import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.countryLocale
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import kotlin.math.min
@@ -312,10 +321,7 @@ fun FilledCartView(
                             key = { item -> "Item: ${item.product.itemId}" },
                             items = items,
                         ) { item ->
-                            CartCellProduct(
-                                item = item,
-                                listener = listener,
-                            )
+                            ProductCell(item, listener)
                             ItmDivider()
                         }
                     }
@@ -562,12 +568,7 @@ internal fun UnavailableItems(
             )
         } else {
             items.forEachIndexed { index, item ->
-                CartCellProduct(
-                    item = item,
-                    listener = listener,
-                    modifier = Modifier.padding(vertical = 8.dp),
-                )
-
+                ProductCell(item, listener)
                 if (index < items.lastIndex) {
                     UnavailableItemsDivider()
                 }
@@ -587,6 +588,38 @@ internal fun UnavailableItems(
 }
 
 private const val MAX_UNVAILABLE_THUMBNAILS = 4
+
+/**
+ * This is temporary until we unify the Product Cell
+ * It is for now Feature Flipped, and tunnel should use shopping product cell for now
+ */
+@Composable
+private fun ProductCell(
+    item: ShoppingCart.Item,
+    listener: (CellProductActions, ShoppingCart.Item) -> Unit,
+) {
+    if (CellProductReworkHelper.isCellProductReworkEnabled) {
+        CellProduct(
+            state = item.product.toCellProductUiState(
+                cartRendering = CellProductCartRendering.CART,
+                quantityLabel = item.getQuantityLabel(),
+                quantity = item.quantityIncrementCount,
+                strikeThroughPrice = item
+                    .decoratePriceBeforeDiscount(countryLocale, currency)?.toString(),
+                price = PriceFormatter.itmPriceFormat(price = item.price),
+                hasComment = !item.comment.isNullOrBlank(),
+            ),
+            listener = { action, _ -> listener(action, item) },
+            modifier = Modifier.padding(vertical = 8.dp),
+        )
+    } else {
+        CartCellProduct(
+            item = item,
+            listener = listener,
+            modifier = Modifier.padding(vertical = 8.dp),
+        )
+    }
+}
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable

@@ -6,6 +6,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.ProcessLifecycleOwner
+import androidx.lifecycle.coroutineScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.core.currency
@@ -38,6 +42,8 @@ import com.intermarche.moninter.ui.shared.views.product.getDeliveryMinDays
 import com.intermarche.moninter.utils.ComposePackagePrivate
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 @Composable
 fun CellProduct(
@@ -302,4 +308,20 @@ fun CellProductModel.toCellProductUiState(
         isAddToCartEnabled = isAddToCartEnabled,
         showProspectusMention = showProspectusMention,
     )
+}
+
+object CellProductReworkHelper {
+    var isCellProductReworkEnabled = false
+    init {
+        val lifecycle = ProcessLifecycleOwner.get().lifecycle
+        lifecycle.coroutineScope.launch(Dispatchers.IO) {
+            updateFeatureFlippingValue()
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                updateFeatureFlippingValue()
+            }
+        }
+    }
+    private fun updateFeatureFlippingValue() {
+        isCellProductReworkEnabled = FeatureFlippingConfig.isCellProductReworkEnabled()
+    }
 }

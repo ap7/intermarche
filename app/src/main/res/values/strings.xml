@@ -1240,7 +1240,6 @@
     <string name="productsfilters_local_producer_cta">Qu’est-ce que c’est ?</string>
     <string name="productsfilters_local_producer_title_info">Label “Producteurs d’ici”</string>
     <string name="productsfilters_local_producer_desription_info">Ce sont des artisans, des PME et des agriculteurs qui cultivent, élèvent ou fabriquent leurs produits à côté de chez vous, dans un rayon de 70 km autour de votre Intermarché. Grâce à l’engagement d’Intermarché et de ces producteur en faveur d’une alimentation locale, vous pouvez manger un peu mieux tous les jours tout en contribuant à la valorisation de votre territoire.</string>
-    <string name="productsfilters_itm_only">Afficher uniquement les produits vendus par Intermarché</string>
     <plurals name="productsfilters_footer_ok">
         <item quantity="one">Voir le produit</item>
         <item quantity="other">Voir les %s produits</item>

@@ -32,7 +32,6 @@ class IntermarcheLocalPreferences(
         private const val SCAN_INNIT_FEEDBACK_DATE = "scan_innit_feedback_date"
         private const val MSG_STORE_DATE = "msg_store_date"
         private const val SCAN_INNIT_FEEDBACK_NUMBER = "scan_innit_feedback_number"
-        private const val ONLY_ITM_PRODUCT_KEY = "only_itm_product_key"
     }
 
     override fun shouldShowOnboarding(): Boolean {
@@ -236,14 +235,6 @@ class IntermarcheLocalPreferences(
 
     override fun clearInnitFeedbackScanNumber() {
         preferencesStorage.remove(SCAN_INNIT_FEEDBACK_NUMBER)
-    }
-
-    override fun getOnlyItmProductOptin(): Boolean {
-        return preferencesStorage.getBoolean(ONLY_ITM_PRODUCT_KEY, false)
-    }
-
-    override fun saveOnlyItmProductOptin(optin: Boolean) {
-        preferencesStorage.save(ONLY_ITM_PRODUCT_KEY, optin)
     }
 
     override fun saveStoreMessageLatestDisplayDate(date: Long) {

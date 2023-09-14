@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.product.families
 
 import com.intermarche.moninter.core.analytics.TagContext
 import com.intermarche.moninter.core.analytics.TagManager
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
@@ -37,7 +36,6 @@ class ProductListViewModel(
     tagContext: TagContext,
     luckyCartUseCase: LuckyCartUseCase,
     modeFilter: Mode,
-    localPreferences: LocalPreferences,
     tagManager: TagManager,
     quantityUpdateUseCase: QuantityUpdateUseCase,
     getShopUseCase: GetShopUseCase,
@@ -55,7 +53,6 @@ class ProductListViewModel(
     storesManager = storesManager,
     luckyCartUseCase = luckyCartUseCase,
     initialFilterMode = modeFilter,
-    localPreferences = localPreferences,
     tagManager = tagManager,
     quantityUpdateUseCase = quantityUpdateUseCase,
     backgroundDispatcher = backgroundDispatcher,
@@ -82,7 +79,6 @@ class ProductListViewModelFamilyFactory(
     private val tagContext: TagContext,
     private val storesManager: UserStoresManager,
     val luckyCartUseCase: LuckyCartUseCase,
-    private val localPreferences: LocalPreferences,
     private val tagManager: TagManager,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val getShopUseCase: GetShopUseCase,
@@ -102,7 +98,6 @@ class ProductListViewModelFamilyFactory(
             storesManager = storesManager,
             luckyCartUseCase = luckyCartUseCase,
             modeFilter = Category(),
-            localPreferences = localPreferences,
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,
             getShopUseCase = getShopUseCase,

@@ -40,10 +40,6 @@ class FiltrableProductListUseCaseTest {
                 updateFiltersCallCount = 1
                 return Completable.complete()
             }
-
-            override fun toggleOnlyItmProductsOptin(onlyItmProducts: Boolean) {
-                // Nothing to Do
-            }
         }
     }
 

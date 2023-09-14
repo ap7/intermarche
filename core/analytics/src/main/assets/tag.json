@@ -19468,54 +19468,6 @@
       }
     },
     {
-      "technicalName": "optin_filtre_produit_itm",
-      "value": {
-        "type": "generic",
-        "params": [
-          {
-            "key": "event_category",
-            "value": "recherche produit"
-          },
-          {
-            "key": "event_action",
-            "value": "optin filtre produit ITM"
-          },
-          {
-            "key": "event_label",
-            "value": "%page_name%"
-          },
-          {
-            "key": "event_screen",
-            "value": "%page_name%"
-          }
-        ]
-      }
-    },
-    {
-      "technicalName": "optout_filtre_produit_itm",
-      "value": {
-        "type": "generic",
-        "params": [
-          {
-            "key": "event_category",
-            "value": "recherche produit"
-          },
-          {
-            "key": "event_action",
-            "value": "optout filtre produit ITM"
-          },
-          {
-            "key": "event_label",
-            "value": "%page_name%"
-          },
-          {
-            "key": "event_screen",
-            "value": "%page_name%"
-          }
-        ]
-      }
-    },
-    {
       "technicalName": "interaction_sort_by",
       "value": {
         "type": "generic",
@@ -20923,6 +20875,30 @@
           {
             "key": "event_label",
             "value": "%slider_choice%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_home_order_card",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "home"
+          },
+          {
+            "key": "event_action",
+            "value": "bloc_commande_home"
+          },
+          {
+            "key": "event_label",
+            "value": "%order_status%"
           },
           {
             "key": "event_screen",

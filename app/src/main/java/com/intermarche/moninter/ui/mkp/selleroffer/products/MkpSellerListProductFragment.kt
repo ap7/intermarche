@@ -6,7 +6,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.analytics.TagContext
 import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.data.network.mkp.seller.offer.MkpSellerOfferRepository
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
@@ -105,7 +104,6 @@ class MkpSellerListProductViewModelFactory(
     private val tagContext: TagContext,
     private val storesManager: UserStoresManager,
     private val luckyCartUseCase: LuckyCartUseCase,
-    val localPreferences: LocalPreferences,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     val tagManager: TagManager,
     private val getShopUseCase: GetShopUseCase,
@@ -123,7 +121,6 @@ class MkpSellerListProductViewModelFactory(
             storesManager = storesManager,
             luckyCartUseCase = luckyCartUseCase,
             initialFilterMode = Mode.SearchMkp,
-            localPreferences = localPreferences,
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,
             getShopUseCase = getShopUseCase,

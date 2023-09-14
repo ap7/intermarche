@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.store.shop
 
 import com.intermarche.moninter.core.analytics.TagContext
 import com.intermarche.moninter.core.analytics.TagManager
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
@@ -33,7 +32,6 @@ class ProductListViewModelShopFactory(
     private val tagContext: TagContext,
     private val storesManager: UserStoresManager,
     private val luckyCartUseCase: LuckyCartUseCase,
-    val localPreferences: LocalPreferences,
     val tagManager: TagManager,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val getShopUseCase: GetShopUseCase,
@@ -52,7 +50,6 @@ class ProductListViewModelShopFactory(
             storesManager = storesManager,
             luckyCartUseCase = luckyCartUseCase,
             initialFilterMode = Category(),
-            localPreferences = localPreferences,
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,
             getShopUseCase = getShopUseCase,

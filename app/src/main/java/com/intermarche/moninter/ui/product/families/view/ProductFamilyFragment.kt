@@ -387,7 +387,7 @@ class ProductFamilyFragment :
     override fun setCategory() {
         val autoSelectedFilterIds =
             arguments?.getStringArrayList(ARG_PRE_SELECTED_FILTERS_IDS) ?: emptyList<String>()
-        viewModel.setCategory(family.id, universeId, autoSelectedFilterIds)
+        viewModel.setCategory(family.id, autoSelectedFilterIds)
     }
 
     override val recommendationScreenTag: RecommendationScreenTag = RecommendationScreenTag.RAYON

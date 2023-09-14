@@ -837,13 +837,6 @@ class TagManager(
         Usabilla.customVariables.clear()
     }
 
-    fun sendOptinItmProductOnly(optin: Boolean) {
-        tagEvent(
-            if (optin) "optin_filtre_produit_itm" else "optout_filtre_produit_itm",
-            null,
-        )
-    }
-
     fun sendFavOfferClick(fav: Boolean, brand: String) {
         if (fav) {
             tagEvent("interaction_custom_offer_favorite_add", brand)

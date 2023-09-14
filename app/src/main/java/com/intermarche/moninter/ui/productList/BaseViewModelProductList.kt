@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.productList
 
 import androidx.annotation.VisibleForTesting
-import androidx.annotation.WorkerThread
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
@@ -9,7 +8,6 @@ import com.intermarche.moninter.core.analytics.TagContext
 import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.addPage
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.advertisement.LuckyCartPageType
@@ -24,7 +22,6 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ProductsFilters
 import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.product.category.ContributionTile.Type.LIST
-import com.intermarche.moninter.domain.product.category.MKP_UNIVERSE_ID
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.FilterState.ENABLED
@@ -36,7 +33,6 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.RequestState
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.tools.AppVariantConfig
 import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.consent.Vendors
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -48,7 +44,6 @@ import com.intermarche.moninter.ui.product.shelves.view.resolveRedirectUri
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
-import com.intermarche.moninter.ui.shared.views.product.filter.Mode.Category
 import com.intermarche.moninter.ui.shared.views.product.filter.RefineFABState
 import com.intermarche.moninter.ui.wine.WinePartnerProvider
 import com.intermarche.moninter.ui.wine.WineProposalFatalException
@@ -68,7 +63,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.util.Locale
 
@@ -84,7 +78,6 @@ open class BaseViewModelProductList(
     private val storesManager: UserStoresManager,
     val luckyCartUseCase: LuckyCartUseCase,
     initialFilterMode: Mode,
-    open val localPreferences: LocalPreferences,
     private val tagManager: TagManager,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
@@ -161,110 +154,104 @@ open class BaseViewModelProductList(
 
     protected val queryParams: BehaviorRelay<QueryParams> =
         BehaviorRelay.createDefault<QueryParams>(InValidQueryParams()).also { queryRelay ->
-            compositeDisposable += queryRelay.filter { it.isValid }.flatMap { queryParams ->
-                Observable.fromCallable {
-                    getOnlyItmProductOptin()
-                }.map {
-                    Pair(queryParams.toQuery(it), it)
-                }
-            }.subscribeOn(ItmSchedulers.io()).switchMap { pair ->
-                val query = pair.first
-                val itmOnly = pair.second
-                storesManager.getStoreOrError().flatMap { store ->
-                    productListRepository.getProductByQuery(
-                        store.id,
-                        query = query,
-                        withCache = withSearchCache.get(),
-                    ).flatMap { productList ->
-                        val isValid = query.canFetchEndCapProducts()
-                        if (isValid && endCapUseCase != null) {
-                            endCapUseCase.getEndCapProducts(
-                                storeId = store.id,
-                                familyId = query.categoryId as Int,
-                                eans = productList.products.take(FIRST_TWO_EAN)
-                                    .mapNotNull { it.ean13 },
-                            ).onErrorReturn { emptyList() }.map { products ->
-                                _endCapProductsFlow.update { products }
-                                productList
-                            }
-                        } else {
-                            Single.just(productList)
-                        }
-                    }
-                }.toObservable().subscribeOn(ItmSchedulers.io()).map { productList ->
-                    if (query.pageIndex == 1) {
-                        updateContributionsTiles(productList)
-                    }
-                    tagManager.tagProductList(
-                        productList.products,
-                        lastProductList.totalPageCount,
-                        shoppingCart,
-                    )
-                    onProductListUpdated(productList = productList)
-                }.doOnNext { productList -> lastProductList = productList }
-                    .switchMap { productList ->
-                        productList.products.combineWithShoppingCart(
-                            shoppingCart,
-                            locale,
-                            resources,
-                        ).map { products ->
-                            filters = if (filters.isEmpty()) {
-                                productList.filters.map {
-                                    it.copy(state = Query.FilterState.ENABLED)
+            compositeDisposable += queryRelay.filter { it.isValid }
+                .map { queryParams -> queryParams.toQuery() }
+                .switchMap { query ->
+                    storesManager.getStoreOrError().flatMap { store ->
+                        productListRepository.getProductByQuery(
+                            store.id,
+                            query = query,
+                            withCache = withSearchCache.get(),
+                        ).flatMap { productList ->
+                            val isValid = query.canFetchEndCapProducts()
+                            if (isValid && endCapUseCase != null) {
+                                endCapUseCase.getEndCapProducts(
+                                    storeId = store.id,
+                                    familyId = query.categoryId as Int,
+                                    eans = productList.products.take(FIRST_TWO_EAN)
+                                        .mapNotNull { it.ean13 },
+                                ).onErrorReturn { emptyList() }.map { products ->
+                                    _endCapProductsFlow.update { products }
+                                    productList
                                 }
                             } else {
-                                updateFiltersWithResponse(productList.filters)
+                                Single.just(productList)
                             }
-                            // handle preselection filter
-                            if (initialAutoSelectedFiltersIds.isNotEmpty() && userSelectedFilters.isEmpty()) {
-                                filters.filter {
-                                    it.id in initialAutoSelectedFiltersIds
-                                }.takeIf { it.isNotEmpty() }?.map { it.copy(state = ENABLED) }
-                                    ?.let {
-                                        userSelectedFilters.addAll(it)
-                                        initialAutoSelectedFiltersIds.clear()
-                                        prepareUiStateAndStartFilterUpdate()
+                        }
+                    }.toObservable().subscribeOn(ItmSchedulers.io()).map { productList ->
+                        if (query.pageIndex == 1) {
+                            updateContributionsTiles(productList)
+                        }
+                        tagManager.tagProductList(
+                            productList.products,
+                            lastProductList.totalPageCount,
+                            shoppingCart,
+                        )
+                        onProductListUpdated(productList = productList)
+                    }.doOnNext { productList -> lastProductList = productList }
+                        .switchMap { productList ->
+                            productList.products.combineWithShoppingCart(
+                                shoppingCart,
+                                locale,
+                                resources,
+                            ).map { products ->
+                                filters = if (filters.isEmpty()) {
+                                    productList.filters.map {
+                                        it.copy(state = Query.FilterState.ENABLED)
                                     }
-                            }
+                                } else {
+                                    updateFiltersWithResponse(productList.filters)
+                                }
+                                // handle preselection filter
+                                if (initialAutoSelectedFiltersIds.isNotEmpty() && userSelectedFilters.isEmpty()) {
+                                    filters.filter {
+                                        it.id in initialAutoSelectedFiltersIds
+                                    }.takeIf { it.isNotEmpty() }?.map { it.copy(state = ENABLED) }
+                                        ?.let {
+                                            userSelectedFilters.addAll(it)
+                                            initialAutoSelectedFiltersIds.clear()
+                                            prepareUiStateAndStartFilterUpdate()
+                                        }
+                                }
 
-                            // Clear selected filters which becomes unavailables with the current selection.
-                            val selectedFiltersCount =
-                                filters.count { it.state == Query.FilterState.SELECTED } + if (itmOnly) 1 else 0
-                            val showFilter = if (selectedFiltersCount > 0) {
-                                true
-                            } else {
-                                productList.size > MIN_PRODUCTS_TO_SHOW_FILTER
-                            }
-                            val refineState = if (!showFilter) {
-                                RefineFABState.NoRefine
-                            } else {
-                                RefineFABState.RefineAvailable(
-                                    selectedFiltersCount,
-                                    (filtersFabState.value as? RefineFABState.RefineAvailable)?.expanded
-                                        ?: true,
+                                // Clear selected filters which becomes unavailables with the current selection.
+                                val selectedFiltersCount =
+                                    filters.count { it.state == Query.FilterState.SELECTED }
+                                val showFilter = if (selectedFiltersCount > 0) {
+                                    true
+                                } else {
+                                    productList.size > MIN_PRODUCTS_TO_SHOW_FILTER
+                                }
+                                val refineState = if (!showFilter) {
+                                    RefineFABState.NoRefine
+                                } else {
+                                    RefineFABState.RefineAvailable(
+                                        selectedFiltersCount,
+                                        (filtersFabState.value as? RefineFABState.RefineAvailable)?.expanded
+                                            ?: true,
+                                    )
+                                }
+                                filtersFabState.postValue(refineState)
+                                totalProductsCount.postValue(productList.totalCount)
+
+                                ProductListResult(
+                                    products = products,
+                                    filters = filters,
+                                    totalProductCount = productList.totalCount,
+                                    lastPageIndex = productList.lastPageIndex,
+                                    containsAlcohol = productList.containsAlcohol,
+                                    totPageCount = productList.totalPageCount,
+                                    redirectionShopId = productList.redirectionShopId,
                                 )
                             }
-                            filtersFabState.postValue(refineState)
-                            totalProductsCount.postValue(productList.totalCount)
-
-                            ProductListResult(
-                                products = products,
-                                filters = filters,
-                                totalProductCount = productList.totalCount,
-                                lastPageIndex = productList.lastPageIndex,
-                                containsAlcohol = productList.containsAlcohol,
-                                totPageCount = productList.totalPageCount,
-                                redirectionShopId = productList.redirectionShopId,
-                            )
-                        }
-                    }.flatMap {
-                        handleShopRedirection(it)
-                    }.mapStateWithRetry(retry)
-            }.doOnError { Timber.e(it) }.subscribeBy(
-                onError = productListSubject::onError,
-                onNext = productListSubject::onNext,
-                onComplete = productListSubject::onComplete,
-            )
+                        }.flatMap {
+                            handleShopRedirection(it)
+                        }.mapStateWithRetry(retry)
+                }.doOnError { Timber.e(it) }.subscribeBy(
+                    onError = productListSubject::onError,
+                    onNext = productListSubject::onNext,
+                    onComplete = productListSubject::onComplete,
+                )
         }
 
     private fun updateContributionsTiles(productList: ProductList) {
@@ -318,10 +305,6 @@ open class BaseViewModelProductList(
         categoryId: String,
     ) {
         isShop = true
-        val filterMode = modeFilter
-        if (filterMode is Category) {
-            modeFilter = filterMode.copy(showItmOnlyProductFilter = false)
-        }
         var currentQueryParams = queryParams.value
         if (currentQueryParams is InValidQueryParams) {
             currentQueryParams = QueryParamsShop(
@@ -342,13 +325,8 @@ open class BaseViewModelProductList(
 
     fun setCategory(
         categoryId: Int,
-        universeId: Int? = null,
         autoSelectedFilterIds: List<String> = emptyList(),
     ) {
-        val filterMode = modeFilter
-        if (filterMode is Category && universeId == MKP_UNIVERSE_ID) {
-            modeFilter = filterMode.copy(showItmOnlyProductFilter = false)
-        }
         isShop = false
         var currentQueryParams = queryParams.value
         if (currentQueryParams is InValidQueryParams) {
@@ -421,20 +399,6 @@ open class BaseViewModelProductList(
         return Completable.complete()
     }
 
-    override fun toggleOnlyItmProductsOptin(onlyItmProducts: Boolean) {
-        viewModelScope.launch {
-            withContext(Dispatchers.IO) {
-                saveOnlyItmProductOptin(optin = onlyItmProducts)
-                tagManager.sendOptinItmProductOnly(onlyItmProducts)
-            }
-            shouldResetRecyclerPosition = true
-            resetListState.postValue(Unit)
-            val currentQueryParams = queryParams.value
-            currentQueryParams.page = 1
-            queryParams.accept(currentQueryParams)
-        }
-    }
-
     override fun retry(): Completable {
         retry.accept(Unit)
         return Completable.complete()
@@ -485,14 +449,6 @@ open class BaseViewModelProductList(
             consent = consentManager.checkVendor(Vendors.LUCKY_CART),
         )
     }
-
-    @WorkerThread
-    fun getOnlyItmProductOptin() =
-        modeFilter.showItmOnlyProductFilter &&
-            localPreferences.getOnlyItmProductOptin() && AppVariantConfig.isMkpEnabled
-
-    @WorkerThread
-    fun saveOnlyItmProductOptin(optin: Boolean) = localPreferences.saveOnlyItmProductOptin(optin)
 
     open fun updateWineProposalConfiguration(config: WineProposalConfig) {
         viewModelScope.launch(backgroundDispatcher) {

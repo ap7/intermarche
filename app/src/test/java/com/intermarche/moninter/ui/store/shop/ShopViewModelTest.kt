@@ -68,7 +68,6 @@ class ShopViewModelTest {
     fun should_observe_shop() {
         // Given
         runTest {
-            given(localPreferences.getOnlyItmProductOptin()).willReturn(false)
             given(useCase.execute(any(), any())).willReturn(Single.create(mock()))
             // When
             val observer = viewModel.observeShop("shopId", "imageUrl").test()

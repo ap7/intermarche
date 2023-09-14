@@ -4,38 +4,23 @@ import androidx.annotation.Keep
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.product.search.FilterType
-import com.intermarche.moninter.tools.AppVariantConfig
 
 enum class SortCriteria { NONE, PRICE, ALL }
 
 @Keep
-sealed class Mode(
-    open val showItmOnlyProductFilter: Boolean,
-    open val sortCriteria: SortCriteria,
-) {
+sealed class Mode(open val sortCriteria: SortCriteria) {
     @Keep
-    object Search : Mode(
-        showItmOnlyProductFilter = AppVariantConfig.isMkpEnabled,
-        sortCriteria = SortCriteria.ALL,
-    )
+    object Search : Mode(sortCriteria = SortCriteria.ALL)
 
     @Keep
-    data class Category(
-        override val showItmOnlyProductFilter: Boolean = AppVariantConfig.isMkpEnabled,
-        override val sortCriteria: SortCriteria = SortCriteria.ALL,
-    ) : Mode(showItmOnlyProductFilter, SortCriteria.ALL)
+    data class Category(override val sortCriteria: SortCriteria = SortCriteria.ALL) :
+        Mode(SortCriteria.ALL)
 
     @Keep
-    object Prospectus : Mode(
-        showItmOnlyProductFilter = false,
-        sortCriteria = SortCriteria.NONE,
-    )
+    object Prospectus : Mode(sortCriteria = SortCriteria.NONE)
 
     @Keep
-    object SearchMkp : Mode(
-        showItmOnlyProductFilter = false,
-        sortCriteria = SortCriteria.PRICE,
-    )
+    object SearchMkp : Mode(sortCriteria = SortCriteria.PRICE)
 }
 
 fun FilterType.toName(mode: Mode): String = when (this) {

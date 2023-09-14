@@ -35,10 +35,6 @@ class ProspectusProductsUseCase(
         return updateFilters()
     }
 
-    override fun toggleOnlyItmProductsOptin(onlyItmProducts: Boolean) {
-        // Nothing to do
-    }
-
     override val filtersState: Observable<RequestState<ProductsFilters>> = stateSubject.map {
         when (it) {
             is RequestState.Success -> RequestState.Success(

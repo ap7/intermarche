@@ -135,13 +135,6 @@ fun FiltersView(
                                     actions(FiltersViewModel.Action.FilterInfoAction(it))
                                 },
                             )
-
-                            is OptinFilterViewModel -> SwitchFilter(
-                                checked = item.checked,
-                                enabled = state !is FiltersViewModel.State.Loading,
-                                actions = item.onCheckAction,
-                                label = item.label,
-                            )
                         }
                         ItmDivider()
                     }

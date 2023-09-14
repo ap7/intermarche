@@ -1,11 +1,9 @@
 package com.intermarche.moninter.ui.productList
 
-import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.defaultCatalogType
 import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.ShopCategory
-import timber.log.Timber
 
 sealed class QueryParams(
     open var page: Int = 1,
@@ -13,7 +11,7 @@ sealed class QueryParams(
     open var sort: Sort = Sort.DEFAULT,
 ) {
     abstract val isValid: Boolean
-    abstract fun toQuery(onlyItmProducts: Boolean): Query
+    abstract fun toQuery(): Query
 }
 
 data class QueryParamsProducts(
@@ -24,15 +22,14 @@ data class QueryParamsProducts(
 ) : QueryParams(page, filters, sort) {
 
     override val isValid: Boolean = categoryId != null
-    override fun toQuery(onlyItmProducts: Boolean): Query {
-        Timber.e("onlyItmProducts parmas $onlyItmProducts")
+    override fun toQuery(): Query {
         return Query(
             categoryId = categoryId,
             pageIndex = page,
             sortCriteria = sort.criteria,
             sortOrder = sort.order,
             filters = filters,
-            catalogType = if (!onlyItmProducts) defaultCatalogType else listOf(CatalogType.PDV),
+            catalogType = defaultCatalogType,
         )
     }
 }
@@ -46,7 +43,7 @@ data class QueryParamsShop(
 ) : QueryParams(page, filters, sort) {
 
     override val isValid: Boolean = shopId != null && categoryId != null
-    override fun toQuery(onlyItmProducts: Boolean): Query {
+    override fun toQuery(): Query {
         return Query(
             shopCategory = ShopCategory(shopId!!, categoryId!!),
             pageIndex = page,
@@ -67,7 +64,7 @@ data class QueryParamsSearch(
 
     override val isValid: Boolean = searchText.isNotEmpty() && page <= totalPages
 
-    override fun toQuery(onlyItmProducts: Boolean): Query {
+    override fun toQuery(): Query {
         return Query(
             text = searchText,
             pageIndex = page,
@@ -75,11 +72,11 @@ data class QueryParamsSearch(
             sortOrder = sort.order,
             filters = filters,
             totalPages = totalPages,
-            catalogType = if (!onlyItmProducts) defaultCatalogType else listOf(CatalogType.PDV),
+            catalogType = defaultCatalogType,
         )
     }
 }
 
 data class InValidQueryParams(override val isValid: Boolean = false) : QueryParams() {
-    override fun toQuery(onlyItmProducts: Boolean) = Query()
+    override fun toQuery() = Query()
 }

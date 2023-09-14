@@ -6,7 +6,6 @@ import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.core.analytics.TagContext
 import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.core.product.addPage
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -79,7 +78,6 @@ class SearchViewModelFactory(
     private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
     private val luckyCartUseCase: LuckyCartUseCase,
     private val retailMediaUseCase: RetailMediaUseCase,
-    private val localPreferences: LocalPreferences,
     private val onlinePreferences: OnlinePreferences,
     private val tagManager: TagManager,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
@@ -102,7 +100,6 @@ class SearchViewModelFactory(
             modeFilter = Search,
             luckyCartUseCase = luckyCartUseCase,
             retailMediaUseCase = retailMediaUseCase,
-            localPreferences = localPreferences,
             onlinePreferences = onlinePreferences,
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,
@@ -128,7 +125,6 @@ class SearchViewModel(
     modeFilter: Mode,
     luckyCartUseCase: LuckyCartUseCase,
     private val retailMediaUseCase: RetailMediaUseCase,
-    localPreferences: LocalPreferences,
     val onlinePreferences: OnlinePreferences,
     val tagManager: TagManager,
     quantityUpdateUseCase: QuantityUpdateUseCase,
@@ -146,7 +142,6 @@ class SearchViewModel(
     userSession = userSession,
     locale = locale,
     initialFilterMode = modeFilter,
-    localPreferences = localPreferences,
     tagManager = tagManager,
     quantityUpdateUseCase = quantityUpdateUseCase,
     getShopUseCase = getShopUseCase,

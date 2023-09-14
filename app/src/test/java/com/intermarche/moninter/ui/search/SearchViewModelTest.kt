@@ -178,7 +178,6 @@ class SearchViewModelTest {
             luckyCartUseCase = luckyCartUseCase,
             retailMediaUseCase = retailMediaUseCase,
             onlinePreferences = mock(),
-            localPreferences = mock(),
             tagManager = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase,
             cartsStateUseCase = cartsStateUseCase,

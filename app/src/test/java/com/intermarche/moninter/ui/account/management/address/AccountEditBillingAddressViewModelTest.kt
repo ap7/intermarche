@@ -2,7 +2,7 @@ package com.intermarche.moninter.ui.account.management.address
 
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.account.Account.Country
-import com.intermarche.moninter.domain.account.address.UpdateUserBillingAddressInteractor
+import com.intermarche.moninter.domain.account.address.UpdateUserBillingAddressUseCase
 import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -49,7 +49,7 @@ class AccountEditBillingAddressViewModelTest {
     private lateinit var validator: FormValidator
 
     @Mock
-    private lateinit var updateInteractor: UpdateUserBillingAddressInteractor
+    private lateinit var updateUserBillingAddressUseCase: UpdateUserBillingAddressUseCase
 
     @Mock
     private lateinit var placeSearch: PlaceSearch
@@ -70,7 +70,7 @@ class AccountEditBillingAddressViewModelTest {
         // When
         val viewModel = AccountEditBillingAddressViewModel(
             countries = countries,
-            updateInteractor = updateInteractor,
+            updateInteractor = updateUserBillingAddressUseCase,
             initialAddress = initialAddress,
             validator = validator,
             placeSearch = placeSearch,
@@ -100,7 +100,7 @@ class AccountEditBillingAddressViewModelTest {
         val initialAddress = onlineAccount.address!!
         val viewModel = AccountEditBillingAddressViewModel(
             countries = countries,
-            updateInteractor = updateInteractor,
+            updateInteractor = updateUserBillingAddressUseCase,
             initialAddress = initialAddress,
             validator = validator,
             placeSearch = placeSearch,
@@ -115,7 +115,7 @@ class AccountEditBillingAddressViewModelTest {
 
         // Then
         assertThat(viewModel.isSubmitting.get()).isFalse()
-        verify(updateInteractor, never()).execute(
+        verify(updateUserBillingAddressUseCase, never()).execute(
             any(),
             any(),
             any(),
@@ -132,7 +132,7 @@ class AccountEditBillingAddressViewModelTest {
         val initialAddress = onlineAccount.address!!
         val viewModel = AccountEditBillingAddressViewModel(
             countries = countries,
-            updateInteractor = updateInteractor,
+            updateInteractor = updateUserBillingAddressUseCase,
             initialAddress = initialAddress,
             validator = validator,
             placeSearch = placeSearch,
@@ -144,7 +144,17 @@ class AccountEditBillingAddressViewModelTest {
         viewModel.listener = listener
 
         given(validator.validateForm()).willReturn(true)
-        given(updateInteractor.execute(any(), any(), any(), any(), any(), any(), any()))
+        given(
+            updateUserBillingAddressUseCase.execute(
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+            ),
+        )
             .willReturn(Result.failure(RuntimeException("Test error")))
 
         // When
@@ -162,7 +172,7 @@ class AccountEditBillingAddressViewModelTest {
         val initialAddress = onlineAccount.address!!
         val viewModel = AccountEditBillingAddressViewModel(
             countries = countries,
-            updateInteractor = updateInteractor,
+            updateInteractor = updateUserBillingAddressUseCase,
             initialAddress = initialAddress,
             validator = validator,
             placeSearch = placeSearch,
@@ -174,7 +184,17 @@ class AccountEditBillingAddressViewModelTest {
         viewModel.listener = listener
 
         given(validator.validateForm()).willReturn(true)
-        given(updateInteractor.execute(any(), any(), any(), any(), any(), any(), any()))
+        given(
+            updateUserBillingAddressUseCase.execute(
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+            ),
+        )
             .willReturn(Result.success(Unit))
 
         // When

@@ -9,7 +9,7 @@ import androidx.databinding.ObservableField
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.address.BillingAddress
-import com.intermarche.moninter.domain.account.address.UpdateUserBillingAddressInteractor
+import com.intermarche.moninter.domain.account.address.UpdateUserBillingAddressUseCase
 import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -31,7 +31,7 @@ import timber.log.Timber
 
 data class EditBillingAddressViewModelAssets(
     val countries: List<Country>,
-    val updateInteractor: UpdateUserBillingAddressInteractor,
+    val updateUserBillingAddressUseCase: UpdateUserBillingAddressUseCase,
 )
 
 class AccountEditBillingAddressViewModelPlacesFactory(
@@ -45,7 +45,7 @@ class AccountEditBillingAddressViewModelPlacesFactory(
     ): AccountEditBillingAddressViewModel =
         AccountEditBillingAddressViewModel(
             editBillingAddressViewModelAssets.countries,
-            editBillingAddressViewModelAssets.updateInteractor,
+            editBillingAddressViewModelAssets.updateUserBillingAddressUseCase,
             initialAddress,
             placeSearch = placeSearch,
             locationSource = locationSource,
@@ -56,7 +56,7 @@ class AccountEditBillingAddressViewModelPlacesFactory(
 @Suppress("LongParameterList")
 class AccountEditBillingAddressViewModel(
     countries: List<Country>,
-    private val updateInteractor: UpdateUserBillingAddressInteractor,
+    private val updateInteractor: UpdateUserBillingAddressUseCase,
     initialAddress: BillingAddress,
     @get:VisibleForTesting val validator: FormValidator = FormValidator(),
     placeSearch: PlaceSearch,

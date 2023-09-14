@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.account.EmailActivationService
 import com.intermarche.moninter.domain.account.UpdateAccountInformationsUseCase
 import com.intermarche.moninter.domain.account.UpdateProfileInteractor
 import com.intermarche.moninter.domain.account.UpdateSocialAccountUseCase
+import com.intermarche.moninter.domain.account.address.UpdateUserBillingAddressUseCase
 import com.intermarche.moninter.domain.account.address.UserAddressesRepository
 import com.intermarche.moninter.domain.account.defaultCountry
 import com.intermarche.moninter.domain.cart.CartsSyncerUseCase
@@ -135,6 +136,7 @@ class SignUpModule {
     @Provides
     fun provideAccountCompleteFormViewModel(
         updateAccountInformationsUseCase: UpdateAccountInformationsUseCase,
+        updateUserBillingAddressUseCase: UpdateUserBillingAddressUseCase,
         userProfile: UserProfile,
         countries: List<Country>,
         genders: List<Gender>,
@@ -148,9 +150,10 @@ class SignUpModule {
                 tagManager = tagManager,
             )
         return AccountCompletionViewModel(
-            updateAccountInformationsUseCase,
-            userProfile,
-            form,
+            updateAccountInformationsUseCase = updateAccountInformationsUseCase,
+            updateUserBillingAddressUseCase = updateUserBillingAddressUseCase,
+            userProfile = userProfile,
+            form = form,
         )
     }
 

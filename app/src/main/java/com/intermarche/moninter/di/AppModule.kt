@@ -56,7 +56,7 @@ import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.account.UpdateAccountInformationsUseCase
 import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
 import com.intermarche.moninter.domain.account.address.EditShippingAddressUseCase
-import com.intermarche.moninter.domain.account.address.UpdateUserBillingAddressInteractor
+import com.intermarche.moninter.domain.account.address.UpdateUserBillingAddressUseCase
 import com.intermarche.moninter.domain.account.address.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.address.UserAddressesRepository
 import com.intermarche.moninter.domain.account.tickets.TicketsUseCase
@@ -861,9 +861,9 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideEditBillingAddressViewModelFactory(
         countries: List<Country>,
-        updateInteractor: UpdateUserBillingAddressInteractor,
+        updateUserBillingAddressUseCase: UpdateUserBillingAddressUseCase,
     ): EditBillingAddressViewModelAssets {
-        return EditBillingAddressViewModelAssets(countries, updateInteractor)
+        return EditBillingAddressViewModelAssets(countries, updateUserBillingAddressUseCase)
     }
 
     @Provides

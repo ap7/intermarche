@@ -408,7 +408,12 @@ fun NewAccountJson.NewAddressJson.toUserAddress(countries: Map<String, Country>)
             latitude = validity?.coordinates?.latitude,
             longitude = validity?.coordinates?.longitude,
         ),
-        userInfo = UserInfo(firstName.orEmpty(), lastName.orEmpty(), mobilePhoneNumber, phoneNumber),
+        userInfo = UserInfo(
+            firstName.orEmpty(),
+            lastName.orEmpty(),
+            mobilePhoneNumber,
+            phoneNumber,
+        ),
     )
 
 internal fun UserAddressJson.asUserAddress(countries: Map<String, Country>): UserAddress =
@@ -474,17 +479,20 @@ internal fun UserAddress.toAddressJson(isUpdate: Boolean = false) = NewAccountJs
     },
 )
 
-internal fun BillingAddress.toAddressJson() = NewAccountJson.NewAddressJson(
-    id = id,
-    type = null,
-    postalCode = zipCode,
-    floor = floor?.serverValue.orEmpty(),
-    address = address,
-    building = building,
-    sublocality = sublocality,
-    city = city,
-    country = country.code,
-)
+internal fun BillingAddress.toAddressJson(isUpdate: Boolean = false) =
+    NewAccountJson.NewAddressJson(
+        id = id,
+        type = if (!isUpdate) NewAccountJson.AddressType.BILLING else null,
+        isMainAddress = true,
+        postalCode = zipCode,
+        floor = floor?.serverValue.orEmpty(),
+        address = address,
+        building = building,
+        sublocality = sublocality,
+        city = city,
+        country = country.code,
+        label = address,
+    )
 
 private fun String?.toCountry(countries: Map<String, Country>): Country =
     countries[this]

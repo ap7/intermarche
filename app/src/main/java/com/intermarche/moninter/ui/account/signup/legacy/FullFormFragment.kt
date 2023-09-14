@@ -19,6 +19,7 @@ import com.intermarche.moninter.ui.OnAddressResolved
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.utils.go
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -126,6 +127,17 @@ abstract class FullFormFragment(val isAccountCompletionFlow: Boolean = false) :
 
     override fun getAutoCompleteAddress(): MaterialAutoCompleteTextView? =
         binding.root.findViewById<MaterialAutoCompleteTextView>(R.id.address_auto_complete)
+
+    fun hideAddress() {
+        binding.apply {
+            fullFormTextinputAddress.go()
+            fullFormTextinputPostcode.go()
+            fullFormTextinputCountry.go()
+            fullFormTextinputCity.go()
+            fullFormTextinputLocality.go()
+            fullFormTextinputBuilding.go()
+        }
+    }
 
     override fun onConnectionFailed(p0: ConnectionResult) {
     }

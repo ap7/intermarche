@@ -63,11 +63,18 @@ class NetworkUserAddressesRepository(
     override suspend fun updateBillingAddress(billingAddress: BillingAddress): Result<Unit> {
         return executeSafeApiCall {
             onlinePreferences.getAuthProfile()?.let { authProfile ->
-                accountApi.updateUserAddress(
-                    authProfile.accountId,
-                    billingAddress.id,
-                    billingAddress.toAddressJson(),
-                )
+                if (billingAddress.id == UserAddress.ID_ADDRESS_IN_CREATION) {
+                    accountApi.createUserAddress(
+                        authProfile.accountId,
+                        billingAddress.toAddressJson(),
+                    )
+                } else {
+                    accountApi.updateUserAddress(
+                        authProfile.accountId,
+                        billingAddress.id,
+                        billingAddress.toAddressJson(isUpdate = true),
+                    )
+                }
             } ?: throw IllegalStateException(
                 "An auth profile should be defined to fetch user addresses.",
             )

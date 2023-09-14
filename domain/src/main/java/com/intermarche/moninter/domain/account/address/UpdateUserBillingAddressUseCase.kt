@@ -11,7 +11,7 @@ import kotlinx.coroutines.withContext
 /**
  * Update user's billing address (remotely and locally)
  */
-class UpdateUserBillingAddressInteractor(
+class UpdateUserBillingAddressUseCase(
     private val onlinePreferences: OnlinePreferences,
     private val userAddressesRepository: UserAddressesRepository,
     private val accountService: AccountService,

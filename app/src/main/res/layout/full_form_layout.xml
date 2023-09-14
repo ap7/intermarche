@@ -242,6 +242,7 @@
                 </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
                 <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+                    android:id="@+id/full_form_textinput_country"
                     style="@style/ItmDropDown"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

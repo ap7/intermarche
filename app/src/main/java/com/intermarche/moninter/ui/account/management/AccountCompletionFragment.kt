@@ -32,7 +32,7 @@ class AccountCompletionFragment : FullFormFragment(isAccountCompletionFlow = tru
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         viewModel.form.address.takeUnless { it.isNullOrBlank() }?.let {
-            getAutoCompleteAddress()?.setText(it)
+            hideAddress()
         }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
@@ -46,9 +46,23 @@ class AccountCompletionFragment : FullFormFragment(isAccountCompletionFlow = tru
                                 ),
                             )
                         }
-                        AccountCompletionViewModel.SingleEvent.AccountCreationSuccess -> {
+
+                        AccountCompletionViewModel.SingleEvent.FinishWithSuccess -> {
                             requireActivity().setResult(Activity.RESULT_OK)
                             requireActivity().finish()
+                        }
+
+                        is AccountCompletionViewModel.SingleEvent.CreateBillingAddressFailure -> {
+                            requireActivity().displaySnackbar(
+                                messageString = it.throwable.toCommonErrorString(
+                                    resources,
+                                    true,
+                                ),
+                            )
+                        }
+
+                        AccountCompletionViewModel.SingleEvent.CreateBillingAddressSuccess -> {
+                            viewModel.updateAccount()
                         }
                     }
                 }

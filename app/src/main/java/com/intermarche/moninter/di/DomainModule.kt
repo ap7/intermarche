@@ -38,7 +38,7 @@ import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
 import com.intermarche.moninter.domain.account.UpdateProfileInteractor
 import com.intermarche.moninter.domain.account.UpdateSocialAccountUseCase
 import com.intermarche.moninter.domain.account.address.EditShippingAddressUseCase
-import com.intermarche.moninter.domain.account.address.UpdateUserBillingAddressInteractor
+import com.intermarche.moninter.domain.account.address.UpdateUserBillingAddressUseCase
 import com.intermarche.moninter.domain.account.address.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.address.UserAddressesRepository
 import com.intermarche.moninter.domain.account.tickets.TicketsRepository
@@ -298,8 +298,8 @@ class DomainModule {
         onlinePreferences: OnlinePreferences,
         userAddressesRepository: UserAddressesRepository,
         accountService: AccountService,
-    ): UpdateUserBillingAddressInteractor {
-        return UpdateUserBillingAddressInteractor(
+    ): UpdateUserBillingAddressUseCase {
+        return UpdateUserBillingAddressUseCase(
             onlinePreferences,
             userAddressesRepository,
             accountService,

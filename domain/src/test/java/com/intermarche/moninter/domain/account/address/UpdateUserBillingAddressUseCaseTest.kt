@@ -29,7 +29,7 @@ import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
 @OptIn(ExperimentalCoroutinesApi::class)
-class UpdateUserBillingAddressInteractorTest {
+class UpdateUserBillingAddressUseCaseTest {
 
     private val testDispatcher = UnconfinedTestDispatcher()
 
@@ -46,12 +46,12 @@ class UpdateUserBillingAddressInteractorTest {
     @Mock
     lateinit var onlinePreferences: OnlinePreferences
 
-    lateinit var interactor: UpdateUserBillingAddressInteractor
+    lateinit var updateUserBillingAddressUseCase: UpdateUserBillingAddressUseCase
 
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
-        interactor = UpdateUserBillingAddressInteractor(
+        updateUserBillingAddressUseCase = UpdateUserBillingAddressUseCase(
             onlinePreferences,
             userAddressesRepository,
             accountService,
@@ -71,7 +71,7 @@ class UpdateUserBillingAddressInteractorTest {
         given(userAddressesRepository.updateBillingAddress(any())).willReturn(Result.success(Unit))
 
         // When
-        val res = interactor.execute(
+        val res = updateUserBillingAddressUseCase.execute(
             id = 7,
             mainAddress = "mainAddress",
             building = "building",
@@ -105,7 +105,7 @@ class UpdateUserBillingAddressInteractorTest {
         )
 
         // When
-        val res = interactor.execute(
+        val res = updateUserBillingAddressUseCase.execute(
             id = 7,
             mainAddress = "mainAddress",
             building = "building",

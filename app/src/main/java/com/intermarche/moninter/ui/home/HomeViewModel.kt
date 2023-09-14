@@ -595,27 +595,38 @@ class HomeViewModel(
         }
     }
 
-    fun observeLoyalty(): Observable<LoyaltyState?> {
+    fun observeLoyalty(): Observable<LoyaltyState> {
         return loyaltyRetry.flatMap { force ->
             userProfile.observeAccount()
                 .subscribeOn(ItmSchedulers.io())
                 .flatMapSingle { account ->
+                    val loyaltyStateFallback = LoyaltyState(null, NOT_CONNECTED)
                     when {
-                        !account.isPresent -> Single.just(LoyaltyState(null, NOT_CONNECTED))
-                        account.get().isPro -> Single.just(LoyaltyState(null, INELIGIBLE))
-                        account.get().loyaltyCard == null -> Single.just(
-                            LoyaltyState(
-                                null,
-                                NO_LOYALTY,
-                            ),
-                        )
+                        !account.isPresent -> {
+                            Single.just(loyaltyStateFallback)
+                        }
 
-                        else -> account.get().toLoyaltyIdentifiers().let {
-                            loyaltyRepository.getLoyaltyInfos(
-                                loyaltyIdentifiers = it!!,
-                                dateTime = ZonedDateTime.now(),
-                                forceLoad = force,
+                        account.get().isPro -> {
+                            Single.just(LoyaltyState(null, INELIGIBLE))
+                        }
+
+                        account.get().loyaltyCard == null -> {
+                            Single.just(
+                                LoyaltyState(
+                                    null,
+                                    NO_LOYALTY,
+                                ),
                             )
+                        }
+
+                        else -> {
+                            account.get().toLoyaltyIdentifiers()?.let {
+                                loyaltyRepository.getLoyaltyInfos(
+                                    loyaltyIdentifiers = it,
+                                    dateTime = ZonedDateTime.now(),
+                                    forceLoad = force,
+                                ).onErrorReturnItem(loyaltyStateFallback)
+                            } ?: Single.just(loyaltyStateFallback)
                         }
                     }
                 }
@@ -660,14 +671,14 @@ class HomeViewModel(
         .onErrorReturn {
             Timber.e(it)
             empty()
-        }
+        }.publish().refCount()
 
-    val loyaltyMaybe = observeLoyalty()
+    private val loyaltyMaybe = observeLoyalty()
         .subscribeOn(ItmSchedulers.io())
         .onErrorReturn {
             Timber.e(it)
             LoyaltyState(null, NOT_CONNECTED)
-        }
+        }.publish().refCount()
 
     private val loyaltyLastOrderZip = Observable.zip(
         lastOrderMaybe,

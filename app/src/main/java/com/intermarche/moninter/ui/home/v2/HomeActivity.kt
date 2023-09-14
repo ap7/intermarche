@@ -356,6 +356,7 @@ class HomeActivity :
                         modifier = Modifier.resetImpressionWhenResumed(),
                         state = viewModel.state,
                         onOrderClick = { orderPlaced ->
+                            tagManager.tagInteractionOrderBloc(orderPlaced.status.name)
                             goTo(OrderDetailActivity.createIntent(this, orderPlaced.orderNumber))
                         },
                         onClickStoreDetails = {

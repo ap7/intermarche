@@ -140,3 +140,4 @@ internal const val INTERACTION_HOME_PROMOTION_SLIDER =
     "interaction_bloc_home_slider_promotions_prospectus"
 
 internal const val INTERACTION_LOYALTY_BLOC = "interaction_loyalty_card_bloc_home"
+internal const val INTERACTION_ORDER_BLOC = "interaction_home_order_card"

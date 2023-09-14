@@ -16,7 +16,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.intermarche.moninter.core.analytics.SCREEN_IMPRESSION_BLOC_HOME_ORDER_CARD
+import com.intermarche.moninter.core.analytics.SCREEN_IMPRESSION_BLOC_HOME_STORE_CARD
 import com.intermarche.moninter.domain.order.OrderPlaced
+import com.intermarche.moninter.tools.analytics.LocalTagManager
+import com.intermarche.moninter.tools.analytics.impression
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
@@ -46,7 +50,7 @@ fun StoreAndLastOrderCompose(
     onItemClicked: (HomePromotionItemAction) -> Unit = { _ -> },
 ) {
     val currentState = state.collectAsStateWithLifecycle()
-
+    val tagManager = LocalTagManager.current
     currentState.value.run {
         MonInterTheme {
             Column(
@@ -86,14 +90,21 @@ fun StoreAndLastOrderCompose(
                 // Last Order
                 orderInfo?.let {
                     LastOrderSection(
-                        modifier = Modifier.padding(horizontal = HOME_HORIZONTAL_PADDING),
+                        modifier = Modifier
+                            .padding(horizontal = HOME_HORIZONTAL_PADDING)
+                            .impression(SCREEN_IMPRESSION_BLOC_HOME_ORDER_CARD) {
+                                tagManager?.tagScreenBlocView(it)
+                            },
                         orderInfo = it,
                         onOrderClick = onOrderClick,
                     )
                 }
                 // Store Information
                 StoreInformationView(
-                    modifier = Modifier.padding(horizontal = HOME_HORIZONTAL_PADDING),
+                    modifier = Modifier.padding(horizontal = HOME_HORIZONTAL_PADDING)
+                        .impression(SCREEN_IMPRESSION_BLOC_HOME_STORE_CARD) {
+                            tagManager?.tagScreenBlocView(it)
+                        },
                     store = store,
                     ladTimeSlot = ladTimeSlot,
                     showTimeSlots = showTimeSlots,

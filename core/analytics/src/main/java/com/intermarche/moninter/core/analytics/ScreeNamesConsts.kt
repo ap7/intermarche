@@ -115,3 +115,5 @@ const val SCREEN_ADDRESS_RECTIFICATION = "screen_verification_adresse"
 const val HOME_PROMOTION_LIST_SCREEN = "bottom_sheet_produits_habituels"
 const val HOME_PROMOTION_SLIDER_IMPRESSION =
     "impression_bloc_home_slider_promotions_prospectus"
+const val SCREEN_IMPRESSION_BLOC_HOME_ORDER_CARD = "impression_home_order_card"
+const val SCREEN_IMPRESSION_BLOC_HOME_STORE_CARD = "impression_home_store_card"

@@ -1455,6 +1455,10 @@ class TagManager(
         tagEvent(appellant = INTERACTION_HOME_PROMOTION_SLIDER, eventLabel = source.value)
     }
 
+    fun tagInteractionOrderBloc(statusOrder: String) {
+        tagEvent(appellant = INTERACTION_ORDER_BLOC, eventLabel = statusOrder)
+    }
+
     override fun startupWork() {
         tagContext.updateUserPropertiesListener = this
     }

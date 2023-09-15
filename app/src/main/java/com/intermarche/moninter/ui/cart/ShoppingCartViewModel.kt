@@ -680,8 +680,7 @@ class ShoppingCartViewModel(
         if (forceSync) {
             deliveries = null
         }
-
-        deliveries?.let { goToCheckout(it) } ?: run { getDeliveries() }
+        getDeliveries()
     }
 
     private suspend fun getDeliveries() {
@@ -724,7 +723,6 @@ class ShoppingCartViewModel(
 
     private suspend fun goToCheckout(deliveries: Deliveries) {
         userProfile.saveTimeStartTunnel(System.currentTimeMillis())
-        this.deliveries = null
         _singleEvent.emit(
             SingleEvent.GoToCheckout(
                 deliveries = deliveries,

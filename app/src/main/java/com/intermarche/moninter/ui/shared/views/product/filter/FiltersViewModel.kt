@@ -302,10 +302,10 @@ class FiltersViewModel(
             SortCriteria.ALL -> {
                 listOf(
                     DEFAULT,
-                    PRICE_ASCENDING,
-                    PRICE_DESCENDING,
                     PRICE_PER_KILO_ASCENDING,
                     PRICE_PER_KILO_DESCENDING,
+                    PRICE_ASCENDING,
+                    PRICE_DESCENDING,
                 )
             }
             SortCriteria.PRICE -> {

@@ -125,16 +125,6 @@ object FixturesFiltersModel {
                     state = Query.FilterState.SELECTED,
                 ),
                 SortChipsModel(
-                    sort = Sort.PRICE_ASCENDING,
-                    label = if (BuildConfig.FLAVOR == "fr") "Prix croissant" else "Preço ascendente",
-                    state = Query.FilterState.ENABLED,
-                ),
-                SortChipsModel(
-                    sort = Sort.PRICE_DESCENDING,
-                    label = if (BuildConfig.FLAVOR == "fr") "Prix décroissant" else "Preço descendente",
-                    state = Query.FilterState.ENABLED,
-                ),
-                SortChipsModel(
                     sort = Sort.PRICE_PER_KILO_ASCENDING,
                     label = if (BuildConfig.FLAVOR == "fr") "Prix KG/L croissant" else "Preço KG/L ascendente",
                     state = Query.FilterState.ENABLED,
@@ -142,6 +132,16 @@ object FixturesFiltersModel {
                 SortChipsModel(
                     sort = Sort.PRICE_PER_KILO_DESCENDING,
                     label = if (BuildConfig.FLAVOR == "fr") "Prix KG/L décroissant" else "Preço KG/L descendente",
+                    state = Query.FilterState.ENABLED,
+                ),
+                SortChipsModel(
+                    sort = Sort.PRICE_ASCENDING,
+                    label = if (BuildConfig.FLAVOR == "fr") "Prix croissant" else "Preço ascendente",
+                    state = Query.FilterState.ENABLED,
+                ),
+                SortChipsModel(
+                    sort = Sort.PRICE_DESCENDING,
+                    label = if (BuildConfig.FLAVOR == "fr") "Prix décroissant" else "Preço descendente",
                     state = Query.FilterState.ENABLED,
                 ),
             ),

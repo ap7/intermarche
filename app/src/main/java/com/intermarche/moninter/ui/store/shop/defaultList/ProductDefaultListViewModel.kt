@@ -48,6 +48,7 @@ class ProductDefaultListViewModel(
                     )
                 },
                 isUserSignIn = userSession.isSignedIn(),
+                isPresentAlcoholProduct = products.any { it.isPresentAlcoholProduct },
             )
         }.flowOn(
             backDispatcher,
@@ -56,4 +57,8 @@ class ProductDefaultListViewModel(
         }.shareIn(viewModelScope, SharingStarted.Lazily, 0)
 }
 
-data class ProductListData(val list: List<CellProductModel>, val isUserSignIn: Boolean)
+data class ProductListData(
+    val list: List<CellProductModel>,
+    val isUserSignIn: Boolean,
+    val isPresentAlcoholProduct: Boolean = false,
+)

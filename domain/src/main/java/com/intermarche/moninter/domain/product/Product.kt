@@ -70,6 +70,7 @@ data class Product(
     val endCapProductLabel: String? = null,
     // PEPS/ CARS analytics.
     val partnerSponsorShipTag: String? = null,
+    val isPresentAlcoholProduct: Boolean = false,
 ) : Parcelable, BaseScoreInnitObject(
     customProductScoreInnit = customProductScoreInnit,
     standardProductScoreInnit = standardProductScoreInnit,

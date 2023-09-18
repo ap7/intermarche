@@ -180,7 +180,7 @@ class SearchViewManager(
             selectedFilters = selectedFilters,
             items = items,
             containsAlcoholBanner = containsAlcoholBanner,
-            shouldResetRecyclerViewPosition,
+            shouldResetRecyclerPosition = shouldResetRecyclerViewPosition,
             forceUpdate = forceUpdate,
         )
     }

@@ -603,7 +603,7 @@ class SearchActivity :
                                 searchViewManager.setData(
                                     selectedFilters = selectedFilters,
                                     items = productList.products,
-                                    containsAlcoholBanner = false,
+                                    containsAlcoholBanner = productList.containsAlcohol,
                                     shouldResetRecyclerViewPosition = shouldResetRecyclerViewPosition,
                                     forceUpdate = viewModel.forceUpdate,
                                 )

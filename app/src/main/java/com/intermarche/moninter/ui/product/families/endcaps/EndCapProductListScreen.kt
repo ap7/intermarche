@@ -135,6 +135,8 @@ fun EndCapBottomSheetContent(
                 .background(ItmColors.white),
             list = data.list,
             shoppingListAllowed = data.isUserSignIn,
+            // force hide Alcohol banner on EndCaps, the banner is shown on previous product listing.
+            isAlcoholPresent = false,
             listener = listener,
             cellRenderingMode = CellProductCartRendering.END_CAPS_LIST,
         )

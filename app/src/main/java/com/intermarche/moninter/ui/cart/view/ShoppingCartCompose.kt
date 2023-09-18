@@ -7,7 +7,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Arrangement.spacedBy
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -90,6 +89,7 @@ import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering
 import com.intermarche.moninter.ui.product.productcell.CellProductReworkHelper
 import com.intermarche.moninter.ui.product.productcell.toCellProductUiState
 import com.intermarche.moninter.ui.shared.views.benefitsrecap.BenefitsRecap
+import com.intermarche.moninter.ui.shared.views.common.AlcoholBanner
 import com.intermarche.moninter.ui.utils.ItmSnackbarHost
 import com.intermarche.moninter.ui.utils.SnackBarComposeDataHolder
 import com.intermarche.moninter.utils.PriceFormatter
@@ -264,7 +264,9 @@ fun FilledCartView(
                         item(key = "Benefit: ${cartHeaderUiState.sellerId}") {
                             BenefitsRecap(
                                 benefits = benefits,
-                                modifier = Modifier.fillMaxWidth().padding(8.dp),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(8.dp),
                                 onClickFidelityIncentive = onClickFidelityIncentive,
                             )
                             ItmDivider()
@@ -420,11 +422,13 @@ fun CartHeader(state: CartHeaderUiState) {
                             )
                         },
                     ),
-                    modifier = Modifier.padding(start = 32.dp, end = 16.dp, top = 8.dp).showMoreInfosOnClick(
-                        activated = true,
-                        title = it.moreInfosTitle,
-                        message = it.moreInfosMessage,
-                    ),
+                    modifier = Modifier
+                        .padding(start = 32.dp, end = 16.dp, top = 8.dp)
+                        .showMoreInfosOnClick(
+                            activated = true,
+                            title = it.moreInfosTitle,
+                            message = it.moreInfosMessage,
+                        ),
                 )
             }
         }
@@ -454,18 +458,6 @@ internal fun CategoryHeader(
                 onClick = it,
             )
         }
-    }
-}
-
-@Composable
-internal fun AlcoholBanner() {
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 12.dp, horizontal = 16.dp),
-    ) {
-        Image(painterResource(R.drawable.illu_alcohol_shelf), null)
     }
 }
 

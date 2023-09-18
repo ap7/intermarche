@@ -96,11 +96,13 @@ class ShopProductDefaultListFragment : BaseFragment() {
                         ),
                     )
                 }
+
                 CellProductActions.SHOPPING_LIST -> {
                     (activity as? BaseActivity)?.addToShoppingCartList(
                         product = productCell.product,
                     )
                 }
+
                 CellProductActions.ADD_CART -> {
                     requireActivity().addToShoppingCart(
                         productCell.product,
@@ -113,6 +115,7 @@ class ShopProductDefaultListFragment : BaseFragment() {
                         },
                     )
                 }
+
                 CellProductActions.ADD_CART_QUANTITY -> {
                     delegate?.showQuantityPicker(
                         productCell.product,
@@ -120,6 +123,7 @@ class ShopProductDefaultListFragment : BaseFragment() {
                         null,
                     )
                 }
+
                 CellProductActions.ALTERNATIVES -> {
                     goTo(
                         RecommendationActivity.createIntent(
@@ -129,9 +133,11 @@ class ShopProductDefaultListFragment : BaseFragment() {
                         ),
                     )
                 }
+
                 CellProductActions.DELETE -> {
                     // Nothing to do
                 }
+
                 CellProductActions.COMMENT -> {
                     // Nothing to do
                 }
@@ -144,12 +150,15 @@ class ShopProductDefaultListFragment : BaseFragment() {
         view.findViewById<ComposeView>(R.id.compose_view).setContent {
             MonInterTheme {
                 val listProductCell =
-                    shopDefaultListViewModel.productListData.collectAsStateWithLifecycle(initialValue = null)
+                    shopDefaultListViewModel.productListData.collectAsStateWithLifecycle(
+                        initialValue = null,
+                    )
                 val lazyListState = rememberLazyListState()
-                listProductCell.value?.list?.let { list ->
+                listProductCell.value?.let { productListData ->
                     DefaultProductListScreen(
-                        list = list,
+                        list = productListData.list,
                         shoppingListAllowed = listProductCell.value?.isUserSignIn ?: false,
+                        isAlcoholPresent = productListData.isPresentAlcoholProduct,
                         listener = cellListener,
                         listState = lazyListState,
                     )

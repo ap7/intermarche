@@ -19,6 +19,7 @@ import com.intermarche.moninter.ui.designsystem.atoms.SecondaryOutlinedButtonBla
 import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering
+import com.intermarche.moninter.ui.shared.views.common.AlcoholBanner
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 
 @Composable
@@ -26,6 +27,7 @@ fun DefaultProductListScreen(
     modifier: Modifier = Modifier,
     list: List<CellProductModel>,
     shoppingListAllowed: Boolean,
+    isAlcoholPresent: Boolean,
     listener: (CellProductActions, CellProductModel) -> Unit,
     listState: LazyListState? = null,
     cellRenderingMode: CellProductCartRendering = CellProductCartRendering.SHELF,
@@ -48,6 +50,12 @@ fun DefaultProductListScreen(
             )
             ItmDivider()
         }
+        if (isAlcoholPresent) {
+            item(key = "AlcoholBanner") {
+                AlcoholBanner()
+                ItmDivider()
+            }
+        }
     }
 }
 
@@ -56,6 +64,7 @@ fun ConsumerPromotionProductListScreen(
     modifier: Modifier = Modifier,
     list: List<CellProductModel>,
     shoppingListAllowed: Boolean,
+    isAlcoholPresent: Boolean,
     listener: (CellProductActions, CellProductModel) -> Unit,
     listState: LazyListState? = null,
     cellRenderingMode: CellProductCartRendering = CellProductCartRendering.SHELF,
@@ -81,6 +90,12 @@ fun ConsumerPromotionProductListScreen(
             ItmDivider()
         }
 
+        if (isAlcoholPresent) {
+            item(key = "AlcoholBanner") {
+                AlcoholBanner()
+                ItmDivider()
+            }
+        }
         item {
             ItmFilledButton(
                 labelString =

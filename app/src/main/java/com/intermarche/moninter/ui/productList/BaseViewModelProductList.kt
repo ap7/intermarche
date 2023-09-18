@@ -234,12 +234,16 @@ open class BaseViewModelProductList(
                                 filtersFabState.postValue(refineState)
                                 totalProductsCount.postValue(productList.totalCount)
 
+                                val containsAlcohol = productList.containsAlcohol ||
+                                    productList.products.any {
+                                        it.isPresentAlcoholProduct
+                                    }
                                 ProductListResult(
                                     products = products,
                                     filters = filters,
                                     totalProductCount = productList.totalCount,
                                     lastPageIndex = productList.lastPageIndex,
-                                    containsAlcohol = productList.containsAlcohol,
+                                    containsAlcohol = containsAlcohol,
                                     totPageCount = productList.totalPageCount,
                                     redirectionShopId = productList.redirectionShopId,
                                 )

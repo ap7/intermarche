@@ -69,6 +69,7 @@ data class ProductJson(
     @SerializedName("everydayProductAtBestPrice") val isEverydayProductAtBestPrice: Boolean? = null,
     // PEPS/CARS sw tracking.
     @SerializedName("sponsorShipTag") val sponsorShipTag: String? = null,
+    @SerializedName("isPresentAlcoholProduct") val isPresentAlcoholProduct: Boolean? = null,
 ) {
 
     @Keep

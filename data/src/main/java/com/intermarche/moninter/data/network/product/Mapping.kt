@@ -135,6 +135,7 @@ internal fun ProductJson.toProduct(
         sponsoredTrackingMetadata = metadataTracking,
         endCapProductLabel = endCapTitle,
         partnerSponsorShipTag = sponsorShipTag,
+        isPresentAlcoholProduct = isPresentAlcoholProduct ?: false,
     )
 }
 

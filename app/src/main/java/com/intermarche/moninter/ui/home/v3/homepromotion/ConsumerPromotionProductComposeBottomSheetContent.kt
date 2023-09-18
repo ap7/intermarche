@@ -62,6 +62,7 @@ fun ConsumerPromotionProductBottomSheetContent(
                 .background(ItmColors.white),
             list = data.list,
             shoppingListAllowed = data.isUserSignIn,
+            isAlcoholPresent = data.isPresentAlcoholProduct,
             listener = listener,
             onClickUsualProduct = onClickUsualProduct,
             onClickPromotionShop = onClickPromotionShop,

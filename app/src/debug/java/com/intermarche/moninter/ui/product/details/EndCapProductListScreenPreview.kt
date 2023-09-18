@@ -19,6 +19,7 @@ fun BottomSheetPreview() {
         val productListFixture = ProductListData(
             list = listOf(previewCell1, previewCell2),
             isUserSignIn = true,
+            isPresentAlcoholProduct = true,
         )
         EndCapBottomSheetContent(productListFixture)
     }

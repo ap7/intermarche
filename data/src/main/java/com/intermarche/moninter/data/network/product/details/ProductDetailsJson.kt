@@ -297,5 +297,6 @@ internal fun ProductDetailsJson.toProductJson(): ProductJson {
         customProductScoreInnitJson = customProductScoreInnitJson,
         libelleGrammage = categories?.global?.libelleGrammage,
         isEverydayProductAtBestPrice = isEverydayProductAtBestPrice ?: false,
+        isPresentAlcoholProduct = isPresentAlcoholProduct ?: false,
     )
 }

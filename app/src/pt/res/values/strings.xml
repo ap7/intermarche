@@ -3153,5 +3153,6 @@
     <string name="signup_optins_valid_regular">T_La création et l’utilisation de votre compte Intermarché sont soumises à nos</string>
     <string name="signup_optins_valid_bold">T_conditions générales d’utilisation.</string>
 
+    <string name="store_locator_shipping_prefix">T_Filtrer par :</string>
 </resources>
 

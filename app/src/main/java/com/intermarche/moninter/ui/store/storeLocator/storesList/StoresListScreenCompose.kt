@@ -52,6 +52,7 @@ import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.atoms.ItmTextButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
@@ -408,10 +409,13 @@ fun QuickFiltersCompose(
     val quickFilterList = filtersState.value
     if (quickFilterList.isNotEmpty()) {
         Row(
-            Modifier
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
                 .fillMaxWidth()
                 .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp),
         ) {
+            TextContentMB(labelRes = R.string.store_locator_shipping_prefix)
+            Spacer(modifier = Modifier.width(8.dp))
             quickFilterList.forEachIndexed { index, uiStoreQuickFilter ->
                 val addSpace = index == quickFilterList.lastIndex || index == 0
                 FilterChips(filter = uiStoreQuickFilter, onFilterSelected = {

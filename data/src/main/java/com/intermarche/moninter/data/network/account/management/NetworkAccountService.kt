@@ -159,7 +159,8 @@ class NetworkAccountService(
             accountApi.updateSocialAccount(
                 accountId,
                 accountRequest.toNewAccountJson(
-                    storeId,
+                    localStoreId = storeId,
+                    withType = true,
                 ),
             )
         }.mapCatching {

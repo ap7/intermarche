@@ -103,6 +103,7 @@ private fun isAccountAddressValid(address: NewAccountJson.NewAddressJson, countr
 
 internal fun AccountRequest.toNewAccountJson(
     localStoreId: String? = null,
+    withType: Boolean = false,
 ) = NewAccountJson(
     storeId = localStoreId ?: storeId,
     gender = gender?.value?.toString(),
@@ -110,6 +111,12 @@ internal fun AccountRequest.toNewAccountJson(
     lastName = lastName,
     phoneNumber = phone,
     mobileNumber = cellPhone,
+    profileType = if (withType) {
+        isPro?.let { if (it) Account.ProfileType.LEGAL else Account.ProfileType.NATURAL }
+            ?: Account.ProfileType.NATURAL
+    } else {
+        null
+    },
     birthdate = birthDate?.toLocalDate(formatter)?.format(communityDateFormatter),
     nif = nif,
     siren = corporation?.companyId,

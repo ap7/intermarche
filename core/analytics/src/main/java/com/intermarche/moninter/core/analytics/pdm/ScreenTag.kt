@@ -38,6 +38,8 @@ internal class ScreenTagMapper(
                 overrideTagName ?: screenTAGJson.value.params.firstOrNull {
                     it.key == PAGE_NAME_KEY
                 }?.value?.toString() ?: screenTAGJson.name
+
+            updateTagContext(screenTAGJson, pageName)
             mapJob(screenTAGJson, pageName)
         }
     }
@@ -61,16 +63,11 @@ internal class ScreenTagMapper(
         screenTAGJson: TagAnalyticsResponseJson.ScreenTAGJson,
         pageName: String,
     ): ScreenTag {
-        tagContext.updatePageName(pageName)
-        tagContext.updateEventScreen(pageName)
         val variables = Bundle()
         screenTAGJson.value.params.forEach { (key, value, _) ->
             if (key == PAGE_NAME_KEY) {
                 variables.putString(key, pageName)
             } else {
-                if (key == PAGE_TYPE_KEY) {
-                    tagContext.updatePageType(value.toString())
-                }
                 mapVariable(key, value)?.let {
                     when (it) {
                         is String -> variables.putString(key, it)
@@ -88,6 +85,19 @@ internal class ScreenTagMapper(
             debugName = pageName,
             technicalName = screenTAGJson.technicalName,
         )
+    }
+
+    private fun updateTagContext(
+        screenTAGJson: TagAnalyticsResponseJson.ScreenTAGJson,
+        pageName: String,
+    ) {
+        tagContext.updatePageName(pageName)
+        tagContext.updateEventScreen(pageName)
+        screenTAGJson.value.params.find {
+            it.key == PAGE_TYPE_KEY
+        }?.let {
+            tagContext.updatePageType(it.value.toString())
+        }
     }
 
     private fun mapVariable(key: String, valueFromJson: Any?): Any? {

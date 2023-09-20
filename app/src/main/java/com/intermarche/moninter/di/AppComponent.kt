@@ -66,6 +66,7 @@ import com.intermarche.moninter.ui.account.savings.SavingsActivity
 import com.intermarche.moninter.ui.account.signup.credentials.SignUpWithCredentialsFragment
 import com.intermarche.moninter.ui.account.signup.legacy.SignUpSuccessActivity
 import com.intermarche.moninter.ui.account.signup.loyalty.SignUpLoyaltyFragment
+import com.intermarche.moninter.ui.account.signup.optins.SignUpOptinsFragment
 import com.intermarche.moninter.ui.cart.cartitemcomment.CartItemCommentActivity
 import com.intermarche.moninter.ui.cart.recommendation.CartRecommendationFragment
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
@@ -354,4 +355,5 @@ interface AppComponent {
     fun inject(wineProposalActivity: WineProposalActivity)
     fun inject(fragment: SignUpWithCredentialsFragment)
     fun inject(fragment: SignUpLoyaltyFragment)
+    fun inject(fragment: SignUpOptinsFragment)
 }

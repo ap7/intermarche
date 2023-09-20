@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.account.signup.loyalty
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.intermarche.moninter.domain.loyalty.LoyaltyTosData
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -16,8 +15,6 @@ class SignUpLoyaltyViewModel(
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel(), LoyaltyCardChoicesDelegate by loyaltyChoicesDelegate {
 
-    var tos: LoyaltyTosData? = null
-
     private val _singleEvent = MutableSharedFlow<SingleEvent>()
     val singleEvent: SharedFlow<SingleEvent> = _singleEvent
 
@@ -25,7 +22,15 @@ class SignUpLoyaltyViewModel(
         viewModelScope.launch(backgroundDispatcher) {
             if (isLoyaltyChoicesValid()) {
                 _singleEvent.emit(SingleEvent.LoyaltyValidationSuccess)
+            } else {
+                updateTOSError()
             }
+        }
+    }
+
+    fun initLoyaltyState(loyaltyChoice: UiLoyaltyChoiceState?) {
+        loyaltyChoice?.let {
+            updateLoyaltyChoice(loyaltyChoice)
         }
     }
 }

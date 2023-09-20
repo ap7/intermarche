@@ -30,7 +30,6 @@ sealed class SignUpCredentialsInteraction {
 data class UiState(
     val isLoading: Boolean = false,
     val isSocialLoginEnabled: Boolean = false,
-    val numberOfSteps: Int = 4,
     val dialogUIState: DialogUIState? = null,
 )
 

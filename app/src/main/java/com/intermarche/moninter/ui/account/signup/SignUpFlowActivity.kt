@@ -14,6 +14,7 @@ import com.intermarche.moninter.utils.intentFor
 import proguard.annotation.Keep
 
 class SignUpFlowActivity : BaseActivity(R.layout.signup_flow_activity) {
+
     companion object {
         const val ARG_IS_FIRST_STARTUP = "isFirstStartup"
         const val ARG_FLOW_TYPE = "flowType"

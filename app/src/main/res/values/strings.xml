@@ -1440,6 +1440,20 @@
     <string name="signup_loyalty_empty_card_number_warning">Veuillez renseigner les champs obligatoires</string>
     <string name="signup_loyalty_invalid_card_number_warning">Le numéro de carte est invalide</string>
 
+    <string name="signup_optins_title">Mes offres et actualités</string>
+    <string name="signup_optins_itm">Recevoir les offres et actualités d\'Intermarché par :</string>
+    <string name="signup_optins_partner">Recevoir les offres et actualités des partenaires d\'Intermarché par :</string>
+    <string name="signup_optins_mail">E-mail</string>
+    <string name="signup_optins_sms">SMS</string>
+    <string name="signup_optins_phone_number">Numéro de téléphone mobile</string>
+    <string name="signup_optins_unsub">Vous pouvez vous désinscrire à tout moment</string>
+    <string name="signup_optins_unsub_know_more">En savoir plus</string>
+    <string name="signup_optins_custom_comm">Communications personnalisées</string>
+    <string name="signup_optins_custom_comm_text">Nous vous informons que vos communications seront susceptibles d’être personnalisées en fonction de vos achats et des préférences renseignées dans votre compte. Si vous ne souhaitez pas que ces communications soient personnalisées, vous pouvez gérer vos préférences à tout moment directement depuis votre compte client ou en cliquant ci-dessous.</string>
+    <string name="signup_optins_custom_comm_text_optout">Je ne souhaite pas recevoir des communications personnalisées en fonction de mes achats et des préférences renseignées dans mon compte. </string>
+    <string name="signup_optins_valid_regular">La création et l’utilisation de votre compte Intermarché sont soumises à nos</string>
+    <string name="signup_optins_valid_bold">conditions générales d’utilisation.</string>
+
     <!-- Splash -->
     <string name="splash_dialog_update_ok">Ouvrir</string>
     <string name="splash_dialog_update_later">Plus tard</string>

@@ -17,20 +17,28 @@
         <action
             android:id="@+id/from_credentials_to_loyalty"
             app:destination="@id/signup_loyalty_fragment"
-            app:launchSingleTop="true" />
+            app:launchSingleTop="true"
+            app:popUpTo="@+id/signup_with_credentials_fragment"
+            app:popUpToInclusive="true"/>
     </fragment>
 
     <fragment
         android:id="@+id/signup_loyalty_fragment"
         android:name="com.intermarche.moninter.ui.account.signup.loyalty.SignUpLoyaltyFragment">
         <action
-            android:id="@+id/from_loyalty_to_credentials"
-            app:destination="@id/signup_with_credentials_fragment"
+            android:id="@+id/from_loyalty_to_optins"
+            app:destination="@id/signup_optins_fragment"
             app:launchSingleTop="true"
             app:popUpTo="@+id/signup_loyalty_fragment"
             app:popUpToInclusive="true" />
 
     </fragment>
+
+    <fragment
+        android:id="@+id/signup_optins_fragment"
+        android:name="com.intermarche.moninter.ui.account.signup.optins.SignUpOptinsFragment">
+    </fragment>
+
 
 
 </navigation>

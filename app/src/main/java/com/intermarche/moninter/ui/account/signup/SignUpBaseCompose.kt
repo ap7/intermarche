@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.account.signup
 
-import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,17 +21,16 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextTitle1
 import com.intermarche.moninter.ui.designsystem.molecules.ItmDialog
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
-import proguard.annotation.Keep
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SignUpBaseScreenCompose(
-    step: SignUpStepCompose,
+    stepState: StepUiState,
     content: @Composable () -> Unit,
     onBackPressed: () -> Unit,
     onValidateStep: () -> Unit,
     dialogUiState: DialogUIState? = null,
-    ctaLoading: Boolean = false,
+    ctaShowLoading: Boolean = false,
 ) {
     Scaffold(
         topBar = {
@@ -56,12 +54,12 @@ fun SignUpBaseScreenCompose(
             ) {
                 StepsProgressBar(
                     modifier = Modifier.fillMaxWidth(),
-                    numberOfSteps = SignUpStepCompose.values().size,
-                    currentStep = step.ordinal + 1,
+                    numberOfSteps = stepState.numberOfSteps,
+                    currentStep = stepState.currentStep.stepDisplay,
                 )
                 TextTitle1(
                     modifier = Modifier.align(Alignment.CenterHorizontally),
-                    labelRes = step.titleID,
+                    labelResData = stepState.currentStep.title,
                 )
                 content()
             }
@@ -74,8 +72,8 @@ fun SignUpBaseScreenCompose(
                         .align(Alignment.CenterHorizontally)
                         .fillMaxWidth()
                         .padding(24.dp),
-                    labelRes = step.ctaWording,
-                    isLoading = ctaLoading,
+                    labelResData = stepState.currentStep.ctaWording,
+                    isLoading = ctaShowLoading,
                     onClick = { onValidateStep.invoke() },
                 )
             }
@@ -84,12 +82,4 @@ fun SignUpBaseScreenCompose(
     dialogUiState?.let {
         ItmDialog(error = it)
     }
-}
-
-@Keep
-enum class SignUpStepCompose(@StringRes val titleID: Int, @StringRes val ctaWording: Int) {
-    CREDS(R.string.signup_credentials_title, R.string.next),
-    INFOS(R.string.signup_credentials_title, R.string.next),
-    LOYALTY(R.string.signup_loyalty_card_section_title, R.string.next),
-    OPTINS(R.string.signup_credentials_title, R.string.next),
 }

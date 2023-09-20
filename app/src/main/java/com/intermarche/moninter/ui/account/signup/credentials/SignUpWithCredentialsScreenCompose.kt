@@ -44,7 +44,7 @@ import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.account.signup.FormUiState
 import com.intermarche.moninter.ui.account.signup.SignUpBaseScreenCompose
-import com.intermarche.moninter.ui.account.signup.SignUpStepCompose
+import com.intermarche.moninter.ui.account.signup.StepUiState
 import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
@@ -59,12 +59,13 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun SignUpWithCredentialsScreenCompose(
+    stepState: StepUiState,
     uiState: UiState,
     formUiState: FormUiState,
     onUserAction: (SignUpCredentialsInteraction) -> Unit,
 ) {
     SignUpBaseScreenCompose(
-        step = SignUpStepCompose.CREDS,
+        stepState = stepState,
         content = {
             if (uiState.isSocialLoginEnabled) {
                 WaysOfLoginCompose(
@@ -106,7 +107,7 @@ fun SignUpWithCredentialsScreenCompose(
             PdpSectionCompose(modifier = Modifier.padding(vertical = 24.dp))
         },
         dialogUiState = uiState.dialogUIState,
-        ctaLoading = uiState.isLoading,
+        ctaShowLoading = uiState.isLoading,
         onBackPressed = {
             onUserAction(SignUpCredentialsInteraction.OnBackPressed)
         },

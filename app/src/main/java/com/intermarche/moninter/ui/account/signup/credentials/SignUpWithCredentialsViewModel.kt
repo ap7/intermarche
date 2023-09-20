@@ -197,14 +197,6 @@ class SignUpWithCredentialsViewModel(
             )
         }
     }
-
-    fun updateNumberOfSteps(number: Int) {
-        _uiState.update {
-            it.copy(
-                numberOfSteps = number,
-            )
-        }
-    }
 }
 
 class SignUpWithCredentialsViewModelFactory(

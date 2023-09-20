@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.signup.loyalty
 
+import com.intermarche.moninter.domain.loyalty.LoyaltyTosData
 import com.intermarche.moninter.ui.shared.views.form.Field
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -9,7 +10,7 @@ interface LoyaltyCardChoicesDelegate {
     fun observeState(): StateFlow<UiLoyaltyState>
     fun isLoyaltyChoicesValid(): Boolean
     fun updateLoyaltyChoice(uiLoyaltyChoiceState: UiLoyaltyChoiceState)
-    fun updateLoyaltyStateWithCGUResult(value: Boolean)
+    fun updateLoyaltyStateWithCGUResult(value: Boolean, tosData: LoyaltyTosData? = null)
     fun checkAndUpdateCardNumber(number: String)
     fun getSelectedChoice(): UiLoyaltyChoiceState?
     fun resetSelectedChoice()
@@ -42,13 +43,14 @@ class LoyaltyCardChoicesDelegateImpl : LoyaltyCardChoicesDelegate {
         }
     }
 
-    override fun updateLoyaltyStateWithCGUResult(value: Boolean) {
+    override fun updateLoyaltyStateWithCGUResult(value: Boolean, tosData: LoyaltyTosData?) {
         val currentUiState = getSelectedChoice()
 
         if (currentUiState is UiLoyaltyChoiceState.CardCreationOption) {
             val option = _loyaltyCreationState.value.createCardOption.copy(
                 isCGUAccepted = value,
                 isError = value.not(),
+                tos = tosData,
             )
             _loyaltyCreationState.update { state ->
                 state.copy(createCardOption = option, isError = false)
@@ -56,6 +58,7 @@ class LoyaltyCardChoicesDelegateImpl : LoyaltyCardChoicesDelegate {
         } else if (currentUiState is UiLoyaltyChoiceState.AttachCardOption) {
             val option = _loyaltyCreationState.value.attachCardOption.copy(
                 isCGUAccepted = value,
+                tos = tosData,
             )
             _loyaltyCreationState.update { state ->
                 state.copy(attachCardOption = option)

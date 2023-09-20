@@ -4,10 +4,10 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AlertDialog
 import androidx.compose.ui.platform.ComposeView
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -21,6 +21,9 @@ import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.activation.EmailActivationManager
 import com.intermarche.moninter.ui.account.recaptcha.RecaptchaManager
 import com.intermarche.moninter.ui.account.recaptcha.RecaptchaMangerImpl
+import com.intermarche.moninter.ui.account.signup.SignUpFlowSharedViewModel
+import com.intermarche.moninter.ui.account.signup.SignUpFlowSharedViewModelFactory
+import com.intermarche.moninter.ui.account.signup.SignUpStepCompose
 import com.intermarche.moninter.ui.account.signup.legacy.RequestNewActivationMailServiceDelegate
 import com.intermarche.moninter.ui.account.signup.legacy.RequestNewActivationMailServiceDelegateImpl
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
@@ -48,6 +51,12 @@ class SignUpWithCredentialsFragment :
     lateinit var viewModelFactory: SignUpWithCredentialsViewModelFactory
     private val viewModel by viewModels<SignUpWithCredentialsViewModel> { viewModelFactory }
 
+    @Inject
+    lateinit var activityViewModelFactory: SignUpFlowSharedViewModelFactory
+    private val activityViewModel by activityViewModels<SignUpFlowSharedViewModel> {
+        activityViewModelFactory
+    }
+
     private var alertDialog: AlertDialog? = null
 
     private val backPressedCallback = object : OnBackPressedCallback(true) {
@@ -68,16 +77,18 @@ class SignUpWithCredentialsFragment :
         injector.appComponent().inject(this)
         viewModel.initStateList(
             listOf(
-                FormItem.EmailItem(),
-                FormItem.PasswordItem(),
+                FormItem.EmailItem(value = activityViewModel.signUpFlowState.email),
+                FormItem.PasswordItem(value = activityViewModel.signUpFlowState.password),
             ),
         )
-        viewModel.updateNumberOfSteps(args.flowType.numberOfSteps)
+        activityViewModel.updateNumberOfSteps(args.flowType.numberOfSteps)
+        activityViewModel.updateStep(SignUpStepCompose.Credentials)
         collectEvents()
         return ComposeView(requireContext()).apply {
             setContent {
                 MonInterTheme {
                     SignUpWithCredentialsScreenCompose(
+                        stepState = activityViewModel.stepState.collectAsStateWithLifecycle().value,
                         uiState = viewModel.uiState.collectAsStateWithLifecycle().value,
                         formUiState = viewModel.observeState().collectAsStateWithLifecycle().value,
                         onUserAction = {
@@ -161,16 +172,15 @@ class SignUpWithCredentialsFragment :
                     when (it) {
                         SingleEvent.EmailValidationSuccess -> {
                             viewModel.updateLoading(false)
+                            activityViewModel.updateStateWithEmailAndPassword(
+                                email = viewModel.getFields()
+                                    .firstOrNull { it is FormItem.EmailItem }?.value ?: "",
+                                password = viewModel.getFields()
+                                    .firstOrNull { it is FormItem.PasswordItem }?.value ?: "",
+                            )
                             findNavController().navigate(
                                 SignUpWithCredentialsFragmentDirections.fromCredentialsToLoyalty(),
                             )
-                            // store form values into activity shared VM
-                            // go to next step in the signup tunnel
-                            Toast.makeText(
-                                requireContext(),
-                                "next step",
-                                Toast.LENGTH_SHORT,
-                            ).show()
                         }
 
                         SingleEvent.ShowResendActivationMailSuccess -> {

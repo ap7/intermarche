@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.signup.loyalty
 
+import com.intermarche.moninter.domain.loyalty.LoyaltyTosData
 import proguard.annotation.Keep
 
 @Keep
@@ -19,12 +20,14 @@ sealed class UiLoyaltyChoiceState(
     open val isError: Boolean?,
     open val choiceTag: String,
     open val isCGUAccepted: Boolean? = null,
+    open val tos: LoyaltyTosData? = null,
 ) {
     @Keep
     data class CardCreationOption(
         override val isChecked: Boolean = false,
         override val isCGUAccepted: Boolean? = null,
         override val isError: Boolean? = null,
+        override val tos: LoyaltyTosData? = null,
     ) : UiLoyaltyChoiceState(isChecked, isError, choiceTag = "2")
 
     @Keep
@@ -38,6 +41,7 @@ sealed class UiLoyaltyChoiceState(
         val cardNumberError: AttachCardOptionErrors? = null,
         override val isCGUAccepted: Boolean? = null,
         override val isError: Boolean? = null,
+        override val tos: LoyaltyTosData? = null,
     ) : UiLoyaltyChoiceState(isChecked, isError, choiceTag = "1")
 }
 

@@ -196,6 +196,7 @@ import com.intermarche.moninter.ui.account.sav.AccountSavContactFormThemesViewMo
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesViewModelFactory
 import com.intermarche.moninter.ui.account.sav.SendMessageViewModelFactory
 import com.intermarche.moninter.ui.account.savings.SavingsViewModelFactory
+import com.intermarche.moninter.ui.account.signup.SignUpFlowSharedViewModelFactory
 import com.intermarche.moninter.ui.account.signup.credentials.SignUpWithCredentialsViewModelFactory
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModelFactory
 import com.intermarche.moninter.ui.cart.cartitemcomment.CartItemCommentViewModelFactory
@@ -2098,4 +2099,7 @@ class AppModule(private val application: Application) {
         emailActivationService,
         keyEnvConfig.recaptchaEnterpriseKey,
     )
+
+    @Provides
+    fun provideSignUpFlowSharedViewModelFactory() = SignUpFlowSharedViewModelFactory()
 }

@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.discount.PaymentBenefit
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Method
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
@@ -18,6 +19,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import kotlinx.parcelize.Parcelize
 
+@Suppress("DataClassShouldBeImmutable")
 @Parcelize
 @Keep
 data class CheckoutData(
@@ -39,6 +41,7 @@ data class CheckoutData(
     var usableVouchersAmount: Double = 0.0,
     var usedLoyalty: Double = 0.0, // <-> cashbackvar loyaltyCashBackAmount: Int? = null,
     var paymentType: Type? = null,
+    var paymentMethod: Method? = null,
     var paymentCard: PaymentCard? = null,
     var usedDiscount: PaymentBenefit? = null,
     var commercialGameIds: List<Int>? = null,

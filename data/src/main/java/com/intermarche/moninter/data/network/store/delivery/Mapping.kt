@@ -274,6 +274,7 @@ internal fun String?.toPaymentType(): DeliveryMethod.PaymentOption.Type = when (
 internal fun String?.toPaymentMethod(): DeliveryMethod.PaymentOption.Method = when (this) {
     "CB" -> DeliveryMethod.PaymentOption.Method.CARD
     "CHEQUE" -> DeliveryMethod.PaymentOption.Method.CHECK
+    "PAYPAL" -> DeliveryMethod.PaymentOption.Method.PAYPAL
     else -> DeliveryMethod.PaymentOption.Method.CARD
 }
 

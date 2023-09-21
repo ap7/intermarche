@@ -21,6 +21,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOpti
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard.VISA
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.DELIVERY
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.PAYPAL
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.PICKUP
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.TERMINAL
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
@@ -49,6 +50,7 @@ class PaymentMethodViewModel(
             ONLINE -> R.string.payment_type_online
             PICKUP -> R.string.payment_type_pickup
             DELIVERY -> R.string.payment_type_delivery
+            PAYPAL -> R.string.payment_type_paypal
         }
     }
 
@@ -105,6 +107,7 @@ class PaymentMethodViewModel(
                 TERMINAL -> R.string.payment_type_desc_terminal
                 PICKUP -> R.string.payment_type_desc_pickup
                 DELIVERY -> R.string.payment_type_desc_delivery
+                PAYPAL -> R.string.payment_type_desc_paypal
                 null -> R.string.empty
             },
         )
@@ -144,6 +147,9 @@ class PaymentMethodViewModel(
                 paymentMethodUseCase.paymentTypes.contains(DELIVERY)
             ) {
                 it += R.drawable.ic_tpe
+            }
+            if (paymentMethodUseCase.isPaypalAvailable) {
+                it += R.drawable.ic_paypal
             }
         }
     }

@@ -3134,6 +3134,9 @@
     <string name="signup_credentials_password_condition_number_title">T_1 chiffre</string>
     <string name="signup_credentials_password_condition_special_character_title">T_1 caractère spécial (@,!, &amp; …)</string>
     <string name="signup_credentials_title">T_Mes identifiants</string>
+    <string name="payment_type_paypal">T_Payer avec PayPal</string>
+    <string name="payment_type_desc_paypal">T_<![CDATA[Vous serez redirigé automatiquement vers PayPal.]]></string>
+    <string name="payment_method_paypal">T_PayPal</string>
 
     <string name="signup_optins_title">T_Mes offres et actualités</string>
     <string name="signup_optins_itm">T_Recevoir les offres et actualités d\'Intermarché par :</string>

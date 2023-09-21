@@ -4,9 +4,7 @@ import androidx.annotation.Keep
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.cart.ProductEntity
-import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.ShoppingCartJson
 import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.ShoppingCartJson.CartSellerJson
-import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.ShoppingCartJson.ItemJson
 import com.intermarche.moninter.data.network.checkout.CheckoutRequestJson.CartJson
 import com.intermarche.moninter.data.network.checkout.CheckoutRequestJson.CartJson.HomeDeliveryDetails
 import com.intermarche.moninter.data.network.checkout.CheckoutRequestJson.CartJson.ItemJson.ItemInfoJson
@@ -43,19 +41,9 @@ data class CheckoutRequestJson(
     @SerializedName("storeId") val storeId: String?,
     @SerializedName("carts") val carts: List<CartJson>?,
     @SerializedName("paymentType") val paymentType: String? = null,
+    @SerializedName("paymentMethod") val paymentMethod: String?,
     @SerializedName("customerInfos") val customerInfosJson: CustomerInfoJson? = null,
 ) {
-
-    companion object {
-        fun buildCheckoutRequestV2Json(shoppingCartJson: ShoppingCartJson, storeId: String) =
-            CheckoutRequestJson(
-                lastSynchronizedDate = shoppingCartJson.lastSynchronizedDate,
-                amount = shoppingCartJson.amount,
-                numberItems = shoppingCartJson.numberItems,
-                storeId = storeId,
-                carts = shoppingCartJson.carts?.map { it.toCheckoutCartJson() },
-            )
-    }
 
     @Keep
     data class CartJson(
@@ -168,14 +156,6 @@ data class CheckoutRequestJson(
     )
 }
 
-private fun ShoppingCartJson.CartJson.toCheckoutCartJson(): CartJson = CartJson(
-    products = products.map { it.toCheckoutItem() },
-    cartType = cartType,
-    amount = amount,
-    numberItems = numberItems,
-    seller = seller,
-)
-
 fun CheckoutData.toCheckoutRequest(
     storeId: String,
     customerInfo: CustomerInfo? = null,
@@ -206,6 +186,7 @@ fun CheckoutData.toCheckoutRequest(
         carts = carts,
         customerInfosJson = customerInfo?.toJson(),
         paymentType = paymentType?.toJson(),
+        paymentMethod = paymentMethod?.toJson(),
     )
 }
 
@@ -232,17 +213,6 @@ private fun ShoppingCart.Item.toInfoProductRequestJson() = CartJson.ItemJson(
     modificationDate = modificationDate ?: now(),
 )
 
-private fun ItemJson.toCheckoutItem() = CartJson.ItemJson(
-    itemId = product.itemId,
-    itemParentId = product.itemParentId,
-    quantity = quantity,
-    itemInfo = ItemInfoJson(product.benefits),
-    amount = amount ?: 0.0,
-    acceptSubstitution = acceptsSubstitution,
-    comment = comment,
-    modificationDate = modificationDate,
-)
-
 fun CartSnapshot?.toJson(
     storeId: String,
     gson: Gson,
@@ -260,6 +230,7 @@ fun CartSnapshot?.toJson(
     ),
     customerInfosJson = customerInfo?.toJson(),
     paymentType = checkoutData?.paymentType?.toJson(),
+    paymentMethod = checkoutData?.paymentMethod?.toJson(),
 )
 
 private fun List<SnapshotItem>.toCartsJson(
@@ -398,4 +369,11 @@ internal fun DeliveryMethod.PaymentOption.Type.toJson(): String = when (this) {
     DeliveryMethod.PaymentOption.Type.ONLINE -> "EN_LIGNE"
     DeliveryMethod.PaymentOption.Type.PICKUP -> "RECEPTION"
     DeliveryMethod.PaymentOption.Type.DELIVERY -> "LIVRAISON"
+    DeliveryMethod.PaymentOption.Type.PAYPAL -> "EN_LIGNE"
+}
+
+internal fun DeliveryMethod.PaymentOption.Method.toJson(): String = when (this) {
+    DeliveryMethod.PaymentOption.Method.CHECK -> "CHEQUE"
+    DeliveryMethod.PaymentOption.Method.CARD -> "CB"
+    DeliveryMethod.PaymentOption.Method.PAYPAL -> "PAYPAL"
 }

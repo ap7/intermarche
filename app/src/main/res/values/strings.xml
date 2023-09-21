@@ -1106,6 +1106,7 @@
     <string name="payment_type_online">Paiement par carte bancaire</string>
     <string name="payment_type_pickup">Paiement à la réception</string>
     <string name="payment_type_delivery">Paiement à la livraison</string>
+    <string name="payment_type_paypal">Payer avec PayPal</string>
     <string name="payment_validation_error_ok">@string/ok</string>
     <string name="payment_validation_error_title">Cette fonctionnalité en cours de création. Patience\u00a0;)</string>
     <string name="payment_billing_address">Votre adresse de facturation</string>
@@ -1131,6 +1132,7 @@
         Vous paierez votre commande au préparateur lors de votre retrait.]]></string>
     <string name="payment_type_desc_terminal"><![CDATA[Vous paierez votre commande à la borne Drive lors de votre retrait.
         Vous devrez vous munir de votre numéro de commande qui se trouve dans l\'e-mail de confirmation.]]></string>
+    <string name="payment_type_desc_paypal"><![CDATA[Vous serez redirigé automatiquement vers PayPal.]]></string>
 
     <string name="payment_method_desc_payment_card">Le paiement s\'effectuera par carte bancaire uniquement.</string>
     <string name="payment_method_desc_check"><![CDATA[Le paiement s\'effectuera par chèque uniquement.<br/>
@@ -1203,6 +1205,7 @@
     <string name="payment_online_error_fallback_store_msg"><![CDATA[Si vous le souhaitez, vous pouvez choisir de régler exceptionnellement en magasin (<b>%s</b>) lorsque vous viendrez récupérer votre commande.\nSinon, réessayez]]>.</string>
     <string name="payment_method_check">chèque</string>
     <string name="payment_method_card">carte bancaire</string>
+    <string name="payment_method_paypal">PayPal</string>
     <string name="payment_online_error_fallback_store_cta">Payer directement en magasin</string>
 
     <plurals name="product_list_header_results_nbr">

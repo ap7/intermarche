@@ -95,10 +95,10 @@ data class DeliveryMethod(
         val acceptedPaymentCards: List<PaymentCard>? = null,
     ) : Parcelable {
         @Keep
-        enum class Type { TERMINAL, ONLINE, PICKUP, DELIVERY }
+        enum class Type { TERMINAL, ONLINE, PICKUP, DELIVERY, PAYPAL }
 
         @Keep
-        enum class Method { CARD, CHECK }
+        enum class Method { CARD, CHECK, PAYPAL }
 
         @Keep
         enum class PaymentCard { CB, VISA, MASTERCARD, AMEX, ELECTRON }

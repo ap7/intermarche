@@ -441,7 +441,7 @@
       "isEnabled": false
     },
     {
-      "id": "tech_s2s_retail_media",
+      "id": "s2s_retail_media",
       "name": "Server to server retail media",
       "description": "",
       "isEnabled": false

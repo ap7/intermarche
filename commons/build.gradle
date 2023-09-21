@@ -59,7 +59,10 @@ dependencies {
     implementation "androidx.lifecycle:lifecycle-common:$lifecycle_common_version"
     implementation "androidx.lifecycle:lifecycle-process:$lifecycle_process_version"
     implementation platform("com.google.firebase:firebase-bom:$firebase_bom")
-    implementation "com.google.firebase:firebase-crashlytics"
+    implementation("com.google.firebase:firebase-crashlytics") {
+        exclude group: 'androidx.core'
+        exclude group: 'androidx.fragment'
+    }
 
     testImplementation "com.google.code.gson:gson:$gson_version"
     testImplementation "com.google.truth:truth:$truth_version"

@@ -38,7 +38,7 @@ class LastNameFieldTest {
     @Test
     fun should_not_allow_special_characters() {
         Truth.assertThat(LastNameField.validate("heloo()!@&", true))
-            .isEqualTo(Either(false, string.signup_error_lastname))
+            .isEqualTo(Either(false, string.signup_error_32_char))
     }
 
     @Test
@@ -49,6 +49,6 @@ class LastNameFieldTest {
                 true,
             ),
         )
-            .isEqualTo(Either(false, string.signup_error_lastname))
+            .isEqualTo(Either(false, string.signup_error_32_char))
     }
 }

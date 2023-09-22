@@ -24,12 +24,12 @@ class BuildingFieldTest {
     @Test
     fun should_long_building_be_invalid() {
         Truth.assertThat(BuildingField.validate("1".repeat(39), true))
-            .isEqualTo(Either(false, R.string.signup_error_building))
+            .isEqualTo(Either(false, R.string.signup_error_38_char))
     }
 
     @Test
     fun should_exotic_building_be_invalid() {
         Truth.assertThat(BuildingField.validate("#", true))
-            .isEqualTo(Either(false, R.string.signup_error_building))
+            .isEqualTo(Either(false, R.string.signup_error_38_char))
     }
 }

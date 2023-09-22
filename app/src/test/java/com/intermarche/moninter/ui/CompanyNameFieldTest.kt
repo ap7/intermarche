@@ -24,12 +24,12 @@ class CompanyNameFieldTest {
     @Test
     fun should_long_company_name_be_invalid() {
         Truth.assertThat(CompanyNameField.validate("1".repeat(33), true))
-            .isEqualTo(Either(false, R.string.signup_error_company_name))
+            .isEqualTo(Either(false, R.string.signup_error_32_char))
     }
 
     @Test
     fun should_exotic_company_name_be_invalid() {
         Truth.assertThat(CompanyNameField.validate("#", true))
-            .isEqualTo(Either(false, R.string.signup_error_company_name))
+            .isEqualTo(Either(false, R.string.signup_error_32_char))
     }
 }

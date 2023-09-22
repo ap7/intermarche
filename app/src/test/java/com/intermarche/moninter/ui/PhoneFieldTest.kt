@@ -31,21 +31,21 @@ class PhoneFieldTest {
     fun should_be_valid_with_spaces_when_starting_with_01_and_HOME() {
         val phoneField = PhoneField(HOME, { Country("FRA", "") })
         Truth.assertThat(phoneField.validate("01 23 45 67 89     ", true))
-            .isEqualTo(Either(true, 0))
+            .isEqualTo(Either(false, R.string.signup_error_invalid_phone_france))
     }
 
     @Test
     fun should_be_valid_with_spaces_when_starting_with_01_and_ANY() {
         val phoneField = PhoneField(ANY, { Country("FRA", "") })
         Truth.assertThat(phoneField.validate("01 23 45 67 89     ", true))
-            .isEqualTo(Either(true, 0))
+            .isEqualTo(Either(false, R.string.signup_error_invalid_phone_france))
     }
 
     @Test
     fun should_be_valid_with_spaces() {
         val phoneField = PhoneField(ANY, { Country("FRA", "") })
         Truth.assertThat(phoneField.validate("01 23 45 67 89     ", true))
-            .isEqualTo(Either(true, 0))
+            .isEqualTo(Either(false, R.string.signup_error_invalid_phone_france))
     }
 
     @Test
@@ -101,8 +101,22 @@ class PhoneFieldTest {
     @Test
     fun should_be_too_long_even_for_foreign() {
         val phoneField = PhoneField(ANY, { Country("USA", "") })
-        expect.withFailureMessage("Phone number should not contain more than 15 numbers")
-            .that(phoneField.validate("00234567891919911818", true))
+        expect.withFailureMessage("Phone number should not contain more than 20 numbers")
+            .that(phoneField.validate("002345678919199118189", true))
             .isEqualTo(Either(false, string.signup_error_invalid_phone_international))
+    }
+
+    @Test
+    fun should_not_be_valid_with_french_prefix_for_rcu() {
+        val phoneField = PhoneField(ANY, { Country("FRA", "") })
+        Truth.assertThat(phoneField.validate("+330123456789", true))
+            .isEqualTo(Either(false, string.signup_error_invalid_phone_france))
+    }
+
+    @Test
+    fun should_not_be_valid_with_french_prefix2_for_rcu() {
+        val phoneField = PhoneField(ANY, { Country("FRA", "") })
+        Truth.assertThat(phoneField.validate("00330123456789", true))
+            .isEqualTo(Either(false, string.signup_error_invalid_phone_france))
     }
 }

@@ -51,6 +51,7 @@ class FullFormModel(
     val selectableGenders = genders.map { it to it.label }
     val selectableCountries = countries.map { it to it.label }
     val maxBirthDate = legalSubscriptionBirthDate
+    val minBirthDate = minSubscriptionBirthDate
 
     val companyIdType: CompanyIdType = AppVariantConfig.companyIdType
     val nifVisible: ObservableBoolean = ObservableBoolean(AppVariantConfig.isNifVisible)

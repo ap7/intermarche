@@ -1354,9 +1354,8 @@
     <string name="signup_email_error_dialog_unkown_title">@string/error_ws</string>
     <string name="signup_email_domain_not_accepted">Adresse e-mail non autorisée. Merci d’utiliser une adresse de type Gmail, Hotmail, Yahoo, etc.</string>
     <string name="signup_email_title">Créer mon compte</string>
-    <string name="signup_error_address">38 caractères maximum (lettres et chiffres)</string>
-    <string name="signup_error_building">38 caractères maximum (lettres et chiffres)</string>
-    <string name="signup_error_company_name">32 caractères maximum (lettres et chiffres)</string>
+    <string name="signup_error_38_char">38 caractères maximum</string>
+    <string name="signup_error_32_char">32 caractères maximum</string>
     <string name="signup_error_email_too_long">Moins de 65 caractères</string>
     <string name="signup_error_field_required">Ce champ est obligatoire</string>
     <string name="signup_error_firstname">16 caractères maximum</string>
@@ -1365,8 +1364,6 @@
     <string name="signup_error_invalid_password">Il ne doit contenir que des chiffres et des lettres</string>
     <string name="signup_error_invalid_phone_france">Entrez un numéro de téléphone valide</string>
     <string name="signup_error_invalid_phone_international">Entrez un numéro de téléphone valide</string>
-    <string name="signup_error_lastname">32 caractères maximum</string>
-    <string name="signup_error_locality">38 caractères maximum</string>
     <string name="signup_error_optin_sms">Entrez un numéro de téléphone mobile valide</string>
     <string name="signup_error_password_too_long">64 caractères maximum</string>
     <string name="signup_error_password_too_short">8 caractères minimum</string>
@@ -1374,7 +1371,6 @@
     <string name="signup_error_postcode_international">10 chiffres</string>
     <string name="signup_error_company_id">9 chiffres</string>
     <string name="sigunp_error_nif_not_valide">Nif non valide</string>
-    <string name="signup_error_sublocality">38 caractères maximum</string>
     <string name="signup_identity_form_part_title">PARTICULIER</string>
     <string name="signup_identity_form_pro_title">PROFESSIONNEL</string>
     <string name="signup_identity_part_cta">@string/signup_create_account_cta</string>

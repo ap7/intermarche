@@ -24,12 +24,12 @@ class CityFieldTest {
     @Test
     fun should_long_city_be_invalid() {
         Truth.assertThat(CityField.validate("1".repeat(39), true))
-            .isEqualTo(Either(false, R.string.signup_error_locality))
+            .isEqualTo(Either(false, R.string.signup_error_38_char))
     }
 
     @Test
     fun should_exotic_city_be_invalid() {
         Truth.assertThat(CityField.validate("#", true))
-            .isEqualTo(Either(false, R.string.signup_error_locality))
+            .isEqualTo(Either(false, R.string.signup_error_38_char))
     }
 }

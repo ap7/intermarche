@@ -22,7 +22,7 @@ object AppVariantConfig {
     val isMkpEnabled = isFrFlavor()
     val foreignPhoneRex =
         if (isFrFlavor()) {
-            "^[0-9]{1,15}\$"
+            "^[0-9]{1,20}\$"
         } else {
             "^(?!" +
                 "\\+?(\\d)\\1+$|" +

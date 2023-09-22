@@ -30,13 +30,13 @@ class AddressFieldTest {
     @Test
     fun should_long_address_be_invalid() {
         Truth.assertThat(AddressField.validate("1".repeat(39), true))
-            .isEqualTo(Either(false, R.string.signup_error_address))
+            .isEqualTo(Either(false, R.string.signup_error_38_char))
     }
 
     @Test
     fun should_exotic_address_be_invalid() {
         Truth.assertThat(AddressField.validate("#", true))
-            .isEqualTo(Either(false, R.string.signup_error_address))
+            .isEqualTo(Either(false, R.string.signup_error_38_char))
     }
 
     @Test
@@ -49,5 +49,15 @@ class AddressFieldTest {
 
         // Then
         Truth.assertThat(validated.value).isTrue()
+    }
+
+    @Test
+    fun wrong_address_rcu_conformity() {
+        val forbiddenchar =
+            "^!\\\"#\$%&()*+/:;@<=>?\\_{|}\\]\\[¡¢£¤¥¦§¨©ª«¬-®¯°±²³´¶·¸¹º»¼½¾¿×ØÞß÷øþ"
+        forbiddenchar.forEach { char ->
+            Truth.assertThat(AddressField.validate(char.toString(), true))
+                .isEqualTo(Either(false, R.string.signup_error_38_char))
+        }
     }
 }

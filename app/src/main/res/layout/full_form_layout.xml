@@ -117,6 +117,7 @@
                     android:id="@+id/full_form_birthday"
                     date="@={model.form.birthDate}"
                     maxDate="@{model.form.maxBirthDate}"
+                    minDate="@{model.form.minBirthDate}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_32dp"

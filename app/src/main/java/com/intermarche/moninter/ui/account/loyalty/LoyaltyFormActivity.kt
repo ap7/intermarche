@@ -16,6 +16,7 @@ import com.intermarche.moninter.isPtFlavor
 import com.intermarche.moninter.ui.account.configureForPostalCode
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
 import com.intermarche.moninter.ui.account.signup.legacy.legalSubscriptionBirthDate
+import com.intermarche.moninter.ui.account.signup.legacy.minSubscriptionBirthDate
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.views.DateInputView
@@ -111,6 +112,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
             birthDate.date = viewModel.form.birthDate
             birthDate.onDateChanged = { viewModel.form.birthDate = it }
             birthDate.maxDate = legalSubscriptionBirthDate
+            birthDate.minDate = minSubscriptionBirthDate
             val isFlowWithAccountCreation = viewModel.flowType.withAccountCreation
             if (!isFlowWithAccountCreation) {
                 disableFirstNameAndLastName()

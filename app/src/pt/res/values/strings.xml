@@ -1105,9 +1105,8 @@
     <string name="signup_email_error_dialog_inactive_account_title">Este endereço de e-mail já se encontra associado a uma conta.</string>
     <string name="signup_email_error_dialog_unkown_title">@string/error_ws</string>
     <string name="signup_email_title">Criar a minha conta</string>
-    <string name="signup_error_address">38 carateres no máximo (letras e algarismos)</string>
-    <string name="signup_error_building">38 carateres no máximo (letras e algarismos)</string>
-    <string name="signup_error_company_name">32 carateres no máximo (letras e algarismos)</string>
+    <string name="signup_error_38_char">38 carateres no máximo</string>
+    <string name="signup_error_32_char">32 carateres no máximo</string>
     <string name="signup_error_email_too_long">Menos de 65 carateres</string>
     <string name="signup_error_field_required">Este campo é obrigatório</string>
     <string name="signup_error_firstname">16 carateres no máximo</string>
@@ -1116,8 +1115,6 @@
     <string name="signup_error_invalid_password">Este deve conter apenas letras e algarismos</string>
     <string name="signup_error_invalid_phone_france">Introduza um número de telefone válido</string>
     <string name="signup_error_invalid_phone_international">Introduza um número de telefone válido</string>
-    <string name="signup_error_lastname">32 carateres no máximo</string>
-    <string name="signup_error_locality">38 carateres no máximo</string>
     <string name="signup_error_optin_sms">Introduza um número de telemóvel válido</string>
     <string name="signup_error_password_too_long">64 carateres no máximo</string>
     <string name="signup_error_password_too_short">8 carateres no mínimo</string>
@@ -1125,7 +1122,6 @@
     <string name="signup_error_postcode_international">10 algarismos</string>
     <string name="signup_error_company_id">9 algarismos</string>
     <string name="sigunp_error_nif_not_valide">Número de NIF não é válido</string>
-    <string name="signup_error_sublocality">38 carateres no máximo</string>
     <string name="signup_identity_form_part_title">PARTICULAR</string>
     <string name="signup_identity_form_pro_title">PROFISSIONAL</string>
     <string name="signup_identity_part_cta">@string/signup_create_account_cta</string>

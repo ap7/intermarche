@@ -42,6 +42,7 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.signup.legacy.hintSubscriptionBirthDate
 import com.intermarche.moninter.ui.account.signup.legacy.legalSubscriptionBirthDate
+import com.intermarche.moninter.ui.account.signup.legacy.minSubscriptionBirthDate
 import com.intermarche.moninter.ui.home.UiHomeProspectus
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.prospectus.view.FlutterProspectusActivity
@@ -271,7 +272,7 @@ fun Context.showDatePicker(
     hintDate: LocalDate? = null,
     titleRes: Int = R.string.full_form_field_birthdate,
     maxDate: Long = legalSubscriptionBirthDate.toEpochMilli(),
-    minDate: Long? = null,
+    minDate: Long? = minSubscriptionBirthDate.toEpochMilli(),
 ): DatePickerDialog {
     return (hintDate ?: hintSubscriptionBirthDate).let { date ->
         DatePickerDialog(

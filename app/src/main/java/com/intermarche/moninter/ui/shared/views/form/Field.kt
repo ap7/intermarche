@@ -5,6 +5,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.defaultCountry
 import com.intermarche.moninter.domain.account.isMobilePhone
+import com.intermarche.moninter.isPtFlavor
 import com.intermarche.moninter.tools.AppVariantConfig
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.android.isEmailValid
@@ -15,7 +16,8 @@ sealed class Field<T> {
 
     companion object {
         private const val allowedChars = "[a-zA-Z0-9áàâãéèêôùûçìíÁÃÀÂÉÈÔÙÛÇ' \u00a0-]"
-        private const val allowedCharsAddress = "[a-zA-Z0-9áàâãéèêôùûçìíÁÃÀÂÉÈÔÙÛÇ.' \u00a0-]"
+        private const val allowedCharsAddressFr = "[a-zA-Z0-9áàâãéèêôùûçìíÁÃÀÂÉÈÔÙÛÇ.' \u00a0]"
+        private const val allowedCharsAddressPt = "[a-zA-Z0-9áàâãéèêôùûçìíÁÃÀÂÉÈÔÙÛÇ.' \u00a0-]"
         const val emailValidatorPattern =
             "(?:[a-z0-9!#\$%&'*+/=?^_`{|}~-]+(?:\\.[a-z0-9!#\$%&'*+/=?^_`{|}~-]+)*|\"(?:[\\x01-\\x08\\x0b\\x0c\\x0e-\\x1f\\x21\\x23-\\x5b\\x5d-\\x7f]|\\\\[\\x01-\\x09\\x0b\\x0c\\x0e-\\x7f])*\")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[a-z0-9-]*[a-z0-9]:(?:[\\x01-\\x08\\x0b\\x0c\\x0e-\\x1f\\x21-\\x5a\\x53-\\x7f]|\\\\[\\x01-\\x09\\x0b\\x0c\\x0e-\\x7f])+)\\])"
     }
@@ -158,12 +160,11 @@ sealed class Field<T> {
         Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                val formattedPhone = it.replace(" ", "")
                 if (getCountry()?.code == Country.FRANCE_CODE) {
-                    if (!phoneType.isValid(formattedPhone)) {
+                    if (!phoneType.isValid(it)) {
                         return Either(false, R.string.signup_error_invalid_phone_france)
                     }
-                } else if (!Pattern.matches(AppVariantConfig.foreignPhoneRex, formattedPhone)) {
+                } else if (!Pattern.matches(AppVariantConfig.foreignPhoneRex, it)) {
                     return Either(false, R.string.signup_error_invalid_phone_international)
                 }
                 return Either.OK
@@ -187,7 +188,7 @@ sealed class Field<T> {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
                 if (!Pattern.matches("^$allowedChars{1,32}\$", it)) {
-                    Either(false, R.string.signup_error_lastname)
+                    Either(false, R.string.signup_error_32_char)
                 } else {
                     Either.OK
                 }
@@ -199,7 +200,7 @@ sealed class Field<T> {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
                 if (!Pattern.matches("^$allowedChars{1,32}\$", it)) {
-                    Either(false, R.string.signup_error_company_name)
+                    Either(false, R.string.signup_error_32_char)
                 } else {
                     Either.OK
                 }
@@ -255,8 +256,9 @@ sealed class Field<T> {
     object AddressField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (!Pattern.matches("^$allowedCharsAddress{1,38}\$", it)) {
-                    Either(false, R.string.signup_error_address)
+                val pattern = if (isPtFlavor()) allowedCharsAddressPt else allowedCharsAddressFr
+                if (!Pattern.matches("^$pattern{1,38}\$", it)) {
+                    Either(false, R.string.signup_error_38_char)
                 } else {
                     Either.OK
                 }
@@ -268,7 +270,7 @@ sealed class Field<T> {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
                 if (!Pattern.matches("^$allowedChars{1,38}\$", it)) {
-                    Either(false, R.string.signup_error_building)
+                    Either(false, R.string.signup_error_38_char)
                 } else {
                     Either.OK
                 }
@@ -308,7 +310,7 @@ sealed class Field<T> {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
                 if (!Pattern.matches("^$allowedChars{1,38}\$", it)) {
-                    Either(false, R.string.signup_error_sublocality)
+                    Either(false, R.string.signup_error_38_char)
                 } else {
                     Either.OK
                 }
@@ -320,7 +322,7 @@ sealed class Field<T> {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
                 if (!Pattern.matches("^$allowedChars{1,38}\$", it)) {
-                    Either(false, R.string.signup_error_locality)
+                    Either(false, R.string.signup_error_38_char)
                 } else {
                     Either.OK
                 }

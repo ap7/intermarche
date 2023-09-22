@@ -27,7 +27,11 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
     private val image by bindView<ImageView>(R.id.activity_success_image)
 
     companion object {
-        fun createIntent(source: Activity) = source.intentFor<LoyaltySuccessActivity>()
+        private const val LINKING_EXTRA = "linking"
+        fun createIntent(source: Activity, linking: Boolean = false) =
+            source.intentFor<LoyaltySuccessActivity>().apply {
+                putExtra(LINKING_EXTRA, linking)
+            }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -38,6 +42,9 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
         val msgText: String
         val btnText: String
         val email = viewModel.getUserEmail()
+        if (intent.getBooleanExtra(LINKING_EXTRA, false)) {
+            viewModel.flowType = FlowType.LINKING(false)
+        }
         when (val flowType = viewModel.flowType) {
             is FlowType.CREATION -> {
                 titleText = getStringI18N(R.string.loyalty_success_creation_title)

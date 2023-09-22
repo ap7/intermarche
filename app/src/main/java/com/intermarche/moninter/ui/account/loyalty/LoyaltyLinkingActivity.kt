@@ -97,6 +97,7 @@ class LoyaltyLinkingActivity : BaseActivity(R.layout.generic_activity_nocart_com
                             goTo(
                                 LoyaltySuccessActivity.createIntent(
                                     this@LoyaltyLinkingActivity,
+                                    true,
                                 ),
                             )
                         }

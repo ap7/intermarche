@@ -7,6 +7,7 @@ import android.view.MenuItem
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.system.INSTANT_GAMES
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
@@ -48,7 +49,13 @@ class ItmWebViewActivity :
             }
         }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        setTitle(intent.getIntExtra(KEY_WEBVIEW_TITLE, R.string.app_name))
+        // Mandatory, otherwise regular getString() doesn't get updated by Firebase i18n
+        title = MonInterApplication.getStringI18N(
+            intent.getIntExtra(
+                KEY_WEBVIEW_TITLE,
+                R.string.app_name,
+            ),
+        )
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

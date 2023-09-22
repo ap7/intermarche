@@ -1,9 +1,11 @@
 package com.intermarche.moninter.ui.account.games
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.BackgroundDispatcher
+import com.intermarche.moninter.R
 import com.intermarche.moninter.core.analytics.SCREEN_WINNING_CHALLENGES
 import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
@@ -31,8 +33,8 @@ class GamesHubViewModel(
     private val _hubUiState = MutableStateFlow(GamesHubUiState())
     val hubUiState: StateFlow<GamesHubUiState> = _hubUiState
 
-    private val _urlRedirection = MutableSharedFlow<Pair<String, String>>()
-    val urlRedirection: SharedFlow<Pair<String, String>> = _urlRedirection
+    private val _urlRedirection = MutableSharedFlow<UrlRedirectionData>()
+    val urlRedirection: SharedFlow<UrlRedirectionData> = _urlRedirection
 
     private val _signedOutRedirection = MutableSharedFlow<Boolean>()
     val signedOutRedirection: SharedFlow<Boolean> = _signedOutRedirection
@@ -57,7 +59,10 @@ class GamesHubViewModel(
         }
     }
 
-    private fun updateGamesAvailable(challengesLoading: Boolean = false) {
+    private fun updateGamesAvailable(
+        challengesLoading: Boolean = false,
+        instantWinning: Boolean = false,
+    ) {
         viewModelScope.launch(backgroundDispatcher) {
             val listGames = arrayListOf(
                 GameHubEntryUiState(GameHubEntry.CHALLENGES, challengesLoading),
@@ -65,6 +70,9 @@ class GamesHubViewModel(
             )
             if (FeatureFlippingConfig.isGameInstantEnabled() && gamesUseCase.getCampaign().isSuccess) {
                 listGames.add(0, GameHubEntryUiState(GameHubEntry.INSTANT))
+            }
+            if (FeatureFlippingConfig.isInstantWinningEnabled() && loyaltyStatus is LoyaltyStatus.Card) {
+                listGames.add(GameHubEntryUiState(GameHubEntry.INSTANT_WINNING, instantWinning))
             }
             _hubUiState.update {
                 it.copy(listGames = listGames)
@@ -77,10 +85,34 @@ class GamesHubViewModel(
         viewModelScope.launch(backgroundDispatcher) {
             updateGamesAvailable(true)
             useCase.getWinningChallengesUrl(dateInstall).onSuccess {
-                _urlRedirection.emit(Pair(it, SCREEN_WINNING_CHALLENGES))
+                _urlRedirection.emit(
+                    UrlRedirectionData(
+                        it,
+                        R.string.games_challenges_title,
+                        SCREEN_WINNING_CHALLENGES,
+                    ),
+                )
                 updateGamesAvailable(false)
             }.onFailure {
                 updateGamesAvailable(false)
+            }
+        }
+    }
+
+    fun getInstantWinAppUrl() {
+        viewModelScope.launch(backgroundDispatcher) {
+            updateGamesAvailable(instantWinning = true)
+            useCase.getInstantWinAppUrl().onSuccess {
+                _urlRedirection.emit(
+                    UrlRedirectionData(
+                        it,
+                        R.string.games_instant_win_title,
+                        null,
+                    ),
+                )
+                updateGamesAvailable(instantWinning = false)
+            }.onFailure {
+                updateGamesAvailable(instantWinning = false)
             }
         }
     }
@@ -96,3 +128,5 @@ class GamesHubViewModelFactory(
         return GamesHubViewModel(useCase, gamesUseCase, tagManager) as T
     }
 }
+
+data class UrlRedirectionData(val url: String, @StringRes val titleId: Int, val screenView: String?)

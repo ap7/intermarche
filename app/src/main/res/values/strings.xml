@@ -1897,6 +1897,8 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="games_big_games_title">Les grands jeux fidélité</string>
     <string name="games_big_games_desc">De nombreux lots à gagner tout au long de l’année</string>
     <string name="games_play">Participer</string>
+    <string name="games_instant_win_title">Mes instants gagnants</string>
+    <string name="games_instant_win_desc">En exclusivité sur votre appli Intermarché</string>
 
     <string name="games_instant_barcode">Numéro du code-barres</string>
     <string name="games_instant_no_card_title">Jouez avec votre ticket de caisse !</string>

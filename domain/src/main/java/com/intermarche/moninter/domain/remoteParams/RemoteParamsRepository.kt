@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.remoteParams
 import io.reactivex.Single
 import org.json.JSONObject
 
+@Suppress("TooManyFunctions")
 interface RemoteParamsRepository {
     fun getRemoteParams(): Single<JSONObject>
     fun getRemoteHomeOrderDisplayDaysNumber(): Int
@@ -16,6 +17,7 @@ interface RemoteParamsRepository {
     suspend fun getFamilyAttachmentUrl(): String?
 
     suspend fun getWinningChallengesUrl(): String?
+    suspend fun getInstantWinGameUrl(): String?
 
     suspend fun getEVouchersUrl(): String?
 

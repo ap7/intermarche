@@ -3150,5 +3150,8 @@
     <string name="signup_optins_valid_bold">T_conditions générales d’utilisation.</string>
 
     <string name="store_locator_shipping_prefix">T_Filtrer par :</string>
+    <string name="games_instant_win_title">T_Mes instants gagnants</string>
+    <string name="games_instant_win_desc">T_En exclusivité sur votre appli Intermarché</string>
+
 </resources>
 

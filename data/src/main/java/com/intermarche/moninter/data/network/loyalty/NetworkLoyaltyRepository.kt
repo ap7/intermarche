@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.loyalty
 
+import androidx.annotation.Keep
 import com.google.gson.Gson
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.ErrorJson
@@ -11,12 +12,16 @@ import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ServiceUnavailableException
 import com.intermarche.moninter.domain.UnexpectedException
+import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.loyalty.LoyaltyDataEncrypted
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyIdentifiers
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyTosData
 import com.intermarche.moninter.domain.loyalty.LoyaltyWallet
+import com.intermarche.moninter.tools.log.ExceptionReporter
+import com.intermarche.moninter.utils.runSuspendCatching
 import io.reactivex.Single
 import io.reactivex.SingleSource
 import org.threeten.bp.ZonedDateTime
@@ -27,7 +32,9 @@ class NetworkLoyaltyRepository(
     private val loyaltyApi: LoyaltyApi,
     private val onlinePreferences: OnlinePreferences,
     private val gson: Gson,
-    private val cache: Cache<LoyaltyState>,
+    private val cacheLoyaltyState: Cache<LoyaltyState>,
+    private val cacheLoyaltyEncrypted: Cache<LoyaltyDataEncrypted>,
+    private val exceptionReporter: ExceptionReporter,
 ) : LoyaltyRepository {
 
     companion object {
@@ -46,7 +53,7 @@ class NetworkLoyaltyRepository(
             cardNumber = loyaltyIdentifiers.cardNumber,
         )
         if (!forceLoad) {
-            cache.get(cacheKey)?.let {
+            cacheLoyaltyState.get(cacheKey)?.let {
                 return Single.just(it)
             }
         }
@@ -69,7 +76,7 @@ class NetworkLoyaltyRepository(
                 handleLoyaltyStateError(it, if (!withCacheFallBack) cacheKey else null)
             }
             .doOnSuccess {
-                cache.put(cacheKey, it)
+                cacheLoyaltyState.put(cacheKey, it)
             }
     }
 
@@ -83,7 +90,7 @@ class NetworkLoyaltyRepository(
             if (cacheKey == null) {
                 Single.error(it)
             } else {
-                cache.get(cacheKey)?.let {
+                cacheLoyaltyState.get(cacheKey)?.let {
                     Single.just(it)
                 } ?: Single.error(it)
             }
@@ -97,6 +104,7 @@ class NetworkLoyaltyRepository(
                 response.body()?.toLoyaltyState()
                     ?: throw UnexpectedException("Body null")
             }
+
             response.code() == HTTP_UNAVAILABLE -> throw ServiceUnavailableException()
             else -> throw response.parseError(gson).toException()
         }
@@ -113,7 +121,7 @@ class NetworkLoyaltyRepository(
         }.onSuccess {
             onlinePreferences.deleteLoyaltyCardFromLocalAccount()
             val cacheKey = buildCacheKey(firstName, lastName, oldCartNumber)
-            cache.drop(cacheKey)
+            cacheLoyaltyState.drop(cacheKey)
         }
     }
 
@@ -131,12 +139,30 @@ class NetworkLoyaltyRepository(
             )
         }
 
-    override suspend fun getLoyaltyToken(customerId: String): Result<String> =
-        executeSafeApiResponse {
-            loyaltyApi.getTokenForWinningChallenges(customerId)
-        }.map {
-            it.encryptedLoyaltyCard
+    override suspend fun getLoyaltyData(account: Account): Result<LoyaltyDataEncrypted> {
+        runSuspendCatching {
+            val cacheKey =
+                "${account.loyaltyCard?.cardNumber}:${account.firstName}:${account.email}"
+            return cacheLoyaltyEncrypted.get(cacheKey)?.let {
+                Result.success(it)
+            } ?: kotlin.run {
+                val id = account.id ?: return Result.failure(Throwable("No ID found"))
+                executeSafeApiResponse {
+                    loyaltyApi.getTokenForWinningChallenges(id)
+                }.map {
+                    it.toDomain() ?: kotlin.run {
+                        val exception = NoLoyaltyEncryptedFieldsException(
+                            "Missing mandatory fields exception for account ${account.id} : $it",
+                        )
+                        exceptionReporter.reportException(exception)
+                        throw exception
+                    }
+                }.onSuccess {
+                    cacheLoyaltyEncrypted.put(cacheKey, it)
+                }
+            }
         }
+    }
 
     override suspend fun issueLoyaltyCard(
         accountId: String,
@@ -180,3 +206,6 @@ class NetworkLoyaltyRepository(
 
 internal fun Response<*>.parseError(gson: Gson) =
     gson.fromJson(errorBody()!!.charStream(), ErrorJson::class.java)
+
+@Keep
+class NoLoyaltyEncryptedFieldsException(session: String) : IllegalStateException(session)

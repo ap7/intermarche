@@ -62,9 +62,11 @@ class GamesHubActivity : BaseActivity(R.layout.generic_activity_nocart_compose) 
 
         lifecycleScope.launch {
             lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.urlRedirection.collect {
-                    tagManager.tagScreenView(it.second)
-                    openWebView(it.first, R.string.games_challenges_title)
+                viewModel.urlRedirection.collect { redirectionData ->
+                    redirectionData.screenView?.let { tag ->
+                        tagManager.tagScreenView(tag)
+                    }
+                    openWebView(redirectionData.url, redirectionData.titleId)
                 }
             }
         }
@@ -92,6 +94,7 @@ class GamesHubActivity : BaseActivity(R.layout.generic_activity_nocart_compose) 
                 goTo(InstantGameActivity.createIntent(this))
                 tagManager.tagEvent(INTERACTION_GAME_CHOICE, "jeu_du_moment")
             }
+
             GameHubEntry.CHALLENGES -> {
                 if (viewModel.loyaltyStatus == LoyaltyStatus.None) {
                     goTo(LoyaltyAdvantagesActivity.createIntent(this))
@@ -100,9 +103,15 @@ class GamesHubActivity : BaseActivity(R.layout.generic_activity_nocart_compose) 
                 }
                 tagManager.tagEvent(INTERACTION_GAME_CHOICE, "defis_gagnants")
             }
+
             GameHubEntry.BIG_GAMES -> {
                 openWebView(BuildConfig.GAMES_URL, R.string.games_big_games_title)
                 tagManager.tagEvent(INTERACTION_GAME_CHOICE, "grands_jeux_fid")
+            }
+
+            GameHubEntry.INSTANT_WINNING -> {
+                viewModel.getInstantWinAppUrl()
+                tagManager.tagEvent(INTERACTION_GAME_CHOICE, "instant_gagnant")
             }
         }
     }
@@ -137,6 +146,11 @@ enum class GameHubEntry(
         R.drawable.ic_games_big_games,
         R.string.games_big_games_title,
         R.string.games_big_games_desc,
+    ),
+    INSTANT_WINNING(
+        R.drawable.ic_instant_winning,
+        R.string.games_instant_win_title,
+        R.string.games_instant_win_desc,
     ),
 }
 

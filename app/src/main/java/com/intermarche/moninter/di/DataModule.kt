@@ -202,6 +202,7 @@ import com.intermarche.moninter.domain.gasstation.GasStationRepository
 import com.intermarche.moninter.domain.home.TGTGRepository
 import com.intermarche.moninter.domain.home.promotionbloc.ConsumerPromotionProductRepository
 import com.intermarche.moninter.domain.incidents.IncidentsRepository
+import com.intermarche.moninter.domain.loyalty.LoyaltyDataEncrypted
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.mkpsellerinfo.MkpSellerInfoRepository
@@ -798,17 +799,36 @@ class DataModule {
     }
 
     @Provides
+    @Singleton
+    fun provideLoyaltyEncryptedCache(
+        gson: Gson,
+        diskLruCache: DiskLruCache,
+    ): Cache<LoyaltyDataEncrypted> {
+        return LRUPersistentCache(
+            gson = gson,
+            type = LoyaltyDataEncrypted::class.java,
+            diskLruCache = diskLruCache,
+            defaultTtl = TTL.expiringAfter(Duration.of(30, ChronoUnit.DAYS)),
+            shouldExpire = false,
+        )
+    }
+
+    @Provides
     fun provideLoyaltyRepository(
         loyaltyApi: LoyaltyApi,
         onlinePreferences: OnlinePreferences,
         gson: Gson,
         cache: Cache<LoyaltyState>,
+        cacheLoyaltyEncrypted: Cache<LoyaltyDataEncrypted>,
+        exceptionReporter: ExceptionReporter,
     ): LoyaltyRepository {
         return NetworkLoyaltyRepository(
             loyaltyApi,
             onlinePreferences,
             gson,
             cache,
+            cacheLoyaltyEncrypted,
+            exceptionReporter,
         )
     }
 

@@ -37,7 +37,7 @@ interface LoyaltyApi {
     @GET("cartefidelite/v1/customers/{customerId}/loyalty_card/issue_token")
     suspend fun getTokenForWinningChallenges(
         @Path("customerId") customerId: String,
-    ): HttpResponse<LoyaltyTokenResponse>
+    ): HttpResponse<LoyaltyDataEncryptedJson>
 
     @DELETE("profile/v1/profiles/{accountId}/loyalty_card")
     suspend fun detachLoyaltyCardFromProfile(

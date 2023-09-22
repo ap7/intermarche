@@ -94,13 +94,35 @@ class AccountAdvantagesUseCase(
         runSuspendCatching {
             return remoteParamsRepository.getWinningChallengesUrl()?.takeUnless { it.isBlank() }
                 ?.let { url ->
-                    userProfile.getAuthProfile()?.accountId?.takeUnless { it.isBlank() }
-                        ?.let { accountId ->
-                            loyaltyRepository.getLoyaltyToken(accountId).getOrNull()
-                                ?.takeUnless { it.isBlank() }?.let { token ->
-                                    Result.success("$url?source=app_android&card_token=$token&sourced_at=$dateInstall")
-                                }
-                        }
+                    userProfile.getAccount()?.let { account ->
+                        loyaltyRepository.getLoyaltyData(account).getOrNull()
+                            ?.takeUnless { it.cardToken.isBlank() }?.let { data ->
+                                Result.success(
+                                    "$url?source=app_android&" +
+                                        "card_token=${data.cardToken}&" +
+                                        "sourced_at=$dateInstall",
+                                )
+                            }
+                    }
+                } ?: kotlin.run {
+                Result.failure(Throwable("Error while fetching URL components"))
+            }
+        }
+    }
+
+    suspend fun getInstantWinAppUrl(): Result<String> {
+        runSuspendCatching {
+            return remoteParamsRepository.getInstantWinGameUrl()?.takeUnless { it.isBlank() }
+                ?.let { url ->
+                    userProfile.getAccount()?.let { account ->
+                        loyaltyRepository.getLoyaltyData(account).getOrNull()
+                            ?.let { data ->
+                                Result.success(
+                                    "$url?email=${data.email}&" +
+                                        "card=${data.cardToken}&firstname=${data.firstName}",
+                                )
+                            }
+                    }
                 } ?: kotlin.run {
                 Result.failure(Throwable("Error while fetching URL components"))
             }
@@ -110,12 +132,15 @@ class AccountAdvantagesUseCase(
     suspend fun getEVouchersUrl(): Result<String> {
         runSuspendCatching {
             val storeId = userProfile.getAccount()?.storeId
-            val accountId = userProfile.getAuthProfile()?.accountId?.takeUnless { it.isBlank() }
+            val account = userProfile.getAccount()
             val url = remoteParamsRepository.getEVouchersUrl()?.takeUnless { it.isBlank() }
-            return if (storeId != null && accountId != null && url != null) {
-                loyaltyRepository.getLoyaltyToken(accountId).getOrNull()
-                    ?.takeUnless { it.isBlank() }?.let { token ->
-                        Result.success("$url?source=app_android&card_token=$token&store_external_ref=$storeId")
+            return if (storeId != null && account != null && !url.isNullOrBlank()) {
+                loyaltyRepository.getLoyaltyData(account).getOrNull()
+                    ?.takeUnless { it.cardToken.isBlank() }?.let { data ->
+                        Result.success(
+                            "$url?source=app_android&" +
+                                "card_token=${data.cardToken}&store_external_ref=$storeId",
+                        )
                     } ?: Result.failure(Throwable("Error while fetching URL components"))
             } else {
                 Result.failure(Throwable("Error while fetching URL components"))

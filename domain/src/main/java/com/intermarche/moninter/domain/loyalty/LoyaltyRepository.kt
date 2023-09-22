@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.loyalty
 
+import com.intermarche.moninter.domain.account.Account
 import io.reactivex.Single
 import org.threeten.bp.ZonedDateTime
 
@@ -22,9 +23,9 @@ interface LoyaltyRepository {
         customerId: String,
     ): Result<LoyaltyWallet>
 
-    suspend fun getLoyaltyToken(
-        customerId: String,
-    ): Result<String>
+    suspend fun getLoyaltyData(
+        account: Account,
+    ): Result<LoyaltyDataEncrypted>
 
     suspend fun issueLoyaltyCard(
         accountId: String,

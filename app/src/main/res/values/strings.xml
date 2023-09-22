@@ -1191,6 +1191,7 @@
     <string name="payment_error_refused_payment_card_message">@string/payment_error_payment_refused_check_card_message</string>
     <string name="payment_error_invalid_payment_card_title">@string/payment_error_payment_refused_check_card_title</string>
     <string name="payment_error_invalid_payment_card_message">@string/payment_error_payment_refused_check_card_message</string>
+    <string name="payment_error_payment_refused_paypal_message">Votre paiement Paypal a echoué, vous pouvez essayer à nouveau ou choisir un autre moyen de paiement.</string>
 
     <string name="payment_total_error_must_be_positive">Le montant à payer doit être supérieur à 1 €</string>
 

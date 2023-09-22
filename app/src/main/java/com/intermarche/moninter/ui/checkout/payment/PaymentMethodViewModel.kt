@@ -141,15 +141,15 @@ class PaymentMethodViewModel(
                 else -> R.drawable.ic_cb
             }
         }.toMutableList().also {
+            if (paymentMethodUseCase.isPaypalAvailable) {
+                it += R.drawable.ic_paypal
+            }
             if (
                 paymentMethodUseCase.paymentTypes.contains(TERMINAL) ||
                 paymentMethodUseCase.paymentTypes.contains(PICKUP) ||
                 paymentMethodUseCase.paymentTypes.contains(DELIVERY)
             ) {
                 it += R.drawable.ic_tpe
-            }
-            if (paymentMethodUseCase.isPaypalAvailable) {
-                it += R.drawable.ic_paypal
             }
         }
     }

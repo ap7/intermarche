@@ -3156,5 +3156,6 @@
     <string name="games_instant_win_title">T_Mes instants gagnants</string>
     <string name="games_instant_win_desc">T_En exclusivité sur votre appli Intermarché</string>
 
+    <string name="payment_error_payment_refused_paypal_message">T_Votre paiement Paypal a echoué, vous pouvez essayer à nouveau ou choisir un autre moyen de paiement.</string>
 </resources>
 

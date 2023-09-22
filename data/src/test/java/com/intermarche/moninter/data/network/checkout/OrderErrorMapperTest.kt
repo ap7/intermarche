@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.order.MaxVolumeExceededException
 import com.intermarche.moninter.domain.order.MinAmountNotReachedException
 import com.intermarche.moninter.domain.order.OrderBadRequestException
 import com.intermarche.moninter.domain.order.OrderErrorCode
+import com.intermarche.moninter.domain.order.PaypalPaymentException
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -61,6 +62,34 @@ class OrderErrorMapperTest {
             assertEquals(OrderErrorCode.UNSUPPORTED_PAYMENT_PROVIDER, throwable.errorCode)
             assertEquals("abcd123", throwable.traceId)
         }
+    }
+
+    @Test
+    fun should_parse_paypal_order_bad_request() {
+        // Given
+        val cause = BadRequestException(
+            errorBody = """{
+                "errors": [
+                    {
+                        "code": "REFUSED_PAYPAL_PAYMENT",
+                        "message": "The PayPal payment was declined. Please check your payment information and try again."
+                    }
+                ]
+            }""",
+            throwable = Exception(),
+            code = "REFUSED_PAYPAL_PAYMENT",
+            traceId = "abcd123",
+        )
+
+        // When
+        val throwable = orderErrorRepository.getBadRequestException(
+            errorCode = "REFUSED_PAYPAL_PAYMENT",
+            errorMessage = "The PayPal payment was declined. Please check your payment information and try again.",
+            throwable = cause,
+        )
+
+        // Then
+        assertTrue(throwable is PaypalPaymentException)
     }
 
     @Test

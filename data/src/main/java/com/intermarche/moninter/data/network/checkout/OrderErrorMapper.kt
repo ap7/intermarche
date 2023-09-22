@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.order.MinAmountNotReachedException
 import com.intermarche.moninter.domain.order.OrderBadRequestException
 import com.intermarche.moninter.domain.order.OrderExceptionalPaymentRecommended
 import com.intermarche.moninter.domain.order.OrderOnlinePaymentNotRecommendedException
+import com.intermarche.moninter.domain.order.PaypalPaymentException
 import com.intermarche.moninter.domain.order.StockChangedProductsCheckout
 import com.intermarche.moninter.domain.order.UnavailableProductException
 
@@ -80,6 +81,8 @@ class OrderErrorMapper : ErrorMapper {
 
         "MAX_ITEMS_NUMBER_EXCEEDED" ->
             MaxItemsNumberExceededException.create(throwable, errorMessage)
+
+        "REFUSED_PAYPAL_PAYMENT" -> PaypalPaymentException(throwable)
 
         else -> OrderBadRequestException(throwable)
     }

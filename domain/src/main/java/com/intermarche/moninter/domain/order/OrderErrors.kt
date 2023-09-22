@@ -116,6 +116,9 @@ open class OrderBadRequestException(throwable: BadRequestException) : Exception(
 open class OrderOnlinePaymentNotRecommendedException(throwable: BadRequestException) :
     OrderBadRequestException(throwable)
 
+class PaypalPaymentException(throwable: BadRequestException) :
+    OrderBadRequestException(throwable)
+
 class OrderExceptionalPaymentRecommended(throwable: BadRequestException) :
     OrderBadRequestException(throwable)
 

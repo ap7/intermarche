@@ -42,6 +42,7 @@ import com.intermarche.moninter.domain.order.OrderBadRequestException
 import com.intermarche.moninter.domain.order.OrderErrorCode
 import com.intermarche.moninter.domain.order.OrderExceptionalPaymentRecommended
 import com.intermarche.moninter.domain.order.OrderOnlinePaymentNotRecommendedException
+import com.intermarche.moninter.domain.order.PaypalPaymentException
 import com.intermarche.moninter.domain.order.StockChangedProductsCheckout
 import com.intermarche.moninter.domain.order.UnavailableProductException
 import com.intermarche.moninter.domain.order.orderExceptionToSupportCode
@@ -346,6 +347,8 @@ class PaymentViewModel(
                     false,
                 )
 
+            is PaypalPaymentException -> handlePayPalError(throwable)
+
             is OrderBadRequestException -> showError(
                 DialogUIState(
                     titleResData = throwable.errorCode.toTitle(throwable),
@@ -386,6 +389,19 @@ class PaymentViewModel(
                 ),
             )
         }
+    }
+
+    private fun handlePayPalError(exception: PaypalPaymentException) {
+        showError(
+            DialogUIState(
+                titleRes = R.string.payment_error_invalid_payment_card_title,
+                messageRes = R.string.payment_error_payment_refused_paypal_message,
+                primaryActionLabelRes = R.string.retry,
+                primaryAction = ::dismissError,
+                supportCode = exception.errorCode.toSupportCode(),
+                traceId = exception.traceId,
+            ),
+        )
     }
 
     fun handlePaymentError(throwable: Throwable?) {
@@ -864,6 +880,9 @@ private fun ValidationErrorCode.toTitle(): Int = when (this) {
     ValidationErrorCode.INVALID_PAYMENT_CARD ->
         R.string.payment_error_invalid_payment_card_title
 
+    ValidationErrorCode.REFUSED_PAYPAL_PAYMENT ->
+        R.string.payment_error_invalid_payment_card_title
+
     else -> R.string.payment_error_payment_refused_title
 }
 
@@ -883,6 +902,9 @@ private fun ValidationErrorCode.toMessage(): Int = when (this) {
 
     ValidationErrorCode.INVALID_PAYMENT_CARD ->
         R.string.payment_error_invalid_payment_card_message
+
+    ValidationErrorCode.REFUSED_PAYPAL_PAYMENT ->
+        R.string.payment_error_payment_refused_paypal_message
 
     else -> R.string.payment_error_payment_refused_message
 }

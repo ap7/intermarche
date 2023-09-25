@@ -432,10 +432,10 @@
       "id": "evouchers",
       "name": "E-Coupons",
       "description": "",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
-      "id": "tech_courbe_iso_storelocator",
+      "id": "courbe_iso_storelocator",
       "name": "Courbe Iso StoreLoc",
       "description": "",
       "isEnabled": false

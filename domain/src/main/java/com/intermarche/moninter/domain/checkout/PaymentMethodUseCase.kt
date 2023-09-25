@@ -51,9 +51,7 @@ class PaymentMethodUseCase(
     fun setPayment(paymentType: Type) {
         val data = checkoutInfosRepository.checkoutData
         data.paymentType = paymentType
-        if (paymentType == Type.PAYPAL) {
-            data.paymentMethod = Method.PAYPAL
-        }
+        data.paymentMethod = if (paymentType == Type.PAYPAL) Method.PAYPAL else null
         checkoutInfosRepository.updateData(data)
     }
 

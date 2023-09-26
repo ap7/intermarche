@@ -252,4 +252,8 @@ class UserStoresManager(
         }
         return false
     }
+
+    fun shouldDisplayStoreNews(id: String) = userLocalStoreRepository.isStoreNewsDisplayed(id)
+
+    fun displayedStoreNews(id: String) = userLocalStoreRepository.storeDisplayedNewsForStore(id)
 }

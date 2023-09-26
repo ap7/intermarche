@@ -245,6 +245,7 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.stickers.StickersOperation
 import com.intermarche.moninter.domain.stickers.StickersOperationsRepository
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.StoreNewsMessageDisplayed
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
@@ -586,6 +587,20 @@ class DataModule {
 
     @Provides
     @Singleton
+    fun provideStoreNewsMessageCache(
+        gson: Gson,
+        diskLruCache: DiskLruCache,
+    ): Cache<StoreNewsMessageDisplayed> {
+        return LRUPersistentCache(
+            gson,
+            StoreNewsMessageDisplayed::class.java,
+            diskLruCache,
+            TTL.expiringAfter(Duration.of(1, ChronoUnit.DAYS)),
+        )
+    }
+
+    @Provides
+    @Singleton
     fun provideShoppingListCache(
         gson: Gson,
         diskLruCache: DiskLruCache,
@@ -782,8 +797,9 @@ class DataModule {
     fun provideUserLocalStoreRepository(
         application: Application,
         gson: Gson,
+        storeNewsCache: Cache<StoreNewsMessageDisplayed>,
     ): UserLocalStoreRepository {
-        return SharedPrefUserLocalStoreRepository(application, gson)
+        return SharedPrefUserLocalStoreRepository(application, gson, storeNewsCache)
     }
 
     @Provides

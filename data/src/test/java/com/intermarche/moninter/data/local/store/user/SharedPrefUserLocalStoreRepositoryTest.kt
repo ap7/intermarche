@@ -5,9 +5,11 @@ import android.content.Context
 import android.os.Build
 import com.google.common.truth.Truth.assertThat
 import com.google.gson.Gson
+import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
+import com.intermarche.moninter.domain.store.StoreNewsMessageDisplayed
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
@@ -21,6 +23,8 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, sdk = [Build.VERSION_CODES.P])
 class SharedPrefUserLocalStoreRepositoryTest {
+
+    val cache: Cache<StoreNewsMessageDisplayed> = mock()
 
     val store = Store(
         id = "storeId",
@@ -44,7 +48,11 @@ class SharedPrefUserLocalStoreRepositoryTest {
     @Test
     fun should_get_nothing_when_store_was_never_saved() {
         // Given
-        val repository = SharedPrefUserLocalStoreRepository(RuntimeEnvironment.application, Gson())
+        val repository = SharedPrefUserLocalStoreRepository(
+            RuntimeEnvironment.application,
+            Gson(),
+            cache,
+        )
 
         // When
         val hasLocalStore = repository.hasLocalStore()
@@ -58,7 +66,8 @@ class SharedPrefUserLocalStoreRepositoryTest {
     @Test
     fun should_get_nothing_when_data_is_corrupted() {
         // Given
-        val repository = SharedPrefUserLocalStoreRepository(RuntimeEnvironment.application, Gson())
+        val repository =
+            SharedPrefUserLocalStoreRepository(RuntimeEnvironment.application, Gson(), cache)
 
         // When
         RuntimeEnvironment.application.getSharedPreferences(
@@ -77,7 +86,8 @@ class SharedPrefUserLocalStoreRepositoryTest {
     @Test
     fun should_retrieve_store_when_it_was_saved() {
         // Given
-        val repository = SharedPrefUserLocalStoreRepository(RuntimeEnvironment.application, Gson())
+        val repository =
+            SharedPrefUserLocalStoreRepository(RuntimeEnvironment.application, Gson(), cache)
 
         // When
         repository.saveLocalStore(store)
@@ -93,7 +103,8 @@ class SharedPrefUserLocalStoreRepositoryTest {
     fun should_be_fast_when_multiple_accesses() {
         // Given
         val gson = mock<Gson>()
-        val repository = SharedPrefUserLocalStoreRepository(RuntimeEnvironment.application, gson)
+        val repository =
+            SharedPrefUserLocalStoreRepository(RuntimeEnvironment.application, gson, cache)
         // When
         repository.saveLocalStore(store)
         for (i in 1..10) {

@@ -30,7 +30,6 @@ class IntermarcheLocalPreferences(
         private const val NUMBER_OF_TIME_SNACK_BAR_SUBSTITUTION_SHOWED =
             "number_of_time_snack_bar_substitution_showed"
         private const val SCAN_INNIT_FEEDBACK_DATE = "scan_innit_feedback_date"
-        private const val MSG_STORE_DATE = "msg_store_date"
         private const val SCAN_INNIT_FEEDBACK_NUMBER = "scan_innit_feedback_number"
     }
 
@@ -235,13 +234,5 @@ class IntermarcheLocalPreferences(
 
     override fun clearInnitFeedbackScanNumber() {
         preferencesStorage.remove(SCAN_INNIT_FEEDBACK_NUMBER)
-    }
-
-    override fun saveStoreMessageLatestDisplayDate(date: Long) {
-        preferencesStorage.save(MSG_STORE_DATE, date)
-    }
-
-    override fun getStoreMessageLatestDisplayDate(): Long {
-        return preferencesStorage.getLong(MSG_STORE_DATE)
     }
 }

@@ -53,6 +53,4 @@ interface LocalPreferences {
     fun increaseInnitFeedbackScanNumber()
     fun getInnitFeedbackScanNumber(): Int
     fun clearInnitFeedbackScanNumber()
-    fun saveStoreMessageLatestDisplayDate(date: Long)
-    fun getStoreMessageLatestDisplayDate(): Long
 }

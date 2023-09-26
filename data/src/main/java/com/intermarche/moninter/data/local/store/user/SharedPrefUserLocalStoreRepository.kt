@@ -3,13 +3,18 @@ package com.intermarche.moninter.data.local.store.user
 import android.app.Application
 import android.content.Context
 import com.google.gson.Gson
+import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.StoreNewsMessageDisplayed
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import timber.log.Timber
 import java.util.concurrent.atomic.AtomicReference
 
-class SharedPrefUserLocalStoreRepository(application: Application, private val gson: Gson) :
-    UserLocalStoreRepository {
+class SharedPrefUserLocalStoreRepository(
+    application: Application,
+    private val gson: Gson,
+    private val storeNewsCache: Cache<StoreNewsMessageDisplayed>,
+) : UserLocalStoreRepository {
 
     companion object {
         private const val STORE_PREFERENCES = "STORE_PREFERENCES"
@@ -44,5 +49,13 @@ class SharedPrefUserLocalStoreRepository(application: Application, private val g
     override fun clear() {
         storeRef.set(null)
         prefs.edit().clear().apply()
+    }
+
+    override fun isStoreNewsDisplayed(id: String): Boolean {
+        return !(storeNewsCache.get(id)?.displayed ?: false)
+    }
+
+    override fun storeDisplayedNewsForStore(id: String) {
+        storeNewsCache.put(id, StoreNewsMessageDisplayed(true))
     }
 }

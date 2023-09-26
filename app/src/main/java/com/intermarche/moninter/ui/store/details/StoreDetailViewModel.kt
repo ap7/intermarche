@@ -40,7 +40,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
-import org.threeten.bp.LocalDate
 
 @Suppress("LongParameterList")
 class StoreDetailViewModel(
@@ -159,14 +158,10 @@ class StoreDetailViewModel(
     private fun prepareStoreNews(store: Store) {
         viewModelScope.launch(backgroundDispatcher) {
             // We don't display the store internal news more than once a day
-            val shouldDisplay =
-                localPreferences.getStoreMessageLatestDisplayDate().takeIf { it != 0L }?.let {
-                    LocalDate.ofEpochDay(it).dayOfYear != now.localDate().dayOfYear
-                } ?: true
-            if (shouldDisplay) {
+            if (storesManager.shouldDisplayStoreNews(store.id)) {
                 store.getStoreNews()?.let {
                     _msgStore.emit(it)
-                    localPreferences.saveStoreMessageLatestDisplayDate(now.localDate().toEpochDay())
+                    storesManager.displayedStoreNews(store.id)
                 }
             }
         }

@@ -8,6 +8,8 @@ interface UserLocalStoreRepository {
     fun getLocalStore(): Store?
     fun saveLocalStore(store: Store)
     fun clear()
+    fun isStoreNewsDisplayed(id: String): Boolean
+    fun storeDisplayedNewsForStore(id: String)
 }
 
 class NoLocalStoreIdFound : Throwable()

@@ -2027,7 +2027,7 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="account_contact_form_detail_barcode_scan_fid">Scanner ma carte</string>
     <string name="account_contact_form_detail_pick_file">Choisissez un fichier</string>
     <string name="account_contact_form_detail_upload_file">Joindre un fichier</string>
-    <string name="account_contact_form_detail_upload_file_restrictions">liste des fichiers acceptés :\n.pdf, .png, .jpg et .txt\nTaille max de la pièce jointe : 2 Mo</string>
+    <string name="account_contact_form_detail_upload_file_restrictions">liste des fichiers acceptés :\n.pdf, .png, .jpg , .txt, .webp et .heic\nTaille max de la pièce jointe : 2 Mo</string>
     <string name="account_contact_form_detail_delete_file_image_desc">bouton supprimer le fichier chargé</string>
 
 

@@ -66,7 +66,10 @@ class AccountContactFormDetailsActivity :
         val mimeTypes = arrayOf(
             "text/plain",
             "application/pdf",
-            "image/*",
+            "image/png",
+            "image/jpeg",
+            "image/webp",
+            "image/heic",
         )
 
         fun createIntent(

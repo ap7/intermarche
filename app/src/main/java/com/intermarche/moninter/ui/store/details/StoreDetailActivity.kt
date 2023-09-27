@@ -118,7 +118,7 @@ class StoreDetailActivity :
 
     private fun initBottomSheet() {
         layoutInflater.inflate(
-            R.layout.compose_view_container,
+            R.layout.compose_view_container_full,
             findViewById(R.id.generic_compose_view_container),
             true,
         )

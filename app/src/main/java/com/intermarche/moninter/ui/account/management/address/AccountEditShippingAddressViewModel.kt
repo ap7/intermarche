@@ -257,8 +257,8 @@ class AccountEditShippingAddressViewModel(
      * Validate the form then save results into account.
      */
     fun validate() {
-        viewModelScope.launch(backgroundDispatcher) {
-            if (validator.validateForm()) {
+        if (validator.validateForm()) {
+            viewModelScope.launch(backgroundDispatcher) {
                 isSubmitting.set(true)
                 upsertShippingAddressInteractor.execute(
                     id = initialAddress?.id,
@@ -293,8 +293,8 @@ class AccountEditShippingAddressViewModel(
      * delete Adress if it's not a principal adress.
      */
     fun deleteAddress() {
-        viewModelScope.launch(backgroundDispatcher) {
-            if (validator.validateForm()) {
+        if (validator.validateForm()) {
+            viewModelScope.launch(backgroundDispatcher) {
                 editShippingAddressUseCase.deleteAddress(
                     id = initialAddress?.id ?: UserAddress.ID_ADDRESS_IN_CREATION,
                 ).onSuccess { _singleEvent.emit(SingleEvent.OnDeleteSuccess) }

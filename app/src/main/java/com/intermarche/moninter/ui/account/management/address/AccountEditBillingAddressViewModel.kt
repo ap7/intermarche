@@ -142,8 +142,8 @@ class AccountEditBillingAddressViewModel(
      * Validate
      * *********************************************/
     fun validate() {
-        viewModelScope.launch(backgroundDispatcher) {
-            if (validator.validateForm()) {
+        if (validator.validateForm()) {
+            viewModelScope.launch(backgroundDispatcher) {
                 isSubmitting.set(true)
                 updateInteractor.execute(
                     id = addressId,

@@ -78,7 +78,6 @@ import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
 import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
-import com.intermarche.moninter.domain.endcap.EndCapUseCase
 import com.intermarche.moninter.domain.faq.FAQRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.favourite.memo.UserMemoCrudUseCase
@@ -695,7 +694,6 @@ class AppModule(private val application: Application) {
         tagManager: TagManager,
         getShopUseCase: GetShopUseCase,
         consentManager: ConsentManager,
-        endCapUseCase: EndCapUseCase,
         winePartnerProvider: WinePartnerProvider,
     ): ProductListViewModelFamilyFactory {
         return ProductListViewModelFamilyFactory(
@@ -712,7 +710,6 @@ class AppModule(private val application: Application) {
             quantityUpdateUseCase = quantityUpdateUseCase,
             getShopUseCase = getShopUseCase,
             consentManager = consentManager,
-            endCapUseCase = endCapUseCase,
             winePartnerProvider = winePartnerProvider,
         )
     }

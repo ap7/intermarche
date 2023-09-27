@@ -1,11 +1,14 @@
 package com.intermarche.moninter.data.network.product.search
 
+import androidx.annotation.WorkerThread
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.executeSafeApiCall
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.scan.ProductsEansRequestJson
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.data.network.product.toProducts
+import com.intermarche.moninter.data.product.endcap.EndCapApi
+import com.intermarche.moninter.data.product.endcap.EndCapRequestJson
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.search.Family
@@ -17,6 +20,7 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.tools.analytics.partner.OriginType
 import com.intermarche.moninter.domain.tools.analytics.partner.PartnerTrackingContextCollector
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Completable
 import io.reactivex.Observable
@@ -31,9 +35,14 @@ class NetworkProductSearchRepository(
     private val cacheSearch: Cache<ProductsSearchResponseJson>,
     private val cacheUsualProducts: Cache<Array<ProductJson>>,
     private val scoreLevelsRepository: ScoreLevelsRepository,
+    private val endCapApi: EndCapApi,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
     private val trackingContextCollector: PartnerTrackingContextCollector,
 ) : ProductSearchRepository {
+    companion object {
+        private const val END_CAP_FILTER_PROD_COUNT: Int = 2
+    }
+
     override fun getProductsByIdsNtf(
         storeId: String,
         productsIds: IntArray,
@@ -59,17 +68,8 @@ class NetworkProductSearchRepository(
         query: Query,
         withCache: Boolean,
     ): Single<ProductList> {
-        val keyBuilder = StringBuilder("")
         val queryJson = query.toJson()
-        query.text?.let {
-            keyBuilder.append(it)
-        } ?: run {
-            keyBuilder.append(query.categoryId ?: 0)
-        }
-        keyBuilder.append(storeId)
-        keyBuilder.append(query.pageIndex)
-        keyBuilder.append(queryJson.catalog.toString())
-        val key = keyBuilder.toString()
+        val key = generateQueryCacheKey(query, storeId, queryJson)
         return scoreLevelsRepository.getScoreLevels()
             .onErrorReturn { emptyList() }
             .flatMap { scoreLevels ->
@@ -88,6 +88,30 @@ class NetworkProductSearchRepository(
                         trackingContextCollector.generateTrackingData(originType = originType)
                     }
                     productSearchApi.search(storeId, queryJson).map {
+                        // IF FF TG V4 enabled we consume returned endCapProduct otherwise ignore.
+                        if (FeatureFlippingConfig.isTgV4SearchEnabled()) {
+                            it
+                        } else {
+                            // delete server returned endCap value when TGV4 disabled.
+                            it.copy(endCapProducts = emptyList())
+                        }
+                    }.flatMap { response ->
+                        Single.fromCallable {
+                            Optional(createEndCapRequestIfNeeded(query, response))
+                        }.flatMap { optionalEndCapRequest ->
+                            if (optionalEndCapRequest.isPresent) {
+                                endCapApi.fetchEndCapProducts(
+                                    storeId = storeId,
+                                    body = optionalEndCapRequest.get(),
+                                ).onErrorReturnItem(emptyList())
+                                    .map { endCapProducts ->
+                                        response.copy(endCapProducts = endCapProducts)
+                                    }
+                            } else {
+                                Single.just(response)
+                            }
+                        }
+                    }.map {
                         if (withCache) {
                             cacheSearch.put(key, it)
                         }
@@ -95,6 +119,23 @@ class NetworkProductSearchRepository(
                     }
                 }
             }
+    }
+
+    private fun generateQueryCacheKey(
+        query: Query,
+        storeId: String,
+        queryJson: ProductSearchRequestJson,
+    ): String {
+        val keyBuilder = StringBuilder("")
+        query.text?.let {
+            keyBuilder.append(it)
+        } ?: run {
+            keyBuilder.append(query.categoryId ?: 0)
+        }
+        keyBuilder.append(storeId)
+        keyBuilder.append(query.pageIndex)
+        keyBuilder.append(queryJson.catalog.toString())
+        return keyBuilder.toString()
     }
 
     override fun inValidateSearchProductCache() {
@@ -211,6 +252,36 @@ class NetworkProductSearchRepository(
             )
         }.mapCatching {
             it.products.map { it.toProduct() }
+        }
+    }
+
+    @WorkerThread
+    private fun Query.verifyFetchEndCapRules(): Boolean {
+        return pageIndex == 1 && categoryId != null && shopCategory == null && filters.isEmpty()
+    }
+
+    @WorkerThread
+    private fun createEndCapRequestIfNeeded(
+        query: Query,
+        responseJson: ProductsSearchResponseJson,
+    ): EndCapRequestJson? {
+        // we can execute endCap call when TGV4 is disabled or fallback enabled and empty TG response.
+        // We need this check because TGV4 is progressive deployed by Store.
+        val isFallbackEndCapEnabled = FeatureFlippingConfig.isTgV4FallbackEndcapEnabled() &&
+            responseJson.endCapProducts.isNullOrEmpty()
+        val canExecuteEndCapFallback =
+            !FeatureFlippingConfig.isTgV4SearchEnabled() || isFallbackEndCapEnabled
+        val categoryId = query.categoryId
+        return if (canExecuteEndCapFallback && categoryId != null &&
+            query.verifyFetchEndCapRules()
+        ) {
+            responseJson.products.take(END_CAP_FILTER_PROD_COUNT).mapNotNull { it.ean13 }
+                .takeUnless { it.isEmpty() }
+                ?.let { eanList ->
+                    EndCapRequestJson(familyId = categoryId, eans = eanList)
+                }
+        } else {
+            null
         }
     }
 }

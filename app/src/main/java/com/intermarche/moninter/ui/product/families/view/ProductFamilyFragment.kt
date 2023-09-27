@@ -45,7 +45,6 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -172,6 +171,10 @@ class ProductFamilyFragment :
                             parentViewModel.updateEndCapProduct(products)
                             products.firstOrNull()?.let { product ->
                                 handleEndCapBloc(product, parentViewModel)
+                            } ?: run {
+                                withContext(uiDispatcher) {
+                                    productListViewManager.updateEndCap(null)
+                                }
                             }
                         }
                     }
@@ -200,7 +203,7 @@ class ProductFamilyFragment :
         product: Product,
         parentViewModel: ProductFamiliesViewModel,
     ) {
-        val endCapHolder = withContext(Dispatchers.IO) {
+        val endCapHolder = withContext(backgroundDispatcher) {
             val holder = EndCapViewModel(
                 shoppingCart = parentViewModel.shoppingCart,
                 onlinePreferences = parentViewModel.onlinePreferences,
@@ -320,7 +323,6 @@ class ProductFamilyFragment :
                     tagManager.sendRetailMediaImpression(
                         retailAdFormat.retailMediaAd,
                         from = retailMediaFromCalled,
-
                     )
                 }
             }

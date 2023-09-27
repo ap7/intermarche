@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.product.endcap
 
+import com.intermarche.moninter.data.network.product.search.EndCapProductJson
 import io.reactivex.Single
 import retrofit2.http.Body
 import retrofit2.http.POST

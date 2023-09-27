@@ -6,7 +6,6 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.endcap.EndCapUseCase
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
@@ -26,7 +25,7 @@ import java.util.Locale
 @Suppress("LongParameterList")
 class ProductListViewModel(
     val productSearchRepository: ProductSearchRepository,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
     shoppingCart: ShoppingCart,
     locale: Locale,
     storesManager: UserStoresManager,
@@ -40,7 +39,6 @@ class ProductListViewModel(
     quantityUpdateUseCase: QuantityUpdateUseCase,
     getShopUseCase: GetShopUseCase,
     consentManager: ConsentManager,
-    endCapUseCase: EndCapUseCase? = null,
     winePartnerProvider: WinePartnerProvider,
 ) : BaseViewModelProductList(
     productListRepository = productSearchRepository,
@@ -58,7 +56,6 @@ class ProductListViewModel(
     backgroundDispatcher = backgroundDispatcher,
     getShopUseCase = getShopUseCase,
     consentManager = consentManager,
-    endCapUseCase = endCapUseCase,
     winePartnerProvider = winePartnerProvider,
 ) {
 
@@ -83,7 +80,6 @@ class ProductListViewModelFamilyFactory(
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val getShopUseCase: GetShopUseCase,
     private val consentManager: ConsentManager,
-    private val endCapUseCase: EndCapUseCase,
     private val winePartnerProvider: WinePartnerProvider,
 ) : ProductListViewModelFactory {
     override fun supply(): BaseViewModelProductList {
@@ -102,7 +98,6 @@ class ProductListViewModelFamilyFactory(
             quantityUpdateUseCase = quantityUpdateUseCase,
             getShopUseCase = getShopUseCase,
             consentManager = consentManager,
-            endCapUseCase = endCapUseCase,
             winePartnerProvider = winePartnerProvider,
         )
     }

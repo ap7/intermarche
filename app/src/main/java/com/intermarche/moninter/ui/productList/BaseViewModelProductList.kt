@@ -16,7 +16,6 @@ import com.intermarche.moninter.domain.advertisement.LuckyCartPageType.PAGE_SHOP
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.endcap.EndCapUseCase
 import com.intermarche.moninter.domain.product.FiltrableProductListUseCase
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ProductsFilters
@@ -25,7 +24,6 @@ import com.intermarche.moninter.domain.product.category.ContributionTile.Type.LI
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.FilterState.ENABLED
-import com.intermarche.moninter.domain.product.search.canFetchEndCapProducts
 import com.intermarche.moninter.domain.store.shop.BaseProductListRepository
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.shop.isPromotionsById
@@ -83,7 +81,6 @@ open class BaseViewModelProductList(
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
     private val getShopUseCase: GetShopUseCase,
     private val consentManager: ConsentManager,
-    private val endCapUseCase: EndCapUseCase? = null,
     private val winePartnerProvider: WinePartnerProvider? = null,
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext), FiltrableProductListUseCase {
     /**
@@ -119,7 +116,6 @@ open class BaseViewModelProductList(
     val wineProposalState: StateFlow<WineProposalUiData?> = wineProposalMutableState
 
     companion object {
-        private const val FIRST_TWO_EAN: Int = 2
         private const val MIN_PRODUCTS_TO_SHOW_FILTER = 2
         private const val MAX_EDITORIAL_LIST_TILE_COUNT = 2
     }
@@ -162,22 +158,7 @@ open class BaseViewModelProductList(
                             store.id,
                             query = query,
                             withCache = withSearchCache.get(),
-                        ).flatMap { productList ->
-                            val isValid = query.canFetchEndCapProducts()
-                            if (isValid && endCapUseCase != null) {
-                                endCapUseCase.getEndCapProducts(
-                                    storeId = store.id,
-                                    familyId = query.categoryId as Int,
-                                    eans = productList.products.take(FIRST_TWO_EAN)
-                                        .mapNotNull { it.ean13 },
-                                ).onErrorReturn { emptyList() }.map { products ->
-                                    _endCapProductsFlow.update { products }
-                                    productList
-                                }
-                            } else {
-                                Single.just(productList)
-                            }
-                        }
+                        )
                     }.toObservable().subscribeOn(ItmSchedulers.io()).map { productList ->
                         if (query.pageIndex == 1) {
                             updateContributionsTiles(productList)
@@ -187,6 +168,10 @@ open class BaseViewModelProductList(
                             lastProductList.totalPageCount,
                             shoppingCart,
                         )
+                        productList.endCapProducts.takeIf { it.isNotEmpty() }
+                            ?.let { endCapProducts ->
+                                _endCapProductsFlow.update { endCapProducts }
+                            }
                         onProductListUpdated(productList = productList)
                     }.doOnNext { productList -> lastProductList = productList }
                         .switchMap { productList ->
@@ -213,7 +198,6 @@ open class BaseViewModelProductList(
                                             prepareUiStateAndStartFilterUpdate()
                                         }
                                 }
-
                                 // Clear selected filters which becomes unavailables with the current selection.
                                 val selectedFiltersCount =
                                     filters.count { it.state == Query.FilterState.SELECTED }
@@ -233,7 +217,6 @@ open class BaseViewModelProductList(
                                 }
                                 filtersFabState.postValue(refineState)
                                 totalProductsCount.postValue(productList.totalCount)
-
                                 val containsAlcohol = productList.containsAlcohol ||
                                     productList.products.any {
                                         it.isPresentAlcoholProduct

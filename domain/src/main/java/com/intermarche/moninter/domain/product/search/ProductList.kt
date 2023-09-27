@@ -16,6 +16,7 @@ data class ProductList(
     val redirectionShopId: String? = null,
     val luckyCartSearchCategoryId: String? = null,
     val contributionTiles: List<ContributionTile> = emptyList(),
+    val endCapProducts: List<Product> = emptyList(),
 ) : Iterable<Product> by products {
     val size = products.size
 
@@ -28,6 +29,7 @@ data class ProductList(
             filters = emptyList(),
             itemsByPage = 0,
             containsAlcohol = false,
+            endCapProducts = emptyList(),
         )
     }
 }

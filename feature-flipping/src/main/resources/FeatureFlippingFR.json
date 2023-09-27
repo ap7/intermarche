@@ -463,6 +463,18 @@
       "name": "instant gagnant",
       "description": "instant gagnant",
       "isEnabled": false
+    },
+    {
+      "id": "tech_tg_v4_search",
+      "name": "TG with searchV4",
+      "description": "Enable TG with searchApi V4",
+      "isEnabled": false
+    },
+    {
+      "id": "tech_tg_v4_fallback_endcap",
+      "name": "TG fallback ",
+      "description": "Enable TG Fallback",
+      "isEnabled": false
     }
   ]
 }

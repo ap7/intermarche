@@ -78,8 +78,6 @@ import com.intermarche.moninter.domain.dmp.DmpRepository
 import com.intermarche.moninter.domain.dmp.DmpTagUseCase
 import com.intermarche.moninter.domain.dynamicui.DynamicUiRepository
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
-import com.intermarche.moninter.domain.endcap.EndCapRepository
-import com.intermarche.moninter.domain.endcap.EndCapUseCase
 import com.intermarche.moninter.domain.faq.FAQRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.favourite.memo.UserMemoCrudUseCase
@@ -761,7 +759,8 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideRestPasswordUseCase(resetPasswordRepository: ResetPasswordRepository): ResetPasswordUseCase = ResetPasswordUseCase(resetPasswordRepository)
+    fun provideRestPasswordUseCase(resetPasswordRepository: ResetPasswordRepository): ResetPasswordUseCase =
+        ResetPasswordUseCase(resetPasswordRepository)
 
     @Provides // No singleton, as this usecase store a local state of the current prospectus.
     fun provideProspectusProductsUseCase(
@@ -1102,13 +1101,6 @@ class DomainModule {
         loyaltyRepository: LoyaltyRepository,
         onlinePreferences: OnlinePreferences,
     ) = CreateLoyaltyCardUseCase(loyaltyRepository, onlinePreferences)
-
-    @Provides
-    fun provideEncapProductUseCase(
-        repo: EndCapRepository,
-    ): EndCapUseCase {
-        return EndCapUseCase(repo)
-    }
 
     @Provides
     fun provideConsumerPromotionProductUseCase(

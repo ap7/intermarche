@@ -147,7 +147,6 @@ import com.intermarche.moninter.data.network.versionstatus.VersionStatusRepoImpl
 import com.intermarche.moninter.data.payment.PaymentApi
 import com.intermarche.moninter.data.payment.PaymentRepositoryImpl
 import com.intermarche.moninter.data.product.endcap.EndCapApi
-import com.intermarche.moninter.data.product.endcap.EndCapRepositoryImpl
 import com.intermarche.moninter.data.product.promotionbloc.ConsumerPromotionProductApi
 import com.intermarche.moninter.data.product.promotionbloc.ConsumerPromotionProductRepositoryImpl
 import com.intermarche.moninter.data.remoteActions.RemoteActionsRepositoryImp
@@ -192,7 +191,6 @@ import com.intermarche.moninter.domain.datalayer.FetchDataLayerUseCase
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.dmp.DmpRepository
 import com.intermarche.moninter.domain.dynamicui.DynamicUiRepository
-import com.intermarche.moninter.domain.endcap.EndCapRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
 import com.intermarche.moninter.domain.favourite.memo.UserMemoRepository
@@ -664,6 +662,7 @@ class DataModule {
         cacheSearch: Cache<ProductsSearchResponseJson>,
         cacheUsualProduct: Cache<Array<ProductJson>>,
         scoreLevelsRepository: ScoreLevelsRepository,
+        endCapApi: EndCapApi,
     ): ProductSearchRepository {
         return NetworkProductSearchRepository(
             productSearchApi = productSearchApi,
@@ -671,6 +670,7 @@ class DataModule {
             cacheUsualProducts = cacheUsualProduct,
             scoreLevelsRepository = scoreLevelsRepository,
             trackingContextCollector = PartnerTrackingContextCollector.defaultTrackingProvider,
+            endCapApi = endCapApi,
         )
     }
 
@@ -1461,15 +1461,6 @@ class DataModule {
         return MkpSellerOfferRepository(
             sellerProductApi = sellerProductApi,
         )
-    }
-
-    @Provides
-    @Singleton
-    fun provideEncapProductRepository(
-        api: EndCapApi,
-        scoreLevelsRepository: ScoreLevelsRepository,
-    ): EndCapRepository {
-        return EndCapRepositoryImpl(api = api, scoreLevelsRepository)
     }
 
     @Provides

@@ -16,6 +16,7 @@ data class ProductsSearchResponseJson(
     @SerializedName("editorialTiles") val contributionTiles: List<ContributionTileJson>? = null,
     @SerializedName("isPresentAlcoholProduct") val isPresentAlcoholProduct: Boolean = false,
     @SerializedName("redirectionShopId") val redirectionShopId: String?,
+    @SerializedName("endCapProducts") val endCapProducts: List<EndCapProductJson>? = null,
 ) {
     @Keep
     data class MetadataJson(
@@ -31,4 +32,10 @@ data class ProductsSearchResponseJson(
 data class MetadataSearchCategory(
     @SerializedName("categoryId") val categoryId: String?,
     @SerializedName("productsCount") val productCount: Int?,
+)
+
+@Keep
+data class EndCapProductJson(
+    @SerializedName("title") val title: String?,
+    @SerializedName("blockProduct") val blockProduct: ProductJson,
 )

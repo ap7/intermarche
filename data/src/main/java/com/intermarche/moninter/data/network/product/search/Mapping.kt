@@ -1,8 +1,10 @@
 package com.intermarche.moninter.data.network.product.search
 
 import com.intermarche.moninter.data.local.product.category.toDomain
+import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.data.network.product.toProducts
 import com.intermarche.moninter.domain.cart.CatalogType
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.search.FilterType
 import com.intermarche.moninter.domain.product.search.ProductList
@@ -81,6 +83,7 @@ internal fun ProductsSearchResponseJson.toProductList(
             it.categoryId != null && it.productCount != null
         }?.maxByOrNull { it.productCount!! }?.categoryId,
         contributionTiles = contributionTiles.toDomain(),
+        endCapProducts = endCapProducts.toDomain(),
     )
 
 fun ProductSearchFilterJson.resolveFilterType(parentLabel: String): FilterType? {
@@ -94,7 +97,7 @@ fun ProductSearchFilterJson.resolveFilterType(parentLabel: String): FilterType? 
 }
 
 fun ProductSearchFilterJson.toFilter(): Query.Filter? {
-    val type = resolveFilterType(this.name.orEmpty())
+    val type = resolveFilterType(this.name)
     return type?.let {
         Query.Filter(
             id = id.toString(),
@@ -115,3 +118,13 @@ fun List<String>.itmIdsToRetrieveByIdsRequestJson(): RetrieveByIdsRequestJson =
             )
         },
     )
+
+internal fun Iterable<EndCapProductJson>?.toDomain(): List<Product> =
+    this?.map { it.toDomain() } ?: emptyList()
+
+internal fun EndCapProductJson.toDomain(): Product {
+    val title = this.title.orEmpty()
+    return this.blockProduct.toProduct(
+        endCapTitle = title,
+    )
+}

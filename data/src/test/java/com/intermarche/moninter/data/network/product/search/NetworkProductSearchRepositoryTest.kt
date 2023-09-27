@@ -30,6 +30,7 @@ class NetworkProductSearchRepositoryTest {
             cacheUsualProducts = mock(),
             scoreLevelsRepository = scoreLevelsRepository,
             trackingContextCollector = mock(),
+            endCapApi = mock(),
         )
         data = Data()
         FeatureFlippingLocal.init(mock())

@@ -124,7 +124,3 @@ sealed class FilterType(val value: String, val tagName: String) : Parcelable {
 }
 
 fun List<Query.Filter>.removeFilter(filter: Query.Filter) = filterNot { it.id == filter.id }
-
-fun Query.canFetchEndCapProducts(): Boolean {
-    return pageIndex == 1 && categoryId != null && shopCategory == null
-}

@@ -1239,7 +1239,7 @@
     <string name="productsfilters_title">Affiner</string>
     <string name="productsfilters_filter_label">%1$s (%2$d)</string>
     <string name="productsfilters_footer_clear">Tout effacer</string>
-    <string name="productsfilters_france_origin">Afficher seulement les produits de pays\nd’origine France</string>
+    <string name="productsfilters_france_origin">Afficher uniquement les produits d’origine France \uD83C\uDDEB\uD83C\uDDF7</string>
     <string name="productsfilters_local_producer">Afficher seulement les produits Producteurs d’Ici</string>
     <string name="productsfilters_local_producer_cta">Qu’est-ce que c’est ?</string>
     <string name="productsfilters_local_producer_title_info">Label “Producteurs d’ici”</string>

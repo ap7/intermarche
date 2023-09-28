@@ -90,7 +90,7 @@ fun ProductSearchFilterJson.resolveFilterType(parentLabel: String): FilterType? 
     val categoryName: String = category?.categoryName ?: parentLabel
     val categoryId: Int? = category?.categoryId
     return if (categoryId != null) {
-        FilterType.CustomType(categoryName, type, categoryId)
+        FilterType.CustomType(name = categoryName, parentType = type, id = categoryId)
     } else {
         return type.toFilterType()
     }

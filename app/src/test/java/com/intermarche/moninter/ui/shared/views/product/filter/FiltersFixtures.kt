@@ -46,10 +46,10 @@ object QueryFixtures {
     val filter42 by lazy { Query.Filter("42", FilterType.PROMO, "nom42", 420) }
     val filterOriginFrance by lazy {
         Query.Filter(
-            "513",
-            FilterType.CRITERIA,
-            "origine France",
-            420,
+            id = "602",
+            type = FilterType.CustomType("nom6", 2, 60),
+            name = "origine France",
+            productCount = 420,
         )
     }
 
@@ -192,8 +192,7 @@ object FixturesFiltersModel {
 
     val originFranceFilterViewModel by lazy {
         FilterSwitchViewModel(
-            label = "Afficher seulement les produits de pays\n" +
-                "d’origine France",
+            label = "Afficher uniquement les produits d’origine France \uD83C\uDDEB\uD83C\uDDF7",
             filter = filterOriginFrance,
             state = Query.FilterState.ENABLED,
         )

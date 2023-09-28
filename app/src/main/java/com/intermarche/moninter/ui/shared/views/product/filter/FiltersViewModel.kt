@@ -39,7 +39,7 @@ class FiltersViewModel(
     private var expandedGroups = mutableMapOf<FilterType?, Boolean>()
 
     companion object {
-        const val FRANCE_ORIGIN_FILTER_ID = "513"
+        const val FRANCE_ORIGIN_FILTER_ID = 602
         const val LOCAL_PRODUCER_FILTER_ID = 34
     }
 
@@ -95,18 +95,22 @@ class FiltersViewModel(
                         .observeOn(ItmSchedulers.mainThread())
                         .subscribe { _state.value = it }
                 }
+
                 else -> {
                     _state.value = State.Error("Internal error")
                 }
             }
+
             is State.Loading -> when (userAction) {
                 is Action.ToggleFilter -> {
                     // Do nothing, we may get there if user tap quickly on many filters.
                 }
+
                 else -> {
                     _state.value = State.Error("Internal error")
                 }
             }
+
             is State.Ready -> {
                 when (userAction) {
                     is Action.ToggleFilter -> {
@@ -117,9 +121,11 @@ class FiltersViewModel(
                                     parentViewModel.setSort(item.sort)
                                 }
                             }
+
                             is FilterTypeDisplay -> toggleFilter(item)
                         }
                     }
+
                     is Action.ExpandGroup -> {
                         toggleExpanded(userAction.group)
                         viewModelScope.launch(backgroundDispatcher) {
@@ -142,6 +148,7 @@ class FiltersViewModel(
                     is Action.ShowProducts -> {
                         singleEvent.pushEvent(SingleEvent.Close)
                     }
+
                     is Action.FilterInfoAction -> {
                         singleEvent.pushEvent(SingleEvent.FilterInfoEvent(userAction.filterInfo))
                     }
@@ -151,6 +158,7 @@ class FiltersViewModel(
                     }
                 }
             }
+
             is State.Error -> when (userAction) {
                 is Action.Retry -> {
                     compositeDisposable += parentViewModel.retry()
@@ -158,10 +166,12 @@ class FiltersViewModel(
                         .observeOn(ItmSchedulers.mainThread())
                         .subscribe()
                 }
+
                 else -> {
                     _state.value = State.Error("Internal error")
                 }
             }
+
             null -> Unit
         }
     }
@@ -182,10 +192,12 @@ class FiltersViewModel(
                             productCount = filtersResult.totalProductCount,
                         )
                     }
+
                     is RequestState.Loading -> State.Loading(
                         _state.value?.filters
                             ?: emptyList(),
                     )
+
                     is RequestState.Error -> State.Error(it.throwable.message ?: "")
                     else -> State.Error("")
                 }
@@ -200,8 +212,7 @@ class FiltersViewModel(
     private fun buildOriginFranceFilter(filters: List<Query.Filter>): FilterSwitchViewModel? {
         return if (FeatureFlippingConfig.isOriginFranceEnabled()) {
             filters.firstOrNull {
-                it.id == FRANCE_ORIGIN_FILTER_ID &&
-                    it.type == FilterType.CRITERIA
+                it.isOriginFranceFilter()
             }?.let {
                 FilterSwitchViewModel(
                     filter = it,
@@ -236,7 +247,7 @@ class FiltersViewModel(
         val originFranceFilter = buildOriginFranceFilter(filters)
         val filtersWithoutOriginFrance = if (FeatureFlippingConfig.isOriginFranceEnabled()) {
             filters.filterNot {
-                it.id == FRANCE_ORIGIN_FILTER_ID
+                it.isOriginFranceFilter()
             }
         } else {
             filters
@@ -273,6 +284,7 @@ class FiltersViewModel(
                                         filter.state
                                     }
                                 }
+
                                 else -> filter.state
                             },
                         )
@@ -308,6 +320,7 @@ class FiltersViewModel(
                     PRICE_DESCENDING,
                 )
             }
+
             SortCriteria.PRICE -> {
                 listOf(
                     DEFAULT,
@@ -315,6 +328,7 @@ class FiltersViewModel(
                     PRICE_DESCENDING,
                 )
             }
+
             SortCriteria.NONE -> {
                 emptyList()
             }
@@ -359,6 +373,12 @@ fun FilterType.isLocalProducer(): Boolean {
     return this is FilterType.CustomType &&
         this.id == FiltersViewModel.LOCAL_PRODUCER_FILTER_ID &&
         this.parentType == 2
+}
+
+fun Query.Filter.isOriginFranceFilter(): Boolean {
+    val type = this.type
+    return this.id.toIntOrNull() == FiltersViewModel.FRANCE_ORIGIN_FILTER_ID &&
+        type is FilterType.CustomType && type.parentType == 2
 }
 
 class FiltersViewModelFactory(

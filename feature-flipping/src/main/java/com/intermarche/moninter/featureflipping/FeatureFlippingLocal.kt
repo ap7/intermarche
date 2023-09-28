@@ -22,11 +22,10 @@ object FeatureFlippingLocal : FeatureFlipping {
     var isTesting: Boolean = false
     private val featureState: MutableMap<String, MutableStateFlow<Boolean>> = mutableMapOf()
 
+    // shared Pref is only used in case of build debug
+
     fun init(sharedPreferences: SharedPreferences) {
         FeatureFlippingLocal.sharedPreferences = sharedPreferences
-        if (BuildConfig.BUILD_TYPE in arrayOf("rc", "ct")) {
-            resetFeatureFlippingSharedPref()
-        }
     }
 
     fun initAppFeaturesList(
@@ -44,7 +43,6 @@ object FeatureFlippingLocal : FeatureFlipping {
                     )
                 }
                 appFeatures = mutableListFeature.toList()
-                syncSharedPreferences()
                 appFeatures.forEach { feature ->
                     featureState[feature.id]?.update {
                         isFeatureActivated(feature.id)
@@ -56,26 +54,27 @@ object FeatureFlippingLocal : FeatureFlipping {
         }
     }
 
+    // Only in case of DEBUG BUILD In order de reset to
     fun resetFeatureFlippingSharedPref() {
         sharedPreferences.edit().clear().apply()
     }
 
-    private fun getDefaultFeatureValue(featureId: String): Boolean? {
-        return FeatureFlippingConfig.defaultValues.firstOrNull { it.id == featureId }?.isEnabled
-    }
-
-    private fun syncSharedPreferences() {
-        if (!BuildConfig.DEBUG || BuildConfig.BUILD_TYPE in arrayOf("rc", "ct")) {
-            appFeatures.forEach {
-                updateFeature(it.id, it.isEnabled)
-            }
+    private fun getDefaultFeatureValue(featureId: String): Boolean {
+        return if (isTesting) {
+            false
+        } else {
+            appFeatures.firstOrNull { it.id == featureId }?.isEnabled
+                ?: FeatureFlippingConfig.defaultValues.firstOrNull { it.id == featureId }?.isEnabled
+                ?: false
         }
     }
 
     override fun updateFeature(featureId: String, isEnabled: Boolean) {
-        sharedPreferences.edit().putBoolean(featureId, isEnabled).apply()
         ProcessLifecycleOwner.get().lifecycleScope.launch {
             withContext(Dispatchers.IO) {
+                if (isSharedPrefNeeded()) {
+                    sharedPreferences.edit().putBoolean(featureId, isEnabled).apply()
+                }
                 featureState[featureId]?.update {
                     isEnabled
                 } ?: kotlin.run {
@@ -85,11 +84,15 @@ object FeatureFlippingLocal : FeatureFlipping {
         }
     }
 
-    override fun isFeatureActivated(featureId: String): Boolean = sharedPreferences.getBoolean(
-        featureId,
-        appFeatures.firstOrNull { it.id == featureId }?.isEnabled
-            ?: if (!isTesting) getDefaultFeatureValue(featureId) ?: false else false,
-    )
+    override fun isFeatureActivated(featureId: String): Boolean =
+        if (isSharedPrefNeeded()) {
+            sharedPreferences.getBoolean(
+                featureId,
+                getDefaultFeatureValue(featureId),
+            )
+        } else {
+            getDefaultFeatureValue(featureId)
+        }
 
     suspend fun observeFeatureFlippingState(featureId: String): StateFlow<Boolean>? {
         return withContext(Dispatchers.IO) {
@@ -98,6 +101,11 @@ object FeatureFlippingLocal : FeatureFlipping {
                 featureState[featureId]?.asStateFlow()
             }
         }
+    }
+
+    private fun isSharedPrefNeeded(): Boolean {
+        if (!BuildConfig.DEBUG) return false
+        return BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")
     }
 }
 

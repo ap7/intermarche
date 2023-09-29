@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.Collections
 
 @FeatureFlippingSource(source = BuildConfig.FF_FILENAME)
 object FeatureFlippingLocal : FeatureFlipping {
@@ -20,7 +21,10 @@ object FeatureFlippingLocal : FeatureFlipping {
     private lateinit var sharedPreferences: SharedPreferences
     var appFeatures: List<Feature> = emptyList()
     var isTesting: Boolean = false
-    private val featureState: MutableMap<String, MutableStateFlow<Boolean>> = mutableMapOf()
+    private val featureState: MutableMap<String, MutableStateFlow<Boolean>> =
+        Collections.synchronizedMap(
+            mutableMapOf(),
+        )
 
     // shared Pref is only used in case of build debug
 

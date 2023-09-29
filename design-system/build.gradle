@@ -33,6 +33,7 @@ android {
         viewBinding true
         compose true
     }
+    compileSdkPreview = "UpsideDownCake"
 
     composeOptions {
         kotlinCompilerExtensionVersion = kotlin_compiler_extension_version

@@ -8,7 +8,7 @@ dependencies {
 
     implementation "com.google.code.gson:gson:$gson_version"
     implementation "com.squareup:kotlinpoet:$kotlinpoet"
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
 }
 
 compileKotlin.kotlinOptions.jvmTarget = "17"

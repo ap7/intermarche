@@ -184,7 +184,16 @@ private fun List<IndexBundle>?.toIndices(): Set<TableInfo.Index> {
         return emptySet()
     }
     return fold(hashSetOf()) { set, bundle ->
-        set.apply { add(TableInfo.Index(bundle.name, bundle.isUnique, bundle.columnNames)) }
+        set.apply {
+            add(
+                TableInfo.Index(
+                    bundle.name,
+                    bundle.isUnique,
+                    bundle.columnNames ?: emptyList(),
+                    emptyList(),
+                ),
+            )
+        }
     }
 }
 

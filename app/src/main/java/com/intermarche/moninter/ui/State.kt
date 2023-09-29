@@ -23,14 +23,14 @@ fun <T> T.toState(): State<T> = State.Success(this)
 fun <T> Throwable.toState(): State<T> = State.Error(this)
 fun <T> loading(): State<T> = State.Loading()
 
-fun <T> Observable<T>.mapState(): Observable<State<T>> = map { item -> item.toState() }
+fun <T : Any> Observable<T>.mapState(): Observable<State<T>> = map { item -> item.toState() }
     .startWith(loading())
     .onErrorResumeNext { throwable: Throwable ->
         Timber.w(throwable)
         Observable.just(throwable.toState())
     }
 
-fun <T> Observable<T>.mapStateWithRetry(retry: Observable<*>): Observable<State<T>> =
+fun <T : Any> Observable<T>.mapStateWithRetry(retry: Observable<*>): Observable<State<T>> =
     map { item -> item.toState() }
         .startWith(loading())
         .onErrorResumeNext { throwable: Throwable ->

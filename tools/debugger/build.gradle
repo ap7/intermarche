@@ -45,6 +45,7 @@ android {
         ct.java.srcDirs += "src/noop/java"
         release.java.srcDirs += "src/noop/java"
     }
+    compileSdkPreview = "UpsideDownCake"
     namespace 'com.intermarche.moninter.tools.debugger'
 }
 

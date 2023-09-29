@@ -96,11 +96,11 @@ fun SearchAppBar(
                         placeholder = {
                             TextContentMR(labelString = placeholderText, color = ItmColors.grey500)
                         },
-                        colors = TextFieldDefaults.textFieldColors(
-                            textColor = ItmColors.defaultTextColor,
+                        colors = TextFieldDefaults.colors(
                             focusedIndicatorColor = Color.Transparent,
                             unfocusedIndicatorColor = Color.Transparent,
-                            containerColor = Color.Transparent,
+                            focusedContainerColor = Color.Transparent,
+                            unfocusedContainerColor = Color.Transparent,
                             cursorColor =
                             LocalContentColor.current.copy(alpha = LocalContentAlpha.current),
                         ),
@@ -147,7 +147,7 @@ fun SearchAppBar(
                     },
                 )
             },
-            colors = TopAppBarDefaults.smallTopAppBarColors(containerColor = ItmColors.white),
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = ItmColors.white),
             modifier = Modifier
                 .background(ItmColors.white)
                 .fillMaxWidth(),
@@ -189,10 +189,9 @@ fun RoundSearchView(onClick: () -> Unit = {}, content: @Composable () -> Unit = 
 }
 
 @Composable
-@OptIn(ExperimentalMaterial3Api::class)
 fun SearchSuggestionPositionItem(aroundMeAction: () -> Unit) {
     ListItem(
-        headlineText = { TextContentMR(stringResource(R.string.store_locator_around_me)) },
+        headlineContent = { TextContentMR(stringResource(R.string.store_locator_around_me)) },
         leadingContent = {
             Icon(
                 painter = painterResource(id = R.drawable.ic_address),
@@ -206,23 +205,21 @@ fun SearchSuggestionPositionItem(aroundMeAction: () -> Unit) {
 }
 
 @Composable
-@OptIn(ExperimentalMaterial3Api::class)
 fun SearchSuggestionTextItem(
     suggestion: String,
     addressSelectedAction: (textAddress: String) -> Unit,
 ) {
     ListItem(
-        headlineText = { TextContentMR(labelString = suggestion) },
+        headlineContent = { TextContentMR(labelString = suggestion) },
         modifier = Modifier.clickable { addressSelectedAction(suggestion) },
     )
     ItmDivider()
 }
 
 @Composable
-@OptIn(ExperimentalMaterial3Api::class)
 fun NoSuggestionTextItem() {
     ListItem(
-        headlineText = {
+        headlineContent = {
             TextContentMR(
                 labelString = stringResource(id = R.string.store_locator_no_suggestion_result),
                 color = ItmColors.errorColor,

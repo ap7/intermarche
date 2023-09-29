@@ -48,6 +48,8 @@ android {
             jvmArgs '-noverify'
         }
     }
+    compileSdkPreview = "UpsideDownCake"
+
     namespace 'com.intermarche.moninter.utils'
 }
 
@@ -55,7 +57,7 @@ dependencies {
     api "com.jakewharton.threetenabp:threetenabp:$threetenabp_version"
     api "com.jakewharton.timber:timber:$timber_version"
     api "io.reactivex.rxjava2:rxjava:$rxjava_version"
-    api "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
+    api "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
     implementation "androidx.lifecycle:lifecycle-common:$lifecycle_common_version"
     implementation "androidx.lifecycle:lifecycle-process:$lifecycle_process_version"
     implementation platform("com.google.firebase:firebase-bom:$firebase_bom")

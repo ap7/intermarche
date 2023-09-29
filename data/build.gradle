@@ -1,6 +1,7 @@
 apply plugin: 'com.android.library'
 apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-kapt'
+apply plugin: 'com.google.devtools.ksp'
 apply plugin: 'kotlin-parcelize'
 apply from: "$rootDir/gradle/jacoco.gradle"
 
@@ -59,6 +60,8 @@ android {
             returnDefaultValues = true
         }
     }
+    compileSdkPreview = "UpsideDownCake"
+
     namespace 'com.intermarche.moninter.data'
 }
 
@@ -77,7 +80,7 @@ dependencies {
         exclude group: 'org.json', module: 'json' //provided by Android natively
     }
 
-    kapt "androidx.room:room-compiler:$androidx_room_version"
+    ksp "androidx.room:room-compiler:$androidx_room_version"
     kapt "com.google.dagger:dagger-compiler:$dagger_version"
 
     api "androidx.room:room-runtime:$androidx_room_version"
@@ -103,7 +106,7 @@ dependencies {
     implementation "com.squareup.retrofit2:retrofit:$retrofit_version"
     implementation "io.reactivex.rxjava2:rxandroid:$rxandroid_version"
     implementation "io.reactivex.rxjava2:rxkotlin:$rxjava_version"
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutine_version"
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-rx2:$coroutine_version"
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-play-services:$coroutine_version"

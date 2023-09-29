@@ -60,6 +60,8 @@ android {
     kotlin {
         jvmToolchain(17)
     }
+    compileSdkPreview = "UpsideDownCake"
+
 }
 
 

@@ -50,6 +50,7 @@ android {
             dimension "country"
         }
     }
+    compileSdkPreview = "UpsideDownCake"
     namespace 'com.intermarche.moninter.domain'
 }
 

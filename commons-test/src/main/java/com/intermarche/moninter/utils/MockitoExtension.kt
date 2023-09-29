@@ -72,7 +72,7 @@ inline fun <reified T> same(value: T): T = BDDMockito.same(value) ?: value ?: fa
 inline fun <reified T> eq(value: T): T = BDDMockito.eq(value) ?: value ?: fakeInstance()
 
 //region Utils
-val constructorConstructor = ConstructorConstructor(hashMapOf())
+val constructorConstructor = ConstructorConstructor(hashMapOf(), true)
 
 inline fun <reified T> fakeInstance(): T {
     val type = ofType<T>()

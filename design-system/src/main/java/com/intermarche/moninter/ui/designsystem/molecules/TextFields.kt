@@ -73,10 +73,10 @@ fun ItmOutlinedTextField(
     visualTransformation: VisualTransformation = VisualTransformation.None,
     keyboardActions: KeyboardActions? = null,
 ) {
-    val colors = TextFieldDefaults.textFieldColors(
-        textColor = ItmColors.defaultTextColor,
+    val colors = TextFieldDefaults.colors(
         disabledTextColor = ItmColors.grey400,
-        containerColor = ItmColors.white,
+        focusedContainerColor = ItmColors.white,
+        unfocusedContainerColor = ItmColors.white,
         errorCursorColor = ItmColors.errorColor,
         focusedIndicatorColor = ItmColors.defaultTextColor,
         unfocusedIndicatorColor = ItmColors.outline,
@@ -86,7 +86,7 @@ fun ItmOutlinedTextField(
         focusedLabelColor = ItmColors.defaultTextColor,
         disabledLabelColor = ItmColors.grey400,
         errorLabelColor = ItmColors.errorColor,
-        placeholderColor = ItmColors.grey600,
+        unfocusedTextColor = ItmColors.grey600,
         disabledPlaceholderColor = ItmColors.grey400,
         cursorColor = ItmColors.grey600,
     )
@@ -221,10 +221,9 @@ fun ItmFilledTextField(
     maxChars: Int? = null,
     trailingIcon: @Composable (() -> Unit)? = null,
 ) {
-    val colors = TextFieldDefaults.textFieldColors(
-        textColor = ItmColors.defaultTextColor,
+    val colors = TextFieldDefaults.colors(
         disabledTextColor = ItmColors.grey400,
-        containerColor = ItmColors.white,
+        focusedTextColor = ItmColors.white,
         errorCursorColor = ItmColors.errorColor,
         focusedIndicatorColor = ItmColors.defaultTextColor,
         unfocusedIndicatorColor = ItmColors.outline,
@@ -234,7 +233,8 @@ fun ItmFilledTextField(
         focusedLabelColor = ItmColors.defaultTextColor,
         disabledLabelColor = ItmColors.grey400,
         errorLabelColor = ItmColors.errorColor,
-        placeholderColor = ItmColors.grey600,
+        unfocusedPlaceholderColor = ItmColors.grey600,
+        focusedPlaceholderColor = ItmColors.grey600,
         disabledPlaceholderColor = ItmColors.grey400,
         cursorColor = ItmColors.grey600,
     )

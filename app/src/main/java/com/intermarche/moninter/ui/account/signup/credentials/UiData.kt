@@ -2,8 +2,10 @@ package com.intermarche.moninter.ui.account.signup.credentials
 
 import androidx.annotation.DrawableRes
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.account.address.AddressAutoComplete
 import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
 import com.intermarche.moninter.ui.splash.view.LoginProvider
+import org.threeten.bp.LocalDate
 import proguard.annotation.Keep
 
 @Keep
@@ -15,12 +17,7 @@ sealed class SignUpCredentialsInteraction {
     object OnBackPressed : SignUpCredentialsInteraction()
 
     @Keep
-    data class OnEmailModification(val emailItem: FormItem.EmailItem) :
-        SignUpCredentialsInteraction()
-
-    @Keep
-    data class OnPasswordModification(val passwordItem: FormItem.PasswordItem) :
-        SignUpCredentialsInteraction()
+    data class OnFieldModification(val item: FormItem) : SignUpCredentialsInteraction()
 
     @Keep
     object ValidateForm : SignUpCredentialsInteraction()
@@ -58,6 +55,55 @@ sealed class FormItem(
             PasswordCheckCondition(conditionType = ConditionType.Number),
             PasswordCheckCondition(conditionType = ConditionType.SpecialCharacter),
         ),
+    ) : FormItem(value, isValid, errorRes)
+
+    @Keep
+    data class GenderItem(
+        override val value: String = "",
+        override val isValid: Boolean? = null,
+        override val errorRes: Int? = null,
+    ) : FormItem(value, isValid, errorRes) {
+        @Keep
+        enum class Gender(val serverValue: String) {
+            MALE("1"), FEMALE("2")
+        }
+    }
+
+    @Keep
+    data class FirstNameItem(
+        override val value: String = "",
+        override val isValid: Boolean? = null,
+        override val errorRes: Int? = null,
+    ) : FormItem(value, isValid, errorRes)
+
+    @Keep
+    data class LastNameItem(
+        override val value: String = "",
+        override val isValid: Boolean? = null,
+        override val errorRes: Int? = null,
+    ) : FormItem(value, isValid, errorRes)
+
+    @Keep
+    data class BirthDateItem(
+        override val value: String = "",
+        override val isValid: Boolean? = null,
+        override val errorRes: Int? = null,
+        val selectedDate: LocalDate? = null,
+    ) : FormItem(value, isValid, errorRes)
+
+    @Keep
+    data class PhoneItem(
+        override val value: String = "",
+        override val isValid: Boolean? = null,
+        override val errorRes: Int? = null,
+    ) : FormItem(value, isValid, errorRes)
+
+    @Keep
+    data class AddressItem(
+        override val value: String = "",
+        override val isValid: Boolean? = null,
+        override val errorRes: Int? = null,
+        val address: AddressAutoComplete? = null,
     ) : FormItem(value, isValid, errorRes)
 }
 

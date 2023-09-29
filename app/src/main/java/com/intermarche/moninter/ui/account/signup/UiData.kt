@@ -1,9 +1,11 @@
 package com.intermarche.moninter.ui.account.signup
 
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.account.address.AddressAutoComplete
 import com.intermarche.moninter.ui.account.signup.loyalty.UiLoyaltyChoiceState
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
+import org.threeten.bp.LocalDate
 import proguard.annotation.Keep
 
 class UiData {
@@ -11,7 +13,13 @@ class UiData {
     data class SignUpFlowState(
         val email: String = "",
         val password: String = "",
-        val phoneNumber: String? = null,
+        // Form Step
+        val gender: String = "",
+        val firstName: String = "",
+        val lastName: String = "",
+        val birthDate: LocalDate? = null,
+        val phoneNumber: String = "",
+        val address: AddressAutoComplete? = null,
         // Loyalty Step
         val loyaltyChoice: UiLoyaltyChoiceState? = null,
         // Optins Step

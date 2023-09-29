@@ -1,5 +1,7 @@
 package com.intermarche.moninter.ui.account.signup
 
+import com.intermarche.moninter.R
+import com.intermarche.moninter.tools.AppVariantConfig.defaultCountryCode
 import com.intermarche.moninter.ui.account.signup.credentials.ConditionState
 import com.intermarche.moninter.ui.account.signup.credentials.ConditionType
 import com.intermarche.moninter.ui.account.signup.credentials.FormItem
@@ -18,6 +20,7 @@ interface FormStateHandlerDelegate {
     fun updateEmailFieldWithError(res: Int)
 }
 
+@Suppress("TooManyFunctions")
 class FormStateHandlerDelegateImpl : FormStateHandlerDelegate {
     private val _formUiState = MutableStateFlow(FormUiState())
 
@@ -49,6 +52,30 @@ class FormStateHandlerDelegateImpl : FormStateHandlerDelegate {
 
             is FormItem.PasswordItem -> {
                 validatePasswordField(formItem)
+            }
+
+            is FormItem.AddressItem -> {
+                validateAddressField(formItem)
+            }
+
+            is FormItem.BirthDateItem -> {
+                validateBirthDateField(formItem)
+            }
+
+            is FormItem.FirstNameItem -> {
+                validateFirstNameField(formItem)
+            }
+
+            is FormItem.GenderItem -> {
+                validateGenderField(formItem)
+            }
+
+            is FormItem.LastNameItem -> {
+                validateLastNameField(formItem)
+            }
+
+            is FormItem.PhoneItem -> {
+                validatePhoneField(formItem)
             }
         }
     }
@@ -102,6 +129,122 @@ class FormStateHandlerDelegateImpl : FormStateHandlerDelegate {
                             isValid = result.value,
                             errorRes = if (result.value) null else result.message,
                             conditions = checkConditionsForPassword(formItem),
+                        )
+                    } else {
+                        item
+                    }
+                },
+            )
+        }
+    }
+
+    private fun validateAddressField(formItem: FormItem.AddressItem) {
+        val isValid = formItem.value.isNotBlank()
+        _formUiState.update { state ->
+            state.copy(
+                formList = state.formList.map { item ->
+                    if (item is FormItem.AddressItem) {
+                        formItem.copy(
+                            isValid = isValid,
+                            errorRes = if (isValid) null else R.string.signup_error_field_required,
+                        )
+                    } else {
+                        item
+                    }
+                },
+            )
+        }
+    }
+
+    private fun validateBirthDateField(formItem: FormItem.BirthDateItem) {
+        val isValid = formItem.value.isNotBlank()
+        _formUiState.update { state ->
+            state.copy(
+                formList = state.formList.map { item ->
+                    if (item is FormItem.BirthDateItem) {
+                        formItem.copy(
+                            isValid = isValid,
+                            errorRes = if (isValid) null else R.string.signup_error_field_required,
+                        )
+                    } else {
+                        item
+                    }
+                },
+            )
+        }
+    }
+
+    private fun validateFirstNameField(formItem: FormItem.FirstNameItem) {
+        val firstName = formItem.value
+        val result = Field.FirstNameField.validate(firstName, true)
+        _formUiState.update { state ->
+            state.copy(
+                formList = state.formList.map { item ->
+                    if (item is FormItem.FirstNameItem) {
+                        formItem.copy(
+                            isValid = result.value,
+                            errorRes = if (result.value) null else result.message,
+                        )
+                    } else {
+                        item
+                    }
+                },
+            )
+        }
+    }
+
+    private fun validateLastNameField(formItem: FormItem.LastNameItem) {
+        val lastName = formItem.value
+        val result = Field.LastNameField.validate(lastName, true)
+        _formUiState.update { state ->
+            state.copy(
+                formList = state.formList.map { item ->
+                    if (item is FormItem.LastNameItem) {
+                        formItem.copy(
+                            isValid = result.value,
+                            errorRes = if (result.value) null else result.message,
+                        )
+                    } else {
+                        item
+                    }
+                },
+            )
+        }
+    }
+
+    private fun validateGenderField(formItem: FormItem.GenderItem) {
+        val isValid = formItem.value.isNotBlank()
+        _formUiState.update { state ->
+            state.copy(
+                formList = state.formList.map { item ->
+                    if (item is FormItem.GenderItem) {
+                        formItem.copy(
+                            isValid = isValid,
+                            errorRes = if (isValid) null else R.string.signup_error_field_required,
+                        )
+                    } else {
+                        item
+                    }
+                },
+            )
+        }
+    }
+
+    private fun validatePhoneField(formItem: FormItem.PhoneItem) {
+        val phone = formItem.value
+        val result = Field.PhoneField(Field.PhoneType.ANY) {
+            com.intermarche.moninter.domain.account.Account.Country(
+                defaultCountryCode,
+                "",
+            )
+        }.validate(phone, true)
+        _formUiState.update { state ->
+            state.copy(
+                formList = state.formList.map { item ->
+                    if (item is FormItem.PhoneItem) {
+                        formItem.copy(
+                            isValid = result.value,
+                            errorRes = if (result.value) null else result.message,
                         )
                     } else {
                         item

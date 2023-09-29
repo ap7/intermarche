@@ -15,30 +15,51 @@
             android:name="flowType"
             app:argType="com.intermarche.moninter.ui.account.signup.FlowType" />
         <action
-            android:id="@+id/from_credentials_to_loyalty"
-            app:destination="@id/signup_loyalty_fragment"
+            android:id="@+id/from_credentials_to_form"
+            app:destination="@id/signup_Form_fragment"
+            app:launchSingleTop="true" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/signup_Form_fragment"
+        android:name="com.intermarche.moninter.ui.account.signup.form.SignUpFormFragment">
+        <argument
+            android:name="isFirstStartup"
+            android:defaultValue="false"
+            app:argType="boolean" />
+        <argument
+            android:name="flowType"
+            app:argType="com.intermarche.moninter.ui.account.signup.FlowType" />
+        <action
+            android:id="@+id/from_form_to_credentials"
+            app:destination="@id/signup_with_credentials_fragment"
             app:launchSingleTop="true"
             app:popUpTo="@+id/signup_with_credentials_fragment"
-            app:popUpToInclusive="true"/>
+            app:popUpToInclusive="false" />
+
+        <action
+            android:id="@+id/from_form_to_loyalty"
+            app:destination="@id/signup_loyalty_fragment"
+            app:launchSingleTop="true" />
     </fragment>
 
     <fragment
         android:id="@+id/signup_loyalty_fragment"
         android:name="com.intermarche.moninter.ui.account.signup.loyalty.SignUpLoyaltyFragment">
         <action
-            android:id="@+id/from_loyalty_to_optins"
-            app:destination="@id/signup_optins_fragment"
+            android:id="@+id/from_loyalty_to_form"
+            app:destination="@id/signup_Form_fragment"
             app:launchSingleTop="true"
             app:popUpTo="@+id/signup_loyalty_fragment"
-            app:popUpToInclusive="true" />
-
+            app:popUpToInclusive="false" />
+        <action
+            android:id="@+id/from_loyalty_to_optins"
+            app:destination="@id/signup_optins_fragment"
+            app:launchSingleTop="true" />
     </fragment>
 
     <fragment
         android:id="@+id/signup_optins_fragment"
-        android:name="com.intermarche.moninter.ui.account.signup.optins.SignUpOptinsFragment">
-    </fragment>
-
-
-
+        android:name="com.intermarche.moninter.ui.account.signup.optins.SignUpOptinsFragment" />
 </navigation>

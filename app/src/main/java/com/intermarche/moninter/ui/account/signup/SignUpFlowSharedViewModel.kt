@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.signup
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.domain.account.address.AddressAutoComplete
 import com.intermarche.moninter.ui.account.signup.loyalty.UiLoyaltyChoiceState
 import com.intermarche.moninter.ui.account.signup.optins.SignUpOptinsState
 import kotlinx.coroutines.CoroutineDispatcher
@@ -11,6 +12,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.threeten.bp.LocalDate
 
 class SignUpFlowSharedViewModel(
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
@@ -61,6 +63,24 @@ class SignUpFlowSharedViewModel(
 
     fun updateStep(step: SignUpStepCompose) {
         _stepState.update { it.copy(currentStep = step) }
+    }
+
+    fun updateStateWithFormValues(
+        gender: String,
+        firstName: String,
+        lastName: String,
+        birthDate: LocalDate,
+        phoneNumber: String,
+        address: AddressAutoComplete,
+    ) {
+        signUpFlowState = signUpFlowState.copy(
+            gender = gender,
+            firstName = firstName,
+            lastName = lastName,
+            birthDate = birthDate,
+            phoneNumber = phoneNumber,
+            address = address,
+        )
     }
 }
 

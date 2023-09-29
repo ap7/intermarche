@@ -6,18 +6,13 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.BackgroundDispatcher
 import com.intermarche.moninter.R
-import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.domain.account.address.AddressAutoComplete
 import com.intermarche.moninter.domain.account.address.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.account.address.Floor
 import com.intermarche.moninter.domain.account.address.UserAddress
-import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
-import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.flow.FlowCollector
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -28,38 +23,9 @@ import kotlinx.coroutines.launch
 @Suppress("TooManyFunctions")
 class EditShippingAddressViewModel(
     private val editShippingAddressUseCase: EditShippingAddressUseCase,
-    private val tagManager: TagManager,
-    scope: AddressFreeEntryScope,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
-    companion object {
-        val dummyAddressNotFound = AddressAutoComplete(
-            postalCode = "",
-            city = "",
-            streetNumber = "",
-            streetName = "",
-            country = "",
-            streetId = "",
-            longitude = null,
-            latitude = null,
-            checksum = "",
-        )
-
-        fun buildSuggestionsList(suggestions: List<AddressAutoComplete>): List<Pair<AddressAutoComplete, LabelHolder>> {
-            return suggestions.map {
-                it to LabelHolder.StringData(it.asSuggestionTwoLines())
-            } + Pair(dummyAddressNotFound, stringRes(R.string.account_address_edit_no_address))
-        }
-    }
-
-    val addressFreeEntryViewModel = AddressFreeEntryViewModel(
-        editShippingAddressUseCase = editShippingAddressUseCase,
-        done = ::onSelectSuggestion,
-        viewModelScope = viewModelScope,
-        scope = scope,
-        retrieveLocation = ::retrieveLocation,
-    )
 
     private val floorOptions = listOf(
         null to stringRes(R.string.account_address_edit_floor),
@@ -87,8 +53,6 @@ class EditShippingAddressViewModel(
     sealed class SingleEvent {
         data class Finish(val result: Int? = null) : SingleEvent()
         data class ShowError(val throwable: Throwable) : SingleEvent()
-        data class RetrieveLocation(val address: String, val zipCode: String, val city: String?) :
-            SingleEvent()
     }
 
     private val _singleEvent = MutableSharedFlow<SingleEvent>()
@@ -146,6 +110,21 @@ class EditShippingAddressViewModel(
         }
     }
 
+    fun updateStateWithAddress(addressAutoComplete: AddressAutoComplete) {
+        _state.update {
+            it.copy(
+                address = addressAutoComplete.asTwoLines(),
+                addressInput = addressAutoComplete.asOneLine(),
+                supplements = addressAutoComplete.supplements,
+                selectedAddress = addressAutoComplete,
+                suggestions = null,
+                needRectification = false,
+                supplement = null,
+                addressMainErrorMessage = null,
+            )
+        }
+    }
+
     fun onClickBack() = viewModelScope.launch {
         _singleEvent.emit(SingleEvent.Finish())
     }
@@ -157,128 +136,6 @@ class EditShippingAddressViewModel(
                 labelError = it.labelError && input.isBlank(),
             )
         }
-    }
-
-    private val addressInputFlow = MutableSharedFlow<String>()
-
-    private var autoCompleteJob: Job? = null
-
-    @Suppress("TooGenericExceptionCaught")
-    private fun startAutoComplete() {
-        autoCompleteJob = viewModelScope.launch(backgroundDispatcher) {
-            val (suggestionsFlow, isLoadingFlow) = editShippingAddressUseCase
-                .autoCompleteAddressFlow(addressInputFlow)
-
-            launch {
-                isLoadingFlow.collect(
-                    FlowCollector { isLoading -> _state.update { it.copy(isLoadingSuggestions = isLoading) } },
-                )
-            }
-
-            launch { suggestionsFlow.collect(::setSuggestions) }
-
-            _state.update { it.copy(suggestions = emptyList()) }
-            onAddressChanged(_state.value.addressInput)
-        }
-    }
-
-    private fun setSuggestions(suggestions: List<AddressAutoComplete>) {
-        _state.update {
-            it.copy(
-                suggestions = buildSuggestionsList(suggestions),
-            )
-        }
-    }
-
-    private fun stopAutoCompleteJob() {
-        autoCompleteJob?.cancel()
-        autoCompleteJob = null
-        _state.update { it.copy(suggestions = null) }
-    }
-
-    fun onClickAddressInput() {
-        startAutoComplete()
-    }
-
-    fun onClickCloseSuggestions() {
-        stopAutoCompleteJob()
-        addressFreeEntryViewModel.close()
-        _state.update { it.copy(suggestions = null) }
-    }
-
-    fun onAddressChanged(input: String) = viewModelScope.launch {
-        _state.update {
-            it.copy(
-                addressInput = input,
-                address = input,
-                selectedAddress = if (it.addressInput != input) null else it.selectedAddress,
-            )
-        }
-
-        addressInputFlow.emit(input)
-    }
-
-    private fun retrieveLocation(suggestion: AddressAutoComplete) =
-        viewModelScope.launch(backgroundDispatcher) {
-            _singleEvent.emit(
-                SingleEvent.RetrieveLocation(
-                    suggestion.streetName,
-                    suggestion.postalCode,
-                    suggestion.city,
-                ),
-            )
-        }
-
-    fun onSelectSuggestion(suggestion: AddressAutoComplete) =
-        viewModelScope.launch(backgroundDispatcher) {
-            if (suggestion == dummyAddressNotFound) {
-                _state.update {
-                    it.copy(
-                        addressNotFoundError = DialogUIState(
-                            titleRes = R.string.account_address_edit_address_not_found_title,
-                            messageRes = R.string.account_address_edit_address_not_found_message,
-                            primaryActionLabelRes = R.string.account_address_edit_address_not_found_cta,
-                            primaryAction = ::onClickAddressFreeEntry,
-                            secondaryActionLabelRes = R.string.cancel,
-                            secondaryAction = ::onDismissAddressNotFoundPopup,
-                            onDismissRequest = ::onDismissAddressNotFoundPopup,
-                        ),
-                    )
-                }
-            } else if (suggestion.hasManyStreetNumbers()) {
-                setSuggestions(editShippingAddressUseCase.expandStreetNumbers(suggestion))
-            } else {
-                stopAutoCompleteJob()
-                _state.update {
-                    it.copy(
-                        addressMainErrorMessage = null,
-                        address = suggestion.asTwoLines(),
-                        addressInput = suggestion.asOneLine(),
-                        selectedAddress = suggestion,
-                        suggestions = null,
-                        needRectification = false,
-                    )
-                }
-
-                editShippingAddressUseCase.enrichWithSupplements(suggestion)?.let { address ->
-                    _state.update {
-                        it.copy(
-                            selectedAddress = address,
-                            supplements = address.supplements,
-                            supplement = null,
-                        )
-                    }
-                }
-            }
-        }
-
-    fun onClickAddressFreeEntry() {
-        _state.update { it.copy(addressNotFoundError = null) }
-        addressFreeEntryViewModel.show()
-    }
-
-    private fun onDismissAddressNotFoundPopup() {
-        _state.update { it.copy(addressNotFoundError = null) }
     }
 
     fun onSelectSupplement(supplement: String?) {
@@ -390,28 +247,21 @@ class EditShippingAddressViewModel(
                 addressMainErrorMessage == null &&
                 !isFlatError &&
                 !floorError &&
-                comment?.length ?: 0 <= commentMaxLength
+                (comment?.length ?: 0) <= commentMaxLength
         }
     }
 }
 
-private fun AddressAutoComplete.asSuggestionTwoLines() =
-    "$line3\n$postalCode $city ${if (locality.isNullOrBlank()) "" else "($locality)"}"
-
 data class EditShippingAddressViewModelAsset(
     val editShippingAddressUseCase: EditShippingAddressUseCase,
-    val tagManager: TagManager,
 )
 
 class EditShippingAddressViewModelFactory(
     private val asset: EditShippingAddressViewModelAsset,
-    private val scope: AddressFreeEntryScope,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return EditShippingAddressViewModel(
             asset.editShippingAddressUseCase,
-            asset.tagManager,
-            scope,
         ) as T
     }
 }

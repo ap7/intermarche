@@ -85,7 +85,7 @@ fun SignUpWithCredentialsScreenCompose(
                             modifier = Modifier.fillMaxWidth(),
                             fieldState = item,
                         ) {
-                            onUserAction(SignUpCredentialsInteraction.OnEmailModification(it))
+                            onUserAction(SignUpCredentialsInteraction.OnFieldModification(it))
                         }
                     }
 
@@ -94,13 +94,13 @@ fun SignUpWithCredentialsScreenCompose(
                             modifier = Modifier.fillMaxWidth(),
                             fieldState = item,
                             onUserInputChange = {
-                                onUserAction(
-                                    SignUpCredentialsInteraction.OnPasswordModification(
-                                        it,
-                                    ),
-                                )
+                                onUserAction(SignUpCredentialsInteraction.OnFieldModification(it))
                             },
                         )
+                    }
+
+                    else -> {
+                        Unit
                     }
                 }
             }
@@ -354,4 +354,4 @@ fun PasswordFieldCompose(
     }
 }
 
-private const val FIELD_INPUT_DEBOUNCE_TIME = 200L
+const val FIELD_INPUT_DEBOUNCE_TIME = 200L

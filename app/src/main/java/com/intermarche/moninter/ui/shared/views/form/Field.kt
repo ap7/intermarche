@@ -220,8 +220,6 @@ sealed class Field<T> {
         }
     }
 
-    class Company
-
     @Suppress("MagicNumber")
     class NifField(private val isPro: (() -> Boolean)) : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {

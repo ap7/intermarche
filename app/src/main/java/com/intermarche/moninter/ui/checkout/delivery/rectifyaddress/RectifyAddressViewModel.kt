@@ -6,7 +6,7 @@ import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.domain.account.address.AddressAutoComplete
 import com.intermarche.moninter.domain.account.address.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.account.address.UserAddress
-import com.intermarche.moninter.ui.account.management.address.EditShippingAddressViewModel
+import com.intermarche.moninter.ui.account.management.address.autocomplete.AutoCompleteAddressViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -51,7 +51,7 @@ class RectifyAddressViewModel(
                     invalidAddress = invalidAddress,
                     address = invalidAddress.asOneLine(),
                     supplement = invalidAddress.addressInfo.postBox,
-                    suggestions = EditShippingAddressViewModel.buildSuggestionsList(suggestions),
+                    suggestions = AutoCompleteAddressViewModel.buildSuggestionsList(suggestions),
                 )
             }
         }
@@ -68,7 +68,7 @@ class RectifyAddressViewModel(
     fun onSelectSuggestion(suggestion: AddressAutoComplete?) =
         viewModelScope.launch(backgroundDispatcher) {
             when (suggestion) {
-                EditShippingAddressViewModel.dummyAddressNotFound -> {
+                AutoCompleteAddressViewModel.dummyAddressNotFound -> {
                     _state.update {
                         it?.copy(
                             selectedAddress = null,
@@ -87,7 +87,7 @@ class RectifyAddressViewModel(
                 else -> if (suggestion.hasManyStreetNumbers()) {
                     _state.update {
                         it?.copy(
-                            suggestions = EditShippingAddressViewModel.buildSuggestionsList(
+                            suggestions = AutoCompleteAddressViewModel.buildSuggestionsList(
                                 editShippingAddressesUseCase.expandStreetNumbers(suggestion),
                             ),
                         )

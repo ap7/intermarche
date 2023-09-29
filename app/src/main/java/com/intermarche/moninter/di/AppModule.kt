@@ -178,6 +178,7 @@ import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoVie
 import com.intermarche.moninter.ui.account.management.address.EditBillingAddressViewModelAssets
 import com.intermarche.moninter.ui.account.management.address.EditShippingAddressAssets
 import com.intermarche.moninter.ui.account.management.address.EditShippingAddressViewModelAsset
+import com.intermarche.moninter.ui.account.management.address.autocomplete.AutoCompleteViewModelFactory
 import com.intermarche.moninter.ui.account.management.deletion.AccountDeletionViewModelFactory
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesViewModelFactory
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsViewModelFactory
@@ -197,6 +198,7 @@ import com.intermarche.moninter.ui.account.sav.SendMessageViewModelFactory
 import com.intermarche.moninter.ui.account.savings.SavingsViewModelFactory
 import com.intermarche.moninter.ui.account.signup.SignUpFlowSharedViewModelFactory
 import com.intermarche.moninter.ui.account.signup.credentials.SignUpWithCredentialsViewModelFactory
+import com.intermarche.moninter.ui.account.signup.form.SignUpFormViewModelFactory
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModelFactory
 import com.intermarche.moninter.ui.cart.cartitemcomment.CartItemCommentViewModelFactory
 import com.intermarche.moninter.ui.cart.recommendation.CartRecommendationViewModelFactory
@@ -848,8 +850,7 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideNewEditShippingAddressViewModelFactory(
         editShippingAddressUseCase: EditShippingAddressUseCase,
-        tagManager: TagManager,
-    ) = EditShippingAddressViewModelAsset(editShippingAddressUseCase, tagManager)
+    ) = EditShippingAddressViewModelAsset(editShippingAddressUseCase)
 
     @Provides
     @Singleton
@@ -2099,4 +2100,16 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideSignUpFlowSharedViewModelFactory() = SignUpFlowSharedViewModelFactory()
+
+    @Provides
+    fun provideSignUpFormViewModelFactory() = SignUpFormViewModelFactory()
+
+    @Provides
+    fun provideAutoCompleteViewModelFactory(
+        editShippingAddressUseCase: EditShippingAddressUseCase,
+        urlEnvConfig: UrlEnvConfig,
+    ) = AutoCompleteViewModelFactory(
+        editShippingAddressUseCase = editShippingAddressUseCase,
+        courbeIsoUrl = urlEnvConfig.courbeIsoCoordinatesUrl,
+    )
 }

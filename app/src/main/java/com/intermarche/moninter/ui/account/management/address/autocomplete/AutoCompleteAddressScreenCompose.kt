@@ -1,0 +1,229 @@
+package com.intermarche.moninter.ui.account.management.address.autocomplete
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.account.address.AddressAutoComplete
+import com.intermarche.moninter.ui.account.management.address.AddressFreeEntryUiState
+import com.intermarche.moninter.ui.account.management.address.AddressFreeEntryViewModel
+import com.intermarche.moninter.ui.designsystem.ItmDropdownOutlinedField
+import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
+import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
+import com.intermarche.moninter.ui.designsystem.molecules.ItmDialog
+import com.intermarche.moninter.ui.designsystem.molecules.ItmOutlinedTextField
+import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
+import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarSearch
+import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
+
+@Composable
+fun AutoCompleteAddressScreenCompose(
+    state: AutoCompleteUiState,
+    addressFreeEntryViewModel: AddressFreeEntryViewModel,
+    event: (UserInteractions) -> Unit,
+) {
+    AutoCompleteAddressCompose(
+        input = state.addressInput,
+        suggestions = state.suggestions,
+        isLoading = state.isLoadingSuggestions,
+        addressNotFoundError = state.addressNotFoundError,
+        onChangeInput = { event(UserInteractions.OnAddressInputChange(it)) },
+        onSelectSuggestion = { event(UserInteractions.OnSelectSuggestion(it)) },
+        onClickBack = { event(UserInteractions.OnBackPressed) },
+        onDismissRetrieveLocation = { event(UserInteractions.OnDismissRetrieveLocation) },
+        addressFreeEntryViewModel = addressFreeEntryViewModel,
+    )
+}
+
+@Suppress("LongParameterList")
+@Composable
+fun AutoCompleteAddressCompose(
+    input: String,
+    suggestions: List<Pair<AddressAutoComplete, LabelHolder>>,
+    isLoading: Boolean,
+    addressNotFoundError: DialogUIState?,
+    onChangeInput: (String) -> Unit,
+    onSelectSuggestion: (AddressAutoComplete) -> Unit,
+    onClickBack: () -> Unit,
+    onDismissRetrieveLocation: () -> Unit,
+    addressFreeEntryViewModel: AddressFreeEntryViewModel,
+) {
+    val addressFreeEntryState = addressFreeEntryViewModel.state.collectAsStateWithLifecycle().value
+
+    addressNotFoundError?.let { ItmDialog(error = it) }
+
+    if (addressFreeEntryState != null) {
+        AutocompleteErrorScreen(
+            state = addressFreeEntryState,
+            onChangeMainAddress = addressFreeEntryViewModel::onChangeMainAddress,
+            onChangeZipcode = addressFreeEntryViewModel::onChangeZipcode,
+            onSelectCity = addressFreeEntryViewModel::onSelectCity,
+            onClickValidate = addressFreeEntryViewModel::onClickValidate,
+            onToggleCityOptions = addressFreeEntryViewModel::onToggleCityOptions,
+            onClickBack = onClickBack,
+            onRetryRetrieveLocation = addressFreeEntryViewModel::onClickValidate,
+            onDismissRetrieveLocation = onDismissRetrieveLocation,
+        )
+    } else {
+        val focusRequester = remember { FocusRequester() }
+
+        Column(modifier = Modifier.fillMaxSize()) {
+            TopAppBarSearch(
+                onBack = onClickBack,
+                value = input,
+                onValueChange = onChangeInput,
+                hint = R.string.account_address_edit_full_address,
+                focusRequester = focusRequester,
+                isLoading = isLoading && suggestions.isNotEmpty(),
+            )
+            LaunchedEffect(Unit) {
+                if (input.isEmpty()) {
+                    focusRequester.requestFocus()
+                }
+            }
+            when {
+                input.isEmpty() -> {}
+                suggestions.isEmpty() && isLoading -> {
+                    ItmLoaderLarge()
+                }
+
+                else -> {
+                    LazyColumn(
+                        modifier = Modifier
+                            .fillMaxSize(),
+                    ) {
+                        itemsIndexed(suggestions) { index, (suggestion, label) ->
+                            if (index == suggestions.size - 1) {
+                                ItmDivider(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 16.dp),
+                                )
+                            }
+                            TextContentSR(
+                                labelResData = label,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable { onSelectSuggestion(suggestion) }
+                                    .padding(16.dp),
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AutocompleteErrorScreen(
+    state: AddressFreeEntryUiState,
+    onChangeMainAddress: (String) -> Unit,
+    onChangeZipcode: (String) -> Unit,
+    onToggleCityOptions: () -> Unit,
+    onSelectCity: (String) -> Unit,
+    onClickValidate: () -> Unit,
+    onClickBack: () -> Unit,
+    onRetryRetrieveLocation: () -> Unit,
+    onDismissRetrieveLocation: () -> Unit,
+) {
+    Scaffold(
+        topBar = {
+            TopAppBarBack(onBack = onClickBack, titleRes = R.string.shipping_addresses_title)
+        },
+        modifier = Modifier.fillMaxSize(),
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(it),
+        ) {
+            Column(
+                verticalArrangement = Arrangement.Absolute.spacedBy(16.dp),
+                modifier = Modifier
+                    .verticalScroll(rememberScrollState())
+                    .padding(16.dp),
+            ) {
+                ItmOutlinedTextField(
+                    value = state.addressLine,
+                    onValueChange = onChangeMainAddress,
+                    labelRes = R.string.account_address_edit_main,
+                    imeAction = ImeAction.Next,
+                    singleLine = true,
+                    isError = state.errorAddressLine,
+                    errorMessageRes = R.string.signup_error_field_required,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+
+                ItmOutlinedTextField(
+                    value = state.postalCode,
+                    onValueChange = onChangeZipcode,
+                    labelRes = R.string.account_address_edit_zipcode,
+                    imeAction = ImeAction.Next,
+                    singleLine = true,
+                    isError = state.errorPostalCode,
+                    errorMessageRes = R.string.signup_error_field_required,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+
+                ItmDropdownOutlinedField(
+                    options = state.cityOptions,
+                    selectedOption = state.city,
+                    onSelectOption = onSelectCity,
+                    modifier = Modifier.fillMaxWidth(),
+                    isError = state.errorCity,
+                    labelRes = R.string.account_address_edit_city,
+                    errorMessageRes = R.string.signup_error_field_required,
+                    onExpandedChange = onToggleCityOptions,
+                    isExpanded = state.cityOptionsExpanded,
+                )
+
+                ItmFilledButton(
+                    labelRes = R.string.validate,
+                    onClick = onClickValidate,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+            if (state.hasLocationRetrieveError) {
+                ItmDialog(
+                    error = DialogUIState(
+                        titleString = stringResource(id = R.string.courbe_iso_error_title),
+                        messageString = stringResource(id = R.string.courbe_iso_error_message),
+                        primaryActionLabelString =
+                        stringResource(id = R.string.courbe_iso_primary_action),
+                        secondaryActionLabelString =
+                        stringResource(id = R.string.courbe_iso_secondary_action),
+                        primaryAction = {
+                            onClickBack.invoke()
+                            onDismissRetrieveLocation.invoke()
+                        },
+                        secondaryAction = { onRetryRetrieveLocation() },
+                    ),
+                )
+            }
+        }
+    }
+}

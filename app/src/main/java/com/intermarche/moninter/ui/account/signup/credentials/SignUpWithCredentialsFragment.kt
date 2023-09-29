@@ -118,15 +118,9 @@ class SignUpWithCredentialsFragment :
                                     submitForm()
                                 }
 
-                                is SignUpCredentialsInteraction.OnEmailModification -> {
+                                is SignUpCredentialsInteraction.OnFieldModification -> {
                                     lifecycleScope.launch(Dispatchers.IO) {
-                                        viewModel.checkAndUpdateField(it.emailItem)
-                                    }
-                                }
-
-                                is SignUpCredentialsInteraction.OnPasswordModification -> {
-                                    lifecycleScope.launch(Dispatchers.IO) {
-                                        viewModel.checkAndUpdateField(it.passwordItem)
+                                        viewModel.checkAndUpdateField(it.item)
                                     }
                                 }
                             }
@@ -179,7 +173,10 @@ class SignUpWithCredentialsFragment :
                                     .firstOrNull { it is FormItem.PasswordItem }?.value ?: "",
                             )
                             findNavController().navigate(
-                                SignUpWithCredentialsFragmentDirections.fromCredentialsToLoyalty(),
+                                SignUpWithCredentialsFragmentDirections.fromCredentialsToForm(
+                                    args.flowType,
+                                    args.isFirstStartup,
+                                ),
                             )
                         }
 

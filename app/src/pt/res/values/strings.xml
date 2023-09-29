@@ -3157,5 +3157,10 @@
     <string name="games_instant_win_desc">T_En exclusivité sur votre appli Intermarché</string>
 
     <string name="payment_error_payment_refused_paypal_message">T_Votre paiement Paypal a echoué, vous pouvez essayer à nouveau ou choisir un autre moyen de paiement.</string>
+    <string name="full_form_field_landline_or_mobile_phone">T_Téléphone (fixe ou mobile)</string>
+    <string name="full_form_gender">T_Civilité :</string>
+    <string name="full_form_gender_male">T_Monsieur</string>
+    <string name="full_form_gender_female">T_Madame</string>
+    <string name="full_form_mandatory_fields">T_Tous les champs sont obligatoires.</string>
 </resources>
 

@@ -40,6 +40,7 @@ import com.intermarche.moninter.ui.account.management.address.AccountEditShippin
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressMainFragment
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressRestrictZipcodeFragment
 import com.intermarche.moninter.ui.account.management.address.EditShippingAddressActivity
+import com.intermarche.moninter.ui.account.management.address.autocomplete.AutoCompleteAddressActivity
 import com.intermarche.moninter.ui.account.management.deletion.AccountDeletionActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountCouponsFragment
@@ -64,6 +65,7 @@ import com.intermarche.moninter.ui.account.sav.OrdersListSavActivity
 import com.intermarche.moninter.ui.account.sav.SendMessageSavActivity
 import com.intermarche.moninter.ui.account.savings.SavingsActivity
 import com.intermarche.moninter.ui.account.signup.credentials.SignUpWithCredentialsFragment
+import com.intermarche.moninter.ui.account.signup.form.SignUpFormFragment
 import com.intermarche.moninter.ui.account.signup.legacy.SignUpSuccessActivity
 import com.intermarche.moninter.ui.account.signup.loyalty.SignUpLoyaltyFragment
 import com.intermarche.moninter.ui.account.signup.optins.SignUpOptinsFragment
@@ -356,4 +358,6 @@ interface AppComponent {
     fun inject(fragment: SignUpWithCredentialsFragment)
     fun inject(fragment: SignUpLoyaltyFragment)
     fun inject(fragment: SignUpOptinsFragment)
+    fun inject(fragment: SignUpFormFragment)
+    fun inject(activity: AutoCompleteAddressActivity)
 }

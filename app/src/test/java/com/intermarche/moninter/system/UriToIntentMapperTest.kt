@@ -1,6 +1,8 @@
 package com.intermarche.moninter.system
 
 import android.content.SharedPreferences
+import android.content.pm.PackageInfo
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import com.google.common.truth.Truth
@@ -33,6 +35,7 @@ import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.OrdersRedirectionType
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
+import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesRedirection
 import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
@@ -82,6 +85,11 @@ class UriToIntentMapperTest {
 
     @Mock
     private lateinit var activity: BaseActivity
+
+    @Mock
+    private lateinit var packageManager: PackageManager
+
+    private val packageInfo = PackageInfo()
 
     @Mock
     private lateinit var userSession: UserSession
@@ -152,6 +160,10 @@ class UriToIntentMapperTest {
                 any(),
             ),
         ).willReturn { true }
+        given(activity.packageManager).willReturn { packageManager }
+        given(activity.packageName).willReturn { "" }
+        given(packageManager.getPackageInfo("", 0)).willReturn { packageInfo }
+        packageInfo.firstInstallTime = 1L
         given(consentManager.checkVendor(Vendors.ADJUST)).willReturn(true)
         intentMapper = UriToIntentMapper(
             activity,
@@ -283,12 +295,12 @@ class UriToIntentMapperTest {
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(challengesLink))
                     .getOrNull()!!.component!!.className,
-            ).isEqualTo(GamesHubActivity::class.java.canonicalName)
+            ).isEqualTo(AccountAdvantagesActivity::class.java.canonicalName)
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(challengesLink))
                     .getOrNull()!!
-                    .getSerializableExtra(GamesHubActivity.KEY_GAMES_REDIRECTION)!!,
-            ).isInstanceOf(GameHubEntry.CHALLENGES::class.java)
+                    .getSerializableExtra(AccountAdvantagesActivity.ADVANTAGES_REDIRECT_KEY)!!,
+            ).isInstanceOf(AccountAdvantagesRedirection.EVOUCHER::class.java)
         }
     }
 
@@ -310,8 +322,8 @@ class UriToIntentMapperTest {
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(eVouchersLink))
                     .getOrNull()!!
-                    .getSerializableExtra(AccountAdvantagesActivity.EVOUCHERS_REDIRECTION_KEY)!!,
-            ).isEqualTo(true)
+                    .getSerializableExtra(AccountAdvantagesActivity.ADVANTAGES_REDIRECT_KEY)!!,
+            ).isEqualTo(AccountAdvantagesRedirection.EVOUCHER)
         }
     }
 
@@ -329,9 +341,13 @@ class UriToIntentMapperTest {
             val exception = intentMapper.dispatchData(Uri.parse(challengesLink)).exceptionOrNull()!!
             Truth.assertThat(exception).isInstanceOf(UserNoAuthenticated::class.java)
             Truth.assertThat((exception as UserNoAuthenticated).intent.component!!.className)
-                .isEqualTo(GamesHubActivity::class.java.canonicalName)
-            Truth.assertThat((exception).intent.getSerializableExtra(GamesHubActivity.KEY_GAMES_REDIRECTION)!!)
-                .isEqualTo(GameHubEntry.CHALLENGES)
+                .isEqualTo(AccountAdvantagesActivity::class.java.canonicalName)
+            Truth.assertThat(
+                (exception).intent.getSerializableExtra(
+                    AccountAdvantagesActivity.ADVANTAGES_REDIRECT_KEY,
+                )!!,
+            )
+                .isEqualTo(AccountAdvantagesRedirection.WINNING_CHALLENGES)
         }
     }
 
@@ -351,11 +367,10 @@ class UriToIntentMapperTest {
             Truth.assertThat((exception as UserNoAuthenticated).intent.component!!.className)
                 .isEqualTo(AccountAdvantagesActivity::class.java.canonicalName)
             Truth.assertThat(
-                (exception).intent.getBooleanExtra(
-                    AccountAdvantagesActivity.EVOUCHERS_REDIRECTION_KEY,
-                    false,
+                (exception).intent.getSerializableExtra(
+                    AccountAdvantagesActivity.ADVANTAGES_REDIRECT_KEY,
                 ),
-            ).isEqualTo(true)
+            ).isEqualTo(AccountAdvantagesRedirection.EVOUCHER)
         }
     }
 
@@ -411,7 +426,7 @@ class UriToIntentMapperTest {
                     .getOrNull()!!.component!!.className,
             ).isEqualTo(GamesHubActivity::class.java.canonicalName)
             Truth.assertThat(
-                intentMapper.dispatchData(Uri.parse(challengesLink))
+                intentMapper.dispatchData(Uri.parse(fidGamesLink))
                     .getOrNull()!!
                     .getSerializableExtra(GamesHubActivity.KEY_GAMES_REDIRECTION)!!,
             ).isInstanceOf(GameHubEntry.BIG_GAMES::class.java)

@@ -1287,6 +1287,13 @@ class TagManager(
         )
     }
 
+    fun tagWinningChallenges() {
+        tagEvent(
+            appellant = INTERACTION_ADVANTAGES,
+            eventLabel = INTERACTION_ADVANTAGES_WINNING_CHALLENGES,
+        )
+    }
+
     fun tagInteractionRetrySearchCall() {
         tagEvent(
             INTERACTION_STORE_LOCATOR_ERROR_RETRY,

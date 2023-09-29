@@ -108,7 +108,7 @@ fun Activity.hideKeyboard(view: View?) {
     (view ?: window.currentFocus)?.apply { hideKeyboard() }
 }
 
-fun Activity.getInstallTime() = packageManager.getPackageInfo(packageName, 0).firstInstallTime
+fun Context.getInstallTime() = packageManager.getPackageInfo(packageName, 0).firstInstallTime
 
 fun Activity.goTo(intent: Intent) {
     startActivity(intent)

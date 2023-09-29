@@ -4,6 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.LoyaltyStatus
+import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.account.management.discount.AccountAdvantageUiState
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesCompose
 import com.intermarche.moninter.ui.account.management.discount.LoyaltyInfosUIData
 import com.intermarche.moninter.ui.account.management.discount.VisitDiscountInfosUIData
@@ -72,11 +74,14 @@ val fullVisitsAdvantages = VisitDiscountUIData(
 @Composable
 fun PreviewAdvantagesFull() {
     AccountAdvantagesCompose(
-        loyaltyStatusCard,
-        loyaltyInfosFull,
-        someVisitsAdvantages,
-        loyaltyVouchersFull,
-        emptyList(),
+        AccountAdvantageUiState(
+            loyaltyStatusCard,
+            State.Success(loyaltyInfosFull),
+            emptyList(),
+            false,
+            someVisitsAdvantages,
+            loyaltyVouchersFull,
+        ),
     ) {
     }
 }
@@ -85,11 +90,14 @@ fun PreviewAdvantagesFull() {
 @Composable
 fun PreviewAdvantagesFullWithPt() {
     AccountAdvantagesCompose(
-        loyaltyStatusCard,
-        loyaltyInfosPtFull,
-        null,
-        loyaltyVouchersFull,
-        emptyList(),
+        AccountAdvantageUiState(
+            loyaltyStatusCard,
+            State.Success(loyaltyInfosFull),
+            emptyList(),
+            false,
+            null,
+            loyaltyVouchersFull,
+        ),
     ) {
     }
 }
@@ -98,11 +106,14 @@ fun PreviewAdvantagesFullWithPt() {
 @Composable
 fun PreviewAdvantagesNoReset() {
     AccountAdvantagesCompose(
-        loyaltyStatusCard,
-        loyaltyInfosNoRemaining,
-        fullVisitsAdvantages,
-        loyaltyVouchersFull,
-        emptyList(),
+        AccountAdvantageUiState(
+            loyaltyStatusCard,
+            State.Success(loyaltyInfosNoRemaining),
+            emptyList(),
+            false,
+            fullVisitsAdvantages,
+            loyaltyVouchersFull,
+        ),
     ) {
     }
 }
@@ -111,11 +122,14 @@ fun PreviewAdvantagesNoReset() {
 @Composable
 fun PreviewAdvantagesNoAmount() {
     AccountAdvantagesCompose(
-        loyaltyStatusCard,
-        loyaltyInfosEmpty,
-        someVisitsAdvantages,
-        loyaltyVouchersNone,
-        emptyList(),
+        AccountAdvantageUiState(
+            loyaltyStatusCard,
+            State.Success(loyaltyInfosEmpty),
+            emptyList(),
+            false,
+            fullVisitsAdvantages,
+            loyaltyVouchersNone,
+        ),
     ) {
     }
 }
@@ -124,29 +138,44 @@ fun PreviewAdvantagesNoAmount() {
 @Composable
 fun PreviewAdvantagesNone() {
     AccountAdvantagesCompose(
-        LoyaltyStatus.Pro,
-        loyaltyInfosNone,
-        noVisitsAdvantages,
-        loyaltyVouchersNone,
-        arrayListOf(),
+        AccountAdvantageUiState(
+            LoyaltyStatus.Pro,
+            State.Success(loyaltyInfosNone),
+            emptyList(),
+            false,
+            noVisitsAdvantages,
+            loyaltyVouchersNone,
+        ),
     ) { }
 }
 
 @Preview
 @Composable
 fun PreviewAdvantagesNull() {
-    AccountAdvantagesCompose(loyaltyStatusCard, null, someVisitsAdvantages, null, arrayListOf()) { }
+    AccountAdvantagesCompose(
+        AccountAdvantageUiState(
+            loyaltyStatusCard,
+            State.Success(loyaltyInfosNone),
+            emptyList(),
+            false,
+            someVisitsAdvantages,
+            loyaltyVouchersNone,
+        ),
+    ) {}
 }
 
 @Preview
 @Composable
 fun PreviewAdvantagesDefault() {
     AccountAdvantagesCompose(
-        loyaltyStatusCard,
-        LoyaltyInfosUIData(),
-        noVisitsAdvantages,
-        VoucherInfosUIData(amount = "0.0 €"),
-        arrayListOf(),
+        AccountAdvantageUiState(
+            loyaltyStatusCard,
+            State.Success(LoyaltyInfosUIData()),
+            emptyList(),
+            false,
+            noVisitsAdvantages,
+            VoucherInfosUIData(amount = "0.0 €"),
+        ),
     ) { }
 }
 
@@ -155,11 +184,14 @@ fun PreviewAdvantagesDefault() {
 fun PreviewAdvantagesNoCard() {
     MonInterTheme {
         AccountAdvantagesCompose(
-            LoyaltyStatus.None,
-            LoyaltyInfosUIData(),
-            noVisitsAdvantages,
-            VoucherInfosUIData(amount = "0.0 €"),
-            arrayListOf(),
+            AccountAdvantageUiState(
+                LoyaltyStatus.None,
+                State.Success(LoyaltyInfosUIData()),
+                emptyList(),
+                false,
+                noVisitsAdvantages,
+                VoucherInfosUIData(amount = "0.0 €"),
+            ),
         ) { }
     }
 }

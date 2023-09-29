@@ -28,7 +28,6 @@ import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.rememberBottomSheetScaffoldState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -42,7 +41,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.isFrFlavor
 import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.account.management.AdvantageTileTypeUI
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
@@ -66,15 +64,11 @@ fun AccountAdvantagesActivityCompose(
     listenerFidelity: (FidelityActions) -> Unit,
     viewModel: AccountAdvantagesViewModel,
 ) {
-    val loyaltyState = viewModel.loyaltyStatus.collectAsStateWithLifecycle()
-    val loyaltyInfos = viewModel.loyaltyState.collectAsStateWithLifecycle()
-    val visitInfos = viewModel.visitsInfosData.observeAsState()
-    val vouchers = viewModel.voucherInfosData.observeAsState()
-    val listTiles = viewModel.listAdvantagesTiles.collectAsStateWithLifecycle()
+    val loyaltyState = viewModel.advantageUiState.collectAsStateWithLifecycle()
 
-    when (val uiState = loyaltyInfos.value) {
+    when (loyaltyState.value.loyaltyData) {
         is State.Success -> {
-            val status = loyaltyState.value
+            val status = loyaltyState.value.loyaltyStatus
             if (status !is LoyaltyStatus.Card && status != LoyaltyStatus.Pro) {
                 val bottomSheetScaffoldState = rememberBottomSheetScaffoldState(
                     bottomSheetState = BottomSheetState(BottomSheetValue.Collapsed),
@@ -93,24 +87,17 @@ fun AccountAdvantagesActivityCompose(
                 ) {
                     AccountAdvantagesCompose(
                         loyaltyState.value,
-                        uiState.data,
-                        visitInfos.value,
-                        vouchers.value,
-                        listTiles.value,
                         listenerFidelity,
                     )
                 }
             } else {
                 AccountAdvantagesCompose(
                     loyaltyState.value,
-                    uiState.data,
-                    visitInfos.value,
-                    vouchers.value,
-                    listTiles.value,
                     listenerFidelity,
                 )
             }
         }
+
         is State.Error -> {
             ErrorState(
                 titleRef = R.string.error_title,
@@ -118,6 +105,7 @@ fun AccountAdvantagesActivityCompose(
                 onClickPrimaryAction = { listenerFidelity.invoke(FidelityActions.Retry) },
             )
         }
+
         is State.Loading -> {
             ItmLoaderLarge()
         }
@@ -245,11 +233,7 @@ fun AccountAdvantagesBottomSheetContent(
 
 @Composable
 fun AccountAdvantagesCompose(
-    status: LoyaltyStatus?,
-    loyaltyInfo: LoyaltyInfosUIData?,
-    visitsInfos: VisitDiscountUIData?,
-    voucherInfos: VoucherInfosUIData?,
-    listTiles: List<AdvantageTileTypeUI>?,
+    state: AccountAdvantageUiState,
     listenerFidelity: (FidelityActions) -> Unit,
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
@@ -260,8 +244,8 @@ fun AccountAdvantagesCompose(
                 .background(blueGrey),
         ) {
             item(span = { GridItemSpan(VerticalGridMaxRow) }) {
-                if (status != null && status != LoyaltyStatus.Pro) {
-                    LoyaltyAmount(status, loyaltyInfo, listenerFidelity)
+                if (state.loyaltyData.data != null && state.loyaltyStatus != LoyaltyStatus.Pro) {
+                    LoyaltyAmount(state.loyaltyStatus, state.loyaltyData.data, listenerFidelity)
                 } else {
                     Spacer(
                         modifier = Modifier
@@ -271,7 +255,7 @@ fun AccountAdvantagesCompose(
                     )
                 }
             }
-            if (!loyaltyInfo?.balanceUiState.isNullOrEmpty()) {
+            if (!state.loyaltyData.data?.balanceUiState.isNullOrEmpty()) {
                 item(span = { GridItemSpan(VerticalGridMaxRow) }) {
                     Column(
                         Modifier
@@ -280,7 +264,7 @@ fun AccountAdvantagesCompose(
                             .padding(start = 32.dp, end = 32.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
-                        loyaltyInfo?.balanceUiState?.forEach {
+                        state.loyaltyData.data?.balanceUiState?.forEach {
                             LoyaltyBalanceItem(loyaltyBalanceUiState = it)
                         }
                     }
@@ -288,31 +272,36 @@ fun AccountAdvantagesCompose(
             }
 
             item(span = { GridItemSpan(VerticalGridMaxRow) }) {
-                VoucherAmount(voucherInfos)
+                VoucherAmount(state.voucherInfosData)
             }
 
-            if (status is LoyaltyStatus.Card && visitsInfos != null) {
+            if (state.loyaltyStatus is LoyaltyStatus.Card && state.visitsInfosData != null) {
                 item(span = { GridItemSpan(VerticalGridMaxRow) }) {
-                    CreateMonthDiscount(visitsInfos)
+                    CreateMonthDiscount(state.visitsInfosData)
                 }
             }
-
-            listTiles?.let {
-                items(listTiles.size) {
-                    AdvantagesGridTiles(listTiles[it], listenerFidelity)
-                }
-                // In case of odd number in grid view, we add an empty item to achieve even number
-                if (listTiles.size % 2 != 0) {
-                    item {
-                        Spacer(
-                            modifier = Modifier
-                                .size(155.dp)
-                                .fillMaxWidth(),
-                        )
+            if (!state.tilesLoading) {
+                state.listAdvantagesTiles.let {
+                    items(state.listAdvantagesTiles.size) {
+                        AdvantagesGridTiles(state.listAdvantagesTiles[it], listenerFidelity)
+                    }
+                    // In case of odd number in grid view, we add an empty item to achieve even number
+                    if (state.listAdvantagesTiles.size % 2 != 0) {
+                        item {
+                            Spacer(
+                                modifier = Modifier
+                                    .size(155.dp)
+                                    .fillMaxWidth(),
+                            )
+                        }
                     }
                 }
+            } else {
+                item(span = { GridItemSpan(VerticalGridMaxRow) }) {
+                    ItmLoaderLarge()
+                }
             }
-            if (status is LoyaltyStatus.Card && isFrFlavor()) {
+            if (state.loyaltyStatus is LoyaltyStatus.Card && isFrFlavor()) {
                 item(span = { GridItemSpan(VerticalGridMaxRow) }) {
                     Column(
                         modifier = Modifier
@@ -369,7 +358,7 @@ fun AccountAdvantagesCompose(
                 item { Spacer(modifier = Modifier.height(150.dp)) }
             }
         }
-        CreateCardIncentive(this, status, listenerFidelity)
+        CreateCardIncentive(this, state.loyaltyStatus, listenerFidelity)
     }
 }
 

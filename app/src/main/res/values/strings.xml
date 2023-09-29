@@ -724,8 +724,8 @@
         <item quantity="other">%d offres de la semaine</item>
     </plurals>
     <string name="advantages_title_generic">Mes avantages</string>
-    <string name="advantages_tile_challenges">Mes défis gagnants</string>
-    <string name="advantages_tile_challenges_text">Des euros à cumuler grâce à vos marques préférées</string>
+    <string name="advantages_tile_challenges">Les défis gagnants</string>
+    <string name="advantages_tile_challenges_text">Des défis à relever sur vos marques préférées</string>
     <string name="advantages_tile_evouchers">Les e-coupons de la semaine</string>
     <string name="advantages_tile_evouchers_text"></string>
     <string name="advantages_tile_low_budget">L\'avantage petits budgets</string>

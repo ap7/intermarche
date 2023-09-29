@@ -97,6 +97,7 @@ internal const val INTERACTION_TICKET_DOWNLOAD = "interaction_ticket_download"
 // Games
 const val INTERACTION_WINNING_CHALLENGES = "interaction_winning_challenges"
 const val INTERACTION_ADVANTAGES = "interaction_advantages_card"
+const val INTERACTION_ADVANTAGES_WINNING_CHALLENGES = "mes_defis_gagnants"
 const val INTERACTION_GAME_CHOICE = "interaction_game_choice"
 const val INTERACTION_INSTANT_GAME_NO_CARD = "interaction_game_instant_no_card"
 const val INTERACTION_INSTANT_GAME_CARD_CREATED = "interaction_game_instant_card_created"

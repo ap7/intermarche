@@ -12,12 +12,9 @@ data class LoyaltyDataEncryptedJson(
 )
 
 fun LoyaltyDataEncryptedJson.toDomain(): LoyaltyDataEncrypted? {
-    return if (encryptedLoyaltyCard.isNullOrBlank() ||
-        encryptedFirstName.isNullOrBlank() ||
-        encryptedEmail.isNullOrBlank()
-    ) {
+    return if (encryptedLoyaltyCard.isNullOrBlank()) {
         null
     } else {
-        LoyaltyDataEncrypted(encryptedLoyaltyCard, encryptedEmail, encryptedFirstName)
+        LoyaltyDataEncrypted(encryptedLoyaltyCard, encryptedEmail ?: "", encryptedFirstName ?: "")
     }
 }

@@ -30,6 +30,7 @@ import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.OrdersRedirectionType
 import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
+import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesRedirection
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivityLegacy
 import com.intermarche.moninter.ui.account.management.discount.DiscountLegacyFragmentDisplay
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
@@ -184,12 +185,18 @@ class UriToIntentMapper(
 
                     it.startsWith(CHALLENGES_PATH, ignoreCase = true) ->
                         manageSignedInFeature(
-                            GamesHubActivity.createIntent(activity, GameHubEntry.CHALLENGES),
+                            AccountAdvantagesActivity.createIntent(
+                                activity,
+                                AccountAdvantagesRedirection.WINNING_CHALLENGES,
+                            ),
                         )
 
                     it.startsWith(EVOUCHERS_PATH, ignoreCase = true) ->
                         manageSignedInFeature(
-                            AccountAdvantagesActivity.createIntent(activity, true),
+                            AccountAdvantagesActivity.createIntent(
+                                activity,
+                                AccountAdvantagesRedirection.EVOUCHER,
+                            ),
                         )
 
                     it.startsWith(SAVINGS_PATH, ignoreCase = true) ->

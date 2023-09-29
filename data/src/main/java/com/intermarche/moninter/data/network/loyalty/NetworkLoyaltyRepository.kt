@@ -149,7 +149,7 @@ class NetworkLoyaltyRepository(
                 val id = account.id ?: return Result.failure(Throwable("No ID found"))
                 executeSafeApiResponse {
                     loyaltyApi.getTokenForWinningChallenges(id)
-                }.map {
+                }.mapCatching {
                     it.toDomain() ?: kotlin.run {
                         val exception = NoLoyaltyEncryptedFieldsException(
                             "Missing mandatory fields exception for account ${account.id} : $it",

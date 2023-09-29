@@ -7,8 +7,12 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import androidx.activity.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.analytics.INTERACTION_ADVANTAGES
+import com.intermarche.moninter.core.analytics.SCREEN_WINNING_CHALLENGES
 import com.intermarche.moninter.core.analytics.TagManager
 import com.intermarche.moninter.databinding.GenericActivityNocartComposeBinding
 import com.intermarche.moninter.domain.account.LoyaltyStatus
@@ -16,6 +20,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.advantages.LoyaltyAdvantagesActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
@@ -27,11 +32,13 @@ import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.offers.CustomOffersActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.stickers.StickersActivity
+import com.intermarche.moninter.utils.getInstallTime
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.openWebView
 import io.reactivex.disposables.CompositeDisposable
+import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -40,11 +47,15 @@ class AccountAdvantagesActivity :
 
     companion object {
         const val DELETE_REQUEST_CODE = 1
-        const val EVOUCHERS_REDIRECTION_KEY = "evouchers_redirection_key"
-        fun createIntent(source: Context, redirectEVouchers: Boolean = false) =
-            source.intentFor<AccountAdvantagesActivity>().apply {
-                putExtra(EVOUCHERS_REDIRECTION_KEY, redirectEVouchers)
-            }
+        const val ADVANTAGES_REDIRECT_KEY = "advantages_redirection_key"
+        const val INSTALL_TIME_KEY = "install_time_key"
+        fun createIntent(
+            source: Context,
+            redirection: AccountAdvantagesRedirection? = null,
+        ) = source.intentFor<AccountAdvantagesActivity>().apply {
+            putExtra(ADVANTAGES_REDIRECT_KEY, redirection)
+            putExtra(INSTALL_TIME_KEY, source.getInstallTime().toString())
+        }
     }
 
     @Inject
@@ -67,12 +78,36 @@ class AccountAdvantagesActivity :
                 AccountAdvantagesActivityCompose(listenerFidelity, viewModel)
             }
         }
-        viewModel.updateOptionsMenu.observe(this) { invalidateOptionsMenu() }
-        viewModel.signedOutRedirection.observe(this) { onBackPressed() }
-        viewModel.redirectToUrl.observe(this) { openCustomTab(it) }
-        viewModel.getEVouchers(
-            intent.getBooleanExtra(EVOUCHERS_REDIRECTION_KEY, false),
-        )
+        lifecycleScope.launch {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.event.collect {
+                    when (it) {
+                        AdvantagesEvent.ForceSignOut -> {
+                            onBackPressed()
+                        }
+
+                        AdvantagesEvent.RedirectToIncentive -> {
+                            goTo(
+                                LoyaltyAdvantagesActivity.createIntent(
+                                    this@AccountAdvantagesActivity,
+                                ),
+                            )
+                        }
+
+                        AdvantagesEvent.UpdateOptionsMenu -> {
+                            invalidateOptionsMenu()
+                        }
+
+                        is AdvantagesEvent.RedirectionData -> {
+                            it.redirection.screenView?.let { tag ->
+                                tagManager.tagScreenView(tag)
+                            }
+                            openWebView(it.redirection.url, it.redirection.titleId)
+                        }
+                    }
+                }
+            }
+        }
     }
 
     override fun onResume() {
@@ -88,12 +123,19 @@ class AccountAdvantagesActivity :
             FidelityActions.Retry -> {
                 viewModel.prepareAccountAdvantagesInfos()
             }
+
             FidelityActions.SeeFidelityAdvantagesLink -> {
                 openCustomTab(urlEnvConfig.loyaltyAdvantagesUrl)
             }
-            FidelityActions.EvouchersLink -> {
-                openWebView(viewModel.eVouchersUrl.value, R.string.advantages_title_generic)
+
+            FidelityActions.WinningChallengesLink -> {
+                viewModel.openExternalUrl(AccountAdvantagesRedirection.WINNING_CHALLENGES)
             }
+
+            FidelityActions.EvouchersLink -> {
+                viewModel.openExternalUrl(AccountAdvantagesRedirection.EVOUCHER)
+            }
+
             else -> {
                 it.action(this)
             }
@@ -106,7 +148,7 @@ class AccountAdvantagesActivity :
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        if (viewModel.loyaltyStatus.value is LoyaltyStatus.Card) {
+        if (viewModel.advantageUiState.value.loyaltyStatus is LoyaltyStatus.Card) {
             menuInflater.inflate(R.menu.advantages_connected_menu, menu)
         }
         return true
@@ -118,6 +160,7 @@ class AccountAdvantagesActivity :
                 onBackPressed()
                 true
             }
+
             R.id.loyalty_delete_menu_item_delete -> {
                 startActivityForResult(
                     LoyaltyDeleteActivity.createIntent(this),
@@ -125,10 +168,12 @@ class AccountAdvantagesActivity :
                 )
                 true
             }
+
             R.id.loyalty_menu_conditions -> {
                 goTo(LoyaltyTosActivity.createIntent(this, true))
                 true
             }
+
             else -> super.onOptionsItemSelected(item)
         }
     }
@@ -221,6 +266,17 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
 
         override fun tracking(activity: Activity, tagManager: TagManager) {
             // No tracking
+        }
+    }
+
+    object WinningChallengesLink : FidelityActions(true) {
+        override fun action(activity: Activity) {
+            Timber.d("Custom tabs for winning challenges")
+        }
+
+        override fun tracking(activity: Activity, tagManager: TagManager) {
+            tagManager.tagWinningChallenges()
+            tagManager.tagScreenView(appellant = SCREEN_WINNING_CHALLENGES)
         }
     }
 

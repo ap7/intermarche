@@ -73,7 +73,7 @@ class AccountAdvantagesViewModelTest {
     fun should_show_stickers() {
         runTest(testDispatcher) {
             // Given
-            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
+            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, "", null, testDispatcher)
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getCardVignettesId()),
@@ -94,7 +94,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.STICKERS),
+                viewModel.advantageUiState.value.listAdvantagesTiles.contains(AdvantageTileTypeUI.STICKERS),
             ).isTrue()
         }
     }
@@ -103,7 +103,7 @@ class AccountAdvantagesViewModelTest {
     fun should_hide_stickers_api() {
         runTest(testDispatcher) {
             // Given
-            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
+            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, "", null, testDispatcher)
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getCardVignettesId()),
@@ -123,7 +123,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.STICKERS),
+                viewModel.advantageUiState.value.listAdvantagesTiles.contains(AdvantageTileTypeUI.STICKERS),
             ).isFalse()
         }
     }
@@ -132,7 +132,7 @@ class AccountAdvantagesViewModelTest {
     fun should_show_default_stickers_api() {
         runTest(testDispatcher) {
             // Given
-            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
+            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, "", null, testDispatcher)
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getCardVignettesId()),
@@ -145,7 +145,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.STICKERS),
+                viewModel.advantageUiState.value.listAdvantagesTiles.contains(AdvantageTileTypeUI.STICKERS),
             ).isFalse()
         }
     }
@@ -154,7 +154,7 @@ class AccountAdvantagesViewModelTest {
     fun should_hide_stickers_ff() {
         runTest(testDispatcher) {
             // Given
-            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
+            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, "", null, testDispatcher)
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getCardVignettesId()),
@@ -175,7 +175,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.STICKERS),
+                viewModel.advantageUiState.value.listAdvantagesTiles.contains(AdvantageTileTypeUI.STICKERS),
             ).isFalse()
         }
     }
@@ -184,7 +184,7 @@ class AccountAdvantagesViewModelTest {
     fun should_show_challenges() {
         runTest(testDispatcher) {
             // Given
-            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
+            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, "", null, testDispatcher)
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getEvouchersId()),
@@ -199,7 +199,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.EVOUCHERS),
+                viewModel.advantageUiState.value.listAdvantagesTiles.contains(AdvantageTileTypeUI.EVOUCHERS),
             ).isTrue()
         }
     }
@@ -208,7 +208,7 @@ class AccountAdvantagesViewModelTest {
     fun should_hide_pro_challenges() {
         runTest(testDispatcher) {
             // Given
-            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
+            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, "", null, testDispatcher)
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getWinningChallengesId()),
@@ -222,7 +222,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.EVOUCHERS),
+                viewModel.advantageUiState.value.listAdvantagesTiles.contains(AdvantageTileTypeUI.EVOUCHERS),
             ).isFalse()
         }
     }
@@ -231,7 +231,7 @@ class AccountAdvantagesViewModelTest {
     fun should_hide_challenges_ff() {
         runTest(testDispatcher) {
             // Given
-            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
+            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, "", null, testDispatcher)
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getGameHubId()),
@@ -245,7 +245,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.EVOUCHERS),
+                viewModel.advantageUiState.value.listAdvantagesTiles.contains(AdvantageTileTypeUI.EVOUCHERS),
             ).isFalse()
         }
     }
@@ -254,7 +254,7 @@ class AccountAdvantagesViewModelTest {
     fun should_show_community() {
         runTest(testDispatcher) {
             // Given
-            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
+            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, "", null, testDispatcher)
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getCardCommunautesId()),
@@ -268,7 +268,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.COMMUNITIES),
+                viewModel.advantageUiState.value.listAdvantagesTiles.contains(AdvantageTileTypeUI.COMMUNITIES),
             ).isFalse()
         }
     }
@@ -277,7 +277,7 @@ class AccountAdvantagesViewModelTest {
     fun should_show_community_card() {
         runTest(testDispatcher) {
             // Given
-            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
+            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, "", null, testDispatcher)
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getCardCommunautesId()),
@@ -292,7 +292,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.COMMUNITIES),
+                viewModel.advantageUiState.value.listAdvantagesTiles.contains(AdvantageTileTypeUI.COMMUNITIES),
             ).isTrue()
         }
     }
@@ -301,7 +301,7 @@ class AccountAdvantagesViewModelTest {
     fun should_show_community_budget() {
         runTest(testDispatcher) {
             // Given
-            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
+            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, "", null, testDispatcher)
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getCommunautePetitsBudgetsId()),
@@ -315,7 +315,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.COMMUNITY_BUDGET),
+                viewModel.advantageUiState.value.listAdvantagesTiles.contains(AdvantageTileTypeUI.COMMUNITY_BUDGET),
             ).isFalse()
         }
     }
@@ -324,7 +324,7 @@ class AccountAdvantagesViewModelTest {
     fun should_show_community_budget_card() {
         runTest(testDispatcher) {
             // Given
-            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
+            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, "", null, testDispatcher)
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getCommunautePetitsBudgetsId()),
@@ -339,7 +339,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.COMMUNITY_BUDGET),
+                viewModel.advantageUiState.value.listAdvantagesTiles.contains(AdvantageTileTypeUI.COMMUNITY_BUDGET),
             ).isTrue()
         }
     }
@@ -348,7 +348,7 @@ class AccountAdvantagesViewModelTest {
     fun should_hide_community_ff() {
         runTest(testDispatcher) {
             // Given
-            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
+            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, "", null, testDispatcher)
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getCardCommunautesId()),
@@ -362,7 +362,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.COMMUNITIES),
+                viewModel.advantageUiState.value.listAdvantagesTiles.contains(AdvantageTileTypeUI.COMMUNITIES),
             ).isFalse()
         }
     }
@@ -371,7 +371,7 @@ class AccountAdvantagesViewModelTest {
     fun should_show_vouchers() {
         runTest(testDispatcher) {
             // Given
-            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
+            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, "", null, testDispatcher)
             given(useCase.getBenefits()).willReturn(
                 Result.success(
                     baseBenefitsJson.copy(
@@ -386,7 +386,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.VOUCHERS),
+                viewModel.advantageUiState.value.listAdvantagesTiles.contains(AdvantageTileTypeUI.VOUCHERS),
             ).isTrue()
         }
     }
@@ -395,7 +395,7 @@ class AccountAdvantagesViewModelTest {
     fun should_hide_vouchers_api() {
         runTest(testDispatcher) {
             // Given
-            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
+            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, "", null, testDispatcher)
             given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
             given(useCase.getBenefits()).willReturn(
                 Result.success(
@@ -409,7 +409,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.VOUCHERS),
+                viewModel.advantageUiState.value.listAdvantagesTiles.contains(AdvantageTileTypeUI.VOUCHERS),
             ).isFalse()
         }
     }
@@ -418,7 +418,7 @@ class AccountAdvantagesViewModelTest {
     fun should_show_discount() {
         runTest(testDispatcher) {
             // Given
-            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
+            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, "", null, testDispatcher)
             given(useCase.getBenefits()).willReturn(
                 Result.success(
                     baseBenefitsJson.copy(
@@ -433,7 +433,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.DISCOUNT_CODES),
+                viewModel.advantageUiState.value.listAdvantagesTiles.contains(AdvantageTileTypeUI.DISCOUNT_CODES),
             ).isTrue()
         }
     }
@@ -442,7 +442,7 @@ class AccountAdvantagesViewModelTest {
     fun should_show_default_discount() {
         runTest(testDispatcher) {
             // Given
-            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
+            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, "", null, testDispatcher)
             given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
 
             // When
@@ -450,7 +450,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.DISCOUNT_CODES),
+                viewModel.advantageUiState.value.listAdvantagesTiles.contains(AdvantageTileTypeUI.DISCOUNT_CODES),
             ).isTrue()
         }
     }
@@ -459,7 +459,7 @@ class AccountAdvantagesViewModelTest {
     fun should_hide_discount_api() {
         runTest(testDispatcher) {
             // Given
-            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
+            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, "", null, testDispatcher)
             given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
             given(useCase.getBenefits()).willReturn(
                 Result.success(
@@ -473,7 +473,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.DISCOUNT_CODES),
+                viewModel.advantageUiState.value.listAdvantagesTiles.contains(AdvantageTileTypeUI.DISCOUNT_CODES),
             ).isFalse()
         }
     }
@@ -482,7 +482,7 @@ class AccountAdvantagesViewModelTest {
     fun should_show_default_discount_api() {
         runTest(testDispatcher) {
             // Given
-            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
+            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, "", null, testDispatcher)
             given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
 
             // When
@@ -490,7 +490,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.DISCOUNT_CODES),
+                viewModel.advantageUiState.value.listAdvantagesTiles.contains(AdvantageTileTypeUI.DISCOUNT_CODES),
             ).isTrue()
         }
     }
@@ -499,7 +499,7 @@ class AccountAdvantagesViewModelTest {
     fun should_show_offers() {
         runTest(testDispatcher) {
             // Given
-            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
+            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, "", null, testDispatcher)
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getCardMesOffresPersonnaliseesId()),
@@ -520,7 +520,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.CUSTOM_OFFERS),
+                viewModel.advantageUiState.value.listAdvantagesTiles.contains(AdvantageTileTypeUI.CUSTOM_OFFERS),
             ).isTrue()
         }
     }
@@ -529,7 +529,7 @@ class AccountAdvantagesViewModelTest {
     fun should_hide_offers_api() {
         runTest(testDispatcher) {
             // Given
-            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
+            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, "", null, testDispatcher)
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getCardMesOffresPersonnaliseesId()),
@@ -550,7 +550,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.CUSTOM_OFFERS),
+                viewModel.advantageUiState.value.listAdvantagesTiles.contains(AdvantageTileTypeUI.CUSTOM_OFFERS),
             ).isFalse()
         }
     }
@@ -559,7 +559,7 @@ class AccountAdvantagesViewModelTest {
     fun should_show_default_offers_api() {
         runTest(testDispatcher) {
             // Given
-            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
+            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, "", null, testDispatcher)
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getCardMesOffresPersonnaliseesId()),
@@ -573,7 +573,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.CUSTOM_OFFERS),
+                viewModel.advantageUiState.value.listAdvantagesTiles.contains(AdvantageTileTypeUI.CUSTOM_OFFERS),
             ).isFalse()
         }
     }
@@ -582,7 +582,7 @@ class AccountAdvantagesViewModelTest {
     fun should_hide_offers_ff() {
         runTest(testDispatcher) {
             // Given
-            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
+            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, "", null, testDispatcher)
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
                     eq(FeatureFlippingConfig.getCardMesOffresPersonnaliseesId()),
@@ -603,7 +603,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.CUSTOM_OFFERS),
+                viewModel.advantageUiState.value.listAdvantagesTiles.contains(AdvantageTileTypeUI.CUSTOM_OFFERS),
             ).isFalse()
         }
     }

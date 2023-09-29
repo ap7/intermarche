@@ -1,11 +1,14 @@
 package com.intermarche.moninter.ui.account.management.discount
 
+import androidx.lifecycle.DEFAULT_ARGS_KEY
 import androidx.lifecycle.LifecycleObserver
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.CreationExtras
 import com.intermarche.moninter.BackgroundDispatcher
+import com.intermarche.moninter.R
+import com.intermarche.moninter.core.analytics.SCREEN_WINNING_CHALLENGES
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
 import com.intermarche.moninter.domain.account.LoyaltyStatus
@@ -14,19 +17,22 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.isFrFlavor
-import com.intermarche.moninter.isPtFlavor
 import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.account.games.UrlRedirectionData
 import com.intermarche.moninter.ui.account.management.AdvantageTileTypeUI
+import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity.Companion.INSTALL_TIME_KEY
 import com.intermarche.moninter.ui.home.LoyaltyBalanceUiState
-import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.ui.loyalty.mapToUiState
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.formatPrice
 import com.intermarche.moninter.utils.formatPriceFromDecimals
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
 import timber.log.Timber
@@ -39,10 +45,14 @@ class AccountAdvantagesViewModelFactory(
     private val useCase: AccountAdvantagesUseCase,
     private val remoteParamsUseCase: RemoteParamsUseCase,
 ) : ViewModelProvider.Factory {
-    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>, creationExtras: CreationExtras): T {
         return AccountAdvantagesViewModel(
             useCase,
             remoteParamsUseCase,
+            creationExtras[DEFAULT_ARGS_KEY]?.getString(INSTALL_TIME_KEY) ?: "",
+            creationExtras[DEFAULT_ARGS_KEY]?.getSerializable(
+                AccountAdvantagesActivity.ADVANTAGES_REDIRECT_KEY,
+            ) as? AccountAdvantagesRedirection,
         ) as T
     }
 }
@@ -51,44 +61,85 @@ class AccountAdvantagesViewModelFactory(
 class AccountAdvantagesViewModel(
     private val useCase: AccountAdvantagesUseCase,
     private val remoteParamsUseCase: RemoteParamsUseCase,
+    private val installTime: String,
+    private val redirection: AccountAdvantagesRedirection?,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel(),
     LifecycleObserver {
 
-    val updateOptionsMenu = MutableLiveData<Boolean>()
-    val signedOutRedirection = MutableLiveData<Boolean>()
-    val redirectToUrl = MutableLiveData<String>()
+    private val _advantageUiState = MutableStateFlow(AccountAdvantageUiState())
+    val advantageUiState: StateFlow<AccountAdvantageUiState> = _advantageUiState
 
-    private val _loyaltyState = MutableStateFlow<State<LoyaltyInfosUIData>>(loading())
-    val loyaltyState: StateFlow<State<LoyaltyInfosUIData>> = _loyaltyState
+    private val _event = MutableSharedFlow<AdvantagesEvent>()
+    val event: SharedFlow<AdvantagesEvent> = _event
 
-    private val _loyaltyStatus = MutableStateFlow<LoyaltyStatus>(LoyaltyStatus.None)
-    val loyaltyStatus: StateFlow<LoyaltyStatus> = _loyaltyStatus
+    init {
+        viewModelScope.launch(backgroundDispatcher) {
+            _advantageUiState.update {
+                it.copy(dateInstall = installTime, redirection = redirection)
+            }
+        }
+    }
 
-    val visitsInfosData = MutableLiveData(if (isPtFlavor()) null else VisitDiscountUIData())
-    val voucherInfosData = MutableLiveData(VoucherInfosUIData())
-
-    private val _listAdvantagesTiles = MutableStateFlow<List<AdvantageTileTypeUI>>(emptyList())
-    val listAdvantagesTiles: StateFlow<List<AdvantageTileTypeUI>> = _listAdvantagesTiles
-
-    private val _eVouchersUrl = MutableStateFlow("")
-    val eVouchersUrl: StateFlow<String> = _eVouchersUrl
-
-    fun getEVouchers(redirect: Boolean) {
+    private fun fetchExternalUrls() {
         viewModelScope.launch(backgroundDispatcher) {
             if (FeatureFlippingConfig.isEvouchersEnabled()) {
-                useCase.getEVouchersUrl().onSuccess {
-                    _eVouchersUrl.emit(it)
-                    if (redirect) redirectToUrl.postValue(it)
+                useCase.getEVouchersUrl().onSuccess { url ->
+                    _advantageUiState.update {
+                        it.copy(evoucherUrl = url)
+                    }
+                }.onFailure {
+                    Timber.e(it)
                 }
+            }
+            _advantageUiState.value.dateInstall?.let {
+                useCase.getWinningChallengesUrl(it).onSuccess { url ->
+                    _advantageUiState.update {
+                        it.copy(winningChallengesUrl = url)
+                    }
+                }.onFailure {
+                    Timber.e(it)
+                }
+            }
+            _advantageUiState.value.redirection?.let {
+                openExternalUrl(it)
+                _advantageUiState.update { it.copy(redirection = null) }
+            }
+        }
+    }
+
+    fun openExternalUrl(redirection: AccountAdvantagesRedirection) {
+        viewModelScope.launch(backgroundDispatcher) {
+            if (_advantageUiState.value.loyaltyStatus is LoyaltyStatus.Card) {
+                val redirectionData = when (redirection) {
+                    AccountAdvantagesRedirection.EVOUCHER -> {
+                        UrlRedirectionData(
+                            _advantageUiState.value.evoucherUrl ?: "",
+                            R.string.advantages_title_generic,
+                            null,
+                        )
+                    }
+
+                    AccountAdvantagesRedirection.WINNING_CHALLENGES -> {
+                        UrlRedirectionData(
+                            _advantageUiState.value.winningChallengesUrl ?: "",
+                            R.string.advantages_title_generic,
+                            SCREEN_WINNING_CHALLENGES,
+                        )
+                    }
+                }
+                _event.emit(AdvantagesEvent.RedirectionData(redirectionData))
+            } else {
+                _event.emit(AdvantagesEvent.RedirectToIncentive)
             }
         }
     }
 
     fun prepareAccountAdvantagesInfos() {
         viewModelScope.launch(backgroundDispatcher) {
-            getLoyaltyStatus()
+            getLoyaltyStatus().join()
+            fetchExternalUrls()
             getVouchers()
             useCase.getBenefits()
                 .onSuccess { updateTiles(it) }
@@ -102,39 +153,53 @@ class AccountAdvantagesViewModel(
     @Suppress("CyclomaticComplexMethod")
     private fun updateTiles(benefits: BenefitsAdvantages? = null) {
         viewModelScope.launch(backgroundDispatcher) {
+            val loyaltyStatus = _advantageUiState.value.loyaltyStatus
             val listTiles = AdvantageTileTypeUI.values()
                 .sortedBy { it.pos }
                 .filter {
-                    it.isVisible(benefits, _loyaltyStatus.value)
+                    it.isVisible(benefits, loyaltyStatus)
                 }
-            _listAdvantagesTiles.emit(listTiles)
-        }
-    }
-
-    private fun getLoyaltyStatus() {
-        viewModelScope.launch(backgroundDispatcher) {
-            kotlin.runCatching {
-                val status = useCase.getLoyaltyStatus(true).await()
-                _loyaltyStatus.emit(status)
-                updateOptionsMenu.postValue(true)
-                if (status is LoyaltyStatus.Card) {
-                    getLoyaltyInfos(status.account)
-                } else {
-                    _loyaltyState.emit(State.Success(LoyaltyInfosUIData()))
-                }
-                if (status == LoyaltyStatus.SignedOut) signedOutRedirection.postValue(true)
-            }.onFailure {
-                _loyaltyState.emit(State.Error(it, null))
-                Timber.e("Error while fetching loyalty status")
+            _advantageUiState.update {
+                it.copy(
+                    tilesLoading = false,
+                    listAdvantagesTiles = listTiles,
+                )
             }
         }
     }
 
-    private fun getLoyaltyInfos(account: Account) {
+    private fun getLoyaltyStatus() =
+        viewModelScope.launch(backgroundDispatcher) {
+            kotlin.runCatching {
+                val status = useCase.getLoyaltyStatus(true).await()
+                _advantageUiState.update {
+                    it.copy(loyaltyStatus = status)
+                }
+                if (status is LoyaltyStatus.Card) {
+                    getLoyaltyInfos(status.account)
+                } else {
+                    _advantageUiState.update {
+                        it.copy(loyaltyData = State.Success(LoyaltyInfosUIData()))
+                    }
+                }
+                val event = if (status == LoyaltyStatus.SignedOut) {
+                    AdvantagesEvent.ForceSignOut
+                } else {
+                    AdvantagesEvent.UpdateOptionsMenu
+                }
+                _event.emit(event)
+            }.onFailure { throwable ->
+                _advantageUiState.update {
+                    it.copy(loyaltyData = State.Error(throwable, null))
+                }
+                Timber.e("Error while fetching loyalty status")
+            }
+        }
+
+    private fun getLoyaltyInfos(account: Account) =
         viewModelScope.launch(backgroundDispatcher) {
             kotlin.runCatching {
                 val loyaltyInfos = useCase.getLoyaltyInfos(account).await()
-
                 val visits = if (isFrFlavor()) {
                     val visitsMax = remoteParamsUseCase.getRemoteNumberVisitToBonus().await()
                     val currentMonth = useCase.getCurrentMonth().await()
@@ -144,19 +209,23 @@ class AccountAdvantagesViewModel(
                 }
 
                 val loyalty = formatLoyaltyInfos(loyaltyInfos.infos)
-
-                _loyaltyState.emit(State.Success(loyalty))
-                visitsInfosData.postValue(visits)
-            }.onFailure {
-                _loyaltyState.emit(State.Error(it, null))
+                _advantageUiState.update {
+                    it.copy(
+                        visitsInfosData = visits,
+                        loyaltyData = State.Success(loyalty),
+                    )
+                }
+            }.onFailure { throwable ->
+                _advantageUiState.update {
+                    it.copy(loyaltyData = State.Error(throwable, null))
+                }
                 Timber.e("Error while fetching loyalty infos")
             }
         }
-    }
 
     private fun formatLoyaltyInfos(info: LoyaltyState.Infos?): LoyaltyInfosUIData {
         if (info == null) return LoyaltyInfosUIData()
-        val balance = if (loyaltyStatus.value is LoyaltyStatus.Card) {
+        val balance = if (_advantageUiState.value.loyaltyStatus is LoyaltyStatus.Card) {
             info.balance.formatPriceFromDecimals()
         } else {
             "-"
@@ -185,17 +254,17 @@ class AccountAdvantagesViewModel(
         )
     }
 
-    private fun getVouchers() {
-        viewModelScope.launch(backgroundDispatcher) {
-            useCase.getStoreVoucher().onSuccess { voucher ->
-                voucherInfosData.postValue(
-                    VoucherInfosUIData(
+    private fun getVouchers() = viewModelScope.launch(backgroundDispatcher) {
+        useCase.getStoreVoucher().onSuccess { voucher ->
+            _advantageUiState.update {
+                it.copy(
+                    voucherInfosData = VoucherInfosUIData(
                         voucher.coupons.sumOf { it.amount }.formatPrice(),
                         "${voucher.vocation} ${voucher.cityName}",
                     ),
                 )
-            }.onFailure { Timber.e("Error while fetching vouchers infos") }
-        }
+            }
+        }.onFailure { Timber.e("Error while fetching vouchers infos") }
     }
 }
 

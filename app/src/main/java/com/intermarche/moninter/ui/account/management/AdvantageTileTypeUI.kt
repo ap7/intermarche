@@ -26,6 +26,16 @@ enum class AdvantageTileTypeUI(
             isFrFlavor() && FeatureFlippingConfig.isEvouchersEnabled() &&
                 loyaltyStatus is LoyaltyStatus.Card
     },
+    WINNING_CHALLENGES(
+        2,
+        FidelityActions.WinningChallengesLink,
+        R.string.advantages_tile_challenges,
+        R.string.advantages_tile_challenges_text,
+        R.drawable.ic_winning_challenges,
+    ) {
+        override fun isVisible(benefits: BenefitsAdvantages?, loyaltyStatus: LoyaltyStatus) =
+            isFrFlavor() && loyaltyStatus != LoyaltyStatus.Pro
+    },
     SAVINGS(
         20,
         FidelityActions.SavingsLink,
@@ -37,7 +47,7 @@ enum class AdvantageTileTypeUI(
             isFrFlavor()
     },
     STICKERS(
-        30,
+        40,
         FidelityActions.StickersLink,
         R.string.advantages_tile_sticker_none,
         null,
@@ -48,7 +58,7 @@ enum class AdvantageTileTypeUI(
                 FeatureFlippingConfig.isCardVignettesEnabled()
     },
     COMMUNITIES(
-        40,
+        50,
         FidelityActions.SeeCommunitiesLink,
         R.string.advantages_tile_communities,
         null,
@@ -59,7 +69,7 @@ enum class AdvantageTileTypeUI(
                 loyaltyStatus is LoyaltyStatus.Card
     },
     COMMUNITY_BUDGET(
-        41,
+        51,
         FidelityActions.SeeCommunityLowBudgetLink,
         R.string.advantages_tile_low_budget,
         null,
@@ -69,7 +79,7 @@ enum class AdvantageTileTypeUI(
             isFrFlavor() && loyaltyStatus is LoyaltyStatus.Card
     },
     VOUCHERS(
-        50,
+        60,
         FidelityActions.VouchersLink,
         R.string.advantages_tile_voucher_none,
         null,
@@ -79,7 +89,7 @@ enum class AdvantageTileTypeUI(
             isFrFlavor() && benefits?.voucher ?: true
     },
     DISCOUNT_CODES(
-        51,
+        61,
         FidelityActions.DiscountLink,
         R.string.advantages_tile_discount_none,
         null,
@@ -89,7 +99,7 @@ enum class AdvantageTileTypeUI(
             isFrFlavor() && benefits?.discountCodes ?: true
     },
     CUSTOM_OFFERS(
-        60,
+        30,
         FidelityActions.CustomOffersLink,
         R.string.advantages_tiles_custom_offers_none,
         null,
